@@ -28,8 +28,8 @@ it is an **unbounded ladder**.
 
 `complexity_ladder n`: for every `n`, the bottom `∅` admits `n` **independent** successors — an injective
 family `Fin n → Set ℕ` (the singletons `{0}, …, {n-1}`), each `⊇ ∅`, pairwise `⊆`-incomparable. So a node can
-carry at least `n` independent variables, for any `n`. `complexity_unbounded` is `complexity_ladder` with the
-`∀ n` outside: there is **no ceiling**. Neither theorem compares rungs.
+carry at least `n` independent variables, for any `n`. `complexity_unbounded` states the same type as
+`complexity_ladder`, read as: there is **no ceiling**. Neither theorem compares rungs.
 
 **What this says.** The branching *width* (the arity) is the number of independent variables the object
 references at each step, and it is free and unbounded. This is the pivot's opening condition ("cover any

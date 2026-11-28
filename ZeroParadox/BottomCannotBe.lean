@@ -1028,7 +1028,7 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 #check @ZeroParadox.coarse_graining_trade
 -- Statement: the rotation on `ZMod 4` is reversible w.r.t. no probability measure, lumps along `zoom 1`
 -- (forget the top binary digit) to the flip on `ZMod 2`, reversible w.r.t. the uniform law
--- (`ZeroParadox/Information/Dial.lean` § XIV; `parity4_eq_zoom`: `parity4` is `zoom 1`).
+-- (`ZeroParadox/Information/Dial.lean` § XIV; `parity4_eq_zoom`: `parity4 x` decides whether `zoom 1 x = 1`).
 -- Reading: zooming out is coarse-graining; on this tower the rotation's arrow is erased only at the
 -- single-digit level.
 #check @ZeroParadox.zoom_last_step_erases_arrow
