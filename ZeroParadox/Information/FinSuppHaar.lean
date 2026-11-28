@@ -68,10 +68,13 @@ theorem eq_fairTape_of_finite_support (μ : Measure (ℕ → Bool)) [IsProbabili
 
 -- Reading: uniqueness of the Haar probability measure on the Cantor group `ℕ → Bool`, with invariance
 -- asked only on the dense subgroup of finitely supported elements (the two `example`s closing § III).
--- A standard attribution for this form not located as of 2026-11-28, searched as follows: theoremsearch,
--- informal phrasing (invariance under flipping finitely many coordinates, uniform product measure), and
--- one web search. Not the Hewitt-Savage 0-1 law (permutations of coordinates), not Kakutani's theorem
--- (equivalence or singularity of product measures).
+-- Prior art: Bencs and Tóth, "Invariant random subgroups of groups acting on rooted trees",
+-- arXiv:1801.05801, § 2.5, Remark after Lemma 2.4: a measure invariant under a dense subgroup of a
+-- metrizable compact group acting continuously on a compact metric space is invariant under the whole
+-- group. This theorem is that remark's Cantor-group instance (the group acting on itself) plus Haar
+-- uniqueness, by a different route: the cylinder π-system (`xorOffset_measurePreserving_of_finite_support`)
+-- in place of continuity of the action on measures. Not the Hewitt-Savage 0-1 law (permutations of
+-- coordinates), not Kakutani's theorem (equivalence or singularity of product measures).
 
 /-- `Statement:` a probability measure on `ℕ → Bool` is preserved by every finitely supported
 translation `xorOffset t` iff it is `fairTape`; both directions (`eq_fairTape_of_finite_support`,

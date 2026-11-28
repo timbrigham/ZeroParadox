@@ -315,15 +315,31 @@ example : (NInf.toComp (NInf.det (shiftTape 0 fun i => decide (i = 0)))).Termina
   | some c =>
     obtain ⟨f, -, hj, -⟩ := (gapDecode_eq_some_iff _ c).1 h
     simp [shiftTape] at hj
+-- Statement: CONTROL, reading does not force firing AT `k`: the tape `true` only at `1` and `2`
+--   reads a code at offset `0`, and its waiting computation from `0` does not halt at step `0`.
+example : (∃ c, readAt 0 (fun i => decide (i = 1 ∨ i = 2)) = some c) ∧
+    ¬ Computation.Results
+      (NInf.toComp (NInf.det (shiftTape 0 fun i => decide (i = 1 ∨ i = 2)))) () 0 := by
+  refine ⟨⟨Denumerable.ofNat Code 0, ?_⟩, ?_⟩
+  · rw [show readAt 0 (fun i => decide (i = 1 ∨ i = 2)) =
+        gapDecode (shiftTape 0 fun i => decide (i = 1 ∨ i = 2)) from rfl, gapDecode_eq_some_iff]
+    refine ⟨1, ⟨by decide, fun i hi => ?_⟩, ?_, fun i hi => ?_⟩
+    · interval_cases i; decide
+    · simp [shiftTape, Denumerable.encode_ofNat]
+    · simp [Denumerable.encode_ofNat] at hi
+  · rw [firstRead_results_iff]; decide
 -- Reading: two candidate dials, both built, related, neither chosen (ruling 130; which is THE dial
 --   is Tim's call). (i) The coin chooses WHICH program: the law `c ↦ trials p hp {readAt k w = some c}`
 --   (`trials_readAt_eq`, `trials_readAt_pos`). (ii) Halting on the first read: the waiting
 --   computation from `k` halts at step `0` with mass `p` (`trials_firstRead`), the firing at `k`;
 --   in the slot chart, `toComp_det_results_iff_slotRun` (`ZeroParadox/Information/TapeHalting.lean`).
---   Relation (`readAt_eq_some_iff_results`, both directions): reading `c` at `k` is the waiting
---   computation from `k` halting at its first firing `f` (WHEN), followed by a gap of `encode c`
---   falses and a `true` (WHAT). From (i) to (ii) one way only: reading a code forces firing (the
---   `example` above), and firing does not force reading (its control).
+--   Three events at `k`: (A) firing exactly at `k`, halting at step `0`; (B) halting at some step
+--   from `k` (`Terminates`); (C) reading a code. Directions: (C) ⇒ (B) (the first `example` above);
+--   (A) ⇒ (B) (`Computation.Results.terminates`). Neither (C) ⇒ (A) (the tape `true` only at `1` and `2`, control just
+--   above) nor (A) ⇒ (C) (the tape `true` only at `0`, which fires at `0` and reads nothing; its
+--   control). Exact relation (`readAt_eq_some_iff_results`, both directions): reading `c` at `k` is
+--   the waiting computation from `k` halting at its first firing `f` (WHEN, any `f`, not only `0`),
+--   followed by a gap of `encode c` falses and a `true` (WHAT).
 
 /-! ### § V. The history (prefix) order on machine runs -/
 
@@ -399,8 +415,46 @@ theorem validHist_extend {σ : Type*} (f : σ → Option σ) {l : List σ} {x : 
 example {σ : Type*} (f : σ → Option σ) (a : σ) :
     ((⊥ : PrefixHist σ) : List σ) = [] ∧ ValidHist f [a] ∧ @CovBy (PrefixHist σ) _ ⊥ [a] :=
   ⟨rfl, List.isChain_singleton a, prefixHist_append_covBy [] a⟩
--- Reading: the first extension of the empty history, a cover above ⊥ of the prefix order, is the
---   snap's shape IN THIS CHART. No `=` is stated between the empty history and ⊥ of any other
+-- Statement: at ⊥ of the prefix order the step function constrains nothing: for EVERY `f` on `Bool`,
+--   the empty history has two valid covers, `[false]` and `[true]`, neither a prefix of the other.
+example (f : Bool → Option Bool) :
+    ValidHist f [false] ∧ ValidHist f [true] ∧
+    @CovBy (PrefixHist Bool) _ ⊥ [false] ∧ @CovBy (PrefixHist Bool) _ ⊥ [true] ∧
+    ¬ ([false] : List Bool) <+: [true] ∧ ¬ ([true] : List Bool) <+: [false] := by
+  refine ⟨List.isChain_singleton _, List.isChain_singleton _, prefixHist_append_covBy [] _,
+    prefixHist_append_covBy [] _, ?_, ?_⟩ <;> decide
+-- Statement: above ⊥ of the prefix order, with a FIXED start configuration `x`, any two valid partial
+--   runs of `f` starting at `x` are comparable: one is a prefix of the other.
+example {σ : Type*} (f : σ → Option σ) (x : σ) (l₁ l₂ : List σ) (h₁ : ValidHist f l₁)
+    (h₂ : ValidHist f l₂) (e₁ : l₁.head? = some x) (e₂ : l₂.head? = some x) :
+    l₁ <+: l₂ ∨ l₂ <+: l₁ := by
+  induction l₁ generalizing x l₂ with
+  | nil => simp at e₁
+  | cons a t ih =>
+    cases l₂ with
+    | nil => simp at e₂
+    | cons b u =>
+      simp only [List.head?_cons, Option.some.injEq] at e₁ e₂
+      subst e₁; subst e₂
+      cases t with
+      | nil => exact Or.inl ⟨u, rfl⟩
+      | cons c t' =>
+        cases u with
+        | nil => exact Or.inr ⟨c :: t', rfl⟩
+        | cons d u' =>
+          obtain ⟨hac, ht⟩ := List.isChain_cons_cons.1 h₁
+          obtain ⟨had, hu⟩ := List.isChain_cons_cons.1 h₂
+          obtain rfl : c = d := Option.some_inj.1 ((Option.mem_def.1 hac).symm.trans had)
+          rcases ih c (c :: u') ht hu rfl rfl with ⟨s, hs⟩ | ⟨s, hs⟩
+          · exact Or.inl ⟨s, by rw [List.cons_append, hs]⟩
+          · exact Or.inr ⟨s, by rw [List.cons_append, hs]⟩
+-- Reading: the history order has two faces. At the empty history, ⊥ of the prefix order, there is no
+--   last configuration, so `f` constrains nothing and the first step fans out, one valid cover per
+--   configuration: the first step is a choice of start (the two `example`s above). Above it, a
+--   history with a last configuration has at most one valid extension, exactly one unless halted
+--   (`validHist_extend`), so from a fixed start the valid histories form a chain (the `example` just
+--   above). The snap's shape IN THIS CHART is the cover above ⊥ of the prefix order, the one step the
+--   function does not determine. No `=` is stated between the empty history and ⊥ of any other
 --   carrier (`c₀`, ⊥ of `MachinePhase`; ⊥ of `ℕ → Bool`; ε₀ of `Ordinal`), as in
 --   `ZeroParadox/Category/IgnoranceSeam.lean` § VII.
 
@@ -420,13 +474,14 @@ example {σ : Type*} (x a : σ) : ¬ ValidHist (fun _ : σ => (Option.none : Opt
 example : List.IsChain (fun _ _ : Bool => True) [false, false] ∧
     List.IsChain (fun _ _ : Bool => True) [false, true] ∧ [false, false] ≠ [false, true] :=
   ⟨List.isChain_pair.2 trivial, List.isChain_pair.2 trivial, by decide⟩
--- Reading: on digit streams every history has two upper covers, `w ++ [false]` and `w ++ [true]`
---   (`ZeroParadox/Category/IgnoranceSeam.lean` § VII): extending is a choice. On the valid partial runs
---   of a step FUNCTION it is not: at most one extension (`validHist_extend`), so the prefix order on
---   reachable histories is a chain. The single successor is due to the step being a function, not to a
---   fixed point; a self-loop still extends the history by a cover (control above). Backward is
---   `List.dropLast` in both, always single-valued. Standard home: the prefix order on traces
---   (beside Winskel's event structures, cited in `ZeroParadox/Order/SnapCannotBe.lean` § II).
+-- Reading: INVARIANT at ⊥ of the prefix order, CARRIER above it. On digit streams every history has
+--   two upper covers, `w ++ [false]` and `w ++ [true]` (`ZeroParadox/Category/IgnoranceSeam.lean`
+--   § VII): extending is a choice at every history. On the valid partial runs of a step FUNCTION the
+--   two charts agree at ⊥ of the prefix order (the first step is a choice in both) and differ above it: a history with a last configuration has at most
+--   one valid extension (`validHist_extend`). That single successor is due to the step being a
+--   function, not to a fixed point; a self-loop still extends the history by a cover (control above).
+--   Backward is `List.dropLast` in both, always single-valued. The order is the prefix order on finite
+--   sequences.
 
 end ZeroParadox
 

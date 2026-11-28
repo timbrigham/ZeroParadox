@@ -210,7 +210,7 @@ links step-relation well-foundedness to the live/dead divide in `live_step_not_w
 *intrinsic* test (`IsWellFoundedCoalg`, next-time fixed points) to halting.
 
 **⚠ Adjacency is not identity.** "Turing machines are witnesses" is licensed; *"the bottom is a Turing machine"* is ill-typed only
-across carriers; in the code chart no single code holds the Quine-atom role, a class of codes up to equal `eval` does (three levels:
+across carriers; in the code chart no single code holds the Quine-atom role, a class of codes up to equal `eval` does, for computable `eval`-respecting maps (three levels:
 `Occurrence.md` § Consequence 1). And **determinism remains the recurring cost** — `σ → Option σ` is a *function*, so
 `deterministic_has_no_fanout` applies and halted / self-looping share a **fate**; the trichotomy is three-valued only relationally. -/
 
