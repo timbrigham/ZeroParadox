@@ -449659,6 +449659,39 @@
           "signature": "stepInv : ℚ_[2] → ℕ → ℚ_[2] → ℚ_[2], defined by y ↦ 2^(v(y) / (k+1)) * rhoK k (y / c^(v(y) / (k+1))) for y ≠ 0"
         },
         {
+          "decl": "ZeroParadox.isWellFoundedCoalg_stepCoalg_iff",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "54b4b5bfcf6742f518248a088b7910077442aec3c2f08124de5f2740b446cac7",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-28: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "74e0e7a411b7b5794c0a0ccba6ca2e843f784e39457c83c1608ed724d8cd7e6d",
+              "reason": "ordinary (not_stated): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's note, DIFF 1: the purity block reads 'well-founded <=> halts: NO CHOICE'; true when 'halts' is accessibility of stepRel, but read through Mathlib's halting (acc_stepRel_iff_eval_dom) the result carries Classical.choice (via StateTransition.mem_eval / reaches_eval). Also DIFF 2 (index gap): isWellFoundedCoalg_stepCoalg_iff, choice-free headline, has no CannotBe index line; pointer belongs in ComputationCannotBe § VIII beside wfPart_stepCoalg_eq_eval_dom. Ordinary; carried to Tim's queue.",
+              "utc": "2026-11-28T21:32:07+00:00"
+            }
+          ],
+          "git_blob_id": "dab6911342e86a0d0f6c1b76ce6840eea2ab7bea",
+          "id": "rc-678c7461-six-2026-11-28#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1: the purity block reads 'well-founded <=> halts: NO CHOICE'; true when 'halts' is accessibility of stepRel, but read through Mathlib's halting (acc_stepRel_iff_eval_dom) the result carries Classical.choice (via StateTransition.mem_eval / reaches_eval). Also DIFF 2 (index gap): isWellFoundedCoalg_stepCoalg_iff, choice-free headline, has no CannotBe index line; pointer belongs in ComputationCannotBe § VIII beside wfPart_stepCoalg_eq_eval_dom. Ordinary; carried to Tim's queue.",
+          "line": 479,
+          "line_sha256": "54b4b5bfcf6742f518248a088b7910077442aec3c2f08124de5f2740b446cac7",
+          "path": "ZeroParadox/Computability/GroundZero.lean",
+          "prose": "isWellFoundedCoalg_stepCoalg_iff  [propext, Quot.sound]   <- well-founded ⟺ halts: NO CHOICE",
+          "registry_id": "5455af27-066a-4099-b9dd-ed70a62f137f",
+          "registry_id_reason": null,
+          "run_id": "rc-678c7461-six-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\rc_r130"
+        },
+        {
           "decl": "comment block after execution_requires_nondeterminism, item 3",
           "diff_kind": "direction_reversed",
           "dispositions": [
@@ -452059,6 +452092,39 @@
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-7433afa1-nine-2026-11-27",
           "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\rc_ub"
+        },
+        {
+          "decl": "ZeroParadox.tri_idle_never_starts",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "fd388015b8d5a0d702548a1c4198daab21296866c4d12c1e5880d7b85a63791c",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-28: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "c3a3de881863f0bf772b26fb541631cad556ac9f0177268eab8112bc3758c76f",
+              "reason": "ordinary (not_stated): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's note, DIFF 1: the binder `∀ _n : ℕ` is unused, so the docstring's 'the idle machine stays idle; no dynamics forces it into motion' reads a passage of time into a vacuous quantifier. Fix: drop the binder or restate over an actual iterate. Also: index gap isWellFoundedCoalg_stepCoalg_iff (ComputationCannotBe § VIII; CLAIMS Rung C row), confirmed again. Ordinary; carried to Tim's queue.",
+              "utc": "2026-11-28T21:42:02+00:00"
+            }
+          ],
+          "git_blob_id": "8d80c70c186522c095a263ea32b70ab96dc9f7b3",
+          "id": "rc-770790b8-gz-2026-11-28#1",
+          "key_kind": "decl_name",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1: the binder `∀ _n : ℕ` is unused, so the docstring's 'the idle machine stays idle; no dynamics forces it into motion' reads a passage of time into a vacuous quantifier. Fix: drop the binder or restate over an actual iterate. Also: index gap isWellFoundedCoalg_stepCoalg_iff (ComputationCannotBe § VIII; CLAIMS Rung C row), confirmed again. Ordinary; carried to Tim's queue.",
+          "line": 161,
+          "line_sha256": "fd388015b8d5a0d702548a1c4198daab21296866c4d12c1e5880d7b85a63791c",
+          "path": "ZeroParadox/Computability/GroundZero.lean",
+          "prose": "theorem tri_idle_never_starts (s : Unit) :",
+          "registry_id": null,
+          "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
+          "run_id": "rc-770790b8-gz-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\rc_r130"
         },
         {
           "decl": "ZeroParadox.Th3JsdAlong",
@@ -477132,6 +477198,74 @@
           "run_id": "rc-f162ca54-three-2026-11-28",
           "skipped": [],
           "started_utc": "2026-11-28T19:24:31+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "6159042fe13fc65016995fa5b22ab9f3bcf92aaf",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "dab6911342e86a0d0f6c1b76ce6840eea2ab7bea",
+              "path": "ZeroParadox/Computability/GroundZero.lean"
+            },
+            {
+              "git_blob_id": "49834a0bb210991de1150b8c767e270f1783d065",
+              "path": "ZeroParadox/Information/FinSuppHaar.lean"
+            },
+            {
+              "git_blob_id": "b0bc46eed2b221bfdb8b425491f26ebe6d863d87",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "53056a105676b70bd686d25ed2c27bc870b74f7b",
+              "path": "ZeroParadox/Computability/OffsetReader.lean"
+            },
+            {
+              "git_blob_id": "a92ddde1d7fc968e2fcfaeb9a37432bbc74365be",
+              "path": "ZeroParadox/Computability/ComputationCannotBe.lean"
+            },
+            {
+              "git_blob_id": "5de175dc5da114c36af4810521826aea7ca63852",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-11-28T21:23:46+00:00",
+          "line_sha256": "b7741eef998971ebd4d8348c91844423322d29bff50530deee4fa581d129964a",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "12e7a272c10caa41db4163410c130ba2cfcdf580",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/12e7a272c10caa41db4163410c130ba2cfcdf580.md"
+          },
+          "run_id": "rc-678c7461-six-2026-11-28",
+          "skipped": [],
+          "started_utc": "2026-11-28T21:13:28+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "eba43691d07cdd388ea04efad90bb6f887ede737",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "8d80c70c186522c095a263ea32b70ab96dc9f7b3",
+              "path": "ZeroParadox/Computability/GroundZero.lean"
+            }
+          ],
+          "finished_utc": "2026-11-28T21:41:16+00:00",
+          "line_sha256": "59eab85674721cb4792fa235a931df6fc2faf6dd17535b5f249c76938f72818e",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "8714bedda833f352431b9fee9dd9b2892a8c86e1",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/8714bedda833f352431b9fee9dd9b2892a8c86e1.md"
+          },
+          "run_id": "rc-770790b8-gz-2026-11-28",
+          "skipped": [],
+          "started_utc": "2026-11-28T21:37:40+00:00"
         }
       ],
       "schema_version": "1"
