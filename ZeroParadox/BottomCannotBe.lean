@@ -68,6 +68,7 @@ import ZeroParadox.Information.BottomTotality
 import ZeroParadox.Valuation.PadicKoopmanVladimirov
 import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
+import ZeroParadox.Information.FinSuppHaar
 import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.Order.FixedPoints
 import Mathlib.SetTheory.Ordinal.FixedPoint
@@ -1001,6 +1002,12 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- Statement: a probability measure on `ℕ → Bool` is preserved by every translation `xorOffset t` iff it
 -- is `fairTape`; both directions. ⊥ of `ℕ → Bool` stays the least tape in the pointwise order (`bot_le`).
 #check @ZeroParadox.forall_xorOffset_measurePreserving_iff
+-- Statement: a probability measure on `ℕ → Bool` is preserved by every finitely supported translation
+-- `xorOffset t` iff it is `fairTape`; both directions (`ZeroParadox/Information/FinSuppHaar.lean`).
+#check @ZeroParadox.forall_finite_support_xorOffset_iff
+-- Statement: a probability measure on `ℕ → Bool` is preserved by the flip of each single coordinate
+-- iff it is `fairTape`; both directions (`ZeroParadox/Information/FinSuppHaar.lean`).
+#check @ZeroParadox.forall_coordFlip_iff
 -- Statement: on a state space whose single points are measurable (`MeasurableSingletonClass`), under
 -- the law of the Markov chain with a supplied Markov kernel `K` started at `x₀`, almost every run
 -- leaves `x₀` iff `K x₀` gives positive mass to leaving; the `ZPSemilattice` case
