@@ -57,8 +57,23 @@ this shape" theorem — it would restate Mathlib's own construction.**
 
 **What that does and does not license.** It licenses: *the framework's occurrence results hold for
 anything with a single-valued step function, of which Turing machines are one witness among many.* It
-does **not** license "the framework's bottom is a Turing machine" — that is an identity across carriers,
-and the same type boundary as everywhere else. The requirements are Mathlib's (`StateTransition`), the
+does **not** license "the framework's bottom is a Turing machine", which is three different claims, one
+per level, each settled by its own theorem:
+
+1. **Across carriers** (⊥ of a generic `L` equals a code): ill-typed, neither true nor false. No Lean `=`
+   between a `Code` and an element of a generic `L` typechecks; at `L := Code` one does (the two
+   `example`s after `KleeneStructure.botCode_is_quine`, `ZeroParadox/Computability/ComputationCannotBe.lean`
+   § IV).
+2. **Inside the code chart, by program text** (one code holds the die's Quine-atom role
+   `Motion.SelfOnlyAt`, stepping to itself and to nothing else): false, under every `F`, because padding
+   gives every code a different code with the same `eval` (`evalStepMotion_not_selfOnlyAt`, via `padding`;
+   `ZeroParadox/Computability/Kleene.lean` § IX).
+3. **Inside the code chart, by behaviour** (a class of codes up to equal `eval` holds that role): occupied,
+   for computable `eval`-respecting maps, by the recursion-theorem fixed point (`codes_vs_classes`, from
+   `effective_floor_fixedPoint`; `ZeroParadox/Computability/Kleene.lean` § IX-b).
+
+None of the three says the role-holder RUNS. That is the occurrence question, § V of the Lean file, whose
+status is the DA-1 row of `CLAIMS.md`. The requirements are Mathlib's (`StateTransition`), the
 witness is Mathlib's (`Turing.TM0`); what is the framework's own is the **reading** of the trichotomy,
 nothing more. Compare `ZeroParadox/Settheory/QuineHost.lean`, where there is a commitment of the
 framework's own: adopting AFA is CC-2's commitment, and the host requirements (`QuineAtomHost`) are its Lean

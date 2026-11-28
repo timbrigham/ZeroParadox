@@ -209,10 +209,10 @@ links step-relation well-foundedness to the live/dead divide in `live_step_not_w
 `inversion_is_the_wf_divide`, already citing Taylor and AMM. What was **not** connected is the
 *intrinsic* test (`IsWellFoundedCoalg`, next-time fixed points) to halting.
 
-**⚠ Adjacency is not identity.** "Turing machines are witnesses" is licensed; *"the bottom is a Turing
-machine"* is a cross-carrier identity and stays a type boundary. And **determinism remains the
-recurring cost** — `σ → Option σ` is a *function*, so `deterministic_has_no_fanout` applies and
-halted / self-looping share a **fate**; the trichotomy is three-valued only relationally. -/
+**⚠ Adjacency is not identity.** "Turing machines are witnesses" is licensed; *"the bottom is a Turing machine"* is ill-typed only
+across carriers; in the code chart no single code holds the Quine-atom role, a class of codes up to equal `eval` does (three levels:
+`Occurrence.md` § Consequence 1). And **determinism remains the recurring cost** — `σ → Option σ` is a *function*, so
+`deterministic_has_no_fanout` applies and halted / self-looping share a **fate**; the trichotomy is three-valued only relationally. -/
 
 /-- The step relation, **written backwards on purpose**: `stepRel f a b` means `a` is the *successor*
 of `b`. A descending `stepRel`-chain is therefore the machine's **forward** run, which is what makes
