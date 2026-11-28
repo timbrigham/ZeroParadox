@@ -477808,8 +477808,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5238,
-        "files": 249
+        "declarations": 5244,
+        "files": 250
       },
       "entries": [
         {
@@ -585142,6 +585142,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9182c661-fe9b-435a-ad2f-b4e904d88dba",
+          "new": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_coordFlip_iff",
+            "short": "forall_coordFlip_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_coordFlip_iff",
+            "short": "forall_coordFlip_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FinSuppHaar.lean (ruling 130 item 3, 2026-11-28): a probability measure on N -> Bool preserved by every finitely supported xor translation, or by every single-coordinate flip, is preserved by every translation and equals fairTape; iff forms.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "918634e6-53a5-497f-903b-3c5f6eaf3d38",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -609508,6 +609545,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b05283f5-a85b-4e4b-b3d4-d658d3bad8b3",
+          "new": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.xorOffset_measurePreserving_of_finite_support",
+            "short": "xorOffset_measurePreserving_of_finite_support"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.xorOffset_measurePreserving_of_finite_support",
+            "short": "xorOffset_measurePreserving_of_finite_support",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FinSuppHaar.lean (ruling 130 item 3, 2026-11-28): a probability measure on N -> Bool preserved by every finitely supported xor translation, or by every single-coordinate flip, is preserved by every translation and equals fairTape; iff forms.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b068b43f-d6d8-41da-9823-b66de2622fc5",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -611397,6 +611471,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b28a45e1-16ba-402f-9dc6-6229bb0d9eac",
+          "new": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.xorOffset_finset_measurePreserving",
+            "short": "xorOffset_finset_measurePreserving"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.xorOffset_finset_measurePreserving",
+            "short": "xorOffset_finset_measurePreserving",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FinSuppHaar.lean (ruling 130 item 3, 2026-11-28): a probability measure on N -> Bool preserved by every finitely supported xor translation, or by every single-coordinate flip, is preserved by every translation and equals fairTape; iff forms.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644437,6 +644548,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dd6c818b-f80d-49bb-95ee-b2b36ab83d7d",
+          "new": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_fairTape_of_finite_support",
+            "short": "eq_fairTape_of_finite_support"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_fairTape_of_finite_support",
+            "short": "eq_fairTape_of_finite_support",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FinSuppHaar.lean (ruling 130 item 3, 2026-11-28): a probability measure on N -> Bool preserved by every finitely supported xor translation, or by every single-coordinate flip, is preserved by every translation and equals fairTape; iff forms.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dd749285-a5a3-415c-865f-fea23fbe1ad5",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -654545,6 +654693,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e947ea61-5e8c-4eae-b946-a655d668a095",
+          "new": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_fairTape_of_coordFlip",
+            "short": "eq_fairTape_of_coordFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_fairTape_of_coordFlip",
+            "short": "eq_fairTape_of_coordFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FinSuppHaar.lean (ruling 130 item 3, 2026-11-28): a probability measure on N -> Bool preserved by every finitely supported xor translation, or by every single-coordinate flip, is preserved by every translation and equals fairTape; iff forms.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -669889,6 +670074,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd993603-828e-4c0a-af70-b4cab92b7690",
+          "new": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_finite_support_xorOffset_iff",
+            "short": "forall_finite_support_xorOffset_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FinSuppHaar.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_finite_support_xorOffset_iff",
+            "short": "forall_finite_support_xorOffset_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FinSuppHaar.lean (ruling 130 item 3, 2026-11-28): a probability measure on N -> Bool preserved by every finitely supported xor translation, or by every single-coordinate flip, is preserved by every translation and equals fairTape; iff forms.",
           "verify": {
             "axioms": null,
             "sorry_free": null
