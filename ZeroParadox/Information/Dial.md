@@ -311,7 +311,8 @@ this file holds what was already in the corpus, the prior art, and the fences.
   three phrasings, LeanExplore on two. It follows from `PadicInt.norm_eq_zpow_neg_valuation` and
   `norm_zero`; `n2Run_eq_norm` uses `PadicInt.norm_p_pow`.
 - Mathlib's `IsDiscreteValuationRing.idealOrderIsoENat : Ideal R ≃o ℕ∞ᵒᵈ` ends where `e2 : ℕ∞ᵒᵈ ≃o N2`
-  starts, so they compose to `Ideal ℤ_[2] ≃o N2` (the `example`s after `e2_toDual_coe` in `Dial.lean`). There is also a value-group form,
+  starts, so they compose to `Ideal ℤ_[2] ≃o N2` (the `example`s after `e2_toDual_coe` in `Dial.lean`).
+  Its element-level form is `PadicInt.norm_le_pow_iff_mem_span_pow` at `p = 2`. There is also a value-group form,
   `Valuation.IsRankOneDiscrete.valueGroup₀_equiv_withZeroMulInt`. The order content of `e2` on ℤ_[2] is
   `q2Val_le_iff_norm_le` (`ZeroParadox/Valuation/Scale.lean`).
 - Sutherland, MIT 18.782 Lecture 4 (Fall 2013), Def. 4.10, p. 3 (`v_p(0) = ∞`) and Thm. 4.16, p. 4 (every
@@ -351,6 +352,12 @@ this file holds what was already in the corpus, the prior art, and the fences.
   count at threshold 0 are both ⊤ of `ℕ∞` (outside Def. 3.8's `x > 0`); the log law on the scaled ladder
   (`ladder_count_eq_log`), its converse for positive summable gaps (`log_law_iff_ladder`, with controls for
   each hypothesis), the control `harm_no_log_law`; and the Lean. The fractal-string framework is not ours.
+
+## Prior art for § XIV (searched 2026-11-28)
+
+- `symWalk_reversible`: Levin, Peres, Wilmer, *Markov Chains and Mixing Times*, 2nd ed., Proposition 2.14,
+  p. 29, the random walk on a finite group with a symmetric increment law is reversible (w.r.t. the uniform
+  distribution, in its proof), with Example 2.10, p. 28, the ±1 walk on `ℤ/nℤ`.
 
 ## Fences
 

@@ -635,7 +635,8 @@ theorem n2Pow_strictAnti : StrictAnti n2Pow := by
 
 /-- `Statement:` `ℕ∞ᵒᵈ ≃o N2`, sending `toDual n` to `2⁻¹ ^ n` and `toDual ⊤` (⊤ of `ℕ∞`) to 0 of
 `ℝ≥0` (`e2_toDual_coe`, `e2_toDual_top`). Mathlib's `IsDiscreteValuationRing.idealOrderIsoENat : Ideal R ≃o ℕ∞ᵒᵈ` ends where `e2` starts, so they compose to `Ideal ℤ_[2] ≃o N2` (the `example`s after `e2_toDual_coe`);
-the value-group form: `Valuation.IsRankOneDiscrete.valueGroup₀_equiv_withZeroMulInt`. The valuation
+its element-level form is Mathlib's `PadicInt.norm_le_pow_iff_mem_span_pow` at `p = 2`: `‖x‖ ≤ 2 ^ (-n)` iff
+`x ∈ Ideal.span {2 ^ n}`; the value-group form: `Valuation.IsRankOneDiscrete.valueGroup₀_equiv_withZeroMulInt`. The valuation
 side, values in `ℕ ∪ {∞}` with `v(0) = ∞` and the nonzero ideals the chain `(p ^ m)`: A. V. Sutherland,
 MIT 18.782 Lecture 4 (Fall 2013), Def. 4.10 and Thm. 4.16, pp. 3-4; Stacks Project tags 00IE, 00IH. -/
 noncomputable def e2 : NInfDual ≃o N2 :=
@@ -673,7 +674,7 @@ example (n : ℕ) :
 example : (IsDiscreteValuationRing.idealOrderIsoENat ℤ_[2]).trans e2 ⊥ = ⊥ :=
   OrderIso.map_bot _
 
--- Statement: CONTROL, the norm direction: ⊤ of `Ideal ℤ_[2]`, the ideal `(2 ^ 0)`, goes to `1 = 2⁻¹ ^ 0`.
+-- Statement: orientation check, the norm direction: ⊤ of `Ideal ℤ_[2]`, the ideal `(2 ^ 0)`, goes to `1 = 2⁻¹ ^ 0`.
 example : ((IsDiscreteValuationRing.idealOrderIsoENat ℤ_[2]).trans e2 ⊤ : NNReal) = 1 := by
   have h := IsDiscreteValuationRing.idealOrderIsoENat_symm_apply_coe_of_irreducible 0
     (PadicInt.irreducible_p (p := 2))
@@ -3812,7 +3813,11 @@ theorem symWalk_translate_pair (s : G) (μ : Measure G) (hμ : μ.map (· + s) =
   congr 1
   ext x; simp [and_comm]
 
-/-- `Statement:` `symWalk s` is reversible w.r.t. every measure invariant under `· + s`. -/
+/-- `Statement:` `symWalk s` is reversible w.r.t. every measure invariant under `· + s`. At the increment
+law 1/2 on each of `s` and `-s`, Levin, Peres, Wilmer, *Markov Chains and Mixing Times*, 2nd ed., Prop. 2.14,
+p. 29 (a finite group, a symmetric increment law, reversible w.r.t. the uniform distribution; Example 2.10,
+p. 28, is the ±1 walk on `ℤ/nℤ`) is the case of a finite `G` and the uniform law; here `G` need not be finite,
+`μ` need not be a probability measure, and `μ` need be invariant only under shifts by `s`. -/
 theorem symWalk_reversible (s : G) (μ : Measure G) (hμ : μ.map (· + s) = μ) :
     (symWalk s).IsReversible μ := by
   intro A B _ _
