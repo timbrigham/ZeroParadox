@@ -10,6 +10,7 @@ import ZeroParadox.Settheory.Wall
 import ZeroParadox.Information.Disjunctive
 import ZeroParadox.Information.TapeHalting
 import ZeroParadox.Computability.GapDecoder
+import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Computability.Periodicity
 
 /-!
@@ -329,6 +330,17 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 -- Statement: `dialClockMap g s` is onto iff every `q` is reached from `s d` in `Motion.ofFun g`, for some `d`.
 #check @ZeroParadox.dialClockMap_surjective_iff
 
+-- Statement: a valid partial run of `f` (consecutive pairs related by `f`) with last configuration
+--   `x` has at most one valid one-step extension, has one iff `f x ≠ none`, and each extension
+--   covers it in the prefix order `PrefixHist` (`ZeroParadox/Computability/OffsetReader.lean` § V).
+-- Reading: single-valued because the step is a function; IgnoranceSeam § VII's digit streams have two
+--   covers. The first extension of the empty history, ⊥ of the prefix order, is the snap's shape in
+--   this chart; no `=` to ⊥ of any other carrier.
+#check @ZeroParadox.validHist_extend
+-- Statement: `done x` is a value of `StateTransition.eval codeStepOpt` at `ev c n halt` iff
+--   `x ∈ eval c n`: halting as arrival in `runMotion codeStepOpt`.
+#check @ZeroParadox.mem_eval_codeStepOpt_iff
+
 /-! ### § VI-b. The pole, its swap, and what actually blocks the snap -/
 
 -- Statement: exchanging the halted and self-looping poles twice is the identity, pointwise:
@@ -512,5 +524,29 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 --   (`trials_one_eq_dirac`), `Code.zero` is self-printing and not universal, and `gapDecode` is not
 --   a member.
 #check @ZeroParadox.gapDecode_p_one
+-- Reading: the offset reader, `readAt k w = gapDecode (shiftTape k w)`
+--   (`ZeroParadox/Computability/OffsetReader.lean`): the head is the offset, the rule one decoder and
+--   one stepper.
+-- Statement: for every `p ≤ 1`, the `trials p hp`-mass of reading `c` at offset `k` is that of
+--   `{w | gapDecode w = some c}`, independent of `k`.
+#check @ZeroParadox.trials_readAt_eq
+-- Statement: if `0 < p < 1`, every code is read at every offset with positive mass.
+#check @ZeroParadox.trials_readAt_pos
+-- Statement: if offset `k` reads `c`, the reader's configurations are a run of
+--   `Motion.ofFun codeStep` from `ev c n halt`, reaching `done x` iff `x ∈ eval c n`.
+#check @ZeroParadox.readerRun_isRun
+-- Statement: for `fairTape`-almost every tape, every code is read at infinitely many offsets.
+-- Reading: an offset chosen after seeing the tape is not a fixed `k`; `trials_readAt_eq` does not
+--   cover it, and at each fixed offset the mass is below one (`trials_readAt_lt_one`).
+#check @ZeroParadox.reads_every_code_ae
+-- Statement: if `0 < p < 1`, at each fixed offset the mass of reading `c` is below one.
+#check @ZeroParadox.trials_readAt_lt_one
+-- Statement: reading `c` at `k` iff the waiting computation from `k` halts at some step `f` and a gap
+--   of `encode c` falses then a `true` follows; both directions.
+-- Reading: WHAT (the code) after WHEN (the firing); which of the two is the dial is Tim's call
+--   (ruling 130).
+#check @ZeroParadox.readAt_eq_some_iff_results
+-- Statement: the waiting computation from `k` halts at step `0` with `trials p hp`-mass `p`.
+#check @ZeroParadox.trials_firstRead
 
 end ComputationCannotBeIndex

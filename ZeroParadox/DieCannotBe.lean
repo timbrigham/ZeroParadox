@@ -72,6 +72,7 @@ import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Multihomed.TwoAdicBend
 import ZeroParadox.DieSameness
 import ZeroParadox.Computability.GapDecoder
+import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
 
@@ -1141,6 +1142,11 @@ example : (ZeroParadox.runMotion (fun n : ℕ => some (n + 1))).StageClosure Set
   · exact (ZeroParadox.runMotion_run_diverges (fun n : ℕ => some (n + 1)) (s := id)
       (fun _ => rfl)).2
 #check @ZeroParadox.runMotion_run_diverges      -- Statement: along a run of the motion no stage is a landing and the closure is undefined
+#check @ZeroParadox.mem_eval_codeStepOpt_iff    -- Statement: `done x ∈ eval codeStepOpt (ev c n halt)` iff `x ∈ eval c n` (`ZeroParadox/Computability/OffsetReader.lean` § II)
+#check @ZeroParadox.isRun_codeStep_eq           -- Statement: every run `r` of `Motion.ofFun codeStep` is `t ↦ codeRun t (r 0)`
+-- Reading: two run forms for one machine. With the total step `codeStep` a halting run stutters at
+-- `done` and is a `Motion.IsRun`; with `codeStepOpt` it is a member of the set form (UP at the start is
+-- defined) and of no run form, by `runMotion_run_diverges` (the control in OffsetReader § II).
 -- Statement: the delay face: for `f a = some b`, the delayed runs from `a` and from `b` are weakly
 -- bisimilar (Mathlib `Computation.Equiv`); the proof unfolds the step as one `think`.
 example {σ : Type} (f : σ → Option σ) {a b : σ} (h : f a = some b) :
