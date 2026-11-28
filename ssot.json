@@ -477808,8 +477808,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5244,
-        "files": 250
+        "declarations": 5268,
+        "files": 251
       },
       "entries": [
         {
@@ -484582,6 +484582,44 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "08ef4b78-61ef-49a3-9852-8ba43466640b",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.readAt_eq_some_iff_results",
+            "short": "readAt_eq_some_iff_results"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.readAt_eq_some_iff_results",
+            "short": "readAt_eq_some_iff_results",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -493269,6 +493307,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "13d9940e-7986-4527-a281-cda6ebfe9a35",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_readAt_pos",
+            "short": "trials_readAt_pos"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_readAt_pos",
+            "short": "trials_readAt_pos",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "13da9110-746a-4ea4-b11c-1ba671bba9d5",
           "new": {
             "file": "ZeroParadox/Ordinal/SnapNucleusConstructive.lean",
@@ -499224,6 +499300,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1c7209b8-5c6a-40e2-9333-6f9f6d326f55",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixHist_append_covBy",
+            "short": "prefixHist_append_covBy"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixHist_append_covBy",
+            "short": "prefixHist_append_covBy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -508753,6 +508866,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "2977ebf4-c97a-4f79-b813-c37dc021ad0b",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.codeStep_of_mem_codeStepOpt",
+            "short": "codeStep_of_mem_codeStepOpt"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.codeStep_of_mem_codeStepOpt",
+            "short": "codeStep_of_mem_codeStepOpt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "2996ee37-c95e-4a34-853c-95476fac1594",
           "new": {
@@ -515294,6 +515444,43 @@
             "role": []
           },
           "reason": "PoleChartSelection: NEGATIVE result - chart selection at the built pole is axiom-free, refuting the naive 'choice = chart selection' reading; § II is a labelled conditional model",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "31ea7c0a-9d8e-459b-95d7-65b81bead84a",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.validHist_extend",
+            "short": "validHist_extend"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.validHist_extend",
+            "short": "validHist_extend",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -526735,6 +526922,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "423adc00-40e2-4be7-8a70-b638f5c5a561",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.codeStepOpt",
+            "short": "codeStepOpt"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.codeStepOpt",
+            "short": "codeStepOpt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "42513184-e4b7-44e8-8d59-faf197820c4b",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -534256,6 +534480,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4bea3458-fee5-4f73-9163-57b44556a248",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mem_eval_codeStepOpt_iff",
+            "short": "mem_eval_codeStepOpt_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mem_eval_codeStepOpt_iff",
+            "short": "mem_eval_codeStepOpt_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4bed04bb-72b5-470a-bbf3-3ad43a5555c5",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -534504,6 +534765,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c3869a5-d002-49d0-97a1-3c20f27f6137",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.codeRun_isRun",
+            "short": "codeRun_isRun"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.codeRun_isRun",
+            "short": "codeRun_isRun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -534839,6 +535137,43 @@
             ]
           },
           "reason": "ScaleBridge.lean § VI — NO-GO gauge for ValBridge/ValuationStructure (failure-condition backfill)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4cad9523-ccfa-49d1-bc2c-e193a90d3c3a",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.codeStepOpt_reaches_done_iff",
+            "short": "codeStepOpt_reaches_done_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.codeStepOpt_reaches_done_iff",
+            "short": "codeStepOpt_reaches_done_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -540592,6 +540927,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "54843413-9c90-40ae-ac80-52f755c445ff",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.readAt",
+            "short": "readAt"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.readAt",
+            "short": "readAt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5493850e-84dc-448d-a3de-756dbc7cc862",
           "new": {
             "file": "ZeroParadox/Order/WellFoundedObstruct.lean",
@@ -545572,6 +545945,44 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5b1e0a9b-c428-4185-9223-0a3d59c9b459",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_firstRead",
+            "short": "trials_firstRead"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_firstRead",
+            "short": "trials_firstRead",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -554992,6 +555403,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "67f4fc30-bf70-4cf3-9bf7-ef79bcde44f6",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.reads_every_code_ae",
+            "short": "reads_every_code_ae"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.reads_every_code_ae",
+            "short": "reads_every_code_ae",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6821f058-7aa9-452b-8167-0faa045ea44b",
           "new": {
@@ -559704,6 +560153,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6e235766-b77f-4432-998f-aa0ab1ef29ba",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isRun_codeStep_eq",
+            "short": "isRun_codeStep_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isRun_codeStep_eq",
+            "short": "isRun_codeStep_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6e280426-2bb1-4a35-9bd0-4b02affe5812",
           "new": {
@@ -563121,6 +563607,44 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "73676bb8-6bad-404e-8e4a-759353a0f2c9",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.measurableSet_gapDecode_eq_some",
+            "short": "measurableSet_gapDecode_eq_some"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.measurableSet_gapDecode_eq_some",
+            "short": "measurableSet_gapDecode_eq_some",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -582164,6 +582688,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8d71672e-4177-4c98-9ba4-22573bb889ce",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.readerRun",
+            "short": "readerRun"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.readerRun",
+            "short": "readerRun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -616639,6 +617200,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b92c16ab-3a71-419d-95a1-6b06555b1e09",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.firstRead_results_iff",
+            "short": "firstRead_results_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.firstRead_results_iff",
+            "short": "firstRead_results_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b9313319-b55a-451e-ba61-6bbfad4a5ebc",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -621301,6 +621900,44 @@
             ]
           },
           "reason": "Dial.lean § XI (2026-11-26): the dial on the die. A Markov kernel subordinate to the step relation (a Markov chain whose directed graph lies in Motion.step, Levin-Peres-Wilmer Rem. 1.24); the chain law by Ionescu-Tulcea (Kernel.trajMeasure); geometric holding identified with trials p; almost every run leaves iff leaving has positive weight; controls: no kernel at a point with no step, absorbing points have leave-weight 0, ofFun forces Dirac.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bfad0f6a-9a5d-41f8-a270-78005f3210d1",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_readAt_eq",
+            "short": "trials_readAt_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_readAt_eq",
+            "short": "trials_readAt_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -641864,6 +642501,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d9f6a82f-853b-4085-9ea9-e6955a09d82c",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.readerRun_isRun",
+            "short": "readerRun_isRun"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.readerRun_isRun",
+            "short": "readerRun_isRun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d9fcca81-6fd0-404d-9376-f189f83dd15f",
           "new": {
             "file": "ZeroParadox/Settheory/Loeb.lean",
@@ -651734,6 +652408,43 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e634268d-a473-43b3-adaf-898f1fbe98af",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.validHist_append_iff",
+            "short": "validHist_append_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.validHist_append_iff",
+            "short": "validHist_append_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -663097,6 +663808,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f4e845d8-f553-44b7-ba5c-005782ae8c21",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ValidHist",
+            "short": "ValidHist"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ValidHist",
+            "short": "ValidHist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f4f128dc-aab8-43ab-9bf4-cf26f96152d7",
           "new": {
             "file": "ZeroParadox/State/FermiStepDie.lean",
@@ -664829,6 +665577,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f6c660a4-7434-4912-a6e7-c68cfbd8f0fa",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gapDecode_eq_some_iff",
+            "short": "gapDecode_eq_some_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gapDecode_eq_some_iff",
+            "short": "gapDecode_eq_some_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f6c98a3c-6b00-4e02-bdf6-11f819bf9759",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -666427,6 +667212,44 @@
             ]
           },
           "reason": "Dial.lean § VII (2026-11-27): mean of wait (failures before first firing, the geometric distribution's mean (1-p)/p) is p^-1 - 1 in ENNReal; injective and surjective onto [0, top] over p <= 1. § IV: stepOff mass 0 at p = 0 on Bool and at 0 < p on NNReal, with different runs underneath.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f8db8694-1d24-40f1-9423-f7d8621869e1",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_readAt_lt_one",
+            "short": "trials_readAt_lt_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_readAt_lt_one",
+            "short": "trials_readAt_lt_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -669348,6 +670171,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "fc89df9b-cbfe-4d28-858c-d0487159e782",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.codeRun_succ_eq_step",
+            "short": "codeRun_succ_eq_step"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.codeRun_succ_eq_step",
+            "short": "codeRun_succ_eq_step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "fc90b95f-748a-4e7c-81d3-a64c178d05ec",
           "new": {
@@ -669893,6 +670753,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd5f908a-61a9-4171-8c9f-4c27c9750bef",
+          "new": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PrefixHist",
+            "short": "PrefixHist"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OffsetReader.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PrefixHist",
+            "short": "PrefixHist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
