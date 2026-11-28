@@ -333,9 +333,12 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 -- Statement: a valid partial run of `f` (consecutive pairs related by `f`) with last configuration
 --   `x` has at most one valid one-step extension, has one iff `f x ≠ none`, and each extension
 --   covers it in the prefix order `PrefixHist` (`ZeroParadox/Computability/OffsetReader.lean` § V).
--- Reading: single-valued because the step is a function; IgnoranceSeam § VII's digit streams have two
---   covers. The first extension of the empty history, ⊥ of the prefix order, is the snap's shape in
---   this chart; no `=` to ⊥ of any other carrier.
+-- Reading: two faces, CARRIER above ⊥ of the prefix order and INVARIANT at it. Above the empty history, ⊥ of the prefix order, extension is single-valued
+--   because the step is a function, where IgnoranceSeam § VII's digit streams have two covers. At the
+--   empty history itself there is no last configuration and every one-entry history is a valid cover,
+--   so the first step is a choice in both charts (the `example`s closing OffsetReader § V). The snap's
+--   shape in this chart is that cover above ⊥ of the prefix order, the one step the function does not
+--   determine; no `=` to ⊥ of any other carrier.
 #check @ZeroParadox.validHist_extend
 -- Statement: `done x` is a value of `StateTransition.eval codeStepOpt` at `ev c n halt` iff
 --   `x ∈ eval c n`: halting as arrival in `runMotion codeStepOpt`.

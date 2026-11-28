@@ -65,15 +65,17 @@ per level, each settled by its own theorem:
    `example`s after `KleeneStructure.botCode_is_quine`, `ZeroParadox/Computability/ComputationCannotBe.lean`
    § IV).
 2. **Inside the code chart, by program text** (one code holds the die's Quine-atom role
-   `Motion.SelfOnlyAt`, stepping to itself and to nothing else): false, under every `F`, because padding
-   gives every code a different code with the same `eval` (`evalStepMotion_not_selfOnlyAt`, via `padding`;
-   `ZeroParadox/Computability/Kleene.lean` § IX).
+   `Motion.SelfOnlyAt`, stepping to itself and to nothing else): false in the motion `evalStepMotion F`,
+   under every `F : Code → ℕ →. ℕ`, because padding gives every code a different code with the same
+   `eval` (`evalStepMotion_not_selfOnlyAt`, via `padding`; `ZeroParadox/Computability/Kleene.lean` § IX).
 3. **Inside the code chart, by behaviour** (a class of codes up to equal `eval` holds that role): occupied,
-   for computable `eval`-respecting maps, by the recursion-theorem fixed point (`codes_vs_classes`, from
-   `effective_floor_fixedPoint`; `ZeroParadox/Computability/Kleene.lean` § IX-b).
+   for computable `eval`-respecting maps, by the fixed point of Rogers' fixed-point theorem (Rogers /
+   Kleene's recursion theorem in `ZeroParadox/Category/Lawvere.lean`) (`codes_vs_classes`,
+   `ZeroParadox/Computability/Kleene.lean` § IX-b, from `effective_floor_fixedPoint`,
+   `ZeroParadox/Category/DiagonalWitness.lean`).
 
 None of the three says the role-holder RUNS. That is the occurrence question, § V of the Lean file, whose
-status is the DA-1 row of `CLAIMS.md`. The requirements are Mathlib's (`StateTransition`), the
+status is the Tier 6 row "DA-1: Instantiation alignment" of `CLAIMS.md`. The requirements are Mathlib's (`StateTransition`), the
 witness is Mathlib's (`Turing.TM0`); what is the framework's own is the **reading** of the trichotomy,
 nothing more. Compare `ZeroParadox/Settheory/QuineHost.lean`, where there is a commitment of the
 framework's own: adopting AFA is CC-2's commitment, and the host requirements (`QuineAtomHost`) are its Lean
