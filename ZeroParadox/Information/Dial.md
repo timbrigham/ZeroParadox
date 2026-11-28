@@ -333,8 +333,10 @@ this file holds what was already in the corpus, the prior art, and the fences.
   ordinary fractal string with infinitely many components and `vol1(Ω) = sup Ω - inf Ω`,
   `D_L = dim_M(∂Ω)`.
 - Read through these, the gaps `n2GapInt n` of `n2Real` form an ordinary fractal string with lengths
-  `(1/2)^(n+1)` (`volume_n2GapInt`) summing to the span (`tsum_volume_n2GapInt`, `spanGap_n2Real`), and the span
-  is 1 = sup − inf (our arithmetic), which is Thm. 3.4's hypothesis; `Σ ((1/2)^(n+1))^s` converges exactly for `s > 0`, so `D_L = 0`. The corpus
+  `(1/2)^(n+1)` (`volume_n2GapInt`) summing to 1 (`tsum_volume_n2GapInt`, `spanGap_n2Real`: span 1 by
+  `ediam_n2Real` and material 0 by `volume_n2Real`); for Ω the union of the gaps, `vol1(Ω) = 1`
+  (`volume_iUnion_n2GapInt`, `spanGap_n2Real`) and `sup Ω - inf Ω = 1 - 0` (our arithmetic), which is Thm. 3.4's
+  hypothesis; `Σ ((1/2)^(n+1))^s` converges exactly for `s > 0`, so `D_L = 0`. The corpus
   proves the Hausdorff dimension (`dimH_n2Real`), not the Minkowski one. For a fractal string `ℓ` and
   `r > 0`, `gapCount ℓ r` is `N_L(1/r)`. LLvF 1603.09409, eq. (5.3), p. 18, defines the same count for any
   positive sequence with convergent sum, the class `log_law_iff_ladder` takes.
