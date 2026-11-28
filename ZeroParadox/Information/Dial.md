@@ -312,9 +312,9 @@ this file holds what was already in the corpus, the prior art, and the fences.
   `norm_zero`; `n2Run_eq_norm` uses `PadicInt.norm_p_pow`.
 - Mathlib's `IsDiscreteValuationRing.idealOrderIsoENat : Ideal R ≃o ℕ∞ᵒᵈ` ends where `e2 : ℕ∞ᵒᵈ ≃o N2`
   starts, so they compose to `Ideal ℤ_[2] ≃o N2` (the `example`s after `e2_toDual_coe` in `Dial.lean`).
-  Its element-level form is `PadicInt.norm_le_pow_iff_mem_span_pow` at `p = 2`. There is also a value-group form,
-  `Valuation.IsRankOneDiscrete.valueGroup₀_equiv_withZeroMulInt`. The order content of `e2` on ℤ_[2] is
-  `q2Val_le_iff_norm_le` (`ZeroParadox/Valuation/Scale.lean`).
+  The composite's element-level form is `PadicInt.norm_le_pow_iff_mem_span_pow` at `p = 2`. There is also a
+  value-group form, `Valuation.IsRankOneDiscrete.valueGroup₀_equiv_withZeroMulInt`. The order content of `e2`
+  on ℤ_[2] is `q2Val_le_iff_norm_le` (`ZeroParadox/Valuation/Scale.lean`).
 - Sutherland, MIT 18.782 Lecture 4 (Fall 2013), Def. 4.10, p. 3 (`v_p(0) = ∞`) and Thm. 4.16, p. 4 (every
   nonzero ideal of ℤ_p is `(p^m)`); Stacks Project tags 00IE (discrete valuation ring) and 00IH (ideals of a
   valuation ring correspond to ideals of its value group). These give the valuation and ideal side; no
@@ -357,7 +357,10 @@ this file holds what was already in the corpus, the prior art, and the fences.
 
 - `symWalk_reversible`: Levin, Peres, Wilmer, *Markov Chains and Mixing Times*, 2nd ed., Proposition 2.14,
   p. 29, the random walk on a finite group with a symmetric increment law is reversible (w.r.t. the uniform
-  distribution, in its proof), with Example 2.10, p. 28, the ±1 walk on `ℤ/nℤ`.
+  distribution, in its proof), with Example 2.10, p. 28, the ±1 walk on `ℤ/nℤ`. The two meet at a finite
+  abelian `G` with the uniform law; ours is narrower (commutative `G`, the fixed law 1/2 on `s` and `-s`) and
+  broader (infinite `G`, a `μ` that need not be a probability measure, invariance under shifts by `s` only),
+  as the theorem's docstring states.
 
 ## Fences
 
