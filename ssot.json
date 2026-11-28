@@ -477942,8 +477942,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5268,
-        "files": 251
+        "declarations": 5272,
+        "files": 252
       },
       "entries": [
         {
@@ -534788,6 +534788,44 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c196af8-fd00-4d3a-9d14-b8a6666488ea",
+          "new": {
+            "file": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.scaleChain_depth_vs_condK",
+            "short": "scaleChain_depth_vs_condK"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.scaleChain_depth_vs_condK",
+            "short": "scaleChain_depth_vs_condK",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Complexity half of the refuted K-ratio bridge for the scale chain 2^n: conditional complexity given the index bounded, plain complexity unbounded, with a control",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -601901,6 +601939,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a6b483b1-261d-4e7e-944e-fb373c5dce0e",
+          "new": {
+            "file": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_two_pow_unbounded",
+            "short": "plainK_two_pow_unbounded"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_two_pow_unbounded",
+            "short": "plainK_two_pow_unbounded",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Complexity half of the refuted K-ratio bridge for the scale chain 2^n: conditional complexity given the index bounded, plain complexity unbounded, with a control",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a6b50435-9221-4018-9e56-ebd6a03cf1ed",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -665306,6 +665382,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f667194a-0774-497e-bd18-f756c92e29e6",
+          "new": {
+            "file": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_seq_condK_ge_index",
+            "short": "exists_seq_condK_ge_index"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_seq_condK_ge_index",
+            "short": "exists_seq_condK_ge_index",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Complexity half of the refuted K-ratio bridge for the scale chain 2^n: conditional complexity given the index bounded, plain complexity unbounded, with a control",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f66e3e90-5bd1-49e2-b564-6fc32fb0f7c4",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -672771,6 +672885,44 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ff953c0d-17ca-4ec7-b18c-ba233ac5941c",
+          "new": {
+            "file": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_two_pow_given_index_le",
+            "short": "condK_two_pow_given_index_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_two_pow_given_index_le",
+            "short": "condK_two_pow_given_index_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Complexity half of the refuted K-ratio bridge for the scale chain 2^n: conditional complexity given the index bounded, plain complexity unbounded, with a control",
           "verify": {
             "axioms": null,
             "sorry_free": null

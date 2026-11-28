@@ -12,6 +12,7 @@ import ZeroParadox.Information.TapeHalting
 import ZeroParadox.Computability.GapDecoder
 import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Computability.Periodicity
+import ZeroParadox.Valuation.ScaleChainComplexity
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -551,5 +552,15 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 #check @ZeroParadox.readAt_eq_some_iff_results
 -- Statement: the waiting computation from `k` halts at step `0` with `trials p hp`-mass `p`.
 #check @ZeroParadox.trials_firstRead
+
+/-! ### § XI. The scale chain `2 ^ n` — complexity given the index is bounded
+
+`ZeroParadox/Valuation/ScaleChainComplexity.lean`, the complexity half beside `scaleChain_isDepthChain`. -/
+
+-- Statement: for an optimal `U`, `condK U (Nat.bits (2 ^ n)) (Nat.bits n)` is bounded by one constant;
+--   with `scaleChain_isDepthChain` and the unbounded plain complexity, in one conjunction.
+#check @ZeroParadox.scaleChain_depth_vs_condK
+-- Statement: CONTROL, for every `U` some sequence `g` has `n ≤ condK U (g n) (Nat.bits n)`.
+#check @ZeroParadox.exists_seq_condK_ge_index
 
 end ComputationCannotBeIndex
