@@ -18,9 +18,12 @@ Cross-framework synthesis of ZP-A through ZP-D. Provides three formal inserts:
     requirement, not a theorem. That rules out an external executor, not an inert ⊥. Its Lean
     counterpart is `da1_closed_concrete`, which proves IsQuineAtom (bot : MachinePhase) and nothing
     computational. The self-executing reading splits: its identity half is retired, no code being
-    equated with ⊥ and the code chart having its own occupant of the die's Quine-atom role, a class
-    of codes up to equal `eval` for computable `eval`-respecting maps (`codes_vs_classes`) and never a
-    single code (`evalStepMotion_not_selfOnlyAt`), both `ZeroParadox/Computability/Kleene.lean` § IX;
+    equated with ⊥ and the code chart having its own occupants of the die's Quine-atom role, step by
+    step: under the behaviour step `evalStepMotion` never a single code
+    (`evalStepMotion_not_selfOnlyAt`), under its quotient by equal `eval` a class of codes for
+    computable `eval`-respecting maps (`codes_vs_classes`), and under the self-printing step a single
+    code (`exists_selfPrintsStepMotion_selfOnlyAt`), `ZeroParadox/Computability/Kleene.lean` § IX and § IX-b
+    (the four levels: `ZeroParadox/Computability/Occurrence.md`, "Consequence 1");
     that ⊥ runs is the occurrence commitment.
   - Path 2 (informational), in two charts; the point chart's `Statement:` COINCIDENCE is named below. Depth chart, ZP-C L-INF: surprisal is unbounded in the
     ball-hierarchy depth n while each value is finite (`l_inf`, `ZeroParadox/Information/Surprisal.lean`).
