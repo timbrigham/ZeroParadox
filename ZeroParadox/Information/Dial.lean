@@ -10,6 +10,7 @@ import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 import Mathlib.Probability.Kernel.Invariance
 import Mathlib.Topology.Instances.ENat
 import Mathlib.SetTheory.Ordinal.Veblen
+import Mathlib.Algebra.Ring.BooleanRing
 import Mathlib.Tactic
 
 /-!
@@ -1341,6 +1342,96 @@ example : ¬ MeasurePreserving (xorOffset (fun k => decide (k = 0)))
   rintro (h | h)
   · have := congrFun h 0; simp at this
   · norm_num at h
+
+-- Statement: `xorOffset t` is addition of `t` in the Cantor group `ℕ → Bool` (Mathlib's Boolean-ring
+-- addition on `Bool`, which is `xor`), and the group zero is ⊥ of `ℕ → Bool` as an element.
+example (t : ℕ → Bool) : ⇑(xorOffset t) = (t + ·) := rfl
+example : (0 : ℕ → Bool) = ⊥ := rfl
+
+/-- `Statement:` a probability measure on `ℕ → Bool` preserved by every translation `xorOffset t` is a
+Haar measure of the Cantor group; one way. -/
+theorem isAddHaarMeasure_of_forall_xorOffset (μ : Measure (ℕ → Bool)) [IsProbabilityMeasure μ]
+    (h : ∀ t, MeasurePreserving (xorOffset t) μ μ) : μ.IsAddHaarMeasure := by
+  have : μ.IsAddLeftInvariant := ⟨fun t => (h t).map_eq⟩
+  exact Measure.isAddHaarMeasure_of_isCompact_nonempty_interior μ (K := Set.univ) isCompact_univ
+    (by simp) (by simp) (measure_ne_top _ _)
+
+/-- `Statement:` `fairTape` is a Haar measure of the Cantor group `ℕ → Bool`; of mass 1, so its
+normalized Haar measure. -/
+theorem fairTape_isAddHaarMeasure : fairTape.IsAddHaarMeasure :=
+  isAddHaarMeasure_of_forall_xorOffset fairTape xorOffset_measurePreserving_fair
+
+/-- `Statement:` a probability measure on `ℕ → Bool` preserved by every translation `xorOffset t` is
+`fairTape`; one way, from uniqueness of the Haar probability measure
+(`Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure`). -/
+theorem eq_fairTape_of_forall_xorOffset (μ : Measure (ℕ → Bool)) [IsProbabilityMeasure μ]
+    (h : ∀ t, MeasurePreserving (xorOffset t) μ μ) : μ = fairTape := by
+  have := isAddHaarMeasure_of_forall_xorOffset μ h
+  have := fairTape_isAddHaarMeasure
+  exact Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure μ fairTape
+
+/-- `Statement:` a probability measure on `ℕ → Bool` is preserved by every translation `xorOffset t`
+iff it is `fairTape`; both directions (`eq_fairTape_of_forall_xorOffset`,
+`xorOffset_measurePreserving_fair`). `Reading:` in the measure chart the fair coin is the one law that
+singles out no tape; in the order chart ⊥ of `ℕ → Bool` stays the unique least tape (`bot_le`), and the
+theorem uses no order. -/
+theorem forall_xorOffset_measurePreserving_iff (μ : Measure (ℕ → Bool)) [IsProbabilityMeasure μ] :
+    (∀ t, MeasurePreserving (xorOffset t) μ μ) ↔ μ = fairTape :=
+  ⟨eq_fairTape_of_forall_xorOffset μ, fun h t => h ▸ xorOffset_measurePreserving_fair t⟩
+
+-- Statement: CONTROL, the probability premise is load-bearing: the zero measure is preserved by every
+-- `xorOffset t` and is not `fairTape`.
+example : (∀ t, MeasurePreserving (xorOffset t) (0 : Measure (ℕ → Bool)) 0) ∧
+    (0 : Measure (ℕ → Bool)) ≠ fairTape :=
+  ⟨fun t => ⟨(xorOffset t).measurable, by simp⟩, fun h => by
+    have := congrArg (fun m : Measure (ℕ → Bool) => m Set.univ) h; simp at this⟩
+
+-- Statement: CONTROL, the translation premise is load-bearing: the Dirac mass at ⊥ of `ℕ → Bool` is a
+-- probability measure preserved by `xorOffset t` iff `t` is ⊥ of `ℕ → Bool`, and is not `fairTape`.
+example (t : ℕ → Bool) :
+    MeasurePreserving (xorOffset t) (Measure.dirac ⊥) (Measure.dirac ⊥) ↔ t = ⊥ := by
+  constructor
+  · intro h
+    have e := h.map_eq
+    rw [Measure.map_dirac' (xorOffset t).measurable, (xorOffset_bot t).1] at e
+    exact MeasureTheory.dirac_eq_dirac_iff.1 e
+  · rintro rfl
+    refine ⟨(xorOffset ⊥).measurable, ?_⟩
+    rw [Measure.map_dirac' (xorOffset ⊥).measurable, (xorOffset_bot ⊥).1]
+example : Measure.dirac (⊥ : ℕ → Bool) ≠ fairTape := fun h => by
+  have h1 := congrArg (fun m : Measure (ℕ → Bool) => m {⊥}) h
+  rw [fairTape_singleton_null, Measure.dirac_apply_of_mem (Set.mem_singleton _)] at h1
+  exact one_ne_zero h1
+
+-- Statement: CONTROL, "every translation" is load-bearing outside the Bernoulli family: for every tape
+-- `t`, the measure `ν = 2⁻¹ • (δ ⊥ + δ t)` is a probability measure, is preserved by `xorOffset t`,
+-- and is not `fairTape`; for `t` not ⊥ of `ℕ → Bool` that is one nonzero translation.
+example (t : ℕ → Bool) (ν : Measure (ℕ → Bool))
+    (hν : ν = (2⁻¹ : ENNReal) • (Measure.dirac ⊥ + Measure.dirac t)) :
+    IsProbabilityMeasure ν ∧ MeasurePreserving (xorOffset t) ν ν ∧ ν ≠ fairTape := by
+  subst hν
+  refine ⟨⟨?_⟩, ⟨(xorOffset t).measurable, ?_⟩, fun h => ?_⟩
+  · rw [Measure.smul_apply, Measure.add_apply, measure_univ, measure_univ, one_add_one_eq_two,
+      smul_eq_mul, ENNReal.inv_mul_cancel two_ne_zero ENNReal.ofNat_ne_top]
+  · rw [Measure.map_smul, Measure.map_add _ _ (xorOffset t).measurable,
+      Measure.map_dirac' (xorOffset t).measurable, Measure.map_dirac' (xorOffset t).measurable,
+      (xorOffset_bot t).1, (xorOffset_bot t).2.1, add_comm]
+    all_goals exact (xorOffset t).measurable.aemeasurable
+  · have h1 := congrArg (fun m : Measure (ℕ → Bool) => m {⊥}) h
+    rw [fairTape_singleton_null, Measure.smul_apply, Measure.add_apply,
+      Measure.dirac_apply_of_mem (Set.mem_singleton _), smul_eq_mul] at h1
+    exact mul_ne_zero (by simp) (by simp) h1
+
+-- Statement: the tape true only at stage 0 is not ⊥ of `ℕ → Bool`.
+example : (fun k : ℕ => decide (k = 0)) ≠ ⊥ := fun h => by
+  have := congrFun h 0; simp at this
+
+-- Statement: the Cantor group `ℕ → Bool` acts on itself simply transitively (Mathlib's
+-- `AddTorsor (ℕ → Bool) (ℕ → Bool)`): `v -ᵥ w` is pointwise `xor`, and `xorOffset (v -ᵥ w)` carries `w`
+-- to `v`. `Reading:` a torsor at the level of points inside this one carrier, not of bottoms across
+-- charts; it forgets the order, and does not move ⊥ of `ℕ → Bool` in it.
+example (v w : ℕ → Bool) : (∀ n, (v -ᵥ w) n = xor (v n) (w n)) ∧ xorOffset (v -ᵥ w) w = v :=
+  ⟨fun _ => rfl, vsub_vadd v w⟩
 
 end WaitPackFaces
 
@@ -4262,6 +4353,10 @@ open ZeroParadox
 #print axioms xorOffset_measurePreserving_fair
 #print axioms fair_wait_offset
 #print axioms xorOffset_measurePreserving_iff
+#print axioms isAddHaarMeasure_of_forall_xorOffset
+#print axioms fairTape_isAddHaarMeasure
+#print axioms eq_fairTape_of_forall_xorOffset
+#print axioms forall_xorOffset_measurePreserving_iff
 #print axioms pathLast
 #print axioms measurable_pathLast
 #print axioms homK
