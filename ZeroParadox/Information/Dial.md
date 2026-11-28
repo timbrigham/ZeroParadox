@@ -155,16 +155,15 @@ this file holds what was already in the corpus, the prior art, and the fences.
   `xorOffset_measurePreserving_fair` is the translation invariance of that measure, proved here coordinatewise
   from Mathlib's `Measure.infinitePi_map_pi` (the image of an infinite product measure under a coordinatewise
   map is the product of the images). Uniqueness of a Haar probability measure on a locally compact group is
-  Mathlib's `MeasureTheory.Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure`. It applies here: Mathlib makes
-  `Bool` a Boolean ring (`Mathlib/Algebra/Ring/BooleanRing.lean`), whose addition is `xor`, so `ℕ → Bool` is a
-  locally compact topological additive group (`Pi.addCommGroup`, `Pi.isTopologicalAddGroup`) and `xorOffset t`
-  is addition of `t`. § X does not use it, since that instance lies outside `Dial.lean`'s imports, and states
-  the converse within the Bernoulli family, for a single `t`:
-  `xorOffset_measurePreserving_iff`, one coordinate where `t` is `true` sends Bernoulli(`p`) to Bernoulli(`1 - p`).
-  Mathlib has Haar measure on finite products (`MeasureTheory.Measure.pi.isAddHaarMeasure`) and binary products
-  (`MeasureTheory.Measure.prod.instIsAddHaarMeasure`); a statement that the infinite product of uniform measures
-  on `ZMod 2` is Haar was not located as of 2026-11-26, searched: LeanExplore (one phrasing), theoremsearch
-  (one formal phrasing, which returned `Measure.IsInvInvariant` and finite-product invariance instances). Two
+  Mathlib's `MeasureTheory.Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure`, with `ℕ → Bool` a group through
+  Mathlib's Boolean ring on `Bool` (`Mathlib/Algebra/Ring/BooleanRing.lean`, addition `xor`); § X uses it:
+  `fairTape` is a Haar probability measure (`fairTape_isAddHaarMeasure`) and the only probability measure
+  preserved by every `xorOffset t` (`forall_xorOffset_measurePreserving_iff`). `xorOffset_measurePreserving_iff`
+  is the separate one-`t` statement within the Bernoulli family. Mathlib has Haar measure on finite products
+  (`MeasureTheory.Measure.pi.isAddHaarMeasure`) and binary products
+  (`MeasureTheory.Measure.prod.instIsAddHaarMeasure`); a statement that the infinite product of uniform
+  measures on `ZMod 2` is Haar was not located in Mathlib as of 2026-11-26, searched: LeanExplore (one
+  phrasing), theoremsearch (one formal phrasing, which returned `Measure.IsInvInvariant` and finite-product invariance instances). Two
   informal theoremsearch phrasings returned the compact-group Haar theorem (not retrieved, existence only) and
   Sussman, arXiv:2210.02495, Remark at the end of p. 3: the Haar measure on the Cantor group `{−1, +1}^ℕ` makes
   the coordinates independent fair ±1 signs.

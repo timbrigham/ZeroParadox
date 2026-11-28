@@ -477743,7 +477743,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5234,
+        "declarations": 5238,
         "files": 249
       },
       "entries": [
@@ -507558,6 +507558,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "28237930-e99b-4003-b16a-fd7b3555a8fc",
+          "new": {
+            "file": "ZeroParadox/Information/Dial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_fairTape_of_forall_xorOffset",
+            "short": "eq_fairTape_of_forall_xorOffset"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/Dial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_fairTape_of_forall_xorOffset",
+            "short": "eq_fairTape_of_forall_xorOffset",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Dial.lean § X (ruling 129, 2026-11-28): on the Cantor group N -> Bool, a probability measure preserved by every xor translation is a Haar measure and equals fairTape (uniqueness of the Haar probability measure); fairTape is a Haar measure; iff form.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -551927,6 +551964,43 @@
             ]
           },
           "reason": "Land four probes: UltrametricView (isosceles from a centre, doubling on Z_2, homogeneity), PadicBallWave (ball integrals of p-adic characters), DieBranches (branches of the tree_of_square word tree), PadicWavelet (character times ball indicator: mean zero, orthogonality, D^alpha eigenfunction) (2026-11-20).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "63d1a13a-597c-4a31-97c0-ce212596b28a",
+          "new": {
+            "file": "ZeroParadox/Information/Dial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_xorOffset_measurePreserving_iff",
+            "short": "forall_xorOffset_measurePreserving_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/Dial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_xorOffset_measurePreserving_iff",
+            "short": "forall_xorOffset_measurePreserving_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Dial.lean § X (ruling 129, 2026-11-28): on the Cantor group N -> Bool, a probability measure preserved by every xor translation is a Haar measure and equals fairTape (uniqueness of the Haar probability measure); fairTape is a Haar measure; iff form.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -614350,6 +614424,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b65efc85-bbb9-4afd-8205-5e4ea23b6e96",
+          "new": {
+            "file": "ZeroParadox/Information/Dial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fairTape_isAddHaarMeasure",
+            "short": "fairTape_isAddHaarMeasure"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/Dial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fairTape_isAddHaarMeasure",
+            "short": "fairTape_isAddHaarMeasure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Dial.lean § X (ruling 129, 2026-11-28): on the Cantor group N -> Bool, a probability measure preserved by every xor translation is a Haar measure and equals fairTape (uniqueness of the Haar probability measure); fairTape is a Haar measure; iff form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b6697cca-4d52-46ab-b6aa-29ae6d0e93cc",
           "new": {
             "file": "ZeroParadox/Settheory/LawvereBridge.lean",
@@ -646308,6 +646419,43 @@
             ]
           },
           "reason": "Boundary.lean SS I-b: the INFINITE-pole reading of the floor - an explicit infinite descent from bot (axiom-free), bot inaccessible (axiom-free, hand proof), and the DCC-route re-derivation (carries choice, kept for the citation). Adopts Mathlib's descending-chain characterization.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e022af67-a615-4ebc-8c44-7fc8a3ce2ffd",
+          "new": {
+            "file": "ZeroParadox/Information/Dial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isAddHaarMeasure_of_forall_xorOffset",
+            "short": "isAddHaarMeasure_of_forall_xorOffset"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/Dial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isAddHaarMeasure_of_forall_xorOffset",
+            "short": "isAddHaarMeasure_of_forall_xorOffset",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Dial.lean § X (ruling 129, 2026-11-28): on the Cantor group N -> Bool, a probability measure preserved by every xor translation is a Haar measure and equals fairTape (uniqueness of the Haar probability measure); fairTape is a Haar measure; iff form.",
           "verify": {
             "axioms": null,
             "sorry_free": null

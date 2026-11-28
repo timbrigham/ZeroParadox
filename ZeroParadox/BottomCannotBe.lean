@@ -990,6 +990,17 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 #check @ZeroParadox.xorOffset_bot
 -- Statement: for `p ≤ 1`, `xorOffset t` preserves `trials p hp` iff `t` is ⊥ of `ℕ → Bool` or `p = 1/2`.
 #check @ZeroParadox.xorOffset_measurePreserving_iff
+-- Statement: a probability measure on `ℕ → Bool` preserved by every translation `xorOffset t` is a Haar
+-- measure of the Cantor group; one way.
+#check @ZeroParadox.isAddHaarMeasure_of_forall_xorOffset
+-- Statement: `fairTape` is a Haar measure of the Cantor group `ℕ → Bool`.
+#check @ZeroParadox.fairTape_isAddHaarMeasure
+-- Statement: a probability measure on `ℕ → Bool` preserved by every translation `xorOffset t` is
+-- `fairTape`; one way.
+#check @ZeroParadox.eq_fairTape_of_forall_xorOffset
+-- Statement: a probability measure on `ℕ → Bool` is preserved by every translation `xorOffset t` iff it
+-- is `fairTape`; both directions. ⊥ of `ℕ → Bool` stays the least tape in the pointwise order (`bot_le`).
+#check @ZeroParadox.forall_xorOffset_measurePreserving_iff
 -- Statement: on a state space whose single points are measurable (`MeasurableSingletonClass`), under
 -- the law of the Markov chain with a supplied Markov kernel `K` started at `x₀`, almost every run
 -- leaves `x₀` iff `K x₀` gives positive mass to leaving; the `ZPSemilattice` case
