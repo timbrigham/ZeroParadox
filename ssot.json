@@ -460175,6 +460175,39 @@
           "signature": "¬ Monotone (xorOffset t) for t ≠ ⊥ of ℕ → Bool"
         },
         {
+          "decl": "ZeroParadox.forall_xorOffset_measurePreserving_iff",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "821088c5c4ef3356eb5c6f599399e2277d98c302693f1337604383aadef966ab",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-28: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "0c0877b71e8681ca47f240e1faab42e20db5ef7fa42cf4fe958eaa0fef54e4c1",
+              "reason": "ordinary (not_stated): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's note, DIFF 1: the index gloss's last clause, that ⊥ of `ℕ → Bool` stays the least tape in the pointwise order (`bot_le`), is Mathlib's `bot_le`, not a conjunct of the declaration, whose type mentions no order; under Statement: it reads as part of the theorem. Same clause at ZeroParadox/Order/SnapCannotBe.lean L176. Dial.lean already carries it under Reading:. Ordinary; wording; carried to Tim's Lean-wording queue.",
+              "utc": "2026-11-28T19:28:48+00:00"
+            }
+          ],
+          "git_blob_id": "66b27dd84f8a517af5c2feb291873e8033f2339a",
+          "id": "rc-f162ca54-three-2026-11-28#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1: the index gloss's last clause, that ⊥ of `ℕ → Bool` stays the least tape in the pointwise order (`bot_le`), is Mathlib's `bot_le`, not a conjunct of the declaration, whose type mentions no order; under Statement: it reads as part of the theorem. Same clause at ZeroParadox/Order/SnapCannotBe.lean L176. Dial.lean already carries it under Reading:. Ordinary; wording; carried to Tim's Lean-wording queue.",
+          "line": 1003,
+          "line_sha256": "821088c5c4ef3356eb5c6f599399e2277d98c302693f1337604383aadef966ab",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "#check @ZeroParadox.forall_xorOffset_measurePreserving_iff",
+          "registry_id": "63d1a13a-597c-4a31-97c0-ce212596b28a",
+          "registry_id_reason": null,
+          "run_id": "rc-f162ca54-three-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\rc_r129"
+        },
+        {
           "decl": "ZeroParadox.bend_inv_angle",
           "diff_kind": "wrong_object",
           "dispositions": [
@@ -477067,6 +477100,38 @@
           "run_id": "rc-bc3ebf3e-two-2026-11-28",
           "skipped": [],
           "started_utc": "2026-11-28T17:59:37+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "63687fb44d9e00771839689d7601a72a8eb3125d",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "e0dcf097ca245cad8f476762453c17015631eba8",
+              "path": "ZeroParadox/Information/Dial.lean"
+            },
+            {
+              "git_blob_id": "66b27dd84f8a517af5c2feb291873e8033f2339a",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "0a5bd717081ea00ff8575bfc3adeab90ba1dbbcd",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-11-28T19:27:51+00:00",
+          "line_sha256": "c1c033db429b96e5132142f78353ec32d71ae7a6dc2c7cc2f6b5c534363e535b",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "58c19952e7be00e110000a2bfcb6c18cc2dc0af5",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/58c19952e7be00e110000a2bfcb6c18cc2dc0af5.md"
+          },
+          "run_id": "rc-f162ca54-three-2026-11-28",
+          "skipped": [],
+          "started_utc": "2026-11-28T19:24:31+00:00"
         }
       ],
       "schema_version": "1"
