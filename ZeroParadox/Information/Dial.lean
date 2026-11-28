@@ -2297,7 +2297,8 @@ theorem boolSwap_reversible :
 
 /-- `Statement:` `rot4` is reversible w.r.t. no probability measure, lumps along `parity4` to the swap
 of `Bool`, and the swap is reversible w.r.t. the counting measure on `Bool`, which is not a probability
-measure (with a probability measure: `coarse_graining_trade`); `parity4` is `zoom 1` (`parity4_eq_zoom`).
+measure (with a probability measure: `coarse_graining_trade`); `parity4 x` decides whether
+`zoom 1 x = 1` (`parity4_eq_zoom`).
 `Reading:` coarse-graining erases an arrow. -/
 theorem a4_direction_erased :
     (∀ π : Measure (Fin 4), IsProbabilityMeasure π →
