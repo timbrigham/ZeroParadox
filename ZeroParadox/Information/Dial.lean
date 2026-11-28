@@ -634,7 +634,7 @@ theorem n2Pow_strictAnti : StrictAnti n2Pow := by
       exact pow_lt_pow_right_of_lt_one₀ (by norm_num) (by norm_num) (by exact_mod_cast hab)
 
 /-- `Statement:` `ℕ∞ᵒᵈ ≃o N2`, sending `toDual n` to `2⁻¹ ^ n` and `toDual ⊤` (⊤ of `ℕ∞`) to 0 of
-`ℝ≥0` (`e2_toDual_coe`, `e2_toDual_top`). Mathlib's `IsDiscreteValuationRing.idealOrderIsoENat : Ideal R ≃o ℕ∞ᵒᵈ` ends where `e2` starts; composed they give `Ideal ℤ_[2] ≃o N2` (ideal `(2 ^ n)` for norm `2⁻¹ ^ n`);
+`ℝ≥0` (`e2_toDual_coe`, `e2_toDual_top`). Mathlib's `IsDiscreteValuationRing.idealOrderIsoENat : Ideal R ≃o ℕ∞ᵒᵈ` ends where `e2` starts, so they compose to `Ideal ℤ_[2] ≃o N2` (the `example`s after `e2_toDual_coe`);
 the value-group form: `Valuation.IsRankOneDiscrete.valueGroup₀_equiv_withZeroMulInt`. The valuation
 side, values in `ℕ ∪ {∞}` with `v(0) = ∞` and the nonzero ideals the chain `(p ^ m)`: A. V. Sutherland,
 MIT 18.782 Lecture 4 (Fall 2013), Def. 4.10 and Thm. 4.16, pp. 3-4; Stacks Project tags 00IE, 00IH. -/
@@ -653,6 +653,33 @@ theorem e2_toDual_top : e2 (toDual (⊤ : ℕ∞)) = ⊥ :=
 theorem e2_toDual_coe (n : ℕ) :
     e2 (toDual (n : ℕ∞)) = ⟨(2⁻¹ : NNReal) ^ n, Or.inr ⟨n, rfl⟩⟩ :=
   Subtype.ext (show n2Pow (n : ℕ∞) = _ from n2Pow_coe n)
+
+-- Statement: Mathlib's `IsDiscreteValuationRing.idealOrderIsoENat` composed with `e2` is an order
+-- isomorphism from the ideals of ℤ_[2] onto `N2`.
+noncomputable example : Ideal ℤ_[2] ≃o N2 :=
+  (IsDiscreteValuationRing.idealOrderIsoENat ℤ_[2]).trans e2
+
+-- Statement: the composite sends the ideal `(2 ^ n)` to the point of `N2` whose value is `2⁻¹ ^ n`.
+example (n : ℕ) :
+    ((IsDiscreteValuationRing.idealOrderIsoENat ℤ_[2]).trans e2 (Ideal.span {(2 : ℤ_[2]) ^ n}) :
+      NNReal) = (2⁻¹ : NNReal) ^ n := by
+  have h := IsDiscreteValuationRing.idealOrderIsoENat_symm_apply_coe_of_irreducible n
+    (PadicInt.irreducible_p (p := 2))
+  rw [Nat.cast_ofNat] at h
+  rw [OrderIso.trans_apply, ← h, OrderIso.apply_symm_apply]
+  exact congrArg Subtype.val (e2_toDual_coe n)
+
+-- Statement: the composite sends ⊥ of `Ideal ℤ_[2]`, the zero ideal, to ⊥ of `N2`, 0 of `ℝ≥0`.
+example : (IsDiscreteValuationRing.idealOrderIsoENat ℤ_[2]).trans e2 ⊥ = ⊥ :=
+  OrderIso.map_bot _
+
+-- Statement: CONTROL, the norm direction: ⊤ of `Ideal ℤ_[2]`, the ideal `(2 ^ 0)`, goes to `1 = 2⁻¹ ^ 0`.
+example : ((IsDiscreteValuationRing.idealOrderIsoENat ℤ_[2]).trans e2 ⊤ : NNReal) = 1 := by
+  have h := IsDiscreteValuationRing.idealOrderIsoENat_symm_apply_coe_of_irreducible 0
+    (PadicInt.irreducible_p (p := 2))
+  rw [pow_zero, Ideal.span_singleton_one] at h
+  rw [OrderIso.trans_apply, ← h, OrderIso.apply_symm_apply]
+  exact (congrArg Subtype.val (e2_toDual_coe 0)).trans (pow_zero _)
 
 /-- `Statement:` the norm of a nonzero `x : ℤ_[2]` is `2⁻¹ ^ x.valuation`; from Mathlib
 `PadicInt.norm_eq_zpow_neg_valuation`. -/
