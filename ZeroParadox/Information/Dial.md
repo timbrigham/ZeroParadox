@@ -154,19 +154,31 @@ this file holds what was already in the corpus, the prior art, and the fences.
   `xorOffset t` is translation by `t`; the fair-coin product measure is its normalized Haar measure, and
   `xorOffset_measurePreserving_fair` is the translation invariance of that measure, proved here coordinatewise
   from Mathlib's `Measure.infinitePi_map_pi` (the image of an infinite product measure under a coordinatewise
-  map is the product of the images). Uniqueness of a Haar probability measure on a locally compact group is
-  Mathlib's `MeasureTheory.Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure`, with `ℕ → Bool` a group through
-  Mathlib's Boolean ring on `Bool` (`Mathlib/Algebra/Ring/BooleanRing.lean`, addition `xor`); § X uses it:
-  `fairTape` is a Haar probability measure (`fairTape_isAddHaarMeasure`) and the only probability measure
-  preserved by every `xorOffset t` (`forall_xorOffset_measurePreserving_iff`). `xorOffset_measurePreserving_iff`
-  is the separate one-`t` statement within the Bernoulli family. Mathlib has Haar measure on finite products
-  (`MeasureTheory.Measure.pi.isAddHaarMeasure`) and binary products
-  (`MeasureTheory.Measure.prod.instIsAddHaarMeasure`); a statement that the infinite product of uniform
-  measures on `ZMod 2` is Haar was not located in Mathlib as of 2026-11-26, searched: LeanExplore (one
-  phrasing), theoremsearch (one formal phrasing, which returned `Measure.IsInvInvariant` and finite-product invariance instances). Two
-  informal theoremsearch phrasings returned the compact-group Haar theorem (not retrieved, existence only) and
-  Sussman, arXiv:2210.02495, Remark at the end of p. 3: the Haar measure on the Cantor group `{−1, +1}^ℕ` makes
-  the coordinates independent fair ±1 signs.
+  map is the product of the images). Mathlib makes `Bool` a Boolean ring
+  (`Mathlib/Algebra/Ring/BooleanRing.lean`), whose addition is `xor`, so `ℕ → Bool` is a compact, hence
+  locally compact, topological additive group (`Pi.addCommGroup`, `Pi.isTopologicalAddGroup`) and `xorOffset t`
+  is addition of `t` (the `rfl` `example` before `isAddHaarMeasure_of_forall_xorOffset`). § X takes one
+  Mathlib lemma per half. `fairTape` is a Haar measure (`fairTape_isAddHaarMeasure`) through
+  `isAddHaarMeasure_of_forall_xorOffset`, which applies Mathlib's
+  `MeasureTheory.Measure.isAddHaarMeasure_of_isCompact_nonempty_interior` with the whole space as the compact
+  set: a left-invariant measure, nonzero and finite on a compact set with nonempty interior, is Haar.
+  `fairTape` is the only probability measure preserved by every `xorOffset t`
+  (`forall_xorOffset_measurePreserving_iff`) through `eq_fairTape_of_forall_xorOffset`, which applies Mathlib's
+  `MeasureTheory.Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure`, uniqueness of a Haar probability measure
+  on a locally compact group. `xorOffset_measurePreserving_iff` is the separate one-`t` statement within the
+  Bernoulli family. Mathlib has Haar measure on finite products (`MeasureTheory.Measure.pi.isAddHaarMeasure`)
+  and binary products (`MeasureTheory.Measure.prod.instIsAddHaarMeasure`); a statement that the infinite
+  product of uniform measures on `ZMod 2` is Haar was not located in Mathlib as of 2026-11-26, searched:
+  LeanExplore (one phrasing), theoremsearch (one formal phrasing, which returned `Measure.IsInvInvariant` and
+  finite-product invariance instances). Two informal theoremsearch phrasings returned the compact-group Haar
+  theorem (not retrieved, existence only) and Sussman, arXiv:2210.02495, Remark at the end of p. 3: the Haar
+  measure on the Cantor group `{−1, +1}^ℕ` makes the coordinates independent fair ±1 signs.
+- Closest Lean prior art, outside Mathlib (GitHub code search, 2026-11-28): TauCeti, `TauCetiProject/TauCeti` at
+  commit `fd1a388b`, `TauCeti/MeasureTheory/Measure/Haar/InfinitePi.lean` lines 92-97,
+  `MeasureTheory.Measure.infinitePi.isAddHaarMeasure`, as stated in that file at that commit (source read, type
+  not elaborated here): an infinite product of probability additive Haar measures is additive Haar.
+  `fairTape_isAddHaarMeasure` is an instance of that general statement. The route here differs: translation
+  invariance of the product (`xorOffset_measurePreserving_fair`), then Haar from invariance.
 
 ## Prior art for § XI (searched 2026-11-26)
 
@@ -391,6 +403,9 @@ this file holds what was already in the corpus, the prior art, and the fences.
   unique: ⊥ of `ℕ → Bool` is the least tape (`bot_le`), and `xorOffset t` for `t` not ⊥ of `ℕ → Bool` is not an
   order automorphism; it is not even monotone (the `example` after `xorOffset_bot`). For a tape `t` other than
   ⊥ of `ℕ → Bool`, only `p = 1/2` makes `xorOffset t` measure preserving (`xorOffset_measurePreserving_iff`).
+  Under the fair coin every translation leaves the law unchanged (`forall_xorOffset_measurePreserving_iff`),
+  while ⊥ of `ℕ → Bool` stays the least tape in the pointwise order (`bot_le`); both facts stand, the first in
+  the measure structure, the second in the order structure.
   "Needed to exist" in Tim's "The local existance of the zero tape is needed as a hypothetical in order for the
   other options to exist" (Tim, 2026-11-26) is stronger than what is proved, which is that ⊥ of `ℕ → Bool` is the reference the
   wait is computed from: the cylinders of ⊥ of `ℕ → Bool` a tape lies in number wait + 1

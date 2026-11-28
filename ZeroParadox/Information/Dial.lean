@@ -1370,11 +1370,11 @@ theorem eq_fairTape_of_forall_xorOffset (μ : Measure (ℕ → Bool)) [IsProbabi
   have := fairTape_isAddHaarMeasure
   exact Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure μ fairTape
 
-/-- `Statement:` a probability measure on `ℕ → Bool` is preserved by every translation `xorOffset t`
-iff it is `fairTape`; both directions (`eq_fairTape_of_forall_xorOffset`,
-`xorOffset_measurePreserving_fair`). `Reading:` in the measure chart the fair coin is the one law that
-singles out no tape; in the order chart ⊥ of `ℕ → Bool` stays the unique least tape (`bot_le`), and the
-theorem uses no order. -/
+/-- `Statement:` a probability measure on `ℕ → Bool` is preserved by every translation `xorOffset t` iff it
+is `fairTape`; both directions (`eq_fairTape_of_forall_xorOffset`, `xorOffset_measurePreserving_fair`).
+`Reading:` in the measure chart the fair coin is the one law every translation leaves unchanged; in the group
+chart ⊥ of `ℕ → Bool` is the zero (`(0 : ℕ → Bool) = ⊥`, `rfl` above); in the order chart it stays the least
+tape (`bot_le`), unique by antisymmetry (`le_antisymm`), and the theorem uses no order. -/
 theorem forall_xorOffset_measurePreserving_iff (μ : Measure (ℕ → Bool)) [IsProbabilityMeasure μ] :
     (∀ t, MeasurePreserving (xorOffset t) μ μ) ↔ μ = fairTape :=
   ⟨eq_fairTape_of_forall_xorOffset μ, fun h t => h ▸ xorOffset_measurePreserving_fair t⟩
@@ -1429,7 +1429,8 @@ example : (fun k : ℕ => decide (k = 0)) ≠ ⊥ := fun h => by
 -- Statement: the Cantor group `ℕ → Bool` acts on itself simply transitively (Mathlib's
 -- `AddTorsor (ℕ → Bool) (ℕ → Bool)`): `v -ᵥ w` is pointwise `xor`, and `xorOffset (v -ᵥ w)` carries `w`
 -- to `v`. `Reading:` a torsor at the level of points inside this one carrier, not of bottoms across
--- charts; it forgets the order, and does not move ⊥ of `ℕ → Bool` in it.
+-- charts; it forgets the order, in which ⊥ of `ℕ → Bool` stays least (`bot_le`), and the action sends
+-- it to every tape (`xorOffset_bot`).
 example (v w : ℕ → Bool) : (∀ n, (v -ᵥ w) n = xor (v n) (w n)) ∧ xorOffset (v -ᵥ w) w = v :=
   ⟨fun _ => rfl, vsub_vadd v w⟩
 
