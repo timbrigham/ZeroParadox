@@ -40,8 +40,11 @@ lands on, not five sections away.
 **Two corollaries worth their own line.** (1) **Generality is why the results are weak, and also why they
 are free** — a theorem over `σ → Option σ` is elementary *because* it covers everything, and covering
 everything is the payoff; state both halves. (2) **Adjacency is not identity.** "Turing machines are
-witnesses" is licensed; "the bottom is a Turing machine" is a cross-carrier identity and the same type
-boundary as everywhere else. The `QuineHost` precedent is the model: "here are the requirements, and AFA
+witnesses" is licensed; "the bottom is a Turing machine" is ill-typed only ACROSS carriers; inside the
+code chart it is false for every single code and occupied by a class of codes up to equal `eval`, for computable `eval`-respecting
+maps (ruling 130;
+the three levels with their theorems: `ZeroParadox/Computability/Occurrence.md` § Consequence 1). Name the
+level before stating the fence. The `QuineHost` precedent is the model: "here are the requirements, and AFA
 is a witness meeting them" states the adjacency, and that adopting AFA is CC-2's commitment (Tim,
 2026-11-03) is stated beside it as a commitment, never as "the bottom is the AFA set".
 
