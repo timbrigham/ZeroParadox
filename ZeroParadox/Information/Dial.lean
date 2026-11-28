@@ -3813,11 +3813,13 @@ theorem symWalk_translate_pair (s : G) (μ : Measure G) (hμ : μ.map (· + s) =
   congr 1
   ext x; simp [and_comm]
 
-/-- `Statement:` `symWalk s` is reversible w.r.t. every measure invariant under `· + s`. At the increment
-law 1/2 on each of `s` and `-s`, Levin, Peres, Wilmer, *Markov Chains and Mixing Times*, 2nd ed., Prop. 2.14,
-p. 29 (a finite group, a symmetric increment law, reversible w.r.t. the uniform distribution; Example 2.10,
-p. 28, is the ±1 walk on `ℤ/nℤ`) is the case of a finite `G` and the uniform law; here `G` need not be finite,
-`μ` need not be a probability measure, and `μ` need be invariant only under shifts by `s`. -/
+/-- `Statement:` `symWalk s` is reversible w.r.t. every measure invariant under `· + s`. Levin, Peres, Wilmer,
+*Markov Chains and Mixing Times*, 2nd ed., Prop. 2.14, p. 29 (a finite group, a symmetric increment law,
+reversible w.r.t. the uniform distribution in its proof; Example 2.10, p. 28, is the ±1 walk on `ℤ/nℤ`) meets
+this theorem at a finite abelian `G`, the uniform law and the increment law 1/2 on each of `s` and `-s`: here
+`G` must be commutative and the law is that two-point one, where LPW allow any finite group and any symmetric
+law, while `G` need not be finite, `μ` need not be a probability measure, and `μ` need be invariant only under
+shifts by `s`. -/
 theorem symWalk_reversible (s : G) (μ : Measure G) (hμ : μ.map (· + s) = μ) :
     (symWalk s).IsReversible μ := by
   intro A B _ _
