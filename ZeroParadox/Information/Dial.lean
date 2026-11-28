@@ -3276,7 +3276,8 @@ theorem n2Gaps_above_finite {r : ℝ} (hr : 0 < r) : {n | ∃ y ∈ n2GapInt n, 
 /-- `Statement:` at every `x : ℚ_[2]`, 0 of `ℚ_[2]` included (both sides ⊤ of `ℕ∞`), `cxQ2 x` is the
     number of gaps of `n2Real` of length at least `‖x‖`; for `x ≠ 0`, the geometric counting function
     of the fractal string of gaps at `1/‖x‖` (see Dial.md § XIII prior art).
-    `Reading:` on a line, discreteness read as span minus material holds (`spanGap_eq_zero_iff_interval`);
+    `Reading:` for a closed, bounded, nonempty set of reals, span minus material is zero exactly when the set is
+    an interval (`spanGap_eq_zero_iff_interval`);
     complexity at 0 of `ℚ_[2]` counts the gaps, and the amount missing is a separate quantity
     (`spanGap_scaled_n2Real`), tied to the count by a logarithm exactly when positive summable gaps form a
     fixed-ratio ladder (`log_law_iff_ladder`; the control `harm_no_log_law`). -/
@@ -3372,7 +3373,7 @@ theorem haar_eq_ediam_ball_Z2 (n : ℕ) :
 /-- `Statement:` the total length of the gaps from index `k` on. -/
 noncomputable def gapRemaining (ℓ : ℕ → ℝ) (k : ℕ) : ℝ := ∑' j, ℓ (j + k)
 
-/-- `Statement:` the number of gaps of length at least `r`; for `r > 0`, the geometric counting function at `1/r` (Dial.md § XIII prior art). -/
+/-- `Statement:` the number of gaps of length at least `r`; for positive `ℓ` and `r > 0`, the geometric counting function at `1/r` (Dial.md § XIII prior art). -/
 noncomputable def gapCount (ℓ : ℕ → ℝ) (r : ℝ) : ℕ∞ := {n : ℕ | r ≤ ℓ n}.encard
 
 /-- `Statement:` the fixed-ratio ladder: gap `n` has length `t · (1/2)^(n+1)` (`n2Real` at `t = 1`). -/
@@ -3512,6 +3513,97 @@ example : (∃ c : ℝ, ∀ k : ℕ, ((gapCount (fun _ => (0 : ℝ)) (gapRemaini
   simp only [gapLadder] at h0
   have : 0 < t * (1 / 2 : ℝ) ^ (0 + 1) := by positivity
   linarith
+
+-- Statement: CONTROL, positivity is load-bearing in `log_law_iff_ladder` with no junk value: the gaps
+-- `1/2, 0, 1/4, 0, 1/8, 0, …` are summable, `gapRemaining k = (1/2)^((k+1)/2) > 0`, and they satisfy the
+-- log law with `c = 0`; they are no ladder with `t > 0`.
+example : (∃ c : ℝ, ∀ k : ℕ,
+      ((gapCount (fun n => if n % 2 = 0 then (1 / 2 : ℝ) ^ (n / 2 + 1) else 0)
+        (gapRemaining (fun n => if n % 2 = 0 then (1 / 2 : ℝ) ^ (n / 2 + 1) else 0) k)).toNat : ℝ)
+      = Real.logb 2 (1 / gapRemaining
+          (fun n => if n % 2 = 0 then (1 / 2 : ℝ) ^ (n / 2 + 1) else 0) k) + c) ∧
+    Summable (fun n : ℕ => if n % 2 = 0 then (1 / 2 : ℝ) ^ (n / 2 + 1) else 0) ∧
+    ¬ ∃ t : ℝ, 0 < t ∧ (fun n : ℕ => if n % 2 = 0 then (1 / 2 : ℝ) ^ (n / 2 + 1) else 0)
+      = gapLadder t := by
+  set ℓ : ℕ → ℝ := fun n => if n % 2 = 0 then (1 / 2 : ℝ) ^ (n / 2 + 1) else 0 with hℓ
+  have hev : ∀ m, ℓ (2 * m) = (1 / 2 : ℝ) ^ (m + 1) := by
+    intro m; simp only [hℓ, show (2 * m) % 2 = 0 by omega, ↓reduceIte]; congr 2; omega
+  have hod : ∀ m, ℓ (2 * m + 1) = 0 := by
+    intro m; simp only [hℓ, show ¬ (2 * m + 1) % 2 = 0 by omega, ↓reduceIte]
+  have hsum0 : HasSum ℓ 1 := by
+    have he : HasSum (fun m => ℓ (2 * m)) 1 := by
+      simp_rw [hev]
+      have := (hasSum_geometric_two).mul_left (1 / 2 : ℝ)
+      convert this using 1
+      · funext m; rw [pow_succ]; ring
+      · ring
+    have ho : HasSum (fun m => ℓ (2 * m + 1)) 0 := by
+      simp_rw [hod]; exact hasSum_zero
+    simpa using he.even_add_odd ho
+  have hs : Summable ℓ := hsum0.summable
+  have hRsucc : ∀ k, gapRemaining ℓ k = ℓ k + gapRemaining ℓ (k + 1) := by
+    intro k
+    simp only [gapRemaining]
+    rw [((summable_nat_add_iff k).2 hs).tsum_eq_zero_add, zero_add]
+    simp only [add_right_comm _ 1 k, add_assoc]
+  have hR0 : gapRemaining ℓ 0 = 1 := by simp only [gapRemaining, add_zero]; exact hsum0.tsum_eq
+  have hRk : ∀ k, gapRemaining ℓ k = (1 / 2 : ℝ) ^ ((k + 1) / 2) := by
+    have hpair : ∀ m, gapRemaining ℓ (2 * m) = (1 / 2 : ℝ) ^ m ∧
+        gapRemaining ℓ (2 * m + 1) = (1 / 2 : ℝ) ^ (m + 1) := by
+      intro m
+      induction m with
+      | zero =>
+        refine ⟨by simpa using hR0, ?_⟩
+        have := hRsucc 0
+        rw [hR0] at this
+        have h0 := hev 0
+        simp only [mul_zero] at h0
+        rw [h0] at this
+        simp only [zero_add] at this ⊢
+        linarith
+      | succ m ih =>
+        have hA : gapRemaining ℓ (2 * (m + 1)) = (1 / 2 : ℝ) ^ (m + 1) := by
+          have := hRsucc (2 * m + 1)
+          rw [hod, zero_add, ih.2] at this
+          rw [show 2 * (m + 1) = 2 * m + 1 + 1 by ring]; linarith
+        refine ⟨hA, ?_⟩
+        have := hRsucc (2 * (m + 1))
+        rw [hA, hev] at this
+        have e : (1 / 2 : ℝ) ^ (m + 1 + 1) = (1 / 2) ^ (m + 1) * (1 / 2) := pow_succ _ _
+        linarith
+    intro k
+    obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' k
+    · rw [(hpair m).1]; congr 1; omega
+    · rw [(hpair m).2]; congr 1; omega
+  have hcount : ∀ k, gapCount ℓ (gapRemaining ℓ k) = ((k + 1) / 2 : ℕ) := by
+    intro k
+    rw [hRk]
+    unfold gapCount
+    have hset : {n : ℕ | (1 / 2 : ℝ) ^ ((k + 1) / 2) ≤ ℓ n}
+        = (fun j => 2 * j) '' ((Finset.range ((k + 1) / 2) : Finset ℕ) : Set ℕ) := by
+      ext n
+      simp only [mem_ofPred_eq, mem_image, Finset.coe_range, mem_Iio]
+      obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' n
+      · rw [hev, pow_le_pow_iff_right_of_lt_one₀ (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)]
+        constructor
+        · intro h; exact ⟨m, by omega, rfl⟩
+        · rintro ⟨j, hj, hjm⟩; omega
+      · rw [hod]
+        constructor
+        · intro h; exact absurd h (not_le.2 (by positivity))
+        · rintro ⟨j, _, hj⟩; omega
+    rw [hset, Function.Injective.encard_image (f := fun j : ℕ => 2 * j) (by intro a b h; simpa using h),
+      encard_coe_eq_coe_finsetCard, Finset.card_range]
+  refine ⟨⟨0, fun k => ?_⟩, hs, ?_⟩
+  · rw [hcount, hRk, ENat.toNat_natCast, one_div_pow, one_div_one_div, add_zero]
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num)]
+    simp
+  · rintro ⟨t, ht, h⟩
+    have h1 := congrFun h 1
+    simp only [gapLadder] at h1
+    rw [show ℓ 1 = 0 from hod 0] at h1
+    have : 0 < t * (1 / 2 : ℝ) ^ (1 + 1) := by positivity
+    linarith
 
 /-- `Statement:` for `t > 0`, the count against a threshold scaled by `t` is unchanged. -/
 theorem gapCount_ladder_scale {t : ℝ} (ht : 0 < t) (r : ℝ) :

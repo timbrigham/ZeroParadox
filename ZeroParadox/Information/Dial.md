@@ -116,7 +116,7 @@ this file holds what was already in the corpus, the prior art, and the fences.
   by danlyng/Econlib at commit d7bd947, `CountDist.geometric_expect`, for `0 < p ≤ 1`; both read at those
   commits, types not elaborated. Our `lintegral_wait` gives ⊤ of `ℝ≥0∞` at `p = 0`, and that is the mean
   itself: at `p = 0` almost every tape never fires (`never_fires_ae_zero`), so almost every tape is ⊥ of `ℕ → Bool`
-  (`tape_never_fires_iff`; the `p = 0` facts together: `wait_chart_top`), whose wait is ⊤ of `ℕ∞` (`wait_bot`), and the wait is infinite almost surely. The convention `0⁻¹ = ⊤`
+  (`tape_never_fires_iff`), whose wait is ⊤ of `ℕ∞` (`wait_bot`; the `p = 0` facts together: `wait_chart_top`), and the wait is infinite almost surely. The convention `0⁻¹ = ⊤`
   in `ℝ≥0∞` makes the closed form `p⁻¹ - 1` agree. TauCeti gives 0 there and Econlib excludes `p = 0`.
 - § VIII. `unpack_measurePreserving` reindexes an infinite product measure, from Mathlib's
   `Measure.infinitePi_map_piCongrLeft` and `Measure.infinitePi_map_curry`. A published measure-level pairing
@@ -319,8 +319,8 @@ this file holds what was already in the corpus, the prior art, and the fences.
   nonzero ideal of ℤ_p is `(p^m)`); Stacks Project tags 00IE (discrete valuation ring) and 00IH (ideals of a
   valuation ring correspond to ideals of its value group). These give the valuation and ideal side; no
   retrieved text states the norm image itself.
-- `boolN2_bot_cover_and_limit` takes its order conjuncts from `boolNInfL_bot_cover_and_limit` along
-  `boolN2Iso`; its limit conjunct is proved directly, in the subspace topology of `N2` in `ℝ≥0`.
+- `boolN2_bot_cover_and_limit` builds its first-step conjunct from `boolNInfL_bot_covBy_true` and takes its
+  other order conjuncts from `boolNInfL_bot_cover_and_limit`, along `boolN2Iso`; its limit conjunct is proved directly, in the subspace topology of `N2` in `ℝ≥0`.
 
 ## Prior art for § XIII, the gap count (searched 2026-11-27)
 
@@ -333,20 +333,21 @@ this file holds what was already in the corpus, the prior art, and the fences.
   ordinary fractal string with infinitely many components and `vol1(Ω) = sup Ω - inf Ω`,
   `D_L = dim_M(∂Ω)`.
 - Read through these, the gaps `n2GapInt n` of `n2Real` form an ordinary fractal string with lengths
-  `(1/2)^(n+1)` (`volume_n2GapInt`) summing to the span (`tsum_volume_n2GapInt`, `spanGap_n2Real`), which is
-  Thm. 3.4's hypothesis; `Σ ((1/2)^(n+1))^s` converges exactly for `s > 0`, so `D_L = 0`. The corpus
+  `(1/2)^(n+1)` (`volume_n2GapInt`) summing to the span (`tsum_volume_n2GapInt`, `spanGap_n2Real`), and the span
+  is 1 = sup − inf (our arithmetic), which is Thm. 3.4's hypothesis; `Σ ((1/2)^(n+1))^s` converges exactly for `s > 0`, so `D_L = 0`. The corpus
   proves the Hausdorff dimension (`dimH_n2Real`), not the Minkowski one. For a fractal string `ℓ` and
-  `r > 0`, `gapCount ℓ r` is `N_L(1/r)`.
+  `r > 0`, `gapCount ℓ r` is `N_L(1/r)`. LLvF 1603.09409, eq. (5.3), p. 18, defines the same count for any
+  positive sequence with convergent sum, the class `log_law_iff_ladder` takes.
 - The 2-adic side: Lapidus, Lũ' Hùng, van Frankenhuijsen, "Minkowski dimension and explicit tube formulas
-  for p-adic fractal strings", arXiv:1603.09409 (v4, 2018). § 2.3, pp. 7-8: the p-adic Euler string
+  for p-adic fractal strings", arXiv:1603.09409 (v4, 2018); Fractal and Fractional 2(4) (2018), art. 26, DOI 10.3390/fractalfract2040026. § 2.3, pp. 7-8: the p-adic Euler string
   `E_p = ⋃_{n≥0} (a_n + p^n ℤ_p)`, with geometric zeta function `Σ p^(-ns) = 1/(1 - p^(-s))` and `D = 0`.
   Remark 2.7, p. 8 (the punctured unit ball): "The unit ball minus the origin is not a ball itself, but
   instead the infinite union" `ℤ_p \ {0} = ⋃_{n≥0} ⋃_{k=1}^{p-1} (k p^n + p^(n+1) ℤ_p)`, and "This union is
   isomorphic to the Euler string". At `p = 2` the pieces are `2^n + 2^(n+1) ℤ_2`, each of Haar measure
   `2^(-(n+1))` (our arithmetic, not stated there): the lengths of `n2GapInt`.
 - What is ours: the exact identity `cxQ2_eq_gap_count` (`cxQ2_eq_gapCount`): for `x ≠ 0` in `ℚ_[2]`,
-  `cxQ2 x = N_L(1/‖x‖)` for the string of lengths `(1/2)^(n+1)`, and at 0 of `ℚ_[2]` both sides are ⊤ of
-  `ℕ∞` (the count at threshold 0, outside Def. 3.8's `x > 0`); the log law on the scaled ladder
+  `cxQ2 x = N_L(1/‖x‖)` for the string of lengths `(1/2)^(n+1)`, and at 0 of `ℚ_[2]`, `cxQ2 0` and the
+  count at threshold 0 are both ⊤ of `ℕ∞` (outside Def. 3.8's `x > 0`); the log law on the scaled ladder
   (`ladder_count_eq_log`), its converse for positive summable gaps (`log_law_iff_ladder`, with controls for
   each hypothesis), the control `harm_no_log_law`; and the Lean. The fractal-string framework is not ours.
 
