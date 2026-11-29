@@ -20,7 +20,8 @@ the file adds beside them.
     are § I's `algebraOpToCoalgebra` and `coalgebraToAlgebraOp`.
   - `src/Categories/Category/Construction/F-Coalgebras.agda`: `coIsTerminal⇒Initial : IsTerminal
     (F-Coalgebras F) T → IsInitial (F-Algebras (Functor.op F)) (F-Coalgebra⇒coF-Algebra T)`, which is
-    § I's `isInitialOp`; module `CoLambek` derives `colambek : A ≅ F₀ A` for a terminal coalgebra from
+    § I's `isInitialOp`. It is declared `private` there, so it is not part of the library's exported
+    interface. Module `CoLambek` derives `colambek : A ≅ F₀ A` for a terminal coalgebra from
     `Lambek` through it.
   - The other direction, `isTerminalOp` (an initial algebra as a terminal `F.op`-coalgebra), was not
     located there as of 2026-11-28, searched as follows: GitHub code search

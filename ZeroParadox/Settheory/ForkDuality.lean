@@ -95,8 +95,9 @@ variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 `F.op`-coalgebra `op I.a` is the `F` comparison `I.a ⟶ T.V` read as a morphism of `Cᵒᵖ`.
 `Reading:` INVARIANT: the opposite category and the order dual swap the fork's ends and keep its
 comparison arrow. What is proved to survive them: non-collapse (`forkCollapsesCF_op_iff`,
-`collapse_dual_iff`) and, for the identity's fork, the cover `⊥ ⋖ ⊤` (the `example` after
-`bot_covBy_top_two`). Not every carrier survives: see the `ℕᵒᵈ` control at the end of § III. -/
+`collapse_dual_iff`) and, for the identity's fork, the cover `⊥ ⋖ ⊤` (the `example` in § III
+stating `(⊥ : βᵒᵈ) ⋖ ⊤ ↔ (⊥ : β) ⋖ ⊤`, by `toDual_covBy_toDual_iff`). Not every carrier survives:
+see the `ℕᵒᵈ` control at the end of § III. -/
 theorem forkComparisonCF_op {I : Algebra F} (hI : IsInitialAlgebra I) {T : Coalgebra F}
     (hT : IsTerminalCoalgebra T) :
     forkComparisonCF (isInitialOp hT) (isTerminalOp hI) = (forkComparisonCF hI hT).op := by

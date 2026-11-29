@@ -501,8 +501,7 @@ theorem smooth_monos_factorizing {J : Type u} [SmallCategory J] [IsFiltered J] [
 Prior art: Adámek, Milius, Moss, arXiv:1910.09401v2, Cor 4.13 p. 18 (credited there to Taylor,
 *Practical Foundations of Mathematics*, Rem. 6.3.4): for a set functor preserving intersections a
 coalgebra is well-founded iff its canonical graph is; Ex 4.14(5) p. 18 names the canonical graph of a
-polynomial-functor coalgebra (an edge to each entry of the tuple `α(a)`), for a finitary signature;
-Lean's `PFunctor` has any arity. Here the relation side is Lean's `WellFounded` (accessibility), not
+polynomial-functor coalgebra (an edge to each entry of the tuple `α(a)`). Here the relation side is Lean's `WellFounded` (accessibility), not
 "no infinite path" (their Ex 4.5(1)). Prior Lean (MeTTapedia, uniform QPFs), of which this section is
 the polynomial-functor case: `ZeroParadox/Category/WellFoundedCoalgebra.md`. -/
 
@@ -571,10 +570,10 @@ Prior art: Adámek, Milius, Moss, arXiv:1910.09401v2 — Def 3.2 p. 11 (recursiv
 obeying the recursion scheme"), Def 3.5 p. 12 (parametrically recursive; parametric ⇒ plain, p. 12),
 Thm 7.2 p. 27 (the General Recursion Theorem, a PARAMETRIC statement, credited to Taylor), Thm 8.6 p. 34
 (Taylor: recursive ⇒ well-founded, via a subobject classifier), Cor 8.2 pp. 32-33 and Cor 8.7 p. 34
-(the equivalences); Ex 2.3(1) p. 5: every polynomial functor preserves inverse images. The polynomial
-case of the General Recursion Theorem is Jeannin, Kozen, Silva 2017 (cited via AMM p. 2); it and Ex 2.3(1)
-cover a FINITARY signature, `PFunctor` any arity, and no proof here uses them. Prior Lean (MeTTapedia's
-uniform-QPF forward direction) and this section's delta: `ZeroParadox/Category/WellFoundedCoalgebra.md`. -/
+(the equivalences); Ex 2.3(1) p. 5: every polynomial functor preserves inverse images.
+Both directions and the parametric form, for polynomial functors of any arity:
+Jeannin, Kozen, Silva, MSCS, doi:10.1017/S0960129515000481, Thm 3.3 (no infinite path; dependent
+choice). Here: `PFunctor`, AMM's next-time well-foundedness, choice-free. Delta: the `.md`. -/
 
 /-- **Recursive coalgebra (AMM Def 3.2).** Every algebra `e` admits exactly one coalgebra-to-algebra
 map `h`, i.e. `h x = e (P.map h (α x))`. -/

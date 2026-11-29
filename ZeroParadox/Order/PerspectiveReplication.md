@@ -6,8 +6,7 @@ carriers.
 
 ## The two predicates and how they relate
 
-- `AccessShrinks α`: each point other than ⊥ of `α` has an up-set `Set.Ici p` of cardinality below `#α`.
-- `NoPositionReplicates α`: no such up-set admits an order embedding `α ↪o Set.Ici p`.
+- The predicates `AccessShrinks` and `NoPositionReplicates` are defined in § I of the Lean file.
 - One way only: `noPositionReplicates_of_accessShrinks`. The converse fails: `MOmegaStem`
   (`mOmegaStem_noPositionReplicates`, `mOmegaStem_not_accessShrinks`; the last `example` of § V).
 - Finite carriers satisfy both (`accessShrinks_of_finite`, `noPositionReplicates_of_finite`).
@@ -17,22 +16,25 @@ carriers.
 - `AccessShrinks` is not determined by cardinality: ℕ and `MOmega` are both countably infinite, and
   only `MOmega` satisfies it (the `example` in § V of the Lean file).
 
-Reading: CARRIER. DA-3-C1 ("no position within an instantiation replicates the outside view") has two charts.
-Read as SET INCLUSION, the up-set of a point other than `ZPSemilattice.bot` is a proper subset of the
-up-set of `ZPSemilattice.bot` (`t_snap_accessible_proper_subset`, `ZeroParadox/Order/Snap.lean`), in
-every ZP semilattice, ℕ under `max` with 0 included (the `example` in § V of the Lean file). Read as either predicate here
-(`AccessShrinks`, `NoPositionReplicates`), the universal over carriers is false on ℕ and on
-`Ordinal`, so it is a property an order has or lacks and belongs in an explicit hypothesis on any
-theorem that uses it.
+Statement: CARRIER. DA-3-C1 ("no position within an instantiation replicates the outside view") has
+two readings, and which one holds depends on the carrier.
+
+- Set inclusion holds in every ZP semilattice: `t_snap_accessible_proper_subset`
+  (`ZeroParadox/Order/Snap.lean`). This includes ℕ under `max`, where ⊥ of ℕ is 0 (the `example` in
+  § V of the Lean file).
+- Either predicate fails on some carrier: `not_noPositionReplicates_nat`, `not_accessShrinks_nat`,
+  `not_noPositionReplicates_ordinal`, `not_accessShrinks_ordinal`. So a theorem that uses either
+  predicate takes it as an explicit hypothesis.
 
 ## Carriers
 
-- `MOmega`: `bot`, one atom per natural number, `top`: the length-2 lattice of the `M_n` shape
-  (`bot`, `n` pairwise incomparable atoms, `top`) with ℕ-many atoms. Its ZP-A semilattice is `mOmegaZPS`, and
-  ZP-A's induced order is its own order (`mOmega_zps_eq`).
+- `MOmega`: `bot`, one atom per natural number, `top`. The Lean builds a join-semilattice
+  (`SemilatticeSup` with `OrderBot`) in which `top` is the greatest element and the longest chain has
+  length 2. This is the `M_n` shape (`bot`, `n` pairwise incomparable atoms, `top`) with ℕ-many atoms.
+  Its ZP-A semilattice is `mOmegaZPS`, and ZP-A's induced order is its own order (`mOmega_zps_eq`).
 - `MOmegaStem`: `MOmega` with a point `stem` inserted between `bot` and the atoms. Its ZP-A semilattice
-  is `mOmegaStemZPS` (`mOmegaStem_zps_eq`). The up-set of `stem` is countably infinite, and the up-set of no
-  point other than `bot` holds a strict chain of four points, which the carrier does.
+  is `mOmegaStemZPS` (`mOmegaStem_zps_eq`). It fails `AccessShrinks` (`mOmegaStem_not_accessShrinks`)
+  and satisfies `NoPositionReplicates` (`mOmegaStem_noPositionReplicates`).
 
 ## Standard framing
 
