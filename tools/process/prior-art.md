@@ -52,6 +52,65 @@ precedent: no regression.
 **3. One literature search** if the object has a name (Glauber dynamics, coalgebra, covering
 relation). **Run the LADDER in § 2a** — it has five rungs and the last one is not optional.
 
+**3a. Cross-assistant CODE SEARCH, before building, whether or not step 3 runs.** § 2-CS below. It is
+not conditional on the object having a name: a construction always has standard names, and an earlier
+formalization in any proof assistant is cited prior art the same way a paper is.
+
+## 2-CS. The code-search rung — Lean, Agda, Coq/Rocq, Isabelle — runs BEFORE the first line of Lean
+
+**Executable, one sitting, before writing Lean.** It is § 2a rung 3 promoted out of the middle of a
+paragraph and widened past Lean, because that is where the misses below came from.
+
+1. **Name the construction three ways** along the `R-NOTINLIB` axes (body:
+   `tools/process/not-in-the-library.md`): the exact construction in the target field's words, its
+   standard name, and the DECLARATION idiom a library would use for it (`IsInitial`, `F-Coalgebra`,
+   `lfp`, `Lambek`, camelCase and Agda's `⇒`-style names alike). The finds below were all
+   declaration-shaped: `lfpIsInitial`, `coIsTerminal⇒Initial`, `CoLambek`.
+2. **GitHub code search** (`mcp__github__search_code`, `perPage` ≤ 10,
+   `-repo:timbrigham/ZeroParadox`), each phrasing once per assistant: `extension:lean`, `extension:agda`
+   (and `extension:lagda`), `extension:v` (Coq/Rocq; add a token such as `Lemma` or `Qed`, since `.v`
+   is also Verilog), `extension:thy` (Isabelle). Use `extension:`, never `language:` (§ 2a rung 3,
+   2026-10-31). Read `incomplete_results` on every null.
+3. **Lean-only indexes:** Reservoir and LeanExplore, as § 2a rung 3 specifies.
+4. **Read the KNOWN-ADJACENT REPOSITORIES directly** — a `repo:<owner>/<repo>` query per phrasing,
+   then the tree or archive (below). These are repositories this project has already been found to
+   overlap; a search engine's ranking is not trusted to surface them.
+
+   | repository | assistant | overlaps on | added |
+   |---|---|---|---|
+   | `zariuq/MeTTapedia` | Lean | initial algebras / final coalgebras, `lfp` as an initial algebra, uniform-QPF recursion, well-founded and recursive coalgebras | 2026-11-28 |
+   | `agda/agda-categories` | Agda | F-algebras and F-coalgebras, initial/terminal transport under the opposite category, Lambek's lemma and its dual | 2026-11-28 |
+   | `martinescardo/TypeTopology` | Agda | the conatural numbers, constructive taboos, choice-free proofs (Escardó's `not-finite-is-∞'`, § 1) | 2026-07-27 |
+
+   **How the list grows:** every repository a `/prior-art-review` cites that the build-side search
+   did not find is added here IN THE CHANGE THAT CITES IT, with its assistant, its overlap in a few
+   field terms, and the date. Pinned dependencies (Mathlib, batteries) are covered by steps 2 of § 2
+   and are not listed. The list is a READING LIST, never coverage: a clean read of every row licenses
+   nothing about the repositories not on it.
+5. **A tree or archive read beats a snippet.** A code-search snippet is a LEAD, cut to the matched
+   lines and missing the section binders; a code-search miss is uninformative (§ 2a rung 3,
+   2026-11-27: `Feller` returned 0 hits in a repository using it throughout). For any repository a
+   hit lands in, read the declaration's source at a fixed commit — the archive procedure of § 2a
+   rung 3, any assistant's files, or `mcp__github__get_repository_tree` plus `get_file_contents` for
+   a directory-sized read — and record `owner/repo@commit`. Outside this project's dependency closure
+   the status is PARTLY VERIFIED: source read, not checked by its own assistant here.
+6. **Record it, null included, in the file's prior-art section** — the ride-along `.md` where the
+   folder uses one. A null is written *"not located as of &lt;date&gt;, searched as follows:"* followed
+   by each query string, its hit count, its `incomplete_results` flag, and every repository read at
+   its commit. Worked format: `ZeroParadox/Category/WellFoundedCoalgebra.md`, "Prior formalization".
+   Never "absent", never "none exists".
+
+**COST — measured 2026-11-28, THREE OF THREE.** Three overnight build agents each ran the three-step
+check before building (own corpus, pinned Mathlib plus `exact?`, a literature ladder), and every one
+missed a public prior formalization of its central construction: `zariuq/MeTTapedia` (Lean:
+`lfpIsInitial`, the uniform-QPF general recursion theorem, `meeting_underlying_eq`) and
+`agda/agda-categories` (Agda: `coIsTerminal⇒Initial`, the `coF-Algebra` transport, `CoLambek`).
+`/prior-art-review` found all of them by GitHub code search and graded each BEDROCK, an uncited earlier
+formalization. **The gate worked and the build-side step did not:** step 3 was conditional on a name
+and literature-shaped, code search sat mid-paragraph inside a Lean-only rung, and no Agda, Coq or
+Isabelle search was specified anywhere on the build side. Per `R-RECUR`, a third occurrence means the
+step's shape was wrong, so this rung is a numbered, unconditional list rather than a louder sentence.
+
 ## 2a. The literature-search LADDER — papers → theoremsearch (one formal phrasing) → Lean libraries → open web → retrieve; a citation is not confirmed until rung 5
 
 **Adopted 2026-08-23, after calibrating `theoremsearch` (an MCP theorem-statement search over the
@@ -88,7 +147,8 @@ the thing a title search cannot reach. Five standing rules, each measured:
   is not a rate limit. Record the refusal message verbatim (2026-10-31: every rung-2 call of one review
   was refused by the permission mode).
 
-**Rung 3 — Lean libraries, always run.** LeanExplore (Justin Asher, arXiv:2506.11085): `search_summary`,
+**Rung 3 — Lean libraries, always run.** (Agda, Coq/Rocq and Isabelle, and the known-adjacent
+repositories: § 2-CS, which runs before building and is not repeated here.) LeanExplore (Justin Asher, arXiv:2506.11085): `search_summary`,
 two phrasings minimum (`packages=[...]` narrows to named packages), then `get_source_code` on any
 candidate plus its elaborated type, because the returned text can omit section binders (2026-10-31:
 `OrderHom.lfp` lost `[CompleteLattice α]`). Inside this project's dependency closure, running it is the
@@ -363,6 +423,8 @@ free analyticity lemmas, and the standard NAME for a thing described longhand.
    `theoremsearch`; ignore its similarity score; **every null is UNINFORMATIVE** (coverage-bounded).
    **Rungs 1–4 are DISCOVERY, only rung 5 is VERIFICATION** — a returned body is not a passage in hand.
    📖 `tools/process/prior-art.md` §§ 2a–2b.
+   **And, unconditionally, the code-search rung (§ 2-CS):** GitHub code search across Lean, Agda,
+   Coq/Rocq and Isabelle plus the known-adjacent repositories read directly, before building.
 
 **⚠ AND WHEN YOU FETCH A SOURCE, FILE IT** — `.claude-local/papers/`, named
 `author_topic_year[_id].pdf`. **Validate before filing** (a tiny PDF is an error page, not a paper).
