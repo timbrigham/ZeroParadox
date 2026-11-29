@@ -74,9 +74,10 @@ and Löb in Isabelle); Saitou & Noguchi, arXiv:2609.13780 (Lean 4 Foundation: ab
 classes; more exactly, `Provability` is a structure with the derivability conditions as classes over it (`HBL2`,
 `HBL3`) and `Diagonalization` a class, § 2.4, with abstract Gödel 2 and Löb as Propositions 2.8 and 2.9). MeTTapedia
 (zariuq/MeTTapedia@7d2656ba, `Logic/Diagonal/Provability.lean`) proves `loeb`, `goedel_second` and
-`not_proves_consistency` for a `ProvabilityStage` from Löb sentences (`HasLoebSentences`, `∀ c, ∃ L, L ↔ (□L → c)`
-up to provable equivalence) obtained by the relative diagonal step, with Boolean control stages, all with no axioms
-(measured 2026-11-29); `Logic/Diagonal/Arithmetic.lean` instantiates it through FormalizedFormalLogic/Foundation.
+`not_proves_consistency` for a diagonalizable `ProvabilityStage` (`Diagonalizable run`, the relative diagonal step),
+each through a sibling taking Löb sentences directly (`loeb_of_hasLoebSentences`, `goedel_second_of_hasLoebSentences`,
+`not_proves_consistency_of_hasLoebSentences`; `HasLoebSentences`, `∀ c, ∃ L, L ↔ (□L → c)` up to provable
+equivalence), with Boolean control stages; the three diagonalizable forms carry no axioms (measured 2026-11-29); `Logic/Diagonal/Arithmetic.lean` instantiates it through FormalizedFormalLogic/Foundation.
 The "not located" below (a source stating that `□A → A` solves `p ↔ (□p → A)`) stands: no such statement among
 that module's signatures. On diagonal and principle: the Stanford Encyclopedia of Philosophy entry "Provability Logic", § 2.2,
 states that in GL fixed points of formulas modalized in `p` exist and are unique up to GL-equivalence (de Jongh and

@@ -163,7 +163,7 @@ theorem isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types (F : Type u ⥤ Type 
     (hrec : IsRecursiveCoalgCat (⟨X, α⟩ : Coalgebra F)) : IsWellFoundedCoalgCat F α :=
   isWellFoundedCoalgCat_of_isRecursiveCoalgCat F hF typesClassifier α hrec
 
-/-- `Statement:` the functor of a polynomial functor preserves inverse images (AMM Ex 2.5(1) p. 5).
+/-- `Statement:` the functor of a polynomial functor preserves inverse images (AMM Ex 2.3(1) p. 5).
 The mono hypothesis on `g` is not used. -/
 theorem preservesInverseImages_pfunctor (P : PFunctor.{u, u}) :
     PreservesInverseImages (ofTypeFunctor P.Obj) := by

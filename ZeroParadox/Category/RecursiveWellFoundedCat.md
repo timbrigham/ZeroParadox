@@ -14,7 +14,11 @@ on disk under `.claude-local/papers/`:
 * p. 33, Rem 8.5(1): the subobject classifier, pullback square (8.2).
 * p. 34, **Thm 8.6 (Taylor)**: "Let F be an endofunctor preserving inverse images on a finitely
   complete category with a subobject classifier. Then every recursive F-coalgebra is well-founded."
-  AMM credit it to Taylor, *Towards a unified treatment of induction I*, Rem 3.8 (not retrieved).
+  AMM credit it to Taylor, *Towards a unified treatment of induction I*, Rem 3.8 (that preprint not
+  retrieved). Taylor states it in *Well-founded coalgebras and recursion*, Proposition 111, p. 6, in a
+  topos: a coalgebra obeying the recursion scheme for every algebra structure on the subobject classifier
+  is well-founded (credited there to Mikkelsen and Osius). The Lean proof uses uniqueness only at
+  `classifierAlgebra`, an algebra on the classifier, which is Prop 111's hypothesis.
   The proof pastes three pullbacks, shows `b̂ = F̂t · F b̂ · α` for any fixed point `b` of next
   time, and concludes `b̂ = îd_A` from recursion. `χ_nextTimeCat_arrow` is that pasting, stated for
   every subobject rather than only fixed points; `isWellFoundedCoalgCat_of_isRecursiveCoalgCat` is
@@ -47,9 +51,13 @@ A formal statement of AMM Thm 8.6 (recursive ⇒ well-founded, with a subobject 
   categories (`Mathlib/CategoryTheory/Topos/Sheaf.lean`), none for `Type u`.
 * theoremsearch (informal and formal phrasings): AMM Thm 8.6, Cor 8.7, Thm 8.12 (Vec_K); Urbat–Wißmann
   arXiv:2507.18539 Prop (well-founded ⇒ recursive, lfp categories); Alexandru–Urbat–Wißmann
-  arXiv:2512.10748 Thm (for `Set^I`: well-founded ⇒ recursive, and with preimage preservation
-  recursive ⇒ well-founded; formalized in Cubical Agda per its abstract, development not read). No
-  formal (Lean) statement of Thm 8.6 returned.
+  arXiv:2512.10748 Thm 2.8, p. 7 (for `Set^I`: well-founded ⇒ recursive, and with preimage preservation
+  recursive ⇒ well-founded), stated on paper as a special case of the recursion theorem of
+  Adámek–Milius–Moss, *Initial Algebras and Terminal Coalgebras*, Cambridge Tracts in Theoretical
+  Computer Science, CUP 2025 (Cor. 8.5.5, 8.6.9, as AUW cite it; the book was not opened). AUW's Cubical
+  Agda formalization covers their main result, every coalgebra for a well-founded functor is recursive,
+  and selected case studies; their p. 3 says the results on well-founded coalgebras are not formalized.
+  No formal (Lean) statement of Thm 8.6 returned.
 * GitHub code search, 2026-11-29 (`mcp__github__search_code`, `perPage` 10; every result
   `incomplete_results: false`):
   * `"recursive coalgebra" well-founded` with `extension:lean -repo:timbrigham/ZeroParadox`: 4
@@ -101,11 +109,13 @@ A formal statement of AMM Thm 8.6 (recursive ⇒ well-founded, with a subobject 
     recursive or well-founded coalgebras.
   * **martinescardo/TypeTopology** (Agda, `.lagda`): `repo:` query `recursive coalgebra` 4, all on
     the conatural numbers and the delay monad (final coalgebras), none on recursive ⇒ well-founded.
-  * Alexandru–Urbat–Wißmann's Cubical Agda development (arXiv:2512.10748): not located on GitHub as of
-    2026-11-29; repository searches `recursive coalgebras agda`, `well-founded functors agda` and
+  * Alexandru–Urbat–Wißmann's Cubical Agda development (arXiv:2512.10748): not on GitHub as of
+    2026-11-29 (repository searches `recursive coalgebras agda`, `well-founded functors agda` and
     `intrinsically correct algorithms` returned 0, 0 and 3 unrelated repositories, and
-    `user:t-wissmann agda` returned the two repositories above. Its theorem for `Set^I` is the
-    nearest published formal statement located; the development was not read.
+    `user:t-wissmann agda` returned the two repositories above). The paper itself locates it:
+    git8.cs.fau.de/software/intrinsically-recursive and Zenodo 10.5281/zenodo.19628996. NOT RUN: the
+    development was not read (2026-11-29: git8's TLS certificate expired; the Zenodo record is a docker
+    image). Its Thm 2.8 for `Set^I` is the nearest published statement located, stated informally.
 
 ## Controls
 
