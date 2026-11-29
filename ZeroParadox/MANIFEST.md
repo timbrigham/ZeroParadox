@@ -208,7 +208,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
   - ride-along docs: `ZeroParadox/Ordinal/CnfBridge.md` - CnfBridge — the CNF/ℤ₂ value bridge, at the construction level
 - `ZeroParadox/Ordinal/ConstructiveOrdinals.lean` - ZP-N: the ε₀ snap, constructively, on ordinal notations (choice-free)
   - ride-along docs: `ZeroParadox/Ordinal/ConstructiveOrdinals.md` - ZP-N, the ε₀ snap on ordinal notations: the probe, the result and its fences
-- `ZeroParadox/Ordinal/DyadicCollapse.lean` - The ω-tower's 2-adic collapse as eventual divisibility on ℕ (choice-free)
+- `ZeroParadox/Ordinal/DyadicCollapse.lean` - The ω-tower's 2-adic collapse as eventual divisibility on ℕ (the restatement on ℕ, `dyadicCollapse`, is choice-free; the bridges to `ℤ_[2]` carry choice)
 - `ZeroParadox/Ordinal/Epsilon0CannotBe.lean` - Machine-checked characterization index of ε₀ — what ε₀ IS and what it IS NOT
   - ride-along docs: `ZeroParadox/Ordinal/Epsilon0CannotBe.md` - What ε₀ is and is not: the long form of the ε₀ index
 - `ZeroParadox/Ordinal/Epsilon0LeastFP.lean` - Batch 2 / G1 (pipeline, T6): ε₀ is the LEAST fixed point of α ↦ ωᵅ — the snap sits at minimal closure
@@ -345,9 +345,9 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Valuation/PolePassage.lean` - The snap arc on the 2-adic sphere: no passage through `∞`, a return in the valuation
 - `ZeroParadox/Valuation/RateTransport.lean` - within-Axis-I positive rate-transport via the shared geometric rate `2^(-n)`
 - `ZeroParadox/Valuation/RootAsymmetry.lean` - Root-asymmetry test: #1 (μ order-floor) vs #3 (ν p-adic limit)
+- `ZeroParadox/Valuation/ScaleChainComplexity.lean` - The scale chain `2 ^ n`: bounded complexity given its index, unbounded without it
 - `ZeroParadox/Valuation/ScaleDepthWitness.lean` - A concrete family satisfying ZP-I's `IsDepthChain`, and the gauge pricing what that satisfaction is worth
   - ride-along docs: `ZeroParadox/Valuation/ScaleDepthWitness.md` - What satisfying the depth-chain seam is worth, and what it is not
-- `ZeroParadox/Valuation/ScaleChainComplexity.lean` - The scale chain `2 ^ n`: bounded complexity given its index, unbounded without it
 - `ZeroParadox/Valuation/ScaleRealization.lean` - Realizing an abstract scale step as 2-adic doubling: the ZP-I commitment as equivariance, with the valuation law derived and both valuations bridged
   - ride-along docs: `ZeroParadox/Valuation/ScaleRealization.md` - Why the welded form is not statable, the falsifiers, and how the self-supply residue is closed
 - `ZeroParadox/Valuation/StrippedBottom.lean` - ⊥ by inversion of attribute-classes — the "typecast" stand-in (Tim, 2026-06-30)
@@ -446,10 +446,10 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 ### Set theory / AFA (ZP-J)
 
-- `ZeroParadox/Settheory/ForkFrameChange.lean` - The order-theoretic universal frame-change: duality swaps the fork's ends
-  - ride-along docs: `ZeroParadox/Settheory/ForkFrameChange.md` - The fork's two closures under order-duality, and the fences on the shared shape
 - `ZeroParadox/Settheory/ForkDuality.lean` - The fork under duality: initial and terminal swap, the comparison is kept
   - ride-along docs: `ZeroParadox/Settheory/ForkDuality.md` - The fork under duality: sources and prior mechanizations
+- `ZeroParadox/Settheory/ForkFrameChange.lean` - The order-theoretic universal frame-change: duality swaps the fork's ends
+  - ride-along docs: `ZeroParadox/Settheory/ForkFrameChange.md` - The fork's two closures under order-duality, and the fences on the shared shape
 - `ZeroParadox/Settheory/LawvereBridge.lean` - The Lawvere dereference — what the general engine gives selfApp, and what it does not (probe)
   - ride-along docs: `ZeroParadox/Settheory/LawvereBridge.md` - What Lawvere's theorem gives the self-application fixed point, what it does not, and where its hypothesis holds
 - `ZeroParadox/Settheory/MetaFork.lean` - The meta-level fork — the double dereference (probe)

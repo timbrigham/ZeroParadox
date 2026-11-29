@@ -29,14 +29,43 @@ Ride-along for `ZeroParadox/Settheory/ForkSchema.lean`. The Lean file holds the 
   `lfpIsInitial (T : L →o L) : Limits.IsInitial (lfpAlgebra T)` and
   `lfpAlgebra_str_isIso (T : L →o L) : IsIso (lfpAlgebra T).str`. This file's `lfpAlgebra` and
   `lfpIsInitial` are the same construction with the same proof term, over `f.toFunctor`.
+- **§ I, the comparison map at `Type u`.** The same MeTTapedia commit, directory
+  `lean/mettapedia/Mettapedia/Coalgebra/InitialFinal/` (read through the GitHub contents API; not
+  elaborated here):
+  - `WellFounded.lean`: `coalgebraOfInitial {A : Algebra F} (h : Limits.IsInitial A) : Coalgebra F`,
+    with `V := A.a` and `str := Algebra.Initial.strInv h`. That is this file's `initialAsCoalgebra`,
+    definitionally.
+  - `Recursive.lean`: `meeting_underlying_eq {A : Algebra F} (hA : Limits.IsInitial A) {T : Coalgebra F}
+    (hT : Limits.IsTerminal T) : (hT.from (coalgebraOfInitial hA)).f = (hA.to (algebraOfTerminal hT)).f`,
+    for `F : Type u ⥤ Type u`. Its left-hand side is `forkComparison hA hT` at `Type u`.
+  - `QPFMeet.lean`, for a QPF: the "meeting map" `iota : QPF.Fix F → QPF.Cofix F :=
+    QPF.Cofix.corec QPF.Fix.dest`; `iota_unique_from_lambek` (every coalgebra morphism from the Lambek
+    coalgebra of `QPF.Fix` into `QPF.Cofix` has underlying map `iota`, the QPF counterpart of
+    `forkComparison_unique`); and, for a uniform QPF, `iota_injective` and
+    `mem_image_iff_accessible : (∃ x, iota x = y) ↔ Acc cofixChild y` (the image is the accessible part
+    of `QPF.Cofix`).
+  § I is the any-category form of that `Type u` meeting map.
 - **§ IV, Lambek's lemma for a terminal coalgebra** (`IsTerminalCoalgebra.str_strInv`,
-  `IsTerminalCoalgebra.strInv_str`): agda/agda-categories at commit
-  `ade267a5a02688fb97ec9d6e03ab6192be94439e`, `src/Categories/Category/Construction/F-Coalgebras.agda`,
-  module `CoLambek`, `colambek : A ≅ F₀ A` (`--without-K --safe`), the same statement obtained from
-  `Lambek` through `coIsTerminal⇒Initial`. Here it is proved directly from `IsTerminalCoalgebra`.
-- **Beside that instance, this file has**: the dual `gfpCoalgebra` / `gfpIsTerminal`; the comparison
-  `forkComparison` with `forkCollapses_iff_lfp_eq_gfp` and `forkCollapses_iff_existsUnique_fixed`; and
-  the `Classical.choice`-free restatement of § IV.
+  `IsTerminalCoalgebra.strInv_str`):
+  - pinned Mathlib, `Mathlib/CategoryTheory/Endofunctor/Algebra.lean` lines 400–427, namespace
+    `Endofunctor.Coalgebra.Terminal`: `strInv`, `right_inv`, `left_inv` and
+    `str_isIso (h : Limits.IsTerminal A) : IsIso A.str`, all `[propext, Classical.choice, Quot.sound]`
+    (measured at the 2026-11-28 prior-art and adversary reviews);
+  - agda/agda-categories at commit `ade267a5a02688fb97ec9d6e03ab6192be94439e`,
+    `src/Categories/Category/Construction/F-Coalgebras.agda`, module `CoLambek`, `colambek : A ≅ F₀ A`
+    (`--without-K --safe`), obtained from `Lambek` through the `private` lemma `coIsTerminal⇒Initial`.
+
+  Here the same statement is proved directly from the explicit universal property
+  `IsTerminalCoalgebra`, at `[propext, Quot.sound]`.
+- **Beside these, this file has**: the comparison `forkComparison` for an arbitrary category `C`; the
+  collapse predicate `ForkCollapses`, Barr's algebraic compactness at chosen data; the dual
+  `gfpCoalgebra` / `gfpIsTerminal`; the lattice readings `forkCollapses_iff_lfp_eq_gfp` and
+  `forkCollapses_iff_existsUnique_fixed`; and § IV, whose general theorems carry no `Classical.choice`
+  and do not depend on which initial algebra and terminal coalgebra are chosen
+  (`forkCollapsesCF_iff`). Five § IV declarations bridge to Mathlib's `IsInitial` / `IsTerminal` and
+  carry `Classical.choice`: `IsInitialAlgebra.ofIsInitial`, `IsInitialAlgebra.isInitial`,
+  `IsTerminalCoalgebra.ofIsTerminal`, `IsTerminalCoalgebra.isTerminal` and
+  `forkCollapsesCF_ofIsInitial_iff` (measured 2026-11-28 by `#print axioms`).
 - A Mathlib map from an initial algebra to a terminal coalgebra: not located as of 2026-11-28, searched
   as follows: lean-explore (two phrasings, at the 2026-11-28 prior-art review) and a grep of the pinned
   Mathlib's `Mathlib/CategoryTheory/Endofunctor/Algebra.lean` for an initial-to-terminal comparison.
