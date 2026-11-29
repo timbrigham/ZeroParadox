@@ -18,6 +18,11 @@ projective object is (internally) projective, and Markov's Principle holds (p. 2
 The Lean file only *packages* the Lawvere–Yanofsky diagonal and the category-relative observation —
 `HasWitnessRel` is a formalization lever, not a new theorem, and its level sets are the per-face
 verdicts already proven in `ZeroParadox/Category/Lawvere.lean` §V–VI.
+Prior Lean formalization: MeTTapedia's `Logic/Diagonal/Lawvere.lean` (zariuq/MeTTapedia@7d2656ba) states the
+diagonal step relative to a relation and a class of maps (`PointSurjectiveOn`, `diagonal`,
+`exists_fixedPoint_of_pointSurjectiveOn`); its relativization runs over a relation `R` and a class of maps, ours
+(`HasWitnessRel β M`) over a class on the `EvalClass` quotient with equality. Both engines depend on no axioms
+(measured 2026-11-29).
 There the bare `HasLawvereWitness β` (a point-surjection `α → (α → β)`) is FALSE for every nontrivial
 type in **Set** (Cantor), so the lattice and 2-adic faces are *posited* fixed points, while the
 computability (Kleene) face is *genuine* — in the **effective** category.

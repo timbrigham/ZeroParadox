@@ -1,0 +1,19 @@
+# Decoration existence over carriers: prior art and the search behind its "not located"
+
+Prior art for § X of `ZeroParadox/Settheory/APG.lean`. The Lean file holds the declarations and their
+glosses.
+
+## Uniqueness over carriers
+
+For uniqueness the abstraction over carriers is MeTTapedia's (zariuq/MeTTapedia@7d2656ba):
+`unique_decoration_of_strong` (`SetTheory/AntiFoundation/Core.lean`, any carrier whose membership is strongly
+extensional) and `decorates_unique_of_acc` (`SetTheory/CarveOuts/WellFoundedBubble.lean`, any extensional
+membership, on the accessible part).
+
+## Existence over carriers
+
+Existence into an arbitrary carrier, recursing on the accessible part with ⊥ of `U` off it, was not located
+as of 2026-11-29, searched as follows: the survey of 2026-11-09 (Aczel, CUV, UHH, AMM, AHM 2014; theoremsearch,
+LeanExplore, GitHub, web; pinned Mathlib grep and `exact?`), and in MeTTapedia the signatures of those two files
+plus a name grep for `exist` over the 29 `SetTheory/**` files fetched (existence there is for `HSet`,
+`existsUnique_isDecoration`, and for `ZFSet` on well-founded graphs, `existsUnique_zfSet_decoration`).

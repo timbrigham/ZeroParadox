@@ -25,3 +25,7 @@ Russell / Turing are already named there. The new content is (a) exhibiting the 
 explicitly** from a truth-naming and (b) the **T-schema** absurdity — Tarski named and placed on the truth
 axis, among the faces formalized here. Every theorem reduces to the engine; no new axiomatic
 content.
+Tarski's Boolean form is also MeTTapedia's `not_surjective_bool` (`Logic/Diagonal/Lawvere.lean`,
+zariuq/MeTTapedia@7d2656ba), no axioms; the liar sentence from a truth-naming and the T-schema form are not
+among that file's signatures (read 2026-11-29; MeTTapedia's `GSLT/Logic/{KripkeFixedPoint,CircularPropositions}.lean`
+were not checked for them).

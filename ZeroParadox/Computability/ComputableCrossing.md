@@ -56,6 +56,9 @@ the fixed-point theorem of section one has any applications in those cases."* La
 engine; Yanofsky runs it at this face. The reflexive
 structure of the computable category is studied as *Turing categories* / partial combinatory algebras —
 Cockett–Hofstra; Longley.
+In Lean, MeTTapedia derives Kleene's recursion theorem from Lawvere's diagonal step (`kleene`,
+`Logic/Diagonal/Kleene.lean`) and states reflexive combinatory structures (`Logic/Diagonal/Combinatory.lean`,
+`Reflexive`, `fixedPoint_spec`), zariuq/MeTTapedia@7d2656ba.
 
 ## The crossing, stated honestly
 

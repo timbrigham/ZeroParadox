@@ -159,6 +159,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 ### Set theory / AFA (ZP-J)
 
 - `ZeroParadox/Settheory/APG.lean` - ZPJ — Accessible Pointed Graphs and AFA Decoration Uniqueness
+  - ride-along docs: `ZeroParadox/Settheory/APG.md` - Decoration existence over carriers: prior art and the search behind its "not located"
 - `ZeroParadox/Settheory/AczelConn.lean` - ZPJ — Aczel Fixed Point Connection
 - `ZeroParadox/Settheory/Coalgebra.lean` - ZP-P instance: the categorical parent (initial algebra vs final coalgebra)
 - `ZeroParadox/Settheory/Curry.lean` - Curry's paradox — the diagonal family's EXPLOSION face (probe)
