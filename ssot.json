@@ -477942,8 +477942,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5307,
-        "files": 255
+        "declarations": 5370,
+        "files": 257
       },
       "entries": [
         {
@@ -480615,6 +480615,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "03e30036-5a41-40b2-affe-c7e4f7c2844d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.childRel_phase_eq",
+            "short": "childRel_phase_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.childRel_phase_eq",
+            "short": "childRel_phase_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "03e56878-c118-484f-8777-99b1e8c41621",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -483165,6 +483205,43 @@
             ]
           },
           "reason": "galois-corner-1112: order direction and bijectivity decide the corner (PoleCorners § VII); a poleView-antitone bijection is swap, a monotone one cornerId",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "06d9c2a0-3119-4396-9f2e-7461525b9898",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ordinalIciIso",
+            "short": "ordinalIciIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ordinalIciIso",
+            "short": "ordinalIciIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -486583,6 +486660,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0ace0d64-d339-4abd-a432-e181f7e30e49",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseCoalg",
+            "short": "phaseCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseCoalg",
+            "short": "phaseCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0ad05800-5f2d-4b96-b162-faa71ceb7dba",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -488995,6 +489112,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "0df3c3eb-39e2-4534-95df-e906f5bbc5c7",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra",
+            "short": "IsTerminalCoalgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra",
+            "short": "IsTerminalCoalgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "0df7d8a3-6db6-4711-9c48-05d50338bd8a",
           "new": {
@@ -490317,6 +490471,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0f6de38c-6649-48e6-9286-b8e96c333286",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gfpIsTerminalCoalgebra",
+            "short": "gfpIsTerminalCoalgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gfpIsTerminalCoalgebra",
+            "short": "gfpIsTerminalCoalgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0f77fcfd-0af7-4834-8fe3-ac976ef47a5d",
           "new": {
             "file": "ZeroParadox/Valuation/PolePassage.lean",
@@ -490529,6 +490721,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0fe9be2f-f197-447f-9f20-244baf160b68",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.da3_accessibleCardinality_eq_mk_Ici",
+            "short": "da3_accessibleCardinality_eq_mk_Ici"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.da3_accessibleCardinality_eq_mk_Ici",
+            "short": "da3_accessibleCardinality_eq_mk_Ici",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -495982,6 +496211,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "170f45c7-ed3d-4fd6-9ef9-8f44319fffef",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.strInv_str",
+            "short": "strInv_str"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.strInv_str",
+            "short": "strInv_str",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1721e5f0-5e01-4abe-b33e-9b3f9d01c1cc",
           "new": {
             "file": "ZeroParadox/Category/DiagonalWitness.lean",
@@ -497329,6 +497595,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "191cecdf-51e5-4432-8cbc-e7a7818e29d3",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_iff_existsUnique_fixed",
+            "short": "forkCollapsesCF_iff_existsUnique_fixed"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_iff_existsUnique_fixed",
+            "short": "forkCollapsesCF_iff_existsUnique_fixed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1921b750-bbe4-4ca4-9669-8ed847462b95",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -497910,6 +498214,46 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "19e33e6c-901c-49ce-9756-0e5e17bb2766",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalg_iff",
+            "short": "isRecursiveCoalg_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalg_iff",
+            "short": "isRecursiveCoalg_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -498765,6 +499109,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1aeb9a2c-237f-4479-8f7e-c1c93844596e",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ForkCollapsesCF",
+            "short": "ForkCollapsesCF"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ForkCollapsesCF",
+            "short": "ForkCollapsesCF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -510961,6 +511342,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2bc8a68b-9c3f-431d-850e-9b5736b48d93",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.toCoalgebra",
+            "short": "toCoalgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.toCoalgebra",
+            "short": "toCoalgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2bd13505-3c99-4491-b31d-e72c67fae735",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -511208,6 +511626,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2c46c2d4-f220-4eeb-89e0-7a9b8197a64a",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox.MOmegaStem",
+            "qualified": "ZeroParadox.MOmegaStem.rank_lt_of_lt",
+            "short": "rank_lt_of_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MOmegaStem",
+            "qualified": "ZeroParadox.MOmegaStem.rank_lt_of_lt",
+            "short": "rank_lt_of_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -515151,6 +515606,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3100bcf9-10a3-4d11-a2a3-ef4e92ff3a00",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmega_mk",
+            "short": "mOmega_mk"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmega_mk",
+            "short": "mOmega_mk",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "311a1c1c-b74f-47e2-89b4-fe7324871919",
           "new": {
             "file": "ZeroParadox/Ordinal/UniverseZoom.lean",
@@ -515613,6 +516105,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3199a5f0-6108-44ee-9749-57bb72fdf10d",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_of_forkCollapsesCF",
+            "short": "forkCollapsesCF_of_forkCollapsesCF"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_of_forkCollapsesCF",
+            "short": "forkCollapsesCF_of_forkCollapsesCF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -526579,6 +527108,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "410464b8-c284-4480-b817-8c05bc0ae185",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.lift_lift",
+            "short": "lift_lift"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.lift_lift",
+            "short": "lift_lift",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "41066c2a-e33c-46b7-8f63-c946df6e3816",
           "new": {
             "file": "ZeroParadox/Valuation/BallLine.lean",
@@ -526788,6 +527354,43 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4163d776-c07c-4b63-9029-20e6348b7e2f",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaZPS",
+            "short": "mOmegaZPS"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaZPS",
+            "short": "mOmegaZPS",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -529391,6 +529994,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "44586693-46dd-4676-aab9-e1d1a185a576",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.noPositionReplicates_of_accessShrinks",
+            "short": "noPositionReplicates_of_accessShrinks"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.noPositionReplicates_of_accessShrinks",
+            "short": "noPositionReplicates_of_accessShrinks",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -537954,6 +538594,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "4fc12724-14f2-447d-a72f-9892f4686bc6",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.str_strInv",
+            "short": "str_strInv"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.str_strInv",
+            "short": "str_strInv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4feab700-7cee-43f3-98bd-882a85b6a1a2",
           "new": {
@@ -541618,6 +542295,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "553309cf-0660-498f-a329-3992933dc72e",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox.MOmegaStem",
+            "qualified": "ZeroParadox.MOmegaStem.rank_le_of_le",
+            "short": "rank_le_of_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MOmegaStem",
+            "qualified": "ZeroParadox.MOmegaStem.rank_le_of_le",
+            "short": "rank_le_of_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "553860ba-b55f-44bc-b8a7-f5b5b970f52c",
           "new": {
@@ -542552,6 +543266,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "563fe67e-3980-4726-9aae-cc6c721dab1c",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmega_zps_eq",
+            "short": "mOmega_zps_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmega_zps_eq",
+            "short": "mOmega_zps_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5656b6e5-c546-4687-a85c-72f780b0fddf",
           "new": {
             "file": "ZeroParadox/Category/DieNucleus.lean",
@@ -542576,6 +543327,43 @@
             "role": []
           },
           "reason": "DieNucleus copy-editor panel fix: the forced-instance landing statement held as a def so its [propext, Classical.choice, Quot.sound] footprint is printed in the PurityCheck rather than carried as dated prose",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "56576247-efbb-4f24-a981-39c20c5a3547",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_noPositionReplicates_ordinal",
+            "short": "not_noPositionReplicates_ordinal"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_noPositionReplicates_ordinal",
+            "short": "not_noPositionReplicates_ordinal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -543610,6 +544398,43 @@
             ]
           },
           "reason": "DieBranches § IV-V: branch-map shift square, closed embedding, PiNat metric (x1/2), Z_2 composite, not-relabelling, complement x -> -1 - x (2026-11-21).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5789925f-95e8-474f-996c-261ed5bc613f",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.AccessShrinks",
+            "short": "AccessShrinks"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.AccessShrinks",
+            "short": "AccessShrinks",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -547466,6 +548291,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5c609527-1aa3-42d2-83a6-5117e8daf7cd",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_accessShrinks_nat",
+            "short": "not_accessShrinks_nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_accessShrinks_nat",
+            "short": "not_accessShrinks_nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5c82c2e5-9f52-46e4-9064-e5fae8451e6a",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -549310,6 +550172,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5edfac8b-9fe2-44d2-a19b-a3df6f2c11fa",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.accessShrinks_of_finite",
+            "short": "accessShrinks_of_finite"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.accessShrinks_of_finite",
+            "short": "accessShrinks_of_finite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5ee75165-74e1-44c4-b6de-af4d9d336066",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -549408,6 +550307,43 @@
             ]
           },
           "reason": "Dial § IV step-off event: the mass of snap_ae_of_firstStep's event for every carrier L (stepOff_mass), its a.e. iff, the linear-order atom corollary, the one-way dense corollary with the W control; Givens § II-1/II-3: 0 of Q_2 has no first step in lmSphN though GDiscrete holds, and two_charts_snap.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5ef7cef5-399b-4913-80b7-2456a4139202",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaStemZPS",
+            "short": "mOmegaStemZPS"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaStemZPS",
+            "short": "mOmegaStemZPS",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553980,6 +554916,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "651eea1f-a547-41f2-abae-77c97d77fb3e",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_noPositionReplicates_nat",
+            "short": "not_noPositionReplicates_nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_noPositionReplicates_nat",
+            "short": "not_noPositionReplicates_nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "652175bb-93d3-400f-b3fb-a2957f92170f",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -554158,6 +555131,46 @@
           "verify": {
             "axioms": "[propext]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "65a8358a-6b09-40a6-b1b3-018cbdbd0584",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isParamRecursiveCoalg_of_isWellFoundedCoalg",
+            "short": "isParamRecursiveCoalg_of_isWellFoundedCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isParamRecursiveCoalg_of_isWellFoundedCoalg",
+            "short": "isParamRecursiveCoalg_of_isWellFoundedCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -561168,6 +562181,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6ebbb3dc-4069-4d3d-b04a-642265d2615c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ascent_recursive",
+            "short": "ascent_recursive"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ascent_recursive",
+            "short": "ascent_recursive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6ee581b4-576c-48df-80a3-ce4191b88292",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -566780,6 +567833,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "766e5524-f256-4359-82e2-358f818c8c8c",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.ofIsTerminal",
+            "short": "ofIsTerminal"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.ofIsTerminal",
+            "short": "ofIsTerminal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "76760f50-a6cc-4c7b-bfc0-7950ac0a8b39",
           "new": {
             "file": "ZeroParadox/Valuation/PadicStillPoint.lean",
@@ -568954,6 +570044,46 @@
             ]
           },
           "reason": "RiemannSphere § IX: rounding the 2-adic valuation to an even landing (UP/DOWN), the flip conjugating one into the other, and rInv conjugating multiplication by u into multiplication by u^-1",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "793056a2-b0e4-4dca-8797-37cae9503138",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsParamRecursiveCoalg",
+            "short": "IsParamRecursiveCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsParamRecursiveCoalg",
+            "short": "IsParamRecursiveCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -575312,6 +576442,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "819b81b0-204b-43ff-8a86-e330b71fa004",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ascentCoalg",
+            "short": "ascentCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ascentCoalg",
+            "short": "ascentCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "819e8b8f-c6da-47c5-a89a-37820beb97f7",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -577372,6 +578542,46 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8476e802-23b3-49ee-bc03-313380906fc3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phasePF",
+            "short": "phasePF"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phasePF",
+            "short": "phasePF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -581758,6 +582968,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8ab2d381-469c-4d32-9d87-4c19a44f16c8",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_iff",
+            "short": "forkCollapsesCF_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_iff",
+            "short": "forkCollapsesCF_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8ab9a4c6-5eed-4304-8588-69f934f5d402",
           "new": {
             "file": "ZeroParadox/Reals/OrderedField.lean",
@@ -583525,6 +584772,43 @@
             ]
           },
           "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8d9f132a-47a3-460a-849b-196377fe006b",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmega_accessShrinks",
+            "short": "mOmega_accessShrinks"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmega_accessShrinks",
+            "short": "mOmega_accessShrinks",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -591023,6 +592307,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9758c0b0-f509-4fc3-b451-4afa2c9a2010",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalg_of_isWellFoundedCoalg",
+            "short": "isRecursiveCoalg_of_isWellFoundedCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalg_of_isWellFoundedCoalg",
+            "short": "isRecursiveCoalg_of_isWellFoundedCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9776935c-2c30-42e4-9279-0df373fddcd3",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -591930,6 +593254,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "987d5bdb-25f3-4864-aa79-d64f6f8dd34a",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.natIciIso",
+            "short": "natIciIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.natIciIso",
+            "short": "natIciIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -608966,6 +610327,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "adf4f48f-426b-4d38-b960-10262f10586d",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.strInv",
+            "short": "strInv"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.strInv",
+            "short": "strInv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "dropped",
           "id": "adf5a669-5032-4969-b42a-e6dad78f6140",
           "new": {
@@ -610529,6 +611927,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "af87a87f-8cc4-479a-ae5e-dcb2ad9dd691",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox.MOmegaStem",
+            "qualified": "ZeroParadox.MOmegaStem.rank",
+            "short": "rank"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MOmegaStem",
+            "qualified": "ZeroParadox.MOmegaStem.rank",
+            "short": "rank",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "af8c347b-3dac-4eda-97c0-fb67f7588b4b",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -611371,6 +612806,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b094edd9-f668-4392-9ffb-840cc5a8d41a",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmega_da3_lt",
+            "short": "mOmega_da3_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmega_da3_lt",
+            "short": "mOmega_da3_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -617331,6 +618803,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b7b7b1b9-1eca-4f56-bc23-e9d00e9ccbd3",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaStem_not_accessShrinks",
+            "short": "mOmegaStem_not_accessShrinks"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaStem_not_accessShrinks",
+            "short": "mOmegaStem_not_accessShrinks",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b7df4509-dbba-4905-a9e0-e67155fd4883",
           "new": {
             "file": "ZeroParadox/State/FermiStepDie.lean",
@@ -618244,6 +619753,43 @@
             ]
           },
           "reason": "The union bound for repeated crossings, from Mathlib's Bernoulli inequality. Stated over an arbitrary ordered ring.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b91a2fe6-4357-4f7c-b76e-da09710c7674",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.ofIsInitial",
+            "short": "ofIsInitial"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.ofIsInitial",
+            "short": "ofIsInitial",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -619617,6 +621163,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "badcfb6d-6905-40ad-a8f9-2fd97e3f1dc1",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_ofIsInitial_iff",
+            "short": "forkCollapsesCF_ofIsInitial_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_ofIsInitial_iff",
+            "short": "forkCollapsesCF_ofIsInitial_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -621069,6 +622652,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bd0731ac-b115-4ca3-83d8-742063477b40",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phase_not_recursive",
+            "short": "phase_not_recursive"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phase_not_recursive",
+            "short": "phase_not_recursive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bd0bb8e8-8616-40e4-9354-e49a3da9c798",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -621130,6 +622753,46 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bd27704a-f4ae-4f0b-8ff5-73087e24f741",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalg_of_isRecursiveCoalg",
+            "short": "isWellFoundedCoalg_of_isRecursiveCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalg_of_isRecursiveCoalg",
+            "short": "isWellFoundedCoalg_of_isRecursiveCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -621803,6 +623466,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "be06e244-2149-4370-9bd2-4474a582ccdc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ascentPF",
+            "short": "ascentPF"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ascentPF",
+            "short": "ascentPF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "be0e5b91-1fc1-472b-9c60-521e043d8147",
           "new": {
             "file": "ZeroParadox/Valuation/LocalTowers.lean",
@@ -622094,6 +623797,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "be4c5588-35b4-4058-b719-bce9485d770c",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsInitialAlgebra",
+            "short": "IsInitialAlgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsInitialAlgebra",
+            "short": "IsInitialAlgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -622915,6 +624655,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bf6eaff0-b27a-427e-8d9e-d534aa1d1556",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.isInitial",
+            "short": "isInitial"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.isInitial",
+            "short": "isInitial",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -625020,6 +626797,43 @@
           "verify": {
             "axioms": "propext, Classical.choice, Quot.sound",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c2965e39-52fd-448e-b5d3-6829ac7c2ced",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaStem_noPositionReplicates",
+            "short": "mOmegaStem_noPositionReplicates"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaStem_noPositionReplicates",
+            "short": "mOmegaStem_noPositionReplicates",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -632603,6 +634417,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cc6f3dbd-bc29-4a9c-8a98-bc9dbfe80a5c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phase_wfPart",
+            "short": "phase_wfPart"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phase_wfPart",
+            "short": "phase_wfPart",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cc715cc4-a6af-44e0-b8d6-12cadc4cda8b",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -634776,6 +636630,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cea40b7b-8573-41e0-864b-88faf5abc5da",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_forkCollapsesCF_of_isEmpty_of_nonempty",
+            "short": "not_forkCollapsesCF_of_isEmpty_of_nonempty"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_forkCollapsesCF_of_isEmpty_of_nonempty",
+            "short": "not_forkCollapsesCF_of_isEmpty_of_nonempty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637966,6 +639857,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d2a1e603-0224-48d5-82b2-5c455d7dc3a9",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkComparisonCF",
+            "short": "forkComparisonCF"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkComparisonCF",
+            "short": "forkComparisonCF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d2a798d1-3363-46ed-b19d-f90146f11de1",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -638544,6 +640472,43 @@
             ]
           },
           "reason": "DieBranches § IV-V: branch-map shift square, closed embedding, PiNat metric (x1/2), Z_2 composite, not-relabelling, complement x -> -1 - x (2026-11-21).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d30eb819-99c2-49e7-8159-dbb30569e959",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.noPositionReplicates_of_finite",
+            "short": "noPositionReplicates_of_finite"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.noPositionReplicates_of_finite",
+            "short": "noPositionReplicates_of_finite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -639140,6 +641105,43 @@
             ]
           },
           "reason": "Hyperset/die round-1 fold-in: restated on two nodes and renamed from empty_cell_not_principal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d3dc1d75-056f-4de4-b745-2163b4f4aa15",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaStem_zps_eq",
+            "short": "mOmegaStem_zps_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mOmegaStem_zps_eq",
+            "short": "mOmegaStem_zps_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644590,6 +646592,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "da71c0e8-9579-4979-8a28-7379fb949270",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_iff_lfp_eq_gfp",
+            "short": "forkCollapsesCF_iff_lfp_eq_gfp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_iff_lfp_eq_gfp",
+            "short": "forkCollapsesCF_iff_lfp_eq_gfp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "da9d5bad-61be-4c59-b9bb-550b05ded127",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -646276,6 +648316,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dd27b5ff-5e09-4609-b7dd-86dc14c9c4db",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsRecursiveCoalg",
+            "short": "IsRecursiveCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsRecursiveCoalg",
+            "short": "IsRecursiveCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dd284143-5676-4a33-bc53-d5bb637b8460",
           "new": {
             "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
@@ -647526,6 +649606,43 @@
             ]
           },
           "reason": "new HEAD declarations (APG decoration uniqueness by valuation; constructive finite no-SelfCopyRef)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "de7b63da-4f9e-4760-adac-3c0b81c7ad75",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.NoPositionReplicates",
+            "short": "NoPositionReplicates"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.NoPositionReplicates",
+            "short": "NoPositionReplicates",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -648922,6 +651039,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e0679243-e7fb-4718-9b73-baac8e682194",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isIso_comp_comp",
+            "short": "isIso_comp_comp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isIso_comp_comp",
+            "short": "isIso_comp_comp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654509,6 +656663,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e715fbb2-4e00-412f-8470-604639a9a20b",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.coalgebraHom",
+            "short": "coalgebraHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.coalgebraHom",
+            "short": "coalgebraHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e71e952e-0825-4baa-9a9a-0f9585b3932f",
           "new": {
             "file": "ZeroParadox/Category/LawvereTaboo.lean",
@@ -655352,6 +657543,43 @@
             ]
           },
           "reason": "Weihrauch lane (2026-11-03): CrossingTrials § IX, the Cantor-topology face of the occurrence commitment's slot chart. Continuous tests on ℕ → Bool are exactly those fixed by one finite prefix; fired-at-least-once is open, not closed, and no continuous test decides it (fails at ⊥ of ℕ → Bool). Computable ⇒ continuous cited (Weihrauch 2000 Thm 2.2.3 p. 30), not proved.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e826911e-4569-4ab2-b4ab-0706c8130a57",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.idPF_fork_not_collapsesCF",
+            "short": "idPF_fork_not_collapsesCF"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.idPF_fork_not_collapsesCF",
+            "short": "idPF_fork_not_collapsesCF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -656499,6 +658727,43 @@
             ]
           },
           "reason": "Dial § XIV (Tim 2026-11-28): zooming out on the 2-adic tower ZMod (2^(n+1)) -> ZMod (2^n) is a coarse-graining observer; lumping, reversibility and the arrow erased only at the last zoom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e9135d32-769f-4ee3-ae10-ddb6459270ca",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.desc_desc",
+            "short": "desc_desc"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.desc_desc",
+            "short": "desc_desc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -660276,6 +662541,43 @@
             ]
           },
           "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "edb4e5b3-f1d7-440f-a8fc-6a0c8bbe4fae",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.id_fork_not_collapsesCF",
+            "short": "id_fork_not_collapsesCF"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.id_fork_not_collapsesCF",
+            "short": "id_fork_not_collapsesCF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -668650,6 +670952,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f8bae1f2-3546-46cb-a2b4-8b64ea573005",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.isTerminal",
+            "short": "isTerminal"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.isTerminal",
+            "short": "isTerminal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f8c0f170-ece8-4ec4-a575-ce0dbae00089",
           "new": {
             "file": "ZeroParadox/Algebra/WheelFrac.lean",
@@ -672067,6 +674406,44 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fced9f87-09db-4b50-9f29-ab372053a9b2",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.lfpIsInitialAlgebra",
+            "short": "lfpIsInitialAlgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.lfpIsInitialAlgebra",
+            "short": "lfpIsInitialAlgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
