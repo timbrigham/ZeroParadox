@@ -68,8 +68,8 @@ paragraph and widened past Lean, because that is where the misses below came fro
    declaration-shaped: `lfpIsInitial`, `coIsTerminal⇒Initial`, `CoLambek`.
 2. **GitHub code search** (`mcp__github__search_code`, `perPage` ≤ 10,
    `-repo:timbrigham/ZeroParadox`), each phrasing once per assistant: `extension:lean`, `extension:agda`
-   and `extension:lagda`, then literate Agda as `extension:md agda` (and `extension:tex`, `rst`, `org`
-   with the same `agda` token), `extension:v` (Coq/Rocq; add a token such as `Lemma` or `Qed`, since
+   and `extension:lagda`, then literate Agda as `extension:md agda` (and `extension:tex`, `rst`, `typ`,
+   `org`, `tree` with the same `agda` token), `extension:v` (Coq/Rocq; add a token such as `Lemma` or `Qed`, since
    `.v` is also Verilog), `extension:thy` (Isabelle). Use `extension:`, never `language:` (§ 2a rung 3,
    2026-10-31). Read `incomplete_results` on every null. `extension:` matches only the FINAL suffix,
    so `X.lagda.md` is `md` to it: measured 2026-11-29, `Functor repo:UniMath/agda-unimath` (every
@@ -99,9 +99,10 @@ paragraph and widened past Lean, because that is where the misses below came fro
    rung 3, any assistant's files, or `mcp__github__get_repository_tree` plus `get_file_contents` for
    a directory-sized read — and record `owner/repo@commit`. Outside this project's dependency closure
    the status is PARTLY VERIFIED: source read, not checked by its own assistant here. Count and grep
-   each assistant's own source files, Agda's literate `.lagda.<format>` included; a read whose source-file
-   count is 0 searched nothing and is recorded NOT RUN, per `.claude/commands/prior-art-review.md` rung
-   B2 step 3d, which holds the extension list and the measurement.
+   each assistant's own source files, every Agda name containing `.lagda.` included; a read whose
+   source-file count is 0 searched nothing and is recorded NOT RUN, per `.claude/commands/prior-art-review.md`
+   rung B2 steps 3b (the zero-count rule) and 3d (the extension pattern, which hits name a candidate
+   repository, and the measurement).
 6. **Record it, null included, in the file's prior-art section** — the ride-along `.md` where the
    folder uses one. A null is written *"not located as of &lt;date&gt;, searched as follows:"* followed
    by each query string, its hit count, its `incomplete_results` flag, and every repository read at
