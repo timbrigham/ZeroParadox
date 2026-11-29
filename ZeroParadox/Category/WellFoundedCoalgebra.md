@@ -17,7 +17,10 @@ Science, doi:10.1017/S0960129515000481 (author copy read 2026-11-28).
   into every algebra. On paper, that is both directions of `isRecursiveCoalg_iff` and the parametric
   form `isParamRecursiveCoalg_of_isWellFoundedCoalg`, at any arity.
 - Their well-foundedness is "all directed E-paths are finite" (p. 8). Their footnote (p. 10): the
-  implication (i) ⇒ (ii) "requires the axiom of dependent choice".
+  implication (i) ⇒ (ii) "requires the axiom of dependent choice". The Lean does not use their
+  definition: it uses AMM's next-time well-foundedness (Def 4.3, `IsWellFoundedCoalg`, § II), proved
+  equivalent to accessibility of the child relation (`isWellFoundedCoalg_iff_wellFounded`, § VI) at
+  `[propext, Quot.sound]`, without `Classical.choice`.
 
 ## Prior formalizations
 
@@ -28,7 +31,7 @@ Science, doi:10.1017/S0960129515000481 (author copy read 2026-11-28).
   predicate, and `RCoalg`, a coalgebra with `forall x, RecF c x`. P. 32:10:
   `hylo_uniq (g : Alg F B) (h : RCoalg F A) (f : A ~> B) : f =e hylo g h <-> f =e g \o fmap f \o h`.
   Abstract: the formalisation "is fully axiom-free". Code: dcastrop/rocq-hylomorphisms at commit
-  `72d23038`, `theories/Core/FCoalgebra.v` (the paper's supplementary link names
+  `72d23038d3d04985c2158ba59b8a32928953d1bb`, `theories/Core/FCoalgebra.v` (the paper's supplementary link names
   `dcastrop/coq-hylomorphisms`): `child`, `RecF_Acc : RecF c x <-> Acc (child c) x` and
   `RecP_well_founded : RecP c <-> well_founded (child c)`. Read, not elaborated. So the forward
   direction (terminating ⇒ exactly one solution) and the child-relation accessibility shape are
@@ -53,9 +56,12 @@ Science, doi:10.1017/S0960129515000481 (author copy read 2026-11-28).
 The mathematics of §§ VI–VII is on paper in Jeannin–Kozen–Silva Thm 3.3 and AMM. What is added is a
 Lean formalization, measured `[propext, Quot.sound]` (table below), of:
 
-- § VI: AMM's next-time well-foundedness (Def 4.3) and its equivalence with accessibility of the child
-  relation (`isWellFoundedCoalg_iff_wellFounded`), the bridge between the next-time and the
-  accessibility shapes.
+- § VI: `isWellFoundedCoalg_iff_wellFounded`, the equivalence of next-time well-foundedness
+  (`IsWellFoundedCoalg`, AMM Def 4.3, defined in § II) with accessibility of the child relation. On
+  paper this is the `PFunctor` case of MeTTapedia's uniform-QPF `isWellFounded_iff_accessible`
+  (`QPFMeet.lean` at the commit above): a polynomial functor is a uniform QPF with `abs` and `repr`
+  the identity. No Mathlib instance for that was located and the specialization was not elaborated.
+  What § VI adds is the choice-free footprint, measured below.
 - § VII, forward: `isRecursiveCoalg_of_isWellFoundedCoalg`, the Lean counterpart at `PFunctor` of
   Castro Perez–Paviotti–Vollmer's `hylo_uniq`, and the polynomial-functor case of MeTTapedia's
   uniform-QPF `uniform_wellFounded_recursive`.
@@ -69,7 +75,7 @@ The parametric form and the converse were not located in rocq-hylomorphisms or M
 
 - rocq-hylomorphisms: GitHub code search `repo:dcastrop/rocq-hylomorphisms RecP` (7 files, results
   complete), where no lemma concludes `RecP` from uniqueness of solutions. `theories/Core/FCoalgebra.v`
-  was read whole at `72d23038`. Its `RecP_well_founded` is the accessibility characterization, and its
+  was read whole at `72d23038d3d04985c2158ba59b8a32928953d1bb`. Its `RecP_well_founded` is the accessibility characterization, and its
   `fin_ana_rcoalg` concludes `RecP` from finiteness of the unfolding, not from uniqueness.
 - MeTTapedia: GitHub code search `repo:zariuq/MeTTapedia IsRecursive IsWellFounded` (3 files, results
   complete) and a read of the files named above.

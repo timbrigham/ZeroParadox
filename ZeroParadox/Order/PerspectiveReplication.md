@@ -16,8 +16,11 @@ carriers.
 - `AccessShrinks` is not determined by cardinality: ℕ and `MOmega` are both countably infinite, and
   only `MOmega` satisfies it (the `example` in § V of the Lean file).
 
-Statement: CARRIER. DA-3-C1 ("no position within an instantiation replicates the outside view") has
-two readings, and which one holds depends on the carrier.
+Statement: CARRIER. DA-3-C1 ("no position within an instantiation replicates the outside view"), read
+as set inclusion, holds in every ZP semilattice (`t_snap_accessible_proper_subset`); read as either
+predicate (`AccessShrinks`, `NoPositionReplicates`), it holds or fails by carrier: finite carriers
+satisfy both (`accessShrinks_of_finite`, `noPositionReplicates_of_finite`), and ℕ and `Ordinal` fail
+both (the four `not_*` theorems below).
 
 - Set inclusion holds in every ZP semilattice: `t_snap_accessible_proper_subset`
   (`ZeroParadox/Order/Snap.lean`). This includes ℕ under `max`, where ⊥ of ℕ is 0 (the `example` in
@@ -29,8 +32,7 @@ two readings, and which one holds depends on the carrier.
 ## Carriers
 
 - `MOmega`: `bot`, one atom per natural number, `top`. The Lean builds a join-semilattice
-  (`SemilatticeSup` with `OrderBot`) in which `top` is the greatest element and the longest chain has
-  length 2. This is the `M_n` shape (`bot`, `n` pairwise incomparable atoms, `top`) with ℕ-many atoms.
+  (`SemilatticeSup` with `OrderBot`). This is the `M_n` shape (`bot`, `n` pairwise incomparable atoms, `top`) with ℕ-many atoms.
   Its ZP-A semilattice is `mOmegaZPS`, and ZP-A's induced order is its own order (`mOmega_zps_eq`).
 - `MOmegaStem`: `MOmega` with a point `stem` inserted between `bot` and the atoms. Its ZP-A semilattice
   is `mOmegaStemZPS` (`mOmegaStem_zps_eq`). It fails `AccessShrinks` (`mOmegaStem_not_accessShrinks`)
