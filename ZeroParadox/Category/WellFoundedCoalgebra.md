@@ -60,8 +60,15 @@ Lean formalization, measured `[propext, Quot.sound]` (table below), of:
   (`IsWellFoundedCoalg`, AMM Def 4.3, defined in § II) with accessibility of the child relation. On
   paper this is the `PFunctor` case of MeTTapedia's uniform-QPF `isWellFounded_iff_accessible`
   (`QPFMeet.lean` at the commit above): a polynomial functor is a uniform QPF with `abs` and `repr`
-  the identity. No Mathlib instance for that was located and the specialization was not elaborated.
-  What § VI adds is the choice-free footprint, measured below.
+  the identity. The corpus instance `pfunctorQPF` (`ZeroParadox/Computability/NatListRegime.lean`)
+  gives `QPF P.Obj`, with no uniformity proof beside it, and the specialization was not elaborated. A
+  uniform-QPF instance for univariate `PFunctor` was not located in the pinned Mathlib as of
+  2026-11-29, searched as follows: grep of `Mathlib/Data/QPF` for QPF instances, which finds only the
+  multivariate `MvPFunctor.instMvQPFObj`. What § VI adds is the statement at `PFunctor` in this
+  corpus's Lean, footprint `[propext, Quot.sound]`, measured below. That footprint is not a delta for
+  § VI: MeTTapedia's `isWellFounded_iff_accessible`, reconstructed verbatim from that commit on this
+  corpus's pinned Mathlib (2026-11-29), also prints `[propext, Quot.sound]`; that measures a
+  reconstruction, not their build at their own pin.
 - § VII, forward: `isRecursiveCoalg_of_isWellFoundedCoalg`, the Lean counterpart at `PFunctor` of
   Castro Perez–Paviotti–Vollmer's `hylo_uniq`, and the polynomial-functor case of MeTTapedia's
   uniform-QPF `uniform_wellFounded_recursive`.
