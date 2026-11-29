@@ -3,7 +3,7 @@ import ZeroParadox.Valuation.PricedPadicInterface
 import Mathlib.Tactic
 
 /-!
-# The ω-tower's 2-adic collapse as eventual divisibility on ℕ (choice-free)
+# The ω-tower's 2-adic collapse as eventual divisibility on ℕ (the ℕ restatement is choice-free; the `ℤ_[2]` bridges are not)
 
 A restatement on `ℕ` of STATEMENT-CARRIED `tower_converges_to_zero` (`ZeroParadox/Ordinal/Gentzen.lean`,
 `ZeroParadox/Category/ChoiceCannotBe.md`), as eventual divisibility by every power of 2, with

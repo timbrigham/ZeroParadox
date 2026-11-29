@@ -96,7 +96,8 @@ variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 `Reading:` INVARIANT: the opposite category and the order dual swap the fork's ends and keep its
 comparison arrow. What is proved to survive them: non-collapse (`forkCollapsesCF_op_iff`,
 `collapse_dual_iff`) and, for the identity's fork, the cover `⊥ ⋖ ⊤` (the `example` in § III
-stating `(⊥ : βᵒᵈ) ⋖ ⊤ ↔ (⊥ : β) ⋖ ⊤`, by `toDual_covBy_toDual_iff`). Not every carrier survives: see the `ℕᵒᵈ` control at the end of § III. -/
+stating `(⊥ : βᵒᵈ) ⋖ ⊤ ↔ (⊥ : β) ⋖ ⊤`, by `toDual_covBy_toDual_iff`). Not every carrier survives:
+see the `ℕᵒᵈ` control at the end of § III. -/
 theorem forkComparisonCF_op {I : Algebra F} (hI : IsInitialAlgebra I) {T : Coalgebra F}
     (hT : IsTerminalCoalgebra T) :
     forkComparisonCF (isInitialOp hT) (isTerminalOp hI) = (forkComparisonCF hI hT).op := by

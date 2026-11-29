@@ -501,8 +501,7 @@ theorem smooth_monos_factorizing {J : Type u} [SmallCategory J] [IsFiltered J] [
 Prior art: Adámek, Milius, Moss, arXiv:1910.09401v2, Cor 4.13 p. 18 (credited there to Taylor,
 *Practical Foundations of Mathematics*, Rem. 6.3.4): for a set functor preserving intersections a
 coalgebra is well-founded iff its canonical graph is; Ex 4.14(5) p. 18 names the canonical graph of a
-polynomial-functor coalgebra (an edge to each entry of the tuple `α(a)`), for a finitary signature;
-Lean's `PFunctor` has any arity. Here the relation side is Lean's `WellFounded` (accessibility), not
+polynomial-functor coalgebra (an edge to each entry of the tuple `α(a)`). Here the relation side is Lean's `WellFounded` (accessibility), not
 "no infinite path" (their Ex 4.5(1)). Prior Lean (MeTTapedia, uniform QPFs), of which this section is
 the polynomial-functor case: `ZeroParadox/Category/WellFoundedCoalgebra.md`. -/
 
