@@ -28,6 +28,7 @@ import ZeroParadox.Settheory.Curry
 import ZeroParadox.Settheory.Tarski
 import ZeroParadox.Settheory.FixedPointFork
 import ZeroParadox.Settheory.ForkSchema
+import ZeroParadox.Settheory.ForkDuality
 import ZeroParadox.Category.LawvereTwoAdic
 import ZeroParadox.Multihomed.HilbertDiagonal
 import ZeroParadox.Order.UpAndOver
@@ -2587,6 +2588,7 @@ example {α : Type} [CompleteLattice α] (f : α →o α) :
     (ZeroParadox.fork_collapse_iff f).symm
 #check @ZeroParadox.forkCollapses_iff_existsUnique_fixed -- Statement: the same fork as initial algebra (`lfp`) against terminal coalgebra (`gfp`): the canonical comparison is an isomorphism iff `f` has a unique fixed point (`ZeroParadox/Settheory/ForkSchema.lean`)
 #check @ZeroParadox.forkCollapsesCF_iff_existsUnique_fixed -- Statement: the same equivalence over explicit universal properties (`IsInitialAlgebra`, `IsTerminalCoalgebra`), with no `Classical.choice`
+#check @ZeroParadox.forkComparisonCF_op -- Statement: under the opposite category the ends swap (terminal coalgebra to initial `F.op`-algebra, initial algebra to terminal `F.op`-coalgebra) and the comparison is the same morphism read in `Cᵒᵖ`, so collapse is self-dual (`forkCollapsesCF_op_iff`, `ZeroParadox/Settheory/ForkDuality.lean`)
 #check @ZeroParadox.idPF_fork_not_collapses -- Statement: for the one-child polynomial functor on `Type`, that comparison is never an isomorphism, at any chosen initial algebra and terminal coalgebra
 #check @ZeroParadox.Motion.selfOnlyAt_ofFun_lfp  -- Statement: the existence half: on a complete lattice, for a monotone `f`, `f.lfp` steps to itself only in `ofFun f` (`OrderHom.map_lfp`)
 #check @ZeroParadox.Motion.not_monotone_of_forall_leavesAt -- Statement: so if `ofFun f` steps elsewhere at every point of a complete lattice, `f` is not monotone; one way
