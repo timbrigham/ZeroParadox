@@ -477942,8 +477942,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5272,
-        "files": 252
+        "declarations": 5307,
+        "files": 255
       },
       "entries": [
         {
@@ -487067,6 +487067,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0b8cf4e3-1839-4068-97f7-f221a64360b9",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_forkCollapses_of_isEmpty_of_nonempty",
+            "short": "not_forkCollapses_of_isEmpty_of_nonempty"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_forkCollapses_of_isEmpty_of_nonempty",
+            "short": "not_forkCollapses_of_isEmpty_of_nonempty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0baa2081-759d-4ccc-9647-c41a6d1004be",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -487909,6 +487946,41 @@
             ]
           },
           "reason": "Limit retraction (Abate-Bedford) as the UP leg of a die motion: orbit convergence is finite arrival at a landing or a stage closure, with controls, healed/torn conjugacy and Q2/R instances (ZeroParadox/Multihomed/LimitMotion.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0c85eeee-dcbb-4c55-a528-8f2dde62414e",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat_tower_succ",
+            "short": "cnfToNat_tower_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat_tower_succ",
+            "short": "cnfToNat_tower_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -491265,6 +491337,44 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "10f54f89-b75c-4229-8a98-eb6b0de80ffc",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.idPF_fork_not_collapses",
+            "short": "idPF_fork_not_collapses"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.idPF_fork_not_collapses",
+            "short": "idPF_fork_not_collapses",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -498655,6 +498765,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1b30e71e-cb9c-47bb-8519-9f58d7bb4346",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dyadicCollapse",
+            "short": "dyadicCollapse"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dyadicCollapse",
+            "short": "dyadicCollapse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -508254,6 +508399,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "286888ab-dcb8-454b-8017-81346e48709a",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pemptyAlgebra",
+            "short": "pemptyAlgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pemptyAlgebra",
+            "short": "pemptyAlgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "28808d6f-e6cf-4a04-b237-4c67fa707f32",
           "new": {
             "file": "ZeroParadox/Computability/GapDecoder.lean",
@@ -516396,6 +516578,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "32e3a177-9746-49b0-8e78-2a228e539c7c",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapses_iff_lfp_eq_gfp",
+            "short": "forkCollapses_iff_lfp_eq_gfp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapses_iff_lfp_eq_gfp",
+            "short": "forkCollapses_iff_lfp_eq_gfp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "32ec191e-ef7d-4d69-9f5f-f649a0bad81a",
           "new": {
             "file": "ZeroParadox/Information/BrudnoBridge.lean",
@@ -518750,6 +518970,41 @@
             ]
           },
           "reason": "QHOST-SELFMEM-1 build-both (2026-10-20): the singleton-reading strengthening of QuineHost and its measurements",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "36ec39e1-4101-4276-badc-6f30adc171ba",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_two_mul",
+            "short": "v2nat_two_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_two_mul",
+            "short": "v2nat_two_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -527724,6 +527979,43 @@
             ]
           },
           "reason": "Lane Q 2026-11-01: the Quine-atom role (SelfOnlyAt) stated in the die, unoccupied in ZFSet, occupied in Cofix idPF_Coalgebra",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "43219c0d-6560-427a-ada7-8c2d3a5055a1",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkComparison",
+            "short": "forkComparison"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkComparison",
+            "short": "forkComparison",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -540494,6 +540786,46 @@
             ]
           },
           "reason": "Ball line radii in ENNReal: isolated points accumulating only at 0 and top (BallLine.lean section V)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "537de834-4e06-48db-8b2e-80a7f36c095d",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.childRel",
+            "short": "childRel"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.childRel",
+            "short": "childRel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "WellFoundedCoalgebra § VI: child relation of a PFunctor coalgebra; accessible set fixed by nextTime; wfPart = accessible part",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -554020,6 +554352,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "65e425bb-a851-4e88-8f59-49f0c6eb870b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_eq_padicValNat",
+            "short": "v2nat_eq_padicValNat"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_eq_padicValNat",
+            "short": "v2nat_eq_padicValNat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6618472d-4e44-455f-bda2-bf117bb9387f",
           "new": {
@@ -554267,6 +554634,43 @@
             ]
           },
           "reason": "Dial.lean § XI (2026-11-26): the dial on the die. A Markov kernel subordinate to the step relation (a Markov chain whose directed graph lies in Motion.step, Levin-Peres-Wilmer Rem. 1.24); the chain law by Ionescu-Tulcea (Kernel.trajMeasure); geometric holding identified with trials p; almost every run leaves iff leaving has positive weight; controls: no kernel at a point with no step, absorbing points have leave-weight 0, ofFun forces Dirac.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "665a4da9-e875-4e87-b7f1-6f8ef6e3f90a",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.id_fork_not_collapses",
+            "short": "id_fork_not_collapses"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.id_fork_not_collapses",
+            "short": "id_fork_not_collapses",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -560619,6 +561023,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6e87a34d-3aa6-4d73-876d-d425478438b6",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat_natToZ2",
+            "short": "cnfToNat_natToZ2"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat_natToZ2",
+            "short": "cnfToNat_natToZ2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6e890f42-3943-4f39-9c53-b796f622822f",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -561021,6 +561460,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6f458b93-3e9f-4a23-951c-485e4adec3c8",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pemptyIsInitial",
+            "short": "pemptyIsInitial"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pemptyIsInitial",
+            "short": "pemptyIsInitial",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -562579,6 +563055,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "71a3d898-f375-477d-996b-6adc1db1c9eb",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ForkCollapses",
+            "short": "ForkCollapses"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ForkCollapses",
+            "short": "ForkCollapses",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -566775,6 +567288,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "77644648-9ba3-46c1-83cc-87650a1b6cf8",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.initialAsCoalgebra",
+            "short": "initialAsCoalgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.initialAsCoalgebra",
+            "short": "initialAsCoalgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -577802,6 +578352,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "85e5516b-6f1a-4514-9eca-8354af021f0a",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gfpIsTerminal",
+            "short": "gfpIsTerminal"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gfpIsTerminal",
+            "short": "gfpIsTerminal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "85fb38f0-0134-4eff-ae49-a48abdd114e7",
           "new": {
             "file": "ZeroParadox/Information/MaxEntropy.lean",
@@ -581130,6 +581718,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8aae3d5d-f03d-40ea-93ec-1bf58f4f4824",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nextTime_acc_childRel",
+            "short": "nextTime_acc_childRel"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nextTime_acc_childRel",
+            "short": "nextTime_acc_childRel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "WellFoundedCoalgebra § VI: child relation of a PFunctor coalgebra; accessible set fixed by nextTime; wfPart = accessible part",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8ab9a4c6-5eed-4304-8588-69f934f5d402",
           "new": {
             "file": "ZeroParadox/Reals/OrderedField.lean",
@@ -583123,6 +583751,46 @@
             ]
           },
           "reason": "Dial § IV (ruling 125 Q3): N2, the norm image of Z_2 in NNReal; e2 : N-inf order dual =o N2; normN2 = e2 after q2Val; the both-faces bottom carried onto Bool x N2 by transport from boolNInfL_bot_cover_and_limit.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8e0c1331-7690-4784-9616-791561ddb28f",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalg_iff_wellFounded",
+            "short": "isWellFoundedCoalg_iff_wellFounded"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalg_iff_wellFounded",
+            "short": "isWellFoundedCoalg_iff_wellFounded",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "WellFoundedCoalgebra § VI: PFunctor coalgebra well-founded (AMM Def 4.3) iff child relation WellFounded; AMM Cor 4.13 (Taylor) at polynomial functors, choice-free",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -586713,6 +587381,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "927ff582-18ca-41f3-a0be-b1304572cf42",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkComparison_unique",
+            "short": "forkComparison_unique"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkComparison_unique",
+            "short": "forkComparison_unique",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -590674,6 +591379,41 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "97ec742c-4f09-470d-9fe6-ffee057a0b23",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_cnfToNat_tower",
+            "short": "v2nat_cnfToNat_tower"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_cnfToNat_tower",
+            "short": "v2nat_cnfToNat_tower",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -601902,6 +602642,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a69570bf-dd1b-4bc4-8061-ba507e974a31",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dyadicCollapseStatement",
+            "short": "dyadicCollapseStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dyadicCollapseStatement",
+            "short": "dyadicCollapseStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a69989ea-16b0-420d-a704-16965304f4d4",
           "new": {
             "file": "ZeroParadox/Computability/OutputSeparates.lean",
@@ -604279,6 +605054,41 @@
             ]
           },
           "reason": "Probe-2 landed in PolePassage: first step at 0 of an ordered group iff not dense, and the dense-valued HahnSeries control",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a930cba1-14dd-446f-b67b-bd9c88a20528",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_odd",
+            "short": "v2nat_odd"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_odd",
+            "short": "v2nat_odd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -608679,6 +609489,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ae777e05-5957-4706-a57d-c2389330bb54",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gfpCoalgebra",
+            "short": "gfpCoalgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gfpCoalgebra",
+            "short": "gfpCoalgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ae8bd5d3-c099-479f-9805-b4e0d1c2fb04",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -609819,6 +610667,41 @@
             ]
           },
           "reason": "RiemannSphere § 0: inversion on OnePoint K over any proper normed field, with ℚ₂ and ℝ instances (ZPQ-REALS-NO-REPAIR-1 evidence, ruling 64)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "afb94b7b-c64a-4875-959d-3649e18979c3",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tendsto_of_dyadicCollapse",
+            "short": "tendsto_of_dyadicCollapse"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tendsto_of_dyadicCollapse",
+            "short": "tendsto_of_dyadicCollapse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -612833,6 +613716,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b36d3b4a-c616-4708-ba99-4370fe561f61",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.idPFFunctor",
+            "short": "idPFFunctor"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.idPFFunctor",
+            "short": "idPFFunctor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -623551,6 +624471,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c1c5c5f3-378d-486c-94eb-bd04bed9a1ad",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat",
+            "short": "cnfToNat"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat",
+            "short": "cnfToNat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c1f0a74d-7661-4d8b-93d8-20ba937ba563",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -627400,6 +628355,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c6e83246-b0a9-41c2-81bd-3e795687671b",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.punitCoalgebra",
+            "short": "punitCoalgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.punitCoalgebra",
+            "short": "punitCoalgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -634793,6 +635785,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cfca5829-f66d-403d-b532-147a93b61c10",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapses_iff_existsUnique_fixed",
+            "short": "forkCollapses_iff_existsUnique_fixed"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapses_iff_existsUnique_fixed",
+            "short": "forkCollapses_iff_existsUnique_fixed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cfcbb3a9-c176-4ee6-90d5-5439189d9ba1",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -640529,6 +641559,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d7363b54-56d9-4a69-9a6d-d12c5f71285b",
+          "new": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wfPart_eq_acc",
+            "short": "wfPart_eq_acc"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wfPart_eq_acc",
+            "short": "wfPart_eq_acc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "WellFoundedCoalgebra § VI: child relation of a PFunctor coalgebra; accessible set fixed by nextTime; wfPart = accessible part",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d7464e5f-788f-45e4-a4dd-4a82f4031b83",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -644861,6 +645931,44 @@
             ]
           },
           "reason": "Die arc 1 2026-11-01: CC-2 restated as the Quine-atom role (SelfOnlyAt); bot is the only occupant under selfApp and in a QuineAtomHost",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dca8d5c5-1f93-4ed4-b241-8549ddde9c73",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.lfpIsInitial",
+            "short": "lfpIsInitial"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.lfpIsInitial",
+            "short": "lfpIsInitial",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -649767,6 +650875,41 @@
             ]
           },
           "reason": "Dial § XII every-window subsection: n-time reversal under detailed balance for any observer, and coarse_graining_trade.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e2fb174e-b298-4433-b02c-efcdb31022f9",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_two_pow",
+            "short": "v2nat_two_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_two_pow",
+            "short": "v2nat_two_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -658107,6 +659250,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "eca7406a-860d-4119-8de6-6367b43ed5a1",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.towerConvergesStatement",
+            "short": "towerConvergesStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.towerConvergesStatement",
+            "short": "towerConvergesStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ecade73d-f103-457a-accf-e311a4579c43",
           "new": {
             "file": "ZeroParadox/Multihomed/OrbitDie.lean",
@@ -659061,6 +660239,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "edaf52ea-ad08-431c-9d7c-b41be87ef924",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.punitIsTerminal",
+            "short": "punitIsTerminal"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.punitIsTerminal",
+            "short": "punitIsTerminal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -663211,6 +664426,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "f38600d5-707c-47c1-9c52-d124cf3c77a9",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.lfpAlgebra",
+            "short": "lfpAlgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.lfpAlgebra",
+            "short": "lfpAlgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "f39ee72c-1b8c-48c7-9860-0c9107bd469b",
           "new": {
@@ -663456,6 +664709,41 @@
             ]
           },
           "reason": "Dial § IV (ruling 125 Q3): N2, the norm image of Z_2 in NNReal; e2 : N-inf order dual =o N2; normN2 = e2 after q2Val; the both-faces bottom carried onto Bool x N2 by transport from boolNInfL_bot_cover_and_limit.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f3ef693d-5e3f-4e2f-8f62-27360ed47b91",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.natToZ2_valuation",
+            "short": "natToZ2_valuation"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.natToZ2_valuation",
+            "short": "natToZ2_valuation",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
           "verify": {
             "axioms": null,
             "sorry_free": null

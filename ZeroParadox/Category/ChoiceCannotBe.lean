@@ -5,6 +5,7 @@ import ZeroParadox.Category.DoubleNegationNucleus
 import ZeroParadox.Category.ExcludedMiddleBridge
 import ZeroParadox.Valuation.PoleChartSelection
 import ZeroParadox.Ordinal.SyntacticCollapse
+import ZeroParadox.Ordinal.DyadicCollapse
 import ZeroParadox.Computability.RootCutTrichotomy
 import ZeroParadox.Computability.ChoicePurityInvariant
 import ZeroParadox.Settheory.Wall
@@ -76,6 +77,13 @@ footprint; `[propext]` means propositional extensionality only. -/
 -- collapse is choice-free. See `ZeroParadox/Ordinal/SyntacticCollapse.md`'s "What this does NOT establish".
 #check @ZeroParadox.synCollapse_epsN
 #check @ZeroParadox.synVal_mono
+-- Statement: a restatement on `ℕ` of STATEMENT-CARRIED `tower_converges_to_zero`: for every `k`,
+-- `2 ^ k` eventually divides `cnfToNat (tower n)`; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.dyadicCollapse
+-- Statement: the bridge back, `tower_converges_to_zero`'s statement proved from `dyadicCollapse`
+-- through `natToZ2 (cnfToNat x.1) = cnfToZp2 x`; measured `[propext, Classical.choice, Quot.sound]`
+-- (`ZeroParadox/Ordinal/DyadicCollapse.lean`).
+#check @ZeroParadox.tendsto_of_dyadicCollapse
 
 -- The ν-side inhabitation witnesses at the root cut: NO axioms. These matter because they REFUTE the
 -- general form of "choice enters precisely where the diagonal fixed point is asserted inhabited."
