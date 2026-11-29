@@ -27,6 +27,7 @@ import ZeroParadox.Settheory.Loeb
 import ZeroParadox.Settheory.Curry
 import ZeroParadox.Settheory.Tarski
 import ZeroParadox.Settheory.FixedPointFork
+import ZeroParadox.Settheory.ForkSchema
 import ZeroParadox.Category.LawvereTwoAdic
 import ZeroParadox.Multihomed.HilbertDiagonal
 import ZeroParadox.Order.UpAndOver
@@ -2584,6 +2585,9 @@ example {α : Type} [CompleteLattice α] (f : α →o α) :
     (∃! y, (ZeroParadox.Motion.ofFun f).SelfOnlyAt y) ↔ f.lfp = f.gfp :=
   (existsUnique_congr fun y => ZeroParadox.Motion.selfOnlyAt_ofFun_iff f y).trans
     (ZeroParadox.fork_collapse_iff f).symm
+#check @ZeroParadox.forkCollapses_iff_existsUnique_fixed -- Statement: the same fork as initial algebra (`lfp`) against terminal coalgebra (`gfp`): the canonical comparison is an isomorphism iff `f` has a unique fixed point (`ZeroParadox/Settheory/ForkSchema.lean`)
+#check @ZeroParadox.forkCollapsesCF_iff_existsUnique_fixed -- Statement: the same equivalence over explicit universal properties (`IsInitialAlgebra`, `IsTerminalCoalgebra`), with no `Classical.choice`
+#check @ZeroParadox.idPF_fork_not_collapses -- Statement: for the one-child polynomial functor on `Type`, that comparison is never an isomorphism, at any chosen initial algebra and terminal coalgebra
 #check @ZeroParadox.Motion.selfOnlyAt_ofFun_lfp  -- Statement: the existence half: on a complete lattice, for a monotone `f`, `f.lfp` steps to itself only in `ofFun f` (`OrderHom.map_lfp`)
 #check @ZeroParadox.Motion.not_monotone_of_forall_leavesAt -- Statement: so if `ofFun f` steps elsewhere at every point of a complete lattice, `f` is not monotone; one way
 -- Statement: `Bool` negation, which steps elsewhere at every point, is not monotone, through it.
