@@ -2,6 +2,7 @@
 -- to the concrete one. Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean
 -- and classified in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Category.WellFoundedCoalgebra
+import ZeroParadox.Settheory.ForkSchema
 import Mathlib.CategoryTheory.Subobject.Types
 import Mathlib.CategoryTheory.Subobject.Lattice
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
@@ -216,6 +217,132 @@ theorem isWellFoundedCoalgCat_iff (P : PFunctor.{u, u})
 
 end Types
 
+/-! ### § V. Recursive coalgebras, categorically (AMM Def 3.2)
+
+Prior art: AMM arXiv:1910.09401v2 Def 3.2 and Ex 3.3(2) p. 11, Cor 3.4 p. 12 (Capretta, Uustalu,
+Vene 2006, Prop. 7); the invertible case: AMM arXiv:2104.09837 (after Capretta et al.), Wißmann,
+Milius arXiv:2405.09504 Lemma 2.20 (Agda). On `Type u` via `Limits.IsInitial`:
+zariuq/MeTTapedia@7d2656ba `Mettapedia/Coalgebra/InitialFinal/Recursive.lean`. Here: any category,
+initiality as `IsInitialAlgebra` (`ZeroParadox/Settheory/ForkSchema.lean` § IV). -/
+
+section RecursiveCat
+open CategoryTheory.Endofunctor
+variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
+
+/-- `Statement:` **recursive coalgebra (AMM Def 3.2).** Every `F`-algebra `A` admits exactly one
+coalgebra-to-algebra morphism `h : V.V ⟶ A.a`, i.e. `h = V.str ≫ F.map h ≫ A.str`. -/
+def IsRecursiveCoalgCat (V : Coalgebra F) : Prop :=
+  ∀ A : Algebra F, ∃! h : V.V ⟶ A.a, h = V.str ≫ F.map h ≫ A.str
+
+/-- `Statement:` if `β` is a two-sided inverse of `α`, then `h` is a coalgebra-to-algebra morphism
+from `α` to `A` iff `h` is an algebra morphism from `β` to `A`. -/
+theorem solution_iff_of_inverse {X : C} {α : X ⟶ F.obj X} {β : F.obj X ⟶ X}
+    (hαβ : α ≫ β = 𝟙 X) (hβα : β ≫ α = 𝟙 (F.obj X)) (A : Algebra F) (h : X ⟶ A.a) :
+    h = α ≫ F.map h ≫ A.str ↔ F.map h ≫ A.str = β ≫ h := by
+  constructor
+  · intro hh
+    conv_rhs => rw [hh]
+    rw [← Category.assoc, hβα, Category.id_comp]
+  · intro hh
+    rw [hh, ← Category.assoc, hαβ, Category.id_comp]
+
+/-- `Statement:` if `β` is a two-sided inverse of `α`, the coalgebra `(X, α)` is recursive iff
+every algebra receives exactly one algebra morphism from `(X, β)` (initiality stated as a
+proposition). -/
+theorem isRecursiveCoalgCat_iff_initial {X : C} {α : X ⟶ F.obj X} {β : F.obj X ⟶ X}
+    (hαβ : α ≫ β = 𝟙 X) (hβα : β ≫ α = 𝟙 (F.obj X)) :
+    IsRecursiveCoalgCat (⟨X, α⟩ : Coalgebra F) ↔
+      ∀ B : Algebra F, ∃ m : (⟨X, β⟩ : Algebra F) ⟶ B, ∀ m', m' = m := by
+  constructor
+  · intro hrec B
+    obtain ⟨h, hh, hu⟩ := hrec B
+    refine ⟨⟨h, (solution_iff_of_inverse hαβ hβα B h).1 hh⟩, fun m' => ?_⟩
+    exact Algebra.Hom.ext (hu m'.f ((solution_iff_of_inverse hαβ hβα B m'.f).2 m'.h))
+  · intro hini B
+    obtain ⟨m, hm⟩ := hini B
+    refine ⟨m.f, (solution_iff_of_inverse hαβ hβα B m.f).2 m.h, fun h hh => ?_⟩
+    exact congrArg Algebra.Hom.f (hm ⟨h, (solution_iff_of_inverse hαβ hβα B h).1 hh⟩)
+
+/-- `Statement:` an initial algebra `I`, read as a coalgebra along `hI.strInv` (Lambek), is
+recursive (AMM Ex 3.3(2)). -/
+theorem IsInitialAlgebra.isRecursiveCoalgCat {I : Algebra F} (hI : IsInitialAlgebra I) :
+    IsRecursiveCoalgCat hI.toCoalgebra :=
+  (isRecursiveCoalgCat_iff_initial (β := I.str) hI.strInv_str hI.str_strInv).2
+    fun B => ⟨hI.desc B, hI.uniq B⟩
+
+end RecursiveCat
+
+/-! ### § VI. The recursive bridge on `Type u` -/
+
+section TypesRecursive
+open CategoryTheory.Endofunctor
+variable {X : Type u}
+
+/-- `Statement:` for a polynomial functor on `Type u`, `IsRecursiveCoalgCat` of `(X, α)` and the
+concrete `IsRecursiveCoalg` of the underlying function are equivalent. -/
+theorem isRecursiveCoalgCat_iff (P : PFunctor.{u, u}) (α : X ⟶ (ofTypeFunctor P.Obj).obj X) :
+    IsRecursiveCoalgCat (⟨X, α⟩ : Coalgebra (ofTypeFunctor P.Obj))
+      ↔ IsRecursiveCoalg (P := P) (ConcreteCategory.hom α) := by
+  constructor
+  · intro hcat A e
+    obtain ⟨h, hh, hu⟩ := hcat ⟨A, TypeCat.ofHom e⟩
+    refine ⟨ConcreteCategory.hom h, fun x => ConcreteCategory.congr_hom hh x, ?_⟩
+    intro g hg
+    have := hu (TypeCat.ofHom g) (by ext x; exact hg x)
+    rw [← this]; rfl
+  · intro hset A
+    obtain ⟨h, hh, hu⟩ := hset A.a (ConcreteCategory.hom A.str)
+    refine ⟨TypeCat.ofHom h, by ext x; exact hh x, ?_⟩
+    intro g hg
+    have := hu (ConcreteCategory.hom g) (fun x => ConcreteCategory.congr_hom hg x)
+    ext x; exact congrFun this x
+
+/-- `Statement:` for a polynomial functor on `Type u`, the categorical recursive and well-founded
+predicates agree: `IsRecursiveCoalgCat` of `(X, α)` iff `IsWellFoundedCoalgCat` of `α`. -/
+theorem isRecursiveCoalgCat_iff_isWellFoundedCoalgCat (P : PFunctor.{u, u})
+    (α : X ⟶ (ofTypeFunctor P.Obj).obj X) :
+    IsRecursiveCoalgCat (⟨X, α⟩ : Coalgebra (ofTypeFunctor P.Obj))
+      ↔ IsWellFoundedCoalgCat (ofTypeFunctor P.Obj) α :=
+  (isRecursiveCoalgCat_iff P α).trans
+    ((isRecursiveCoalg_iff _).trans (isWellFoundedCoalgCat_iff P α).symm)
+
+-- `Statement:` CONTROL (identity functor, empty carrier): `(PEmpty, 𝟙)` is recursive.
+example : IsRecursiveCoalgCat (⟨PEmpty.{u+1}, 𝟙 _⟩ : Coalgebra (𝟭 (Type u))) :=
+  fun A => ⟨TypeCat.ofHom fun x => x.elim, by ext x; exact x.elim,
+    fun _ _ => by ext x; exact x.elim⟩
+
+-- `Statement:` CONTROL (identity functor, the self-loop): `(PUnit, 𝟙)` is NOT recursive; the algebra
+-- `𝟙` on `ULift Bool` receives the two solutions `const true` and `const false`.
+example : ¬ IsRecursiveCoalgCat (⟨PUnit.{u+1}, 𝟙 _⟩ : Coalgebra (𝟭 (Type u))) := by
+  intro h
+  obtain ⟨_, -, hu⟩ := h ⟨ULift.{u} Bool, 𝟙 _⟩
+  have a := hu (TypeCat.ofHom fun _ => ⟨true⟩) (by ext; rfl)
+  have b := hu (TypeCat.ofHom fun _ => ⟨false⟩) (by ext; rfl)
+  have := congrArg (fun k => (ConcreteCategory.hom k PUnit.unit).down) (a.trans b.symm)
+  exact Bool.noConfusion this
+
+-- `Statement:` CONTROL (invertibility is load-bearing in `isRecursiveCoalgCat_iff_initial`): for
+-- `Option`, the coalgebra `(PUnit, const none)` is recursive, while no algebra on `PUnit` is initial.
+example : IsRecursiveCoalgCat
+    (⟨PUnit.{1}, TypeCat.ofHom fun _ => (none : Option PUnit)⟩ : Coalgebra (ofTypeFunctor Option)) :=
+  fun A => ⟨TypeCat.ofHom fun _ => ConcreteCategory.hom A.str none, by ext; rfl,
+    fun g hg => by ext x; exact ConcreteCategory.congr_hom hg x⟩
+example (s : Option PUnit.{1} → PUnit.{1}) :
+    ¬ ∀ B : Algebra (ofTypeFunctor Option),
+      ∃ m : (⟨PUnit.{1}, TypeCat.ofHom s⟩ : Algebra (ofTypeFunctor Option)) ⟶ B, ∀ m', m' = m := by
+  intro h
+  obtain ⟨m, -⟩ := h ⟨Bool, TypeCat.ofHom fun o => match o with | none => false | some b => !b⟩
+  have h1 : false = ConcreteCategory.hom m.f PUnit.unit := by
+    have := ConcreteCategory.congr_hom m.h (none : Option PUnit.{1})
+    exact this
+  have h2 : (!ConcreteCategory.hom m.f PUnit.unit) = ConcreteCategory.hom m.f PUnit.unit := by
+    have := ConcreteCategory.congr_hom m.h (some PUnit.unit : Option PUnit.{1})
+    exact this
+  rw [← h1] at h2
+  exact Bool.noConfusion h2
+
+end TypesRecursive
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check
@@ -247,5 +374,15 @@ open ZeroParadox
 #print axioms ZeroParadox.toSet_injective
 #print axioms ZeroParadox.toSet_nextTimeCat
 #print axioms ZeroParadox.isWellFoundedCoalgCat_iff
+-- § V and § VI: no `Subobject` and no `Limits` in the statements. Measured 2026-11-28:
+-- `IsRecursiveCoalgCat`, `solution_iff_of_inverse` no axioms; the next three `[propext, Quot.sound]`;
+-- `isRecursiveCoalgCat_iff_isWellFoundedCoalgCat` carries `Classical.choice` through
+-- `isWellFoundedCoalgCat_iff` (the `Subobject` side).
+#print axioms ZeroParadox.IsRecursiveCoalgCat
+#print axioms ZeroParadox.solution_iff_of_inverse
+#print axioms ZeroParadox.isRecursiveCoalgCat_iff_initial
+#print axioms ZeroParadox.IsInitialAlgebra.isRecursiveCoalgCat
+#print axioms ZeroParadox.isRecursiveCoalgCat_iff
+#print axioms ZeroParadox.isRecursiveCoalgCat_iff_isWellFoundedCoalgCat
 
 end PurityCheck
