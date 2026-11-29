@@ -286,6 +286,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Order/MarkovPlacement.lean` - The unplaced node: does the Markov attractor (#2) admit ANY order-extremal or categorical placement?
 - `ZeroParadox/Order/MotionFlips.lean` - Which leg first, which way the legs point, which way time runs
 - `ZeroParadox/Order/OrbitDichotomy.lean` - The orbit dichotomy — "one or infinitely many", no finite middle (probe)
+- `ZeroParadox/Order/PerspectiveReplication.lean` - Position replication: when an up-set holds an order-copy of the whole carrier (DA-3-C1)
+  - ride-along docs: `ZeroParadox/Order/PerspectiveReplication.md` - Position replication: prior art, carriers and controls
 - `ZeroParadox/Order/ProofFloorHomset.lean` - Axis III over the proof-theory floor #1 (the hom-set carrier convention)
 - `ZeroParadox/Order/SeamSchema.lean` - A shared "seam schema" for the QPF root-seam and the lattice selfApp seam; this file exhibits no map between the two settings
 - `ZeroParadox/Order/WellFoundedObstruct.lean` - Well-foundedness obstructs the attractor character of the μ floor
