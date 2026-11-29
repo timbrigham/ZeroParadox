@@ -91,15 +91,17 @@ literal Quine atom in `ZFSet`. Separately, at the level of types, Cantor is `can
   history from 2026-10-02, with these faces off it: Cantor (`cantor_surjective'`) and Tarski's Boolean form
   (`not_surjective_bool`), both with no axioms (measured 2026-11-29), and Rice for an abstract decider
   (`not_representable_decider`) in `Lawvere.lean`; Kleene (`kleene`) and Rice on codes
-  (`not_computablePred_of_extensional`) in `Kleene.lean`; Löb, Gödel's second theorem and Curry (`loeb`,
-  `goedel_second`, `curry`) in `Provability.lean`. No declaration NAMED for Russell or the halting problem
+  (`not_computablePred_of_extensional`) in `Kleene.lean`; Löb and Gödel's second theorem (`loeb`,
+  `goedel_second`, through `Diagonalizable` and `exists_fixedPoint`) in `Provability.lean`. Curry (`curry`)
+  is in `Provability.lean` too and is not off the engine: it takes Curry sentences as a hypothesis and goes
+  through `loeb_of_hasLoebSentences`. No declaration NAMED for Russell or the halting problem
   was located there as of 2026-11-29 (all six `Logic/Diagonal` files at 7d2656ba, by declaration name and a
   case-insensitive grep for `russell` and `halt`), and the STATEMENTS are there: `russell_via_engine`'s type,
   `∀ {A} (mem : A → A → Prop), ¬Function.Surjective mem`, is `cantor_surjective'`'s (`Set α` unfolds to
   `α → Prop`; it is also our own `cantor_via_engine`'s), and `no_self_decider`'s,
   `∀ {A} (g : A → A → Bool), ¬Function.Surjective g`, is `not_surjective_bool`'s (both identities checked by
   `rfl` against the MeTTapedia signatures, 2026-11-29). So the PRESENTATION delta above is shared with
-  MeTTapedia, whose engine has the statements of all four as corollaries; what this corpus adds is reading two of those
+  MeTTapedia, whose engine (`lawvere`) is the first of the four and has the statements of the other three as corollaries; what this corpus adds is reading two of those
   statements as Russell and as the halting diagonal, and the link to ⊥. The halting problem on a real
   machine model, `self_halting_undecidable`, is a separate witness, not off the engine (the table below).
 - The **well-founded / membership / Bool / logical** re-proofs have exact library equivalents too,
