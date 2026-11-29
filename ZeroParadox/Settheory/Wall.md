@@ -85,20 +85,23 @@ literal Quine atom in `ZFSet`. Separately, at the level of types, Cantor is `can
   own docstring calls it an instance of Lawvere's fixed-point theorem), with `Function.cantor_surjective`
   for Cantor. `lawvere_fixedpoint` and `cantor_via_engine` are independent axiom-free re-derivations,
   kept for a self-contained family. The honest delta is the PRESENTATION — all four (Lawvere + Cantor +
-  Russell + Turing) as corollaries off one named engine — not the theorems, which are not new.
+  Russell + Turing) as corollaries off one named engine — not the theorems, which are not new, and that
+  presentation is shared with MeTTapedia (next bullet).
 - **MeTTapedia** (zariuq/MeTTapedia@7d2656ba, `Logic/Diagonal/`) formalized the same engine later, in its
   history from 2026-10-02, with these faces off it: Cantor (`cantor_surjective'`) and Tarski's Boolean form
   (`not_surjective_bool`), both with no axioms (measured 2026-11-29), and Rice for an abstract decider
   (`not_representable_decider`) in `Lawvere.lean`; Kleene (`kleene`) and Rice on codes
   (`not_computablePred_of_extensional`) in `Kleene.lean`; Löb, Gödel's second theorem and Curry (`loeb`,
-  `goedel_second`, `curry`) in `Provability.lean`. The Russell and Turing (halting-problem) corollaries of
-  that engine were not located there as of 2026-11-29, searched as follows: all six `Logic/Diagonal` files
-  at 7d2656ba, by declaration name and a case-insensitive grep for `russell` and `halt` (one hit, an
-  `import` of Mathlib's `Computability.Halting`); and GitHub code search over the repository for `russell`
-  (141 hits) and `halting` (156 hits), positive control `lawvere` (38 hits): the 20 files that reference the
-  `Mettapedia.Logic.Diagonal` namespace do not include the Russell-set and halting files among the hits
-  read. So part of the PRESENTATION delta above is shared with MeTTapedia; this corpus also has the Russell
-  and Turing faces off the one engine, and the link to ⊥.
+  `goedel_second`, `curry`) in `Provability.lean`. No declaration NAMED for Russell or the halting problem
+  was located there as of 2026-11-29 (all six `Logic/Diagonal` files at 7d2656ba, by declaration name and a
+  case-insensitive grep for `russell` and `halt`), and the STATEMENTS are there: `russell_via_engine`'s type,
+  `∀ {A} (mem : A → A → Prop), ¬Function.Surjective mem`, is `cantor_surjective'`'s (`Set α` unfolds to
+  `α → Prop`; it is also our own `cantor_via_engine`'s), and `no_self_decider`'s,
+  `∀ {A} (g : A → A → Bool), ¬Function.Surjective g`, is `not_surjective_bool`'s (both identities checked by
+  `rfl` against the MeTTapedia signatures, 2026-11-29). So the PRESENTATION delta above is shared with
+  MeTTapedia, whose engine has the statements of all four as corollaries; what this corpus adds is reading two of those
+  statements as Russell and as the halting diagonal, and the link to ⊥. The halting problem on a real
+  machine model, `self_halting_undecidable`, is a separate witness, not off the engine (the table below).
 - The **well-founded / membership / Bool / logical** re-proofs have exact library equivalents too,
   kept as self-contained hubs alongside the function-fixed-point ones: `wf_no_selfloop` is Mathlib's
   `WellFounded.irrefl` (`Mathlib/Order/WellFounded.lean`); `no_quine_atom` (`x ∉ x`) is
