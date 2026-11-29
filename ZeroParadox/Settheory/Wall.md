@@ -88,8 +88,8 @@ literal Quine atom in `ZFSet`. Separately, at the level of types, Cantor is `can
   Russell + Turing) as corollaries off one named engine — not the theorems, which are not new.
 - **MeTTapedia** (zariuq/MeTTapedia@7d2656ba, `Logic/Diagonal/Lawvere.lean`) formalizes the same engine with
   Cantor (`cantor_surjective'`) and Tarski's Boolean form (`not_surjective_bool`) as corollaries, all with no
-  axioms (measured 2026-11-29); the PRESENTATION delta above is shared with it, and what remains ours is the
-  link to ⊥.
+  axioms (measured 2026-11-29), in its history from 2026-10-02; the PRESENTATION delta above was also
+  formalized later in MeTTapedia, and what this corpus adds is the link to ⊥.
 - The **well-founded / membership / Bool / logical** re-proofs have exact library equivalents too,
   kept as self-contained hubs alongside the function-fixed-point ones: `wf_no_selfloop` is Mathlib's
   `WellFounded.irrefl` (`Mathlib/Order/WellFounded.lean`); `no_quine_atom` (`x ∉ x`) is
