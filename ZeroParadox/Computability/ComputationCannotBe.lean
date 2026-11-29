@@ -425,6 +425,53 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 --   of a step function `f : σ → Option σ` (§ VI), self-loops — that is the commitment.
 #check @ZeroParadox.loop_unfolds_to_infinity
 
+-- Statement: `stepCoalg f` is a well-founded coalgebra (`IsWellFoundedCoalg`) iff `stepRel f` is
+--   `WellFounded`; both directions.
+#check @ZeroParadox.isWellFoundedCoalg_stepCoalg_iff
+
+-- Statement: for any polynomial functor `P`, `α : X → P.Obj X` is a well-founded coalgebra iff its
+--   child relation `childRel α` (`y` is some `(α x).2 b`) is `WellFounded`; both directions
+--   (`ZeroParadox/Category/WellFoundedCoalgebra.lean`, § VI).
+#check @ZeroParadox.isWellFoundedCoalg_iff_wellFounded
+
+-- Statement: `wfPart α` is the set of `childRel α`-accessible points.
+#check @ZeroParadox.wfPart_eq_acc
+
+-- Statement: a well-founded polynomial-functor coalgebra is recursive (`IsRecursiveCoalg`: every
+--   algebra has exactly one coalgebra-to-algebra map).
+#check @ZeroParadox.isRecursiveCoalg_of_isWellFoundedCoalg
+
+-- Statement: a well-founded polynomial-functor coalgebra is parametrically recursive.
+#check @ZeroParadox.isParamRecursiveCoalg_of_isWellFoundedCoalg
+
+-- Statement: for a polynomial functor, recursive iff well-founded; both directions.
+#check @ZeroParadox.isRecursiveCoalg_iff
+
+-- Statement: `isWellFoundedCoalg_stepCoalg_iff` is the instance `P := natPF_NatListRegime`, `α :=
+--   stepCoalg f` of the general theorem: the child relation of `stepCoalg f` is `stepRel f`.
+example {σ : Type} (f : σ → Option σ) :
+    ZeroParadox.childRel (ZeroParadox.stepCoalg f) = ZeroParadox.stepRel f ∧
+    (ZeroParadox.IsWellFoundedCoalg (P := ZeroParadox.natPF_NatListRegime)
+        (ZeroParadox.stepCoalg f) ↔ WellFounded (ZeroParadox.stepRel f)) := by
+  have e : ZeroParadox.childRel (ZeroParadox.stepCoalg f) = ZeroParadox.stepRel f := by
+    funext y x
+    apply propext
+    show (∃ b, (ZeroParadox.stepCoalg f x).2 b = y) ↔ f x = some y
+    cases hx : f x with
+    | none =>
+        have hc : ZeroParadox.stepCoalg f x = ⟨false, fun e => e.elim⟩ := by
+          unfold ZeroParadox.stepCoalg; rw [hx]
+        rw [hc]
+        exact ⟨fun ⟨b, _⟩ => (b : PEmpty).elim, fun h => by cases h⟩
+    | some s' =>
+        have hc : ZeroParadox.stepCoalg f x = ⟨true, fun _ => s'⟩ := by
+          unfold ZeroParadox.stepCoalg; rw [hx]
+        rw [hc]
+        exact ⟨fun ⟨_, hb⟩ => congrArg some hb, fun h => ⟨PUnit.unit, Option.some.inj h⟩⟩
+  refine ⟨e, ?_⟩
+  rw [← e]
+  exact ZeroParadox.isWellFoundedCoalg_iff_wellFounded _
+
 -- Statement: `wfPart` of `stepCoalg f` is `{s | (StateTransition.eval f s).Dom}`.
 #check @ZeroParadox.wfPart_stepCoalg_eq_eval_dom
 

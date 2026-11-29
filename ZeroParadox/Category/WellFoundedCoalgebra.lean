@@ -91,6 +91,7 @@ on how the objects were built. § IV is an instance of AMM Ex 4.5(3) and is cred
         non-vacuous μ witness at the leaf-carrying `1 + X`.
 - § V   AMM Thm 7.6's ambient hypotheses, verified for this setting: `F`-preservation and smoothness
         clauses (b) and (c); plus `wtypeFixedPoint` / `mtypeFixedPoint`, the bridges to its subject.
+- § VI  `childRel`, the child relation side; § VII `IsRecursiveCoalg`, well-founded iff recursive.
 -/
 
 namespace ZeroParadox
@@ -494,6 +495,184 @@ theorem smooth_monos_factorizing {J : Type u} [SmallCategory J] [IsFiltered J] [
   · intro j
     simpa [constCocone] using hφ j
 
+/-! ### § VI. Well-founded coalgebra ⟺ well-founded child relation
+
+Prior art: Adámek, Milius, Moss, arXiv:1910.09401v2, Cor 4.13 p. 18 (credited there to Taylor,
+*Practical Foundations of Mathematics*, Rem. 6.3.4): for a set functor preserving intersections a
+coalgebra is well-founded iff its canonical graph is; Ex 4.14(5) p. 18 names the canonical graph of a
+polynomial-functor coalgebra (an edge to each entry of the tuple `α(a)`). Here the relation side is
+Lean's `WellFounded` (accessibility), not "no infinite path" (their Ex 4.5(1)). -/
+
+/-- The child relation of `α`: `childRel α y x` says `y` is a child of `x`, i.e. `∃ b, (α x).2 b = y`
+(the transpose of AMM's canonical-graph edge `(x, y)`, Ex 4.14(5)). -/
+def childRel {X : Type u} {P : PFunctor.{u, u}} (α : X → P.Obj X) (y x : X) : Prop :=
+  ∃ b, (α x).2 b = y
+
+/-- `Statement:` the set of `childRel α`-accessible points is a fixed point of `nextTime α`. -/
+theorem nextTime_acc_childRel {X : Type u} {P : PFunctor.{u, u}} (α : X → P.Obj X) :
+    nextTime α {x | Acc (childRel α) x} = {x | Acc (childRel α) x} :=
+  Set.ext fun x =>
+    ⟨fun h => Acc.intro x fun _ ⟨b, hb⟩ => hb ▸ h b, fun h b => h.inv ⟨b, rfl⟩⟩
+
+/-- `Statement:` for a polynomial functor `P`, the coalgebra `α` is well-founded (`IsWellFoundedCoalg`,
+AMM Def 4.3) iff `childRel α` is `WellFounded`; both directions. -/
+theorem isWellFoundedCoalg_iff_wellFounded {X : Type u} {P : PFunctor.{u, u}}
+    (α : X → P.Obj X) :
+    IsWellFoundedCoalg α ↔ WellFounded (childRel α) := by
+  constructor
+  · intro hwf
+    have h := hwf _ (nextTime_acc_childRel α)
+    exact ⟨fun x => by
+      have hx : x ∈ {x | Acc (childRel α) x} := by rw [h]; trivial
+      exact hx⟩
+  · intro hwfr S hS
+    refine Set.ext fun x => ⟨fun _ => trivial, fun _ => ?_⟩
+    induction x using hwfr.induction with
+    | _ x ih =>
+        rw [← hS]
+        exact fun b => ih _ ⟨b, rfl⟩ trivial
+
+/-- `Statement:` the well-founded part (`wfPart α`, the least fixed point of `nextTime α`) is the set
+of `childRel α`-accessible points. -/
+theorem wfPart_eq_acc {X : Type u} {P : PFunctor.{u, u}} (α : X → P.Obj X) :
+    wfPart α = {x | Acc (childRel α) x} := by
+  apply le_antisymm
+  · exact OrderHom.lfp_le (nextTimeHom α) (le_of_eq (nextTime_acc_childRel α))
+  · intro x hx
+    induction hx with
+    | intro x _ ih =>
+      have hfix : nextTime α (wfPart α) = wfPart α := OrderHom.map_lfp (nextTimeHom α)
+      rw [← hfix]
+      exact fun b => ih _ ⟨b, rfl⟩
+
+-- Control (one child per node): on the leaf-free M-type the child relation is not well-founded,
+-- shown directly (every node has a child), agreeing with `idPF_M_not_wellFounded` through the theorem.
+example : ¬ WellFounded (childRel (P := idPF_Coalgebra) M.dest) := by
+  intro h
+  obtain ⟨m⟩ := idPF_M_nonempty
+  induction m using h.induction with
+  | _ x ih => exact ih _ ⟨PUnit.unit, rfl⟩
+example : ¬ WellFounded (childRel (P := idPF_Coalgebra) M.dest) :=
+  fun h => idPF_M_not_wellFounded ((isWellFoundedCoalg_iff_wellFounded _).2 h)
+
+-- Control (no children): at `⟨PUnit, fun _ => PEmpty⟩` every point is accessible, so every coalgebra
+-- is well-founded, the carrier unrestricted.
+example {X : Type} (α : X → (⟨PUnit, fun _ => PEmpty⟩ : PFunctor.{0, 0}).Obj X) :
+    IsWellFoundedCoalg α :=
+  (isWellFoundedCoalg_iff_wellFounded α).2
+    ⟨fun x => Acc.intro x fun _ ⟨b, _⟩ => (b : PEmpty).elim⟩
+
+/-! ### § VII. Recursive coalgebras: the General Recursion Theorem and its converse
+
+Prior art: Adámek, Milius, Moss, arXiv:1910.09401v2 — Def 3.2 p. 11 (recursive; Taylor's "coalgebras
+obeying the recursion scheme"), Def 3.5 p. 12 (parametrically recursive), Thm 7.2 p. 27 (the General
+Recursion Theorem, credited to Taylor), Thm 8.6 p. 34 (Taylor: recursive ⇒ well-founded, via a
+subobject classifier), Cor 8.2 pp. 32-33 and Cor 8.7 p. 34 (the equivalences); Ex 2.3(1) p. 5: every
+polynomial functor preserves inverse images. The polynomial case of the General Recursion Theorem is
+Jeannin, Kozen, Silva 2017 (cited via AMM p. 2). Here: polynomial functors on `Type u` only. -/
+
+/-- **Recursive coalgebra (AMM Def 3.2).** Every algebra `e` admits exactly one coalgebra-to-algebra
+map `h`, i.e. `h x = e (P.map h (α x))`. -/
+def IsRecursiveCoalg {X : Type u} {P : PFunctor.{u, u}} (α : X → P.Obj X) : Prop :=
+  ∀ (A : Type u) (e : P.Obj A → A), ∃! h : X → A, ∀ x, h x = e (P.map h (α x))
+
+/-- **Parametrically recursive coalgebra (AMM Def 3.5).** As `IsRecursiveCoalg`, the algebra also
+seeing the current point. -/
+def IsParamRecursiveCoalg {X : Type u} {P : PFunctor.{u, u}} (α : X → P.Obj X) : Prop :=
+  ∀ (A : Type u) (e : P.Obj A → X → A), ∃! h : X → A, ∀ x, h x = e (P.map h (α x)) x
+
+/-- `Statement:` the General Recursion Theorem for polynomial functors: a well-founded coalgebra is
+recursive. -/
+theorem isRecursiveCoalg_of_isWellFoundedCoalg {X : Type u} {P : PFunctor.{u, u}}
+    (α : X → P.Obj X) (h : IsWellFoundedCoalg α) : IsRecursiveCoalg α := by
+  have hwf := (isWellFoundedCoalg_iff_wellFounded α).1 h
+  intro A e
+  let F : (x : X) → ((y : X) → childRel α y x → A) → A :=
+    fun x rec => e ⟨(α x).1, fun b => rec ((α x).2 b) ⟨b, rfl⟩⟩
+  refine ⟨hwf.fix F, fun x => ?_, fun g hg => ?_⟩
+  · rw [hwf.fix_eq]
+    rfl
+  · funext x
+    induction x using hwf.induction with
+    | _ x ih =>
+      rw [hg x, hwf.fix_eq]
+      show e ⟨(α x).1, g ∘ (α x).2⟩ = e ⟨(α x).1, fun b => hwf.fix F ((α x).2 b)⟩
+      congr 2
+      funext b
+      exact ih _ ⟨b, rfl⟩
+
+/-- `Statement:` the parametric General Recursion Theorem for polynomial functors: a well-founded
+coalgebra is parametrically recursive. -/
+theorem isParamRecursiveCoalg_of_isWellFoundedCoalg {X : Type u} {P : PFunctor.{u, u}}
+    (α : X → P.Obj X) (h : IsWellFoundedCoalg α) : IsParamRecursiveCoalg α := by
+  have hwf := (isWellFoundedCoalg_iff_wellFounded α).1 h
+  intro A e
+  let F : (x : X) → ((y : X) → childRel α y x → A) → A :=
+    fun x rec => e ⟨(α x).1, fun b => rec ((α x).2 b) ⟨b, rfl⟩⟩ x
+  refine ⟨hwf.fix F, fun x => ?_, fun g hg => ?_⟩
+  · rw [hwf.fix_eq]
+    rfl
+  · funext x
+    induction x using hwf.induction with
+    | _ x ih =>
+      rw [hg x, hwf.fix_eq]
+      show e ⟨(α x).1, g ∘ (α x).2⟩ x = e ⟨(α x).1, fun b => hwf.fix F ((α x).2 b)⟩ x
+      congr 3
+      funext b
+      exact ih _ ⟨b, rfl⟩
+
+/-- `Statement:` the converse for polynomial functors: a recursive coalgebra is well-founded. Taylor's
+argument (AMM Thm 8.6) with `ULift Prop` as the truth-value algebra. -/
+theorem isWellFoundedCoalg_of_isRecursiveCoalg {X : Type u} {P : PFunctor.{u, u}}
+    (α : X → P.Obj X) (h : IsRecursiveCoalg α) : IsWellFoundedCoalg α := by
+  intro S hS
+  let e : P.Obj (ULift.{u} Prop) → ULift.{u} Prop := fun z => ⟨∀ b, (z.2 b).down⟩
+  obtain ⟨h0, -, huniq⟩ := h (ULift.{u} Prop) e
+  have hS' : ∀ x, (x ∈ S) = ∀ b, (α x).2 b ∈ S := fun x => by
+    apply propext
+    constructor
+    · intro hx; rw [← hS] at hx; exact hx
+    · intro hx; rw [← hS]; exact hx
+  have h1 : (fun x => (⟨x ∈ S⟩ : ULift.{u} Prop)) = h0 := huniq _ (fun x => by
+    show (⟨x ∈ S⟩ : ULift.{u} Prop) = ⟨∀ b, (α x).2 b ∈ S⟩
+    rw [hS' x])
+  have h2 : (fun _ => (⟨True⟩ : ULift.{u} Prop)) = h0 := huniq _ (fun x => by
+    show (⟨True⟩ : ULift.{u} Prop) = ⟨∀ b, True⟩
+    simp)
+  ext x
+  simp only [Set.mem_univ, iff_true]
+  have := congrArg ULift.down (congrFun (h1.trans h2.symm) x)
+  simp only at this
+  rw [this]; trivial
+
+/-- `Statement:` for a polynomial functor, recursive iff well-founded (the polynomial case of AMM
+Cor 8.7). -/
+theorem isRecursiveCoalg_iff {X : Type u} {P : PFunctor.{u, u}} (α : X → P.Obj X) :
+    IsRecursiveCoalg α ↔ IsWellFoundedCoalg α :=
+  ⟨isWellFoundedCoalg_of_isRecursiveCoalg α, isRecursiveCoalg_of_isWellFoundedCoalg α⟩
+
+-- Control: the leaf-free M-type is not recursive.
+example : ¬ IsRecursiveCoalg (P := idPF_Coalgebra) M.dest := fun h =>
+  idPF_M_not_wellFounded (isWellFoundedCoalg_of_isRecursiveCoalg _ h)
+
+-- Control: every W-type is recursive.
+example {P : PFunctor.{u, u}} : IsRecursiveCoalg (P := P) W.dest :=
+  isRecursiveCoalg_of_isWellFoundedCoalg _ wtype_wellFounded
+
+-- Control (a point whose only child is itself): not recursive, directly; the algebra `z ↦ z.2 ()` on
+-- `ULift Bool` has the two solutions `const true` and `const false`.
+example : ¬ IsRecursiveCoalg (P := idPF_Coalgebra)
+    (fun _ : PUnit.{1} => (⟨PUnit.unit, fun _ => PUnit.unit⟩ : idPF_Coalgebra.Obj PUnit)) := by
+  intro h
+  obtain ⟨_, -, hu⟩ := h (ULift.{0} Bool) (fun z => z.2 PUnit.unit)
+  have a := hu (fun _ => ⟨true⟩) (fun _ => rfl)
+  have b := hu (fun _ => ⟨false⟩) (fun _ => rfl)
+  exact Bool.noConfusion (congrArg ULift.down (congrFun (a.trans b.symm) PUnit.unit))
+
+-- Control: the empty carrier is recursive (AMM Ex 3.3(3)).
+example {P : PFunctor.{u, u}} : IsRecursiveCoalg (P := P) (fun x : PEmpty.{u+1} => x.elim) :=
+  fun _ _ => ⟨fun x => x.elim, fun x => x.elim, fun _ _ => funext fun x => x.elim⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check
@@ -566,5 +745,15 @@ open ZeroParadox
 #print axioms smooth_monos_factorizing
 #print axioms wtypeFixedPoint
 #print axioms mtypeFixedPoint
+#print axioms childRel
+#print axioms nextTime_acc_childRel
+#print axioms isWellFoundedCoalg_iff_wellFounded
+#print axioms wfPart_eq_acc
+#print axioms IsRecursiveCoalg
+#print axioms IsParamRecursiveCoalg
+#print axioms isRecursiveCoalg_of_isWellFoundedCoalg
+#print axioms isParamRecursiveCoalg_of_isWellFoundedCoalg
+#print axioms isWellFoundedCoalg_of_isRecursiveCoalg
+#print axioms isRecursiveCoalg_iff
 
 end PurityCheck
