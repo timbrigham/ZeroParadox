@@ -880,9 +880,9 @@ exactly one. Recursion on the accessible part (`accDec`); off it, ⊥ of `U`. Th
 valuation, which is data in ℕ∞, never on `Acc`, which is a Prop, so no case is decided by choice.
 Credit runs to: AFA1, "every graph has at least one decoration" (Aczel 1988, p. 19);
 CRA-existence and CRA-uniqueness (Capretta-Uustalu-Vene, SBMF 2009, Def. 1 p. 86); both halves
-for one ranking algebra (Urabe-Hara-Hasuo, arXiv:1704.04872, Lemma A.6 p. 15). The abstraction
-over carriers was not located as of 2026-11-10, by the survey of 2026-11-09 (Aczel, CUV, UHH, AMM,
-AHM 2014; theoremsearch, LeanExplore, GitHub, web; pinned Mathlib grep and `exact?`). -/
+for one ranking algebra (Urabe-Hara-Hasuo, arXiv:1704.04872, Lemma A.6 p. 15). Uniqueness over
+carriers is MeTTapedia's (`unique_decoration_of_strong`, `decorates_unique_of_acc`); existence into an
+arbitrary carrier was not located as of 2026-11-29, searched as in `ZeroParadox/Settheory/APG.md`. -/
 
 /-- `Statement:` `ChildRel V w v` iff `w ∈ apg_children v`: `w` is below its parent `v`. -/
 def ChildRel (V : Type*) [Quiver V] : V → V → Prop := fun w v => Nonempty (v ⟶ w)

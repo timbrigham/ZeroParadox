@@ -33,7 +33,10 @@ Mathlib's proof of Rice uses the recursion theorem again, on the **decidability*
 `rice_face C …` exactly. So nothing is stated about membership at `f`'s fixed point. The standard
 recursion-theorem proof of Rice's theorem (Yanofsky 2003, p. 19 of arXiv:math/0305282v1; Mathlib's
 `ComputablePred.rice`, via `fixed_point₂`) turns on membership at the fixed point of a different map, one
-built from the assumed decider for `C`. Rice's 1953 proof takes another route (H. G. Rice, Trans. Amer.
+built from the assumed decider for `C`. MeTTapedia gives Rice both abstractly (`not_representable_decider`,
+`Logic/Diagonal/Lawvere.lean`, `[propext]`) and on Mathlib's codes from the diagonal
+(`not_computablePred_of_extensional`, `Logic/Diagonal/Kleene.lean`, carrying `Classical.choice`, as its
+docstring says), zariuq/MeTTapedia@7d2656ba. Rice's 1953 proof takes another route (H. G. Rice, Trans. Amer.
 Math. Soc. 74(2) (1953) 358–366). His undecidability result is the Corollary B that follows his Theorem 6
 (p. 364), and it rests on his Theorems 4 and 6 through the Corollary A beside it. Theorem 4 (pp. 361–362)
 shows, by a direct construction, that no class containing only infinite sets is completely recursively

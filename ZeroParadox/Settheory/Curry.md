@@ -39,3 +39,6 @@ Lawvere (1969) treats Cantor, Russell, Tarski and an incompleteness theorem; Cur
 copy of his paper (text search of the TAC reprint, 2026-11-01). The four declarations of
 `ZeroParadox/Settheory/Curry.lean` (`curry_paradox`, `liar_is_curry_at_false`, `curry_from_naming`,
 `curry_no_bottom`) are axiom-free.
+In Lean, MeTTapedia's `Logic/Diagonal/Provability.lean` (zariuq/MeTTapedia@7d2656ba) proves `curry` as Löb's
+theorem for the identity box (its section heading: "Curry's paradox: Löb's theorem for the identity operator"),
+with no axioms (measured 2026-11-29).

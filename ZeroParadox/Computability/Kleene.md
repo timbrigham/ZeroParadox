@@ -306,6 +306,10 @@ importing this one.
   `diag_closure_spec` is an assumed field; its counterpart on Mathlib's `Code`, which evaluates the
   code `e_f` returns, needs a universal code, which `KleeneChoiceFree.lean` does not build; one is
   built in `ZeroParadox/Computability/UniversalChoiceFree.lean` (`universal_code_cf`).
+  MeTTapedia's `kleene` (`Logic/Diagonal/Kleene.lean`, zariuq/MeTTapedia@7d2656ba) derives Mathlib's
+  `Nat.Partrec.Code.fixed_point` statement from the relative diagonal step and carries `Classical.choice`;
+  `kleene_cf` in `ZeroParadox/Computability/KleeneChoiceFree.lean` is a different statement (the
+  transformation given as a code) at `[propext, Quot.sound]` (measured 2026-11-29).
 - As of 2026-10-25, `ofNatCodeCF` and both inverse laws (`cf_encodeCode_ofNatCodeCF`,
   `cf_ofNatCodeCF_encodeCode`) carry no `Classical.choice`, and `ofNatCodeCF_eq_ofNatCode` proves
   `ofNatCodeCF = ofNatCode` (§ VI of `ZeroParadox/Computability/KleeneChoiceFree.lean`, footprints
