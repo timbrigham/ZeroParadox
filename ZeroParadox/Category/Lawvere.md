@@ -75,7 +75,8 @@ example would contradict it.
 **Prior art for the shape:** Lawvere (1969) § 2 p. 9 raises the recursive case as an open question
 rather than deriving it; the derivation is Yanofsky (2003) Theorem 5, printed p. 18, which states it
 in the up-to-`eval` form (φ_{h(n₀)} = φ_{n₀}) — the source itself carries this arc's qualifier.
-Lean prior art for the engine and its negative reading: MeTTapedia `Logic/Diagonal/Lawvere.lean` (`lawvere`,
+Another Lean formalization of the engine and its negative reading, in MeTTapedia's history from 2026-10-02 (after
+this file and `ZeroParadox/Category/LawvereDecidable.lean`): MeTTapedia `Logic/Diagonal/Lawvere.lean` (`lawvere`,
 `not_surjective_of_fixedPointFree`, `subsingleton_of_surjective [DecidableEq Value]`, the last with no axioms
 where our `no_witness_of_nontrivial_decidable` prints `[propext]`), and `CategoryTheory/LawvereFixedPoint.lean`
 for the cartesian closed form (`lawvere_closed`, carrying `Classical.choice` through Mathlib's category theory),
