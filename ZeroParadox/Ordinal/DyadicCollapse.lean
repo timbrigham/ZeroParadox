@@ -8,7 +8,8 @@ import Mathlib.Tactic
 A restatement on `ℕ` of STATEMENT-CARRIED `tower_converges_to_zero` (`ZeroParadox/Ordinal/Gentzen.lean`,
 `ZeroParadox/Category/ChoiceCannotBe.md`), as eventual divisibility by every power of 2, with
 `v2nat` (`ZeroParadox/Valuation/PricedPadicInterface.lean`) for the 2-adic valuation. § I is the
-restatement, § II the bridge back to `ℤ_[2]` (it carries `Classical.choice`), § III controls.
+restatement, § II the bridge back to `ℤ_[2]` (it carries `Classical.choice`), § III controls. § IV
+does the same for `cnfToZp2_valuation_unbounded` and `synVal_tower_eq_valuation`.
 -/
 
 set_option maxHeartbeats 400000
@@ -157,6 +158,91 @@ example : ¬ ∀ k : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 2 ^ k ∣ (1 : �
 -- `6`, of 2-adic count 1, as under `cnfToZp2` (`ZeroParadox/Ordinal/CnfBridge.lean` § I).
 example : cnfToNat (oadd (oadd 0 1 0) 1 (oadd 0 1 0)) = 6 ∧ v2nat 6 6 = 1 := ⟨rfl, rfl⟩
 
+/-! ## § IV. Valuation growth and the tower identity on ℕ
+
+Restatements of STATEMENT-CARRIED `cnfToZp2_valuation_unbounded` (`ZeroParadox/Ordinal/Gentzen.lean`)
+and `synVal_tower_eq_valuation` (`ZeroParadox/Ordinal/CnfBridge.lean`). Both read the count `v2nat`,
+`0` at `0`, as `PadicInt.valuation` does; the controls below show `v2`'s `ℕ∞` reading (`v2_bot`). -/
+
+/-- `Statement:` for every `k` some notation's image has 2-adic count at least `k`; the `ℕ` form of
+`cnfToZp2_valuation_unbounded`, quantified over `ONote` (normal form not required). -/
+theorem cnfToNat_valuation_unbounded :
+    ∀ k : ℕ, ∃ x : ONote, k ≤ v2nat (cnfToNat x) (cnfToNat x) :=
+  fun k => ⟨tower k, ge_of_eq (v2nat_cnfToNat_tower k)⟩
+
+/-- `Statement:` `cnfToNat_valuation_unbounded`'s statement as a bare proposition (statement control). -/
+def cnfToNatUnboundedStatement : Prop :=
+  ∀ k : ℕ, ∃ x : ONote, k ≤ v2nat (cnfToNat x) (cnfToNat x)
+
+example : cnfToNatUnboundedStatement := cnfToNat_valuation_unbounded
+
+/-- `Statement:` the same proposition quantified over `NONote` (statement control for the
+quantifier: its `#print axioms` is the measurement). -/
+def cnfToNatUnboundedNFStatement : Prop :=
+  ∀ k : ℕ, ∃ α : NONote, k ≤ v2nat (cnfToNat α.1) (cnfToNat α.1)
+
+/-- `Statement:` on each tower stage the syntactic depth equals the 2-adic count of the `ℕ` image;
+the `ℕ` form of `synVal_tower_eq_valuation`. -/
+theorem synVal_tower_eq_v2nat (n : ℕ) :
+    synVal (tower n) = v2nat (cnfToNat (tower n)) (cnfToNat (tower n)) := by
+  rw [synVal_tower, v2nat_cnfToNat_tower]
+
+/-- `Statement:` `synVal_tower_eq_v2nat`'s statement as a bare proposition (statement control). -/
+def synValTowerStatement : Prop :=
+  ∀ n : ℕ, synVal (tower n) = v2nat (cnfToNat (tower n)) (cnfToNat (tower n))
+
+example : synValTowerStatement := synVal_tower_eq_v2nat
+
+/-- `Statement:` for every normal-form notation `x`,
+`(cnfToZp2 x).valuation = v2nat (cnfToNat x.1) (cnfToNat x.1)`. -/
+theorem cnfToZp2_valuation_eq_v2nat (x : NONote) :
+    (cnfToZp2 x).valuation = v2nat (cnfToNat x.1) (cnfToNat x.1) := by
+  rw [← cnfToNat_natToZ2, natToZ2_valuation]
+
+/-- `Statement:` `cnfToZp2_valuation_unbounded`'s statement, proved from `v2nat_cnfToNat_tower`
+through `cnfToZp2_valuation_eq_v2nat` at the stages `towerNONote k`. -/
+theorem cnfToZp2_valuation_unbounded_of_nat :
+    ∀ k : ℕ, ∃ α : NONote, k ≤ (cnfToZp2 α).valuation := fun k =>
+  ⟨towerNONote k, ge_of_eq (by rw [cnfToZp2_valuation_eq_v2nat, towerNONote_val,
+    v2nat_cnfToNat_tower])⟩
+
+/-- `Statement:` `cnfToZp2_valuation_unbounded`'s statement implies `cnfToNat_valuation_unbounded`'s. -/
+theorem cnfToNat_valuation_unbounded_of_zp2
+    (h : ∀ k : ℕ, ∃ α : NONote, k ≤ (cnfToZp2 α).valuation) :
+    ∀ k : ℕ, ∃ x : ONote, k ≤ v2nat (cnfToNat x) (cnfToNat x) := fun k => by
+  obtain ⟨α, hα⟩ := h k
+  exact ⟨α.1, by rwa [cnfToZp2_valuation_eq_v2nat] at hα⟩
+
+/-- `Statement:` `synVal_tower_eq_valuation`'s statement, proved from `synVal_tower_eq_v2nat`. -/
+theorem synVal_tower_eq_valuation_of_nat (n : ℕ) :
+    synVal (towerNONote n).1 = (cnfToZp2 (towerNONote n)).valuation := by
+  rw [cnfToZp2_valuation_eq_v2nat, towerNONote_val, synVal_tower_eq_v2nat]
+
+-- Statement: CONTROL, the zero convention: at the zero notation `v2nat` gives `0`, while `v2`, the
+-- `ℕ∞` valuation, gives `⊤` (`v2_bot`), so `synVal_tower_eq_v2nat` at `n = 0` fails in `v2`'s reading.
+example : v2nat (cnfToNat (tower 0)) (cnfToNat (tower 0)) = 0 ∧
+    ((synVal (tower 0) : ℕ) : ℕ∞) ≠ v2 (cnfToNat (tower 0)) := by
+  refine ⟨rfl, ?_⟩
+  show ((0 : ℕ) : ℕ∞) ≠ v2 0
+  rw [v2_bot]
+  exact ENat.natCast_ne_top 0
+
+-- Statement: CONTROL, in `v2`'s reading the unbounded statement is witnessed by the zero notation
+-- alone, at every `k`.
+example : ∀ k : ℕ, ∃ x : ONote, (k : ℕ∞) ≤ v2 (cnfToNat x) := fun k =>
+  ⟨0, by rw [show cnfToNat 0 = 0 from rfl, v2_bot]; exact le_top⟩
+
+-- Statement: CONTROL, a map `ONote → ℕ` with odd values has 2-adic count bounded by 0.
+example : ¬ ∀ k : ℕ, ∃ x : ONote, k ≤ v2nat (2 * cnfToNat x + 1) (2 * cnfToNat x + 1) := fun h => by
+  obtain ⟨x, hx⟩ := h 1
+  rw [v2nat_odd] at hx
+  omega
+
+-- Statement: CONTROL, off the tower the identity fails: at ω + 1, `synVal` is 2 and the count is 1.
+example : synVal (oadd (oadd 0 1 0) 1 (oadd 0 1 0)) = 2 ∧
+    v2nat (cnfToNat (oadd (oadd 0 1 0) 1 (oadd 0 1 0)))
+      (cnfToNat (oadd (oadd 0 1 0) 1 (oadd 0 1 0))) = 1 := ⟨rfl, rfl⟩
+
 end ZeroParadox
 
 section PurityCheck
@@ -174,4 +260,13 @@ open ZeroParadox
 #print axioms cnfToNat_natToZ2
 #print axioms tendsto_of_dyadicCollapse
 #print axioms towerConvergesStatement
+#print axioms cnfToNat_valuation_unbounded
+#print axioms cnfToNatUnboundedStatement
+#print axioms cnfToNatUnboundedNFStatement
+#print axioms synVal_tower_eq_v2nat
+#print axioms synValTowerStatement
+#print axioms cnfToZp2_valuation_eq_v2nat
+#print axioms cnfToZp2_valuation_unbounded_of_nat
+#print axioms cnfToNat_valuation_unbounded_of_zp2
+#print axioms synVal_tower_eq_valuation_of_nat
 end PurityCheck

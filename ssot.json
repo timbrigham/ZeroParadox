@@ -477942,7 +477942,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5370,
+        "declarations": 5383,
         "files": 257
       },
       "entries": [
@@ -479276,6 +479276,43 @@
           "verify": {
             "axioms": "[propext]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "01fda831-2578-40d9-873b-4e1bbc0b3563",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.str_strInv",
+            "short": "str_strInv"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.str_strInv",
+            "short": "str_strInv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Overnight fixdraft 2026-11-28 (draft, pending Tim): choice-free Lambek lemma for explicit terminal coalgebras (ForkSchema § IV); not_accessShrinks_ordinal (PerspectiveReplication).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -491776,6 +491813,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "110c2864-104d-4981-b347-03b1a35a3e28",
+          "new": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_accessShrinks_ordinal",
+            "short": "not_accessShrinks_ordinal"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/PerspectiveReplication.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_accessShrinks_ordinal",
+            "short": "not_accessShrinks_ordinal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Overnight fixdraft 2026-11-28 (draft, pending Tim): choice-free Lambek lemma for explicit terminal coalgebras (ForkSchema § IV); not_accessShrinks_ordinal (PerspectiveReplication).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1119afec-6923-4244-a382-a7fe50f65443",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -494462,6 +494536,41 @@
             "role": []
           },
           "reason": "die-joints-1106: ruling 147 (Tim, 2026-11-06), cut points / joints / dual joints of an order and their instances (ZeroParadox/Order/DieJoints.lean), indexed in DieCannotBe § I, § XXVII, § XXIX",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "14936a45-7462-4003-86ad-89dbd2b2cca7",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.synValTowerStatement",
+            "short": "synValTowerStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.synValTowerStatement",
+            "short": "synValTowerStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -508182,6 +508291,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "27d88147-5ea5-4d86-9e1b-b46386df07ec",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat_valuation_unbounded_of_zp2",
+            "short": "cnfToNat_valuation_unbounded_of_zp2"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat_valuation_unbounded_of_zp2",
+            "short": "cnfToNat_valuation_unbounded_of_zp2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "27e8030f-d5af-4d8b-bf1f-db99f8e948b5",
           "new": {
             "file": "ZeroParadox/Valuation/PadicStillPoint.lean",
@@ -520158,6 +520302,41 @@
             ]
           },
           "reason": "New file Multihomed/BoundaryOrder.lean — atlas slice 2: Phase ordered as WithBot Ordinal, the UpAndOver instance with corner at the floor",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "37cf4fc3-3ce6-4fe0-ba9a-d7a9b94f0d83",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat_valuation_unbounded",
+            "short": "cnfToNat_valuation_unbounded"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNat_valuation_unbounded",
+            "short": "cnfToNat_valuation_unbounded",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -546843,6 +547022,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5a585539-7998-4022-b23c-ae3ca043252f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToZp2_valuation_unbounded_of_nat",
+            "short": "cnfToZp2_valuation_unbounded_of_nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToZp2_valuation_unbounded_of_nat",
+            "short": "cnfToZp2_valuation_unbounded_of_nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5a808fff-a147-44c9-8044-997edc29faf1",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -547087,6 +547301,41 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5acfab05-01cb-4224-ad63-2b8f1b4f0a28",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.synVal_tower_eq_v2nat",
+            "short": "synVal_tower_eq_v2nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.synVal_tower_eq_v2nat",
+            "short": "synVal_tower_eq_v2nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -564898,6 +565147,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "72d4d665-2431-42ae-8d3d-ea4a29905fe5",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToZp2_valuation_eq_v2nat",
+            "short": "cnfToZp2_valuation_eq_v2nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToZp2_valuation_eq_v2nat",
+            "short": "cnfToZp2_valuation_eq_v2nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "72e79dd8-a7f7-47ef-85ab-68c13953338c",
           "new": {
@@ -568232,6 +568516,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7724bbe2-81ee-4d75-9307-5feaf3ba9ed1",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.strInv_str",
+            "short": "strInv_str"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.strInv_str",
+            "short": "strInv_str",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Overnight fixdraft 2026-11-28 (draft, pending Tim): choice-free Lambek lemma for explicit terminal coalgebras (ForkSchema § IV); not_accessShrinks_ordinal (PerspectiveReplication).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -597875,6 +598196,43 @@
             "role": []
           },
           "reason": "PoleChartSelection: NEGATIVE result - chart selection at the built pole is axiom-free, refuting the naive 'choice = chart selection' reading; § II is a labelled conditional model",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9def6512-99b3-4a3d-a02e-c11f37e15b8d",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "namespace": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.strInv",
+            "short": "strInv"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkSchema.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsTerminalCoalgebra",
+            "qualified": "ZeroParadox.IsTerminalCoalgebra.strInv",
+            "short": "strInv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Overnight fixdraft 2026-11-28 (draft, pending Tim): choice-free Lambek lemma for explicit terminal coalgebras (ForkSchema § IV); not_accessShrinks_ordinal (PerspectiveReplication).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627696,6 +628054,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c3bb5a19-78b4-410d-8662-3aaa9a05bff9",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNatUnboundedStatement",
+            "short": "cnfToNatUnboundedStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNatUnboundedStatement",
+            "short": "cnfToNatUnboundedStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c3c0ed9e-fedb-4e65-b652-3de45276c903",
           "new": {
             "file": "ZeroParadox/Valuation/PoleCornersBridge.lean",
@@ -631109,6 +631502,41 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c8143e00-1c09-4f6e-acbc-e30c01ca7234",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNatUnboundedNFStatement",
+            "short": "cnfToNatUnboundedNFStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnfToNatUnboundedNFStatement",
+            "short": "cnfToNatUnboundedNFStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -670209,6 +670637,41 @@
             ]
           },
           "reason": "Section V of GroundZero: the well-founded coalgebra predicate applied to step functions = halting",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f7a9beba-7ae6-45ad-ae88-e24c12691a5a",
+          "new": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.synVal_tower_eq_valuation_of_nat",
+            "short": "synVal_tower_eq_valuation_of_nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.synVal_tower_eq_valuation_of_nat",
+            "short": "synVal_tower_eq_valuation_of_nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "DyadicCollapse § IV: choice-free restatements on ℕ of STATEMENT-CARRIED cnfToZp2_valuation_unbounded and synVal_tower_eq_valuation, with choice-carrying bridges back",
           "verify": {
             "axioms": null,
             "sorry_free": null

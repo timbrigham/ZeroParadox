@@ -84,6 +84,18 @@ footprint; `[propext]` means propositional extensionality only. -/
 -- through `natToZ2 (cnfToNat x.1) = cnfToZp2 x`; measured `[propext, Classical.choice, Quot.sound]`
 -- (`ZeroParadox/Ordinal/DyadicCollapse.lean`).
 #check @ZeroParadox.tendsto_of_dyadicCollapse
+-- Statement: a restatement on `ℕ` of STATEMENT-CARRIED `cnfToZp2_valuation_unbounded`, over `ONote`;
+-- measured `[propext, Quot.sound]`.
+#check @ZeroParadox.cnfToNat_valuation_unbounded
+-- Statement: a restatement on `ℕ` of STATEMENT-CARRIED `synVal_tower_eq_valuation`; measured
+-- `[propext, Quot.sound]`.
+#check @ZeroParadox.synVal_tower_eq_v2nat
+-- Statement: the bridge back, `cnfToZp2_valuation_unbounded`'s statement; measured
+-- `[propext, Classical.choice, Quot.sound]` (`ZeroParadox/Ordinal/DyadicCollapse.lean` § IV).
+#check @ZeroParadox.cnfToZp2_valuation_unbounded_of_nat
+-- Statement: the bridge back, `synVal_tower_eq_valuation`'s statement; measured
+-- `[propext, Classical.choice, Quot.sound]` (`ZeroParadox/Ordinal/DyadicCollapse.lean` § IV).
+#check @ZeroParadox.synVal_tower_eq_valuation_of_nat
 
 -- The ν-side inhabitation witnesses at the root cut: NO axioms. These matter because they REFUTE the
 -- general form of "choice enters precisely where the diagonal fixed point is asserted inhabited."
