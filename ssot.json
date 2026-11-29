@@ -452259,6 +452259,204 @@
           "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\rc_r130"
         },
         {
+          "decl": "NextTimeCategorical.lean header, lines 1-3 ('Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean')",
+          "diff_kind": "wrong_object",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5c9a2aec29303d30a8a5cb8a486c41d56a2cc8529b23a1654e56d34c85885179",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "095fcfcacea28091bb5cef7608d2714f4d59d44f61924214e816b9724c090a50",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1 (first bullet): BottomCannotBe.lean holds no declaration of this module (grep for RecursiveCoalgCat|WellFoundedCoalgCat|nextTimeCat|toSet_: no hit); the index is ComputationCannotBe.lean lines 451-466. Same shape as the earlier note's finding on WellFoundedCoalgebra.lean. Ordinary.",
+              "utc": "2026-11-29T05:13:43+00:00"
+            }
+          ],
+          "git_blob_id": "d4abdf2b069963782b04a5a63a74d36aceac4305",
+          "id": "rc-780c578d-nt5-2026-11-28#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (first bullet): BottomCannotBe.lean holds no declaration of this module (grep for RecursiveCoalgCat|WellFoundedCoalgCat|nextTimeCat|toSet_: no hit); the index is ComputationCannotBe.lean lines 451-466. Same shape as the earlier note's finding on WellFoundedCoalgebra.lean. Ordinary.",
+          "line": 2,
+          "line_sha256": "5c9a2aec29303d30a8a5cb8a486c41d56a2cc8529b23a1654e56d34c85885179",
+          "path": "ZeroParadox/Category/NextTimeCategorical.lean",
+          "prose": "-- to the concrete one. Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-780c578d-nt5-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs3"
+        },
+        {
+          "decl": "ZeroParadox.isRecursiveCoalgCat_iff_isWellFoundedCoalgCat",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ce4c61b6a34c27b864b7b47723f383d341d974ff3256d30de858d3a214395a1f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "c3f58d3902a89881f6571b680ecf93287968700e3905e547b9ad8b14ccde0b04",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1 (second bullet, = D3-1): CLAIMS.md 'The well-foundedness boundary' row (line 153) records the General Recursion Theorem and its converse as not formalized ('no declaration' for IsRecursive) and lists BoundaryBridge's docstring among sites that 'say it is not formalized or only cite it'; this declaration proves recursive iff well-founded for every polynomial functor in AMM's categorical vocabulary. Understatements, not overclaims. The defect site is CLAIMS.md line 153; keyed here to the declaration that falsifies it. Ordinary.",
+              "utc": "2026-11-29T05:13:43+00:00"
+            }
+          ],
+          "git_blob_id": "d4abdf2b069963782b04a5a63a74d36aceac4305",
+          "id": "rc-780c578d-nt5-2026-11-28#2",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (second bullet, = D3-1): CLAIMS.md 'The well-foundedness boundary' row (line 153) records the General Recursion Theorem and its converse as not formalized ('no declaration' for IsRecursive) and lists BoundaryBridge's docstring among sites that 'say it is not formalized or only cite it'; this declaration proves recursive iff well-founded for every polynomial functor in AMM's categorical vocabulary. Understatements, not overclaims. The defect site is CLAIMS.md line 153; keyed here to the declaration that falsifies it. Ordinary.",
+          "line": 304,
+          "line_sha256": "ce4c61b6a34c27b864b7b47723f383d341d974ff3256d30de858d3a214395a1f",
+          "path": "ZeroParadox/Category/NextTimeCategorical.lean",
+          "prose": "theorem isRecursiveCoalgCat_iff_isWellFoundedCoalgCat (P : PFunctor.{u, u})",
+          "registry_id": "ddcfe4f3-bd12-4e5f-a53b-f84d461d06cb",
+          "registry_id_reason": null,
+          "run_id": "rc-780c578d-nt5-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs3"
+        },
+        {
+          "decl": "ZeroParadox.mOmega_da3_lt",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e14b722ee204d80029c89c72813baed49ed3950f3fa100b63dac2f70b8bd2930",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "90e4ef4b4c413f32f897b2bbfa2f47d236552cffca5c743c4c860ffb4ba7c95b",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1 (third bullet, = D3-2): CLAIMS.md DA-3 row (line 151) says 'In cardinals the drop needs finiteness', which reads as necessity; mOmega_da3_lt proves the strict cardinal drop at every non-bottom point of the countably infinite M_omega (mOmega_mk), so finiteness is sufficient (accessShrinks_of_finite), not necessary. The defect site is CLAIMS.md line 151; keyed here to the declaration that falsifies it. Ordinary.",
+              "utc": "2026-11-29T05:13:43+00:00"
+            }
+          ],
+          "git_blob_id": "8b91e76585b165c770e89c18a8f2fb361e95305b",
+          "id": "rc-780c578d-nt5-2026-11-28#3",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (third bullet, = D3-2): CLAIMS.md DA-3 row (line 151) says 'In cardinals the drop needs finiteness', which reads as necessity; mOmega_da3_lt proves the strict cardinal drop at every non-bottom point of the countably infinite M_omega (mOmega_mk), so finiteness is sufficient (accessShrinks_of_finite), not necessary. The defect site is CLAIMS.md line 151; keyed here to the declaration that falsifies it. Ordinary.",
+          "line": 204,
+          "line_sha256": "e14b722ee204d80029c89c72813baed49ed3950f3fa100b63dac2f70b8bd2930",
+          "path": "ZeroParadox/Order/PerspectiveReplication.lean",
+          "prose": "theorem mOmega_da3_lt (p : MOmega) (hp : p ≠ ZPSemilattice.bot) :",
+          "registry_id": "b094edd9-f668-4392-9ffb-840cc5a8d41a",
+          "registry_id_reason": null,
+          "run_id": "rc-780c578d-nt5-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs3"
+        },
+        {
+          "decl": "ChoiceCannotBe.lean lines 82-93, the 'a restatement on ℕ of …' glosses on dyadicCollapse / cnfToNat_valuation_unbounded / synVal_tower_eq_v2nat",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ca4ff332ea4fa1eae04a4cfd5a6f7468fbc33f61f53bbd4efcbb2f60c9321345",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "a6b3f4a2c6c44c553d49450a9d603c3a245ee44029eb600fb545d0190b041458",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1, D1-a: for the unbounded pair both directions are declarations, but for the tower and synVal pairs only the ℕ ⇒ ℤ_[2] direction is (tendsto_of_dyadicCollapse, synVal_tower_eq_valuation_of_nat); 'restatement' is defensible through cnfToNat_natToZ2 / cnfToZp2_valuation_eq_v2nat, but a reader wanting the converse finds no name. Also dyadicCollapse is over tower : ℕ → ONote while tower_converges_to_zero is over towerNONote, and the link (towerNONote_val) is not named in the gloss. Wording, not a false statement. Ordinary.",
+              "utc": "2026-11-29T05:13:44+00:00"
+            }
+          ],
+          "git_blob_id": "845105acd9f7daf06bcf05209c1c5706974bee8b",
+          "id": "rc-79f37695-cbi-2026-11-28#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1, D1-a: for the unbounded pair both directions are declarations, but for the tower and synVal pairs only the ℕ ⇒ ℤ_[2] direction is (tendsto_of_dyadicCollapse, synVal_tower_eq_valuation_of_nat); 'restatement' is defensible through cnfToNat_natToZ2 / cnfToZp2_valuation_eq_v2nat, but a reader wanting the converse finds no name. Also dyadicCollapse is over tower : ℕ → ONote while tower_converges_to_zero is over towerNONote, and the link (towerNONote_val) is not named in the gloss. Wording, not a false statement. Ordinary.",
+          "line": 82,
+          "line_sha256": "ca4ff332ea4fa1eae04a4cfd5a6f7468fbc33f61f53bbd4efcbb2f60c9321345",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "prose": "-- Statement: a restatement on `ℕ` of STATEMENT-CARRIED `tower_converges_to_zero`: for every `k`,",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-79f37695-cbi-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs3"
+        },
+        {
+          "decl": "ComputationCannotBe.lean § XI, lines 633-634, the scaleChain_depth_vs_condK gloss",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "facb705cc65eeb833b7bf30ea35f9c408668819f064325c0ad090c974e08c3a7",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "d859fa056f69ce07b0e1932a79518d1ba7b02ea11484c69b695262d0f849cb3f",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1, D1-b: the gloss folds 'the unbounded plain complexity' into a conjunction under the optimal-U hypothesis; that conjunct (plainK_two_pow_unbounded) needs no hypothesis (D3-2). Wording, not a false statement. Ordinary.",
+              "utc": "2026-11-29T05:13:44+00:00"
+            }
+          ],
+          "git_blob_id": "5b0daa8572f77d763b70287782a981330848549a",
+          "id": "rc-79f37695-cbi-2026-11-28#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1, D1-b: the gloss folds 'the unbounded plain complexity' into a conjunction under the optimal-U hypothesis; that conjunct (plainK_two_pow_unbounded) needs no hypothesis (D3-2). Wording, not a false statement. Ordinary.",
+          "line": 633,
+          "line_sha256": "facb705cc65eeb833b7bf30ea35f9c408668819f064325c0ad090c974e08c3a7",
+          "path": "ZeroParadox/Computability/ComputationCannotBe.lean",
+          "prose": "-- Statement: for an optimal `U`, `condK U (Nat.bits (2 ^ n)) (Nat.bits n)` is bounded by one constant;",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-79f37695-cbi-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs3"
+        },
+        {
+          "decl": "BottomCannotBe.lean L633 example (Ordinal →o Ordinal) supporting the lines 630-631 parenthetical '(Monotonicity is NOT the obstruction: `Ordinal →o Ordinal` is inhabited, below.)'",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "534dda35989666a0ad14edf8d4399d2220eb1bc1923b2f0e10123b6118bf2292",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "4addd39e76b1b972d55e0c3a0dd3ce3dbd91aec653ba7fba10230333e1b54e14",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1, D1-c: the elaborated type is Ordinal.{0} →o Ordinal.{0}, which OrderHom.id inhabits; the type does not mention ω^·, so the point the parenthetical makes (ω^· satisfies the monotonicity hypothesis) is carried by the TERM, not the type. The literal sentence is backed; the argument it serves is not. Compare L872, whose gloss says 'the type names no map'. DC-1 class. Ordinary.",
+              "utc": "2026-11-29T05:13:44+00:00"
+            }
+          ],
+          "git_blob_id": "a70c9cbf00bf46a5e33939461bb67473818afa6d",
+          "id": "rc-79f37695-cbi-2026-11-28#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1, D1-c: the elaborated type is Ordinal.{0} →o Ordinal.{0}, which OrderHom.id inhabits; the type does not mention ω^·, so the point the parenthetical makes (ω^· satisfies the monotonicity hypothesis) is carried by the TERM, not the type. The literal sentence is backed; the argument it serves is not. Compare L872, whose gloss says 'the type names no map'. DC-1 class. Ordinary.",
+          "line": 633,
+          "line_sha256": "534dda35989666a0ad14edf8d4399d2220eb1bc1923b2f0e10123b6118bf2292",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "noncomputable example : Ordinal.{0} →o Ordinal.{0} :=",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-79f37695-cbi-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs3"
+        },
+        {
           "decl": "ZeroParadox.Th3JsdAlong",
           "diff_kind": "wrong_object",
           "dispositions": [
@@ -460734,6 +460932,105 @@
           "registry_id_reason": "prose location, not a declaration",
           "run_id": "rc-f53a7c9e-DCBP4-2026-11-19",
           "signature": "example@L3695 proves PUnit is in cell (true, true) with PUnit.unit both IsBot and IsTop (one point, ends coincide), and Fin 3 is in (true, true); ends_ne_iff_nontrivial: ends differ iff Nontrivial. PUnit is a subsingleton, not Nontrivial; Fin 3 has three points, not two."
+        },
+        {
+          "decl": "WellFoundedCoalgebra.lean § VI prior-art lines 501-504 (AMM Ex 4.14(5)) and § VII lines 571-573 (AMM Ex 2.3(1)), 'finitary' qualifier deleted in 996f7457/3f31efcb",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4b755f02192ad4ff5bda00edd039d7dba715f1ab507fa6be222cbfc8904669cb",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "3d8363cd2532943a6511b27f7ac51de1bb2b64c886949065eaac683265e4c5b4",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1, DC1-a (source scope, unverified; route to /prior-art-review): ~L501-504 deleted 'for a finitary signature' from the AMM Ex 4.14(5) citation and ~L571-573 deleted 'cover a FINITARY signature' from Ex 2.3(1). If those AMM examples are stated for finitary signatures, the citation now overstates the source's scope; that needs retrieval. The any-arity claim for JKS is backed by quotations in the .md. Ordinary.",
+              "utc": "2026-11-29T05:13:44+00:00"
+            }
+          ],
+          "git_blob_id": "a933984eb1494a06dca073dc315638cd8547f46a",
+          "id": "rc-fd4d10c5-fws-2026-11-28#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1, DC1-a (source scope, unverified; route to /prior-art-review): ~L501-504 deleted 'for a finitary signature' from the AMM Ex 4.14(5) citation and ~L571-573 deleted 'cover a FINITARY signature' from Ex 2.3(1). If those AMM examples are stated for finitary signatures, the citation now overstates the source's scope; that needs retrieval. The any-arity claim for JKS is backed by quotations in the .md. Ordinary.",
+          "line": 503,
+          "line_sha256": "4b755f02192ad4ff5bda00edd039d7dba715f1ab507fa6be222cbfc8904669cb",
+          "path": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+          "prose": "coalgebra is well-founded iff its canonical graph is; Ex 4.14(5) p. 18 names the canonical graph of a",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-fd4d10c5-fws-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs4"
+        },
+        {
+          "decl": "WellFoundedCoalgebra.lean § VII header, lines 574-576 ('Both directions and the parametric form … Here: PFunctor, …, choice-free.')",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ae6f84d0fddddef978baf66104a03da71b579eb08ac1856b2c3d67071a2872fd",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "79e59e00a5443505185d1c42905da8c32a97f6bb213ad1333a5879c3c944b622",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1, DC1-b: the parametric form is proved only forward here (isParamRecursiveCoalg_of_isWellFoundedCoalg); no received declaration concludes well-foundedness or plain recursiveness from parametric recursiveness. The .md is precise; the header sentence can be read as covering a parametric equivalence. Ordinary.",
+              "utc": "2026-11-29T05:13:44+00:00"
+            }
+          ],
+          "git_blob_id": "a933984eb1494a06dca073dc315638cd8547f46a",
+          "id": "rc-fd4d10c5-fws-2026-11-28#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1, DC1-b: the parametric form is proved only forward here (isParamRecursiveCoalg_of_isWellFoundedCoalg); no received declaration concludes well-foundedness or plain recursiveness from parametric recursiveness. The .md is precise; the header sentence can be read as covering a parametric equivalence. Ordinary.",
+          "line": 574,
+          "line_sha256": "ae6f84d0fddddef978baf66104a03da71b579eb08ac1856b2c3d67071a2872fd",
+          "path": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+          "prose": "Both directions and the parametric form, for polynomial functors of any arity:",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-fd4d10c5-fws-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs4"
+        },
+        {
+          "decl": "DyadicCollapse.lean title, line 6 ('the ℕ restatement is choice-free; the `ℤ_[2]` bridges are not')",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "372fcdc2c8ac562b99cce8b5ea93b57884b203b07888d7c1e98419a99baa67af",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "a5841c8dd125cce5809676ce6477bf7ab125664cd793b623c32af3914d7436ee",
+              "reason": "ordinary: carried to Tim's Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-28-r127.md items 9-12); .lean edits are his. The reader's note, DIFF 1, DC1-c (partition label): true of § I and of § II's ℤ₂ theorems, but v2nat_eq_padicValNat is a ℕ-only statement carrying choice (§ II), and § IV's cnfToNatUnboundedNFStatement is an ℕ-valued proposition carrying choice. What separates them is the section and the ONote/NONote quantifier, not ℕ versus ℤ₂. Tied to D2-1. Ordinary.",
+              "utc": "2026-11-29T05:13:44+00:00"
+            }
+          ],
+          "git_blob_id": "7c157ed267c5f4ebaa17b7f2af04a10d95dd46d6",
+          "id": "rc-fd4d10c5-fws-2026-11-28#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1, DC1-c (partition label): true of § I and of § II's ℤ₂ theorems, but v2nat_eq_padicValNat is a ℕ-only statement carrying choice (§ II), and § IV's cnfToNatUnboundedNFStatement is an ℕ-valued proposition carrying choice. What separates them is the section and the ONote/NONote quantifier, not ℕ versus ℤ₂. Tied to D2-1. Ordinary.",
+          "line": 6,
+          "line_sha256": "372fcdc2c8ac562b99cce8b5ea93b57884b203b07888d7c1e98419a99baa67af",
+          "path": "ZeroParadox/Ordinal/DyadicCollapse.lean",
+          "prose": "# The ω-tower's 2-adic collapse as eventual divisibility on ℕ (the ℕ restatement is choice-free; the `ℤ_[2]` bridges are not)",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-fd4d10c5-fws-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs4"
         },
         {
           "decl": "module header (Engineer's Take)",
@@ -477561,6 +477858,126 @@
           "run_id": "rc-695b05bb-wbp-2026-11-28",
           "skipped": [],
           "started_utc": "2026-11-29T00:43:17+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "4016ee455c8360091f4844bbd2cd7ca402908f0c",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "d4abdf2b069963782b04a5a63a74d36aceac4305",
+              "path": "ZeroParadox/Category/NextTimeCategorical.lean"
+            },
+            {
+              "git_blob_id": "edfcb1a08fb5c976d03b8abd67a1d79c06853fa4",
+              "path": "ZeroParadox/Multihomed/BoundaryBridge.lean"
+            },
+            {
+              "git_blob_id": "8b91e76585b165c770e89c18a8f2fb361e95305b",
+              "path": "ZeroParadox/Order/PerspectiveReplication.lean"
+            },
+            {
+              "git_blob_id": "3e8c80201b253e32abd591a0aba3f98a734d9beb",
+              "path": "ZeroParadox/Ordinal/DyadicCollapse.lean"
+            },
+            {
+              "git_blob_id": "a8ac40949f74f779d8be8623f022cd6f6c06eec4",
+              "path": "ZeroParadox/Valuation/ScaleChainComplexity.lean"
+            }
+          ],
+          "finished_utc": "2026-11-29T02:33:06+00:00",
+          "line_sha256": "9e3789f17b8ba6805600d57704e56571b5ef9928086279fe741e36c8b1205439",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "dd744b1fcbb6c385af901594f24e76603223b744",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/dd744b1fcbb6c385af901594f24e76603223b744.md"
+          },
+          "run_id": "rc-780c578d-nt5-2026-11-28",
+          "skipped": [],
+          "started_utc": "2026-11-29T02:25:28+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "4016ee455c8360091f4844bbd2cd7ca402908f0c",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "a70c9cbf00bf46a5e33939461bb67473818afa6d",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "845105acd9f7daf06bcf05209c1c5706974bee8b",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "5b0daa8572f77d763b70287782a981330848549a",
+              "path": "ZeroParadox/Computability/ComputationCannotBe.lean"
+            },
+            {
+              "git_blob_id": "239f5f4c69d1217f8b9016ed0baa1ca9b58832ae",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            },
+            {
+              "git_blob_id": "431095e7402ab0bed69022c7e5c8cca461597396",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-11-29T02:33:17+00:00",
+          "line_sha256": "54bd45c3870f5aa7726ff733572adf516c05a62d4c22b1a9baeb0677191d2935",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "f7ac48170f369ece7864aeacabe92226a7af38f9",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/f7ac48170f369ece7864aeacabe92226a7af38f9.md"
+          },
+          "run_id": "rc-79f37695-cbi-2026-11-28",
+          "skipped": [],
+          "started_utc": "2026-11-29T02:25:28+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "421eaca30c3f8769ba66c349501fdda252f39594",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "a933984eb1494a06dca073dc315638cd8547f46a",
+              "path": "ZeroParadox/Category/WellFoundedCoalgebra.lean"
+            },
+            {
+              "git_blob_id": "2da34608c84bb35f84d5efc22ee55647bfed2ed2",
+              "path": "ZeroParadox/Order/Snap.lean"
+            },
+            {
+              "git_blob_id": "7c157ed267c5f4ebaa17b7f2af04a10d95dd46d6",
+              "path": "ZeroParadox/Ordinal/DyadicCollapse.lean"
+            },
+            {
+              "git_blob_id": "ec87f3e1279ca9d3c5102531382ddb7ef29ea1ba",
+              "path": "ZeroParadox/Settheory/ForkDuality.lean"
+            },
+            {
+              "git_blob_id": "b1a7621fb28e844c6804108341c61bb6bc98a7f9",
+              "path": "ZeroParadox/Settheory/ForkSchema.lean"
+            }
+          ],
+          "finished_utc": "2026-11-29T03:07:08+00:00",
+          "line_sha256": "7a41612a91ba723006c315ae7e9d8629a34d96933cec2f889dfb4997ad4aac34",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "d8b803cf8d58faedf8b7397ed7e9f493c32bfaa3",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/d8b803cf8d58faedf8b7397ed7e9f493c32bfaa3.md"
+          },
+          "run_id": "rc-fd4d10c5-fws-2026-11-28",
+          "skipped": [],
+          "started_utc": "2026-11-29T03:01:32+00:00"
         }
       ],
       "schema_version": "1"
@@ -478237,8 +478654,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5405,
-        "files": 259
+        "declarations": 5420,
+        "files": 260
       },
       "entries": [
         {
@@ -485430,6 +485847,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "092d6c7c-21a0-4670-b7a7-52088caf1723",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nextTimeCat_top",
+            "short": "nextTimeCat_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nextTimeCat_top",
+            "short": "nextTimeCat_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "092dc220-851c-4a81-95e1-56e173f7ca1c",
           "new": {
             "file": "ZeroParadox/Valuation/Interleave.lean",
@@ -487171,6 +487625,43 @@
             ]
           },
           "reason": "Die mining landing (ruled 2026-10-21): trap data (emptiness, rank, monotone), no reversal under <, reverse of an injective step, RelHom maps of motions, wheel as a die face",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0adf2296-cc31-453f-878d-520013420822",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.classifierAlgebra",
+            "short": "classifierAlgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.classifierAlgebra",
+            "short": "classifierAlgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -494068,6 +494559,43 @@
             ]
           },
           "reason": "Land four probes: UltrametricView (isosceles from a centre, doubling on Z_2, homogeneity), PadicBallWave (ball integrals of p-adic characters), DieBranches (branches of the tree_of_square word tree), PadicWavelet (character times ball indicator: mean zero, orthogonality, D^alpha eigenfunction) (2026-11-20).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1373b354-8ca8-49c4-8bb9-4333e3cd79b1",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.preservesMonomorphisms_id_types",
+            "short": "preservesMonomorphisms_id_types"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.preservesMonomorphisms_id_types",
+            "short": "preservesMonomorphisms_id_types",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -505654,6 +506182,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "23f7192d-0edf-4b5d-ba79-a2ca894a0963",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.preservesInverseImages_id",
+            "short": "preservesInverseImages_id"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.preservesInverseImages_id",
+            "short": "preservesInverseImages_id",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2400b577-c97e-4ffc-9336-4735384db14b",
           "new": {
             "file": "ZeroParadox/DieSameness.lean",
@@ -511251,6 +511816,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2abb3f33-b206-4f2a-99b0-778502ccb312",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.typesClassifier",
+            "short": "typesClassifier"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.typesClassifier",
+            "short": "typesClassifier",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -528271,6 +528873,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "41a75c9b-2b92-4b01-9ae6-aad09fac434d",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PreservesInverseImages",
+            "short": "PreservesInverseImages"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PreservesInverseImages",
+            "short": "PreservesInverseImages",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -546694,6 +547333,43 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5936d23b-eb0e-426d-baf8-3da44527b7bd",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hasSubobjectClassifier_types",
+            "short": "hasSubobjectClassifier_types"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hasSubobjectClassifier_types",
+            "short": "hasSubobjectClassifier_types",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -581432,6 +582108,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "86dc438b-1103-4de4-a6a3-8b3ac75b5103",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat",
+            "short": "isWellFoundedCoalgCat_of_isRecursiveCoalgCat"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat",
+            "short": "isWellFoundedCoalgCat_of_isRecursiveCoalgCat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627568,6 +628281,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c1e3ef53-2dc9-4d0a-a6f7-348b1ad14a7e",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_isWellFoundedCoalgCat_selfLoop",
+            "short": "not_isWellFoundedCoalgCat_selfLoop"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_isWellFoundedCoalgCat_selfLoop",
+            "short": "not_isWellFoundedCoalgCat_selfLoop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c1f0a74d-7661-4d8b-93d8-20ba937ba563",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -645067,6 +645817,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d7409068-641f-449f-90f4-0e12e7a18176",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.χ_nextTimeCat_arrow",
+            "short": "χ_nextTimeCat_arrow"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.χ_nextTimeCat_arrow",
+            "short": "χ_nextTimeCat_arrow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d7464e5f-788f-45e4-a4dd-4a82f4031b83",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -649333,6 +650120,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dc6f218e-bf81-479d-95d5-d7bf5516d83c",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat_of_hasClassifier",
+            "short": "isWellFoundedCoalgCat_of_isRecursiveCoalgCat_of_hasClassifier"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat_of_hasClassifier",
+            "short": "isWellFoundedCoalgCat_of_isRecursiveCoalgCat_of_hasClassifier",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dc79db7c-06eb-40b3-bffb-837ceb3b32be",
           "new": {
             "file": "ZeroParadox/Category/NextTimeCategorical.lean",
@@ -652170,6 +652994,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dffe08c6-f195-49e0-8acb-d3c2aa8dc59f",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types",
+            "short": "isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types",
+            "short": "isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -655021,6 +655882,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e378ee31-95c4-4151-be52-981fcf5889d5",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.preservesInverseImages_pfunctor",
+            "short": "preservesInverseImages_pfunctor"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.preservesInverseImages_pfunctor",
+            "short": "preservesInverseImages_pfunctor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e38f0d2d-e878-4807-a1fd-7e02c66f8dd1",
           "new": {
@@ -655352,6 +656250,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e3e2dfd1-77b7-4928-99b6-936b11a5ec9d",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PreservesInverseImages.preservesMonomorphisms",
+            "short": "PreservesInverseImages.preservesMonomorphisms"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PreservesInverseImages.preservesMonomorphisms",
+            "short": "PreservesInverseImages.preservesMonomorphisms",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -665462,6 +666397,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ef95b05f-8c9d-418a-895f-5f54cdcad2e4",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.subobjectPost_eq_mk_arrow",
+            "short": "subobjectPost_eq_mk_arrow"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.subobjectPost_eq_mk_arrow",
+            "short": "subobjectPost_eq_mk_arrow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
           "verify": {
             "axioms": null,
             "sorry_free": null
