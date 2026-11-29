@@ -18,7 +18,9 @@ on disk under `.claude-local/papers/`:
   retrieved). Taylor states it in *Well-founded coalgebras and recursion*, Proposition 111, p. 6, in a
   topos: a coalgebra obeying the recursion scheme for every algebra structure on the subobject classifier
   is well-founded (credited there to Mikkelsen and Osius). The Lean proof uses uniqueness only at
-  `classifierAlgebra`, an algebra on the classifier, which is Prop 111's hypothesis.
+  `classifierAlgebra`, one algebra on the classifier: one instance of Prop 111's hypothesis, which ranges
+  over every algebra structure on the classifier and, as stated on p. 6, carries no inverse-image
+  hypothesis on the functor; the Lean additionally assumes inverse-image preservation.
   The proof pastes three pullbacks, shows `b̂ = F̂t · F b̂ · α` for any fixed point `b` of next
   time, and concludes `b̂ = îd_A` from recursion. `χ_nextTimeCat_arrow` is that pasting, stated for
   every subobject rather than only fixed points; `isWellFoundedCoalgCat_of_isRecursiveCoalgCat` is
@@ -109,13 +111,21 @@ A formal statement of AMM Thm 8.6 (recursive ⇒ well-founded, with a subobject 
     recursive or well-founded coalgebras.
   * **martinescardo/TypeTopology** (Agda, `.lagda`): `repo:` query `recursive coalgebra` 4, all on
     the conatural numbers and the delay monad (final coalgebras), none on recursive ⇒ well-founded.
-  * Alexandru–Urbat–Wißmann's Cubical Agda development (arXiv:2512.10748): not on GitHub as of
-    2026-11-29 (repository searches `recursive coalgebras agda`, `well-founded functors agda` and
-    `intrinsically correct algorithms` returned 0, 0 and 3 unrelated repositories, and
-    `user:t-wissmann agda` returned the two repositories above). The paper itself locates it:
-    git8.cs.fau.de/software/intrinsically-recursive and Zenodo 10.5281/zenodo.19628996. NOT RUN: the
-    development was not read (2026-11-29: git8's TLS certificate expired; the Zenodo record is a docker
-    image). Its Thm 2.8 for `Set^I` is the nearest published statement located, stated informally.
+  * Alexandru–Urbat–Wißmann's Cubical Agda development (arXiv:2512.10748): not located on GitHub as of
+    2026-11-29, searched as follows: repository searches `recursive coalgebras agda`, `well-founded
+    functors agda` and `intrinsically correct algorithms` returned 0, 0 and 3 unrelated repositories,
+    and `user:t-wissmann agda` returned the two repositories above. The paper itself locates it, p. 3:
+    arxiv.org/src/2512.10748v3/anc/html/index.html (the arXiv ancillary files),
+    git8.cs.fau.de/software/intrinsically-recursive and Zenodo 10.5281/zenodo.19628996. The ancillary
+    index was read 2026-11-29 (fetched and summarized, the Agda sources not opened): its modules are
+    `InductOn`, `StdLibNatOrderIsCubicalWF`, `Util`, `Plain-Utils`, `ListNonEmptyDecompositions`,
+    `AllInhabitants`, `Paper`, `Cubical.Categories.Functor.Algebra`,
+    `Cubical.Categories.Functor.RecursiveCoalgebra`, `Cubical.Categories.Functor.Coalgebra`,
+    `IntrinsicallyRecursiveCoalgs`, `GCD`, `QuickSort.QuickSort`, `Context-Free-CNF-Grammar` and `CYK`;
+    the paper's Thm 3.7 (a well-founded functor makes every coalgebra recursive) is
+    `Paper.F-wf⇒F-coalgs-recursive`, and no entry states recursive ⇒ well-founded. NOT RUN: git8
+    (2026-11-29, its TLS certificate expired) and the Zenodo record (a docker image). Its Thm 2.8 for
+    `Set^I` is the nearest published statement located, stated informally.
 
 ## Controls
 
