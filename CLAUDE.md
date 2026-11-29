@@ -594,21 +594,21 @@ TRIGGER  you can state the claim in one sentence of standard mathematical Englis
          about to write Lean, a SCRATCH PROBE included; Tim says it feels "familiar" or anyone
          asks "have you seen X?"; a synthesis layer is created, revised or prepared for
          outreach; or a new `.lean` file / >=50 net new lines lands.
-RULE     three steps, ~10 minutes, BEFORE building. (1) grep our own corpus. (2) grep the
-         pinned Mathlib for the CONCEPT — and if the claim is a Lean statement, RUN `exact?`;
-         it searches statement SHAPE, not names, and reaches attribute-generated siblings
-         that have no source line. (3) one literature search, run as the LADDER: papers →
-         `theoremsearch` (one phrasing `formality: "formal"`) → Lean libraries (LeanExplore,
-         GitHub `extension:lean`) → open web → RETRIEVE. Three phrasings at `theoremsearch`;
-         ignore its score; every null is UNINFORMATIVE. Only RETRIEVAL is VERIFICATION — a
-         theorem body is not a passage in hand. Standard framing, once found, is ADOPTED, not
-         noted and worked around; check purity before swapping a proof. `/prior-art-review`
-         is the deep gate, a fresh agent, and it records its verdict in the verdictLedger.
-         If you cannot yet state the claim, build first — then SEARCH BEFORE PROMOTING,
-         because a survey that became a theorem restarts the clock.
-COST     an uncited closest prior art reads as unaware — the crank-triage failure. And
-         searching first gets you MORE: one round yielded a stronger theorem than our own
-         claim, a purer proof, free lemmas, and the standard NAME for a thing described longhand.
+RULE     four steps BEFORE building. (1) grep our own corpus. (2) grep the pinned Mathlib
+         for the CONCEPT and, for a Lean statement, RUN `exact?` (it searches statement
+         SHAPE, reaching attribute-generated siblings with no source line). (3) CODE SEARCH,
+         UNCONDITIONALLY: GitHub code search per assistant (Lean, Agda, Coq/Rocq, Isabelle)
+         plus the known-adjacent repos read at a commit (prior-art.md § 2-CS). (4) the
+         literature LADDER: papers → `theoremsearch` (three phrasings, one `formality:
+         "formal"`; ignore its score) → LeanExplore → open web → RETRIEVE. Every null is
+         UNINFORMATIVE; only RETRIEVAL is VERIFICATION. Standard framing, once found, is
+         ADOPTED, not worked around; check purity before swapping a proof. `/prior-art-review`
+         is the deep gate, a fresh agent recording its verdict in the verdictLedger. If you
+         cannot yet state the claim, build first, then SEARCH BEFORE PROMOTING: a survey that
+         became a theorem restarts the clock.
+COST     an uncited closest prior art reads as unaware — the crank-triage failure; in one batch
+         every build agent missed a public Lean/Agda/Rocq formalization that code search then
+         found. Searching first also yields stronger theorems, purer proofs and standard NAMES.
 READ     tools/process/prior-art.md
 
 ## R-CONTEXT  What this repository is, and where a file belongs.
