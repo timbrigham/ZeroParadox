@@ -14,6 +14,7 @@ import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Computability.Periodicity
 import ZeroParadox.Valuation.ScaleChainComplexity
 import ZeroParadox.Category.NextTimeCategorical
+import ZeroParadox.Category.RecursiveWellFoundedCat
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -464,6 +465,15 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 
 -- Statement: an initial algebra, read as a coalgebra along its inverse structure map, is recursive.
 #check @ZeroParadox.IsInitialAlgebra.isRecursiveCoalgCat
+
+-- Statement: in any category with pullbacks and a subobject classifier, for an endofunctor
+--   preserving inverse images, recursive ⇒ well-founded (AMM Thm 8.6, Taylor); one direction only
+--   (`ZeroParadox/Category/RecursiveWellFoundedCat.lean`).
+#check @ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat
+
+-- Statement: the same on `Type u`, through `typesClassifier`, for every functor preserving inverse
+--   images, polynomial or not.
+#check @ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types
 
 -- Statement: `isWellFoundedCoalg_stepCoalg_iff` is the instance `P := natPF_NatListRegime`, `α :=
 --   stepCoalg f` of the general theorem: the child relation of `stepCoalg f` is `stepRel f`.
