@@ -11,9 +11,9 @@ import ZeroParadox.Settheory.Coalgebra
 lemma); `ForkCollapses` says it is an isomorphism, Barr's *algebraically compact* condition on a functor
 (Freyd's, on a category), at chosen data. § II complete lattices, § III functors on `Type u`
 (`idPFFunctor` on `Type`). § IV restates it over explicit universal properties: its general theorems
-carry no `Classical.choice`, its `Bool` control does (statement-carried, `CompleteLattice Bool`).
-QPF sibling: `canonicalCmp`. Sources and prior Lean: `ZeroParadox/Settheory/ForkSchema.md`.
--/
+carry no `Classical.choice`, except the five bridges to `IsInitial` / `IsTerminal` (`PurityCheck`),
+and its `Bool` control does (`CompleteLattice Bool`). QPF sibling: `canonicalCmp`. Sources and prior
+Lean: `ZeroParadox/Settheory/ForkSchema.md`. -/
 
 namespace ZeroParadox
 

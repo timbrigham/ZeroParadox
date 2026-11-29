@@ -349,10 +349,10 @@ DA-3-D1: The accessible cardinality of a position p in semilattice L is the
 cardinality of the set of states reachable from p by the partial order ≼.
 This captures that cardinality is position-dependent, not an intrinsic absolute.
 
-DA-3-C1 (candidate claim: appearance of absolute cardinality is an artifact of
-treating L as having a view from outside) is NOT formalised here — explicitly
-marked CANDIDATE in ZP-E v2.0; formal derivation deferred to OQ-E2. Its formal readings, as hypotheses:
-`t_snap_accessible_proper_subset` (set inclusion); `ZeroParadox/Order/PerspectiveReplication.lean`. -/
+DA-3-C1 (candidate claim: appearance of absolute cardinality is an artifact of treating L
+as having a view from outside; CANDIDATE in ZP-E v2.0, deferred to OQ-E2) has two readings: set
+inclusion is the theorem `t_snap_accessible_proper_subset` (below); the predicate readings
+fail on ℕ and `Ordinal`, so are hypotheses (`ZeroParadox/Order/PerspectiveReplication.lean`). -/
 
 /-- DA-3-D1: Accessible cardinality from position p — the Cardinal of states ≽ p. -/
 noncomputable def da3_accessibleCardinality {L : Type*} [ZPSemilattice L] (p : L) : Cardinal :=

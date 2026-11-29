@@ -571,10 +571,10 @@ Prior art: Adámek, Milius, Moss, arXiv:1910.09401v2 — Def 3.2 p. 11 (recursiv
 obeying the recursion scheme"), Def 3.5 p. 12 (parametrically recursive; parametric ⇒ plain, p. 12),
 Thm 7.2 p. 27 (the General Recursion Theorem, a PARAMETRIC statement, credited to Taylor), Thm 8.6 p. 34
 (Taylor: recursive ⇒ well-founded, via a subobject classifier), Cor 8.2 pp. 32-33 and Cor 8.7 p. 34
-(the equivalences); Ex 2.3(1) p. 5: every polynomial functor preserves inverse images. The polynomial
-case of the General Recursion Theorem is Jeannin, Kozen, Silva 2017 (cited via AMM p. 2); it and Ex 2.3(1)
-cover a FINITARY signature, `PFunctor` any arity, and no proof here uses them. Prior Lean (MeTTapedia's
-uniform-QPF forward direction) and this section's delta: `ZeroParadox/Category/WellFoundedCoalgebra.md`. -/
+(the equivalences); Ex 2.3(1) p. 5: every polynomial functor preserves inverse images.
+Both directions and the parametric form, for polynomial functors of any arity:
+Jeannin, Kozen, Silva, MSCS, doi:10.1017/S0960129515000481, Thm 3.3 (no infinite path; dependent
+choice). Here: `PFunctor`, AMM's next-time well-foundedness, choice-free. Delta: the `.md`. -/
 
 /-- **Recursive coalgebra (AMM Def 3.2).** Every algebra `e` admits exactly one coalgebra-to-algebra
 map `h`, i.e. `h x = e (P.map h (α x))`. -/
