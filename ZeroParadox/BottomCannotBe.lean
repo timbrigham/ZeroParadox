@@ -69,6 +69,7 @@ import ZeroParadox.Valuation.PadicKoopmanVladimirov
 import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
 import ZeroParadox.Information.FinSuppHaar
+import ZeroParadox.Settheory.ForkSchema
 import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.Order.FixedPoints
 import Mathlib.SetTheory.Ordinal.FixedPoint
@@ -646,6 +647,16 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- there is Lambek's lemma, indexed below.
 -- Statement: the structure map of an initial algebra is an isomorphism (Lambek).
 #check @CategoryTheory.Endofunctor.Algebra.Initial.str_isIso
+-- Statement: with initiality as explicit data (`IsInitialAlgebra`), `strInv ≫ I.str = 𝟙`; measured
+-- `[propext, Quot.sound]`, where `Algebra.Initial.str_isIso` reports `Classical.choice`.
+#check @ZeroParadox.IsInitialAlgebra.strInv_str
+-- Statement: and `I.str ≫ strInv = 𝟙`, the other half; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsInitialAlgebra.str_strInv
+-- Statement: the dual for an explicit terminal coalgebra (`IsTerminalCoalgebra`), `T.str ≫ strInv = 𝟙`;
+-- measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsTerminalCoalgebra.str_strInv
+-- Statement: and `strInv ≫ T.str = 𝟙`; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsTerminalCoalgebra.strInv_str
 
 /-! ### DYNAMICS — how ⊥ is approached and departed -/
 

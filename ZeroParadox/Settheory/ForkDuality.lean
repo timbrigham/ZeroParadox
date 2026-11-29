@@ -17,8 +17,8 @@ defer to my AI assistant regarding the specifics of how the internals work.
 
 ## Formal Overview (AI-assisted)
 Over `ZeroParadox/Settheory/ForkSchema.lean` § IV. Standard: if `C` is algebraically compact so is
-`Cᵒᵖ` (nLab "algebraically compact category", Proposition (Freyd); Freyd, Como 1990; Peressotti
-arXiv:1602.06221 Cor 2.5). Here at one functor, choice-free: `forkComparisonCF_op`.
+`Cᵒᵖ` (Freyd, via nLab; Cpo-enriched: Peressotti). Here at one functor, choice-free: `forkComparisonCF_op`.
+Sources, prior mechanizations (agda-categories, MeTTapedia), delta: `ZeroParadox/Settheory/ForkDuality.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -93,8 +93,10 @@ variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 
 /-- `Statement:` the `F.op` comparison from the initial `F.op`-algebra `op T.V` to the terminal
 `F.op`-coalgebra `op I.a` is the `F` comparison `I.a ⟶ T.V` read as a morphism of `Cᵒᵖ`.
-`Reading:` INVARIANT: frame changes swap the fork's ends and preserve its comparison arrow; the
-snap, as the identity's non-collapsing fork on a two-element carrier, is invariant under them. -/
+`Reading:` INVARIANT: the opposite category and the order dual swap the fork's ends and keep its
+comparison arrow. What is proved to survive them: non-collapse (`forkCollapsesCF_op_iff`,
+`collapse_dual_iff`) and, for the identity's fork, the cover `⊥ ⋖ ⊤` (the `example` after
+`bot_covBy_top_two`). Not every carrier survives: see the `ℕᵒᵈ` control at the end of § III. -/
 theorem forkComparisonCF_op {I : Algebra F} (hI : IsInitialAlgebra I) {T : Coalgebra F}
     (hT : IsTerminalCoalgebra T) :
     forkComparisonCF (isInitialOp hT) (isTerminalOp hI) = (forkComparisonCF hI hT).op := by
@@ -211,6 +213,10 @@ theorem bot_covBy_top_two {β : Type u} [PartialOrder β] [BoundedOrder β] (h :
 example {β : Type u} [PartialOrder β] [BoundedOrder β] : (⊥ : β) ⋖ ⊤ ↔ IsSimpleOrder β :=
   bot_covBy_iff.trans isSimpleOrder_iff_isAtom_top.symm
 
+-- `Statement:` the cover survives the order dual: `⊥ ⋖ ⊤` in `βᵒᵈ` iff `⊥ ⋖ ⊤` in `β`.
+example {β : Type u} [PartialOrder β] [BoundedOrder β] : (⊥ : βᵒᵈ) ⋖ ⊤ ↔ (⊥ : β) ⋖ ⊤ :=
+  toDual_covBy_toDual_iff
+
 -- `Statement:` the identity's least fixed point is ⊥ of `α` and its greatest is ⊤ of `α`.
 example : (OrderHom.id : α →o α).lfp = ⊥ ∧ (OrderHom.id : α →o α).gfp = ⊤ :=
   ⟨le_antisymm (OrderHom.lfp_le _ le_rfl) bot_le, le_antisymm le_top (OrderHom.le_gfp _ le_rfl)⟩
@@ -238,8 +244,7 @@ example (T : Coalgebra (OrderHom.id : ℕ →o ℕ).toFunctor) : IsEmpty (IsTerm
   ⟨fun h => absurd (show T.V + 1 ≤ T.V from leOfHom (h.lift ⟨T.V + 1, homOfLE le_rfl⟩).f)
     (by omega)⟩
 
--- `Statement:` CONTROL: `ℕᵒᵈ` has no least element, so no `ZPSemilattice` induces the order dual
--- of `ℕ`.
+-- `Statement:` CONTROL: `ℕᵒᵈ` has no least element.
 example : ¬ ∃ b : ℕᵒᵈ, ∀ x : ℕᵒᵈ, b ≤ x := fun ⟨b, hb⟩ =>
   absurd (hb (OrderDual.toDual (OrderDual.ofDual b + 1))) (by
     show ¬ (OrderDual.ofDual b + 1 ≤ OrderDual.ofDual b); omega)

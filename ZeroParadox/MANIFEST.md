@@ -165,6 +165,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
   - ride-along docs: `ZeroParadox/Settheory/Curry.md` - Why unrestricted comprehension yields every conclusion, and its floor dual
 - `ZeroParadox/Settheory/FixedPointFork.lean` - ZP-P: The Fixed-Point Fork
 - `ZeroParadox/Settheory/ForkSchema.lean` - ZP-P: the fork schema, initial algebra against terminal coalgebra
+  - ride-along docs: `ZeroParadox/Settheory/ForkSchema.md` - The fork schema: sources and prior art
 - `ZeroParadox/Settheory/GraphBisim.lean` - Membership graphs up to bisimulation: what is well defined on sets
 - `ZeroParadox/Settheory/HypersetOrder.lean` - Hypersets ordered by subset: pruning as a kernel operator, and the wrap-once step
 - `ZeroParadox/Settheory/Loeb.lean` - Löb's theorem — the diagonal family's PROVABILITY-modal face (probe, from scratch)
@@ -412,6 +413,7 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
   - ride-along docs: `ZeroParadox/Category/SeamUniqueness.md` - Which named bottom is a zero object: the per-bottom obstructions and the fence
 - `ZeroParadox/Category/TopNoGo.lean` - In TopCat the empty space is not isomorphic to the one-point space
 - `ZeroParadox/Category/WellFoundedCoalgebra.lean` - The next time operator: μ/ν as an INTRINSIC property, not a construction
+  - ride-along docs: `ZeroParadox/Category/WellFoundedCoalgebra.md` - Well-founded and recursive coalgebras: prior Lean
 
 ### Multi-homed bridges (ZP-H)
 
@@ -447,6 +449,7 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Settheory/ForkFrameChange.lean` - The order-theoretic universal frame-change: duality swaps the fork's ends
   - ride-along docs: `ZeroParadox/Settheory/ForkFrameChange.md` - The fork's two closures under order-duality, and the fences on the shared shape
 - `ZeroParadox/Settheory/ForkDuality.lean` - The fork under duality: initial and terminal swap, the comparison is kept
+  - ride-along docs: `ZeroParadox/Settheory/ForkDuality.md` - The fork under duality: sources and prior mechanizations
 - `ZeroParadox/Settheory/LawvereBridge.lean` - The Lawvere dereference — what the general engine gives selfApp, and what it does not (probe)
   - ride-along docs: `ZeroParadox/Settheory/LawvereBridge.md` - What Lawvere's theorem gives the self-application fixed point, what it does not, and where its hypothesis holds
 - `ZeroParadox/Settheory/MetaFork.lean` - The meta-level fork — the double dereference (probe)

@@ -7,8 +7,9 @@ import Mathlib.Tactic
 
 A restatement on `ℕ` of STATEMENT-CARRIED `tower_converges_to_zero` (`ZeroParadox/Ordinal/Gentzen.lean`,
 `ZeroParadox/Category/ChoiceCannotBe.md`), as eventual divisibility by every power of 2, with
-`v2nat` (`ZeroParadox/Valuation/PricedPadicInterface.lean`) for the 2-adic valuation. § I is the
-restatement, § II the bridge back to `ℤ_[2]` (it carries `Classical.choice`), § III controls. § IV
+`v2nat` (`ZeroParadox/Valuation/PricedPadicInterface.lean`), the 2-adic count on positive naturals
+(0 at 0 by convention, as `padicValNat`; the valuation into `ℕ∞` is `v2`, with `v2 0 = ⊤` by `v2_bot`).
+§ I is the restatement, § II the bridge back to `ℤ_[2]` (it carries `Classical.choice`), § III controls. § IV
 does the same for `cnfToZp2_valuation_unbounded` and `synVal_tower_eq_valuation`.
 -/
 
@@ -154,9 +155,13 @@ example : ¬ ∀ k : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 2 ^ k ∣ (1 : �
   obtain ⟨N, hN⟩ := h 1
   exact absurd (hN N le_rfl) (by decide)
 
--- Statement: CONTROL, off the tower the count does not follow the syntactic order: ω + 1 maps to
--- `6`, of 2-adic count 1, as under `cnfToZp2` (`ZeroParadox/Ordinal/CnfBridge.lean` § I).
-example : cnfToNat (oadd (oadd 0 1 0) 1 (oadd 0 1 0)) = 6 ∧ v2nat 6 6 = 1 := ⟨rfl, rfl⟩
+-- Statement: CONTROL, off the tower the count does not follow the notation order: ω (tower stage 2)
+-- maps to `4`, of 2-adic count 2; ω + 1 is above it (`ONote.cmp`, order on normal forms by
+-- `ONote.cmp_compares`) and maps to `6`, of 2-adic count 1, as under `cnfToZp2`
+-- (`ZeroParadox/Ordinal/CnfBridge.lean` § I).
+example : cnfToNat (tower 2) = 4 ∧ v2nat 4 4 = 2 ∧
+    ONote.cmp (tower 2) (oadd (oadd 0 1 0) 1 (oadd 0 1 0)) = .lt ∧
+    cnfToNat (oadd (oadd 0 1 0) 1 (oadd 0 1 0)) = 6 ∧ v2nat 6 6 = 1 := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-! ## § IV. Valuation growth and the tower identity on ℕ
 
