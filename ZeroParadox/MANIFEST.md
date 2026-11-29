@@ -413,7 +413,7 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
   - ride-along docs: `ZeroParadox/Category/SeamUniqueness.md` - Which named bottom is a zero object: the per-bottom obstructions and the fence
 - `ZeroParadox/Category/TopNoGo.lean` - In TopCat the empty space is not isomorphic to the one-point space
 - `ZeroParadox/Category/WellFoundedCoalgebra.lean` - The next time operator: μ/ν as an INTRINSIC property, not a construction
-  - ride-along docs: `ZeroParadox/Category/WellFoundedCoalgebra.md` - Well-founded and recursive coalgebras: prior Lean
+  - ride-along docs: `ZeroParadox/Category/WellFoundedCoalgebra.md` - Well-founded and recursive coalgebras: prior statements and prior formalizations
 
 ### Multi-homed bridges (ZP-H)
 
