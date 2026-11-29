@@ -18,6 +18,7 @@ import ZeroParadox.Information.StartBit
 import ZeroParadox.Settheory.QuineDichotomy
 import ZeroParadox.Information.Dial
 import ZeroParadox.Multihomed.TwoAdicBend
+import ZeroParadox.Order.PerspectiveReplication
 
 /-!
 # Machine-checked characterization index of the snap ⊥ → ε₀ — what the snap IS and IS NOT
@@ -268,6 +269,7 @@ example : da3_accessibleCardinality (1 : ℕ) = da3_accessibleCardinality (bot :
       invFun := fun x => ⟨x.1 + 1, (hle _ _).2 (by omega)⟩
       left_inv := fun x => Subtype.ext (by have := (hle _ _).1 x.2; simp only; omega)
       right_inv := fun x => Subtype.ext (by simp only; omega) }
+#check @ZeroParadox.NoPositionReplicates              -- Statement: a PREDICATE, no up-set above a point other than ⊥ of `α` admits an order embedding of `α`; implied by `AccessShrinks` (`noPositionReplicates_of_accessShrinks`), holds on finite carriers, fails on ℕ and `Ordinal` (`not_noPositionReplicates_nat`, `not_noPositionReplicates_ordinal`), and does not imply `AccessShrinks` (`mOmegaStem_noPositionReplicates`). Reading: a reading of DA-3-C1, for explicit hypotheses only (`ZeroParadox/Order/PerspectiveReplication.lean`)
 -- `Statement:` `Nonempty (ZPSemilattice (Set ℝ))`, and the covers of ∅ in `Set ℝ`'s inclusion order
 -- (the singletons) are not countable. The first conjunct holds for every nonempty type (the
 -- well-ordering `example` in `ZeroParadox/Order/Lattice.lean`); the instance in the proof term is `∪`
