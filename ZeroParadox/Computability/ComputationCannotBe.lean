@@ -13,6 +13,7 @@ import ZeroParadox.Computability.GapDecoder
 import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Computability.Periodicity
 import ZeroParadox.Valuation.ScaleChainComplexity
+import ZeroParadox.Category.NextTimeCategorical
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -446,6 +447,23 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 
 -- Statement: for a polynomial functor, recursive iff well-founded; both directions.
 #check @ZeroParadox.isRecursiveCoalg_iff
+
+-- Statement: categorical recursive coalgebra (AMM Def 3.2), any endofunctor on any category
+--   (`ZeroParadox/Category/NextTimeCategorical.lean`, § V).
+#check @ZeroParadox.IsRecursiveCoalgCat
+
+-- Statement: for a polynomial functor on `Type u`, `IsRecursiveCoalgCat` iff `IsRecursiveCoalg`.
+#check @ZeroParadox.isRecursiveCoalgCat_iff
+
+-- Statement: for a polynomial functor on `Type u`, `IsRecursiveCoalgCat` iff `IsWellFoundedCoalgCat`.
+#check @ZeroParadox.isRecursiveCoalgCat_iff_isWellFoundedCoalgCat
+
+-- Statement: with a two-sided inverse `β` of `α`, `(X, α)` is recursive iff every algebra receives
+--   exactly one algebra morphism from `(X, β)`.
+#check @ZeroParadox.isRecursiveCoalgCat_iff_initial
+
+-- Statement: an initial algebra, read as a coalgebra along its inverse structure map, is recursive.
+#check @ZeroParadox.IsInitialAlgebra.isRecursiveCoalgCat
 
 -- Statement: `isWellFoundedCoalg_stepCoalg_iff` is the instance `P := natPF_NatListRegime`, `α :=
 --   stepCoalg f` of the general theorem: the child relation of `stepCoalg f` is `stepRel f`.

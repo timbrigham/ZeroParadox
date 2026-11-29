@@ -449692,6 +449692,138 @@
           "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\rc_r130"
         },
         {
+          "decl": "WellFoundedCoalgebra.lean header, lines 2-3 ('Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean')",
+          "diff_kind": "wrong_object",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "7f0c728e27dbcbbf5c78ef2c20be28ea581ae4fa70b6aa843e7182214b49b614",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "257fae3a6f013899ce6700d04fdf095099987ee06aeb9be238e1729a899b7c36",
+              "reason": "ordinary: carried to Tim's Lean-wording queue / overnight fix draft (.claude-local/queue/overnight-fixdraft-2026-11-28.diff), awaiting Tim's approval; .lean edits are his. The reader's note, DIFF 1 (first bullet): BottomCannotBe.lean holds no name from this module (grep WellFoundedCoalg|fork_is_intrinsic|childRel over *CannotBe.lean hits only ComputationCannotBe, DieCannotBe, SnapCannotBe). The index is ComputationCannotBe.lean (lines 428-448). Ordinary.",
+              "utc": "2026-11-29T00:54:30+00:00"
+            }
+          ],
+          "git_blob_id": "0a0183374344ceaa55d9f48a58b0cff3e86f4360",
+          "id": "rc-695b05bb-wbp-2026-11-28#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (first bullet): BottomCannotBe.lean holds no name from this module (grep WellFoundedCoalg|fork_is_intrinsic|childRel over *CannotBe.lean hits only ComputationCannotBe, DieCannotBe, SnapCannotBe). The index is ComputationCannotBe.lean (lines 428-448). Ordinary.",
+          "line": 2,
+          "line_sha256": "7f0c728e27dbcbbf5c78ef2c20be28ea581ae4fa70b6aa843e7182214b49b614",
+          "path": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+          "prose": "-- polynomial-functor coalgebras. Curated/load-bearing results are indexed in",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-695b05bb-wbp-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs2 (summary.json)"
+        },
+        {
+          "decl": "WellFoundedCoalgebra.lean header, lines 71-72 ('Nothing here formalizes AMM's Thm 7.6, their coreflection, or recursive coalgebras.')",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "cec4d02eef3ba8a86ffb90925d1369d87b4d310ed247864bdbdb06e95e5425e0",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "9d40dd1670ba12edb7802b5597d3bd8449e15df4ba06c24116dca4546c92b93d",
+              "reason": "ordinary: carried to Tim's Lean-wording queue / overnight fix draft (.claude-local/queue/overnight-fixdraft-2026-11-28.diff), awaiting Tim's approval; .lean edits are his. The reader's note, DIFF 1 (second bullet): the absence claims listed under D3-1 are claims the corpus no longer backs: this header line is contradicted by Section VII of the same file (isRecursiveCoalg_iff and both directions, choice-free), and the CLAIMS.md 'The well-foundedness boundary' row's 'no declaration' for IsRecursive (not located as of 2026-11-24) went stale with commit 94edbd1e. Understatements, not overclaims. Ordinary.",
+              "utc": "2026-11-29T00:54:30+00:00"
+            }
+          ],
+          "git_blob_id": "0a0183374344ceaa55d9f48a58b0cff3e86f4360",
+          "id": "rc-695b05bb-wbp-2026-11-28#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (second bullet): the absence claims listed under D3-1 are claims the corpus no longer backs: this header line is contradicted by Section VII of the same file (isRecursiveCoalg_iff and both directions, choice-free), and the CLAIMS.md 'The well-foundedness boundary' row's 'no declaration' for IsRecursive (not located as of 2026-11-24) went stale with commit 94edbd1e. Understatements, not overclaims. Ordinary.",
+          "line": 71,
+          "line_sha256": "cec4d02eef3ba8a86ffb90925d1369d87b4d310ed247864bdbdb06e95e5425e0",
+          "path": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+          "prose": "is a `PFunctor`, and `⃝` is the concrete `{x | ∀ b, (α x).2 b ∈ S}`. **Nothing here formalizes AMM's",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-695b05bb-wbp-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs2 (summary.json)"
+        },
+        {
+          "decl": "WellFoundedCoalgebra.lean Axiom Purity Check table, line 689 ('nextTime_mono / wfPart / _iff_  [propext, Classical.choice, Quot.sound]')",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "f6622eb17e6261050eb2389c83895564a966c6753099552695498d1297153448",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "49ce5059044c93038a40e1bd6cd15b91cf0aab13daa208f9cf33f07972c8358f",
+              "reason": "ordinary: carried to Tim's Lean-wording queue / overnight fix draft (.claude-local/queue/overnight-fixdraft-2026-11-28.diff), awaiting Tim's approval; .lean edits are his. The reader's note, DIFF 1 (third bullet): the purity table row does not say which _iff_; one of the two (isWellFoundedCoalg_iff_wellFounded) is choice-free. Ordinary.",
+              "utc": "2026-11-29T00:54:30+00:00"
+            }
+          ],
+          "git_blob_id": "0a0183374344ceaa55d9f48a58b0cff3e86f4360",
+          "id": "rc-695b05bb-wbp-2026-11-28#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (third bullet): the purity table row does not say which _iff_; one of the two (isWellFoundedCoalg_iff_wellFounded) is choice-free. Ordinary.",
+          "line": 689,
+          "line_sha256": "f6622eb17e6261050eb2389c83895564a966c6753099552695498d1297153448",
+          "path": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
+          "prose": "nextTime_mono / wfPart / _iff_      [propext, Classical.choice, Quot.sound]",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-695b05bb-wbp-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs2 (summary.json)"
+        },
+        {
+          "decl": "ZeroParadox.snap_boundary_two_registers",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "1af90312cd63bef50b1ee6d8f0910c9597091d2542a35a0ac3b39c3beb3a57bf",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "900506eb2978a021b6f0021755e001be15a62053c3b2efefc543f02076c98124",
+              "reason": "ordinary: carried to Tim's Lean-wording queue / overnight fix draft (.claude-local/queue/overnight-fixdraft-2026-11-28.diff), awaiting Tim's approval; .lean edits are his. The reader's note, DIFF 1 (fourth bullet; rejection R-BB5): snap_boundary_two_registers is backed, but its only L-dependent conjunct (not WellFounded floorRel) follows in four lines from the AbstractSelfApp class field for every L (probe G1), and the other conjuncts do not mention L, so the bundle excludes nothing within its class. Ordinary.",
+              "utc": "2026-11-29T00:54:30+00:00"
+            }
+          ],
+          "git_blob_id": "af530aed533e397011f00cfbb0b653dd48a04690",
+          "id": "rc-695b05bb-wbp-2026-11-28#4",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (fourth bullet; rejection R-BB5): snap_boundary_two_registers is backed, but its only L-dependent conjunct (not WellFounded floorRel) follows in four lines from the AbstractSelfApp class field for every L (probe G1), and the other conjuncts do not mention L, so the bundle excludes nothing within its class. Ordinary.",
+          "line": 35,
+          "line_sha256": "1af90312cd63bef50b1ee6d8f0910c9597091d2542a35a0ac3b39c3beb3a57bf",
+          "path": "ZeroParadox/Multihomed/BoundaryBridge.lean",
+          "prose": "theorem snap_boundary_two_registers {L : Type*} [ZPSemilattice L] [AbstractSelfApp L] :",
+          "registry_id": "7c137685-ec74-490a-8d97-0acd19cd1e4d",
+          "registry_id_reason": null,
+          "run_id": "rc-695b05bb-wbp-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs2 (summary.json)"
+        },
+        {
           "decl": "comment block after execution_requires_nondeterminism, item 3",
           "diff_kind": "direction_reversed",
           "dispositions": [
@@ -455375,6 +455507,105 @@
           "registry_id_reason": null,
           "run_id": "rc-b790d5f8-DXIIw-2026-11-27",
           "signature": "see the elaborated type in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\rc_ntime\\Dial_enum.log; unchanged from rc-26e2ba68-DXII-Dial-2026-11-27#5"
+        },
+        {
+          "decl": "ZeroParadox.condK_two_pow_given_index_le",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "88e0dbe4bb36b87d0c2389feb0ca3e83ae6cdc309a7f0968415582b42b84788e",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "f10ea073378bee67f6d6d57820615d27b471629a7c37270fa9c97709eeb588b2",
+              "reason": "ordinary: carried to Tim's Lean-wording queue / overnight fix draft (.claude-local/queue/overnight-fixdraft-2026-11-28.diff), awaiting Tim's approval; .lean edits are his. The reader's note, DIFF 1 (first bullet, = D2-3): CLAIMS.md R-BRIDGE row (line 169) says the complexity half is 'unformalized but checkable ... no declaration states the bound (not located as of 2026-11-24 ...)'. This declaration states the bound (K(bits(2^n) | bits(n)) bounded by a constant for an additively optimal conditional decompressor) and its own docstring cites that row, so the absence claim is now false. The defect site is CLAIMS.md line 169; keyed here to the declaration that falsifies it. Ordinary.",
+              "utc": "2026-11-29T00:54:30+00:00"
+            }
+          ],
+          "git_blob_id": "f7f6c69ccae2acaba69c5f33be869bf018ffcb96",
+          "id": "rc-bd9a4843-scf-2026-11-28#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (first bullet, = D2-3): CLAIMS.md R-BRIDGE row (line 169) says the complexity half is 'unformalized but checkable ... no declaration states the bound (not located as of 2026-11-24 ...)'. This declaration states the bound (K(bits(2^n) | bits(n)) bounded by a constant for an additively optimal conditional decompressor) and its own docstring cites that row, so the absence claim is now false. The defect site is CLAIMS.md line 169; keyed here to the declaration that falsifies it. Ordinary.",
+          "line": 37,
+          "line_sha256": "88e0dbe4bb36b87d0c2389feb0ca3e83ae6cdc309a7f0968415582b42b84788e",
+          "path": "ZeroParadox/Valuation/ScaleChainComplexity.lean",
+          "prose": "theorem condK_two_pow_given_index_le (U : Map) (hU : isOptimalConditional U) :",
+          "registry_id": "ff953c0d-17ca-4ec7-b18c-ba233ac5941c",
+          "registry_id_reason": null,
+          "run_id": "rc-bd9a4843-scf-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs"
+        },
+        {
+          "decl": "ForkSchema.lean module header, lines 13-14 (the 'Section IV restates all of it ... with no Classical.choice' sentence)",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "b2a72ea0f7cf0054b07e2046c1b214fb1aed8f53ae0622c421feab3faab6839d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "65a1c1a85ce9f56eca4e70cf1ad8617010a064ad81fde42ae7ddb937c641f27f",
+              "reason": "ordinary: carried to Tim's Lean-wording queue / overnight fix draft (.claude-local/queue/overnight-fixdraft-2026-11-28.diff), awaiting Tim's approval; .lean edits are his. The reader's note, DIFF 1 (second bullet, first half): the header says Section IV restates all of it over explicit universal properties with no Classical.choice. The Section IV control at line 378 (identity on Bool does not collapse) measures [propext, Classical.choice, Quot.sound], and the choice is STATEMENT-CARRIED: Mathlib's CompleteLattice Bool instance comes from the noncomputable Bool.completeBooleanAlgebra (measured with a rfl statement control). The generic CF theorems are choice-free; their Bool instantiation is not. Ordinary.",
+              "utc": "2026-11-29T00:54:30+00:00"
+            }
+          ],
+          "git_blob_id": "5f8188b6f32317cb73083c96ed5e34b4beed6d3e",
+          "id": "rc-bd9a4843-scf-2026-11-28#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (second bullet, first half): the header says Section IV restates all of it over explicit universal properties with no Classical.choice. The Section IV control at line 378 (identity on Bool does not collapse) measures [propext, Classical.choice, Quot.sound], and the choice is STATEMENT-CARRIED: Mathlib's CompleteLattice Bool instance comes from the noncomputable Bool.completeBooleanAlgebra (measured with a rfl statement control). The generic CF theorems are choice-free; their Bool instantiation is not. Ordinary.",
+          "line": 13,
+          "line_sha256": "b2a72ea0f7cf0054b07e2046c1b214fb1aed8f53ae0622c421feab3faab6839d",
+          "path": "ZeroParadox/Settheory/ForkSchema.lean",
+          "prose": "complete lattices, § III `Type u`. § IV restates all of it over explicit universal properties",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-bd9a4843-scf-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs"
+        },
+        {
+          "decl": "ForkSchema.lean PurityCheck comment, line 448 ('only the two bridges to IsInitial/IsTerminal mention it')",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "a944d3ce571603c84b8d2ce707e11dba60a119989083d511baa752efafa4bb61",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent, 2026-11-28. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "3943b6ef400988c4f566777b90a63b65d41aab38b0a5e322bc5493cafb330e1a",
+              "reason": "ordinary: carried to Tim's Lean-wording queue / overnight fix draft (.claude-local/queue/overnight-fixdraft-2026-11-28.diff), awaiting Tim's approval; .lean edits are his. The reader's note, DIFF 1 (second bullet, second half): the PurityCheck comment says only the two bridges mention IsInitial/IsTerminal; five Section IV declarations do and carry choice (ofIsInitial, isInitial, ofIsTerminal, isTerminal, forkCollapsesCF_ofIsInitial_iff). Ordinary.",
+              "utc": "2026-11-29T00:54:30+00:00"
+            }
+          ],
+          "git_blob_id": "5f8188b6f32317cb73083c96ed5e34b4beed6d3e",
+          "id": "rc-bd9a4843-scf-2026-11-28#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (second bullet, second half): the PurityCheck comment says only the two bridges mention IsInitial/IsTerminal; five Section IV declarations do and carry choice (ofIsInitial, isInitial, ofIsTerminal, isTerminal, forkCollapsesCF_ofIsInitial_iff). Ordinary.",
+          "line": 448,
+          "line_sha256": "a944d3ce571603c84b8d2ce707e11dba60a119989083d511baa752efafa4bb61",
+          "path": "ZeroParadox/Settheory/ForkSchema.lean",
+          "prose": "-- § IV avoids `Limits` in its statements; only the two bridges to `IsInitial`/`IsTerminal` mention it.",
+          "registry_id": null,
+          "registry_id_reason": "prose location, not a declaration",
+          "run_id": "rc-bd9a4843-scf-2026-11-28",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs"
         },
         {
           "decl": "example@L160",
@@ -477266,6 +477497,70 @@
           "run_id": "rc-770790b8-gz-2026-11-28",
           "skipped": [],
           "started_utc": "2026-11-28T21:37:40+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "09dac5af2dd8e49d365a03b0465e14d2f775db08",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "f7f6c69ccae2acaba69c5f33be869bf018ffcb96",
+              "path": "ZeroParadox/Valuation/ScaleChainComplexity.lean"
+            },
+            {
+              "git_blob_id": "a84162e357dff7f466ef748ea5dd57c0ffad4fe8",
+              "path": "ZeroParadox/Ordinal/DyadicCollapse.lean"
+            },
+            {
+              "git_blob_id": "5f8188b6f32317cb73083c96ed5e34b4beed6d3e",
+              "path": "ZeroParadox/Settheory/ForkSchema.lean"
+            }
+          ],
+          "finished_utc": "2026-11-29T00:29:17+00:00",
+          "line_sha256": "617f24fcc6ccfcd66edc83ad73a836fdd74d851ff7f6948d2eb7fe6ab85ecc01",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "161ac4959b60ef66833624aec50e8198c3409ce9",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/161ac4959b60ef66833624aec50e8198c3409ce9.md"
+          },
+          "run_id": "rc-bd9a4843-scf-2026-11-28",
+          "skipped": [],
+          "started_utc": "2026-11-29T00:18:55+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "932915c268801569e5bdbc8f9452b17ddc3632b4",
+          "diff1_count": 4,
+          "examined": [
+            {
+              "git_blob_id": "0a0183374344ceaa55d9f48a58b0cff3e86f4360",
+              "path": "ZeroParadox/Category/WellFoundedCoalgebra.lean"
+            },
+            {
+              "git_blob_id": "af530aed533e397011f00cfbb0b653dd48a04690",
+              "path": "ZeroParadox/Multihomed/BoundaryBridge.lean"
+            },
+            {
+              "git_blob_id": "bc0ca40f7cd889c2ab2f7b811ae50b82cb4937cd",
+              "path": "ZeroParadox/Order/PerspectiveReplication.lean"
+            }
+          ],
+          "finished_utc": "2026-11-29T00:49:33+00:00",
+          "line_sha256": "b63ad2fd1d66f35199d08c162dadf9f2483ceef72a1e9f236c6593bac9a1cbac",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "0ff62438ac215d5be0b08891fed2fe77828986c0",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/0ff62438ac215d5be0b08891fed2fe77828986c0.md"
+          },
+          "run_id": "rc-695b05bb-wbp-2026-11-28",
+          "skipped": [],
+          "started_utc": "2026-11-29T00:43:17+00:00"
         }
       ],
       "schema_version": "1"
@@ -477942,8 +478237,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5383,
-        "files": 257
+        "declarations": 5405,
+        "files": 259
       },
       "entries": [
         {
@@ -478868,6 +479163,43 @@
             "role": []
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "01699162-d47c-4268-a937-18b7e2ea4b93",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isTerminalOp",
+            "short": "isTerminalOp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isTerminalOp",
+            "short": "isTerminalOp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -486887,6 +487219,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0afc6b9c-fdac-4ad9-9c0c-59154cd8f1ea",
+          "new": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalgCat_iff",
+            "short": "isRecursiveCoalgCat_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalgCat_iff",
+            "short": "isRecursiveCoalgCat_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "NextTimeCategorical.lean § V-VI: categorical recursive coalgebra (AMM Def 3.2), initial-algebra link, polynomial bridge (2026-11-28, r4)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0afe8d86-9e90-4f27-9022-354de12181d0",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -492851,6 +493221,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1288a795-be97-494b-9882-3cf5cbdbb0d5",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.clamp_collapses_iff",
+            "short": "clamp_collapses_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.clamp_collapses_iff",
+            "short": "clamp_collapses_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "12971e4a-f725-43ef-b2a6-9d70d813468f",
           "new": {
             "file": "ZeroParadox/Order/LeastFixedPoint.lean",
@@ -496425,6 +496833,43 @@
               "probe": "lean #print axioms"
             },
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "17450ace-5d20-4d5e-a620-485469778f26",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.clamp",
+            "short": "clamp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.clamp",
+            "short": "clamp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -516773,6 +517218,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "325429e8-0e91-48df-833a-6d74cfff75fb",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coalgebraOpToAlgebra",
+            "short": "coalgebraOpToAlgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coalgebraOpToAlgebra",
+            "short": "coalgebraOpToAlgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "325ee295-e93c-4c30-b442-7bc7c50e2b28",
           "new": {
             "file": "ZeroParadox/Ordinal/SnapNucleusConstructive.lean",
@@ -523152,6 +523634,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3b5350b2-712b-480f-b5bd-e463bb49e57d",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_covBy_top_two",
+            "short": "bot_covBy_top_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_covBy_top_two",
+            "short": "bot_covBy_top_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -537697,6 +538216,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4e79d6e9-4bd2-4115-9f56-17df30e02d61",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.clamp_lfp",
+            "short": "clamp_lfp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.clamp_lfp",
+            "short": "clamp_lfp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4e7b2e78-371f-4e19-a7d3-15e30b805e74",
           "new": {
             "file": "ZeroParadox/Reals/ConnectedNoFirstStep.lean",
@@ -540008,6 +540564,43 @@
             ]
           },
           "reason": "die-negswap-1111: negation on the double-negation layer as the pole swap (PoleCorners § VI); the corner's DNE reduction to excluded middle (Die § III); Escardó searchability against Bool-valued OVER (Die § XXIII); Tim 'Land it' 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "51322f5e-d911-4405-ab51-85b45263bb0c",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.algebraToCoalgebraOp",
+            "short": "algebraToCoalgebraOp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.algebraToCoalgebraOp",
+            "short": "algebraToCoalgebraOp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -543872,6 +544465,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "56ef797b-0d08-4eab-a125-41b15889a553",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_op_iff",
+            "short": "forkCollapsesCF_op_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_op_iff",
+            "short": "forkCollapsesCF_op_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -551283,6 +551913,43 @@
             "role": []
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5fe8f7c0-b615-4052-8ac0-f9f33c9b97dd",
+          "new": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "namespace": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.isRecursiveCoalgCat",
+            "short": "isRecursiveCoalgCat"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsInitialAlgebra",
+            "qualified": "ZeroParadox.IsInitialAlgebra.isRecursiveCoalgCat",
+            "short": "isRecursiveCoalgCat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "NextTimeCategorical.lean § V-VI: categorical recursive coalgebra (AMM Def 3.2), initial-algebra link, polynomial bridge (2026-11-28, r4)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -582844,6 +583511,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8a141a86-7e13-45e9-ae0e-33767c2d9af1",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coalgebraToAlgebraOp",
+            "short": "coalgebraToAlgebraOp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coalgebraToAlgebraOp",
+            "short": "coalgebraToAlgebraOp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8a16f519-12cc-4f15-8efd-6d5f0fc37ea8",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -604027,6 +604731,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a642bed9-a761-42b0-b0be-91d4a46cede7",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.collapse_dual_iff",
+            "short": "collapse_dual_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.collapse_dual_iff",
+            "short": "collapse_dual_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a656410f-f09f-4521-b599-9246e178a572",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleDepthWitness.lean",
@@ -605707,6 +606449,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a84fe739-3988-47df-beff-2f9210ebc85d",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_covBy_top_no_middle",
+            "short": "bot_covBy_top_no_middle"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_covBy_top_no_middle",
+            "short": "bot_covBy_top_no_middle",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a85b1e06-3e13-4838-9754-c575960894ee",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -606955,6 +607734,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a967702f-906c-43b3-84f8-cbed3376db2c",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.algebraOpToCoalgebra",
+            "short": "algebraOpToCoalgebra"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.algebraOpToCoalgebra",
+            "short": "algebraOpToCoalgebra",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -608815,6 +609631,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "aba70a75-db66-4b99-888b-90eac595c63f",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isInitialOp",
+            "short": "isInitialOp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isInitialOp",
+            "short": "isInitialOp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -616850,6 +617703,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b4e11868-8745-4e31-a914-ca22be3d44f0",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_op_iff_op",
+            "short": "forkCollapsesCF_op_iff_op"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkCollapsesCF_op_iff_op",
+            "short": "forkCollapsesCF_op_iff_op",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -626088,6 +626978,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c0f35d41-a5cd-445e-8d7d-0c3dd988e189",
+          "new": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalgCat_iff_initial",
+            "short": "isRecursiveCoalgCat_iff_initial"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalgCat_iff_initial",
+            "short": "isRecursiveCoalgCat_iff_initial",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "NextTimeCategorical.lean § V-VI: categorical recursive coalgebra (AMM Def 3.2), initial-algebra link, polynomial bridge (2026-11-28, r4)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -639473,6 +640400,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d1a0d3e0-a910-4f6d-b492-9b1003331054",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.clamp_gfp",
+            "short": "clamp_gfp"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.clamp_gfp",
+            "short": "clamp_gfp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d1a1f0c4-30a5-44c5-874d-6282f9b6a9e9",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -641618,6 +642582,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d413cbfb-f462-4452-96ee-a8e9627268f7",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forkComparisonCF_op",
+            "short": "forkComparisonCF_op"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forkComparisonCF_op",
+            "short": "forkComparisonCF_op",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "ForkDuality.lean: fork schema under the opposite category, self-duality of collapse, lattice gauges (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d41a1d6d-ec57-4e35-a64f-0c591f1a3e08",
           "new": {
             "file": "ZeroParadox/Multihomed/CollapseDie.lean",
@@ -641644,6 +642645,43 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d42e7f6f-301c-4741-be41-e3bdd11e49e1",
+          "new": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.solution_iff_of_inverse",
+            "short": "solution_iff_of_inverse"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.solution_iff_of_inverse",
+            "short": "solution_iff_of_inverse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "NextTimeCategorical.lean § V-VI: categorical recursive coalgebra (AMM Def 3.2), initial-algebra link, polynomial bridge (2026-11-28, r4)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -649331,6 +650369,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ddcfe4f3-bd12-4e5f-a53b-f84d461d06cb",
+          "new": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalgCat_iff_isWellFoundedCoalgCat",
+            "short": "isRecursiveCoalgCat_iff_isWellFoundedCoalgCat"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalgCat_iff_isWellFoundedCoalgCat",
+            "short": "isRecursiveCoalgCat_iff_isWellFoundedCoalgCat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "NextTimeCategorical.lean § V-VI: categorical recursive coalgebra (AMM Def 3.2), initial-algebra link, polynomial bridge (2026-11-28, r4)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -661597,6 +662673,44 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ebfeacaf-304d-4fb7-899d-e1a38414ccaa",
+          "new": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsRecursiveCoalgCat",
+            "short": "IsRecursiveCoalgCat"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/NextTimeCategorical.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsRecursiveCoalgCat",
+            "short": "IsRecursiveCoalgCat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "NextTimeCategorical.lean § V-VI: categorical recursive coalgebra (AMM Def 3.2), initial-algebra link, polynomial bridge (2026-11-28, r4)",
           "verify": {
             "axioms": null,
             "sorry_free": null
