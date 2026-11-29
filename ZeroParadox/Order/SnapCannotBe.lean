@@ -4,6 +4,7 @@ import ZeroParadox.Valuation.SemilatticeInstance
 import ZeroParadox.Valuation.SnapDichotomy
 import ZeroParadox.Reals.OrderedField
 import ZeroParadox.Multihomed.BoundaryOrder
+import ZeroParadox.Multihomed.BoundaryBridge
 import ZeroParadox.Information.CrossingTrials
 import ZeroParadox.Valuation.PolePassage
 import ZeroParadox.Valuation.BallLine
@@ -356,5 +357,11 @@ example : IsEmpty (ZeroParadox.UpAndOver ℝ) := ZeroParadox.UpAndOver.isEmpty_o
 -- Reading: CARRIER. The two orders are a dichotomy over one boundary model, neither of them THE order.
 --   In each, `↑ε₀` is the first closed point (landing) of the closure above that order's ⊥. On all of `Ordinal`, ⊥ ⋖ ε₀ is false
 --   (§ II); in `WithBot Ordinal`, ⊥ to `↑ε₀` is one OVER (a cover) followed by one UP (the closure).
+
+/-! ### § VII. The boundary model as a coalgebra — well-founded part and recursion (`ZeroParadox/Multihomed/BoundaryBridge.lean`) -/
+#check @ZeroParadox.childRel_phase_eq                 -- Statement: the child relation of `phaseCoalg` is `phaseRel`
+#check @ZeroParadox.phase_wfPart                      -- Statement: the well-founded part of `phaseCoalg` is every point except the boundary model's floor `Phase.floor`
+#check @ZeroParadox.phase_not_recursive               -- Statement: `phaseCoalg` is not a recursive coalgebra (`IsRecursiveCoalg`)
+#check @ZeroParadox.ascent_recursive                  -- Statement: the ascent coalgebra on `Ordinal` (children of `o` are the `a < o`) is recursive
 
 end SnapCannotBeIndex
