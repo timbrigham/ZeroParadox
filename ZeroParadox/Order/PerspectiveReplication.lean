@@ -94,6 +94,10 @@ noncomputable def ordinalIciIso (o : Ordinal.{u}) : Ordinal.{u} ≃o Set.Ici o w
 theorem not_noPositionReplicates_ordinal : ¬ NoPositionReplicates Ordinal.{u} := fun h =>
   (h 1 one_ne_zero).false (ordinalIciIso 1).toOrderEmbedding
 
+/-- `Statement:` `Ordinal` fails `AccessShrinks`. -/
+theorem not_accessShrinks_ordinal : ¬ AccessShrinks Ordinal.{u} := fun h =>
+  not_noPositionReplicates_ordinal (noPositionReplicates_of_accessShrinks h)
+
 /-! ### § III. `MOmega`: `bot`, the atoms `atom n` (`n : ℕ`), `top` -/
 
 /-- `Statement:` the carrier of the lattice `M_ω`: `bot`, one atom per natural number, `top`. -/
@@ -361,6 +365,13 @@ example : AccessShrinks (Fin 3) ∧ NoPositionReplicates (Fin 3) :=
 example : #ℕ = #MOmega ∧ ¬ AccessShrinks ℕ ∧ AccessShrinks MOmega :=
   ⟨by rw [mOmega_mk, Cardinal.mk_nat], not_accessShrinks_nat, mOmega_accessShrinks⟩
 
+-- `Statement:` the set-inclusion reading (`t_snap_accessible_proper_subset`) holds on ℕ under `max`
+-- with ⊥ of ℕ = 0: the up-set of `1` is a proper subset of the up-set of `0`.
+example : letI : ZPSemilattice ℕ := ⟨max, 0, max_assoc, max_comm, max_self, Nat.zero_max⟩
+    {x : ℕ | ZPSemilattice.le 1 x} ⊂ {x : ℕ | ZPSemilattice.le ZPSemilattice.bot x} :=
+  letI : ZPSemilattice ℕ := ⟨max, 0, max_assoc, max_comm, max_self, Nat.zero_max⟩
+  t_snap_accessible_proper_subset (show (0 : ℕ) ≠ 1 from zero_ne_one)
+
 -- `Statement:` the converse of `noPositionReplicates_of_accessShrinks` fails.
 example : ¬ (∀ (α : Type) [PartialOrder α] [OrderBot α],
     NoPositionReplicates α → AccessShrinks α) := fun h =>
@@ -382,6 +393,7 @@ open ZeroParadox
 #print axioms not_accessShrinks_nat
 #print axioms ordinalIciIso
 #print axioms not_noPositionReplicates_ordinal
+#print axioms not_accessShrinks_ordinal
 #print axioms mOmegaZPS
 #print axioms mOmega_zps_eq
 #print axioms mOmega_mk

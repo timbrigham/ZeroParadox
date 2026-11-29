@@ -21,6 +21,8 @@ import ZeroParadox.Information.CrossingTrials
 import ZeroParadox.Information.TapeHalting
 import ZeroParadox.Valuation.TowerTape
 import ZeroParadox.Information.PoleWithinEnsemble
+import ZeroParadox.Settheory.ForkSchema
+import ZeroParadox.Category.WellFoundedCoalgebra
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
@@ -115,6 +117,29 @@ footprint; `[propext]` means propositional extensionality only. -/
 -- The μ side of the same fork, emptiness witnessed by the bare inductive `WType` eliminator: NO axioms,
 -- strictly tighter than `fix_isEmpty`'s (`[propext, Quot.sound]`).
 #check @ZeroParadox.fix_isEmpty_constructive
+
+-- Statement: Lambek's lemma with initiality as explicit data (`IsInitialAlgebra`), `strInv ≫ I.str = 𝟙`;
+-- measured `[propext, Quot.sound]`, where Mathlib's `Algebra.Initial.str_isIso` reports `Classical.choice`.
+#check @ZeroParadox.IsInitialAlgebra.strInv_str
+-- Statement: and `I.str ≫ strInv = 𝟙`; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsInitialAlgebra.str_strInv
+-- Statement: the dual for an explicit terminal coalgebra (`IsTerminalCoalgebra`), `T.str ≫ strInv = 𝟙`;
+-- measured `[propext, Quot.sound]`, where `Coalgebra.Terminal.str_isIso` reports `Classical.choice`.
+#check @ZeroParadox.IsTerminalCoalgebra.str_strInv
+-- Statement: and `strInv ≫ T.str = 𝟙`; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsTerminalCoalgebra.strInv_str
+-- Statement: for every explicit initial algebra and terminal coalgebra of `idPFFunctor`, the
+-- comparison is not an isomorphism; measured `[propext, Quot.sound]`. The same μ-empty / ν-inhabited
+-- fork as `cofix_nonempty'` (§ III), over carriers compared with `PEmpty` and `PUnit` instead of
+-- `QPF.Fix` / `QPF.Cofix`.
+#check @ZeroParadox.idPF_fork_not_collapsesCF
+-- Statement: for a polynomial functor, a coalgebra is recursive iff well-founded (the General
+--   Recursion Theorem's plain form and its converse); measured `[propext, Quot.sound]`, while the
+--   same file's `wfPart_eq_acc` carries `Classical.choice` (`ZeroParadox/Category/WellFoundedCoalgebra.lean`).
+#check @ZeroParadox.isRecursiveCoalg_iff
+-- Statement: a well-founded polynomial-functor coalgebra is parametrically recursive (AMM Thm 7.2);
+--   measured `[propext, Quot.sound]`.
+#check @ZeroParadox.isParamRecursiveCoalg_of_isWellFoundedCoalg
 
 -- Statement: `boundaryDouble` is one-to-one, not onto, and has exactly one fixed point; measured
 -- `[propext, Quot.sound]`. That the point is `botEnd` is `boundaryDouble_botEnd` with

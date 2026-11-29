@@ -1,6 +1,6 @@
 -- EXPERIMENTAL (branch scaffolding): the next-time operator and intrinsic well-foundedness for
 -- polynomial-functor coalgebras. Curated/load-bearing results are indexed in
--- ZeroParadox/BottomCannotBe.lean and classified in ZeroParadox/MANIFEST.md.
+-- ZeroParadox/Computability/ComputationCannotBe.lean and classified in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Settheory.Coalgebra
 import ZeroParadox.Computability.NatListRegime
 import Mathlib.Data.PFunctor.Univariate.M
@@ -69,7 +69,7 @@ the bulleted ones in quote marks are verbatim; Def 4.1 is their notation transcr
 **SCOPE — deliberately the `Type`-level shadow, NOT the categorical theorem.** AMM work in a complete,
 well-powered category with smooth monomorphisms, over `Sub(A)`. Here `Sub(A)` is `Set X`, the functor
 is a `PFunctor`, and `⃝` is the concrete `{x | ∀ b, (α x).2 b ∈ S}`. **Nothing here formalizes AMM's
-Thm 7.6, their coreflection, or recursive coalgebras.**
+Thm 7.6 or their coreflection.** Recursive coalgebras are § VII, for polynomial functors only.
 
 ⚠ **But the hypotheses ARE now checked for THIS setting — see § V, and read that table for which.**
 This paragraph previously also said *"no claim is made that the framework's categories satisfy their
@@ -149,10 +149,11 @@ theorem isWellFoundedCoalg_iff_wfPart_univ {X : Type u} {P : PFunctor.{u, u}}
     rw [hlfp] at hle
     exact Set.eq_univ_of_univ_subset hle
 
-/-! ### The corpus's other contact with this literature — the RECURSIVE side, not formalized here.
+/-! ### The corpus's other contact with this literature — the RECURSIVE side.
 
 AMM's companion notion is **recursive**: *every* algebra admits a unique coalgebra-to-algebra
-morphism (Def 3.2 p. 11). `ZeroParadox/Settheory/APG.lean`'s `decoration_unique` proves that
+morphism (Def 3.2 p. 11); for polynomial functors it is `IsRecursiveCoalg`, § VII. Separately,
+`ZeroParadox/Settheory/APG.lean`'s `decoration_unique` proves that
 uniqueness clause for algebras of the `DecorationUniverse.collect` shape only, and NOT via the
 well-foundedness above, since those quivers may carry cycles. It closes on two branches — every
 decoration into its target is forced to send each cyclic vertex to ⊥, and the acyclic ones close by
@@ -500,8 +501,10 @@ theorem smooth_monos_factorizing {J : Type u} [SmallCategory J] [IsFiltered J] [
 Prior art: Adámek, Milius, Moss, arXiv:1910.09401v2, Cor 4.13 p. 18 (credited there to Taylor,
 *Practical Foundations of Mathematics*, Rem. 6.3.4): for a set functor preserving intersections a
 coalgebra is well-founded iff its canonical graph is; Ex 4.14(5) p. 18 names the canonical graph of a
-polynomial-functor coalgebra (an edge to each entry of the tuple `α(a)`). Here the relation side is
-Lean's `WellFounded` (accessibility), not "no infinite path" (their Ex 4.5(1)). -/
+polynomial-functor coalgebra (an edge to each entry of the tuple `α(a)`), for a finitary signature;
+Lean's `PFunctor` has any arity. Here the relation side is Lean's `WellFounded` (accessibility), not
+"no infinite path" (their Ex 4.5(1)). Prior Lean (MeTTapedia, uniform QPFs), of which this section is
+the polynomial-functor case: `ZeroParadox/Category/WellFoundedCoalgebra.md`. -/
 
 /-- The child relation of `α`: `childRel α y x` says `y` is a child of `x`, i.e. `∃ b, (α x).2 b = y`
 (the transpose of AMM's canonical-graph edge `(x, y)`, Ex 4.14(5)). -/
@@ -565,11 +568,13 @@ example {X : Type} (α : X → (⟨PUnit, fun _ => PEmpty⟩ : PFunctor.{0, 0}).
 /-! ### § VII. Recursive coalgebras: the General Recursion Theorem and its converse
 
 Prior art: Adámek, Milius, Moss, arXiv:1910.09401v2 — Def 3.2 p. 11 (recursive; Taylor's "coalgebras
-obeying the recursion scheme"), Def 3.5 p. 12 (parametrically recursive), Thm 7.2 p. 27 (the General
-Recursion Theorem, credited to Taylor), Thm 8.6 p. 34 (Taylor: recursive ⇒ well-founded, via a
-subobject classifier), Cor 8.2 pp. 32-33 and Cor 8.7 p. 34 (the equivalences); Ex 2.3(1) p. 5: every
-polynomial functor preserves inverse images. The polynomial case of the General Recursion Theorem is
-Jeannin, Kozen, Silva 2017 (cited via AMM p. 2). Here: polynomial functors on `Type u` only. -/
+obeying the recursion scheme"), Def 3.5 p. 12 (parametrically recursive; parametric ⇒ plain, p. 12),
+Thm 7.2 p. 27 (the General Recursion Theorem, a PARAMETRIC statement, credited to Taylor), Thm 8.6 p. 34
+(Taylor: recursive ⇒ well-founded, via a subobject classifier), Cor 8.2 pp. 32-33 and Cor 8.7 p. 34
+(the equivalences); Ex 2.3(1) p. 5: every polynomial functor preserves inverse images. The polynomial
+case of the General Recursion Theorem is Jeannin, Kozen, Silva 2017 (cited via AMM p. 2); it and Ex 2.3(1)
+cover a FINITARY signature, `PFunctor` any arity, and no proof here uses them. Prior Lean (MeTTapedia's
+uniform-QPF forward direction) and this section's delta: `ZeroParadox/Category/WellFoundedCoalgebra.md`. -/
 
 /-- **Recursive coalgebra (AMM Def 3.2).** Every algebra `e` admits exactly one coalgebra-to-algebra
 map `h`, i.e. `h x = e (P.map h (α x))`. -/
@@ -581,8 +586,9 @@ seeing the current point. -/
 def IsParamRecursiveCoalg {X : Type u} {P : PFunctor.{u, u}} (α : X → P.Obj X) : Prop :=
   ∀ (A : Type u) (e : P.Obj A → X → A), ∃! h : X → A, ∀ x, h x = e (P.map h (α x)) x
 
-/-- `Statement:` the General Recursion Theorem for polynomial functors: a well-founded coalgebra is
-recursive. -/
+/-- `Statement:` for polynomial functors, a well-founded coalgebra is recursive: the plain consequence
+(AMM p. 12) of the General Recursion Theorem, whose parametric form is
+`isParamRecursiveCoalg_of_isWellFoundedCoalg`. -/
 theorem isRecursiveCoalg_of_isWellFoundedCoalg {X : Type u} {P : PFunctor.{u, u}}
     (α : X → P.Obj X) (h : IsWellFoundedCoalg α) : IsRecursiveCoalg α := by
   have hwf := (isWellFoundedCoalg_iff_wellFounded α).1 h
@@ -601,8 +607,8 @@ theorem isRecursiveCoalg_of_isWellFoundedCoalg {X : Type u} {P : PFunctor.{u, u}
       funext b
       exact ih _ ⟨b, rfl⟩
 
-/-- `Statement:` the parametric General Recursion Theorem for polynomial functors: a well-founded
-coalgebra is parametrically recursive. -/
+/-- `Statement:` the General Recursion Theorem (AMM Thm 7.2, a parametric statement) for polynomial
+functors: a well-founded coalgebra is parametrically recursive. -/
 theorem isParamRecursiveCoalg_of_isWellFoundedCoalg {X : Type u} {P : PFunctor.{u, u}}
     (α : X → P.Obj X) (h : IsWellFoundedCoalg α) : IsParamRecursiveCoalg α := by
   have hwf := (isWellFoundedCoalg_iff_wellFounded α).1 h
@@ -677,7 +683,7 @@ end ZeroParadox
 
 /-! ## Axiom Purity Check
 
-**Measured 2026-08-04, not inferred.** `#print axioms` follows the statement and the proof: read the
+**Measured 2026-08-04, not inferred; §§ VI-VII rows in `ZeroParadox/Category/WellFoundedCoalgebra.md`.** `#print axioms` follows the statement and the proof: read the
 split first by what each statement mentions, which a proof can add to and never remove:
 
 ```
@@ -686,7 +692,7 @@ IsWellFoundedCoalg                  no axioms          -- set EQUALITY only, no 
 idPF_M_nonempty                     no axioms          -- corecursion INTO M is free
 wtype_wellFounded                   [propext, Quot.sound]                    <- the μ side, CHOICE-FREE
 natPF_wtype_wellFounded_and_inhabited  [propext, Quot.sound]                 <- the non-vacuous μ witness
-nextTime_mono / wfPart / _iff_      [propext, Classical.choice, Quot.sound]
+nextTime_mono / wfPart / isWellFoundedCoalg_iff_wfPart_univ  [propext, Classical.choice, Quot.sound]
 idPF_M_nextTime_empty               [propext, Classical.choice, Quot.sound]
 idPF_M_not_wellFounded              [propext, Classical.choice, Quot.sound]
 fork_is_intrinsic                   [propext, Classical.choice, Quot.sound]

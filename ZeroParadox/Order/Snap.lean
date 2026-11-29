@@ -351,7 +351,8 @@ This captures that cardinality is position-dependent, not an intrinsic absolute.
 
 DA-3-C1 (candidate claim: appearance of absolute cardinality is an artifact of
 treating L as having a view from outside) is NOT formalised here — explicitly
-marked CANDIDATE in ZP-E v2.0; formal derivation deferred to OQ-E2. -/
+marked CANDIDATE in ZP-E v2.0; formal derivation deferred to OQ-E2. Its formal readings, as hypotheses:
+`t_snap_accessible_proper_subset` (set inclusion); `ZeroParadox/Order/PerspectiveReplication.lean`. -/
 
 /-- DA-3-D1: Accessible cardinality from position p — the Cardinal of states ≽ p. -/
 noncomputable def da3_accessibleCardinality {L : Type*} [ZPSemilattice L] (p : L) : Cardinal :=

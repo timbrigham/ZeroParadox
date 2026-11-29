@@ -217,19 +217,21 @@ theorem isWellFoundedCoalgCat_iff (P : PFunctor.{u, u})
 
 end Types
 
-/-! ### § V. Recursive coalgebras, categorically (AMM Def 3.2)
+/-! ### § V. Recursive coalgebras, categorically (AMM Def 3.2, after Osius)
 
-Prior art: AMM arXiv:1910.09401v2 Def 3.2 and Ex 3.3(2) p. 11, Cor 3.4 p. 12 (Capretta, Uustalu,
-Vene 2006, Prop. 7); the invertible case: AMM arXiv:2104.09837 (after Capretta et al.), Wißmann,
-Milius arXiv:2405.09504 Lemma 2.20 (Agda). On `Type u` via `Limits.IsInitial`:
-zariuq/MeTTapedia@7d2656ba `Mettapedia/Coalgebra/InitialFinal/Recursive.lean`. Here: any category,
+Prior art: AMM arXiv:1910.09401v2 Def 3.2 p. 11 (crediting Osius for the definition), Ex 3.3(2) p. 11;
+the invertible case: AMM arXiv:2104.09837 Remark 2.10 (after Capretta, Uustalu, Vene 2006, Prop. 7),
+Wißmann, Milius arXiv:2405.09504 Lemma 2.20 (Agda). AMM Cor 3.4 p. 12 (initial algebra = terminal
+recursive coalgebra) is NOT formalized here; on `Type u` via `Limits.IsInitial` it is in
+zariuq/MeTTapedia@7d2656ba `lean/mettapedia/Mettapedia/Coalgebra/InitialFinal/Recursive.lean`
+(`coalgebraOfInitial_finalRecursive`, `algebraOfFinalRecursive_initial`). Here: any category,
 initiality as `IsInitialAlgebra` (`ZeroParadox/Settheory/ForkSchema.lean` § IV). -/
 
 section RecursiveCat
 open CategoryTheory.Endofunctor
 variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 
-/-- `Statement:` **recursive coalgebra (AMM Def 3.2).** Every `F`-algebra `A` admits exactly one
+/-- `Statement:` **recursive coalgebra (AMM Def 3.2, a definition AMM credit to Osius).** Every `F`-algebra `A` admits exactly one
 coalgebra-to-algebra morphism `h : V.V ⟶ A.a`, i.e. `h = V.str ≫ F.map h ≫ A.str`. -/
 def IsRecursiveCoalgCat (V : Coalgebra F) : Prop :=
   ∀ A : Algebra F, ∃! h : V.V ⟶ A.a, h = V.str ≫ F.map h ≫ A.str

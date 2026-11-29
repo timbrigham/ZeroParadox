@@ -30,8 +30,10 @@ set_option maxHeartbeats 400000
     witnessed in two registers: the relation/carrier level (`snap_crossing` — floor the sole
     non-accessible point, every post-snap state accessible) and the categorical μ/ν level
     (`categorical_fork_strict` — initial algebra empty, final coalgebra inhabited; the self-referential
-    element lives in ν, not μ). The *depth* results — AMM Thm 7.2's ⇒ and its § 8 converse — are
-    cited, not proved here; see `ZeroParadox/Multihomed/BoundaryBridge.md` for which carries which. -/
+    element lives in ν, not μ). The *depth* results — AMM Thm 7.2's ⇒ and its § 8 converse — are not
+    used by this theorem; for polynomial functors both are proved in
+    `ZeroParadox/Category/WellFoundedCoalgebra.lean` §§ VI-VII (`isRecursiveCoalg_iff`) and applied to
+    `Phase` in the next section (`phase_not_recursive`). Registers: `ZeroParadox/Multihomed/BoundaryBridge.md`. -/
 theorem snap_boundary_two_registers {L : Type*} [ZPSemilattice L] [AbstractSelfApp L] :
     ((¬ WellFounded (floorRel (L := L)))
         ∧ (¬ Acc phaseRel Phase.floor ∧ ∀ o : Ordinal, Acc phaseRel (Phase.up o)))

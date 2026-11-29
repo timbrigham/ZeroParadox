@@ -7,12 +7,12 @@ import ZeroParadox.Settheory.Coalgebra
 /-!
 # ZP-P: the fork schema, initial algebra against terminal coalgebra
 
-`forkComparison` is the canonical map from an initial algebra to a terminal coalgebra (Lambek);
-`ForkCollapses` says it is an isomorphism, Barr's *algebraically compact* condition at chosen data
-(Barr, *Algebraically compact functors*, Introduction; the term is Freyd's). Instances: § II
-complete lattices, § III `Type u`. § IV restates all of it over explicit universal properties
-(`IsInitialAlgebra`, `IsTerminalCoalgebra`) with no `Classical.choice`, and adds independence of
-the chosen data (`forkCollapsesCF_iff`). QPF sibling: `canonicalCmp` (`ZeroParadox/Category/SeamComparisonMap.lean`).
+`forkComparison` is the canonical map from an initial algebra to a terminal coalgebra (via Lambek's
+lemma); `ForkCollapses` says it is an isomorphism, Barr's *algebraically compact* condition on a functor
+(Freyd's, on a category), at chosen data. § II complete lattices, § III functors on `Type u`
+(`idPFFunctor` on `Type`). § IV restates it over explicit universal properties: its general theorems
+carry no `Classical.choice`, its `Bool` control does (statement-carried, `CompleteLattice Bool`).
+QPF sibling: `canonicalCmp`. Sources and prior Lean: `ZeroParadox/Settheory/ForkSchema.md`.
 -/
 
 namespace ZeroParadox
@@ -67,7 +67,8 @@ def lfpAlgebra : Algebra f.toFunctor := ⟨f.lfp, homOfLE f.map_lfp.le⟩
 def gfpCoalgebra : Coalgebra f.toFunctor := ⟨f.gfp, homOfLE f.map_gfp.ge⟩
 
 /-- `Statement:` `lfpAlgebra f` is an initial algebra (an algebra is a pre-fixed point `f a ≤ a`,
-and `lfp f` lies below each one). -/
+and `lfp f` lies below each one). Same construction as MeTTapedia's `lfpIsInitial`
+(`ZeroParadox/Settheory/ForkSchema.md`). -/
 def lfpIsInitial : IsInitial (lfpAlgebra f) :=
   IsInitial.ofUniqueHom
     (fun B => ⟨homOfLE (f.lfp_le (leOfHom B.str)), Subsingleton.elim _ _⟩)
@@ -210,7 +211,7 @@ morphism with the same source and target. -/
 structure IsInitialAlgebra (I : Algebra F) where
   /-- the morphism to `B` -/
   desc : ∀ B : Algebra F, I ⟶ B
-  /-- every morphism to `B` is `to B` -/
+  /-- every morphism to `B` is `desc B` -/
   uniq : ∀ (B : Algebra F) (m : I ⟶ B), m = desc B
 
 /-- `Statement:` `T` is a terminal `F`-coalgebra, as data: a morphism from each coalgebra, equal to
@@ -221,13 +222,14 @@ structure IsTerminalCoalgebra (T : Coalgebra F) where
   /-- every morphism from `B` is `lift B` -/
   uniq : ∀ (B : Coalgebra F) (m : B ⟶ T), m = lift B
 
--- NO-GO gauge: `IsInitialAlgebra` fails for the algebra on `true` of the identity on `Bool`,
--- which has no morphism to the algebra on `false`.
+-- `Statement:` NO-GO gauge: `IsInitialAlgebra` fails for the algebra on `true` of the identity on
+-- `Bool`, which has no morphism to the algebra on `false`.
 example : IsEmpty (IsInitialAlgebra
     (⟨true, homOfLE le_rfl⟩ : Algebra (OrderHom.id : Bool →o Bool).toFunctor)) :=
   ⟨fun h => absurd (leOfHom (h.desc ⟨false, homOfLE le_rfl⟩).f) (by decide)⟩
 
--- NO-GO gauge: `IsTerminalCoalgebra` fails for the coalgebra on `false` of the identity on `Bool`.
+-- `Statement:` NO-GO gauge: `IsTerminalCoalgebra` fails for the coalgebra on `false` of the
+-- identity on `Bool`.
 example : IsEmpty (IsTerminalCoalgebra
     (⟨false, homOfLE le_rfl⟩ : Coalgebra (OrderHom.id : Bool →o Bool).toFunctor)) :=
   ⟨fun h => absurd (leOfHom (h.lift ⟨true, homOfLE le_rfl⟩).f) (by decide)⟩
@@ -284,6 +286,20 @@ end IsInitialAlgebra
 namespace IsTerminalCoalgebra
 
 variable {T : Coalgebra F} (hT : IsTerminalCoalgebra T)
+
+/-- `Statement:` the candidate inverse of `T.str`, the carrier map of `hT.lift (F T, F T.str)`. -/
+def strInv : F.obj T.V ⟶ T.V := (hT.lift ⟨F.obj T.V, F.map T.str⟩).f
+
+/-- `Statement:` `T.str ≫ strInv = 𝟙` (half of Lambek's lemma, terminal-coalgebra form). -/
+theorem str_strInv : T.str ≫ hT.strInv = 𝟙 T.V := by
+  let s : T ⟶ (⟨F.obj T.V, F.map T.str⟩ : Coalgebra F) := ⟨T.str, rfl⟩
+  exact congrArg Coalgebra.Hom.f ((hT.uniq T (s ≫ hT.lift _)).trans (hT.uniq T (𝟙 T)).symm)
+
+/-- `Statement:` `strInv ≫ T.str = 𝟙` (the other half, terminal-coalgebra form). -/
+theorem strInv_str : hT.strInv ≫ T.str = 𝟙 (F.obj T.V) := by
+  show (hT.lift ⟨F.obj T.V, F.map T.str⟩).f ≫ T.str = _
+  rw [← (hT.lift ⟨F.obj T.V, F.map T.str⟩).h, ← F.map_comp,
+    show T.str ≫ (hT.lift ⟨F.obj T.V, F.map T.str⟩).f = 𝟙 T.V from hT.str_strInv, F.map_id]
 
 /-- `Statement:` the carrier maps between two terminal coalgebras compose to the identity. -/
 theorem lift_lift {T' : Coalgebra F} (hT' : IsTerminalCoalgebra T') :
@@ -445,7 +461,9 @@ section PurityCheck
 #print axioms idPFFunctor
 #print axioms idPF_fork_not_collapses
 #print axioms id_fork_not_collapses
--- § IV avoids `Limits` in its statements; only the two bridges to `IsInitial`/`IsTerminal` mention it.
+-- § IV: five declarations mention `IsInitial`/`IsTerminal` and carry `Classical.choice`
+-- (`IsInitialAlgebra.ofIsInitial`, `IsInitialAlgebra.isInitial`, `IsTerminalCoalgebra.ofIsTerminal`,
+-- `IsTerminalCoalgebra.isTerminal`, `forkCollapsesCF_ofIsInitial_iff`); the rest avoid `Limits`.
 #print axioms IsInitialAlgebra
 #print axioms IsTerminalCoalgebra
 #print axioms IsInitialAlgebra.strInv
@@ -456,6 +474,9 @@ section PurityCheck
 #print axioms IsInitialAlgebra.desc_desc
 #print axioms IsInitialAlgebra.ofIsInitial
 #print axioms IsInitialAlgebra.isInitial
+#print axioms IsTerminalCoalgebra.strInv
+#print axioms IsTerminalCoalgebra.str_strInv
+#print axioms IsTerminalCoalgebra.strInv_str
 #print axioms IsTerminalCoalgebra.lift_lift
 #print axioms IsTerminalCoalgebra.ofIsTerminal
 #print axioms IsTerminalCoalgebra.isTerminal

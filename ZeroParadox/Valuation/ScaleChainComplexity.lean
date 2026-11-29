@@ -42,7 +42,8 @@ theorem condK_two_pow_given_index_le (U : Map) (hU : isOptimalConditional U) :
     (natBits_computable.comp (hpow.comp decodeBits_computable))
   exact ⟨c, fun n => by simpa using hc (Nat.bits n)⟩
 
-/-- Statement: for every decompressor `U`, no constant `c` bounds `plainK U (Nat.bits (2 ^ n))`
+/-- Statement: for every `U : Kolmogorov.Map` (any partial map, with no `isDecompressor` or
+    optimality hypothesis), no constant `c` bounds `plainK U (Nat.bits (2 ^ n))`
     for all `n`. -/
 theorem plainK_two_pow_unbounded (U : Map) :
     ¬ ∃ c : ℕ, ∀ n : ℕ, plainK U (Nat.bits (2 ^ n)) ≤ (c : ℕ∞) := by
@@ -54,7 +55,8 @@ theorem plainK_two_pow_unbounded (U : Map) :
 
 /-! ## § II. Control -/
 
-/-- Statement: CONTROL, for every decompressor `U` some sequence `g` has
+/-- Statement: CONTROL, for every `U : Kolmogorov.Map` (no `isDecompressor` or optimality
+    hypothesis) some sequence `g` has
     `n ≤ condK U (g n) (Nat.bits n)` for every `n`, so its conditional complexity given the index
     is unbounded. -/
 theorem exists_seq_condK_ge_index (U : Map) :
@@ -67,8 +69,9 @@ theorem exists_seq_condK_ge_index (U : Map) :
 /-- Statement: the natural numbers `2 ^ n` cast into `ℚ_[2]` are `scaleChain n`, the chain is a
     depth chain with the identity index, and for an optimal `U` the conditional complexity of
     `Nat.bits (2 ^ n)` given `Nat.bits n` is bounded while its plain complexity is not.
-    Reading: unbounded valuation depth beside bounded complexity relative to the index is why a
-    ratio of complexity to valuation depth does not track the chain; the CLAIMS.md row R-BRIDGE. -/
+    Reading: unbounded valuation depth beside bounded complexity relative to the index; for the
+    complexity-to-valuation ratio bridge see ZP-C Remark R-BRIDGE, ZP-I § II.B and the CLAIMS.md
+    row R-BRIDGE. -/
 theorem scaleChain_depth_vs_condK (U : Map) (hU : isOptimalConditional U) :
     (∀ n : ℕ, (((2 ^ n : ℕ) : ℚ_[2])) = scaleChain n) ∧
     IsDepthChain scaleChain (fun n => n) ∧

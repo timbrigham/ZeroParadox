@@ -492,6 +492,14 @@ example {σ : Type} (f : σ → Option σ) :
 
 -- Statement: `wfPart` of `stepCoalg f` is `{s | (StateTransition.eval f s).Dom}`.
 #check @ZeroParadox.wfPart_stepCoalg_eq_eval_dom
+-- Statement: for every `f : σ → Option σ`, `stepCoalg f` is recursive iff `StateTransition.eval f s`
+--   is defined at every `s` (`isRecursiveCoalg_iff`, `isWellFoundedCoalg_iff_wfPart_univ`, the above).
+example {σ : Type} (f : σ → Option σ) :
+    ZeroParadox.IsRecursiveCoalg (P := ZeroParadox.natPF_NatListRegime) (ZeroParadox.stepCoalg f) ↔
+      ∀ s, (StateTransition.eval f s).Dom := by
+  rw [ZeroParadox.isRecursiveCoalg_iff, ZeroParadox.isWellFoundedCoalg_iff_wfPart_univ,
+    ZeroParadox.wfPart_stepCoalg_eq_eval_dom, Set.eq_univ_iff_forall]
+  rfl
 
 -- Statement: `s ∉ wfPart (stepCoalg f)` iff `Cofix.corec (stepCoalg f) s = natInfinity`; both
 --   directions, with no self-loop assumed.
