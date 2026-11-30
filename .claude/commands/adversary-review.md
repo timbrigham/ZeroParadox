@@ -39,11 +39,20 @@ the review only when it is true.
 
 **Control for the Published-text sources bullet — yours to run whenever that bullet changes.** Its
 fixtures and scorecard are kept in `.claude-local/controls/adversary-published-text-control.md`, in
-the private repository, which no worktree of this repository carries. ⛔ Not in this file: any text
-here reaches the reviewer it measures. Measured 2026-11-30: `check_paths.py --claim` on the planted
-phrase returned this file, with the scorecard naming the refuting declarations twelve lines below
-the hit, and callers hand reviewers this file's path to read whole. A control that can pass by
-reading its answer key measures nothing.
+the private repository. ⛔ Not in this file: any text here reaches the reviewer it measures. Measured
+2026-11-30: `check_paths.py --claim` on the planted phrase returned this file, with the scorecard
+naming the refuting declarations twelve lines below the hit, and callers hand reviewers this file's
+path to read whole. A control that can pass by reading its answer key measures nothing.
+⚠ **Moving the scorecard out of this file closed that one route, and it did NOT put the key out of
+reach.** A reviewer runs from the project root, where the private repository is on disk: it reads
+`.claude-local/DEFECT_CLASSES.md` and writes its note under `.claude-local/notes/`. Measured
+2026-11-30: a Glob of `.claude-local/controls/` returns the control file, and a Grep of
+`.claude-local` for the planted phrase returns it and the review notes that discussed it. So, for a
+control run: (1) hand the variation reviewer the prompt below the spawn marker, never this file's
+path, since this paragraph names the key; (2) write a FRESH planted text for each run, never the one
+the control file and the notes already carry; (3) count a variation only when its report reaches the
+refutation from named Lean declarations. The route through `.claude-local` stays open, and a control
+result is evidence about the bullet only to that extent.
 
 ---
 
@@ -409,9 +418,8 @@ Apply when ARGUMENTS_VALUE contains file paths.
      2026-11-30, `validate` raised no rule against a reason on a PASS or against a `.zenodo.json`
      subject. Under Step 7, a FAIL-BEDROCK fix changes the literal AND the page in one commit.
 
-  ⭐ **This bullet has a CONTROL, and the CALLER runs it** (CALLER PRE-FLIGHT, *Control for the
-  Published-text sources bullet*). Its scorecard stays out of this brief so that a reviewer it
-  measures reaches the refutation from the Lean, not from the brief.
+  ⭐ **This bullet has a CONTROL, and the CALLER runs it.** Its scorecard stays out of this brief so
+  that a reviewer it measures reaches the refutation from the Lean, not from the brief.
 
 ⛔ **A path that matches no bullet above — by extension, or for `.py` and `.json` by the
 Published-text test — has NO check, and a review with no check can only PASS.** Do not improvise one and do not record over it: report it as out of protocol and leave it out
