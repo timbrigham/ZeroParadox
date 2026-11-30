@@ -30,7 +30,10 @@ OUT = os.path.join(REPO_ROOT, "SNAP.md")  # front-door reference at repo root (r
 # --- Resolver: name -> "ZeroParadox/rel/path.lean" by scanning the actual Lean source ---
 _DECL = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+|scoped\s+|local\s+)*"
-    r"(?:theorem|lemma|def|abbrev|instance|structure)\s+([A-Za-z0-9_']+)")
+    r"(?:theorem|lemma|def|abbrev|instance|structure)\s+([A-Za-z0-9_'.]+)")
+# A declaration may be written with its namespace (`theorem ZeroParadox.q2_not_leavesByRun_zero`).
+# Index it under its LAST segment only: indexing a namespace prefix such as `ZeroParadox` would make
+# the auto-linker rewrite that word wherever it appears, URLs and file paths included.
 
 def scan_declarations():
     index = {}
@@ -44,7 +47,9 @@ def scan_declarations():
                         for line in f:
                             m = _DECL.match(line)
                             if m:
-                                index.setdefault(m.group(1), rel)
+                                name = m.group(1).rsplit(".", 1)[-1]
+                                if name:
+                                    index.setdefault(name, rel)
                 except Exception:
                     pass
     return index
@@ -74,13 +79,22 @@ def render_table(rows, headers):
 _TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_']*")
 def _decl_shaped(name):
     return "_" in name or re.search(r"[A-Z]", name[1:]) is not None
+# Spans the linker never rewrites: inline code, a markdown link's target, a bare URL, and a file path.
+_PROTECTED = re.compile(r"`[^`]*`|\]\([^)]*\)|https?://[^\s)]+|[\w.-]+(?:/[\w.-]+)+")
 def link_in_text(text):
     def repl(m):
         name = m.group(0)
         if _decl_shaped(name) and name in INDEX:
             return link_witness(name)
         return name
-    return _TOKEN.sub(repl, text or "")
+    text = text or ""
+    out, pos = [], 0
+    for p in _PROTECTED.finditer(text):
+        out.append(_TOKEN.sub(repl, text[pos:p.start()]))
+        out.append(p.group(0))
+        pos = p.end()
+    out.append(_TOKEN.sub(repl, text[pos:]))
+    return "".join(out)
 
 # --- Dictionary: positive faces.  (aspect, characterization, [witness names]) ---
 # The snap is fundamentally a VERB - the action off the floor - so most faces are verbs; the endpoints

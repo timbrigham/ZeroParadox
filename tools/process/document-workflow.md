@@ -24,8 +24,10 @@ What replaces them as the reader's surface: the Lean under `ZeroParadox/` (index
 `check_release_ready.py` fails a tracked PDF or a relative PDF link in README or GUIDE. A future
 paper published as a PDF is not banned (ruling 59); it lives outside this tree.
 
-⚠ **GUIDE.md carries no version numbers, and that is a property to preserve.** A version number
-appearing in GUIDE.md is a regression to revert, not drift to sync.
+⚠ **GUIDE.md carries no version numbers except one: the fixed archive reference "v6.0", the release
+that archives the PDFs** (orchestrator's expression call recorded with ruling 139). It cannot drift: the
+v6.0 release is permanent and nothing syncs it. Any other version number appearing in GUIDE.md is a
+regression to revert, not drift to sync.
 
 ## 2. No changelogs in published prose
 
@@ -68,7 +70,11 @@ agreement.
 
 ### Formatting
 
-- **Display text uses clean names** — no file extensions, no version numbers.
+- **Display text uses clean names** — no file extensions, no version numbers. Two exceptions
+  (expression calls recorded with ruling 139): a link to a Lean file may show the `.lean` extension
+  (`[Lattice.lean](ZeroParadox/Order/Lattice.lean)`), and the fixed archive reference `v6.0` may
+  appear (`[v6.0 release](...)`). A full repository path in code form is a file reference, not a
+  display name, and keeps its extension.
 - **Link targets resolve to a tracked path** — a Lean file, a `.md` page, or an external URL (the
   v6.0 release or its DOI for the archived PDFs). Never a relative `*.pdf`.
 - **Regular hyphens (`-`), not em dashes.** Mathematical arrows (`→`) are fine.
@@ -77,7 +83,8 @@ agreement.
 
 - [ ] Every relative link target resolves (read each `](...)` target against the tree)
 - [ ] No relative PDF link (`check_release_ready.py` fails one)
-- [ ] No file extensions and no version numbers in display text
+- [ ] No file extensions and no version numbers in display text (except `.lean` on a link to a Lean
+      file, a code-form full path, and the archive reference `v6.0`)
 - [ ] No em dashes
 - [ ] README: Axiomatic Commitments current (AX-1 is retired: its shape is T-SNAP, **not** an axiom); Question Register
       reflects actual status

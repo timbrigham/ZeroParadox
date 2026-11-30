@@ -110,12 +110,13 @@ Do not rely on memory of what these files say. Read them.
 
 Run these checks on every in-scope file.
 
-⛔⛔ **THEY ARE PATTERN-BASED, SO THEY PRODUCE BOTH FALSE NEGATIVES AND FALSE POSITIVES. THIS LINE
-CLAIMED "zero false negatives" UNTIL 2026-09-07 AND THAT WAS MEASURABLY FALSE.** Constructed control,
-five lines of fake companion script carrying two rendered violations: the patterns found the one
-written as a single literal, **missed the one assembled as `'New in ' + 'v' + VERSION` entirely**, and
-**fired on a Python comment that renders nothing.** One false negative and one false positive, in five
-lines.
+⛔⛔ **THEY ARE PATTERN-BASED, SO THEY PRODUCE BOTH FALSE NEGATIVES AND FALSE POSITIVES.** Measured
+2026-09-07 on a constructed control, five lines of Python that generated published text and carried
+two violations: the patterns found the one written as a single literal, **missed the one assembled
+from pieces (`'New in ' + 'v' + VERSION`) entirely**, and **fired on a Python comment that reaches no
+reader.** One false negative and one false positive, in five lines. The PDF build scripts that control
+imitated left the tree at v7.0; the generators under `scripts/` that write `SNAP.md` and
+`BOTTOMELEMENT.md` assemble text the same way, so the lesson stands.
 
 ⚠⚠ **AND `CLAUDE.md` `R-DEFECTCLASS` ALREADY RECORDS THE MEASURED VERSION:** *"FOR PROSE THAT SHIPS,
 THE DETECTOR SWEEPS EVERY SURFACE A READER MEETS, NEVER A HAND-PICKED SITE LIST: a claim survives at
@@ -125,9 +126,10 @@ rendered text found six."*
 the opposite.**
 
 ⭐ **SO TREAT STAGE 1 AS A READING LIST, NEVER A VERDICT** (`CLAUDE.md` rung 5). A clean pattern run is
-evidence about the patterns, not about the file. **Where the claim ships as rendered prose, extract the
-rendered text and search THAT** — the source is the wrong object, and a `1a. PASS` written off a source
-grep is coverage that was never earned.
+evidence about the patterns, not about the file. **Where the text a reader meets is GENERATED (`SNAP.md`
+and `BOTTOMELEMENT.md` from their `scripts/` generators), search the generated page, not only the
+generator source** — the source is the wrong object, and a `1a. PASS` written off a source grep is
+coverage that was never earned.
 
 ### 1a. Self-changelogs in published prose
 
@@ -148,8 +150,11 @@ Read `.claude-local\vocabulary_reference.md`. For each term listed in Section 1 
 For `README.md` and `GUIDE.md` (if in scope, or always for Full Scan):
 
 - Em-dashes (`—`, U+2014) in body text — flag each occurrence with line number
-- File extensions in display text of links (e.g., `[ZP-A Lattice Algebra.pdf](...)`) — flag each
-- Version numbers in display text of links (e.g., `[ZP-A v1.14](...)`) — flag each
+- File extensions in display text of links (e.g., `[Padic.md](...)`) — flag each. Exempt: the `.lean`
+  extension in the display text of a link whose target is a Lean file (`[Lattice.lean](ZeroParadox/Order/Lattice.lean)`),
+  and a full repository path in code form (`` [`ZeroParadox/MANIFEST.md`](...) ``), which is a file reference, not a name
+- Version numbers in display text of links (e.g., `[ZP-A v1.14](...)`) — flag each. Exempt: the one fixed
+  archive reference `v6.0`, the release that archives the PDFs (`[v6.0 release](...)`)
 - Any relative link whose target does not exist in the repo — flag each
 - Any relative link to a `.pdf` (no PDF is tracked since v7.0; the archived PDFs are linked through the v6.0 release or its DOI) — flag each
 

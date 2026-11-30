@@ -118,7 +118,7 @@ liftings of dominances, not dominances**, and "the Rosolini dominance" is a thir
 naturals witnesses it, so *"a proposition is Rosolini if there exists a semi-decision procedure for
 it."*
 
-⚠ **Rosolini is NOT the same notion as semidecidable, and this file used to say it was.** Knapp keeps
+⚠ **Rosolini is NOT the same notion as semidecidable.** Knapp keeps
 them apart and puts them in different chapters. § 8.5 (Definition 8.21) defines *semidecidable* by
 restricting to sequences with **computable structure**, and opens: *"The Rosolini partial functions
 provide an abstract notion of semidecidable proposition. A more concrete notion is given by
