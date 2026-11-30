@@ -53,7 +53,7 @@ The reading this insight recorded was that ⊥ in the computational instantiatio
 not a state OF a Turing machine but the universal Turing machine U in its ground state, and that
 U is not a description awaiting an external executor but its own executor. No theorem in this
 file establishes it, and it splits in two. Its identity half (that ⊥ IS a particular machine or
-code) is retired, below. Its running half splits again: whether ⊥ of `L` actually executes, whose conditions the DA-1 row of `CLAIMS.md` states; and that, if it executes, nothing outside it is the executor is DA-1's Path 1
+code) is retired, below. Its running half splits again: whether ⊥ of `L` actually executes is a separate question (for whether it does, see the DA-1 row of `CLAIMS.md`); and that, if it executes, nothing outside it is the executor is DA-1's Path 1
 reading (ZP-E § IV), which rules out an external executor and not an inert ⊥.
 
 What Lean supplies underneath: Kleene's second recursion theorem (Mathlib:
