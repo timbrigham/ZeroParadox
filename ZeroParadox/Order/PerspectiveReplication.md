@@ -44,6 +44,17 @@ both (the four `not_*` theorems below).
   called **upho** (upper homogeneous), a notion Gao, Guo, Seetharaman, Seidel credit to Richard Stanley:
   *The Rank-Generating Functions of Upho Posets*, arXiv:2011.01916, Def. 2.1 (their Ex. 2.1 is ℕ). `natIciIso` and `ordinalIciIso` give that filter property
   for ℕ and `Ordinal`; `Ordinal` is not of finite type, so it is not upho in that paper's sense.
+- For ℕ, `natIciIso n` has the type of Mathlib's `Nat.Subtype.orderIsoOfNat (Set.Ici n)`
+  (`Mathlib/Order/OrderIsoNat.lean`, at Mathlib `56a00585`: every infinite `s : Set ℕ` is
+  order-isomorphic to ℕ), and the two are the same map, since order isomorphisms between well-orders are
+  unique (a scratch `Subsingleton.elim` `example` compiled 2026-11-30). `natIciIso` is the explicit map
+  `a ↦ n + a`; `#print axioms` gives `[propext, Quot.sound]` for it and
+  `[propext, Classical.choice, Quot.sound]` for `Nat.Subtype.orderIsoOfNat`.
+- For `Ordinal`, `ordinalIciIso o` has the type of Mathlib's
+  `Ordinal.enumOrdOrderIso (Set.Ici o) (not_bddAbove_Ici o)` (`Mathlib/SetTheory/Ordinal/Enum.lean`: every
+  unbounded `s : Set Ordinal` is order-isomorphic to `Ordinal`), and the two are the same map by the same
+  uniqueness (a scratch `Subsingleton.elim` `example` at universe 0 compiled 2026-11-30). `ordinalIciIso`
+  is the explicit map `a ↦ o + a`; `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for both.
 - For countable linear orders, Freund and Manca's **weak well order** (arXiv:2304.03021, Def. 1.1)
   forbids embedding an initial segment into a proper initial segment of itself: the down-set analogue.
 - The cardinal shadow of a failure of `AccessShrinks` is **Dedekind-infinity** (a set equinumerous with
