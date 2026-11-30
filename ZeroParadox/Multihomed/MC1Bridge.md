@@ -68,6 +68,6 @@ real category, at a different position in each (above), each proved on its own.
 *not* claimed that the four bottoms are one object, which is retired as ill-typed; the claim is only the per-category
 characterization above, and the witness states no relation between its fields. This is the same discipline the framework applies elsewhere, with one difference kept visible:
 
-- AX-1 is retired. Its shape is proved as T-SNAP, and whether the snap occurs is stated in the DA-1 row of `CLAIMS.md`, in the execution chart as DA-1's precondition and in the slot chart as theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER. The identity reading leaves nothing to state:
+- AX-1 is retired. Its shape is proved as T-SNAP; for whether the snap occurs, see the DA-1 row of `CLAIMS.md`. The identity reading leaves nothing to state:
   in the typed language it was never a well-formed proposition.
 - CC-2 and the diagonal fixed point are fenced the same way.
