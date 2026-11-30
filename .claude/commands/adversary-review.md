@@ -231,9 +231,9 @@ Apply when ARGUMENTS_VALUE is `crank` (also `deep` / `claims`). This is a **fram
 
 **Step 1 — Locate the central claims.** Read, in full (not just openings), the central-result / headline / "how the main theorem is reached" statements, and every "X follows from Y" / "Y forces Z" / "derived from Z alone" / "no axioms" sentence. Write each as [stated premise] → [claimed conclusion].
 
-**Scope — the index docs AND the formal build scripts.** Read both:
+**Scope — the index docs AND the pages beside the Lean.** Read both:
 - the index and reference docs (README's "The Result", GUIDE's "What This Is", BOTTOMELEMENT's and SNAP's short-version/tiered sections), **and**
-- the **formal document build scripts** (`scripts/build_zp*.py` — `scripts/` is their only home; the private copies were deleted in the 2026-08-15 migration and nothing is mirrored) — every `body()`, `label_box()`, `sp()` and box-helper string that renders as PDF prose. Prioritize sections named "Open Questions", "Boundary Conditions", "Scope", "Notes", and any "Status:" / "Note on ..." string: **that is where a derivation gets asserted in passing rather than stated as a labelled result, so it carries no Theorem/CC/DP label for anything else to check.**
+- the **`.md` pages beside the Lean** and the **Lean docstrings** of the files those pages describe (the layer PDFs and their build scripts left the tree at v7.0; the v6.0 release is their archive). Prioritize sections named "Open Questions", "Boundary Conditions", "Scope", "Notes", and any "Status:" / "Note on ..." string: **that is where a derivation gets asserted in passing rather than stated as a labelled result, so it carries no Theorem/CC/DP label for anything else to check.**
 
 *Measured 2026-07-26 — why the scope was widened.* ZP-A carried, for months, "ε₀'s existence as a specific minimal non-null element is a metric result, established by ZP-B's 2-adic structure." ZP-B proves clopen separation, total disconnectedness and irreversibility; it proves no minimal element and cannot (the 2-adic norm values accumulate at zero, exactly as the reals do). It is a textbook check-(a) hit — a structure named only by its properties, claimed to force a minimal element, with a constructible counterexample. **This mode has the right check and had never been pointed at the file.** It sat in a "Note on ..." string in the Open Questions section, and it contradicted the project's own CLAIMS.md ledger, which correctly calls the same content a modelling commitment.
 
@@ -300,7 +300,6 @@ Apply when ARGUMENTS_VALUE contains file paths.
 
 **Step 2** — Review each file:
 - For `.md`, `.txt`, `.rst`, `.html` files: apply Document Scan Step 2a checks.
-- For `.py` build scripts: apply Document Scan Step 2b checks.
 - For `.lean` files: REPORT AND RECORD, NEVER EDIT — see `D1` DOES NOT REACH A `.lean` FILE in
   § Remediation. Apply the Central-Claim Crank Audit's Step 2 checks (a)–(f) to the file's
   docstrings, `Statement:` / `Reading:` glosses and comments, then its Step 3 and Step 3a
@@ -336,7 +335,6 @@ Apply ONLY when the caller passed an explicit document list for this mode. ⚠�
 
 The filter the caller should apply, and which you should sanity-check against what you were handed:
 - **Prose files:** `.md`, `.txt`, `.rst`, `.html` — exclude `historical/`, `.claude-local/`, `.lake/`, `scripts/` (except `scripts/README.md`).
-- **Build scripts:** every `scripts/build_*.py`.
 
 **Step 2a — Review each prose document.**
 
@@ -347,16 +345,6 @@ For every `.md`, `.txt`, `.rst`, or `.html` file, produce a `### [filename]` sec
 3. **Triage-trigger vocabulary** — Branded framework names, ontology vocabulary, metaphysical scope claims, invented terminology.
 4. **Ask-size** — Cognitive load for a cold reader.
 5. **Kill-list** — Specific sentences that would cause a skeptical reader to stop.
-
-**Step 2b — Review each PDF build script.**
-
-Preamble extraction: find all `body('...')`, `Paragraph('...', ...)`, `sp('...')`, and `callout('...', ...)` calls before the first `h1(` or `h2(` call in `build()`. These are the document's opening prose as rendered.
-
-Apply:
-1. **First-impression test** — Genre for a cold reader.
-2. **Triage-trigger vocabulary** — Branded names without context, ontology vocabulary, grand-scope claims, invented terminology in the preamble only.
-3. **Ask-size** — Cognitive load before reaching the first theorem.
-4. **Kill-list** — Specific string literals that would cause a cold reader to close the PDF.
 
 **Step 3** — Priority Fix List: top 3 changes across all reviewed files, ordered by impact. Name the file and quote the exact string.
 

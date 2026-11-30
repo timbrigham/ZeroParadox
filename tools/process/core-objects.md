@@ -229,7 +229,7 @@ Describe the concept without building the equation: *"the cross-type identity Ge
 ill-typed cross-carrier identification"*. **Why:** Tim needs every instance accountable — *"if I can
 call it out and describe it it's ok."* Accuracy inside a faithful guard is fine; surprise is not.
 
-**The check:** grep live files (`ZeroParadox/**/*.lean`, root `*.md`/`*.html`, `scripts/build_*.py`)
+**The check:** grep live files (`ZeroParadox/**/*.lean`, `ZeroParadox/**/*.md`, root `*.md`/`*.html`, `scripts/*.py`)
 for every encoding of the string, including entity forms and `epsilonZero = 0`. Every hit must fall
 in category 1, 2 or 3; one that does not is a real finding. **Canary: ε₀ ≠ 0 (`epsilon0_ne_zero`)** —
 that is the true statement, and every past error in this class tripped it.

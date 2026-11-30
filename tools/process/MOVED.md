@@ -28,9 +28,9 @@ section is preserved verbatim in the body named below.
 | Editorial Review Gate | `R-ER` | `tools/process/review-gates.md` |
 | Adversary Review Gate | `R-AR` | `tools/process/review-gates.md` || Prior-Art Search — Trigger Conditions and Gate | `R-PRIORART` | `tools/process/prior-art.md` |
 | Guiding Principles / Repository Nature / Private Working Folder / Document Versioning | `R-CONTEXT` | `tools/process/repository-layout.md` || GitHub Releases and Zenodo Snapshots | `R-RELEASE` | `tools/process/document-workflow.md` |
-| register.md — Canonical Version Registry / Build Script Hash Integrity | `R-REGISTER` | `tools/process/document-workflow.md` |
-| Companion PDF Diagram Layout Standards / PDF Build Standards | `R-DIAGRAM` | `tools/process/document-workflow.md` |
-| Companion Document Versioning / Vocabulary Reference Guide | `R-COMPANION` | `tools/process/document-workflow.md` || scripts/ is the build scripts' ONLY home | `R-SCRIPTS` | `tools/process/repository-layout.md` |
+| register.md — Canonical Version Registry / Build Script Hash Integrity | ⛔ `R-REGISTER` **DELETED 2026-11-30** with the PDFs and `register.md` (Tim's ruling 138); the versions through v6.0 are in `RELEASES.md` and the v6.0 archive | history only |
+| Companion PDF Diagram Layout Standards / PDF Build Standards | ⛔ `R-DIAGRAM` **DELETED 2026-11-30** with the PDF build scripts (Tim's ruling 138) | history only |
+| Companion Document Versioning / Vocabulary Reference Guide | ⛔ `R-COMPANION` **DELETED 2026-11-30** with the companions (Tim's ruling 138); its vocabulary-reference clause now sits in `R-CAPTURE` | history only || scripts/ is the build scripts' ONLY home | `R-SCRIPTS` | `tools/process/repository-layout.md` |
 | Lean↔PDF Consistency / File-Reference Citation Convention | `R-LEANPDF` | `tools/process/document-workflow.md` |
 | Development Environment | `R-SHELL` | `inline — no body` |
 | README/GUIDE Maintenance / Transparency notices (RETIRED) / Superseding Document Versions | `R-INDEXES` | `tools/process/indexes-and-superseding.md` || Theorem/Proposition/Lemma Naming Convention (+ CC-2, keystone, MC-1 status) | `R-NAMING` | `tools/process/naming-and-labels.md` |

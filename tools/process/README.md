@@ -58,7 +58,7 @@ that starts making claims about ⊥, the snap, or ε₀ has left this directory'
 | file | opens when |
 |---|---|
 | `claim-revalidation.md` | a sentence has been re-fixed three times, or you are writing a modal claim ("an artifact", "in principle", "removable") |
-| `document-workflow.md` | you are bumping a version, updating a companion, or editing README.md / GUIDE.md |
+| `document-workflow.md` | you are editing README.md / GUIDE.md, preparing a release, or stating a Lean encoding in prose |
 | `file-encoding.md` | you are writing a file and `check_encoding.py` fired, or you are repairing double-encoded text |
 | `pipeline.md` | a gate blocked and you want to know what it protects, or you are changing `hooks.py` / `batch.py` / `report.py` |
 | `prior-art.md` | you are about to build something nameable in one sentence, or you are writing a scout brief |
@@ -89,8 +89,7 @@ been through the criterion; re-proposing it needs a new argument, not a fresh re
 | § *Anything convertible from prose to Lean*, § *High-Value Insight Capture*, § *GitHub Issues* | unenforced. Candidates on the reference-versus-rule question below; none acted on |
 
 ⚠ **THE OPEN QUESTION THIS SWEEP COULD NOT SETTLE ALONE: does "enforcement is the criterion" govern
-REFERENCE material as well as rules?** A checklist you look up while doing a task (companion sync,
-README formatting, the naming taxonomy) is not a rule that has to fire unprompted — it is consulted
+REFERENCE material as well as rules?** A checklist you look up while doing a task (README formatting, the naming taxonomy) is not a rule that has to fire unprompted — it is consulted
 deliberately, so routing it costs nothing and the four properties above are satisfied cleanly. That
 reading is what moved `document-workflow.md`. The stricter reading — *nothing unenforced leaves* —
 would have kept it. **The distinction is real and it is not yet ratified.** Recorded here rather than
