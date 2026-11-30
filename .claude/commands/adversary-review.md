@@ -320,11 +320,22 @@ Apply when ARGUMENTS_VALUE contains file paths.
   its `title` and `description` strings are the release's published metadata. ⚠ No review step's
   registry scope claims `.zenodo.json` (scope globs read 2026-11-30), so the ledger does not owe this
   check on it; run it when a caller passes the path.
-  1. **SCOPE = the CHANGED literals.** The caller passes a base commit-ish with the paths; read the
-     change with `mcp__gitRobot__read(op='diff', args=['<base>', '--', '<path>'])`. ⛔ **With no base,
-     the scope is EVERY literal that reaches the page, never the empty set** — a missing base widens
-     the review and must not empty it (`MIG-3`). Code (regexes, resolver, formatting) is out of scope:
-     say in your note that it was not reviewed.
+  1. **SCOPE = the literals changed since the last REVIEWED bytes.** The caller passes a base
+     commit-ish with the paths. ⛔ **VERIFY THE BASE BEFORE YOU NARROW TO IT:** take the path's blob at
+     the base (`mcp__gitRobot__read(op='rev-parse', args=['<base>:<path>'])`) and ask
+     `verdictLedger find(step='adversary', subject_sha=<that blob>)` for a PASS naming it. A base the
+     caller chose is not evidence that anything before it was reviewed: with an unverified base,
+     every literal changed between the last reviewed blob and the base is in no one's scope, and the
+     PASS you record binds the WHOLE blob. Base verified → read the change with
+     `mcp__gitRobot__read(op='diff', args=['<base>', '--', '<path>'])`. ⛔ **No base, or a base with no
+     PASS → the scope is EVERY literal that reaches the page, never the empty set** — a missing or
+     unverified base widens the review and must not empty it (`MIG-3`). A DELETED literal is a
+     changed literal: confirm it is gone from the page and ask whether its removal drops a fence (an
+     is-not row, a "not proved" cell). Code (regexes, resolver, formatting) is out of scope: say in
+     your note that it was not reviewed. ⛔ **But a diff that changes code and NO literal is not an
+     empty review to PASS:** regenerate the page at the base and at the head in your own worktree and
+     review every line of the page that differs; if the generator refuses to write (as
+     `scripts/build_dictionary_map.py` did on 2026-11-30), widen to every literal.
   2. **CONFIRM EACH CHANGED LITERAL AGAINST THE PAGE.** Find its text in the committed page, matching
      the prose with link markup stripped (the generators turn witness names into links and fill
      `{placeholders}`). Three outcomes, and keep them apart: **FOUND** — review it in its page
@@ -342,7 +353,8 @@ Apply when ARGUMENTS_VALUE contains file paths.
   4. **RECORD THE SOURCE PATH, WITH THE SCOPE STATED, ON A PASS AS WELL AS A FAIL.** The path the
      ledger owes is the script, so `--files` names the script; `--reason-file` holds one line stating
      what was reviewed, e.g. *"scope: string literals of scripts/build_snap_map.py changed since
-     &lt;base&gt;, each confirmed against SNAP.md; code not reviewed"*. Run under `--dry-run` on
+     &lt;base&gt; (base blob carries adversary PASS &lt;record id&gt;), each confirmed against SNAP.md;
+     code not reviewed"*. Name the record that verified the base, or say the scope was widened. Run under `--dry-run` on
      2026-11-30, `validate` raised no rule against a reason on a PASS or against a `.zenodo.json`
      subject. Under Step 7, a FAIL-BEDROCK fix changes the literal AND the page in one commit.
 
