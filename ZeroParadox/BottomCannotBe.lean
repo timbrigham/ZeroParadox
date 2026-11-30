@@ -70,6 +70,8 @@ import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
 import ZeroParadox.Information.FinSuppHaar
 import ZeroParadox.Settheory.ForkSchema
+import ZeroParadox.Valuation.FullCopy
+import ZeroParadox.Order.SnapMotion
 import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.Order.FixedPoints
 import Mathlib.SetTheory.Ordinal.FixedPoint
@@ -215,6 +217,9 @@ example : ∀ x : NNReal, ¬ ZeroParadox.HasFirstStep x := ZeroParadox.no_firstS
 -- Statement: INVARIANT within one `ZPSemilattice` structure (carrier and join): the join-identity
 -- `∀ x, join S x = x` holds exactly of `S = bot`.
 #check @ZeroParadox.da2_bottom_characterization
+-- Statement: in a `SemilatticeSup` with ⊥ of `α`, the join map `x ↦ x ⊔ a` is the identity iff `a` is
+-- ⊥ of `α` (`ZeroParadox/Order/SnapMotion.lean`).
+#check @ZeroParadox.joinMap_eq_id_iff
 -- Statement: control, one carrier with two structures has two occupants: on `Bool`, join `||` has ⊥
 -- `false` and join `&&` has ⊥ `true`.
 example :
@@ -447,6 +452,11 @@ example : (fun x : ℤ => -x) (0 : ℤ) = 0 := rfl
 -- Reading: INVERSION on the ball line; 0 is fixed by inversion in ℚ₂ (`inv_zero`), and the exchange
 -- of 0 with ∞ is `rInv` on `Sphere` (`sphere_exchange`), not this map.
 #check @ZeroParadox.ballLine_inv_shell
+-- Statement: `rInv x ∈ Ninf n` iff `x ∈ ballLine n`, for every `x` of `ℚ_[2]`, 0 included; `Ninf n` is
+-- level `n` at ∞ of `Sphere`, the points with `2 ^ n ≤ sNorm`, ∞ included (`ZeroParadox/Valuation/FullCopy.lean`).
+#check @ZeroParadox.rInv_mem_Ninf_iff
+-- Statement: `x ↦ 2 ^ n * x` maps `ballLine 0` bijectively onto `ballLine n`.
+#check @ZeroParadox.ball_copy
 -- Statement: for rational `x ≠ 0`, the one orbit `2ⁿx` converges to 0 in ℚ₂ AND diverges to ∞ in ℝ.
 -- Reading: this is where the literal 0=∞ content lives — one orbit, two place-views.
 #check @ZeroParadox.doubling_place_dichotomy

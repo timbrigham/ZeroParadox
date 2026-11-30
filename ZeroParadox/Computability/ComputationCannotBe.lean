@@ -15,6 +15,7 @@ import ZeroParadox.Computability.Periodicity
 import ZeroParadox.Valuation.ScaleChainComplexity
 import ZeroParadox.Category.NextTimeCategorical
 import ZeroParadox.Category.RecursiveWellFoundedCat
+import ZeroParadox.Category.RecursiveWellFoundedControl
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -474,6 +475,11 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 -- Statement: the same on `Type u`, through `typesClassifier`, for every functor preserving inverse
 --   images, polynomial or not.
 #check @ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types
+
+-- Statement: the distinct-pair functor `R` of AMM Ex 2.3(5) does not preserve inverse images, by the
+--   contrapositive of `isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types`: a coalgebra for it is
+--   recursive and not well-founded, AMM Ex 8.8 (`ZeroParadox/Category/RecursiveWellFoundedControl.lean`).
+#check @ZeroParadox.not_preservesInverseImages_distinctPairFunctor
 
 -- Statement: `isWellFoundedCoalg_stepCoalg_iff` is the instance `P := natPF_NatListRegime`, `α :=
 --   stepCoalg f` of the general theorem: the child relation of `stepCoalg f` is `stepRel f`.

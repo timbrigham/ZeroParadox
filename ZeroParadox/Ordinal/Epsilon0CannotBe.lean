@@ -234,6 +234,8 @@ example : typeLT (Set.Ioo (Ordinal.epsilon 0 : Ordinal.{0}) (Ordinal.epsilon 1))
   rw [Order.succ_eq_add_one, zero_add] at h
   rw [h, Ne, Ordinal.lift_inj]
   exact (Ordinal.veblen_right_strictMono 1 zero_lt_one).ne'
+#check @ZeroParadox.tail_type                  -- Statement: for additively principal `o` and `a < o`, `[a, o)` has order type `o`, lifted one universe. Reading: this does not single out ε₀, ω too (the ω `example` beside it in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.eps0_edge                  -- Statement: at ε₀: no cover below, the cover `ε₀ ⋖ succ ε₀` above, and every `a < ε₀` absorbed, `a + ε₀ = ε₀` (`isPrincipal_add_edge` at `eps0_isPrincipal_add`). Reading: this does not single out ε₀, ω too (`isPrincipal_add_edge` at ω, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
 #check @ZeroParadox.card_epsilon0              -- Statement: COUNTING chart, `ε₀.card = ℵ₀`. A cell indexed past the countable ordinals is not countable (the control in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
 #check @ZeroParadox.repr_surj_below_epsilon0   -- Statement: every ordinal below ε₀ is denoted by a normal-form `ONote`, a finite term; no `ONote` denotes ε₀ (`repr_lt_epsilon0`, § I-b)
 -- Reading: CARRIER, two charts of one cell, neither denied: the order-type chart (`first_cell_eq_Iic`,

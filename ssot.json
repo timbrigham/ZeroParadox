@@ -447421,6 +447421,72 @@
           "signature": "∀ x : ℚ₂, x ≠ 0 → ∀ n, 2^n * x ≠ 0 — no convergence; a no-zero-divisors fact true equally in ℚ and ℝ (argued, not elaborated: example (x : ℚ) (hx : x ≠ 0) : ∀ n : ℕ, (2:ℚ)^n * x ≠ 0 := fun n => mul_ne_zero (pow_ne_zero n (by norm_num)) hx)"
         },
         {
+          "decl": "ZeroParadox.APG",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "cbf62de85d956dc789365a5b0e9d9909cfc6eb044200cc4016495f737b69d2f5",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "d0725f38dd9d1553fcde18b3a1ef5492842c0de7c2e14fbc9137760c9793f772",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's note, DIFF 1 (D1-1, narrowed in the supplement): the module title says 'AFA Decoration Uniqueness', but the decoration sends every ill-founded vertex (and some well-founded ones, fan_root_acc_and_eq_bot) to one sink point, so Omega and a*={a,a*} get the same value where AFA separates them; the file's own correction block (L80-86) and BottomCannotBe L596 already say 'no AFA model', and the L107 comment already concedes the APG fields are not load-bearing. Defect = the frozen title at APG L11 and its copy at ZeroParadox/MANIFEST.md L161. 'AFA2-style uniqueness' would be defensible. Ordinary.",
+              "utc": "2026-11-29T22:00:32+00:00"
+            }
+          ],
+          "git_blob_id": "70ba6344b36d66e241a978584f66d75df3203875",
+          "id": "rc-391e8add-apgrwc-2026-11-29#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (D1-1, narrowed in the supplement): the module title says 'AFA Decoration Uniqueness', but the decoration sends every ill-founded vertex (and some well-founded ones, fan_root_acc_and_eq_bot) to one sink point, so Omega and a*={a,a*} get the same value where AFA separates them; the file's own correction block (L80-86) and BottomCannotBe L596 already say 'no AFA model', and the L107 comment already concedes the APG fields are not load-bearing. Defect = the frozen title at APG L11 and its copy at ZeroParadox/MANIFEST.md L161. 'AFA2-style uniqueness' would be defensible. Ordinary.",
+          "line": 11,
+          "line_sha256": "cbf62de85d956dc789365a5b0e9d9909cfc6eb044200cc4016495f737b69d2f5",
+          "path": "ZeroParadox/Settheory/APG.lean",
+          "prose": "Accessible Pointed Graphs and AFA Decoration Uniqueness",
+          "registry_id": "345297e8-9705-4658-8172-905265abed65",
+          "registry_id_reason": null,
+          "run_id": "rc-391e8add-apgrwc-2026-11-29",
+          "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon"
+        },
+        {
+          "decl": "ZeroParadox.zpExample_L481",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "6eae061104ab12c39f29c6df5a8c1db9e8a24b1f65f822cdc1df70941adc6ecf",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "e633abcef9de2315b4d5fda8556f1e761f1213d0ee3de2ab178e0a9fd8b58425",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's supplement, N1: coincidence gloss on an anonymous example (L479-481). Gauge (c): the second conjunct (valuation = infinity) is the class field ValuationStructure.val_bot applied to the first conjunct, true of the bottom in every valuation structure for any decoration and vertex, so the 'second chart' adds nothing about cyclic vertices beyond cyclic_decoration_eq_bot. Type true; gloss presents a class axiom as an independent second face. Ordinary.",
+              "utc": "2026-11-29T22:00:32+00:00"
+            }
+          ],
+          "git_blob_id": "70ba6344b36d66e241a978584f66d75df3203875",
+          "id": "rc-391e8add-apgrwc-2026-11-29#2",
+          "key_kind": "example_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's supplement, N1: coincidence gloss on an anonymous example (L479-481). Gauge (c): the second conjunct (valuation = infinity) is the class field ValuationStructure.val_bot applied to the first conjunct, true of the bottom in every valuation structure for any decoration and vertex, so the 'second chart' adds nothing about cyclic vertices beyond cyclic_decoration_eq_bot. Type true; gloss presents a class axiom as an independent second face. Ordinary.",
+          "line": 481,
+          "line_sha256": "6eae061104ab12c39f29c6df5a8c1db9e8a24b1f65f822cdc1df70941adc6ecf",
+          "path": "ZeroParadox/Settheory/APG.lean",
+          "prose": "a cyclic vertex receives the order bottom AND its valuation is top: both charts of one vertex (finite period, infinite depth)",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; keyed by (path, blob, line)",
+          "run_id": "rc-391e8add-apgrwc-2026-11-29",
+          "signature": "EXAMPLE ZeroParadox.zpExample_L481 in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon\\APG_examples.txt"
+        },
+        {
           "decl": "example@L116",
           "diff_kind": "scope_widened",
           "dispositions": [
@@ -455804,6 +455870,39 @@
           "registry_id_reason": "prose location, not a declaration",
           "run_id": "rc-bd9a4843-scf-2026-11-28",
           "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs"
+        },
+        {
+          "decl": "Axiom Purity Check comment (module comment before section PurityCheck)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "1a66e4915f104e15c4e9e03aa2f835866b28fef863b0e028bed77e769cfbeeaf",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "b69b656822b0ccc9f45ba051d774e0ebbbb983768fe88fe134f23b43b5427713",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue, as the prior run's ordinary DIFF-1 items were. The reader's note, DIFF 1 (D1-1): the Axiom Purity Check comment (L240-243) attributes every declaration's Classical.choice to Subobject. Measured by #print axioms: IsPullback, Subobject and Subobject.Classifier carry choice; Mono, PreservesMonomorphisms and Endofunctor.Algebra carry none; PreservesInverseImages has no Subobject in its elaborated body, so for PreservesInverseImages, PreservesInverseImages.preservesMonomorphisms, preservesInverseImages_id, preservesInverseImages_pfunctor (whose proof also calls Exists.choose) and preservesMonomorphisms_id_types (choice-free type, footprint from the proof) choice arrives through IsPullback. The conclusion 'every declaration is choice-carrying' is correct; the stated cause is narrower than the companion RecursiveWellFoundedCat.md L133, which names both IsPullback and Subobject. Ordinary.",
+              "utc": "2026-11-29T22:29:31+00:00"
+            }
+          ],
+          "git_blob_id": "c204f9b1ada15354877d0ca49e859ee6ce1146cb",
+          "id": "rc-bde36b49-rwfc-2026-11-29#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's note, DIFF 1 (D1-1): the Axiom Purity Check comment (L240-243) attributes every declaration's Classical.choice to Subobject. Measured by #print axioms: IsPullback, Subobject and Subobject.Classifier carry choice; Mono, PreservesMonomorphisms and Endofunctor.Algebra carry none; PreservesInverseImages has no Subobject in its elaborated body, so for PreservesInverseImages, PreservesInverseImages.preservesMonomorphisms, preservesInverseImages_id, preservesInverseImages_pfunctor (whose proof also calls Exists.choose) and preservesMonomorphisms_id_types (choice-free type, footprint from the proof) choice arrives through IsPullback. The conclusion 'every declaration is choice-carrying' is correct; the stated cause is narrower than the companion RecursiveWellFoundedCat.md L133, which names both IsPullback and Subobject. Ordinary.",
+          "line": 240,
+          "line_sha256": "1a66e4915f104e15c4e9e03aa2f835866b28fef863b0e028bed77e769cfbeeaf",
+          "path": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+          "prose": "`Subobject` carries `Classical.choice` in its type (`NextTimeCategorical.lean`'s purity note), so every declaration here is choice-carrying.",
+          "registry_id": null,
+          "registry_id_reason": "file-level module comment, not attached to a declaration; keyed by (path, blob, line)",
+          "run_id": "rc-bde36b49-rwfc-2026-11-29",
+          "signature": "#print axioms measurements in the reader's note; elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon2"
         },
         {
           "decl": "example@L160",
@@ -477978,6 +478077,62 @@
           "run_id": "rc-fd4d10c5-fws-2026-11-28",
           "skipped": [],
           "started_utc": "2026-11-29T03:01:32+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "25840a721560c213902c9e2f0c2b0ec27ba330db",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "06f63a1491e1c1a880accd11b6792187f5f9511b",
+              "path": "ZeroParadox/Category/RecursiveWellFoundedCat.lean"
+            },
+            {
+              "git_blob_id": "142d424c4fa62689c3bb50cc3f9ad87398963cce",
+              "path": "ZeroParadox/Computability/ComputationCannotBe.lean"
+            },
+            {
+              "git_blob_id": "70ba6344b36d66e241a978584f66d75df3203875",
+              "path": "ZeroParadox/Settheory/APG.lean"
+            }
+          ],
+          "finished_utc": "2026-11-29T21:59:41+00:00",
+          "line_sha256": "f5a40f3d400b9dd488bc2b29c391473e2d2e9a290abd8f8416e743e43e441cb1",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "184d6fc5e2512fa672f77c1e65d4ca1498e6671c",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/184d6fc5e2512fa672f77c1e65d4ca1498e6671c.md"
+          },
+          "run_id": "rc-391e8add-apgrwc-2026-11-29",
+          "skipped": [],
+          "started_utc": "2026-11-29T21:48:22+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "17040eddc4c351629c223cea521163779b7c7b05",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "c204f9b1ada15354877d0ca49e859ee6ce1146cb",
+              "path": "ZeroParadox/Category/RecursiveWellFoundedCat.lean"
+            }
+          ],
+          "finished_utc": "2026-11-29T22:28:16+00:00",
+          "line_sha256": "6d8bed2b30033e614b65a42e7e24b4d9cd9386fd21cd1fcd782a2b66d8f4a6ab",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "a1dd045e0e0cf15ed2eeec018178d260d8bb4e16",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/a1dd045e0e0cf15ed2eeec018178d260d8bb4e16.md"
+          },
+          "run_id": "rc-bde36b49-rwfc-2026-11-29",
+          "skipped": [],
+          "started_utc": "2026-11-29T22:20:29+00:00"
         }
       ],
       "schema_version": "1"
@@ -478654,8 +478809,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5420,
-        "files": 260
+        "declarations": 5471,
+        "files": 264
       },
       "entries": [
         {
@@ -482402,6 +482557,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "05399495-cf75-43a9-8c05-5710a2221658",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairFunctor",
+            "short": "distinctPairFunctor"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairFunctor",
+            "short": "distinctPairFunctor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "05461660-76ab-4478-9db2-538564f09645",
           "new": {
             "file": "ZeroParadox/Computability/GapDecoder.lean",
@@ -484175,6 +484367,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "06f5593e-0838-46e4-a7ff-f6097b1cb5eb",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ball_copy",
+            "short": "ball_copy"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ball_copy",
+            "short": "ball_copy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -487748,6 +487977,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0afd6fb9-8ecf-4b64-a761-d9baaf0f598d",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isLeast_closure_bot",
+            "short": "isLeast_closure_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isLeast_closure_bot",
+            "short": "isLeast_closure_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0afe8d86-9e90-4f27-9022-354de12181d0",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -488256,6 +488522,43 @@
             ]
           },
           "reason": "Typicality bridge (2026-11-01): CrossingTrials § IV-VII — almost surely gives some run; zero-block tests; typicality as an explicit hypothesis; the slot machine as a die motion.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0bd93c0e-ae77-4344-add3-15471697be4f",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairMap",
+            "short": "distinctPairMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairMap",
+            "short": "distinctPairMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -495006,6 +495309,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "13fe227d-6581-42d1-a433-ade31e24442b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isPrincipal_add_edge",
+            "short": "isPrincipal_add_edge"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isPrincipal_add_edge",
+            "short": "isPrincipal_add_edge",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "ceiling"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Epsilon0LeastFP.lean (2026-11-29, land-eps0edge): eps0 additively principal (Mathlib specialization), absorption a+eps0=eps0, tail iso Iio o ≃o Ico a o for additively principal o, edge package (no cover below, cover above, absorption); caveat: all hold at omega too.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "13fe6045-5e67-445c-b5ed-4c0c24e04b6b",
           "new": {
             "file": "ZeroParadox/Multihomed/LimitMotion.lean",
@@ -499670,6 +500012,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1a676462-5724-421f-8333-73bd896cb6d5",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairMap_some_of_ne",
+            "short": "distinctPairMap_some_of_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairMap_some_of_ne",
+            "short": "distinctPairMap_some_of_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -505276,6 +505655,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "22682fac-8fc0-4d3d-a01c-437293653327",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eps0_edge",
+            "short": "eps0_edge"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eps0_edge",
+            "short": "eps0_edge",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "ceiling"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Epsilon0LeastFP.lean (2026-11-29, land-eps0edge): eps0 additively principal (Mathlib specialization), absorption a+eps0=eps0, tail iso Iio o ≃o Ico a o for additively principal o, edge package (no cover below, cover above, absorption); caveat: all hold at omega too.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -513945,6 +514363,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2d589e16-82d3-4ee0-a1da-9ae6bd485978",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.lift_covBy_iff",
+            "short": "lift_covBy_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.lift_covBy_iff",
+            "short": "lift_covBy_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2d6070f0-ae26-486d-bd7d-97a1eb1f2184",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -516497,6 +516952,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "30919c63-0a85-472a-834c-0c41ca2cea4d",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.inv_mem_ballLine_iff",
+            "short": "inv_mem_ballLine_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.inv_mem_ballLine_iff",
+            "short": "inv_mem_ballLine_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "30a39b8c-933c-44dd-a020-64b70d5f69d5",
           "new": {
@@ -517636,6 +518128,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "32399d9d-a026-428a-adbd-25e8a4719d3e",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.joinClosure",
+            "short": "joinClosure"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.joinClosure",
+            "short": "joinClosure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "323a62fc-171b-4093-b574-a4024cecc56e",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -518667,6 +519196,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "335e16f6-caf1-46d1-b80c-c2bc7bca38d8",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.RD.lt_iff",
+            "short": "RD.lt_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.RD.lt_iff",
+            "short": "RD.lt_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3366224f-e684-4ba8-9f28-3fe109256b53",
           "new": {
             "file": "ZeroParadox/Ordinal/UniverseZoom.lean",
@@ -519280,6 +519846,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "349ce731-4816-4807-8b20-7b1f0a991fa7",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.RD.emb_lt_emb",
+            "short": "RD.emb_lt_emb"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.RD.emb_lt_emb",
+            "short": "RD.emb_lt_emb",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -533052,6 +533655,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4678f542-11ea-4742-96f6-735014053690",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.RD.emb",
+            "short": "RD.emb"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.RD.emb",
+            "short": "RD.emb",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "468d4ff6-4ef1-48d7-9a0b-d9602e7d9c60",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -534939,6 +535579,44 @@
             ]
           },
           "reason": "Clock and dial (Tim ruling 14): carry as the die's interleaving pairing of a frozen dial with the successor clock, and Chalmers 1996 section 4 Claim as a strict Hom onto ofFun g, onto iff the dial values cover the states; Bool dial vs three self-loops as the control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "491ea596-ac9c-470f-ba7d-9a886433f14a",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cover_at_zero_mirror",
+            "short": "cover_at_zero_mirror"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cover_at_zero_mirror",
+            "short": "cover_at_zero_mirror",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -537317,6 +537995,43 @@
             ]
           },
           "reason": "Dial § IV step-off event: the mass of snap_ae_of_firstStep's event for every carrier L (stepOff_mass), its a.e. iff, the linear-order atom corollary, the one-way dense corollary with the W control; Givens § II-1/II-3: 0 of Q_2 has no first step in lmSphN though GDiscrete holds, and two_charts_snap.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c4b95dd-f7a3-4ccb-bba6-05c201c64bc7",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zp_snap_as_motion",
+            "short": "zp_snap_as_motion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zp_snap_as_motion",
+            "short": "zp_snap_as_motion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -541436,6 +542151,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5185b153-7ad7-452d-8218-7e91d9a66959",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.DistinctPairObj",
+            "short": "DistinctPairObj"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.DistinctPairObj",
+            "short": "DistinctPairObj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5188ad3d-923a-40d1-98d2-79427f8371ab",
           "new": {
             "file": "ZeroParadox/Multihomed/HilbertDiagonal.lean",
@@ -542810,6 +543562,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5370d0a5-76db-4ae9-a7f9-115b368db321",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_norm_zero_no_cover",
+            "short": "q2_norm_zero_no_cover"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_norm_zero_no_cover",
+            "short": "q2_norm_zero_no_cover",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5372faca-c17b-4076-ac5e-bea3f4eceba6",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -542952,6 +543742,43 @@
             ]
           },
           "reason": "Occurrence.lean completed to Miniature's shape: pole swap (flipPoles involution), the fan-out finding (determinism is what blocks the snap), uniqueness limit, and the capstone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5381cb49-d76d-4bec-8579-4b8cb335bc4e",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.joinMap_injective",
+            "short": "joinMap_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.joinMap_injective",
+            "short": "joinMap_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -546804,6 +547631,43 @@
             ]
           },
           "reason": "Dial § IV (ruling 125 Q3): N2, the norm image of Z_2 in NNReal; e2 : N-inf order dual =o N2; normN2 = e2 after q2Val; the both-faces bottom carried onto Bool x N2 by transport from boolNInfL_bot_cover_and_limit.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "58a516ec-30a6-49e9-8d5e-f1e2824894c1",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Ninf",
+            "short": "Ninf"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Ninf",
+            "short": "Ninf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -551354,6 +552218,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5e7c59f4-8d5f-4f7f-b34c-2f5343e542f8",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedPoints_joinMap",
+            "short": "fixedPoints_joinMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedPoints_joinMap",
+            "short": "fixedPoints_joinMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5e7fc0c3-f0bf-45fc-83e1-679c30c81779",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -552972,6 +553873,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "609373e0-b855-459b-9b26-a8e19123fe58",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tail_type",
+            "short": "tail_type"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tail_type",
+            "short": "tail_type",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "ceiling"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Epsilon0LeastFP.lean (2026-11-29, land-eps0edge): eps0 additively principal (Mathlib specialization), absorption a+eps0=eps0, tail iso Iio o ≃o Ico a o for additively principal o, edge package (no cover below, cover above, absorption); caveat: all hold at omega too.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "60b255fe-498c-4b8f-b44a-fca9ed5a5a63",
           "new": {
             "file": "ZeroParadox/Multihomed/LimitMotion.lean",
@@ -553408,6 +554348,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "612774a5-2ac3-48b5-97fd-93c2eebac10e",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.RD.delta",
+            "short": "RD.delta"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.RD.delta",
+            "short": "RD.delta",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -557388,6 +558365,43 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6670b6f2-5820-43dc-abc0-9f399db114c4",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalgCat_distinctPairCoalg",
+            "short": "isRecursiveCoalgCat_distinctPairCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isRecursiveCoalgCat_distinctPairCoalg",
+            "short": "isRecursiveCoalgCat_distinctPairCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -565453,6 +566467,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "70fdb2b4-684e-49cf-9323-9554add5662b",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rInv_mem_Ninf_iff",
+            "short": "rInv_mem_Ninf_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rInv_mem_Ninf_iff",
+            "short": "rInv_mem_Ninf_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "70ff404d-bd1c-49dc-b964-e7c3cd88f308",
           "new": {
             "file": "ZeroParadox/Valuation/PricedPadicInterface.lean",
@@ -566148,6 +567199,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7280f07f-430b-40a0-90ce-0656ba6ee4ab",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.joinClosure_isClosed_iff",
+            "short": "joinClosure_isClosed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.joinClosure_isClosed_iff",
+            "short": "joinClosure_isClosed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -576201,6 +577289,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7f580662-68bd-4c02-9410-9aabb4e3d9c7",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rInv_image_ballLine",
+            "short": "rInv_image_ballLine"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rInv_image_ballLine",
+            "short": "rInv_image_ballLine",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7f5b3a62-1379-467c-9a49-432e32f7c150",
           "new": {
             "file": "ZeroParadox/Meta/Snapshot.lean",
@@ -577163,6 +578288,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "80893e42-bdb8-429d-b9b4-95ee61094a18",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zero_covBy_delta",
+            "short": "zero_covBy_delta"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zero_covBy_delta",
+            "short": "zero_covBy_delta",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "808c7607-01f0-4ad5-8c3c-61ee92ebea72",
           "new": {
             "file": "ZeroParadox/Information/MaxEntropy.lean",
@@ -577420,6 +578582,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "80dc4a63-0c39-440a-aa1e-0818d4e09abc",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_isWellFoundedCoalgCat_distinctPairCoalg",
+            "short": "not_isWellFoundedCoalgCat_distinctPairCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_isWellFoundedCoalgCat_distinctPairCoalg",
+            "short": "not_isWellFoundedCoalgCat_distinctPairCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -578503,6 +579702,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "823ef4a8-dc6c-4995-b6da-2e94756bdc0e",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.realZeroCopy",
+            "short": "realZeroCopy"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.realZeroCopy",
+            "short": "realZeroCopy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -588754,6 +589990,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9084550a-15a9-4d4c-83b5-543ab91cdcf4",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairCoalg",
+            "short": "distinctPairCoalg"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairCoalg",
+            "short": "distinctPairCoalg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "908d09e0-6f87-4d89-8599-f6ffd7b13502",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -589415,6 +590688,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "912cc14f-0b16-4248-8151-b0537fb8ee1c",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.RD",
+            "short": "RD"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.RD",
+            "short": "RD",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "914a29ca-1a6f-4e62-9998-afa6de927508",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -589888,6 +591198,45 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9201a084-6307-4730-8787-2d2fdb908ebe",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tailIso",
+            "short": "tailIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tailIso",
+            "short": "tailIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "ceiling"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Epsilon0LeastFP.lean (2026-11-29, land-eps0edge): eps0 additively principal (Mathlib specialization), absorption a+eps0=eps0, tail iso Iio o ≃o Ico a o for additively principal o, edge package (no cover below, cover above, absorption); caveat: all hold at omega too.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -590814,6 +592163,45 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9300b5ba-95e1-456e-b926-e325d0567559",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eps0_isPrincipal_add",
+            "short": "eps0_isPrincipal_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eps0_isPrincipal_add",
+            "short": "eps0_isPrincipal_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "ceiling"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Epsilon0LeastFP.lean (2026-11-29, land-eps0edge): eps0 additively principal (Mathlib specialization), absorption a+eps0=eps0, tail iso Iio o ≃o Ico a o for additively principal o, edge package (no cover below, cover above, absorption); caveat: all hold at omega too.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -593815,6 +595203,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "96ceed95-7d68-4432-899f-e6957871c468",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_norm_lift_covBy_double",
+            "short": "q2_norm_lift_covBy_double"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_norm_lift_covBy_double",
+            "short": "q2_norm_lift_covBy_double",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "96d0b94b-e2c0-4325-ab5f-eaeec5d17c8c",
           "new": {
             "file": "ZeroParadox/Information/Disjunctive.lean",
@@ -593879,6 +595305,43 @@
             ]
           },
           "reason": "v7 step 4 (rulings 92b, 94): the dial, Dial.lean landed 2026-11-25. P(change ever) jumps 0 -> 1 at p = 0; windows 1-(1-p)^n continuous, pointwise limit the switch, not uniform; the jump carried into L along slotRun; schedule dichotomy (divergent sum: a.s.; convergent sum, chances < 1: P(never) > 0) with the halving control; the fair coin's law minimal and maximal.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "96ea9a20-8e9f-44b1-8d29-f88a9ec6aa22",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Ninf_mem_nhds_infty",
+            "short": "Ninf_mem_nhds_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Ninf_mem_nhds_infty",
+            "short": "Ninf_mem_nhds_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -594074,6 +595537,43 @@
             ]
           },
           "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "976bc7c2-3be2-4484-8a27-9b15ce62683e",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.preservesMonomorphisms_distinctPairFunctor",
+            "short": "preservesMonomorphisms_distinctPairFunctor"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.preservesMonomorphisms_distinctPairFunctor",
+            "short": "preservesMonomorphisms_distinctPairFunctor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -601629,6 +603129,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a0386021-bb81-46ad-83ac-7842d009d317",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.snapNucleus_ne_joinMap",
+            "short": "snapNucleus_ne_joinMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.snapNucleus_ne_joinMap",
+            "short": "snapNucleus_ne_joinMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a03d187e-e8be-49e0-a8cc-ec2b56804a05",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -605370,6 +606907,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a5f91ab2-167f-4f67-b105-2d46813ad9b6",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.realInftyTail",
+            "short": "realInftyTail"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.realInftyTail",
+            "short": "realInftyTail",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a6058cb0-46b4-4e5f-842e-d4d3b74d5a58",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -606301,6 +607875,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/Disjunctive.lean: disjunctive (rich) sequences; all-false control; choice-free primitive recursive Champernowne-style witness; fair-coin tape disjunctive a.s. (infinite monkey, 2nd Borel-Cantelli); hypothesis-form presence of every Code's word. PRESENCE only, no execution.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a70bd43e-bfbe-42fd-b1be-1c8d2ca8c876",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.realInv",
+            "short": "realInv"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.realInv",
+            "short": "realInv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611979,6 +613590,45 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ada1e845-154e-4b9e-a75d-b0037e375095",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.add_eps0",
+            "short": "add_eps0"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.add_eps0",
+            "short": "add_eps0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "ceiling"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Epsilon0LeastFP.lean (2026-11-29, land-eps0edge): eps0 additively principal (Mathlib specialization), absorption a+eps0=eps0, tail iso Iio o ≃o Ico a o for additively principal o, edge package (no cover below, cover above, absorption); caveat: all hold at omega too.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -620467,6 +622117,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b76b44ff-1f7c-4144-82c5-8ade217e5171",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.delta_covers_nothing_above",
+            "short": "delta_covers_nothing_above"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.delta_covers_nothing_above",
+            "short": "delta_covers_nothing_above",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b76d1906-efdf-4128-a4ea-8c6b97efa9f3",
           "new": {
             "file": "ZeroParadox/Ordinal/SnapMetaLattice.lean",
@@ -623346,6 +625033,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/Disjunctive.lean: disjunctive (rich) sequences; all-false control; choice-free primitive recursive Champernowne-style witness; fair-coin tape disjunctive a.s. (infinite monkey, 2nd Borel-Cantelli); hypothesis-form presence of every Code's word. PRESENCE only, no execution.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bb29edf5-6977-4e26-b801-6f8140080517",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.joinMotion_faces",
+            "short": "joinMotion_faces"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.joinMotion_faces",
+            "short": "joinMotion_faces",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -640927,6 +642651,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d1363007-056d-46b9-919e-7b78ba86aa25",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eps0_no_cover_below",
+            "short": "eps0_no_cover_below"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eps0_no_cover_below",
+            "short": "eps0_no_cover_below",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "ceiling"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Epsilon0LeastFP.lean (2026-11-29, land-eps0edge): eps0 additively principal (Mathlib specialization), absorption a+eps0=eps0, tail iso Iio o ≃o Ico a o for additively principal o, edge package (no cover below, cover above, absorption); caveat: all hold at omega too.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d15854cf-250f-4fe5-92dc-6543dc4d849c",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -643103,6 +644866,43 @@
             ]
           },
           "reason": "Land four probes: UltrametricView (isosceles from a centre, doubling on Z_2, homogeneity), PadicBallWave (ball integrals of p-adic characters), DieBranches (branches of the tree_of_square word tree), PadicWavelet (character times ball indicator: mean zero, orthogonality, D^alpha eigenfunction) (2026-11-20).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d3872182-c397-4a09-a928-364523d66d6a",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.joinMap_eq_id_iff",
+            "short": "joinMap_eq_id_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.joinMap_eq_id_iff",
+            "short": "joinMap_eq_id_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654367,6 +656167,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e15d2eb0-4436-47b4-a215-16f72936dc06",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_preservesInverseImages_distinctPairFunctor",
+            "short": "not_preservesInverseImages_distinctPairFunctor"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_preservesInverseImages_distinctPairFunctor",
+            "short": "not_preservesInverseImages_distinctPairFunctor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e17dce16-5e7b-4888-a176-f365eb07e27b",
           "new": {
             "file": "ZeroParadox/Order/DieBranches.lean",
@@ -664695,6 +666532,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ed5fc813-cc4b-4758-9149-279bed515a42",
+          "new": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rInv_map_nhds_zero",
+            "short": "rInv_map_nhds_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/FullCopy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rInv_map_nhds_zero",
+            "short": "rInv_map_nhds_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Full copy at 0 landed in FullCopy.lean (ruling 52): balls about 0 of Q_2 are scaled copies of the unit ball; inversion carries them onto neighbourhoods of infinity of the 2-adic sphere; real-chart order copies",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ed6089f3-35da-40a8-9206-30e2d17aef47",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -667068,6 +668942,43 @@
           "verify": {
             "axioms": "[propext, Classical.choice, Quot.sound]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f0fd00ab-7b21-4edf-b765-d10b7b31fff6",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.joinMap_bot",
+            "short": "joinMap_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.joinMap_bot",
+            "short": "joinMap_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -671783,6 +673694,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f69c6437-275b-4d7f-ad76-352445f06be1",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rd_unique_cover",
+            "short": "rd_unique_cover"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rd_unique_cover",
+            "short": "rd_unique_cover",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f6b341eb-2efb-4b22-8f4f-9675aca2fa24",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -674942,6 +676890,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "fa826091-8c6e-4d88-b435-61fb12843a58",
+          "new": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.real_abs_lift_no_covBy",
+            "short": "real_abs_lift_no_covBy"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/CoverGap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.real_abs_lift_no_covBy",
+            "short": "real_abs_lift_no_covBy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cover-gap landed in Order/CoverGap.lean: covers in a lifted order are gaps in the value set; 2-adic norm and real absolute-value instances; R with one point adjoined above 0 (unique cover); mirror pair at 0",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "fa95d2ef-f93e-4392-ba3b-eb3701928225",
           "new": {
@@ -677704,6 +679689,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "fde2e872-ea30-4df8-8554-be29bbcc0568",
+          "new": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairMap_some_of_eq",
+            "short": "distinctPairMap_some_of_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.distinctPairMap_some_of_eq",
+            "short": "distinctPairMap_some_of_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "fdf4f7a5-864c-44ae-8d57-e684289d2eff",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -677769,6 +679791,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fe123ff6-1d04-457c-869c-57fce412ade4",
+          "new": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.range_joinMap",
+            "short": "range_joinMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/SnapMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.range_joinMap",
+            "short": "range_joinMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
           "verify": {
             "axioms": null,
             "sorry_free": null

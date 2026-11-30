@@ -20,6 +20,8 @@ import ZeroParadox.Settheory.QuineDichotomy
 import ZeroParadox.Information.Dial
 import ZeroParadox.Multihomed.TwoAdicBend
 import ZeroParadox.Order.PerspectiveReplication
+import ZeroParadox.Order.SnapMotion
+import ZeroParadox.Order.CoverGap
 
 /-!
 # Machine-checked characterization index of the snap ⊥ → ε₀ — what the snap IS and IS NOT
@@ -249,6 +251,10 @@ example : ¬ @IsAtom (Set.Ici (0 : ℕ)) _ Set.Ici.orderBot ⟨2, Nat.zero_le 2�
   have c12 : (1 : ℕ) ⋖ 2 := ⟨by decide, fun c h1 h2 => by omega⟩
   exact ⟨fun h => ((covBy_iff_atom_Ici h02).2 h).2 (c := 1) (by decide) (by decide),
     (covBy_iff_atom_Ici h12).1 c12⟩
+#check @ZeroParadox.zp_snap_as_motion                 -- Statement: in a `ZPSemilattice`, under `t_snap_given`'s binders, the map `x ↦ join x (S 1)` sends `S 0` to `S 1` (T-SNAP's join conjunct), its fixed points are the up-set `{x | le (S 1) x}` of `t_snap_accessible_proper_subset`, and ⊥ of `L` is not among them (`ZeroParadox/Order/SnapMotion.lean`)
+#check @ZeroParadox.joinMotion_faces                  -- Statement: under `Motion.ofFun (· ⊔ a)`, ⊥ of `α` leaves iff `a ≠ ⊥`, and `a` steps to itself only
+#check @ZeroParadox.joinMap_injective                 -- Statement: `a ↦ (fun x => x ⊔ a)` is one-to-one; no least element is assumed
+#check @ZeroParadox.snapNucleus_ne_joinMap            -- Statement: `snapNucleus` on `Ordinal` is not the join map `x ↦ x ⊔ ε₀`: under the join map `ε₀ + 1` would be fixed, and it is not a fixed point of `α ↦ ω ^ α`
 
 /-! ### § III. What the snap DOES — it narrows reachability, permanently -/
 #check @ZeroParadox.t_snap_accessible_proper_subset   -- Statement: in any `ZPSemilattice`, for `bot ≠ ε₀` (any such element), the up-set of ε₀ is a proper subset of the up-set of `bot`. Reading: `bot` is not in the smaller set
@@ -347,6 +353,9 @@ example : IsLeast {x : WithBot Ordinal | phaseUpAndOver.up.IsClosed x ∧ phaseE
     rw [← Set.mem_Ici, ← phase_floor_covBy_snap.Ioi_eq]; exact hw
 #check @ZeroParadox.UpAndOver.isEmpty_of_denselyOrdered -- Statement: no densely ordered carrier carries an `UpAndOver`; the corner's cover is refused. Reading: as § V refuses ℝ a first step
 example : IsEmpty (ZeroParadox.UpAndOver ℝ) := ZeroParadox.UpAndOver.isEmpty_of_denselyOrdered
+#check @ZeroParadox.lift_covBy_iff                    -- Statement: in the preorder lifted along `f` into a linear order, `a ⋖ b` iff `f a < f b` and no value `f c` lies strictly between them (`ZeroParadox/Order/CoverGap.lean`)
+#check @ZeroParadox.rd_unique_cover                   -- Statement: the only covering pair in `RD` (the subtype of `ℝ ×ₗ Bool` holding every `(r, false)` and the one point `(0, true)`) is `emb 0 ⋖ delta`
+#check @ZeroParadox.cover_at_zero_mirror              -- Statement: in the norm order on `ℚ_[2]`, 0 of `ℚ_[2]` has no first step; in `RD`, `emb 0` has one, and it is the only cover of `RD`
 #check @ZeroParadox.ordinalUpAndOver                  -- Statement: `Ordinal` carries it: `up` is `nfp (ω^·)` (`snapNucleus`), covers by `Order.succ`, the corner at ε₀ and `succ ε₀`
 #check @ZeroParadox.phase_floor_covBy_snap            -- Statement: floor-below order, `WithBot Ordinal`: its ⊥ (the boundary model's floor) is covered by the snap `↑0` (OVER)
 #check @ZeroParadox.phaseUp_snap                      -- Statement: floor-below order: `phaseUpAndOver.up` sends `↑0` to `↑ε₀` (UP)
