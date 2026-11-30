@@ -54,8 +54,9 @@ CATEGORY, dualizing μ↔ν, while inversion acts on the ELEMENT set, swapping 0
 
 Locators below are to J. Carlström, *Wheels — On Division by Zero*, Research Reports in Mathematics
 No. 11, Department of Mathematics, Stockholm University, 2001 (cited here as Carlström 2001:11). The
-later journal version, *Mathematical Structures in Computer Science* 14(1):143–184, 2004, paginates
-differently, and these locators do not apply to it.
+later journal version, *Mathematical Structures in Computer Science* 14(1):143–184, 2004,
+doi:10.1017/S0960129503004110 (record checked against Crossref 2026-11-30; the article text was not read),
+paginates differently, and these locators do not apply to it.
 
 The specific result is **Prop. 4.4** (Carlström 2001:11, PDF p. 27, printed p. 25):
 *"If any two of the elements 0, 1, /0 and 0/0 are equal in a wheel H, then H is trivial."*

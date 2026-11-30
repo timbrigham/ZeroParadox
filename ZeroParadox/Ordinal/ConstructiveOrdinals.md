@@ -86,9 +86,11 @@ against `Ordinal`:
   `veblenNote 0` (line 287), and `VNote.veblenNote` (line 121) returns its second argument itself when that argument
   passes the syntactic fixed-point test for the first argument (line 125), so an ε-number term is fixed by a convention of the same kind.
   What this carrier adds is a check of that convention through `repr` into Mathlib's `Ordinal`:
-  `VNote.veblen_repr_eq_of_test` (line 80) proves that the `repr` of a term passing the test is a fixed point of Mathlib's
-  `veblen (repr a)` (for the `a` the test is run against), `Gamma0Note.omegaPow_epsilonNote` (`Veblen/Epsilon.lean` line 75) is proved through `repr`, and
-  `Gamma0Note.epsilonNote_zero_repr` (line 44) states `repr (epsilonNote 0) = Ordinal.epsilon 0`. Its order is defined
+  `VNote.veblen_repr_eq_of_test` (line 80) proves, for normal-form `a` and `b₁` (premises `NF a`, `NF b₁`), that the
+  `repr` of a term `vadd b₁ b₂ 1 0` passing the test is a fixed point of Mathlib's `veblen (repr a)` (for the `a` the
+  test is run against). The failing direction, that a normal-form term failing the test is not a fixed point, is
+  `VNote.repr_lt_veblen_of_test` (line 89). `Gamma0Note.omegaPow_epsilonNote` (`Veblen/Epsilon.lean` line 75) is
+  proved through `repr`, and `Gamma0Note.epsilonNote_zero_repr` (line 44) states `repr (epsilonNote 0) = Ordinal.epsilon 0`. Its order is defined
   through `repr` (`Veblen/Gamma0Note.lean` line 201), so statements written with that order carry
   `Classical.choice`, as on `Ordinal`.
 
@@ -111,9 +113,15 @@ is carried by its own statement (`ZeroParadox/Ordinal/SnapNucleus.md` § Axiom f
 
 This is the snap *from below* (ε₀ is the unreachable fixed point). On `ONote` the matching
 *minimality* ("ε₀ is the LEAST fixed point") cannot be stated, because it quantifies over the limit,
-which no notation names (`tower_no_upper_bound`; across the crossing, `repr_lt_epsilon0`). Leastness is proved on `Ordinal` (`epsilon0_min_eq_max`, with choice); its
-derivation on a well-founded Lean carrier whose statements are choice-free is the derived reading of the open item
-under Result above, where the searched scope and its dates are stated. The other carriers
+which no notation names (`tower_no_upper_bound`; across the crossing, `repr_lt_epsilon0`). Leastness is proved on `Ordinal` (`epsilon0_min_eq_max`, with choice). Leastness alone, derived on a
+well-founded Lean carrier whose statements are choice-free, was not located as of 2026-11-30, searched as follows:
+`ZeroParadox/**/*.lean` for `least` / `IsLeast` / `_le_fixedPoint` beside ε₀, `ONote`, `NONote`, `E0Note` or
+`omegaPow` (the leastness hits are on `Ordinal`, on its subtypes such as `Set.Icc` and `EpsilonOrZero`, or on
+`WithBot Ordinal` / `WithTop Ordinal`, each ordered through `Ordinal`);
+the pinned Mathlib `SetTheory/` for leastness of `epsilon` (one hit, `Ordinal.epsilon_zero_le_of_omega0_opow_le`, on
+`Ordinal`, `[propext, Classical.choice, Quot.sound]`); LeanExplore (hits on `Ordinal` only); GitHub code search
+in Lean (no carrier hit) and Agda (Brouwer-tree hits, outside this Lean scope). The earlier dated searches are under
+Result above. The other carriers
 are in `ZeroParadox/Ordinal/SnapNucleus.md` § Axiom footprint.
 
 ## Prior art

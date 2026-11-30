@@ -21,7 +21,7 @@ R = 300
 
 ROLE_STYLE = {                        # role -> (colour, width, dash, label?)
     "bridge": ("#2f5fd0", 2.4, "",                    True),   # directional transform
-    "core":   ("#1a9988", 1.7, "",                    False),  # cross-domain identity (Rosetta)
+    "core":   ("#1a9988", 1.7, "",                    False),  # cross-domain relation (Rosetta)
     "no-go":  ("#d98a16", 1.7, 'stroke-dasharray="6 5"', False),  # obstruction
 }
 
@@ -106,7 +106,7 @@ def main():
     ly = H - 138
     items = [
         ("#2f5fd0", "",                      "bridge — a proved directional transform between two domains (role=bridge; label = decl)"),
-        ("#1a9988", "",                      "core — a cross-domain identity / Rosetta restatement of the keystone (role=core)"),
+        ("#1a9988", "",                      "core — a cross-domain relation (Rosetta): a central result spanning these domains (role=core)"),
         ("#d98a16", 'stroke-dasharray="6 5"',"no-go — an obstruction spanning two domains (role=no-go)"),
         ("#cdcdda", "",                      "spoke — each domain's bottom is that domain's floor (a bottom face of ⊥)"),
         ("#9a9ab0", 'stroke-dasharray="2 6"',"shape ring — the shared diagonal shape (MC-1); the one-object identity is retired as ill-typed, not an edge"),
