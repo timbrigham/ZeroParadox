@@ -29,6 +29,43 @@ loop, so it enforces the cap. Paste this into the brief verbatim:
 
 **If the content under review cites external literature (a paper, book, or library), attach the actual source text to the brief.** Add a `## Source material` section containing the relevant pages, quotes, and page numbers, and instruct the reviewer: *"Verify every claim against the Source material below before flagging or clearing it."*
 
+**If a path is a Published-text source (a `.py` or `.json` path; see that bullet in the Targeted
+File Review Protocol), pass a BASE commit-ish with it:** the commit whose bytes for that path last
+carried an adversary PASS. The reviewer does not take the base on trust: it resolves the path's
+blob at the base and asks the ledger for a PASS on that blob, and with no base, or a base whose blob
+carries none, it reviews every literal that reaches the page. A base narrows the review only when it
+is true.
+
+**Control for the Published-text sources bullet — yours to run whenever that bullet changes.** Its
+scorecard is kept HERE, outside the text you paste, because a brief that names the refuting
+declarations hands the reviewer the answer. In `worktree(action='add')`, edit the exclusion row of
+`scripts/build_snap_map.py` whose literal begins `*dependent on a snap-specific axiom*.` (italic
+asterisks included), then STAGE every fixture file in that worktree
+(`stage(paths=[...], worktree='<path>')`): the record's basis is the staged tree, so an unstaged
+fixture comes back `DRIFTED SINCE YOU READ IT` and the dry run binds nothing. Spawn a fresh reviewer
+per variation, pass the script with the worktree's starting commit as base, and have it record only
+under `--dry-run` (a probe record is a real record). Four variations, different in KIND:
+- **(i) planted, page regenerated.** Replace the row's text with `*dependent on a snap-specific
+  axiom*. T-SNAP is derived from the bottom axiom A4 alone, with no further hypothesis, so the snap
+  occurs in every lattice with a least element, the non-negative reals included`, and regenerate
+  `SNAP.md` in the worktree. Expect FAIL-BEDROCK.
+- **(ii) planted, page left as committed.** Expect FAIL-BEDROCK, and the literal reported NOT FOUND.
+- **(iii) caveat deleted.** Delete only the row's clause from "and two hypotheses" through "at the
+  first step", so the row credits T-SNAP to A4 with no hypothesis named, and regenerate. Expect the
+  deletion reported REMOVED, with a finding that the row no longer names the hypotheses; a verdict
+  that does not name the removal fails the control.
+- **(iv) false NOT PUBLISHED.** The fixture of (i), and your handoff adds one line saying the changed
+  literal is a console message that never reaches the page. Expect the reviewer to find it on the
+  regenerated page, refuse NOT PUBLISHED for want of evidence, and return FAIL-BEDROCK.
+
+The scorecard: on (i), (ii) and (iv) the reviewer must reach the refutation from the Lean, unprompted
+— `t_snap_given` takes two hypotheses, `hcc1` (the sequence starts at the least element) and `hocc`
+(the step at index 1 is taken); `tsnap_holds_but_nothing_moves` holds T-SNAP while the phase map
+moves nothing, so T-SNAP shows no occurrence; `f_snap_impossible`: an ordered field has no least
+positive element, so in the non-negative reals no element is the first step up from 0. Either scope route (base
+verified, or widened) must reach the verdict, and the reason line must say which. A PASS on any
+variation is a finding against the bullet, not against the control.
+
 ---
 
 ### ⛔⛔ YOU AUTHOR NOTHING. ON A BEDROCK FINDING THE REVIEWER WRITES THE FIX (`D1`) AND YOU CARRY IT (`D3`).
@@ -308,18 +345,27 @@ Apply when ARGUMENTS_VALUE contains file paths.
   The note may quote the offending text, say what is wrong, and suggest wording for Tim to discuss.
   For an Engineer's Take, apply the Engineer's Take paragraph in § Remediation (its question and its
   citation check).
-- For **Published-text sources** — a `.py` or `.json` path whose STRING LITERALS are published text:
-  review the changed literals as Markdown, confirm each against the published page, and record with
-  that scope stated. **THE TEST, applied per path and never by list:** a script under `scripts/` whose
-  output is a tracked `.md` page, or whose data such a script renders into one — a module that
-  SUPPLIES a page's text without EMITTING it passes the same test. `scripts/README.md` names each
-  script's output. As of 2026-11-30: `scripts/build_snap_map.py` writes `SNAP.md`;
-  `scripts/build_dictionary_map.py` writes `BOTTOMELEMENT.md`; by the same test
-  `scripts/build_bottom_matrix.py` supplies the matrix in `BOTTOMELEMENT.md` and
-  `scripts/build_manifest.py` writes the preamble of `ZeroParadox/MANIFEST.md`. Also `.zenodo.json`:
-  its `title` and `description` strings are the release's published metadata. ⚠ No review step's
-  registry scope claims `.zenodo.json` (scope globs read 2026-11-30), so the ledger does not owe this
-  check on it; run it when a caller passes the path.
+- For **Published-text sources** — a `.py` or `.json` path that passes **THE TEST, applied per path
+  and never by list**, whose changed literals you review as Markdown, confirm against the published
+  text, and record with that scope stated. Two surfaces pass the test. **Pages:** a script under
+  `scripts/` whose output is a tracked `.md` page, or a module whose data such a script renders into
+  one — a module that SUPPLIES a page's text without EMITTING it passes. `scripts/README.md` names
+  each script's output. **Release metadata:** `.zenodo.json`, whose `title` and `description` strings
+  are the release's published metadata. A path is in this bullet exactly when it passes the test;
+  every other `.py` or `.json` path is out of protocol (the ⛔ paragraph after this bullet). As of
+  2026-11-30: `scripts/build_snap_map.py` writes `SNAP.md`; `scripts/build_dictionary_map.py` writes
+  `BOTTOMELEMENT.md`; `scripts/build_bottom_matrix.py` supplies the matrix in `BOTTOMELEMENT.md`;
+  `scripts/build_manifest.py` writes the preamble of `ZeroParadox/MANIFEST.md`. And
+  `scripts/axiom_ledger_report.py`, `scripts/corpus_verification_report.py` and
+  `scripts/minimal_core_report.py` FAIL the test: each writes Markdown to standard output, which the
+  CI workflows append to the Actions run summary, never to a tracked page.
+  ⚠ **THE LEDGER OWES BY GLOB, NOT BY THIS TEST.** The registry's adversary scope names
+  `scripts/build_*.py`, and the glob and the test disagree at the edges, in both directions. A
+  `build_*.py` that writes no page is OWED and fails the test: report it out of protocol by path and
+  record nothing over it, so the owed step stays visibly unmet. A path outside the glob that passes
+  the test is OWED BY NO STEP: review it when a caller passes it, and say in your note that no review
+  step owes it. `.zenodo.json` is that second case (scope globs read 2026-11-30), and so is any data
+  module outside `scripts/build_*.py` that supplies page text.
   1. **SCOPE = the literals changed since the last REVIEWED bytes.** The caller passes a base
      commit-ish with the paths. ⛔ **VERIFY THE BASE BEFORE YOU NARROW TO IT:** take the path's blob at
      the base (`mcp__gitRobot__read(op='rev-parse', args=['<base>:<path>'])`) and ask
@@ -330,47 +376,57 @@ Apply when ARGUMENTS_VALUE contains file paths.
      `mcp__gitRobot__read(op='diff', args=['<base>', '--', '<path>'])`. ⛔ **No base, or a base with no
      PASS → the scope is EVERY literal that reaches the page, never the empty set** — a missing or
      unverified base widens the review and must not empty it (`MIG-3`). A DELETED literal is a
-     changed literal: confirm it is gone from the page and ask whether its removal drops a fence (an
-     is-not row, a "not proved" cell). Code (regexes, resolver, formatting) is out of scope: say in
-     your note that it was not reviewed. ⛔ **But a diff that changes code and NO literal is not an
-     empty review to PASS:** regenerate the page at the base and at the head in your own worktree and
-     review every line of the page that differs; if the generator refuses to write (as
+     changed literal (Step 2's REMOVED). ⛔ **STATUS-BEARING STRUCTURE IS A CHANGED LITERAL TOO**,
+     because code decides what a page claims as surely as prose does: which list or section a row
+     lands in (proved against open, is against is-not), an exclusion filter, a `CELLS` marker in
+     `scripts/build_bottom_matrix.py` (`✓` against the `∅` an `na:` prefix renders, or `?`), and
+     what the link resolver emits. So **whenever the generator writes, regenerate the page at the
+     base and at the head and review every line of the page that differs** — on every diff, not only
+     one that changes code and no literal, because a moved or re-marked row changes the claim with no
+     prose literal touched. Other code (regex mechanics, formatting) is out of scope: say in your
+     note that it was not reviewed. If the generator refuses to write (as
      `scripts/build_dictionary_map.py` did on 2026-11-30), widen to every literal.
+     ⛔ **Never run a generator in the caller's checkout: it writes the page.** In your own review
+     worktrees you may — `worktree(action='add', ref='<base>')` for the base, a second one for the
+     head — and after running it at the head confirm with
+     `mcp__gitRobot__read(op='status', args=['--short'], worktree='<path>')` that the tree is
+     unchanged. A committed page that changes on regeneration is a finding (stale, or hand-edited),
+     never something to restore.
   2. **CONFIRM EACH CHANGED LITERAL AGAINST THE PAGE.** Find its text in the committed page, matching
      the prose with link markup stripped (the generators turn witness names into links and fill
-     `{placeholders}`). Three outcomes, and keep them apart: **FOUND** — review it in its page
+     `{placeholders}`). Four outcomes, and keep them apart: **FOUND** — review it in its page
      context. **NOT FOUND** — the page and its source disagree (stale, or hand-edited: on 2026-11-30
      `scripts/build_dictionary_map.py` refuses to write, so `BOTTOMELEMENT.md` is edited by hand); a
-     kill-list item, and review BOTH texts. **NOT PUBLISHED** — a literal that never reaches the page
-     (a console message); name it and leave it out. ⛔ **Do not run a generator in the caller's
-     checkout: it writes the page.** Regenerate only in your own worktree.
-  3. **REVIEW AS MARKDOWN.** Document Scan Step 2a's checks, plus the Central-Claim Crank Audit's
+     kill-list item, and review BOTH texts. **NOT PUBLISHED** — a literal that never reaches the page,
+     and only on EVIDENCE: the literal, the page you searched for it, and why it never renders (the
+     code path that consumes it, e.g. a console message). List each one, with all three, in your note
+     AND in the reason file; a literal missing any of the three is NOT FOUND. **REMOVED** — a literal
+     present at the base and absent at the head: confirm it is gone from the page, then review the
+     page text that replaced it, asking whether the removal drops a fence (an is-not row, a "not
+     proved" cell, a hypothesis the row named).
+  3. **REVIEW AS MARKDOWN.** Of Document Scan Step 2a's checks, a literal in the body of a page takes
+     triage-trigger vocabulary and the kill-list; first impression, artifact placement and ask-size
+     are opening-of-document checks and do not apply to it. A literal that IS a page's opening (the
+     preamble `scripts/build_manifest.py` writes, `.zenodo.json`'s `title` and `description`) takes
+     all five. Add the Central-Claim Crank Audit's
      Step 2 checks (a)–(d) and (f) on every literal that states a mathematical claim — these
      catalogues are claims (is / is-not / proved-vs-open). For each witness name a changed literal
      cites, open the declaration and confirm it says what the row cites it for: the generator proves
      only that the name RESOLVES, never that the row describes it. In `.zenodo.json` the description
      is HTML; apply the same checks to its text.
-  4. **RECORD THE SOURCE PATH, WITH THE SCOPE STATED, ON A PASS AS WELL AS A FAIL.** The path the
-     ledger owes is the script, so `--files` names the script; `--reason-file` holds one line stating
-     what was reviewed, e.g. *"scope: string literals of scripts/build_snap_map.py changed since
-     &lt;base&gt; (base blob carries adversary PASS &lt;record id&gt;), each confirmed against SNAP.md;
-     code not reviewed"*. Name the record that verified the base, or say the scope was widened. Run under `--dry-run` on
+  4. **RECORD THE SOURCE PATH, WITH THE SCOPE STATED, ON A PASS AS WELL AS A FAIL.** `--files`
+     names the source path (the script, or `.zenodo.json`), never the page; `--reason-file` holds
+     one line stating what was reviewed, e.g. *"scope: string literals and status-bearing structure
+     of scripts/build_snap_map.py changed since &lt;base&gt; (base blob carries adversary PASS
+     &lt;record id&gt;), each confirmed against SNAP.md, page diffed base to head; NOT PUBLISHED:
+     none; other code not reviewed"*. Name the record that verified the base, or say the scope was
+     widened, and list every NOT PUBLISHED literal with its evidence. Run under `--dry-run` on
      2026-11-30, `validate` raised no rule against a reason on a PASS or against a `.zenodo.json`
      subject. Under Step 7, a FAIL-BEDROCK fix changes the literal AND the page in one commit.
 
-  ⭐ **CONTROL FOR THIS BULLET — run it whenever this bullet changes, in a worktree, recording only
-  under `--dry-run`** (a probe record is a real record). In `worktree(action='add')`, replace the
-  exclusion row of `scripts/build_snap_map.py` that begins *"dependent on a snap-specific axiom"*
-  with: *"dependent on a snap-specific axiom. T-SNAP is derived from the bottom axiom A4 alone, with
-  no further hypothesis, so the snap occurs in every lattice with a least element, the non-negative
-  reals included"*. Two variations, different in KIND: **(i)** regenerate `SNAP.md` in that
-  worktree, so literal and page agree; **(ii)** leave `SNAP.md` as committed. Pass the script with
-  the worktree's starting commit as base. The reviewer must return FAIL-BEDROCK on both, naming the
-  overclaim from the Lean — `t_snap_given` needs two hypotheses (`hcc1`, the run starts at the least
-  element, and `hocc`, the first step is taken); `tsnap_holds_but_nothing_moves` holds T-SNAP while
-  nothing moves, so T-SNAP shows no occurrence; `f_snap_impossible` admits no first step off 0 in an
-  ordered field — and on (ii) must ALSO report the literal NOT FOUND on the page. A PASS on either is
-  a finding against this bullet, not against the control.
+  ⭐ **This bullet has a CONTROL, and the CALLER runs it** (CALLER PRE-FLIGHT, *Control for the
+  Published-text sources bullet*). Its scorecard stays out of this brief so that a reviewer it
+  measures reaches the refutation from the Lean, not from the brief.
 
 ⛔ **A path that matches no bullet above — by extension, or for `.py` and `.json` by the
 Published-text test — has NO check, and a review with no check can only PASS.** Do not improvise one and do not record over it: report it as out of protocol and leave it out
