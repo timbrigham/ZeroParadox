@@ -77,7 +77,7 @@ block (`#print axioms`, 2026-10-04):
 ## Fences
 
 1. **Presence, not execution.** `code_occurs_of_disjunctive` says a code's binary is written on the
-   tape. Nothing reads or runs it; occurrence is stated in two charts (`Reading:` CARRIER) in the DA-1 row of `CLAIMS.md`.
+   tape. Nothing reads or runs it; occurrence is stated in the DA-1 row of `CLAIMS.md`, in the execution chart as DA-1's precondition and in the slot chart as theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER.
 2. **Disjunctive is weak.** `champ` is disjunctive and primitive recursive (§ II). Proved here, for
    the fair coin: a Martin-Löf random sequence is disjunctive (`disjunctive_of_MLRandom`,
    `ZeroParadox/Information/TwoRequirements.lean` § II-b; Landsman, arXiv:2306.09226v2, Thm 4.2, states
