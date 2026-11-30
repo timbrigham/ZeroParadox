@@ -708,7 +708,7 @@ RULE     ask: is this the CENTRAL claim of its section, or infrastructure for so
          occupancy is settled chart by chart; MC-1 is "the bottom family" and gets NO
          new readable name, because its object already has one — the diagonal fixed point.
          Keep every formal handle; never rename or remove an identifier. AX-1 is retired:
-         its SHAPE is Theorem T-SNAP (never an axiom); its OCCURRENCE is a separate commitment.
+         its SHAPE is Theorem T-SNAP (never an axiom); its OCCURRENCE: the `CLAIMS.md` DA-1 row.
 COST     the prefixes go stale as status changes and the label then misdescribes what is
          proved: CC-2's "Conditional Claim" outlived its own upgrade, and MC-1's numerical
          identity is RETIRED as ill-typed — `x = y` across distinct categories was never a
@@ -740,10 +740,9 @@ RULE     dependency order: **ZP-A** (lattice) → **ZP-B** (p-adic) → **ZP-C**
          (`ZeroParadox/Order/Lattice.lean`), which the two-state carriers `MachinePhase` and
          `OntologicalStates` do not satisfy. **AX-B1 is a PRECONDITION, a chart choice, never
          "the one substantive commitment"** (rulings 100, 119): which chart steps off its least
-         element is the theorem `stepOff_mass` (`ZeroParadox/Information/Dial.lean`), both charts
-         `two_charts_snap`. Never call it "directly verifiable": the `decide` proof only checks
-         the two states are distinct GIVEN the two-element type. AX-1 is retired: its shape is
-         Theorem T-SNAP, its occurrence the occurrence commitment.
+         element at a nonzero dial is `stepOff_mass` (`ZeroParadox/Information/Dial.lean`), both charts
+         `two_charts_snap`. Never call it "directly verifiable": `decide` only checks the two states
+         distinct GIVEN the two-element type. AX-1 is retired: shape T-SNAP; occurrence: `CLAIMS.md` DA-1 row.
 COST     the ZP-C forcing lemmas force only the >=2-outcome lower bound; what they leave is the chart
          choice and MP-1's minimality (exactly two outcomes) — the discrete chart steps at any nonzero
          dial, the reals never do (`f_snap_impossible`). The archived v6.0 PDFs keep the old wording.
