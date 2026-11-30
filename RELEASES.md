@@ -520,3 +520,17 @@ This entry was written to this file but never tagged; no v5.0 release or Zenodo 
 **Note on the v4.35.0 GitHub release:** An automated workflow published a GitHub release named "v4.35.0" on 2026-11-08, when the Lean toolchain was updated, and that release created Zenodo version 10.5281/zenodo.24054445. It is a snapshot of the repository at the toolchain update, not a curated release, and it has no entry in this file. The workflow now creates a tag only.
 
 **Next threshold:** v6.1 removes the layer PDFs; findings inside them close with them, and the errata pass covers the open minor findings in everything else. v7.0 if a further formal layer is added or a theorem status changes.
+
+---
+
+## v7.0 - unreleased (in preparation)
+
+**Why this release:** The project's results live in the Lean, and v7.0 makes the repository say so: the layer documents are no longer published as PDFs, and the front door points at the Lean and at the pages beside it.
+
+**What changed:**
+- **The layer PDFs left the repository.** The layer documents ZP-A through ZP-R with their addenda, the illustrated companions, the Foreword, ZP Tools and Methods and the Choice-Free Core Addendum were published as PDFs through v6.0. They are archived in the [v6.0 release](https://github.com/timbrigham/ZeroParadox/releases/tag/v6.0) ([DOI 10.5281/zenodo.24521118](https://doi.org/10.5281/zenodo.24521118)), which stays citable, and in the git history. Their build scripts, shared rendering layer and fonts left with them, and so did `register.md`, the version registry of those documents.
+- **Where the results live now:** the Lean under `ZeroParadox/`, indexed by `ZeroParadox/MANIFEST.md` and by the characterization indexes (`BottomCannotBe.lean`, `SnapCannotBe.lean`, `Epsilon0CannotBe.lean`, `ChoiceCannotBe.lean`, `ComputationCannotBe.lean`, `DieCannotBe.lean`); the `.md` page beside a Lean file; `CLAIMS.md` for each claim's status; and `MINIMAL_CORE.md`, `BOTTOMELEMENT.md` and `SNAP.md`. README's layer table maps each layer handle (ZP-A, ZP-B, ...) to the Lean that carries it.
+- **Open minor findings inside the layer PDFs** close with those documents and are not corrected in them; the errata pass covers the open minor findings everywhere else.
+- **Still to come before the tag:** the licence switch announced in the v6.0 release text (the repository's own code and documents under the Apache License 2.0 alone; third-party material keeps its own licence).
+
+**Next threshold:** to be set when v7.0 is cut.
