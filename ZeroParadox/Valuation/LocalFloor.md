@@ -50,8 +50,10 @@ below, through `Turing.ListBlank.nth_mk` and a case split on `n < v.length`).
   lists), turns `ListBlank.mk (v ++ [1]) = ListBlank.mk v` into a `BlankRel`, whose two cases are refuted
   by a hand case analysis (list length; `[1] = List.replicate n default`). `Turing.ListBlank.ext` (equal
   `nth` functions give equal classes), used in contrapositive form, carries the two classes'
-  distinctness to their `nth` functions. The route takes `Quotient.exact`, `BlankRel` and
-  `ListBlank.ext` from Mathlib; the case analysis is the probe's own.
+  distinctness to their `nth` functions. The route takes `Quotient.exact` (and, for `zero_branch_same`,
+  `Quotient.sound`) from Lean core (`Init.Core`), and `Turing.BlankRel`, `Turing.ListBlank.ext` and
+  `Turing.ListBlank.nth_mk` from Mathlib (`Mathlib.Computability.TuringMachine.Tape`), each module read
+  2026-11-30 from the environment's module index; the case analysis is the probe's own.
 
 `#print axioms` is `[propext, Classical.choice, Quot.sound]` on both routes for both theorems, so the
 `CovBy` purity caveat does not apply. The hand proofs are kept — adopting the quotient route would

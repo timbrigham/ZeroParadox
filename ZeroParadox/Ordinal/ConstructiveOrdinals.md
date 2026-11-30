@@ -88,8 +88,9 @@ against `Ordinal`:
   What this carrier adds is a check of that convention through `repr` into Mathlib's `Ordinal`:
   `VNote.veblen_repr_eq_of_test` (line 80) proves, for normal-form `a` and `b₁` (premises `NF a`, `NF b₁`), that the
   `repr` of a term `vadd b₁ b₂ 1 0` passing the test is a fixed point of Mathlib's `veblen (repr a)` (for the `a` the
-  test is run against). The failing direction, that a normal-form term failing the test is not a fixed point, is
-  `VNote.repr_lt_veblen_of_test` (line 89). `Gamma0Note.omegaPow_epsilonNote` (`Veblen/Epsilon.lean` line 75) is
+  test is run against). The failing direction is `VNote.repr_lt_veblen_of_test` (line 89): from premises
+  `NF a`, `NF (vadd b₁ b₂ n c)` and the negated test `¬ (n = 1 ∧ c = 0 ∧ cmp a b₁ = Ordering.lt)`, it concludes the
+  strict `repr (vadd b₁ b₂ n c) < veblen (repr a) (repr (vadd b₁ b₂ n c))`. `Gamma0Note.omegaPow_epsilonNote` (`Veblen/Epsilon.lean` line 75) is
   proved through `repr`, and `Gamma0Note.epsilonNote_zero_repr` (line 44) states `repr (epsilonNote 0) = Ordinal.epsilon 0`. Its order is defined
   through `repr` (`Veblen/Gamma0Note.lean` line 201), so statements written with that order carry
   `Classical.choice`, as on `Ordinal`.
@@ -113,15 +114,35 @@ is carried by its own statement (`ZeroParadox/Ordinal/SnapNucleus.md` § Axiom f
 
 This is the snap *from below* (ε₀ is the unreachable fixed point). On `ONote` the matching
 *minimality* ("ε₀ is the LEAST fixed point") cannot be stated, because it quantifies over the limit,
-which no notation names (`tower_no_upper_bound`; across the crossing, `repr_lt_epsilon0`). Leastness is proved on `Ordinal` (`epsilon0_min_eq_max`, with choice). Leastness alone, derived on a
-well-founded Lean carrier whose statements are choice-free, was not located as of 2026-11-30, searched as follows:
-`ZeroParadox/**/*.lean` for `least` / `IsLeast` / `_le_fixedPoint` beside ε₀, `ONote`, `NONote`, `E0Note` or
-`omegaPow` (the leastness hits are on `Ordinal`, on its subtypes such as `Set.Icc` and `EpsilonOrZero`, or on
-`WithBot Ordinal` / `WithTop Ordinal`, each ordered through `Ordinal`);
-the pinned Mathlib `SetTheory/` for leastness of `epsilon` (one hit, `Ordinal.epsilon_zero_le_of_omega0_opow_le`, on
-`Ordinal`, `[propext, Classical.choice, Quot.sound]`); LeanExplore (hits on `Ordinal` only); GitHub code search
-in Lean (no carrier hit) and Agda (Brouwer-tree hits, outside this Lean scope). The earlier dated searches are under
-Result above. The other carriers
+which no notation names (`tower_no_upper_bound`; across the crossing, `repr_lt_epsilon0`). Leastness is proved on `Ordinal` (`epsilon0_min_eq_max`, with choice); its
+derivation on a well-founded Lean carrier whose statements are choice-free is part of the derived reading of the open
+item under Result above, where the searched scope and its dates are stated.
+
+A search for leastness alone, on such a carrier, located no lemma stating that the fixed point of ω^· at ε₀ is
+least, as of 2026-11-30, searched as follows: `ZeroParadox/**/*.lean` for `IsLeast` / `IsLeastFixedPointFrom` /
+`_le_fixedPoint` / `PinnedLimit` (every hit that carries ε₀ is on `Ordinal`, on its subtypes such as `Set.Icc` and
+`EpsilonOrZero`, or on `WithBot Ordinal` / `WithTop Ordinal`, each ordered through `Ordinal`; the schema
+`IsLeastFixedPointFrom` is also instantiated on `ZPSemilattice` and on `Cardinal` in
+`ZeroParadox/Order/LeastFixedPoint.lean`, and stated for any directed-complete partial order in
+`ZeroParadox/Order/PataraiaChoiceFree.lean`, none of them at ε₀); the pinned Mathlib `SetTheory/` for leastness of
+`epsilon` (one hit, `Ordinal.epsilon_zero_le_of_omega0_opow_le`, on `Ordinal`, `[propext, Classical.choice,
+Quot.sound]`); LeanExplore (hits on `Ordinal` only); GitHub code search in Lean (no carrier hit) and Agda
+(Brouwer-tree hits, outside this Lean scope); and MaxWellApexLab/OrdinalAnalysis at commit `87baec70`, its 386
+`.lean` files read from the commit's archive and grepped for `IsLeast` and "least fixed point". GitHub code search is
+no evidence about that repository: `repo:MaxWellApexLab/OrdinalAnalysis epsilonNote` returned no hit (total count 0,
+results marked incomplete) although `epsilonNote` is defined at that commit in `Veblen/Epsilon.lean`, which was read
+whole there and holds no leastness lemma.
+
+The closest located candidate is `ThetaNote.theta_isLeast` (`Theta/Hull.lean` line 295, Freund's Proposition 3.9):
+for every notation `a`, `theta a` is the least element of the set of `c` such that `a` lies in the hull `Cset a c`
+and every element of that hull below `Omega` is below `c`. Its carrier `ThetaNote` is well-founded
+(`ThetaNote.wellFoundedLT`), with its order computed syntactically (`ThetaTerm.ltb`, `Theta/Basic.lean` line 188),
+not through `Ordinal`. Its set is a hull-closure condition, not the fixed points of `omegaPow`, and three things are
+unchecked here: whether leastness of `theta zero` among those fixed points (the principal terms, by
+`ThetaNote.omegaPow_eq_self_iff`) follows from it; whether `theta zero` denotes ε₀ (no statement relating `ThetaNote`
+to `Ordinal`'s ε₀ was located in `Theta/`); and its footprint, which was not run here. The repository's own
+axiom record, `AxiomCheck.lean` in its scripts folder, records `[propext, Classical.choice, Quot.sound]` for `theta_isLeast` and for
+`ThetaNote.linearOrder`; that is a record of proofs and definitions, not a statement control. The other carriers
 are in `ZeroParadox/Ordinal/SnapNucleus.md` § Axiom footprint.
 
 ## Prior art
