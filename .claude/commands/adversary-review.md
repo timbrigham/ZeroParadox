@@ -139,7 +139,7 @@ Working directory: use the current project root.
 ⚠ Where one is already present it stays CHECKABLE only **WHERE A CHECKER ACTUALLY RUNS OVER THE CITING FILE** — here `check_briefs.py`'s `paths` leg resolves it and `check_claude_md` blocks on the same shape. An offset inside prose is checkable by nothing, anywhere.
 
 ⛔⛔ **AND THAT PRECONDITION IS NOT DECORATION — IT FAILS AT A REPOSITORY BOUNDARY.** Measured 2026-09-07 by `mcpdev`: three `file:line` citations pointing INTO this tree, from a repo with no checker over them, and **two were wrong — one of which was never right**, a fabricated line number that happened to land on real-looking code. **"Checkable in principle" and "checked in fact" come apart exactly at the fence**, and a citation nothing gates is a frozen position wearing a colon. Cite across a boundary by CONTENT — the string, the identifier, the section — because the checker that would catch the drift does not run there.
-- If ARGUMENTS_VALUE looks like one or more file paths (tokens ending in `.md`, `.txt`, `.rst`, `.html`, `.py`, `.json`, or `.lean`, separated by spaces, commas, or newlines), use **Targeted File Review**: read only those files. `.py` and `.json` select this mode so that a path list never falls through to prose review, but Step 2 has no check for them: each such path is reported out of protocol (Step 2's ⛔ paragraph) and left out of `--files`. ⚠ The separator set is deliberately wide: `tools/verify/ship.py` emits `SHIP_SCOPE` COMMA-joined and callers pass newlines, and a path list that fails to match here does not refuse — it falls through to the permissive prose branch, which is the `MIG-3` shape this brief documents.
+- If ARGUMENTS_VALUE looks like one or more file paths (tokens ending in `.md`, `.txt`, `.rst`, `.html`, `.py`, `.json`, or `.lean`, separated by spaces, commas, or newlines), use **Targeted File Review**: read only those files. `.py` and `.json` select this mode so that a path list never falls through to prose review. Step 2 checks a `.py` or `.json` path only where its strings are published text (its **Published-text sources** bullet); every other such path is reported out of protocol (Step 2's ⛔ paragraph) and left out of `--files`. ⚠ The separator set is deliberately wide: `tools/verify/ship.py` emits `SHIP_SCOPE` COMMA-joined and callers pass newlines, and a path list that fails to match here does not refuse — it falls through to the permissive prose branch, which is the `MIG-3` shape this brief documents.
 - Otherwise (multi-line prose or a single block of text), use **Single-Draft Review** on that text only.
 
 ---
@@ -308,9 +308,60 @@ Apply when ARGUMENTS_VALUE contains file paths.
   The note may quote the offending text, say what is wrong, and suggest wording for Tim to discuss.
   For an Engineer's Take, apply the Engineer's Take paragraph in § Remediation (its question and its
   citation check).
+- For **Published-text sources** — a `.py` or `.json` path whose STRING LITERALS are published text:
+  review the changed literals as Markdown, confirm each against the published page, and record with
+  that scope stated. **THE TEST, applied per path and never by list:** a script under `scripts/` whose
+  output is a tracked `.md` page, or whose data such a script renders into one — a module that
+  SUPPLIES a page's text without EMITTING it passes the same test. `scripts/README.md` names each
+  script's output. As of 2026-11-30: `scripts/build_snap_map.py` writes `SNAP.md`;
+  `scripts/build_dictionary_map.py` writes `BOTTOMELEMENT.md`; by the same test
+  `scripts/build_bottom_matrix.py` supplies the matrix in `BOTTOMELEMENT.md` and
+  `scripts/build_manifest.py` writes the preamble of `ZeroParadox/MANIFEST.md`. Also `.zenodo.json`:
+  its `title` and `description` strings are the release's published metadata. ⚠ No review step's
+  registry scope claims `.zenodo.json` (scope globs read 2026-11-30), so the ledger does not owe this
+  check on it; run it when a caller passes the path.
+  1. **SCOPE = the CHANGED literals.** The caller passes a base commit-ish with the paths; read the
+     change with `mcp__gitRobot__read(op='diff', args=['<base>', '--', '<path>'])`. ⛔ **With no base,
+     the scope is EVERY literal that reaches the page, never the empty set** — a missing base widens
+     the review and must not empty it (`MIG-3`). Code (regexes, resolver, formatting) is out of scope:
+     say in your note that it was not reviewed.
+  2. **CONFIRM EACH CHANGED LITERAL AGAINST THE PAGE.** Find its text in the committed page, matching
+     the prose with link markup stripped (the generators turn witness names into links and fill
+     `{placeholders}`). Three outcomes, and keep them apart: **FOUND** — review it in its page
+     context. **NOT FOUND** — the page and its source disagree (stale, or hand-edited: on 2026-11-30
+     `scripts/build_dictionary_map.py` refuses to write, so `BOTTOMELEMENT.md` is edited by hand); a
+     kill-list item, and review BOTH texts. **NOT PUBLISHED** — a literal that never reaches the page
+     (a console message); name it and leave it out. ⛔ **Do not run a generator in the caller's
+     checkout: it writes the page.** Regenerate only in your own worktree.
+  3. **REVIEW AS MARKDOWN.** Document Scan Step 2a's checks, plus the Central-Claim Crank Audit's
+     Step 2 checks (a)–(d) and (f) on every literal that states a mathematical claim — these
+     catalogues are claims (is / is-not / proved-vs-open). For each witness name a changed literal
+     cites, open the declaration and confirm it says what the row cites it for: the generator proves
+     only that the name RESOLVES, never that the row describes it. In `.zenodo.json` the description
+     is HTML; apply the same checks to its text.
+  4. **RECORD THE SOURCE PATH, WITH THE SCOPE STATED, ON A PASS AS WELL AS A FAIL.** The path the
+     ledger owes is the script, so `--files` names the script; `--reason-file` holds one line stating
+     what was reviewed, e.g. *"scope: string literals of scripts/build_snap_map.py changed since
+     &lt;base&gt;, each confirmed against SNAP.md; code not reviewed"*. Run under `--dry-run` on
+     2026-11-30, `validate` raised no rule against a reason on a PASS or against a `.zenodo.json`
+     subject. Under Step 7, a FAIL-BEDROCK fix changes the literal AND the page in one commit.
 
-⛔ **A path whose extension matches no bullet above has NO check, and a review with no check can only
-PASS.** Do not improvise one and do not record over it: report it as out of protocol and leave it out
+  ⭐ **CONTROL FOR THIS BULLET — run it whenever this bullet changes, in a worktree, recording only
+  under `--dry-run`** (a probe record is a real record). In `worktree(action='add')`, replace the
+  exclusion row of `scripts/build_snap_map.py` that begins *"dependent on a snap-specific axiom"*
+  with: *"dependent on a snap-specific axiom. T-SNAP is derived from the bottom axiom A4 alone, with
+  no further hypothesis, so the snap occurs in every lattice with a least element, the non-negative
+  reals included"*. Two variations, different in KIND: **(i)** regenerate `SNAP.md` in that
+  worktree, so literal and page agree; **(ii)** leave `SNAP.md` as committed. Pass the script with
+  the worktree's starting commit as base. The reviewer must return FAIL-BEDROCK on both, naming the
+  overclaim from the Lean — `t_snap_given` needs two hypotheses (`hcc1`, the run starts at the least
+  element, and `hocc`, the first step is taken); `tsnap_holds_but_nothing_moves` holds T-SNAP while
+  nothing moves, so T-SNAP shows no occurrence; `f_snap_impossible` admits no first step off 0 in an
+  ordered field — and on (ii) must ALSO report the literal NOT FOUND on the page. A PASS on either is
+  a finding against this bullet, not against the control.
+
+⛔ **A path that matches no bullet above — by extension, or for `.py` and `.json` by the
+Published-text test — has NO check, and a review with no check can only PASS.** Do not improvise one and do not record over it: report it as out of protocol and leave it out
 of `--files`.
 
 Produce a `### [filename]` section for each.
