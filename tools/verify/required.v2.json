@@ -596,6 +596,7 @@
         "*.pdf",
         "*.PDF"
       ],
+      "when": "*.[pP][dD][fF]",
       "actions": [
         "push",
         "tag"
