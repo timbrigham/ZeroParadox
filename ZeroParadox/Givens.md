@@ -86,13 +86,13 @@ Tim named three. Each one splits into the predicates below.
 ## AX-B1 as a chart choice
 
 Reading (the Engineer's Take in `ZeroParadox/Givens.lean`): AX-B1 is a chart choice, the discrete chart
-being where we evaluate. Which carrier steps off its least element is a theorem, not a commitment. For
+being where we evaluate. Which carrier steps off its least element at a nonzero dial is a theorem, not a commitment. For
 every carrier, the step-off mass is 1 when the least element has a first step and the dial is nonzero,
 and 0 otherwise (`stepOff_mass`). The discrete chart is a choice of where to evaluate, not an
 assumption about the world. Once the carrier is chosen, the step-off mass as a function of the dial is fixed: Bool (join or) gives the
 switch, NNReal (join max) gives 0 at every dial (`two_charts_snap`). Whether the world steps off in the
-discrete chart is a separate question, not settled here: it sits with the dial setting `p` and the
-occurrence hypothesis `hocc` of `t_snap_given` (§ VI). Kept separate, on purpose: discreteness ALONG
+discrete chart is a separate question, not settled here: occurrence is stated in two charts (`Reading:` CARRIER) in the
+DA-1 row of `CLAIMS.md` (here, the dial setting `p` and the hypothesis `hocc` of `t_snap_given`, § VI). Kept separate, on purpose: discreteness ALONG
 the run (every doubling step that moves is a cover, one way or the other, in the view order,
 `GDiscrete`) is a different notion from a first step AT the least element. The 2-adic chart has
 discreteness along the run (`q2_GDiscrete`) and lacks a first step at 0 of `ℚ_[2]`

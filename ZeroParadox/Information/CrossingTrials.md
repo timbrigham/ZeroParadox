@@ -38,8 +38,8 @@ two-chart reading for § IV–VII and for fence 2 of the Lean header (`Reading:`
   `hocc` (`t_snap_of_fires_once`). It steps once, at index 1, and stays, so it is not an
   `IsStrictStateSequence` (the file's last `example`). If `0 < p ≤ 1`, the tapes that fired at least
   once have `trials p hp` measure one (`trials_fires_once`), and § VI's hypotheses give `hw`
-  (`t_snap_of_avoids`). `Reading:` `hw` is the occurrence commitment in its slot chart, as one
-  hypothesis on the realized tape (`ZeroParadox/Order/Snap.lean` states both charts).
+  (`t_snap_of_avoids`). `Reading:` `hw` is occurrence in its slot chart, as one
+  hypothesis on the realized tape (both charts: the DA-1 row of `CLAIMS.md`).
 - § IX. Topology: the product (Cantor) topology on `ℕ → Bool`, `Bool` discrete; ⊥ of `ℕ → Bool`
   (pointwise order) is the all-`false` tape. If a test `f : (ℕ → Bool) → Bool` is continuous, one
   prefix length `N`, the same for every tape, fixes its value (`prefixDetermined_of_continuous`, by
@@ -64,7 +64,7 @@ two-chart reading for § IV–VII and for fence 2 of the Lean header (`Reading:`
   `hw` in `t_snap_of_fires_once` is one tape's instance of the predicate that no continuous test
   decides uniformly over all tapes: at a tape that has fired, a finite prefix settles it
   (`isOpen_fires_once`); at ⊥ of `ℕ → Bool`, no finite prefix does
-  (`not_continuousAt_bot_of_decides_fires_once`). The occurrence commitment's slot chart is a bit that
+  (`not_continuousAt_bot_of_decides_fires_once`). Occurrence in its slot chart is a bit that
   a finite reading can confirm and never refute.
   Footprints: every § IX declaration measures `[propext, Classical.choice, Quot.sound]`, and so does
   `ContinuousTestStatement`, the bare proposition that some test on `ℕ → Bool` is continuous
