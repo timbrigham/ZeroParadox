@@ -80,4 +80,4 @@ skeleton.
 
 DA-1 Path 2 is a different matter. In ZP-E (DA-1 insert § IV) it is the step from
 unbounded surprisal to executing: a bridge principle of its own, a missing principle and not
-a missing proof, which the framework does not adopt.
+a missing proof, which the framework does not adopt and which is neither AX-B1 nor a setting of the dial.
