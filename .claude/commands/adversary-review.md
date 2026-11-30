@@ -29,6 +29,22 @@ loop, so it enforces the cap. Paste this into the brief verbatim:
 
 **If the content under review cites external literature (a paper, book, or library), attach the actual source text to the brief.** Add a `## Source material` section containing the relevant pages, quotes, and page numbers, and instruct the reviewer: *"Verify every claim against the Source material below before flagging or clearing it."*
 
+**If a path is a Published-text source (a `.py` or `.json` path; see that bullet in the Targeted
+File Review Protocol), pass a BASE commit-ish with it:** the commit whose bytes for that path last
+carried an adversary PASS whose scope was the whole blob. The reviewer does not take the base on
+trust: it resolves the path's blob at the base, asks the ledger for a PASS on that blob, and reads
+what that PASS covered. With no base, a base whose blob carries none, or one whose PASS covered only
+a diff that no verified base anchors, it reviews every literal that reaches the page. A base narrows
+the review only when it is true.
+
+**Control for the Published-text sources bullet — yours to run whenever that bullet changes.** Its
+fixtures and scorecard are kept in `.claude-local/controls/adversary-published-text-control.md`, in
+the private repository, which no worktree of this repository carries. ⛔ Not in this file: any text
+here reaches the reviewer it measures. Measured 2026-11-30: `check_paths.py --claim` on the planted
+phrase returned this file, with the scorecard naming the refuting declarations twelve lines below
+the hit, and callers hand reviewers this file's path to read whole. A control that can pass by
+reading its answer key measures nothing.
+
 ---
 
 ### ⛔⛔ YOU AUTHOR NOTHING. ON A BEDROCK FINDING THE REVIEWER WRITES THE FIX (`D1`) AND YOU CARRY IT (`D3`).
@@ -139,7 +155,7 @@ Working directory: use the current project root.
 ⚠ Where one is already present it stays CHECKABLE only **WHERE A CHECKER ACTUALLY RUNS OVER THE CITING FILE** — here `check_briefs.py`'s `paths` leg resolves it and `check_claude_md` blocks on the same shape. An offset inside prose is checkable by nothing, anywhere.
 
 ⛔⛔ **AND THAT PRECONDITION IS NOT DECORATION — IT FAILS AT A REPOSITORY BOUNDARY.** Measured 2026-09-07 by `mcpdev`: three `file:line` citations pointing INTO this tree, from a repo with no checker over them, and **two were wrong — one of which was never right**, a fabricated line number that happened to land on real-looking code. **"Checkable in principle" and "checked in fact" come apart exactly at the fence**, and a citation nothing gates is a frozen position wearing a colon. Cite across a boundary by CONTENT — the string, the identifier, the section — because the checker that would catch the drift does not run there.
-- If ARGUMENTS_VALUE looks like one or more file paths (tokens ending in `.md`, `.txt`, `.rst`, `.html`, `.py`, `.json`, or `.lean`, separated by spaces, commas, or newlines), use **Targeted File Review**: read only those files. `.py` and `.json` select this mode so that a path list never falls through to prose review, but Step 2 has no check for them: each such path is reported out of protocol (Step 2's ⛔ paragraph) and left out of `--files`. ⚠ The separator set is deliberately wide: `tools/verify/ship.py` emits `SHIP_SCOPE` COMMA-joined and callers pass newlines, and a path list that fails to match here does not refuse — it falls through to the permissive prose branch, which is the `MIG-3` shape this brief documents.
+- If ARGUMENTS_VALUE looks like one or more file paths (tokens ending in `.md`, `.txt`, `.rst`, `.html`, `.py`, `.json`, or `.lean`, separated by spaces, commas, or newlines), use **Targeted File Review**: read only those files. `.py` and `.json` select this mode so that a path list never falls through to prose review. Step 2 checks a `.py` or `.json` path only where its strings are published text (its **Published-text sources** bullet); every other such path is reported out of protocol (Step 2's ⛔ paragraph) and left out of `--files`. ⚠ The separator set is deliberately wide: `tools/verify/ship.py` emits `SHIP_SCOPE` COMMA-joined and callers pass newlines, and a path list that fails to match here does not refuse — it falls through to the permissive prose branch, which is the `MIG-3` shape this brief documents.
 - Otherwise (multi-line prose or a single block of text), use **Single-Draft Review** on that text only.
 
 ---
@@ -308,9 +324,97 @@ Apply when ARGUMENTS_VALUE contains file paths.
   The note may quote the offending text, say what is wrong, and suggest wording for Tim to discuss.
   For an Engineer's Take, apply the Engineer's Take paragraph in § Remediation (its question and its
   citation check).
+- For **Published-text sources** — a `.py` or `.json` path that passes **THE TEST, applied per path
+  and never by list**, whose changed literals you review as Markdown, confirm against the published
+  text, and record with that scope stated. Two surfaces pass the test. **Pages:** a script under
+  `scripts/` whose output is a tracked `.md` page, or a module whose data such a script renders into
+  one — a module that SUPPLIES a page's text without EMITTING it passes. `scripts/README.md` names
+  each script's output. **Release metadata:** `.zenodo.json`, whose `title` and `description` strings
+  are the release's published metadata. A path is in this bullet exactly when it passes the test;
+  every other `.py` or `.json` path is out of protocol (the ⛔ paragraph after this bullet). As of
+  2026-11-30: `scripts/build_snap_map.py` writes `SNAP.md`; `scripts/build_dictionary_map.py` writes
+  `BOTTOMELEMENT.md`; `scripts/build_bottom_matrix.py` supplies the matrix in `BOTTOMELEMENT.md`;
+  `scripts/build_manifest.py` writes the preamble of `ZeroParadox/MANIFEST.md`. And
+  `scripts/axiom_ledger_report.py`, `scripts/corpus_verification_report.py` and
+  `scripts/minimal_core_report.py` FAIL the test: each writes Markdown to standard output, which the
+  CI workflows append to the Actions run summary, never to a tracked page.
+  ⚠ **THE LEDGER OWES BY GLOB, NOT BY THIS TEST.** The registry's adversary scope names
+  `scripts/build_*.py`, and the glob and the test disagree at the edges, in both directions. A
+  `build_*.py` that writes no page is OWED and fails the test: report it out of protocol by path and
+  record nothing over it, so the owed step stays visibly unmet. A path outside the glob that passes
+  the test is OWED BY NO STEP: review it when a caller passes it, and say in your note that no review
+  step owes it. `.zenodo.json` is that second case (scope globs read 2026-11-30), and so is any data
+  module outside `scripts/build_*.py` that supplies page text.
+  1. **SCOPE = the literals changed since the last REVIEWED bytes.** The caller passes a base
+     commit-ish with the paths. ⛔ **VERIFY THE BASE BEFORE YOU NARROW TO IT:** take the path's blob at
+     the base (`mcp__gitRobot__read(op='rev-parse', args=['<base>:<path>'])`) and ask
+     `verdictLedger find(step='adversary', subject_sha=<that blob>)` for a PASS naming it. A base the
+     caller chose is not evidence that anything before it was reviewed: with an unverified base,
+     every literal changed between the last reviewed blob and the base is in no one's scope, and the
+     PASS you record binds the WHOLE blob. ⛔ **A PASS ON THE BLOB IS NOT ENOUGH: READ ITS `reason`.**
+     It verifies the base only if it is the tip at its basis (the highest `revision` there; a later
+     revision supersedes it) and its reason says the whole blob was in scope, or names a base of its
+     own that verifies by this same test. A PASS scoped to a diff with no verified base verifies
+     nothing. Measured 2026-11-30: the only adversary PASS on `scripts/build_snap_map.py`'s and
+     `scripts/build_dictionary_map.py`'s blobs is a signature whose reason ends *"Scope: the changed
+     text only."*, so a review based there widens. Base verified → read the change with
+     `mcp__gitRobot__read(op='diff', args=['<base>', '--', '<path>'])`. ⛔ **No base, or a base with no
+     PASS → the scope is EVERY literal that reaches the page, never the empty set** — a missing or
+     unverified base widens the review and must not empty it (`MIG-3`). A DELETED literal is a
+     changed literal (Step 2's REMOVED). ⛔ **STATUS-BEARING STRUCTURE IS A CHANGED LITERAL TOO**,
+     because code decides what a page claims as surely as prose does: which list or section a row
+     lands in (proved against open, is against is-not), an exclusion filter, a `CELLS` marker in
+     `scripts/build_bottom_matrix.py` (`✓` against the `∅` an `na:` prefix renders, or `?`), and
+     what the link resolver emits. So **whenever the generator writes, regenerate the page at the
+     base and at the head and review every line of the page that differs** — on every diff, not only
+     one that changes code and no literal, because a moved or re-marked row changes the claim with no
+     prose literal touched. Other code (regex mechanics, formatting) is out of scope: say in your
+     note that it was not reviewed. If the generator refuses to write (as
+     `scripts/build_dictionary_map.py` did on 2026-11-30), widen to every literal.
+     ⛔ **Never run a generator in the caller's checkout: it writes the page.** In your own review
+     worktrees you may — `worktree(action='add', ref='<base>')` for the base, a second one for the
+     head — and after running it at the head confirm with
+     `mcp__gitRobot__read(op='status', args=['--short'], worktree='<path>')` that the tree is
+     unchanged. A committed page that changes on regeneration is a finding (stale, or hand-edited),
+     never something to restore.
+  2. **CONFIRM EACH CHANGED LITERAL AGAINST THE PAGE.** Find its text in the committed page, matching
+     the prose with link markup stripped (the generators turn witness names into links and fill
+     `{placeholders}`). Four outcomes, and keep them apart: **FOUND** — review it in its page
+     context. **NOT FOUND** — the page and its source disagree (stale, or hand-edited: on 2026-11-30
+     `scripts/build_dictionary_map.py` refuses to write, so `BOTTOMELEMENT.md` is edited by hand); a
+     kill-list item, and review BOTH texts. **NOT PUBLISHED** — a literal that never reaches the page,
+     and only on EVIDENCE: the literal, the page you searched for it, and why it never renders (the
+     code path that consumes it, e.g. a console message). List each one, with all three, in your note
+     AND in the reason file; a literal missing any of the three is NOT FOUND. **REMOVED** — a literal
+     present at the base and absent at the head: confirm it is gone from the page, then review the
+     page text that replaced it, asking whether the removal drops a fence (an is-not row, a "not
+     proved" cell, a hypothesis the row named).
+  3. **REVIEW AS MARKDOWN.** Of Document Scan Step 2a's checks, a literal in the body of a page takes
+     triage-trigger vocabulary and the kill-list; first impression, artifact placement and ask-size
+     are opening-of-document checks and do not apply to it. A literal that IS a page's opening (the
+     preamble `scripts/build_manifest.py` writes, `.zenodo.json`'s `title` and `description`) takes
+     all five. Add the Central-Claim Crank Audit's
+     Step 2 checks (a)–(d) and (f) on every literal that states a mathematical claim — these
+     catalogues are claims (is / is-not / proved-vs-open). For each witness name a changed literal
+     cites, open the declaration and confirm it says what the row cites it for: the generator proves
+     only that the name RESOLVES, never that the row describes it. In `.zenodo.json` the description
+     is HTML; apply the same checks to its text.
+  4. **RECORD THE SOURCE PATH, WITH THE SCOPE STATED, ON A PASS AS WELL AS A FAIL.** `--files`
+     names the source path (the script, or `.zenodo.json`), never the page; `--reason-file` holds
+     one line stating what was reviewed, e.g. *"scope: string literals and status-bearing structure
+     of scripts/build_snap_map.py changed since &lt;base&gt; (base blob carries adversary PASS
+     &lt;record id&gt;, whole-blob scope), each confirmed against SNAP.md, page diffed base to head; NOT PUBLISHED:
+     none; other code not reviewed"*. Name the record that verified the base, or say the scope was
+     widened, and list every NOT PUBLISHED literal with its evidence. Run under `--dry-run` on
+     2026-11-30, `validate` raised no rule against a reason on a PASS or against a `.zenodo.json`
+     subject. Under Step 7, a FAIL-BEDROCK fix changes the literal AND the page in one commit.
 
-⛔ **A path whose extension matches no bullet above has NO check, and a review with no check can only
-PASS.** Do not improvise one and do not record over it: report it as out of protocol and leave it out
+  ⭐ **This bullet has a CONTROL, and the CALLER runs it** (CALLER PRE-FLIGHT, *Control for the
+  Published-text sources bullet*). Its scorecard stays out of this brief so that a reviewer it
+  measures reaches the refutation from the Lean, not from the brief.
+
+⛔ **A path that matches no bullet above — by extension, or for `.py` and `.json` by the
+Published-text test — has NO check, and a review with no check can only PASS.** Do not improvise one and do not record over it: report it as out of protocol and leave it out
 of `--files`.
 
 Produce a `### [filename]` section for each.
