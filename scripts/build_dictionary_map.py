@@ -109,6 +109,28 @@ def _ns_track(line, stack):
             del stack[-len(parts):]
     return stack
 
+_OPEN = re.compile(r"^\s*open\s+(.*)$")
+
+def _open_track(line, opened):
+    """Collect the namespaces a file `open`s, so a type head written short resolves as Lean
+    resolves it. Measured 2026-11-30: `IsLimit` has two declaration sites in the pin
+    (`CategoryTheory.Limits.IsLimit` and `CategoryTheory.Limits.WeightedCone.IsLimit`), the two
+    corpus witnesses typed `IsLimit` both `open CategoryTheory CategoryTheory.Limits`, and the bare
+    name was refused as ambiguous. Over-approximate on purpose: opens accumulate for the rest of
+    the file and `section`/`end` scoping is ignored, so an extra open can only ADD candidates,
+    which the caller refuses as ambiguous. That is the fail-closed direction."""
+    m = _OPEN.match(line)
+    if not m:
+        return opened
+    for tok in m.group(1).split():
+        if tok in ("scoped",):
+            continue
+        if tok in ("in", "hiding", "renaming") or tok.startswith("("):
+            break
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", tok):
+            opened.append(tok)
+    return opened
+
 def scan_declarations():
     """name -> LIST of (repo-relative path, kind, type head). A list, not a single entry, so a
     name declared in two places can be reported AMBIGUOUS instead of resolved by walk order.
@@ -127,6 +149,7 @@ def scan_declarations():
             owner = None                      # the class/structure whose body we are inside
             depth = 0                         # block-comment nesting
             ns = []                           # enclosing namespace stack
+            opened = []                       # namespaces `open`ed so far in this file
             try:
                 with open(full, encoding="utf-8") as f:
                     for line in f:
@@ -136,6 +159,8 @@ def scan_declarations():
                         if was_in or opens:
                             continue          # any line inside or opening a block comment
                         _ns_track(line, ns)
+                        _open_track(line, opened)
+                        FILE_OPENS[rel] = list(opened)
                         m = _DECL.match(line)
                         if m:
                             fq = ".".join(ns + [m.group(2)])
@@ -158,6 +183,7 @@ def scan_declarations():
                 pass
     return index
 
+FILE_OPENS = {}         # repo-relative path -> namespaces that file `open`s
 INDEX = scan_declarations()
 UNRESOLVED = []
 _WITNESSES = set()      # names cited AS A WITNESS: a dictionary row, or a claim-bearing cell
@@ -249,8 +275,9 @@ def _entry(name):
 
 UNRESOLVED_HEADS = []
 HEAD_BY_SUFFIX = []
+HEAD_BY_OPEN = []
 
-def _resolve_head(thead, ctx=None):
+def _resolve_head(thead, ctx=None, rel=None):
     """Resolve a TYPE HEAD, allowing a leading namespace to be stripped.
 
     ⚠ This is NOT the bare tail-match forbidden for witness names. There, `IsInitial.op` matching
@@ -268,12 +295,38 @@ def _resolve_head(thead, ctx=None):
             hits = INDEX.get(".".join(ns[:i] + [thead])) or (_EXT_CACHE or {}).get(".".join(ns[:i] + [thead]))
             if hits and len(hits) == 1:
                 return hits[0]
+    n_amb = len(AMBIGUOUS)
     e = _entry(thead)
     if e:
         return e
+    # Then through the declaring file's `open`s, as Lean does. Accepted only when exactly one
+    # opened namespace supplies the name and it has exactly one declaration site; otherwise this
+    # falls through and the name stays refused.
+    if rel and FILE_OPENS.get(rel):
+        _scan_external(thead)
+        found = {}
+        for o in FILE_OPENS[rel]:
+            q = o + "." + thead
+            hits = INDEX.get(q) or (_EXT_CACHE or {}).get(q)
+            if hits:
+                found[q] = hits
+        if len(found) == 1:
+            q, hits = next(iter(found.items()))
+            if len(hits) == 1:
+                del AMBIGUOUS[n_amb:]          # resolved: the bare-name refusal no longer applies
+                HEAD_BY_OPEN.append((thead, q))
+                return hits[0]
     parts = thead.split(".")
     for i in range(1, len(parts)):
         e = _entry(".".join(parts[i:]))
+        # The stripped name must still be the declaration the USE named: `Limits.IsInitial` may
+        # resolve to `CategoryTheory.Limits.IsInitial`, never to `Ordinal.IsInitial`. Measured
+        # 2026-11-30: the pinned Mathlib generates `CategoryTheory.Limits.IsInitial` with
+        # `@[to_dual]` from `IsTerminal`, so it has no source line this scanner can read, and the
+        # bare strip resolved to the set-theory `Ordinal.IsInitial : Prop`, which would have
+        # marked the data-carrying `fC_zero_isInitial` as a proof. Refuse instead.
+        if e and len(e) > 3 and not (e[3] == thead or e[3].endswith("." + thead)):
+            continue
         if e:
             HEAD_BY_SUFFIX.append((thead, ".".join(parts[i:])))
             return e
@@ -317,7 +370,7 @@ def is_proof(name):
     # strongest mark. Latent only because no live cell leads with a predicate definition.
     if thead == "Prop":
         return False
-    t = _resolve_head(thead, ctx)
+    t = _resolve_head(thead, ctx, e[0])
     if t is None:
         # Cannot determine what the type is, so cannot claim either mark. Recorded, and the build
         # refuses to write rather than defaulting - defaulting would silently mark an ASSERTED
@@ -898,6 +951,9 @@ def main():
     if HEAD_BY_SUFFIX:
         print("type heads resolved by stripping a namespace (weaker step, reported not silent): "
               + ", ".join(f"{a}->{b}" for a, b in sorted(set(HEAD_BY_SUFFIX))))
+    if HEAD_BY_OPEN:
+        print("type heads resolved through the declaring file's `open`s (reported not silent): "
+              + ", ".join(f"{a}->{b}" for a, b in sorted(set(HEAD_BY_OPEN))))
     # newline="\n": Python's Windows default translates to CRLF, but `.gitattributes` declares
     # `* text=auto eol=lf`, so the committed and freshly-checked-out file is LF. The review-signal
     # scheme hashes the file ON DISK, so a CRLF working copy hashes differently from the same

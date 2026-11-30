@@ -47,7 +47,7 @@ This repository is connected to a Copilot Space - a GitHub AI chat with the repo
 | [The Bottom Element (⊥)](BOTTOMELEMENT.md) and [The Binary Snap (⊥ → ε₀)](SNAP.md) | Dictionaries and maps of ⊥ and of the transition off it, with what is proved versus open. |
 | [Claims Ledger](CLAIMS.md) | Every claim's status, with its Lean witness. |
 
-The layer documents (ZP-A through ZP-R), the Foreword and the illustrated companions were published as PDFs through v6.0. They are archived in the [v6.0 release](https://github.com/timbrigham/ZeroParadox/releases/tag/v6.0) ([DOI 10.5281/zenodo.24521118](https://doi.org/10.5281/zenodo.24521118)) and are no longer in this repository; the results they describe live in the Lean, indexed by [`ZeroParadox/MANIFEST.md`](ZeroParadox/MANIFEST.md).
+The layer documents (ZP-A through ZP-R), the Foreword and the illustrated companions were published as PDFs through v6.0. They are archived in the [v6.0 release](https://github.com/timbrigham/ZeroParadox/releases/tag/v6.0) ([DOI 10.5281/zenodo.24521118](https://doi.org/10.5281/zenodo.24521118)) and are no longer in this repository; those of their results that are Lean-verified live in the Lean, indexed by [`ZeroParadox/MANIFEST.md`](ZeroParadox/MANIFEST.md).
 
 ---
 
@@ -67,7 +67,7 @@ The layer documents (ZP-A through ZP-R), the Foreword and the illustrated compan
 
 ## Illustrated Companion Documents
 
-The illustrated companions, one per formal layer, were plain-language PDFs with diagrams. They are archived with the layer documents in the [v6.0 release](https://github.com/timbrigham/ZeroParadox/releases/tag/v6.0) ([DOI 10.5281/zenodo.24521118](https://doi.org/10.5281/zenodo.24521118)). They may lag the Lean; for current theorem names and statuses, the Lean and the [Claims Ledger](CLAIMS.md) are authoritative.
+The illustrated companions were plain-language PDFs with diagrams, one for each of the layer documents ZP-A through ZP-M and one for the Wheel addendum. They are archived with the layer documents in the [v6.0 release](https://github.com/timbrigham/ZeroParadox/releases/tag/v6.0) ([DOI 10.5281/zenodo.24521118](https://doi.org/10.5281/zenodo.24521118)). They may lag the Lean; for current theorem names and statuses, the Lean and the [Claims Ledger](CLAIMS.md) are authoritative.
 
 The plain-language pages in this repository are [The Minimal Core](MINIMAL_CORE.md), [The Bottom Element (⊥)](BOTTOMELEMENT.md), [The Binary Snap (⊥ → ε₀)](SNAP.md), and the `.md` page beside many Lean files (listed in [`ZeroParadox/MANIFEST.md`](ZeroParadox/MANIFEST.md) as ride-along docs), which gives that file's idea, prior art and limits.
 
@@ -86,7 +86,7 @@ The plain-language pages in this repository are [The Minimal Core](MINIMAL_CORE.
 
 This framework was developed by a human researcher in collaboration with Claude (Anthropic, April 2026). Claude served as research assistant, formal scribe, and gap identifier. All mathematical content and theoretical direction originated with the researcher. See [`tools/process/`](tools/process/) for how the work is done and checked.
 
-The scripts in the [`scripts/`](scripts/) folder generate the Markdown maps and the CI reports; [scripts/README.md](scripts/README.md) lists them. The build scripts for the PDFs through v6.0 are in that release's archive.
+The scripts in the [`scripts/`](scripts/) folder generate the Markdown maps and the CI reports; [the scripts index](scripts/README.md) lists them. The build scripts for the PDFs are in the archive of the [v6.0 release](https://github.com/timbrigham/ZeroParadox/releases/tag/v6.0), the last release to carry the PDFs.
 
 If you find this work valuable and would like to support its continued development, you can do so via [GitHub Sponsors](https://github.com/sponsors/timbrigham).
 
