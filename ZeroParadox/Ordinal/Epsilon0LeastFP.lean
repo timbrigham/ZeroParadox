@@ -228,6 +228,114 @@ example : typeLT (Set.Ioo (ε₀ : Ordinal.{u}) (Ordinal.epsilon 1)) ≠ Ordinal
   rw [h, Ne, Ordinal.lift_inj]
   exact (veblen_right_strictMono 1 zero_lt_one).ne'
 
+/-! ### The first cell from the inside: additive principality, the tail, the edge
+`Reading:` `cellIso` above shifts a successor cell onto its landing; the first cell's analogue shifts
+`[a, ε₀)` onto `[0, ε₀)`. Every fact in this subsection except the exponential closure holds for every
+additively principal ordinal, ω included (the `example`s at ω), so none of them singles out ε₀. -/
+
+/-- **`Statement:` ε₀ is additively principal.** Mathlib's `isPrincipal_add_omega0_opow` at the fixed
+point `ω ^ ε₀ = ε₀`. -/
+theorem eps0_isPrincipal_add : IsPrincipal (· + ·) (ε₀ : Ordinal.{u}) := by
+  rw [← omega0_opow_epsilon 0]; exact isPrincipal_add_omega0_opow _
+
+/-- **`Statement:` every `a < ε₀` is absorbed on the left: `a + ε₀ = ε₀`.** Mathlib's
+`IsPrincipal.add_eq_right` at `eps0_isPrincipal_add`. -/
+theorem add_eps0 {a : Ordinal.{u}} (ha : a < ε₀) : a + ε₀ = ε₀ :=
+  eps0_isPrincipal_add.add_eq_right ha
+
+-- `Statement:` the same equation is Mathlib's `add_omega0_opow` read at `ω ^ ε₀ = ε₀`.
+example {a : Ordinal.{u}} (ha : a < ε₀) : a + ε₀ = ε₀ := by
+  rw [← omega0_opow_epsilon 0] at ha ⊢; exact add_omega0_opow ha
+
+/-- **`Statement:` for additively principal `o` and `a < o`, `x ↦ a + x` is an order isomorphism
+`Iio o ≃o Ico a o`.** -/
+noncomputable def tailIso {o a : Ordinal.{u}} (ho : IsPrincipal (· + ·) o) (ha : a < o) :
+    Set.Iio o ≃o Set.Ico a o := by
+  refine StrictMono.orderIsoOfSurjective
+    (fun x => ⟨a + x.1, le_self_add, ?_⟩) ?_ ?_
+  · have := (add_lt_add_iff_left a).2 x.2
+    rwa [ho.add_eq_right ha] at this
+  · intro x y hxy
+    show a + x.1 < a + y.1
+    exact (add_lt_add_iff_left _).2 hxy
+  · intro y
+    refine ⟨⟨y.1 - a, lt_of_le_of_lt (Ordinal.sub_le_self _ _) y.2.2⟩, ?_⟩
+    apply Subtype.ext
+    exact Ordinal.add_sub_cancel_of_le y.2.1
+
+/-- **`Statement:` for additively principal `o` and `a < o`, `[a, o)` has order type `o`, lifted one
+universe.** -/
+theorem tail_type {o a : Ordinal.{u}} (ho : IsPrincipal (· + ·) o) (ha : a < o) :
+    typeLT (Set.Ico a o) = Ordinal.lift.{u + 1, u} o := by
+  rw [← Ordinal.type_lt_Iio]
+  exact ((tailIso ho ha).toRelIsoLT).ordinalType_congr.symm
+
+-- `Statement:` at ε₀: every tail `[a, ε₀)` with `a < ε₀` has order type ε₀.
+example {a : Ordinal.{u}} (ha : a < ε₀) :
+    typeLT (Set.Ico a ε₀) = Ordinal.lift.{u + 1, u} ε₀ := tail_type eps0_isPrincipal_add ha
+-- `Statement:` CAVEAT, the same at ω (Mathlib's `isPrincipal_add_omega0`): the tail property does not
+-- single out ε₀.
+example {a : Ordinal.{u}} (ha : a < ω) :
+    typeLT (Set.Ico a ω) = Ordinal.lift.{u + 1, u} ω := tail_type isPrincipal_add_omega0 ha
+-- `Statement:` CONTROL, principality is needed: at ω + 1, from ω, no order isomorphism
+-- `Iio (ω + 1) ≃o Ico ω (ω + 1)` exists; the tail is the single point ω.
+example : IsEmpty (Set.Iio (ω + 1 : Ordinal) ≃o Set.Ico ω (ω + 1)) := by
+  refine ⟨fun e => ?_⟩
+  have one : ∀ y : Set.Ico ω (ω + 1 : Ordinal), y.1 = ω := fun y =>
+    le_antisymm (Order.lt_add_one_iff.1 y.2.2) y.2.1
+  have h0 : (0 : Ordinal) < ω + 1 := lt_of_lt_of_le omega0_pos le_self_add
+  have h1 : (1 : Ordinal) < ω + 1 := lt_of_lt_of_le one_lt_omega0 le_self_add
+  have := e.injective (a₁ := ⟨0, h0⟩) (a₂ := ⟨1, h1⟩) (Subtype.ext ((one _).trans (one _).symm))
+  exact zero_ne_one (congrArg Subtype.val this)
+-- `Statement:` CONTROL, ω·2 is not additively principal: `ω < ω·2` and `ω + ω·2 ≠ ω·2`.
+example : ω < ω * 2 ∧ ω + ω * 2 ≠ (ω * 2 : Ordinal) := by
+  refine ⟨by simp, ?_⟩
+  have e : ω + ω * 2 = (ω * 3 : Ordinal) := by
+    rw [show (3 : Ordinal) = 1 + 2 by norm_num, mul_add, mul_one]
+  rw [e]
+  exact ((mul_lt_mul_iff_right₀ omega0_pos).2 (by norm_num)).ne'
+
+/-- **`Statement:` for additively principal `o > 1`: no `b` has `b ⋖ o`, `o ⋖ succ o`, and every
+`a < o` has `a + o = o`.** Mathlib's `isSuccLimit_of_isPrincipal_add`, `Order.covBy_succ` and
+`IsPrincipal.add_eq_right`. -/
+theorem isPrincipal_add_edge {o : Ordinal.{u}} (h1 : 1 < o) (ho : IsPrincipal (· + ·) o) :
+    (∀ b, ¬ (b ⋖ o)) ∧ o ⋖ Order.succ o ∧ (∀ a < o, a + o = o) :=
+  ⟨fun _ => (isSuccLimit_of_isPrincipal_add h1 ho).isSuccPrelimit _, Order.covBy_succ _,
+    fun _ ha => ho.add_eq_right ha⟩
+
+/-- **`Statement:` no ordinal is covered by ε₀: `¬ b ⋖ ε₀` for every `b`.** -/
+theorem eps0_no_cover_below (b : Ordinal.{u}) : ¬ (b ⋖ ε₀) :=
+  (isSuccLimit_of_isPrincipal_add (lt_trans one_lt_omega0 (omega0_lt_epsilon 0))
+    eps0_isPrincipal_add).isSuccPrelimit b
+
+-- `Statement:` ε₀ is covered by its successor, Mathlib's `Order.covBy_succ`, true of every ordinal.
+example : (ε₀ : Ordinal.{u}) ⋖ Order.succ ε₀ := Order.covBy_succ _
+
+/-- **`Statement:` at ε₀: no cover below, the cover `ε₀ ⋖ succ ε₀` above, and every `a < ε₀` absorbed,
+`a + ε₀ = ε₀`.** `isPrincipal_add_edge` at `eps0_isPrincipal_add`. -/
+theorem eps0_edge :
+    (∀ b, ¬ (b ⋖ (ε₀ : Ordinal.{u}))) ∧ (ε₀ : Ordinal.{u}) ⋖ Order.succ ε₀ ∧
+      (∀ a < (ε₀ : Ordinal.{u}), a + ε₀ = ε₀) :=
+  isPrincipal_add_edge (lt_trans one_lt_omega0 (omega0_lt_epsilon 0)) eps0_isPrincipal_add
+
+-- `Statement:` CAVEAT, the same three facts at ω: the edge does not single out ε₀.
+example : (∀ b, ¬ (b ⋖ (ω : Ordinal.{u}))) ∧ (ω : Ordinal.{u}) ⋖ Order.succ ω ∧
+    (∀ a < (ω : Ordinal.{u}), a + ω = ω) :=
+  isPrincipal_add_edge one_lt_omega0 isPrincipal_add_omega0
+-- `Statement:` CONTROL, ω + 1 is covered by ω, so it is not a successor limit.
+example : (ω : Ordinal.{0}) ⋖ ω + 1 ∧ ¬ Order.IsSuccLimit (ω + 1 : Ordinal.{0}) := by
+  have hc : (ω : Ordinal.{0}) ⋖ ω + 1 := by
+    have := Order.covBy_succ (ω : Ordinal.{0}); rwa [Order.succ_eq_add_one] at this
+  exact ⟨hc, fun h => h.isSuccPrelimit _ hc⟩
+-- `Statement:` exponential closure, which does separate ε₀ from ω: `a < ε₀ → ω ^ a < ε₀` (Mathlib's
+-- `Ordinal.apply_lt_nfp` at `epsilon_zero_eq_nfp`) ...
+example (a : Ordinal.{u}) (ha : a < ε₀) : ω ^ a < ε₀ := by
+  rw [Ordinal.epsilon_zero_eq_nfp] at ha ⊢
+  exact (Ordinal.apply_lt_nfp (Ordinal.isNormal_opow Ordinal.one_lt_omega0)).2 ha
+-- `Statement:` ... and ω fails it at `a = 1`: `1 < ω` and `ω ^ 1 = ω`.
+example : (1 : Ordinal) < ω ∧ ¬ (ω ^ (1 : Ordinal) < ω) := by
+  refine ⟨Ordinal.one_lt_omega0, ?_⟩; rw [Ordinal.opow_one]; exact lt_irrefl _
+
 /-- **`Statement:` ε₀ is countable: its cardinality is `ℵ₀`.** Bounded by the countable supremum of
 the tower stages, each countable by `Ordinal.card_opow_le`; at least `ℵ₀` since `ω < ε₀`. -/
 theorem card_epsilon0 : Ordinal.card (ε₀ : Ordinal.{u}) = Cardinal.aleph0 := by
@@ -396,6 +504,13 @@ open ZeroParadox
 #print axioms epsilon_add_one_add_epsilon_succ
 #print axioms cellIso
 #print axioms successor_cell_width
+#print axioms eps0_isPrincipal_add
+#print axioms add_eps0
+#print axioms tailIso
+#print axioms tail_type
+#print axioms isPrincipal_add_edge
+#print axioms eps0_no_cover_below
+#print axioms eps0_edge
 #print axioms card_epsilon0
 #print axioms epsilon0_ne_zero
 #print axioms epsilon0_ne_bot

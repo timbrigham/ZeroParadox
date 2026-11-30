@@ -30,7 +30,8 @@ on disk under `.claude-local/papers/`:
   (`isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types`); the polynomial-functor equivalence was
   already `isRecursiveCoalgCat_iff_isWellFoundedCoalgCat` (`ZeroParadox/Category/NextTimeCategorical.lean`).
 * p. 35, Ex 8.8: the inverse-image hypothesis cannot be dropped (functor `R` of Ex 2.3(5), the
-  recursive coalgebra of Ex 3.6, with `∅` a cartesian subcoalgebra). **Not built here.**
+  recursive coalgebra of Ex 3.6, with `∅` a cartesian subcoalgebra). Built in
+  `ZeroParadox/Category/RecursiveWellFoundedControl.lean`.
 
 ## Hypotheses, compared with AMM's
 
@@ -88,7 +89,7 @@ A formal statement of AMM Thm 8.6 (recursive ⇒ well-founded, with a subobject 
     `Controls.lean` (read whole 2026-11-29) has `twoPoint_recursive`, `twoPoint_not_wellFounded` and
     `offDiagonal_preserves_monomorphisms`: AMM–Milius–Moss–Sousa *Well-pointed coalgebras* Ex 2.34, a
     recursive, not well-founded coalgebra for a mono-preserving functor on `Type u`. That is the
-    nearest formalized control for this file's missing one: preserving monomorphisms is not enough
+    nearest formalized control to this file's Ex 8.8 control (`ZeroParadox/Category/RecursiveWellFoundedControl.lean`): preserving monomorphisms is not enough
     for recursive ⇒ well-founded. Whether `OffDiagonal` preserves inverse images is not checked here.
     No recursive ⇒ well-founded theorem in these files.
   * **agda/agda-categories@ade267a5** (Agda; head 2026-11-08): `repo:` queries `Recursive Coalgebra` 0,
@@ -133,7 +134,8 @@ A formal statement of AMM Thm 8.6 (recursive ⇒ well-founded, with a subobject 
   well-founded; every subobject is a fixed point of next time, the empty one included.
 * The `example` after it: the theorem's contrapositive re-derives that the self-loop is not recursive,
   a second route to the direct two-solution proof in `NextTimeCategorical.lean` § VI.
-* Missing: AMM Ex 8.8, the control showing the inverse-image hypothesis is load-bearing. A related
+* AMM Ex 8.8, the control showing the inverse-image hypothesis is load-bearing:
+  `not_preservesInverseImages_distinctPairFunctor` (`ZeroParadox/Category/RecursiveWellFoundedControl.lean`). A related
   formalized control exists elsewhere: zariuq/MeTTapedia `twoPoint_not_wellFounded` (Library search,
   above).
 

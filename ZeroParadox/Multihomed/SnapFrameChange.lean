@@ -80,6 +80,40 @@ theorem snap_is_frameflip :
       ∧ (rInv (OnePoint.some (0 : ℚ_[2])) = ∞ ∧ rInv (∞ : Sphere) = OnePoint.some (0 : ℚ_[2])) :=
   ⟨cnf_encode_tower_tendsto_zero, snap_frameflip_tower_tendsto_infty, ⟨rInv_zero, rInv_infty⟩⟩
 
+/-! ## § III — The snap as a map, against an involution -/
+
+-- Statement: in any ZPSemilattice, for `a` other than ⊥ of the carrier, `x ↦ join x a` is not injective (⊥ of the carrier and `a` both go to `a`), so it is not an involution and equals no involution of the carrier.
+open ZPSemilattice in
+example {L : Type*} [ZPSemilattice L] (a : L) (ha : a ≠ bot) :
+    ¬ Function.Injective (fun x => join x a) ∧ ¬ Function.Involutive (fun x => join x a) ∧
+      ∀ φ : L → L, Function.Involutive φ → (fun x => join x a) ≠ φ := by
+  have hni : ¬ Function.Injective (fun x => join x a) := fun h =>
+    ha (h (show join a a = join bot a by rw [join_idem, bot_join]))
+  exact ⟨hni, fun h => hni h.injective, fun φ hφ he => hni (he ▸ hφ.injective)⟩
+
+-- Statement: on `MachinePhase`, the swap `c₀ ↔ c₁` is an involution sending ⊥ of `MachinePhase` (`c₀`) to `c₁`, and `x ↦ join x c₁` is not that swap.
+open ZPSemilattice in
+example :
+    let swap : MachinePhase → MachinePhase := fun
+      | .initial => .running
+      | .running => .initial
+    Function.Involutive swap ∧ swap c₀ = c₁ ∧ (fun x => join x c₁) ≠ swap := by
+  intro swap
+  refine ⟨fun x => by cases x <;> rfl, rfl, fun h => ?_⟩
+  exact absurd (congrFun h c₁) (by decide)
+
+-- Statement: CONTROL, on `Bool` with join `||` and ⊥ of the ZPSemilattice `false`: `not` is an involution, antitone in `Bool`'s order, sending ⊥ of `Bool` to `true`, and no `z` has `join true z = false` (`t_snap_irreversible`).
+open ZPSemilattice in
+example :
+    letI : ZPSemilattice Bool :=
+      ⟨(· || ·), false, Bool.or_assoc, Bool.or_comm, Bool.or_self, Bool.false_or⟩
+    (Function.Involutive not ∧ Antitone not ∧ not (⊥ : Bool) = true) ∧
+      ¬ ∃ z : Bool, join true z = false :=
+  ⟨⟨fun b => by cases b <;> rfl, fun a b h => by cases a <;> cases b <;> simp_all, rfl⟩,
+    @t_snap_irreversible Bool
+      ⟨(· || ·), false, Bool.or_assoc, Bool.or_comm, Bool.or_self, Bool.false_or⟩
+      false true rfl (by decide)⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/

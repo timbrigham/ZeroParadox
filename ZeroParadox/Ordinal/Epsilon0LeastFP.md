@@ -134,3 +134,43 @@ with ⊥ of `Ordinal`**; a rung is ⊥ of its own up-set `Set.Ici rung`, which i
 *there* — that phrase is taken for the per-domain MC-1 family
 (`ZeroParadox/Category/GlobalZero.lean`). (`ZeroParadox/Valuation/LocalFloor.lean` uses it for a third,
 subtree-local sense; that is that file's own usage and not what the iteration rule governs.)
+
+## The first cell from the inside: additive principality, the tail, the edge
+
+Declarations: `eps0_isPrincipal_add`, `add_eps0`, `tailIso`, `tail_type`, `isPrincipal_add_edge`,
+`eps0_no_cover_below`, `eps0_edge`, with anonymous `example`s for the ω caveats, the controls (ω·2,
+ω + 1) and the exponential closure.
+
+**Fence: these do not single out ε₀.** `tailIso`, `tail_type` and `isPrincipal_add_edge` are stated
+for every additively principal ordinal, and the file instantiates each at ω as well as at ε₀. What
+separates ε₀ from ω in this subsection is only the exponential closure `a < ε₀ → ω ^ a < ε₀`, which ω
+fails at `a = 1`. ε₀ ≠ 0 and ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_zero`, `epsilon0_ne_bot`) are untouched.
+
+**Prior art, searched 2026-11-29.** Everything except the tail isomorphism is library material:
+
+* Mathlib pin, `Mathlib/SetTheory/Ordinal/Principal.lean`: `isPrincipal_add_omega0_opow`,
+  `IsPrincipal.add_eq_right`, `isPrincipal_add_iff_add_left_eq_self` (absorption characterizes
+  additive principality), `add_omega0_opow`, `isSuccLimit_of_isPrincipal_add`, `isPrincipal_add_omega0`.
+  `Mathlib/SetTheory/Ordinal/FixedPoint.lean`: `apply_lt_nfp`, which with `epsilon_zero_eq_nfp`
+  (`Veblen.lean`) is the exponential closure. `Order.covBy_succ` is the cover above. The named
+  declarations here are one-line specializations; the corpus previously re-derived ε₀'s principality as
+  local `have`s (`repr_lt_epsilon0` in `ZeroParadox/Ordinal/PricedInterface.lean`,
+  `epsilon_add_one_add_epsilon_succ` here), and ε₀'s limit status as anonymous `example`s
+  (`ZeroParadox/Order/SnapCannotBe.lean`, `ZeroParadox/Information/Dial.lean`).
+* Rocq, `rocq-community/hydra-battles` at `ed8e6048018a61b4fe6d7d6f96daf0d63da2eba8`,
+  `theories/ordinals/Schutte/AP.v` (read): `AP` is DEFINED by absorption, `zero < α ∧ ∀ β < α, β + α = α`;
+  `epsilon0_AP`, `phi0_lt_epsilon0` (the exponential closure), `is_limit_phi0`, `AP_omega`.
+* Isabelle AFP `thys/Ordinal/OrdinalOmega.thy` (mirror-afp-devel) has an "Additive principal ordinals"
+  subsection (located by code search, not read past the hit). Agda: `hyperpolymath/ordinal-notation`
+  mentions additive principality for Brouwer trees (hits read at the fragment level only).
+* The tail isomorphism `Iio o ≃o Ico a o` for additively principal `o`: not located as of 2026-11-29,
+  searched as follows: pinned Mathlib grep of `Mathlib/SetTheory/Ordinal/` and `Mathlib/Order/` for
+  `≃o` with `Ico`/`Ici`; `exact?` against `import Mathlib` on the order-type statement and on `Nonempty (Iio o ≃o Ico a o)` (both: could not close; `exact?` also fails on the one-step forms of `eps0_no_cover_below` and the exponential closure, which need the composition shown in the file); GitHub code search
+  `"IsPrincipal" "Ico" "≃o" language:Lean` (4 results, `incomplete_results: false`, none relevant),
+  `"isPrincipal_add" "Ico" language:Lean` (1, unrelated), `repo:zariuq/MeTTapedia IsPrincipal` (9, all
+  frame/typing `IsPrincipal`, unrelated); theoremsearch, three phrasings (one `formality: "formal"`):
+  the formal hits were Mathlib's `isPrincipal_add_iff_add_left_eq_self` and `isPrincipal_add_omega0_opow`;
+  the informal hits included the classical "indecomposable ordinal" facts (e.g. arXiv 2507.22476,
+  Proposition 12) but no statement of the final-segment order type. It is the classical fact that a
+  final segment of an additively indecomposable ordinal has that ordinal's order type, here in Lean by
+  `x ↦ a + x`, the same route as `cellIso`.

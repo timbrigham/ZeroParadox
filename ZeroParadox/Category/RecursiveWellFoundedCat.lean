@@ -18,7 +18,7 @@ defer to my AI assistant regarding the specifics of how the internals work.
 
 ## Formal Overview (AI-assisted)
 `isWellFoundedCoalgCat_of_isRecursiveCoalgCat` is AMM arXiv:1910.09401v2 Thm 8.6 (after Taylor) with
-AMM's proof; `typesClassifier` supplies `Type u`'s classifier. AMM Ex 8.8 is NOT built. Sources,
+AMM's proof; `typesClassifier` supplies `Type u`'s classifier. AMM Ex 8.8: `ZeroParadox/Category/RecursiveWellFoundedControl.lean`. Sources,
 hypotheses against AMM's, library search and controls: `ZeroParadox/Category/RecursiveWellFoundedCat.md`.
 -/
 
