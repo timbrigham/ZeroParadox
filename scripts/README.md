@@ -23,7 +23,7 @@ for the other two) and reports what the machine actually checked.
 
 ## Reference page generators (Markdown)
 
-Each writes a GitHub-rendered Markdown page and resolves witness names against the Lean corpus at generation time, so a link appears only where the declaration exists in the source. They use only the Python standard library. Run from the repository root, for example `python scripts/build_manifest.py`.
+`build_manifest.py`, `build_dictionary_map.py` and `build_snap_map.py` each write a GitHub-rendered Markdown page; `build_bottom_matrix.py` holds the data one of those pages renders (its row below). `build_dictionary_map.py` and `build_snap_map.py` resolve witness names against the Lean corpus at generation time, so a link appears only where the declaration exists in the source; `build_manifest.py` lists Lean files, not declarations, and resolves no witness names. They use only the Python standard library. Run from the repository root, for example `python scripts/build_manifest.py`.
 
 | File | Output |
 |------|--------|
