@@ -1200,14 +1200,14 @@ def _batch_rows(src_path=None, types=None):
 
     READ FROM THE SOURCE, not imported and not copied: the rows are the literal list passed to
     `report.plan(...)` inside `cmd_prepush`, which is exactly the manifest that command prints.
-    `batch.py` is a PINNED producer (`decls`, `pdf_coupling`), and the ledger reads the pin from
+    `batch.py` is a PINNED producer (`decls`, `no_pdf`), and the ledger reads the pin from
     the main checkout's registry, so this change could not edit it from a worktree — measured: the
     commit was refused by V16c naming the unapproved blob. Reading its manifest needs no edit.
 
     The EMITTER of a row is the registry step whose name is the label with spaces as underscores
     when that step declares a `module` (`agent gate` -> `agent_gate` -> `tools/verify/agent_gate.py`);
     otherwise the row is computed inside `batch.py` and its emitter is `batch.py`, which records
-    the gating `decls` and `pdf_coupling` — so no such row can ever be skippable."""
+    the gating `decls` and `no_pdf` — so no such row can ever be skippable."""
     import ast
     try:
         with open(src_path or BATCH_SRC, encoding="utf-8") as fh:
@@ -1435,15 +1435,13 @@ PRE_PUSH_PLAN = [
     ("check_prose", "BLOCK", "prose caps, baselined; NEW sites only"),
     ("check_encoding", "BLOCK", "BOM + undecodable BLOCK; suspected double-encoding WARNS"),
     ("decls", "BLOCK", "every new declaration has #print axioms + an ssot.json row"),
-    ("check_hashes", "BLOCK", "build-script fingerprints match register.md"),
-    # ⚠ NOT advisory: scan_pdfs' exit code IS the hook's when everything else passes, so it
-    # can block a push on its own. Calling it "report" while it did exactly that is a
-    # manifest that lies, which is worse than no manifest (/rely pass 3 and 4).
-    ("scan_pdfs", "BLOCK", "PDF asset scan — its exit code becomes the hook's"),
+    # (`check_hashes` and `scan_pdfs` left this table at v7.0 with the PDFs, the build scripts and
+    # `register.md` they checked. The surviving property — no PDF enters the tree — is the
+    # `no pdf` leg inside `batch prepush`.)
     # ⚠ `/rely` is NOT a push leg: its obligation is the ledger's, at TAG
     # (`coverage_gap(step='rely', action='tag')`). Said here too, because a manifest that
     # over-states at ONE entry point is the same defect as over-stating at all four.
-    ("batch prepush", "BLOCK", "purity, ssot, pdf coupling, prior-art attribution and the review "
+    ("batch prepush", "BLOCK", "purity, ssot, no pdf, prior-art attribution and the review "
                                "signals (/rely is owed at TAG in the ledger, not here)"),
 ]
 
@@ -1547,8 +1545,6 @@ PRE_PUSH_EXPECT = [
     ("check_prose", ("check_prose.py", "--block", "--record"), (0,)),
     ("check_encoding", ("check_encoding.py", "--block", "--record"), (0,)),
     ("decls", ("batch.py", "decls", "--block", "--record"), (0,)),
-    ("check_hashes", ("check_hashes.py", "--record"), (0,)),
-    ("scan_pdfs", ("scan_pdfs.py",), (0,)),
     ("batch prepush", ("batch.py", "prepush"), (0,)),
 ]
 
@@ -2008,31 +2004,12 @@ def _pre_push(stream):
               % os.path.dirname(SELF))
         return 1
 
-    _rc_hashes = recorded("check_hashes.py")
-    # ⚠ `BLOCKMSG-1`: a RECORDING refusal (exit 2/4 — e.g. V16c, an unapproved build of the
-    #   checker) printed the HASH-MISMATCH remedy below, sending the reader to register.md,
-    #   where every hash was OK. `recorded` has already named the recording failure.
-    if _rc_hashes in NOT_RECORDED:
-        return 1
-    if _rc_hashes != 0:
-        print("\nPush blocked: build-script hash mismatch vs register.md.")
-        print("A script changed without completing the four-step workflow")
-        print("(change + version bump + PDF rebuild + hash update).")
-        print("⚠ Writing it into .claude-local/DEFECTS.md does NOT clear this gate: nothing reads")
-        print("  that file, and this leg recomputes from the checker on every run.")
-        return 1
-
-    # ⚠ scan_pdfs lives in `scripts/`, NOT in this bundle. It is a BUILD-side tool (it checks
-    # PDF assets and font registrations), and it moved with the build scripts on 2026-08-15
-    # while this call kept looking here. Measured by /rely: `py("scan_pdfs.py") -> 2`, and
-    # `pre_push` returns that, so EVERY push exited 2 with a bare [Errno 2] at the end of an
-    # otherwise-green run. It failed CLOSED, which is why it is ordinary rather than bedrock —
-    # but an unexplained exit 2 on a green run is precisely the shape that trains the
-    # `--no-verify` reflex, which this project has already had fire twice.
-    # ⚠ No hand-written append: `run()` records it, like every other child. The hand-patch that
-    #   used to sit here was exactly the R3-1 defect -- delete the call below and the append
-    #   claimed the row anyway.
-    scan_exit = run(sys.executable, os.path.join(REPO, "scripts", "scan_pdfs.py"))
+    # ⚠ v7.0: the `check_hashes` leg (build-script fingerprints vs `register.md`) and the
+    #   `scripts/scan_pdfs.py` leg (PDF fonts, glyphs, expected outputs) are RETIRED with the PDFs.
+    #   Both are deleted here rather than left to fail: `check_hashes` raised on a missing
+    #   `register.md` and a missing `scan_pdfs.py` made EVERY push exit 2 (measured once already,
+    #   /rely). Their ledger step `check_hashes` is kept registered with `actions: []` (ruling 137a);
+    #   the property that survives, no PDF entering the tree, is `batch prepush`'s `no pdf` leg.
 
     # Routing + review signals, computed from the RANGES BEING PUSHED. This is the one call that
     # `batch.py` could not make correctly on its own (REL-1): it had only the working tree, which
@@ -2057,17 +2034,12 @@ def _pre_push(stream):
                 os.environ[var] = old
     if rc != 0:
         print("\nPush blocked: the pre-push pipeline reported a failure above.")
-        # ⚠⚠ EXACTLY ONE LEG HAS A HUMAN-ACCEPT ROUTE, AND NAMING MORE WOULD BE THE DEFECT THIS
-        # LINE WAS JUST FIXED FOR. Being a registered ledger step is NECESSARY but NOT SUFFICIENT:
-        # the leg must also CONSULT the ledger before blocking, and only `pdf coupling` does
-        # (`batch.pdf_coupling_accepts`, step `pdf_coupling_in_push`). `check_paths`, `check_moved`,
-        # `check_negatives` and `check_hashes` are registered and admitted and still recompute from
-        # their checker every run, so a signature against them changes nothing at this gate.
-        # `purity`, `ssot` and `prior_art_attrib` are not registered steps at all.
-        print("The ONLY leg here with a human-accept route is `pdf coupling`: an accepted FAIL")
-        print("recorded as `pdf_coupling_in_push` over those exact (path, blob) pairs is not a")
-        print("block. Every other leg above must be FIXED — a signature does not reach them, and")
-        print("⚠ writing any of them into .claude-local/DEFECTS.md clears nothing.")
+        # ⚠⚠ NO LEG HERE HAS A HUMAN-ACCEPT ROUTE ANY MORE. The only one that did, `pdf coupling`
+        # (`pdf_coupling_in_push`), was retired at v7.0 with the PDFs. Every leg recomputes from its
+        # checker on every run, so a ledger signature changes nothing at this gate.
+        print("No leg here has a human-accept route: every leg above must be FIXED — a signature")
+        print("does not reach them, and ⚠ writing any of them into .claude-local/DEFECTS.md clears")
+        print("nothing.")
         # ⚠ This line used to read "This gate is mirrored in CI: a local bypass only defers the
         # block to the PR." That is FALSE and was measured false 2026-08-10: grepping all four
         # workflows for any checker returns nothing — CI runs `lake build`. Telling the operator a
@@ -2085,11 +2057,9 @@ def _pre_push(stream):
     if reconcile("push", PRE_PUSH_EXPECT, refs=REFS_SEEN, skipped=skip):
         return 1
 
-    if scan_exit == 0:
-        write_green_receipt(key, skip, child_off)
-    else:
-        _receipt_state(NOT_WRITTEN_RED, "scan_pdfs exited %d, so this run was not green" % scan_exit)
-    return scan_exit
+    # Every branch above that is not green has already returned 1, so reaching here IS green.
+    write_green_receipt(key, skip, child_off)
+    return 0
 
 
 # ------------------------------------------------------------------ advisory-skip controls
@@ -3393,12 +3363,13 @@ def _ctl_cc_early_key_used(m):
 
 
 def _ctl_blockmsg(m):
-    """`BLOCKMSG-1`: a RECORDING refusal on check_hashes (exit 4) blocks and names the refusal, and
-    does NOT print the hash-mismatch remedy; a real mismatch (exit 1) still prints it. Both
-    directions, read from the guard's own message, because both exit 1."""
-    r4 = _simulate(m, codes={("check_hashes.py",): 4})
-    r1 = _simulate(m, red=(("check_hashes.py",),))
-    mism = "build-script hash mismatch vs register.md"
+    """`BLOCKMSG-1`: a RECORDING refusal on a recorded leg (exit 4) blocks and names the refusal, and
+    does NOT print that leg's finding remedy; a real finding (exit 1) still prints it. Both
+    directions, read from the guard's own message, because both exit 1. Re-targeted at v7.0 from
+    the retired `check_hashes` leg to `check_moved`, which carries the same guard shape."""
+    r4 = _simulate(m, codes={("check_moved.py", "--block"): 4})
+    r1 = _simulate(m, red=(("check_moved.py", "--block"),))
+    mism = "something still points at a relocated path"
     ok4 = r4["rc"] == 1 and "REFUSED its record" in r4["out"] and mism not in r4["out"]
     ok1 = r1["rc"] == 1 and mism in r1["out"] and "REFUSED its record" not in r1["out"]
     return ok4 and ok1, ("exit 4 -> rc=%s, refusal named=%s, mismatch remedy printed=%s; exit 1 -> "
@@ -3526,9 +3497,9 @@ _CONTROLS = [
      "    key, _why = _SCHED.early_key if _SCHED is not None else push_key(REF_TUPLES)",
      "    key, _why = push_key(REF_TUPLES)"),
     # ⚠ BLOCKMSG-1 / HOOK-R5-2 / HOOK-R5-3 / LED-8 (2026-10-14): each mutant removes the one fix.
-    ("msg  a recording refusal is not a hash mismatch", _ctl_blockmsg,
-     "    if _rc_hashes in NOT_RECORDED:\n        return 1\n    if _rc_hashes != 0:",
-     "    if _rc_hashes != 0:"),
+    ("msg  a recording refusal is not a finding", _ctl_blockmsg,
+     "    if _rc_moved in NOT_RECORDED:\n        return 1\n    if _rc_moved != 0:",
+     "    if _rc_moved != 0:"),
     ("msg  exit 4 is explained as a REFUSAL", _ctl_blockmsg,
      "    elif rc == 4:\n        # ⚠ 4 IS",
      "    elif False:\n        # ⚠ 4 IS"),
@@ -3586,8 +3557,10 @@ _CONTROLS = [
      '        return UNREADABLE, None, "receipt is not valid JSON',
      '        return NO_RECEIPT, None, "receipt is not valid JSON'),
     ("writer  a green unskipped run mints a receipt", _ctl_writes,
-     "    if scan_exit == 0:\n        write_green_receipt(key, skip, child_off)",
-     "    if False:\n        write_green_receipt(key, skip, child_off)"),
+     "    # Every branch above that is not green has already returned 1, so reaching here IS green.\n"
+     "    write_green_receipt(key, skip, child_off)",
+     "    # Every branch above that is not green has already returned 1, so reaching here IS green.\n"
+     "    pass"),
     # ⚠ The eight below close ORDINARY-1 and ORDINARY-2 of the 2026-09-30 `/rely` round; each
     #   mutant is the reviewer's own (M1, M2, M3, M4, M6, M8, M12) or, for (h), the inherited opt-out.
     ("(h) an inherited opt-out mints no receipt", _ctl_h_inherited_optout,

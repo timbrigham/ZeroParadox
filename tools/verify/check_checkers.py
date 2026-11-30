@@ -79,6 +79,14 @@ ORPHAN_EXEMPT = {
     # imported by every gating checker and invoked by no entry point. Property 4 is the only one
     # that cannot apply; properties 1-3 now do.
     "vendored.py": "shared definition of the exemption surface; imported, never invoked",
+    # ⚠ v7.0 HOLDOVER WITH AN EXPIRY, not a standing exemption. `check_hashes` fingerprinted the PDF
+    # build scripts against `register.md`; it was unwired from every gate in the tooling change for
+    # the PDF removal (rulings 57-62, 133-137a). The FILE stays only because `register.md`,
+    # `CLAUDE.md` and `tools/process/document-workflow.md` still cite it by path, and deleting it
+    # first would turn those citations into blocking dead pointers. EXPIRES WITH THE DELETION CHANGE:
+    # that change deletes this file, this row and its `ci_report.SELFTESTS` entry together.
+    "check_hashes.py": "retired at v7.0, unwired; kept only until register.md and CLAUDE.md, "
+                       "which cite it, leave in the PDF-deletion change (delete this row then)",
 }
 
 

@@ -66,8 +66,9 @@ them, which is why it cannot run from a public clone and now says so instead of 
 human to remember a copy step on every commit, and `register.md` fingerprinted only the PRIVATE
 copy — so the PUBLISHED script sat outside the integrity check entirely. `scan_pdfs.py` drifted on
 2026-05-20 and nothing noticed for three months. A mirror plus a discipline is strictly worse than
-one file: it adds a way to be wrong and removes the way to detect it. `check_hashes.py` now
-fingerprints `scripts/`, so **what `register.md` attests to is exactly what a reader can download.**
+one file: it adds a way to be wrong and removes the way to detect it. `check_hashes.py`
+fingerprinted `scripts/`, so what `register.md` attested to was exactly what a reader could download.
+⚠ Since 2026-11-30 it runs at no gate (manual only); the fingerprints retire with the PDFs at v7.0.
 
 **The four-step rule for changing a build script is unchanged** — edit, bump the internal version,
 rebuild the PDF, update the hash token in `register.md`. Only the copy step is gone.

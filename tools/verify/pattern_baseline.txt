@@ -31,7 +31,7 @@ CLAUSE_BREAK	[,;:()—–]
 DECL_SRC	^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|scoped)\s+)*(?:theorem|lemma)\s+([^\W\d][\w'.!?]*)
 DECL_TOKEN	`@?([^\W\d][\w'.!?]*)`
 EVIDENCE	measur|UNCLASSIFIED|retract|corrected|does \*\*not\*\* show|does not show|no such re-proof|not attempted|reduction|taboo|em_of_wellOrder_comparable|wem_of_fixedPointFree|in the type|in the TYPE|strict_cofix_nonempty|open question|is open|destructor|eliminator|M\.children|M\.dest|axiom-free witness|does not settle|honest tier|not classified|\(open\)|NOT claimed|not claimed|choice-free outright|choice-free \(his|Thm 1\b|Theorem 1\b
-FLOOR_BUILD	21
+FLOOR_BUILD	4
 FLOOR_LEAN	113
 FLOOR_MD	35
 IMPOSSIBLE	cannot\s+be|can\s+not\s+be|can't\s+be|can’t\s+be|could\s+not\s+be|cannot\s+satisfy|cannot\s+exist|cannot\s+hold|is\s+impossible
@@ -178,53 +178,53 @@ EXEMPT_FILES	nb.txt
 EXEMPT_FILES	phase2_file_list.txt
 EXEMPT_FILES	scope_baseline.txt
 GLOB_REF	\.claude-local[/\\](?:check_\w*\*\w*\.py|proposed_pre_\w*\*\w*_hook\.sh|\w*\*\w*_baseline\.txt|build_zp\w*\*\w*\.py|gate_round\w*\*\w*\.json)
-MOVED	\.claude-local[\\/]PDF_Rendering_Standards\.md	scripts/PDF_Rendering_Standards.md
+MOVED	\.claude-local[\\/]PDF_Rendering_Standards\.md	retired at v7.0 (was scripts/PDF_Rendering_Standards.md; the v6.0 DOI is the archive)
 MOVED	\.claude-local[\\/]batch\.py	tools/verify/batch.py
 MOVED	\.claude-local[\\/]build_bottom_matrix\.py	scripts/build_bottom_matrix.py
 MOVED	\.claude-local[\\/]build_dictionary_map\.py	scripts/build_dictionary_map.py
-MOVED	\.claude-local[\\/]build_foreword\.py	scripts/build_foreword.py
+MOVED	\.claude-local[\\/]build_foreword\.py	retired at v7.0 (was scripts/build_foreword.py; the v6.0 DOI is the archive)
 MOVED	\.claude-local[\\/]build_manifest\.py	scripts/build_manifest.py
 MOVED	\.claude-local[\\/]build_snap_map\.py	scripts/build_snap_map.py
-MOVED	\.claude-local[\\/]build_tools\.py	scripts/build_tools.py
-MOVED	\.claude-local[\\/]build_zp_choice_free_core\.py	scripts/build_zp_choice_free_core.py
-MOVED	\.claude-local[\\/]build_zpa\.py	scripts/build_zpa.py
-MOVED	\.claude-local[\\/]build_zpa_companion\.py	scripts/build_zpa_companion.py
-MOVED	\.claude-local[\\/]build_zpb\.py	scripts/build_zpb.py
-MOVED	\.claude-local[\\/]build_zpb_companion\.py	scripts/build_zpb_companion.py
-MOVED	\.claude-local[\\/]build_zpc\.py	scripts/build_zpc.py
-MOVED	\.claude-local[\\/]build_zpc_companion\.py	scripts/build_zpc_companion.py
-MOVED	\.claude-local[\\/]build_zpd\.py	scripts/build_zpd.py
-MOVED	\.claude-local[\\/]build_zpd_companion\.py	scripts/build_zpd_companion.py
-MOVED	\.claude-local[\\/]build_zpe\.py	scripts/build_zpe.py
-MOVED	\.claude-local[\\/]build_zpe_companion\.py	scripts/build_zpe_companion.py
-MOVED	\.claude-local[\\/]build_zpf\.py	scripts/build_zpf.py
-MOVED	\.claude-local[\\/]build_zpf_companion\.py	scripts/build_zpf_companion.py
-MOVED	\.claude-local[\\/]build_zpg\.py	scripts/build_zpg.py
-MOVED	\.claude-local[\\/]build_zpg_companion\.py	scripts/build_zpg_companion.py
-MOVED	\.claude-local[\\/]build_zph\.py	scripts/build_zph.py
-MOVED	\.claude-local[\\/]build_zph_companion\.py	scripts/build_zph_companion.py
-MOVED	\.claude-local[\\/]build_zph_native_addendum\.py	scripts/build_zph_native_addendum.py
-MOVED	\.claude-local[\\/]build_zpi\.py	scripts/build_zpi.py
-MOVED	\.claude-local[\\/]build_zpi_companion\.py	scripts/build_zpi_companion.py
-MOVED	\.claude-local[\\/]build_zpj\.py	scripts/build_zpj.py
-MOVED	\.claude-local[\\/]build_zpj_afa_addendum\.py	scripts/build_zpj_afa_addendum.py
-MOVED	\.claude-local[\\/]build_zpj_companion\.py	scripts/build_zpj_companion.py
-MOVED	\.claude-local[\\/]build_zpj_keystone_addendum\.py	scripts/build_zpj_keystone_addendum.py
-MOVED	\.claude-local[\\/]build_zpj_wheel_addendum\.py	scripts/build_zpj_wheel_addendum.py
-MOVED	\.claude-local[\\/]build_zpj_wheel_companion\.py	scripts/build_zpj_wheel_companion.py
-MOVED	\.claude-local[\\/]build_zpk\.py	scripts/build_zpk.py
-MOVED	\.claude-local[\\/]build_zpk_companion\.py	scripts/build_zpk_companion.py
-MOVED	\.claude-local[\\/]build_zpl\.py	scripts/build_zpl.py
-MOVED	\.claude-local[\\/]build_zpl_companion\.py	scripts/build_zpl_companion.py
-MOVED	\.claude-local[\\/]build_zpm\.py	scripts/build_zpm.py
-MOVED	\.claude-local[\\/]build_zpm_companion\.py	scripts/build_zpm_companion.py
-MOVED	\.claude-local[\\/]build_zpn\.py	scripts/build_zpn.py
-MOVED	\.claude-local[\\/]build_zpp\.py	scripts/build_zpp.py
-MOVED	\.claude-local[\\/]build_zpq\.py	scripts/build_zpq.py
-MOVED	\.claude-local[\\/]build_zpr\.py	scripts/build_zpr.py
-MOVED	\.claude-local[\\/]build_zpr_addendum\.py	scripts/build_zpr_addendum.py
+MOVED	\.claude-local[\\/]build_tools\.py	retired at v7.0 (was scripts/build_tools.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zp_choice_free_core\.py	retired at v7.0 (was scripts/build_zp_choice_free_core.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpa\.py	retired at v7.0 (was scripts/build_zpa.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpa_companion\.py	retired at v7.0 (was scripts/build_zpa_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpb\.py	retired at v7.0 (was scripts/build_zpb.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpb_companion\.py	retired at v7.0 (was scripts/build_zpb_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpc\.py	retired at v7.0 (was scripts/build_zpc.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpc_companion\.py	retired at v7.0 (was scripts/build_zpc_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpd\.py	retired at v7.0 (was scripts/build_zpd.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpd_companion\.py	retired at v7.0 (was scripts/build_zpd_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpe\.py	retired at v7.0 (was scripts/build_zpe.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpe_companion\.py	retired at v7.0 (was scripts/build_zpe_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpf\.py	retired at v7.0 (was scripts/build_zpf.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpf_companion\.py	retired at v7.0 (was scripts/build_zpf_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpg\.py	retired at v7.0 (was scripts/build_zpg.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpg_companion\.py	retired at v7.0 (was scripts/build_zpg_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zph\.py	retired at v7.0 (was scripts/build_zph.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zph_companion\.py	retired at v7.0 (was scripts/build_zph_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zph_native_addendum\.py	retired at v7.0 (was scripts/build_zph_native_addendum.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpi\.py	retired at v7.0 (was scripts/build_zpi.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpi_companion\.py	retired at v7.0 (was scripts/build_zpi_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpj\.py	retired at v7.0 (was scripts/build_zpj.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpj_afa_addendum\.py	retired at v7.0 (was scripts/build_zpj_afa_addendum.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpj_companion\.py	retired at v7.0 (was scripts/build_zpj_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpj_keystone_addendum\.py	retired at v7.0 (was scripts/build_zpj_keystone_addendum.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpj_wheel_addendum\.py	retired at v7.0 (was scripts/build_zpj_wheel_addendum.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpj_wheel_companion\.py	retired at v7.0 (was scripts/build_zpj_wheel_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpk\.py	retired at v7.0 (was scripts/build_zpk.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpk_companion\.py	retired at v7.0 (was scripts/build_zpk_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpl\.py	retired at v7.0 (was scripts/build_zpl.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpl_companion\.py	retired at v7.0 (was scripts/build_zpl_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpm\.py	retired at v7.0 (was scripts/build_zpm.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpm_companion\.py	retired at v7.0 (was scripts/build_zpm_companion.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpn\.py	retired at v7.0 (was scripts/build_zpn.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpp\.py	retired at v7.0 (was scripts/build_zpp.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpq\.py	retired at v7.0 (was scripts/build_zpq.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpr\.py	retired at v7.0 (was scripts/build_zpr.py; the v6.0 DOI is the archive)
+MOVED	\.claude-local[\\/]build_zpr_addendum\.py	retired at v7.0 (was scripts/build_zpr_addendum.py; the v6.0 DOI is the archive)
 MOVED	\.claude-local[\\/]check_classes\.py	tools/verify/check_classes.py
-MOVED	\.claude-local[\\/]check_hashes\.py	tools/verify/check_hashes.py
+MOVED	\.claude-local[\\/]check_hashes\.py	retired at v7.0 (was tools/verify/check_hashes.py; the v6.0 DOI is the archive)
 MOVED	\.claude-local[\\/]check_invariants\.py	tools/verify/check_invariants.py
 MOVED	\.claude-local[\\/]check_modal\.py	tools/verify/check_modal.py
 MOVED	\.claude-local[\\/]check_paths\.py	tools/verify/check_paths.py
@@ -246,13 +246,17 @@ MOVED	\.claude-local[\\/]proposed_pre_commit_hook\.sh	tools/verify/proposed_pre_
 MOVED	\.claude-local[\\/]proposed_pre_push_hook\.sh	tools/verify/proposed_pre_push_hook.sh
 MOVED	\.claude-local[\\/]prose_baseline\.txt	tools/verify/prose_baseline.txt
 MOVED	\.claude-local[\\/]report\.py	tools/verify/report.py
-MOVED	\.claude-local[\\/]scan_pdfs\.py	scripts/scan_pdfs.py
+MOVED	\.claude-local[\\/]scan_pdfs\.py	retired at v7.0 (was scripts/scan_pdfs.py; the v6.0 DOI is the archive)
 MOVED	\.claude-local[\\/]selfheal\.py	tools/verify/selfheal.py
 MOVED	\.claude-local[\\/]ship\.py	tools/verify/ship.py
 MOVED	\.claude-local[\\/]vendored\.py	tools/verify/vendored.py
 MOVED	\.claude-local[\\/]vendored_files\.txt	tools/verify/vendored_files.txt
 MOVED	\.claude-local[\\/]where\.py	tools/verify/where.py
-MOVED	\.claude-local[\\/]zp_utils\.py	scripts/zp_utils.py
+MOVED	\.claude-local[\\/]zp_utils\.py	retired at v7.0 (was scripts/zp_utils.py; the v6.0 DOI is the archive)
+_GENERATORS	build_bottom_matrix.py
+_GENERATORS	build_dictionary_map.py
+_GENERATORS	build_manifest.py
+_GENERATORS	build_snap_map.py
 _MOVED_BUILDS	build_bottom_matrix.py
 _MOVED_BUILDS	build_dictionary_map.py
 _MOVED_BUILDS	build_foreword.py
@@ -301,9 +305,47 @@ _MOVED_FAMILIES	build_zp\w*\*\w*\.py
 _MOVED_FAMILIES	check_\w*\*\w*\.py
 _MOVED_FAMILIES	gate_round\w*\*\w*\.json
 _MOVED_FAMILIES	proposed_pre_\w*\*\w*_hook\.sh
+_RETIRED_BUILDERS	build_foreword.py
+_RETIRED_BUILDERS	build_tools.py
+_RETIRED_BUILDERS	build_zp_choice_free_core.py
+_RETIRED_BUILDERS	build_zpa.py
+_RETIRED_BUILDERS	build_zpa_companion.py
+_RETIRED_BUILDERS	build_zpb.py
+_RETIRED_BUILDERS	build_zpb_companion.py
+_RETIRED_BUILDERS	build_zpc.py
+_RETIRED_BUILDERS	build_zpc_companion.py
+_RETIRED_BUILDERS	build_zpd.py
+_RETIRED_BUILDERS	build_zpd_companion.py
+_RETIRED_BUILDERS	build_zpe.py
+_RETIRED_BUILDERS	build_zpe_companion.py
+_RETIRED_BUILDERS	build_zpf.py
+_RETIRED_BUILDERS	build_zpf_companion.py
+_RETIRED_BUILDERS	build_zpg.py
+_RETIRED_BUILDERS	build_zpg_companion.py
+_RETIRED_BUILDERS	build_zph.py
+_RETIRED_BUILDERS	build_zph_companion.py
+_RETIRED_BUILDERS	build_zph_native_addendum.py
+_RETIRED_BUILDERS	build_zpi.py
+_RETIRED_BUILDERS	build_zpi_companion.py
+_RETIRED_BUILDERS	build_zpj.py
+_RETIRED_BUILDERS	build_zpj_afa_addendum.py
+_RETIRED_BUILDERS	build_zpj_companion.py
+_RETIRED_BUILDERS	build_zpj_keystone_addendum.py
+_RETIRED_BUILDERS	build_zpj_wheel_addendum.py
+_RETIRED_BUILDERS	build_zpj_wheel_companion.py
+_RETIRED_BUILDERS	build_zpk.py
+_RETIRED_BUILDERS	build_zpk_companion.py
+_RETIRED_BUILDERS	build_zpl.py
+_RETIRED_BUILDERS	build_zpl_companion.py
+_RETIRED_BUILDERS	build_zpm.py
+_RETIRED_BUILDERS	build_zpm_companion.py
+_RETIRED_BUILDERS	build_zpn.py
+_RETIRED_BUILDERS	build_zpp.py
+_RETIRED_BUILDERS	build_zpq.py
+_RETIRED_BUILDERS	build_zpr.py
+_RETIRED_BUILDERS	build_zpr_addendum.py
 _VERIFY	batch
 _VERIFY	check_classes
-_VERIFY	check_hashes
 _VERIFY	check_invariants
 _VERIFY	check_modal
 _VERIFY	check_paths

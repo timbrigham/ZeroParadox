@@ -12,9 +12,11 @@ you consult while doing the work rather than the part that has to fire in the mo
 table (the single derived copy). That is the whole path.** Update `register.md` first, propagate to
 README in the same session.
 
-⭐ **`check_hashes.py` compares the two tables on every run**, joined on the **PDF filename** — never
-the `ZP-X` code, because four register rows begin `ZP-J`. It found **five** stale README rows on its
-first run and caught the author drifting the same way twice more within the hour.
+⚠ **v7.0 (2026-11-30): `check_hashes.py` no longer runs at any gate.** It compared the two tables,
+joined on the **PDF filename**, and fingerprinted the build scripts; both properties retire with the
+PDFs (rulings 57-62, 133-137a), so it was unwired from the pre-push hook and CI ahead of the deletion.
+The file stays only until this document, `register.md` and `CLAUDE.md` stop citing it. Until then a
+manual run still works, and nothing blocks on it.
 
 ⚠ **GUIDE.md is deliberately NOT in the comparison, because it carries no version numbers at all.**
 Measured 2026-08-19: `grep -c` returns 0. Its Reading Paths link flat filenames and delegate version
@@ -292,7 +294,7 @@ This rule applies to both directions:
 - **Only comments or docstrings changed:** `python tools/verify/check_hashes.py --sync-hash <KEY>`. It compares the working script against the last committed blob the register token attests to, modulo comments and docstrings, and refuses anything else.
 - **Code changed but the output should not have:** `--sync-hash` refuses this by design. Copy the current PDF to the scratchpad, rebuild, and run `python tools/verify/pdf_same.py <old> <new>`. It exits 0 only when both files open, the page counts match, every page renders to identical pixels (pypdfium2, scale 2.0), the `pypdf` extracted text is identical (the extraction `check_paths.py --claim` uses), AND the document-level content is identical: the document information dictionary (every key, `/Title` included), XMP metadata, the outline and every other catalog entry, and every page's annotations (link targets, borders, appearance streams). Only exit 0 licenses hand-setting the token; put the command and its output in the commit message. Exit 1 (DIFFERENT) or exit 2 (CANNOT-DECIDE, which also covers an unreadable file, a failed import and any crash) means the four-step rule applies. An empty text diff alone is not proof: a reversed diagram arrow, a fill colour and bold type all extract to identical text, and a changed `title=` changes neither pixels nor text. **This route works only within the calendar month of the last build:** every build stamps its month into the subtitle meta line, so a rebuild in a later month is a correct DIFFERENT on that line (measured `/rely` 2026-10-04: an unchanged rebuild against the September PDF read DIFFERENT, one in the same month was byte-identical). Outside that month the four-step rule applies. (Tim, ruling R4 2026-10-03; proof tightened to pixel-identical pages 2026-10-04, and to document-level content the same day.)
 
-**Session start check:** Run `python tools/verify/check_hashes.py` at the start of any session that will touch build scripts. A mismatch means a script was modified without completing either route above.
+**Session start check:** Run `python tools/verify/check_hashes.py` at the start of any session that will touch build scripts. A mismatch means a script was modified without completing either route above. ⚠ Since 2026-11-30 this is MANUAL ONLY: the pre-push hook no longer runs it (the PDFs leave at v7.0), so nothing blocks on a mismatch.
 
 A hash mismatch is not a "rebuild needed" signal — it means a version bump was skipped, until `pdf_same.py` shows otherwise. Do not rebuild a visible change without incrementing the version number.
 

@@ -15,10 +15,10 @@ agreement.
 **TRIGGER — audit BOTH files when any of these happens:** a document is versioned up · an open
 question is closed · a claim's status changes · a document is added or archived.
 
-⭐ **`check_hashes.py` mechanically compares `register.md` against README's Framework table** on
-every run, joined on the **PDF filename** (never the `ZP-X` code — four register rows begin `ZP-J`).
-**Update `register.md` FIRST and propagate to README in the same session**; the check found five
-stale README rows on its first run.
+⚠ **`check_hashes.py` no longer compares `register.md` against README's Framework table at any
+gate** (unwired 2026-11-30; `register.md` and the PDFs leave at v7.0). Until they do, **update
+`register.md` FIRST and propagate to README in the same session** by hand; a manual
+`python tools/verify/check_hashes.py` still runs the comparison.
 
 ⚠ **GUIDE.md carries NO version numbers, deliberately, and that is a property to preserve.** Check
 its link *targets* resolve; **never** "sync" a version into it. A version number appearing in

@@ -60,8 +60,9 @@ below stands as GUIDANCE, reached from `R-EDITLEAN` step 3 and `R-COREOBJ`.
 
 **Before fresh mathematical development, read the whole relevant subsystem. Do not start from
 targeted search.** This is scoped to *development*; error-sweeps have their own discipline and a
-different unit — for prose that ships, the sweep unit is the RENDERED PDF text, never the source
-(`R-DEFECTCLASS` carries that now).
+different unit — for prose that ships, the sweep runs on what a reader meets (`R-DEFECTCLASS`
+carries that now). ⚠ Since 2026-11-30 `check_paths --claim` no longer reads rendered PDF text: the
+PDFs leave at v7.0, and the sweep says "rendered PDFs: RETIRED" rather than counting them.
 
 ```
 python tools/verify/where.py "<Tim's phrasing, verbatim>"      # -> ranked folders + token cost
@@ -95,9 +96,11 @@ declaratives — and the ORDERING rule that the Take goes in *before* the gates 
 `tools/process/gated-conventions.md`. This line is a pointer because a second copy of that rule was
 nearly written here on 2026-09-16 and would have drifted.
 
-**Not this, for error-sweeps.** A claim-sweep's unit is the **rendered PDF text**, never the source —
+**Not this, for error-sweeps.** A claim-sweep's unit was the **rendered PDF text**, never the source —
 a claim survived four vocabulary changes and one split across two Python string literals. See
-`vocabulary_reference.md`.
+`vocabulary_reference.md`. ⚠ That surface is RETIRED (2026-11-30, v7.0): `check_paths --claim` now
+sweeps `.md`, `.lean`, tracked `.py` and the HTML/`.zenodo.json` pages, and reports any PDF it is
+handed as NOT SWEPT.
 
 ## High-Value Insight Capture — Standing Rule
 
