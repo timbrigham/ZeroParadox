@@ -25,8 +25,8 @@ by typeclass requirement, as the class field `botCode_is_quine`. The KleeneStruc
 was motivated by reading (1)–(4) as naming the same structural role in four formal languages. That
 reading splits in two. Its identity half is retired: no code is equated with ⊥, and (4) is compared
 with (1)–(3) through the die's Quine-atom role, which under the `eval` step no single code occupies
-and, for computable `eval`-respecting maps, a class of codes does (Key insight, below). Its running
-half, whether ⊥ of `L` actually executes, is the execution chart's question; the DA-1 row of `CLAIMS.md` gives that chart's reading, DA-1's precondition, beside the slot chart's theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER. No field asserts
+and, for computable `eval`-respecting maps, a class of codes does (Key insight, below). For its running
+half, whether ⊥ of `L` actually executes, see the DA-1 row of `CLAIMS.md`. No field asserts
 either half, and no theorem in this corpus relates `botCode` to `bot` (not located as of
 2026-11-01, searched as follows: `ZeroParadox/**/*.lean` for `botCode`, for `KleeneStructure`, and
 for "computational face" / "same structural"; no hit states a relation between `botCode` and
@@ -53,7 +53,7 @@ The reading this insight recorded was that ⊥ in the computational instantiatio
 not a state OF a Turing machine but the universal Turing machine U in its ground state, and that
 U is not a description awaiting an external executor but its own executor. No theorem in this
 file establishes it, and it splits in two. Its identity half (that ⊥ IS a particular machine or
-code) is retired, below. Its running half splits again: whether ⊥ of `L` actually executes is the execution chart's question; the DA-1 row of `CLAIMS.md` gives that chart's reading, DA-1's precondition, beside the slot chart's theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER; that, if it executes, nothing outside it is the executor is DA-1's Path 1
+code) is retired, below. Its running half splits again: whether ⊥ of `L` actually executes (for that, see the DA-1 row of `CLAIMS.md`); and that, if it executes, nothing outside it is the executor is DA-1's Path 1
 reading (ZP-E § IV), which rules out an external executor and not an inert ⊥.
 
 What Lean supplies underneath: Kleene's second recursion theorem (Mathlib:
@@ -70,7 +70,7 @@ self-printing codes, with `F` the map `selfPrintOrDelegate`, some self-printing 
 The set-side charts are in `ZeroParadox/Settheory/Wall.lean` (no `ZFSet` occupies it) and
 `ZeroParadox/Settheory/Coalgebra.lean` (a coalgebra point does). No equation across `Code` and `L`
 is stated; one would be ill-typed. So the reading that the class's `botCode` is ⊥'s computational
-witness keeps no identity half: each code chart has its own occupancy, step by step, as above. Whether ⊥ of `L` actually executes is the execution chart's question; the DA-1 row of `CLAIMS.md` gives that chart's reading, DA-1's precondition, beside the slot chart's theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER.
+witness keeps no identity half: each code chart has its own occupancy, step by step, as above. Whether ⊥ of `L` actually executes: see the DA-1 row of `CLAIMS.md`.
 
 **Prior art for relating hyperset fixed points to self-application** (closest located as of
 2026-11-03). Barwise & Moss 1996, *Vicious Circles*, § 3.4, pp. 42-43: they review Kleene's

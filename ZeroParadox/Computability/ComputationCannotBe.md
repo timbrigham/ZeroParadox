@@ -34,7 +34,7 @@ load-bearing, the commitment carrying it is named.
 ## The commitments the glosses name
 
 * **`KleeneStructure`** — its identity reading (that `botCode` is the computational face of ⊥ of `L`) is
-  retired; whether ⊥ of `L` actually executes is the execution chart's question; the DA-1 row of `CLAIMS.md` gives that chart's reading, DA-1's precondition, beside the slot chart's theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER. The field `botCode_is_quine` supplies
+  retired; for whether ⊥ of `L` actually executes, see the DA-1 row of `CLAIMS.md`. The field `botCode_is_quine` supplies
   only a periodicity condition, which constant codes meet.
 * **The self-loop commitment** — whether ⊥ of a `ZPSemilattice`, read as a configuration, self-loops: the
   `Reading:` above `loop_unfolds_to_infinity` in `ZeroParadox/Computability/ComputationCannotBe.lean`.
@@ -45,6 +45,6 @@ load-bearing, the commitment carrying it is named.
 
 ## Occurrence, which the glosses also name
 
-Not one of the commitments above: whether the snap occurs is stated in the DA-1 row of `CLAIMS.md`, in the execution chart as DA-1's precondition and in the slot chart as theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER. The `.lean` glosses' term "the occurrence commitment" names it. T-SNAP holds with nothing moving
+Not one of the commitments above. For whether the snap occurs, see the DA-1 row of `CLAIMS.md`. The `.lean` glosses' term "the occurrence commitment" names it. T-SNAP holds with nothing moving
 (`tsnap_holds_but_nothing_moves`). In the computational face the framework reads occurrence as
 halting (`occurs_iff_halts`); that identification is a modelling choice, not a theorem.

@@ -156,7 +156,7 @@ transition, never that one occurs: `ZeroParadox/Order/Snap.lean` says so in its 
 makes it checkable with `tsnap_holds_but_nothing_moves`, a machine-checked model in which
 T-SNAP holds and **nothing moves** (`stuckPhase := id`). `t_snap_derived` is `⟨l_run, tq_ih,
 rfl⟩`, where `l_run` is `by decide` — it proves the two phases are distinct and that the join
-absorbs. Whether the snap occurs is stated in the DA-1 row of `CLAIMS.md`, in the execution chart as DA-1's precondition and in the slot chart as theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER;
+absorbs. Whether the snap occurs: see the DA-1 row of `CLAIMS.md`;
 `Information/Surprisal.lean`'s `l_inf` docstring is
 the framework's designated honest statement of where the argument for it stops.
 

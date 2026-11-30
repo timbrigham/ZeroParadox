@@ -91,7 +91,7 @@ every carrier, the step-off mass is 1 when the least element has a first step an
 and 0 otherwise (`stepOff_mass`). The discrete chart is a choice of where to evaluate, not an
 assumption about the world. Once the carrier is chosen, the step-off mass as a function of the dial is fixed: Bool (join or) gives the
 switch, NNReal (join max) gives 0 at every dial (`two_charts_snap`). Whether the world steps off in the
-discrete chart is a separate question, not settled here: occurrence is stated in the DA-1 row of `CLAIMS.md`, in the execution chart as DA-1's precondition and in the slot chart as theorems conditional on AX-B1 and the dial, with the two charts' correspondence a `Reading:` CARRIER (here, the dial setting `p` and the hypothesis `hocc` of `t_snap_given`, § VI). Kept separate, on purpose: discreteness ALONG
+discrete chart is a separate question, not settled here; for occurrence, see the DA-1 row of `CLAIMS.md` (here, the dial setting `p` and the hypothesis `hocc` of `t_snap_given`, § VI). Kept separate, on purpose: discreteness ALONG
 the run (every doubling step that moves is a cover, one way or the other, in the view order,
 `GDiscrete`) is a different notion from a first step AT the least element. The 2-adic chart has
 discreteness along the run (`q2_GDiscrete`) and lacks a first step at 0 of `ℚ_[2]`
