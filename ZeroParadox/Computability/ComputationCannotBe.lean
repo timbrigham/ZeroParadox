@@ -472,6 +472,12 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 --   (`ZeroParadox/Category/RecursiveWellFoundedCat.lean`).
 #check @ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat
 
+-- Statement: the lemma it runs on: if `F` preserves inverse images, the characteristic map of next
+--   time of `s` is `α ≫ F.map (χ s) ≫ (classifierAlgebra F c).str` (AMM p. 34).
+-- Reading: next time on subobjects, read through characteristic maps, is one recursion step into the
+--   algebra on the classifier object.
+#check @ZeroParadox.χ_nextTimeCat_arrow
+
 -- Statement: the same on `Type u`, through `typesClassifier`, for every functor preserving inverse
 --   images, polynomial or not.
 #check @ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types

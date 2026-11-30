@@ -230,8 +230,10 @@ example : typeLT (Set.Ioo (ε₀ : Ordinal.{u}) (Ordinal.epsilon 1)) ≠ Ordinal
 
 /-! ### The first cell from the inside: additive principality, the tail, the edge
 `Reading:` `cellIso` above shifts a successor cell onto its landing; the first cell's analogue shifts
-`[a, ε₀)` onto `[0, ε₀)`. Every fact in this subsection except the exponential closure holds for every
-additively principal ordinal, ω included (the `example`s at ω), so none of them singles out ε₀. -/
+`[a, ε₀)` onto `[0, ε₀)`. `tailIso` and `tail_type` are stated for every additively principal ordinal,
+and `isPrincipal_add_edge` for every additively principal ordinal above 1; each is instantiated at ω as
+well as at ε₀ (the `example`s at ω), so none of them singles out ε₀. Of the facts from here to the
+exponential closure, only that closure separates ε₀ from ω. -/
 
 /-- **`Statement:` ε₀ is additively principal.** Mathlib's `isPrincipal_add_omega0_opow` at the fixed
 point `ω ^ ε₀ = ε₀`. -/

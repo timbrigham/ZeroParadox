@@ -83,8 +83,9 @@ example (n : ℤ) : (2 : ℚ_[2]) ^ n ∈ ballLine n ∧ (2 : ℚ_[2]) ^ n ∉ b
   rw [mem_ballLine_iff_le_valuation h2, mem_ballLine_iff_le_valuation h2, hv]
   omega
 -- Reading: CARRIER. "A ball about 0 cannot tell how close to 0 it sits" holds in the structural sense,
--- order type, additive group and metric up to the ratio `2 ^ (-n)` (`ball_copy`, the `example`s above
--- it), and fails in the measured sense: the norm of `ℚ_[2]` places each copy (the control).
+-- as a set bijection (`ball_copy`), a `ℤ_[2]`-linear isomorphism onto `2 ^ n ℤ_[2]`, and a dilation of
+-- ratio `2 ^ (-n)` (the `example`s above it), and fails in the measured sense: the norm of `ℚ_[2]`
+-- places each copy (the control).
 
 /-! ### § II. Inversion carries the balls about 0 of `ℚ_[2]` onto the neighbourhoods of ∞ of `Sphere`
 
@@ -190,8 +191,10 @@ example : Metric.diam (Set.Ioo (0 : ℝ) (1 / 2)) ≠ Metric.diam (Set.Ioo (0 : 
 -- Statement: control, at 0 of `Ordinal` the order separates: `0 ⋖ 1`, so `(0, 1)` is empty there.
 example : (0 : Ordinal) ⋖ 1 := by
   simpa using Order.covBy_succ (0 : Ordinal)
--- Reading: CARRIER. In `ℝ` the order types agree at both ends (`realZeroCopy`, `realInftyTail`,
--- `realInv`) and the metric tells them apart (the diameter control); in `Ordinal` the order alone tells.
+-- Reading: CARRIER. In `ℝ` the order does not tell copies apart: `(0, r)` is a copy of `(0, 1)`
+-- (`realZeroCopy`), `(a, ∞)` of `(0, ∞)` (`realInftyTail`), and `(0, 1)` of `(1, ∞)` with the order
+-- REVERSED (`realInv`); the metric tells copies at the same end apart (the diameter control, `(0, 1/2)`
+-- against `(0, 1)`). In `Ordinal` the order alone tells.
 
 end ZeroParadox
 

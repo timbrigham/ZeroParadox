@@ -410,6 +410,9 @@ example : (fun x : ℤ => -x) (0 : ℤ) = 0 := rfl
 -- upward and their union is all of ℚ₂.
 -- Reading: the other end of that line from `{0}`.
 #check @ZeroParadox.iUnion_ballLine
+-- Statement: `x ↦ 2 ^ n * x` maps `ballLine 0` bijectively onto `ballLine n`; a scaling, no inversion
+-- (`ZeroParadox/Valuation/FullCopy.lean`).
+#check @ZeroParadox.ball_copy
 -- Statement: in `TopCat`, `{0} ⊆ ℚ₂` with its inclusion cone is a limit of the ball tower `fB_functor`.
 #check @ZeroParadox.floorConeIsLimit
 -- Statement: that space is also terminal in `TopCat`; the proof uses only that it has one point, not the
@@ -455,8 +458,6 @@ example : (fun x : ℤ => -x) (0 : ℤ) = 0 := rfl
 -- Statement: `rInv x ∈ Ninf n` iff `x ∈ ballLine n`, for every `x` of `ℚ_[2]`, 0 included; `Ninf n` is
 -- level `n` at ∞ of `Sphere`, the points with `2 ^ n ≤ sNorm`, ∞ included (`ZeroParadox/Valuation/FullCopy.lean`).
 #check @ZeroParadox.rInv_mem_Ninf_iff
--- Statement: `x ↦ 2 ^ n * x` maps `ballLine 0` bijectively onto `ballLine n`.
-#check @ZeroParadox.ball_copy
 -- Statement: for rational `x ≠ 0`, the one orbit `2ⁿx` converges to 0 in ℚ₂ AND diverges to ∞ in ℝ.
 -- Reading: this is where the literal 0=∞ content lives — one orbit, two place-views.
 #check @ZeroParadox.doubling_place_dichotomy

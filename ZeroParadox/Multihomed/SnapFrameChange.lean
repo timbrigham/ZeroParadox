@@ -65,9 +65,11 @@ theorem snap_frameflip_tower_tendsto_infty :
     the encoding chart; the SAME encodings diverge to `∞` under `rInv`; and `rInv` exchanges the two poles.
     So: one object, two chart-readings, and a chart map swapping them.
 
-    `Reading:` **the FRAME CHANGE is ⊥ being both `0` and `∞`** — the two readings of the bottom — and
-    `rInv` is what exchanges them. The **SNAP is a separate statement**: one covering step off the zero face
-    (`bot ⋖ a`, `HasFirstStep`, AX-B1), which is a commitment, not a chart change. Merging the two is what
+    `Reading:` the frame change is the INVERSION face of the pole: `rInv` exchanges two distinct points of
+    the sphere, `0` and `∞` (`rInv_swaps`). The coincidence face, one point read as both, has its own
+    witness (`infinitude_forces_infinite_complexity`) and is not supplied here. The SNAP is a separate
+    statement: one covering step off the zero face (`bot ⋖ a`, `HasFirstStep`, AX-B1, a precondition), not
+    a chart change. Merging the two is what
     the layer's older framing did, and it is what produced the standing puzzle that a frame flip is an
     involution (reversible) while the snap is one-way. That mismatch is what an identification would have to
     resolve; ZP-Q holds it open rather than settling it either way.

@@ -5,8 +5,7 @@ file holds the declarations, the Engineer's Take and the per-declaration glosses
 
 ## Source and what is transcribed
 
-Adámek, Milius, Moss, *On Well-Founded and Recursive Coalgebras*, arXiv:1910.09401v2 (16 Feb 2020), on
-disk under `.claude-local/papers/`:
+Adámek, Milius, Moss, *On Well-Founded and Recursive Coalgebras*, arXiv:1910.09401v2 (16 Feb 2020):
 
 * p. 5, Ex 2.3(5): the set functor `R X = {(x, y) ∈ X × X : x ≠ y} + {d}`. Here `DistinctPairObj X` is
   `Option {p : X × X // p.1 ≠ p.2}`, with `d` read as `none`.
@@ -17,8 +16,10 @@ disk under `.claude-local/papers/`:
   because `∅` is a cartesian subcoalgebra. Built here as `preservesMonomorphisms_distinctPairFunctor`,
   `isRecursiveCoalgCat_distinctPairCoalg`, `not_isWellFoundedCoalgCat_distinctPairCoalg` (the empty
   subobject is a fixed point of next time) and `not_preservesInverseImages_distinctPairFunctor`.
-* p. 5, the pullback AMM give after Ex 2.3(5) (`∅`, `{0}`, `{0, 1}`, `{0, 1}`, bottom edge `const₁`) is
-  the second-route `example` in § III, which does not use recursion.
+* p. 5, the pullback AMM give after Ex 2.3(5) (`∅`, `{0}`, `{0, 1}`, `{0, 1}`, drawn with `const₁` as the
+  bottom edge) is the second-route `example` in § III, which does not use recursion. In Mathlib's
+  `IsPullback fst snd f g` convention the same square has `const₁` as the right edge `f` and the mono
+  picking `0` as the bottom edge `g`, the edge `PreservesInverseImages` requires to be mono.
 
 ### The printed definition of `R f` is ill-typed
 
@@ -74,13 +75,21 @@ searched as follows.
   `extension:v` 0; `extension:thy` 0. A `repo:timbrigham/MeTTapedia` query for
   `offDiagonal_not_preservesInverseImages` returned 0 with `incomplete_results: true` (fork not indexed);
   the declaration was read from the pull request's head commit instead.
+* Adjacent recursive-coalgebra formalizations, located by code search 2026-11-29 (hits read at the
+  fragment level, not at a commit): Agda `t-wissmann/Initial-Algebras-Unchained`
+  (`src/Coalgebra/Recursive.agda`, recursive coalgebras in a general category; `repo:` query `recursive`
+  11 hits) and `um-catlab/cubical-categorical-logic`
+  (`Cubical/Categories/Displayed/Instances/FunctorAlgebras/Recursive.agda`); Rocq
+  `dcastrop/rocq-hylomorphisms` (`theories/Core/FCoalgebra.v`, a recursive coalgebra is well-founded for
+  its child relation, `"recursive coalgebra" well-founded language:Coq` 1 hit). None of these fragments
+  states Ex 8.8 or a functor preserving monomorphisms but not inverse images.
 * theoremsearch, 2026-11-29: two informal phrasings returned AMM Cor 8.7, Thm 8.6, Thm 8.1, Ex 3.6 and
   Alexandru–Urbat–Wißmann arXiv:2512.10748 Thm 2.8; the `formality: "formal"` phrasing (`recursive
   coalgebra not well-founded counterexample`) returned five unrelated Mathlib declarations.
 
 ## Footprints
 
-Every declaration except `DistinctPairObj` is `[propext, Classical.choice, Quot.sound]`.
-`distinctPairMap` decides `f x = f y` through `Classical.propDecidable`, and the theorems mention
-`Subobject` or `IsPullback`, which carry `Classical.choice` in their types. Nothing here is claimed
-choice-free.
+Every declaration except `DistinctPairObj` is `[propext, Classical.choice, Quot.sound]` (`#print axioms`).
+`distinctPairMap` decides `f x = f y` through `Classical.propDecidable`, and every later declaration
+depends on `distinctPairMap`; where else choice enters each footprint was not traced. Nothing here is
+claimed choice-free.

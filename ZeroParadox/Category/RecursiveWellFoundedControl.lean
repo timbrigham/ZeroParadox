@@ -106,8 +106,8 @@ noncomputable def distinctPairCoalg :
     ULift.{u} Bool ⟶ distinctPairFunctor.{u}.obj (ULift.{u} Bool) :=
   TypeCat.ofHom fun _ => some ⟨(⟨false⟩, ⟨true⟩), by simp⟩
 
-/-- `Statement:` `(C, γ)` is recursive: for every algebra `A`, the unique solution is the constant
-map at `A.str d`. -/
+/-- `Statement:` `(C, γ)` is recursive. The proof exhibits, for an algebra `A`, the constant map at
+`A.str d` as the unique solution. -/
 theorem isRecursiveCoalgCat_distinctPairCoalg :
     IsRecursiveCoalgCat (⟨ULift.{u} Bool, distinctPairCoalg⟩ : Coalgebra distinctPairFunctor) := by
   intro A
@@ -131,7 +131,8 @@ theorem isRecursiveCoalgCat_distinctPairCoalg :
     show g x = A.str none
     rw [hx x, distinctPairMap_some_of_eq g pr hsame]
 
-/-- `Statement:` `(C, γ)` is not well-founded: the empty subobject is a fixed point of next time. -/
+/-- `Statement:` `(C, γ)` is not well-founded. The proof's witness is the empty subobject, a fixed
+point of next time. -/
 theorem not_isWellFoundedCoalgCat_distinctPairCoalg :
     ¬ IsWellFoundedCoalgCat distinctPairFunctor.{u} distinctPairCoalg := by
   intro hwf
@@ -175,9 +176,10 @@ theorem not_preservesInverseImages_distinctPairFunctor :
     (isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types _ hF _
       isRecursiveCoalgCat_distinctPairCoalg)
 
--- `Statement:` CONTROL, second route (AMM Ex 2.3(5)'s own witness): the square with corners
--- `∅`, `{0}`, `{0, 1}`, `{0, 1}`, bottom edge `const 1` and right edge the mono picking `0`, is a
--- pullback, and its image under `R` is not.
+-- `Statement:` CONTROL, `R` does not preserve inverse images, by a second route (AMM Ex 2.3(5)'s own
+-- witness). The proof's square has corners `∅`, `{0}`, `{0, 1}`, `{0, 1}`; in Mathlib's
+-- `IsPullback fst snd f g` it has right edge `f = const 1` and bottom edge `g`, the mono picking `0`
+-- (AMM draw `const₁` at the bottom). It is a pullback, and its image under `R` is not.
 example : ¬ PreservesInverseImages distinctPairFunctor.{u} := by
   intro hF
   have : Mono (TypeCat.ofHom fun _ : PUnit.{u+1} => (⟨false⟩ : ULift.{u} Bool)) :=
