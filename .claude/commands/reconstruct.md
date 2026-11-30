@@ -134,7 +134,7 @@ example` lines come back by name too, beside the two plain ones; on
 If you did not enumerate by name, **say so plainly** — the agent's job is then to scope its answer,
 not to guess a denominator.
 
-**3. Do NOT hand it the docstrings, CLAIMS.md, the README, or the PDFs at the start.** It reads those only in phase 3, to compute the diff. Handing them over early makes it confirmatory again, which is the one thing this agent exists not to be.
+**3. Do NOT hand it the docstrings, CLAIMS.md, the README, or the `.md` pages at the start.** It reads those only in phase 3, to compute the diff. Handing them over early makes it confirmatory again, which is the one thing this agent exists not to be.
 
 
 ---
@@ -178,7 +178,7 @@ scopes the negative to what you actually received. It is unconditional wording, 
 
 ## The one rule that makes this worth doing
 
-**Phases 1 and 2 are conducted WITHOUT reading docstrings, comments, `CLAIMS.md`, `README.md`, `BOTTOMELEMENT.md`, `SNAP.md`, or any PDF or build script.** You have signature files; use those. If you read the framework's framing before forming your own, you will reconstruct their claims instead of the corpus's content, and the exercise is worthless. **Say explicitly in your report whether you held to this**, and name anything you read early and why.
+**Phases 1 and 2 are conducted WITHOUT reading docstrings, comments, `CLAIMS.md`, `README.md`, `BOTTOMELEMENT.md`, `SNAP.md`, or any `.md` page beside the Lean.** You have signature files; use those. If you read the framework's framing before forming your own, you will reconstruct their claims instead of the corpus's content, and the exercise is worthless. **Say explicitly in your report whether you held to this**, and name anything you read early and why.
 
 You may read Mathlib freely — it is not the framework's account of itself.
 

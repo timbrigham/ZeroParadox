@@ -207,7 +207,7 @@ F. Hatat and P. Manoury) carries a CNF datatype `T1` for the ordinals **below** 
 (axiom-free / intuitionistic outside its Schütte module), with ε₀ as the notation system's
 **supremum**. Its `Epsilon0/T1.v` development, per our own prior-art survey of 2026-06-27, is *not*
 phrased as a least fixed point and carries no least-fixed-point theorem; the library's classical
-Schütte module does prove leastness (`epsilon0_lfp`, cited in ZP-N, `scripts/build_zpn.py`).
+Schütte module does prove leastness (`epsilon0_lfp`, cited in ZP-N, v6.0 archive).
 That is the same carrier and the same supremum as here. Grimm's Gaia development (INRIA RR-8407) builds a
 comparable `T1 ≈ ε₀` and treats ε₀ as a fixed point of `ω^·`, but **explicitly uses excluded middle and
 choice** — the classical comparison point.

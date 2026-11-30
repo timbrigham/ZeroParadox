@@ -149,11 +149,6 @@ CHECKS = [
 SELFTESTS = ["check_briefs.py", "check_prose.py", "check_pov.py", "check_modal.py",
              "check_classes.py", "check_encoding.py", "check_poles.py", "check_moved.py",
              "check_paths.py", "check_invariants.py", "check_negatives.py",
-             # ⚠ v7.0 HOLDOVER, NOT A GATE: `check_hashes.py` is unwired from every hook and from
-             # CHECKS above, and stays on disk only because `register.md`, `CLAUDE.md` and
-             # `tools/process/document-workflow.md` still cite it by path. Its controls keep running
-             # here until the PDF-deletion change removes the file and those citations together.
-             "check_hashes.py",
              "check_figures.py", "check_checkers.py", "check_frozen.py", "check_claude_md.py",
              "check_release_ready.py", "common.py", "guards.py", "debaseline.py",
              # ⚠ `VEND-1`: THE definition of the vendored exemption, imported by every gating

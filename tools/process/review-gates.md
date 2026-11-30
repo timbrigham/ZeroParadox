@@ -10,10 +10,7 @@ created each gate are here.
 
 **Any commit touching document prose requires editorial review to have completed before the commit is made.** This applies to:
 
-- Changes to any build script `body()`, `cbody()`, `sp()`, or box-helper string content
 - Changes to README.md, GUIDE.md, RELEASES.md, or any `.md` file in the repo root (except `CLAUDE.md` — see the gate exemption above)
-- Changes to any companion or formal document build script
-- Changes to register.md
 
 **The protocol:**
 1. Before committing any of the above, run `/editorial-review` — ⚠ **and PASS IT THE FILE PATHS
@@ -41,7 +38,7 @@ If nothing reviewable changed, no review is required. If a step reads STALE it i
 
 **Any public-facing action requires adversary review to have completed before execution.** This is non-negotiable and applies to every action that puts content in front of an external reader:
 
-- `git push` containing changes to prose in any tracked file (Lean source docstrings, build script `body()` calls, README.md, GUIDE.md, any companion script)
+- `git push` containing changes to prose in any tracked file (Lean source docstrings, the `.md` pages beside the Lean, README.md, GUIDE.md)
 - Sending an email to any external party
 - Posting or editing a GitHub Discussion body or follow-up comment
 - Posting or editing a GitHub Issue

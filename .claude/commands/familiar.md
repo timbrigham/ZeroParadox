@@ -63,8 +63,8 @@ given" and stop. Be exhaustive: every place below, every phrasing below.
 
 Search all four places:
 1. the public corpus: `ZeroParadox/**/*.lean`, `ZeroParadox/**/*.md`, the Markdown files at the
-   repository root (list them with Glob, then pass each as Grep's `path`), and the PDF build scripts
-   `scripts/*.py`, which carry the shipped PDF prose;
+   repository root (list them with Glob, then pass each as Grep's `path`), and the Markdown
+   generators `scripts/*.py`, which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`;
 2. the private notes: `.claude-local/notes/**` (including `future-research/` and `archive/`),
    `.claude-local/queue/**` (including `queue/wip/`), `.claude-local/DEFECTS.md`,
    `.claude-local/DEFECT_CLASSES.md`, `.claude-local/handoff.md`, `.claude-local/outreach/`,

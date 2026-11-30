@@ -65,8 +65,8 @@ When assigning a label, ask: "Is this result the central claim of its section, o
 - **Do not overclaim status.** It remains a Forced Metatheoretic Commitment, not a Lean theorem. The structural self-application fixed point is Lean-proved (ZP-J T-EXEC); the literal set-membership ⊥ ∈ ⊥ is metatheoretic (lives in the ZF+AFA framing, not the Lean kernel). The readable name conveys significance, not proof-status.
 
 **Rollout (phased, not a 12-PDF marathon):**
-- Reader-facing surfaces first: README.md, GUIDE.md, register.md.
-- Then apply to each formal document/companion **as it is next revised** (the readable name leads CC-2's introduction). Footprint as of 2026-06-09: 12 build scripts carry CC-2 (build_zpe.py 27, build_zpa.py 13, build_zpc.py 8, etc.); Lean is clean (CC-2 is never a Lean identifier — 0 occurrences).
+- Reader-facing surfaces first: README.md, GUIDE.md.
+- Then apply to each page **as it is next revised** (the readable name leads CC-2's introduction). Footprint as of 2026-06-09: 12 build scripts carry CC-2 (build_zpe.py 27, build_zpa.py 13, build_zpc.py 8, etc.); Lean is clean (CC-2 is never a Lean identifier — 0 occurrences).
 - **Do not touch** RELEASES.md (release record - never rewrite history).
 
 ### The keystone concept — "the diagonal fixed point" (confirmed name)

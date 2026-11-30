@@ -122,8 +122,7 @@ the assertion's SHAPE, and read the hits rather than counting them.
 ### Split every kill list before applying anything
 
 **MECHANICAL — apply immediately, no sign-off:** literal em-dashes in rendered prose; version strings
-in body prose outside the tagline; vocabulary terms from the vocabulary reference; `register.md`
-version mismatches; a cross-reference whose named file does not exist; a pronoun with no antecedent.
+in body prose outside the tagline; vocabulary terms from the vocabulary reference; a cross-reference whose named file does not exist; a pronoun with no antecedent.
 
 **CONTENT — present each to Tim and wait for an explicit yes or no:** removing or weakening a sourced
 claim or citation; de-attributing a named mathematician or result; softening "proved" / "derived";

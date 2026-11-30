@@ -235,8 +235,9 @@ sweep returns a larger one every time the section is edited. **The durable claim
 every hit falls inside this file and `PoleRegistration.lean` — and that is what the section is for.
 Re-run the command above rather than citing a figure from it.
 
-⚠ **A claim about the WORDS, not about the ideas.** The same instrument finds "Scott domain" in
-`ZP-R_Cross_Category_Fixed_Point.pdf` and `ZeroParadox/Valuation/PricedPadicInterface.md`, so the
+⚠ **A claim about the WORDS, not about the ideas.** The same instrument found "Scott domain" in
+the ZP-R PDF (now in the v6.0 archive, which it no longer sweeps) and in
+`ZeroParadox/Valuation/PricedPadicInterface.md`, so the
 domain-theoretic neighbourhood was in the corpus before this file was; only this vocabulary is new.
 
 ⚠ **Grep an accented name BOTH ways.** `Sierpiński` and `Escardó` do not match sweeps written

@@ -659,8 +659,7 @@ class WheelValuationStructure (L : Type*) extends CommRing L where
 and no instance is registered; the wheel is carried by `Algebra/WheelFrac.lean`'s `instWheel` over
 `[CommRing A]` plus a submonoid. So the defect below is preventive, not propagating, and the
 published ZP-J addendum already says so — *"Ring structure is an input, not a conclusion"*
-(`ZP-J_Wheel_Addendum.pdf`, Section V, built by `scripts/build_zpj_wheel_addendum.py`, the tracked
-script `register.md` fingerprints).
+(`ZP-J_Wheel_Addendum.pdf`, Section V, in the v6.0 archive).
 Mirrors `Computability/SelfApp.lean`'s `trivialSelfApp`: a warning comment is not checkable,
 an inhabiting term is. -/
 

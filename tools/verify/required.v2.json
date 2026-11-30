@@ -250,7 +250,8 @@
         "4e63f9020529bd2c4c220283f91e71f8023228ac"
       ],
       "_repinned_2026_10_14b": "`eb77cd78…` REPLACES `30efcb77…`; same repin as `check_encoding._repinned_2026_10_14b`.",
-      "_window_2026_11_30": "TWO-BLOB ROLLOUT WINDOW, opened 2026-11-30 by the PDF-removal tooling change (v7.0). The FIRST blob is the build on `illustrated` before that change, the SECOND is the build it lands. EXPIRY: narrow this list to the second blob alone in the first commit after the change is on `illustrated`, per the top-level `_approved_modules` rule (replace, never accumulate)."
+      "_window_2026_11_30": "TWO-BLOB ROLLOUT WINDOW, opened 2026-11-30 by the PDF-removal tooling change (v7.0). The FIRST blob is the build on `illustrated` before that change, the SECOND is the build it lands. EXPIRY: narrow this list to the second blob alone in the first commit after the change is on `illustrated`, per the top-level `_approved_modules` rule (replace, never accumulate).",
+      "_window_2026_11_30_deletion": "The PDF-deletion change (v7.0, phase 3) removed the `check_hashes.py` ORPHAN_EXEMPT holdover that the tooling change added, which returns this module to `eb77cd78…`, the FIRST blob above. So no new blob is owed, and the EXPIRY above inverts once both changes are on `illustrated`: narrow this list to `eb77cd78…` alone, not to `4e63f902…`."
     },
     "guards": {
       "min_coverage": 1.0,
@@ -513,9 +514,11 @@
       "when": "CLAUDE.md",
       "module": "tools/verify/check_claude_md.py",
       "approved_modules": [
-        "e44a5789cddf11aa5e76fbea7652e38d77afb41f"
+        "e44a5789cddf11aa5e76fbea7652e38d77afb41f",
+        "32cffb0cc3279362eb9cfd8ad600316a94055492"
       ],
       "_repinned_2026_10_14b": "`e44a5789…` REPLACES `6763e2d0…`; same repin as `check_encoding._repinned_2026_10_14b`.",
+      "_window_2026_11_30": "TWO-BLOB ROLLOUT WINDOW, opened 2026-11-30 by the PDF-deletion change (v7.0, phase 3), which re-pointed the selftest control `cmd-placeholder-live` from the deleted `check_hashes.py` to `check_release_ready.py`. The FIRST blob is the build on `illustrated` before that change, the SECOND is the build it lands. EXPIRY: narrow this list to the second blob alone in the first commit after the change is on `illustrated`, per the top-level `_approved_modules` rule (replace, never accumulate).",
       "scope": [
         "CLAUDE.md"
       ],

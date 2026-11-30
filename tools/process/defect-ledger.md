@@ -47,8 +47,8 @@ as a defect: every open ordinary content finding is either fixed or carried on a
 
 **The rule (Tim, 2026-10-08; permanent 2026-10-30).** A release BLOCKS only on an open
 `DEFECTS.md` unit tagged **content** and **BEDROCK** (BEDROCK-CANDIDATE included until it is
-graded). Content is what ships: the root PDFs and the prose of `scripts/build_*.py`,
-`ZeroParadox/**`, root `.md`, `.zenodo.json` and the HTML pages. It does NOT block on ORDINARY
+graded). Content is what ships: the prose of `ZeroParadox/**`, root `.md`, `.zenodo.json`, the
+HTML pages and the Markdown generators under `scripts/` (the layer PDFs left the tree at v7.0). It does NOT block on ORDINARY
 findings, tooling entries, published-process (`.claude/commands/**`) entries, or Tim-gated questions.
 `tools/verify/check_release_ready.py` enforces this mechanically: it reads `DEFECTS.md` from the main
 checkout's `.claude-local`, applies the open-unit rule printed in that file's header, fails on every
