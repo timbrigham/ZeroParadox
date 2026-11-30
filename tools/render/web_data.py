@@ -75,16 +75,16 @@ def load(export_path=None):
             for r in EDGE_ROLES:
                 if r not in roles:
                     continue
-                # `core` (cross-domain identity / Rosetta) genuinely relates ALL
+                # `core` (cross-domain relation / Rosetta) genuinely relates ALL
                 # pairs of a multi-domain decl -- projecting it pairwise is honest
-                # (the "faces of one object" identity holds across every pair). But a
+                # (the core relation is symmetric across every pair). But a
                 # DIRECTIONAL relation (`bridge` / `no-go`) on a >=3-domain decl is NOT
                 # a bridge/no-go on every pair -- the transform/obstruction concerns one
                 # pair or the whole span, not each edge (e.g. a #1<->#3 no-go whose real
                 # obstruction is reals<->ordinal must not draw an ordinal<->valuation
                 # no-go). So draw bridge/no-go ONLY from an unambiguous EXACTLY-2-domain
                 # decl; this drops pairwise-projection artifacts while keeping every
-                # genuine 2-domain bridge/no-go and every multi-way `core` identity.
+                # genuine 2-domain bridge/no-go and every multi-way `core` relation.
                 if r != "core" and len(doms) > 2:
                     continue
                 for a, b in combinations(doms, 2):

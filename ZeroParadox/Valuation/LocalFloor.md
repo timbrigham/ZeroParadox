@@ -38,17 +38,20 @@ with ⊥ of `Ordinal`.
 * **Cobos & Navas**, arXiv:1911.00929v2, p. 8 § 3 — the digit-word→natural encoding
   `N(w) = a₀ + a₁p + ⋯`. Filed in the project's paper library.
 
-⚠ **THE TWO THEOREMS STAND DIFFERENTLY TO THE PRIOR ART, AND AN EARLIER BLANKET FENCE HERE WAS FALSE.**
-Split them:
+**Both theorems are corollaries of the `ListBlank` quotient, one through each direction of it.**
+Mathlib supplies the carrier bridge: `Turing.ListBlank.nth : ListBlank Γ → ℕ → Γ` maps the quotient
+into `ℕ → Fin 2`, and `localBotEnd v` is `(Turing.ListBlank.mk v).nth` (measured in the 2026-11-30 probe
+below, through `Turing.ListBlank.nth_mk` and a case split on `n < v.length`).
 
-* **`zero_branch_same` IS a corollary of the `ListBlank` quotient.** Mathlib supplies the carrier
-  bridge this file's own text assumed was missing: `Turing.ListBlank.nth : ListBlank Γ → ℕ → Γ` maps
-  the quotient straight into `ℕ → Fin 2`. Measured 2026-08-18: a short unfolding plus
-  `Quotient.sound (Or.inr ⟨1, by simp⟩)` derives it, and `#print axioms` is identical either way
-  (`[propext, Classical.choice, Quot.sound]`), so the `CovBy` purity caveat does not apply.
-* **`one_branch_new` is NOT.** Routing it through `ListBlank.ext` still needs the same digit
-  computation: Mathlib has the nth-equality ⇒ equality direction and not its negation.
+* **`zero_branch_same`, the equality direction.** Measured 2026-08-18: a short unfolding plus
+  `Quotient.sound (Or.inr ⟨1, by simp⟩)` derives it.
+* **`one_branch_new`, the distinctness direction.** Measured 2026-11-30 in a scratch probe (not in the
+  corpus): `Quotient.exact` turns `ListBlank.mk (v ++ [1]) = ListBlank.mk v` into a `BlankRel`, whose two
+  cases fail on list length and on `[1] = List.replicate n default`; `Turing.ListBlank.ext` then carries
+  that distinctness to the `nth` functions. The list case analysis is still proved by hand; Mathlib
+  supplies the quotient and `ListBlank.ext`, not the distinctness of these two classes.
 
-The hand proofs are kept — adopting the quotient route would import the Turing-machine tape module
-into a `Valuation/` file for one lemma — and the standard name is cited instead, which is the `CovBy`
-precedent. The digit-lemma and Cobos & Navas entries above are analogues as stated.
+`#print axioms` is `[propext, Classical.choice, Quot.sound]` on both routes for both theorems, so the
+`CovBy` purity caveat does not apply. The hand proofs are kept — adopting the quotient route would
+import the Turing-machine tape module into a `Valuation/` file for two lemmas — and the standard name
+is cited instead, which is the `CovBy` precedent. The digit-lemma and Cobos & Navas entries above are analogues as stated.
