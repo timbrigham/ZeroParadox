@@ -88,8 +88,9 @@ against `Ordinal`:
   What this carrier adds is a check of that convention through `repr` into Mathlib's `Ordinal`:
   `VNote.veblen_repr_eq_of_test` (line 80) proves, for normal-form `a` and `b₁` (premises `NF a`, `NF b₁`), that the
   `repr` of a term `vadd b₁ b₂ 1 0` passing the test is a fixed point of Mathlib's `veblen (repr a)` (for the `a` the
-  test is run against), with the failing direction in `VNote.repr_lt_veblen_of_test` (line 89), `Gamma0Note.omegaPow_epsilonNote` (`Veblen/Epsilon.lean` line 75) is proved through `repr`, and
-  `Gamma0Note.epsilonNote_zero_repr` (line 44) states `repr (epsilonNote 0) = Ordinal.epsilon 0`. Its order is defined
+  test is run against). The failing direction, that a normal-form term failing the test is not a fixed point, is
+  `VNote.repr_lt_veblen_of_test` (line 89). `Gamma0Note.omegaPow_epsilonNote` (`Veblen/Epsilon.lean` line 75) is
+  proved through `repr`, and `Gamma0Note.epsilonNote_zero_repr` (line 44) states `repr (epsilonNote 0) = Ordinal.epsilon 0`. Its order is defined
   through `repr` (`Veblen/Gamma0Note.lean` line 201), so statements written with that order carry
   `Classical.choice`, as on `Ordinal`.
 

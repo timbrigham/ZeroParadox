@@ -9,7 +9,7 @@ cannot draw a relation the register does not carry.
 
 Node set   = every domain (except the `unscoped` sentinel) that appears on a
              bottom-face decl OR as an endpoint of a cross-domain edge.
-Edge roles = bridge (directional transform), core (cross-domain identity /
+Edge roles = bridge (directional transform), core (cross-domain relation /
              Rosetta), no-go (obstruction). Each keeps its backing decl names.
 Hubs       = the two highest-degree domains (data-derived, not asserted).
 """
@@ -77,7 +77,8 @@ def load(export_path=None):
                     continue
                 # `core` (cross-domain relation / Rosetta) genuinely relates ALL
                 # pairs of a multi-domain decl -- projecting it pairwise is honest
-                # (the core relation is symmetric across every pair). But a
+                # because the core relation holds for every pair of its domains, in
+                # either order. But a
                 # DIRECTIONAL relation (`bridge` / `no-go`) on a >=3-domain decl is NOT
                 # a bridge/no-go on every pair -- the transform/obstruction concerns one
                 # pair or the whole span, not each edge (e.g. a #1<->#3 no-go whose real

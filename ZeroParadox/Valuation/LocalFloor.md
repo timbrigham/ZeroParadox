@@ -38,18 +38,20 @@ with ⊥ of `Ordinal`.
 * **Cobos & Navas**, arXiv:1911.00929v2, p. 8 § 3 — the digit-word→natural encoding
   `N(w) = a₀ + a₁p + ⋯`. Filed in the project's paper library.
 
-**Both theorems are corollaries of the `ListBlank` quotient, one through each direction of it.**
+**Both theorems factor through the `ListBlank` quotient, by different steps of it.**
 Mathlib supplies the carrier bridge: `Turing.ListBlank.nth : ListBlank Γ → ℕ → Γ` maps the quotient
 into `ℕ → Fin 2`, and `localBotEnd v` is `(Turing.ListBlank.mk v).nth` (measured in the 2026-11-30 probe
 below, through `Turing.ListBlank.nth_mk` and a case split on `n < v.length`).
 
-* **`zero_branch_same`, the equality direction.** Measured 2026-08-18: a short unfolding plus
-  `Quotient.sound (Or.inr ⟨1, by simp⟩)` derives it.
-* **`one_branch_new`, the distinctness direction.** Measured 2026-11-30 in a scratch probe (not in the
-  corpus): `Quotient.exact` turns `ListBlank.mk (v ++ [1]) = ListBlank.mk v` into a `BlankRel`, whose two
-  cases fail on list length and on `[1] = List.replicate n default`; `Turing.ListBlank.ext` then carries
-  that distinctness to the `nth` functions. The list case analysis is still proved by hand; Mathlib
-  supplies the quotient and `ListBlank.ext`, not the distinctness of these two classes.
+* **`zero_branch_same`, through `Quotient.sound`** (related lists give equal classes). Measured
+  2026-08-18: a short unfolding plus `Quotient.sound (Or.inr ⟨1, by simp⟩)` derives it.
+* **`one_branch_new`, through `Quotient.exact` and `Turing.ListBlank.ext`.** Measured 2026-11-30 in a
+  scratch probe (not in the corpus): `Quotient.exact`, the reverse step (equal classes give related
+  lists), turns `ListBlank.mk (v ++ [1]) = ListBlank.mk v` into a `BlankRel`, whose two cases are refuted
+  by a hand case analysis (list length; `[1] = List.replicate n default`). `Turing.ListBlank.ext` (equal
+  `nth` functions give equal classes), used in contrapositive form, carries the two classes'
+  distinctness to their `nth` functions. The route takes `Quotient.exact`, `BlankRel` and
+  `ListBlank.ext` from Mathlib; the case analysis is the probe's own.
 
 `#print axioms` is `[propext, Classical.choice, Quot.sound]` on both routes for both theorems, so the
 `CovBy` purity caveat does not apply. The hand proofs are kept — adopting the quotient route would
