@@ -97,6 +97,6 @@ after a STOP-ORDINARY stales every RECORD and restarts the obligation** — eith
 ledger the rest. Not both. **Ledger every finding** in `.claude-local/DEFECTS.md`, fixed or not.
 
 **Not wired into the git hook, deliberately.** A gate run is 15-25 minutes; four in a pre-push hook
-would hang git for over an hour and be disabled within a day. **`/ship` produces the signatures; the
+would hang git for over an hour and be disabled within a day. **`/ship` produces the ledger records; the
 hook refuses work that lacks them.** Without the hook `/ship` is optional; without `/ship` the hook
 is a wall with no door.

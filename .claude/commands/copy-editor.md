@@ -173,7 +173,7 @@ Enumerate every site editorial touched. **Report the count, always, including ze
 
 ⚠ **Ask what the `example` EXCLUDES.** A witness that elaborates for every type witnesses nothing — `Subsingleton (α ≃ PUnit)` is the recorded instance. Where the claim genuinely *is* a universal, a generic witness is the content rather than the defect.
 
-⚠ **A footprint measurement does not settle a MODAL claim.** *"not a necessity"*, *"an artifact"*, *"could be removed"*, *"eliminable"* are claims about what no proof can establish. ACCIDENTAL is established only by exhibiting the clean proof; ESSENTIAL only by reduction to a taboo. **`#print axioms` follows the STATEMENT as well as the proof** — a TYPE can carry an axiom, making "removable" false for every possible proof. **Measure the type.** A modal shift is divergence; it does not resolve unless your probe meets this standard, and only then is it CORRECTED (2c); a footprint alone never does.
+⚠ **A footprint measurement does not settle a MODAL claim.** *"not a necessity"*, *"an artifact"*, *"could be removed"*, *"eliminable"* are modal claims: ESSENTIAL says no proof can avoid the axiom, ACCIDENTAL says one clean proof exists. ACCIDENTAL is established only by exhibiting the clean proof; ESSENTIAL only by reduction to a taboo. **`#print axioms` follows the STATEMENT as well as the proof** — a TYPE can carry an axiom, making "removable" false for every possible proof. **Measure the type.** A modal shift is divergence; it does not resolve unless your probe meets this standard, and only then is it CORRECTED (2c); a footprint alone never does.
 
 **2b. Where it does not reduce to Lean** — state the claim **twice**, stripped of framing, one line each, in the field's native terms: as the pre-editorial text makes it, and as the post-editorial text makes it. **If those two lines differ in what they assert, the meaning moved** (toward the referent can be CORRECTED, under 2c's conditions). The deliverable is that the drift is VISIBLE.
 
@@ -515,12 +515,16 @@ the outvote the rule forbids. An `UNDECIDED` split resolves only by route 1 or r
 ⚠ **`--verdict undecided` EXISTS AS OF 2026-09-06, AND UNTIL THAT MORNING THIS BRIEF INSTRUCTED AN
 IMPOSSIBLE COMMAND.** The flag took `pass` and `fail` only, so the split verdict this gate is built
 around was a usage error. **Pass it lowercase; the wire value is `UNDECIDED` and `record.py` upper-cases
-it.** ⚠ The opposite rule holds one call away — `find()` is case-INSENSITIVE and says so. Do not
-generalise either.
+it.** ⚠ The opposite rule holds one call away, and only in part: `find()` matches its `verdict` and
+`tier` filters case-insensitively and its `step` filter exactly (measured 2026-11-30:
+`find(step='ADVERSARY')` returns 0, `find(step='adversary')` does not). A silent zero reads as
+absence. Do not generalise either.
 
 ⭐ **CHECK THE COMMAND WITH `--dry-run` BEFORE YOU RUN IT.** It posts the record to the ledger's
 `validate` instead of `append` — pure, no write, and it names EVERY violation rather than the first.
-Exit 0 it would be accepted, 1 it would be refused, 2 the ledger could not be asked. **This is how you
+Do not dispatch on its exit code: an exit 2 covers more than "the ledger could not be asked" (some
+refusals exit 2 at argument parsing). Read the message; the dated exit-2 survey in
+`.claude/commands/adversary-review.md` ("every exit-2 site in `record.py`") is the reference. **This is how you
 test a command; the live stream is not.** A probe verdict reading *"probe reason - do not use"* is in
 the append-only stream today because nothing else existed to answer the question.
 
