@@ -25,8 +25,8 @@ discrete face of given (b)) and the value-set contrast of `ZeroParadox/Givens.md
 
 - `RD.delta` is an order-theoretic point only. `RD` carries no arithmetic, so nothing here makes
   `delta` an infinitesimal, and nothing identifies it with ε₀ (epsilon-zero) or with any ordinal.
-- Ruling 87 stands: the value set separates the two CARRIERS (2-adic norm against real absolute
-  value). Nothing in this file separates two routes home inside one carrier.
+- The value set separates the two CARRIERS (2-adic norm against real absolute value), as in
+  `ZeroParadox/Givens.md` (b). Nothing in this file separates two routes home inside one carrier.
 - The mirror pair `cover_at_zero_mirror` puts two carriers side by side; it asserts no map between
   them.
 
@@ -57,4 +57,6 @@ discrete face of given (b)) and the value-set contrast of `ZeroParadox/Givens.md
 4. Literature: theoremsearch, three phrasings. The closest retrieved statement is C. H. Colbert and
    S. Loepp, arXiv:2206.02867, Remark 2.4: a saturated poset embedding reflects and preserves covers.
    That needs an embedding; `lift_covBy_iff` holds for any map, injective or not. The formal phrasing
-   returned Mathlib's `WCovBy.of_image` and `OrderIso.map_covBy` as nearest.
+   returned Mathlib's `WCovBy.of_image` and a name `OrderIso.map_covBy` as nearest; that name does not
+   resolve at the pin (a grep of `Mathlib/` for `map_covBy` finds only Submodule lemmas), and the
+   pinned order-isomorphism fact is `apply_covBy_apply_iff` (`Mathlib/Order/Cover.lean`).

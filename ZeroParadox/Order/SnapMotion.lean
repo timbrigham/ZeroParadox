@@ -135,8 +135,9 @@ theorem zp_snap_as_motion {L : Type*} [ZPSemilattice L] (S : ℕ → L)
     rw [ZPSemilattice.bot_join] at h'
     exact hocc (h'.trans hcc1.symm)
 
--- `Statement:` the same map at ⊥ of `L` is the identity iff `S 1` is ⊥ of `L`
--- (`da2_bottom_characterization`, read with the map named).
+-- `Statement:` for every `s` of `L`, the map `x ↦ join s x` is the identity on all of `L` iff `s` is ⊥ of
+-- `L` (`da2_bottom_characterization`, read with the map named); by `join_comm` it is the map
+-- `x ↦ join x s` of `zp_snap_as_motion`, at `s := S 1`.
 example {L : Type*} [ZPSemilattice L] (s : L) :
     (fun x => ZPSemilattice.join s x) = id ↔ s = ZPSemilattice.bot := by
   rw [← da2_bottom_characterization]; exact ⟨fun h x => congrFun h x, fun h => funext h⟩

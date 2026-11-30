@@ -185,6 +185,7 @@ example : (∀ a : Ordinal.{u}, Ordinal.nfp (fun α => Ordinal.omega0 ^ α) a =
 -- Reading: ε₀ is the minimum step next to the pole, never the pole: "next to" in the fixed-point order
 -- above, the pole ⊥ = 0 = ∞ a chart claim (`ZeroParadox/BottomCannotBe.lean` § INVERSION), "never"
 -- `epsilon0_ne_bot` (§ I). Scopes: `ZeroParadox/Ordinal/Epsilon0CannotBe.md`.
+#check @ZeroParadox.eps0_edge                  -- Statement: in the order of `Ordinal`: no cover below ε₀, the cover `ε₀ ⋖ succ ε₀` above, and every `a < ε₀` absorbed, `a + ε₀ = ε₀` (`isPrincipal_add_edge` at `eps0_isPrincipal_add`). Reading: this does not single out ε₀, ω too (`isPrincipal_add_edge` at ω, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
 
 /-! ### § IV. ε₀ as the snap threshold ⊥ of `Ordinal` → ε₀, co-witnessed with the limit of the tower's 2-adic images and the machine snap -/
 #check @ZeroParadox.epsilonZero_fixedPoint    -- Statement: ω ^ ε₀ = ε₀ (the `epsilonZero` spelling). Reading: the fixed point the snap lands the ascent on
@@ -235,8 +236,7 @@ example : typeLT (Set.Ioo (Ordinal.epsilon 0 : Ordinal.{0}) (Ordinal.epsilon 1))
   rw [h, Ne, Ordinal.lift_inj]
   exact (Ordinal.veblen_right_strictMono 1 zero_lt_one).ne'
 #check @ZeroParadox.tail_type                  -- Statement: for additively principal `o` and `a < o`, `[a, o)` has order type `o`, lifted one universe. Reading: this does not single out ε₀, ω too (the ω `example` beside it in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
-#check @ZeroParadox.eps0_edge                  -- Statement: at ε₀: no cover below, the cover `ε₀ ⋖ succ ε₀` above, and every `a < ε₀` absorbed, `a + ε₀ = ε₀` (`isPrincipal_add_edge` at `eps0_isPrincipal_add`). Reading: this does not single out ε₀, ω too (`isPrincipal_add_edge` at ω, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
-#check @ZeroParadox.card_epsilon0              -- Statement: COUNTING chart, `ε₀.card = ℵ₀`. A cell indexed past the countable ordinals is not countable (the control in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.card_epsilon0             -- Statement: COUNTING chart, `ε₀.card = ℵ₀`. A cell indexed past the countable ordinals is not countable (the control in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
 #check @ZeroParadox.repr_surj_below_epsilon0   -- Statement: every ordinal below ε₀ is denoted by a normal-form `ONote`, a finite term; no `ONote` denotes ε₀ (`repr_lt_epsilon0`, § I-b)
 -- Reading: CARRIER, two charts of one cell, neither denied: the order-type chart (`first_cell_eq_Iic`,
 -- `successor_cell_width`) and the counting chart (`card_epsilon0`, `repr_surj_below_epsilon0`) above.

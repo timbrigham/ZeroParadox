@@ -141,8 +141,8 @@ Declarations: `eps0_isPrincipal_add`, `add_eps0`, `tailIso`, `tail_type`, `isPri
 `eps0_no_cover_below`, `eps0_edge`, with anonymous `example`s for the ω caveats, the controls (ω·2,
 ω + 1) and the exponential closure.
 
-**Fence: these do not single out ε₀.** `tailIso`, `tail_type` and `isPrincipal_add_edge` are stated
-for every additively principal ordinal, and the file instantiates each at ω as well as at ε₀. What
+**Fence: these do not single out ε₀.** `tailIso` and `tail_type` are stated for every additively
+principal ordinal, and `isPrincipal_add_edge` for every additively principal ordinal above 1; the file instantiates each at ω as well as at ε₀. What
 separates ε₀ from ω in this subsection is only the exponential closure `a < ε₀ → ω ^ a < ε₀`, which ω
 fails at `a = 1`. ε₀ ≠ 0 and ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_zero`, `epsilon0_ne_bot`) are untouched.
 
@@ -153,9 +153,9 @@ fails at `a = 1`. ε₀ ≠ 0 and ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_zero`
   additive principality), `add_omega0_opow`, `isSuccLimit_of_isPrincipal_add`, `isPrincipal_add_omega0`.
   `Mathlib/SetTheory/Ordinal/FixedPoint.lean`: `apply_lt_nfp`, which with `epsilon_zero_eq_nfp`
   (`Veblen.lean`) is the exponential closure. `Order.covBy_succ` is the cover above. The named
-  declarations here are one-line specializations; the corpus previously re-derived ε₀'s principality as
-  local `have`s (`repr_lt_epsilon0` in `ZeroParadox/Ordinal/PricedInterface.lean`,
-  `epsilon_add_one_add_epsilon_succ` here), and ε₀'s limit status as anonymous `example`s
+  declarations here are one-line specializations; the corpus previously re-derived additive principality
+  as local `have`s (ε₀'s in `repr_lt_epsilon0`, `ZeroParadox/Ordinal/PricedInterface.lean`; ε of
+  `succ o`'s in `epsilon_add_one_add_epsilon_succ` here), and ε₀'s limit status as anonymous `example`s
   (`ZeroParadox/Order/SnapCannotBe.lean`, `ZeroParadox/Information/Dial.lean`).
 * Rocq, `rocq-community/hydra-battles` at `ed8e6048018a61b4fe6d7d6f96daf0d63da2eba8`,
   `theories/ordinals/Schutte/AP.v` (read): `AP` is DEFINED by absorption, `zero < α ∧ ∀ β < α, β + α = α`;
@@ -173,4 +173,6 @@ fails at `a = 1`. ε₀ ≠ 0 and ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_zero`
   the informal hits included the classical "indecomposable ordinal" facts (e.g. arXiv 2507.22476,
   Proposition 12) but no statement of the final-segment order type. It is the classical fact that a
   final segment of an additively indecomposable ordinal has that ordinal's order type, here in Lean by
-  `x ↦ a + x`, the same route as `cellIso`.
+  `x ↦ a + x`, the same route as `cellIso`. Its arithmetic form is "right indecomposability", M. S.
+  Kurilić, arXiv:2401.00550, Fact 2.4 (b) (read): for a limit ordinal α, "β + γ = α ∧ γ > 0 ⇒ γ = α",
+  listed there as equivalent to (c) "β + α = α, for each β < α".

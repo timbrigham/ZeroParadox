@@ -12,7 +12,7 @@ retrieved or elaborated, not recalled.
 | `c • closedBall x r = closedBall (c • x) (‖c‖ * r)` | Mathlib `smul_closedBall'` (`Mathlib/Analysis/Normed/Module/Ball/Pointwise.lean`) | anonymous `example` |
 | `R ≃ₗ[R] R ∙ x` for nonzero `x` | Mathlib `LinearEquiv.toSpanNonzeroSingleton` (`Mathlib/LinearAlgebra/Span/Basic.lean`) | anonymous `example` |
 | a homeomorphism maps `𝓝 x` onto `𝓝 (f x)` | Mathlib `Homeomorph.map_nhds_eq` | used in `rInv_map_nhds_zero` |
-| `n = 1` on `ℤ_[2]` | corpus `zoom_dist`, `zoom_range` (`ZeroParadox/Valuation/UltrametricView.lean`) | not restated |
+| the scaling `x ↦ 2 ^ n * x` at `n = 1`, on `ℤ_[2]` | corpus `zoom_dist`, `zoom_range` (`ZeroParadox/Valuation/UltrametricView.lean`) | not restated |
 | inversion between shells | corpus `ballLine_inv_shell` (`ZeroParadox/Valuation/BallLine.lean`), `inversion_reverses_filtration` | not restated |
 
 Named here because the corpus needs the name: `ball_copy` (the `Set.BijOn` form on `ballLine`),
@@ -26,11 +26,12 @@ on `rInv_map_nhds_zero` it returned only this file's declaration.
 
 - Self-similarity / similarity map: M. L. Lapidus and H. Lu, *The Geometry of p-Adic Fractal Strings: A
   Comparative Survey*, arXiv:1105.2966, Definition 4.1: "A map Φ: ℤ_p → ℤ_p is called a similarity
-  contraction mapping of ℤ_p if there is a real number r ∈ (0,1) such that |Φ(x)−Φ(y)|_p = r·|x−y|_p".
-  Mathlib's name for the same shape on a normed field is `DilationEquiv.mulLeft`.
+  contraction mapping of ℤ_p if there is a real number r ∈ (0,1) such that |Φ(x)−Φ(y)|_p = r·|x−y|_p
+  for all x, y ∈ ℤ_p". Mathlib's name for the same shape on a normed field is `DilationEquiv.mulLeft`.
 - Balls about 0 are scaled copies of `ℤ_p`: A. Giordano Bruno and S. Virili, *Algebraic Yuzvinski
-  Formula*, arXiv:1111.1287, Remark (§ on `ℚ_p`): "D_p(p^m) = p^{−m} ℤ_p for every m ∈ ℤ".
-- Unit ball of `ℚ_p` is `ℤ_p`: M. Morillon, arXiv:1901.04021, Proposition 6.
+  Formula*, arXiv:1111.1287, § 3, Remark 3.1: "D_p(p^m) = p^{−m} ℤ_p for every m ∈ ℤ".
+- The unit ball of `ℚ_p` and `ℤ_p`: M. Morillon, arXiv:1901.04021, Proposition 6, "The topological ring
+  Zp and the large unit ball B(0, 1) of Qp are isomorphic" (there `ℤ_p` is built as an inverse limit).
 
 ## Earlier formalizations located
 
