@@ -73,7 +73,7 @@ $cases = @(
     @{ want = 'DENY';  why = '? alias';                 cmd = 'python tools/verify/check_prose.py | ? { $_ -match "cap" }' }
     @{ want = 'DENY';  why = 'backslash path';          cmd = 'python tools\verify\check_figures.py | head -10' }
     @{ want = 'DENY';  why = 'absolute path';           cmd = 'python C:\Workspace\ZeroParadox\tools\verify\guards.py | head' }
-    @{ want = 'DENY';  why = 'interpreter flag first';  cmd = 'python -u tools/verify/check_hashes.py | head -2' }
+    @{ want = 'DENY';  why = 'interpreter flag first';  cmd = 'python -u tools/verify/check_paths.py | head -2' }
     @{ want = 'DENY';  why = 'py launcher';             cmd = 'py tools/verify/check_moved.py | tail -1' }
     @{ want = 'DENY';  why = 'a ps1 checker via &';     cmd = '& tools\verify\claude_hooks\test_block_git_gh.ps1 | Select-Object -First 3' }
     @{ want = 'DENY';  why = 'redirect THEN cut, one call';

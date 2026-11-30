@@ -11,7 +11,7 @@ you consult while doing the work rather than the part that has to fire in the mo
 **The layer documents (ZP-A through ZP-R), their addenda, the illustrated companions, the Foreword,
 Tools and Methods and the Choice-Free Core Addendum were PDFs through v6.0. They left the tree at
 v7.0** (Tim's rulings 57-62, 133-138), together with their build scripts, `zp_utils.py`, the fonts,
-`scripts/PDF_Rendering_Standards.md`, `register.md`, `check_hashes.py` and `pdf_same.py`. The v6.0
+the PDF rendering standards, `register.md`, `check_hashes.py` and `pdf_same.py`. The v6.0
 release and its Zenodo deposit (DOI 10.5281/zenodo.24521118) are the archive of record; git history
 keeps every byte. The rules that governed them — `R-REGISTER`, `R-DIAGRAM`, `R-COMPANION` — were
 deleted with them (ruling 138); `tools/process/MOVED.md` maps their headings.

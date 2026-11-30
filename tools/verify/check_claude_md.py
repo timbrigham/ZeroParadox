@@ -276,7 +276,7 @@ def selftest():
         ('read-line-dead',      'READ     tools/process/definitely_not_here.md',            True),
         # And the placeholder filter DISCARDED whole commands rather than the placeholder
         # argument, dropping the R-RELEASE idiom's real path with it.
-        ('cmd-placeholder-live', 'run `python tools/verify/check_hashes.py <tag>` first.',  False),
+        ('cmd-placeholder-live', 'run `python tools/verify/check_release_ready.py <tag>` first.',  False),
         ('cmd-placeholder-dead', 'run `python tools/verify/check_absent.py <tag>` first.',  True),
         # A REGISTERED withdrawn name must not block, and it must not be silent either -- the
         # run prints it with its reason. This row asserts only the first half; the mechanism's

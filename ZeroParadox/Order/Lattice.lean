@@ -205,7 +205,7 @@ example {L : Type*} [ZPSemilattice L] (S : ℕ → L) (hS : IsStateSequence S) (
 
 /-! ## No Top Element (`HasNoTop`); Strict State Sequences
 
-⚠ **NOT ZP-A's R1**, which is NO-SUBTRACTION (`scripts/build_zpa.py` Remark R1, exported there as
+⚠ **NOT ZP-A's R1**, which is NO-SUBTRACTION (ZP-A Remark R1, v6.0 archive, exported there as
 "no subtraction / additive ontology"; `t_snap_irreversible` cites it that way). Cite `HasNoTop`
 and this file for the ORDER property. One label over two propositions is a citation nothing can
 check: both readings verify, of different claims.
