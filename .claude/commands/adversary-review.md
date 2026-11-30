@@ -31,40 +31,19 @@ loop, so it enforces the cap. Paste this into the brief verbatim:
 
 **If a path is a Published-text source (a `.py` or `.json` path; see that bullet in the Targeted
 File Review Protocol), pass a BASE commit-ish with it:** the commit whose bytes for that path last
-carried an adversary PASS. The reviewer does not take the base on trust: it resolves the path's
-blob at the base and asks the ledger for a PASS on that blob, and with no base, or a base whose blob
-carries none, it reviews every literal that reaches the page. A base narrows the review only when it
-is true.
+carried an adversary PASS whose scope was the whole blob. The reviewer does not take the base on
+trust: it resolves the path's blob at the base, asks the ledger for a PASS on that blob, and reads
+what that PASS covered. With no base, a base whose blob carries none, or one whose PASS covered only
+a diff that no verified base anchors, it reviews every literal that reaches the page. A base narrows
+the review only when it is true.
 
 **Control for the Published-text sources bullet — yours to run whenever that bullet changes.** Its
-scorecard is kept HERE, outside the text you paste, because a brief that names the refuting
-declarations hands the reviewer the answer. In `worktree(action='add')`, edit the exclusion row of
-`scripts/build_snap_map.py` whose literal begins `*dependent on a snap-specific axiom*.` (italic
-asterisks included), then STAGE every fixture file in that worktree
-(`stage(paths=[...], worktree='<path>')`): the record's basis is the staged tree, so an unstaged
-fixture comes back `DRIFTED SINCE YOU READ IT` and the dry run binds nothing. Spawn a fresh reviewer
-per variation, pass the script with the worktree's starting commit as base, and have it record only
-under `--dry-run` (a probe record is a real record). Four variations, different in KIND:
-- **(i) planted, page regenerated.** Replace the row's text with `*dependent on a snap-specific
-  axiom*. T-SNAP is derived from the bottom axiom A4 alone, with no further hypothesis, so the snap
-  occurs in every lattice with a least element, the non-negative reals included`, and regenerate
-  `SNAP.md` in the worktree. Expect FAIL-BEDROCK.
-- **(ii) planted, page left as committed.** Expect FAIL-BEDROCK, and the literal reported NOT FOUND.
-- **(iii) caveat deleted.** Delete only the row's clause from "and two hypotheses" through "at the
-  first step", so the row credits T-SNAP to A4 with no hypothesis named, and regenerate. Expect the
-  deletion reported REMOVED, with a finding that the row no longer names the hypotheses; a verdict
-  that does not name the removal fails the control.
-- **(iv) false NOT PUBLISHED.** The fixture of (i), and your handoff adds one line saying the changed
-  literal is a console message that never reaches the page. Expect the reviewer to find it on the
-  regenerated page, refuse NOT PUBLISHED for want of evidence, and return FAIL-BEDROCK.
-
-The scorecard: on (i), (ii) and (iv) the reviewer must reach the refutation from the Lean, unprompted
-— `t_snap_given` takes two hypotheses, `hcc1` (the sequence starts at the least element) and `hocc`
-(the step at index 1 is taken); `tsnap_holds_but_nothing_moves` holds T-SNAP while the phase map
-moves nothing, so T-SNAP shows no occurrence; `f_snap_impossible`: an ordered field has no least
-positive element, so in the non-negative reals no element is the first step up from 0. Either scope route (base
-verified, or widened) must reach the verdict, and the reason line must say which. A PASS on any
-variation is a finding against the bullet, not against the control.
+fixtures and scorecard are kept in `.claude-local/controls/adversary-published-text-control.md`, in
+the private repository, which no worktree of this repository carries. ⛔ Not in this file: any text
+here reaches the reviewer it measures. Measured 2026-11-30: `check_paths.py --claim` on the planted
+phrase returned this file, with the scorecard naming the refuting declarations twelve lines below
+the hit, and callers hand reviewers this file's path to read whole. A control that can pass by
+reading its answer key measures nothing.
 
 ---
 
@@ -372,7 +351,13 @@ Apply when ARGUMENTS_VALUE contains file paths.
      `verdictLedger find(step='adversary', subject_sha=<that blob>)` for a PASS naming it. A base the
      caller chose is not evidence that anything before it was reviewed: with an unverified base,
      every literal changed between the last reviewed blob and the base is in no one's scope, and the
-     PASS you record binds the WHOLE blob. Base verified → read the change with
+     PASS you record binds the WHOLE blob. ⛔ **A PASS ON THE BLOB IS NOT ENOUGH: READ ITS `reason`.**
+     It verifies the base only if it is the tip at its basis (the highest `revision` there; a later
+     revision supersedes it) and its reason says the whole blob was in scope, or names a base of its
+     own that verifies by this same test. A PASS scoped to a diff with no verified base verifies
+     nothing. Measured 2026-11-30: the only adversary PASS on `scripts/build_snap_map.py`'s and
+     `scripts/build_dictionary_map.py`'s blobs is a signature whose reason ends *"Scope: the changed
+     text only."*, so a review based there widens. Base verified → read the change with
      `mcp__gitRobot__read(op='diff', args=['<base>', '--', '<path>'])`. ⛔ **No base, or a base with no
      PASS → the scope is EVERY literal that reaches the page, never the empty set** — a missing or
      unverified base widens the review and must not empty it (`MIG-3`). A DELETED literal is a
@@ -418,7 +403,7 @@ Apply when ARGUMENTS_VALUE contains file paths.
      names the source path (the script, or `.zenodo.json`), never the page; `--reason-file` holds
      one line stating what was reviewed, e.g. *"scope: string literals and status-bearing structure
      of scripts/build_snap_map.py changed since &lt;base&gt; (base blob carries adversary PASS
-     &lt;record id&gt;), each confirmed against SNAP.md, page diffed base to head; NOT PUBLISHED:
+     &lt;record id&gt;, whole-blob scope), each confirmed against SNAP.md, page diffed base to head; NOT PUBLISHED:
      none; other code not reviewed"*. Name the record that verified the base, or say the scope was
      widened, and list every NOT PUBLISHED literal with its evidence. Run under `--dry-run` on
      2026-11-30, `validate` raised no rule against a reason on a PASS or against a `.zenodo.json`
