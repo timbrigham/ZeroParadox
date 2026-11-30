@@ -33,7 +33,7 @@ Cross-framework synthesis of ZP-A through ZP-D. Provides three formal inserts:
     one point, is `infinitude_forces_infinite_complexity` at `q2InfinitudeFloor`. ⊥ of `MachinePhase`, c₀,
     corresponds to that point (the `l_inf` docstring). From this the framework argues that no finite
     interpreter holds ⊥ as a static description. The step from there to executing is a bridge principle of its own,
-    which the framework does not adopt, which is neither AX-B1 nor a setting of the dial (the step-off chance), and which is not a premise of the Snap.
+    which the framework does not adopt, which is neither AX-B1 nor a setting of the dial (⊥ of `L`'s chance of changing state, `p` or the stage chances `q n`), and which is not a premise of the Snap.
   - Path 3 (computational, ZP-C D1 + AIT): incompressibility rules out a shorter external
     generator, not an inert string, so this path does not derive executing from incompressibility.
     Its Lean counterpart is the machinePhaseKleene instance's botCode_is_quine field, a KleeneStructure
