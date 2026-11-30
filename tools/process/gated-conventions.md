@@ -109,6 +109,9 @@ into the brief explicitly — the same way the encoding and glob warnings are al
 - **Start new files from the templates.** Any new `.lean` file starts from `.claude-local/templates/`
   (`TEMPLATE_lean.lean`, `TEMPLATE_experimental_mapping.lean`) and its `README.md`. Note the template's
   namespace line is stale — namespaces are FLAT (`ZeroParadox`), not `ZeroParadox.ZPX`.
+- **Build every brief from the boilerplate.** `.claude-local/templates/TEMPLATE_agent_brief.md` holds the
+  standing blocks: a scratch directory per agent, the worktree `Set-Location` prefix, live detector ids
+  only, how a batched gate round records, and the caller's check of a gate report before recording.
 - **Never write a bare "bottom."** Always say which level: the structureless referent / a specific
   structured instance (a face) / the family-and-schema. The bare word sliding between senses is the
   project's longest-standing source of confusion. (`/remember-bottom` re-orients.)

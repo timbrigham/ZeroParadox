@@ -6,7 +6,7 @@ You have (or may have) drifted on what "bottom" means. Re-orient now.
 
 First, re-read the canonical sources for full context:
 - `.claude-local/notes/bottom_three_levels_2026-06-30.md` (the distinction + naming status)
-- memory `feedback_bottom_reference_specificity` (the standing rule)
+- memory `feedback_explicit_chart_nomenclature` (the standing rule: name the structure behind every ⊥)
 
 **The three levels of "bottom" (descriptive — names are DEFERRED, do NOT present candidate labels as fixed terminology):**
 
