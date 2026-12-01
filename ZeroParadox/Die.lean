@@ -2274,8 +2274,8 @@ def StepBack (M : Motion α) (N : Motion β) (f : α → β) : Prop :=
   ∀ a c, N.step (f a) c → ∃ b, M.step a b ∧ f b = c
 
 -- Reading: `StepBack` also resembles the back condition of a bounded morphism (p-morphism) of modal
--- logic; no source for that name was retrieved as of 2026-11-03 (searched: the local papers library
--- for Blackburn and for modal logic).
+-- logic: the zag clause of Blackburn and van Benthem, *Modal Logic: A Semantic Perspective*,
+-- Definition 3.4 (p. 13 of the copy consulted, a 2005 preprint of a handbook chapter).
 
 -- Statement: `StepBack` is `Relation.Fibration` of the reversed steps, by `Iff.rfl`.
 example (M : Motion α) (N : Motion β) (f : α → β) :
