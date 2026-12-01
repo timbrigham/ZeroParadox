@@ -201,11 +201,11 @@ two irreversibility theorems sat in the outbound column and do not belong there.
 no continuous path from a nonzero point of ℚ₂ *to* 0, and the two-distinct-endpoints `example` after it in
 ZeroParadox/Valuation/Padic.lean says the same of any two distinct points, so no path leaves 0 either: it is
 direction-free and sets neither direction. The p-adic row's inbound direction comes from
-`contraction_orbit_tendsto_zero`, a limit statement: its orbits converge to 0 of ℚ₂.
+`contraction_orbit_tendsto_zero`, a limit statement: the orbits of multiplication by a c with ‖c‖ < 1 in ℚ₂ converge to 0 of ℚ₂.
 `fullMix_not_injective` says the relaxation of one chain, `fullMix`, loses information, an inbound fact. Re-sorted,
 both rows are pure sinks: the p-adic row's direction is carried by `contraction_orbit_tendsto_zero`, the Markov
-row's by `doubly_stochastic_mean_ergodic` with `fullMix_not_injective`, and `↕` becomes a seam diagnostic. Each one-way direction has its own witness on its own
-carrier, one direction per bottom: inbound, orbits in ℚ₂ converge toward 0 of ℚ₂
+row's by `doubly_stochastic_mean_ergodic` (time averages converge, von Neumann's mean ergodic theorem) with `fullMix_not_injective`, and `↕` becomes a seam diagnostic. Each one-way direction has its own witness on its own
+carrier, one direction per bottom: inbound, the orbits of multiplication by a c with ‖c‖ < 1 in ℚ₂ converge toward 0 of ℚ₂
 (`contraction_orbit_tendsto_zero`); outbound, once a join in a `ZPSemilattice` has left ⊥ of that semilattice,
 no further join returns to it (`t_snap_irreversible`). Neither bottom is given both directions; one that had
 both would read `↕`. (Physics calls one-wayness an
