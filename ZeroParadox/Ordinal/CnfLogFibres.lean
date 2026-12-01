@@ -229,6 +229,15 @@ theorem log_omega0_eq_self_of_opow_eq {e : Ordinal.{u}} (he : ω ^ e = e) : log 
 /-- `Statement:` the instance at ε₁: `log ω ε₁ = ε₁`. -/
 example : log ω (epsilon 1 : Ordinal) = epsilon 1 := log_omega0_eq_self_of_opow_eq (omega0_opow_epsilon 1)
 
+/-- `Statement:` for nonzero `e`, `log ω e = e ↔ ω ^ e = e`: the nonzero fixed points of
+`Ordinal.log ω` are exactly the epsilon numbers. ε₀, ⊥ of `Set.Ici ε₀`, satisfies both sides; at
+0, ⊥ of `Ordinal`, the left side holds and the right fails (`log_omega0_fixes_zero_and_epsilon0`),
+which is what the hypothesis `e ≠ 0` excludes. -/
+theorem log_omega0_eq_self_iff_opow_eq {e : Ordinal.{u}} (h0 : e ≠ 0) :
+    log ω e = e ↔ ω ^ e = e :=
+  ⟨fun he => le_antisymm (by have h1 := opow_log_le_self ω h0; rwa [he] at h1)
+    (right_le_opow e one_lt_omega0), log_omega0_eq_self_of_opow_eq⟩
+
 /-- `Statement:` `log ω 0 = 0 ∧ ω ^ 0 ≠ 0 ∧ log ω ε₀ = ε₀ ∧ ω ^ ε₀ = ε₀` in `Ordinal`. At 0, ⊥ of
 `Ordinal`, the first is Mathlib's convention (`Ordinal.log_zero_right`) and 0 is not fixed by `ω^·`
 (`bot_is_not_a_step`); at ε₀ the third follows from the fourth (`log_omega0_eq_self_of_opow_eq`). -/
@@ -388,6 +397,55 @@ theorem range_two_pow_cellLogDepth (f : Ordinal.{u}) :
     Set.range (fun α => (2 : ℤ_[2]) ^ cellLogDepth f α) = Set.range (fun n : ℕ => (2 : ℤ_[2]) ^ n) :=
   (cellLogDepth_surjective f).range_comp (fun n : ℕ => (2 : ℤ_[2]) ^ n)
 
+/-- `Statement:` the ordinal 1 has depth 1 at the floor 0 of `Ordinal` and depth 0 at the floor 1:
+the fibres of `cellLogDepth f` depend on `f`. -/
+example :
+    cellLogDepth 0 ⟨1, by simpa [omegaTowerAbove] using omegaTowerAbove_lt_nfp (0 : Ordinal) 0⟩ = 1 ∧
+    cellLogDepth 1 ⟨1, (Order.lt_succ (1 : Ordinal)).trans_le (le_nfp _ _)⟩ = 0 := by
+  refine ⟨(cellLogDepth_eq_succ_iff 0 _ 0).2 ⟨by simp [omegaTowerAbove], ?_⟩,
+    (cellLogDepth_eq_zero_iff 1 _).2 le_rfl⟩
+  simp [omegaTowerAbove]
+
+/-- `Statement:` at the floor 0 of `Ordinal`, `nfp (ω^·) (succ 0) = ε₀`, so the domain of
+`cellLogDepth 0` is § I's domain `α < ε₀`. It is the `n = 0` case of `ordinalCornerStep_iterate`
+(`ZeroParadox/Order/UpAndOver.lean`), which this file does not import. At the floor ε₀, ⊥ of
+`Set.Ici ε₀`, the bound is ε₁ (the `example` after `exists_iterate_log_le_of_lt_nfp`). -/
+theorem nfp_opow_succ_zero_eq_epsilon0 :
+    nfp (fun a => ω ^ a) (Order.succ (0 : Ordinal.{u})) = ε₀ := by
+  have hm := (isNormal_opow (a := ω) one_lt_omega0).strictMono.monotone
+  refine le_antisymm (nfp_le_fp hm (Order.succ_le_of_lt (epsilon_pos 0))
+    (omega0_opow_epsilon 0).le) ?_
+  rw [epsilon_zero_eq_nfp]
+  exact nfp_monotone hm (Order.le_succ 0)
+
+/-- `Statement:` `omegaTowerAbove 0 n = omegaTower (n + 1)`: at the floor 0 of `Ordinal` the § IV
+tower is § I's tower shifted by one stage. -/
+theorem omegaTowerAbove_zero (n : ℕ) :
+    omegaTowerAbove (0 : Ordinal.{u}) n = omegaTower.{u} (n + 1) := by
+  simp [omegaTower, omegaTowerAbove, Function.iterate_succ_apply]
+
+/-- `Statement:` for every `α < ε₀`, `cellLogDepth 0 α = cnfLogDepth α`: at the floor 0 of
+`Ordinal`, § IV's depth is § I's log-depth. -/
+theorem cellLogDepth_zero_eq_cnfLogDepth (α : {α : Ordinal.{u} // α < ε₀}) :
+    cellLogDepth 0 ⟨α.1, α.2.trans_eq nfp_opow_succ_zero_eq_epsilon0.symm⟩ = cnfLogDepth α := by
+  rcases hn : cellLogDepth 0 ⟨α.1, α.2.trans_eq nfp_opow_succ_zero_eq_epsilon0.symm⟩ with _ | n
+  · rw [cellLogDepth_eq_zero_iff] at hn
+    symm
+    rw [cnfLogDepth_eq_iff]
+    simp only [omegaTower, Function.iterate_zero, id_eq, zero_add, Function.iterate_one,
+      opow_zero]
+    exact ⟨zero_le, lt_of_le_of_lt hn zero_lt_one⟩
+  · rw [cellLogDepth_eq_succ_iff, omegaTowerAbove_zero, omegaTowerAbove_zero] at hn
+    symm
+    exact (cnfLogDepth_eq_iff α _).2 hn
+
+/-- `Statement:` for every `α < ε₀`, `cnf_log_encode α = 2 ^ cellLogDepth 0 α` in ℤ_[2]: § III's
+encoding is § IV's `α ↦ 2 ^ cellLogDepth f α` at the floor 0 of `Ordinal`. -/
+theorem cnf_log_encode_eq_two_pow_cellLogDepth_zero (α : {α : Ordinal.{u} // α < ε₀}) :
+    cnf_log_encode α =
+      (2 : ℤ_[2]) ^ cellLogDepth 0 ⟨α.1, α.2.trans_eq nfp_opow_succ_zero_eq_epsilon0.symm⟩ := by
+  rw [cellLogDepth_zero_eq_cnfLogDepth, cnf_log_encode]
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -433,4 +491,9 @@ open ZeroParadox
 #print axioms cellLogDepth_not_injective
 #print axioms cellLogDepth_surjective
 #print axioms range_two_pow_cellLogDepth
+#print axioms log_omega0_eq_self_iff_opow_eq
+#print axioms nfp_opow_succ_zero_eq_epsilon0
+#print axioms omegaTowerAbove_zero
+#print axioms cellLogDepth_zero_eq_cnfLogDepth
+#print axioms cnf_log_encode_eq_two_pow_cellLogDepth_zero
 end PurityCheck
