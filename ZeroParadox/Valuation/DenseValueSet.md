@@ -15,16 +15,20 @@ doubling step, and the real absolute-value order, which has none).
   densely ordered (`cp2ValueSet_dense`), so no value has a first step (`cp2ValueSet_no_firstStep`,
   through `axb1_fails_everywhere_iff_dense`); in the second, the norm of 2 is covered by 1
   (`q2ValueSet_half_covBy_one`, through `q2_norm_gap`).
-- `totallyDisconnected_not_imp_firstStep` (`Statement:` CARRIER): the implication from total disconnectedness of ℂ_[2] to a
-  first step in its value set is false.
+- `totallyDisconnected_not_imp_firstStep`: `Statement:` the implication from total disconnectedness
+  of ℂ_[2] to a first step in its value set is false. `Reading:` CARRIER, one way: total
+  disconnectedness does not give the step; non-density of the value set is what does
+  (`axb1_fails_everywhere_iff_dense`).
 
 ## Directions
 
-- One way only: total disconnectedness does not imply a first step in the value set, with ℂ_[2] the
-  counterexample (`totallyDisconnected_not_imp_firstStep`, above). The converse is not addressed here.
+- One way only. `Statement:` for ℂ_[2], total disconnectedness does not imply a first step in the
+  value set (`totallyDisconnected_not_imp_firstStep`, above). `Reading:` CARRIER: total
+  disconnectedness does not give the step. The converse is not addressed here.
 - In the value set's order, a first step exists iff the value set is not densely ordered: that is
   `axb1_fails_everywhere_iff_dense` (`ZeroParadox/Reals/OrderedField.lean`), both directions, and at
-  0 of an additive group `cover_at_zero_iff_not_dense` (`ZeroParadox/Valuation/PolePassage.lean`).
+  0 of a linearly ordered commutative additive group (Mathlib's `AddCommGroup`, `LinearOrder`,
+  `IsOrderedAddMonoid`) `cover_at_zero_iff_not_dense` (`ZeroParadox/Valuation/PolePassage.lean`).
 
 ## Standard names and prior art
 

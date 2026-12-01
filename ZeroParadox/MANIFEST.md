@@ -316,7 +316,7 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Valuation/ComplexityLadder.lean` - The complexity ladder: the arity is the variable-count, and it climbs without bound
 - `ZeroParadox/Valuation/ContractionRate.lean` - The contraction-rate dichotomy at the p-adic floor #3
 - `ZeroParadox/Valuation/DenseValueSet.lean` - A dense value set: total disconnectedness does not give a first step
-  - ride-along docs: `ZeroParadox/Valuation/DenseValueSet.md` - A dense value set: prior art, directions and fences
+  - ride-along docs: `ZeroParadox/Valuation/DenseValueSet.md` - A densely ordered value set: prior art, directions and fences
 - `ZeroParadox/Valuation/DepthIsWait.lean` - Depth on `End` is the waiting time of its digit tape
 - `ZeroParadox/Valuation/DoublingAndTree.lean` - Doubling and the binary tree: one-point self-reference does not force it, the square embedded in the carrier and a point other than ⊥ of the carrier do, one way (sufficient, not necessary)
 - `ZeroParadox/Valuation/ForkPoleProbe.lean` - Experimental probe: is the μ/ν fork independent of the pole?

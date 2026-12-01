@@ -19,7 +19,8 @@ injective.
 - `cnf_log_encode_one_eq_two`: 1 and 2 have the same image, so the map is not injective and has no
   left inverse. The control `cnf_encode_not_injective` shows P8's map collides on the same pair.
 - `cnfLogBack x := towerOrd x.valuation` inverts the map on tower stages (`cnfLogBack_on_tower`) and
-  elsewhere returns the tower stage at or below the input (`cnfLogBack_is_floor`). The range of the
+  elsewhere, for `α` below ε₀ (epsilon-zero), `cnfLogBack (cnf_log_encode α)` is the tower stage at
+  or below `α`, the input of the composite `cnfLogBack ∘ cnf_log_encode` (`cnfLogBack_is_floor`). The range of the
   map is `{2 ^ n | n : ℕ}` (`range_cnf_log_encode`).
 
 ## Directions
