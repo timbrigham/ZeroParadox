@@ -5,18 +5,19 @@ to that file.
 
 ## Formal Overview (AI-assisted)
 
-**How this index differs from the other `*CannotBe` indexes.** Those index the framework's OWN objects
-and faces — the bottom role ⊥, the snap, ε₀, computation. `Classical.choice` is **not** a framework object. It is an ambient
-axiom of Lean's kernel, present whether or not this project exists. So `ChoiceCannotBe.lean` indexes something
-different: **the framework's relationship to choice** — where choice is provably not needed, what choice
-must not be confused with, and what is actually established about it here. Nothing below should be read
-as the framework claiming choice as one of its constructions, or as a claim about choice in general.
+**How this index differs from the other `*CannotBe` indexes.** Those index the framework's OWN objects and
+faces — the bottom role ⊥, the snap, ε₀, computation. `Classical.choice` is **not** a framework object. It
+is an ambient axiom of Lean's kernel, present whether or not this project exists. So `ChoiceCannotBe.lean`
+indexes something different: **the framework's relationship to choice** — where choice is provably not
+needed, what choice must not be confused with, and what is actually established about it here. Nothing below
+should be read as the framework claiming choice as one of its constructions, or as a claim about choice in
+general.
 
 ### The headline fence — read this before anything else
 
-`Statement:` CARRIER. On every one-point compactification `OnePoint X` of an inhabited `X`, given a
-point `x₀ : X`, a selector constant on the pole orbit of `x₀` exists with no axioms
-(`chart_selection_is_freeG`, which takes `x₀` as an argument, so empty `X` is not covered); at the stipulated undetermined pole a
+`Statement:` CARRIER. On every one-point compactification `OnePoint X` of an inhabited `X`, given a point
+`x₀ : X`, a selector constant on the pole orbit of `x₀` exists with no axioms (`chart_selection_is_freeG`,
+which takes `x₀` as an argument, so empty `X` is not covered); at the stipulated undetermined pole a
 uniform selector is, by definition, the choice fragment (`uniformChartSelection_iff_choiceFragment`).
 
 The ordinary English word "choice" — an act of picking, adopting a point of view, selecting a chart —
@@ -48,7 +49,8 @@ So *full* choice is strictly stronger than excluded middle, which is in turn str
 constructive base. **The restricted fragment is a different matter, and the distinction matters here.**
 `ZeroParadox/Category/ExcludedMiddleBridge.lean`'s `ChoiceFragment` is a choice principle into the
 two-element `Bool` — a chooser on every inhabited predicate on `Bool` — so in a topos, which always has
-unique choice (E. J. Dubuc and M. Szyld, Tannaka Theory for Topos, arXiv:1510.01775v1, Prop. 1.24, p. 10), it is *equivalent* to excluded middle (see `ZeroParadox/Category/ExcludedMiddleBridge.lean`,
+unique choice (E. J. Dubuc and M. Szyld, Tannaka Theory for Topos, arXiv:1510.01775v1, Prop. 1.24,
+p. 10), it is *equivalent* to excluded middle (see `ZeroParadox/Category/ExcludedMiddleBridge.lean`,
 the `example` after `em_of_choiceFragment`).
 In Lean without unique choice, the natural construction of the fragment from excluded middle alone
 fails to elaborate, dying at `Decidable (S true)`, and closes only under `classical`. **That failure
@@ -83,11 +85,11 @@ every Heyting algebra Boolean; the scope is `Prop`).
 `Classical.choice`, and none should be added
 to it.** Three reasons, in order of importance.
 
-**A count mostly measures Mathlib, not this framework.** Most choice footprints traced so far come from a
-Mathlib construction — the `Ordinal` order instance and operations (`Ordinal.instLinearOrder`, `nfp`,
-`omega0`, `epsilon`; the `Ordinal` type itself measures `[propext, Quot.sound]`), `NONote.repr`, the recursion-theorem proof,
-`compl_sup_distrib`, arbitrary-type decidability, a `ℚ` division-ring instance, in one case a single
-tactic call. **Not all: `ZeroParadox/Category/Lawvere.lean`'s bare `classical` in
+**A count mostly measures Mathlib, not this framework.** Most choice footprints traced so far come from
+a Mathlib construction — the `Ordinal` order instance and operations (`Ordinal.instLinearOrder`, `nfp`,
+`omega0`, `epsilon`; the `Ordinal` type itself measures `[propext, Quot.sound]`), `NONote.repr`, the
+recursion-theorem proof, `compl_sup_distrib`, arbitrary-type decidability, a `ℚ` division-ring instance,
+in one case a single tactic call. **Not all: `ZeroParadox/Category/Lawvere.lean`'s bare `classical` in
 `fixedPointFree_of_nontrivial` is the framework's own, and § IV classifies it ESSENTIAL, on the
 premise stated there** — the cost is in stating the swap over types **whose equality is not decidable**
 (the swap is `if x = b₀ then b₁ else b₀`;
@@ -155,16 +157,14 @@ fact about the build you just ran, not a fact to carry anywhere.
 
 **The survey is partial, and that is the honest caveat that matters.** Only some footprints have been
 traced to a source and classified; much of the corpus is unexamined. **Not every footprint is
-accidental** — § IV counts reductions to taboos (`em_of_wellOrder_comparable`,
-`wem_of_fixedPointFree`, `wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`,
-`Motion.em_of_selectedData`), which make the footprints of the proofs of those principles essential
-on the premise stated there. What survives is narrower and is a statement about method, not about the corpus: *where a footprint
-has been examined, it has been **assigned** a class* — accidental, essential, statement-carried, or
-unclassified. (Not
-"classifiable": with `unclassified` among the buckets, classifiability holds of everything and says
-nothing.) Do not
-upgrade that, and — for the same reason no count is recorded above — **do not quantify the examined
-fraction either**; it moves with every commit.
+accidental** — § IV counts reductions to taboos (`em_of_wellOrder_comparable`, `wem_of_fixedPointFree`,
+`wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`, `Motion.em_of_selectedData`),
+which make the footprints of the proofs of those principles essential on the premise stated there. What
+survives is narrower and is a statement about method, not about the corpus: *where a footprint has been
+examined, it has been **assigned** a class* — accidental, essential, statement-carried, or unclassified.
+(Not "classifiable": with `unclassified` among the buckets, classifiability holds of everything and says
+nothing.) Do not upgrade that, and — for the same reason no count is recorded above — **do not quantify
+the examined fraction either**; it moves with every commit.
 
 ### Accidental versus essential
 

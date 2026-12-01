@@ -99,7 +99,11 @@ Lemma locations: `FixedPoint.lean` supplies `nfp_le_fp` and `nfp_fp`; `isNormal_
 information**: seeding at `1`, at `ω`, at `ω^ω` gives the same ε₀.
 
 **The general fact is that `nfp (ω^·) a` is the least ε-number `≥ a`**, and that statement is complete
-on its own. Below ε₀ it is constantly ε₀; `Ordinal.epsilon_add_one_eq_nfp` gives `nfp (ω^·) (ε₀ + 1) = ε₁`.
+on its own. It is Lemma 2.1 of M. Aschenbrenner, L. van den Dries and J. van der Hoeven, *The surreal
+numbers as a universal H-field*, arXiv:1512.02267v3 (2016), § 2, "Remarks on ε-numbers", whose proof
+takes `sup_n α_n` with `α_0 = α` and `α_(n+1) = ω^(α_n)` (read in the arXiv HTML rendering, 2026-11-30;
+cited, not claimed). Below ε₀ it is constantly ε₀; `Ordinal.epsilon_add_one_eq_nfp` gives
+`nfp (ω^·) (ε₀ + 1) = ε₁`.
 
 ⚠ **Three traps around that statement, all mathematical:**
 

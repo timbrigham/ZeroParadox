@@ -49,28 +49,31 @@ fixed points form an infinite family (§ VI).
 
 ## Key insight (April 26, 2026)
 
-The reading this insight recorded was that ⊥ in the computational instantiation (ZP-C D7) is
-not a state OF a Turing machine but the universal Turing machine U in its ground state, and that
-U is not a description awaiting an external executor but its own executor. No theorem in this
-file establishes it, and it splits in two. Its identity half (that ⊥ IS a particular machine or
-code) is retired, below. Its running half splits again: whether ⊥ of `L` actually executes is a separate question (for whether it does, see the DA-1 row of `CLAIMS.md`); and that, if it executes, nothing outside it is the executor is DA-1's Path 1
-reading (ZP-E § IV), which rules out an external executor and not an inert ⊥.
+The reading this insight recorded was that ⊥ in the computational instantiation (ZP-C D7) is not a
+state OF a Turing machine but the universal Turing machine U in its ground state, and that U is not
+a description awaiting an external executor but its own executor. No theorem in this file
+establishes it, and it splits in two. Its identity half (that ⊥ IS a particular machine or code) is
+retired, below. Its running half splits again: whether ⊥ of `L` actually executes is a separate
+question (for whether it does, see the DA-1 row of `CLAIMS.md`); and that, if it executes, nothing
+outside it is the executor is DA-1's Path 1 reading (ZP-E § IV), which rules out an external
+executor and not an inert ⊥.
 
 What Lean supplies underneath: Kleene's second recursion theorem (Mathlib:
 Nat.Partrec.Code.fixed_point₂) guarantees a fixed point exists for any partially
 computable transformation. The AFA Quine atom (CC-2, a set x = {x}) and the Kleene computational
-quine (`IsComputationalQuine c`, that is `eval c = selfApply c`) are compared through a role, not
-an identity: the die's Quine-atom role `Motion.SelfOnlyAt` (`ZeroParadox/Die.lean`), a point that
-steps to itself and to nothing else, occupied or provably empty chart by chart. On codes, with OVER `a → b` when `eval b = F a`, no
-code occupies it for any `F : Code → ℕ →. ℕ` (`evalStepMotion_not_selfOnlyAt`); on classes of
-codes up to equal `eval`, in the quotient of `evalStepMotion (eval ∘ G)`, some class does for
-computable `eval`-respecting `G : Code → Code` (`codes_vs_classes`); restricted to
-self-printing codes, with `F` the map `selfPrintOrDelegate`, some self-printing universal code does
-(`exists_selfPrintsStepMotion_selfOnlyAt`).
+quine (`IsComputationalQuine c`, that is `eval c = selfApply c`) are compared through a role, not an
+identity: the die's Quine-atom role `Motion.SelfOnlyAt` (`ZeroParadox/Die.lean`), a point that steps
+to itself and to nothing else, occupied or provably empty chart by chart. On codes, with OVER
+`a → b` when `eval b = F a`, no code occupies it for any `F : Code → ℕ →. ℕ`
+(`evalStepMotion_not_selfOnlyAt`); on classes of codes up to equal `eval`, in the quotient of
+`evalStepMotion (eval ∘ G)`, some class does for computable `eval`-respecting `G : Code → Code`
+(`codes_vs_classes`); restricted to self-printing codes, with `F` the map `selfPrintOrDelegate`,
+some self-printing universal code does (`exists_selfPrintsStepMotion_selfOnlyAt`).
 The set-side charts are in `ZeroParadox/Settheory/Wall.lean` (no `ZFSet` occupies it) and
 `ZeroParadox/Settheory/Coalgebra.lean` (a coalgebra point does). No equation across `Code` and `L`
 is stated; one would be ill-typed. So the reading that the class's `botCode` is ⊥'s computational
-witness keeps no identity half: each code chart has its own occupancy, step by step, as above. Whether ⊥ of `L` actually executes: see the DA-1 row of `CLAIMS.md`.
+witness keeps no identity half: each code chart has its own occupancy, step by step, as above.
+Whether ⊥ of `L` actually executes: see the DA-1 row of `CLAIMS.md`.
 
 **Prior art for relating hyperset fixed points to self-application** (closest located as of
 2026-11-03). Barwise & Moss 1996, *Vicious Circles*, § 3.4, pp. 42-43: they review Kleene's
@@ -78,14 +81,14 @@ recursion theorem (Theorem 3.2, p. 43), derive from it a program of no inputs th
 (Proposition 3.3, p. 43), and write that "there may be applications of the techniques of this book to
 the semantical issues raised by self-application" (p. 42). They write that computability theory does
 not depend on set theory "in any essential way" (p. 42), footnote 5 excepting the semantics of
-computation, where one might choose non-well-founded sets. In Chapter 20 (Proposition 20.1 and the application
-after it, pp. 313-314), in a setting that assumes a strongly inaccessible cardinal κ (p. 312), they use
-a version of the Recursion Theorem, for self-sufficient sets of formulas (their Theorem 5.1, p. 62),
-then the uniqueness part of AFA, to show that each set has a name, a code in the class notation
-system of a self-sufficient set of formulas (p. 313). On those pages they state no comparison of a set-side occupant with a
-code-side one, so the role comparison above is not credited to them. Searched as follows: the book's
-index and contents, § 3.4 and Chapter 20 pp. 311-315 (scans), theoremsearch (three phrasings),
-LeanExplore, GitHub code search and the open web.
+computation, where one might choose non-well-founded sets. In Chapter 20 (Proposition 20.1 and the
+application after it, pp. 313-314), in a setting that assumes a strongly inaccessible cardinal κ (p.
+312), they use a version of the Recursion Theorem, for self-sufficient sets of formulas (their Theorem
+5.1, p. 62), then the uniqueness part of AFA, to show that each set has a name, a code in the class
+notation system of a self-sufficient set of formulas (p. 313). On those pages they state no comparison
+of a set-side occupant with a code-side one, so the role comparison above is not credited to them.
+Searched as follows: the book's index and contents, § 3.4 and Chapter 20 pp. 311-315 (scans),
+theoremsearch (three phrasings), LeanExplore, GitHub code search and the open web.
 
 **Prior art for a code-side self-singleton** (cited, not claimed). Rogers 1967, § 11.4, "First
 Illustration", p. 185: with `m E n` when `m ∈ W_n` (`W_n` the set of inputs on which code `n` halts), he notes
@@ -124,8 +127,8 @@ A carried footprint is a fact about the statement or proof as written, never evi
 choice is needed (`ZeroParadox/Category/ChoiceCannotBe.md`). `Code` and `eval` are axiom-free;
 `selfApply` reaches choice through `Nat.Partrec.Code.instDenumerable`, the instance from which
 `Encodable.encode` is resolved at `Code` (that instance is built from `encodeCode` and
-`Nat.Partrec.Code.ofNatCode`, whose footprints are in `ZeroParadox/Computability/Kleene.md` § VIII); the `Encodable.encode`
-projection itself has no axioms (§ VII). Routes into Kleene's and Rogers'
+`Nat.Partrec.Code.ofNatCode`, whose footprints are in `ZeroParadox/Computability/Kleene.md` § VIII);
+the `Encodable.encode` projection itself has no axioms (§ VII). Routes into Kleene's and Rogers'
 statements: `ZeroParadox/Computability/Kleene.md` § VIII. ZP-J's `t_exec` has no axioms.
 
 Note a distinction that is easy to get backwards. Several results here are ZP-J
@@ -300,10 +303,12 @@ importing this one.
   construction is Kleene's own and constructive versions are already machine-checked, in Coq and,
   over an axiomatised naming system, in Lean 4 (prior-art pointers at the end of § V of that file);
   this corpus proves the s-m-n step (`cf_eval_curry`) and the diagonal of Kleene's ψ-form
-  (`cf_eval_diag`) on Mathlib's `Code`, and adds the measurement there. Close's
-  `diag_closure_spec` is an assumed field; its counterpart on Mathlib's `Code`, which evaluates the
-  code `e_f` returns, needs a universal code, which `KleeneChoiceFree.lean` does not build; one is
-  built in `ZeroParadox/Computability/UniversalChoiceFree.lean` (`universal_code_cf`).
+  (`cf_eval_diag`) on Mathlib's `Code`, and adds the measurement there. Close's `diag_closure_spec`
+  (see also his preprint *The Axiom Profile of Computation*, Zenodo, 2026, doi
+  10.5281/zenodo.18916998; record checked 2026-11-30, the text was not read) is an assumed field; its
+  counterpart on Mathlib's `Code`, which evaluates the code `e_f` returns, needs a universal code,
+  which `KleeneChoiceFree.lean` does not build; one is built in
+  `ZeroParadox/Computability/UniversalChoiceFree.lean` (`universal_code_cf`).
   MeTTapedia's `kleene` (`Logic/Diagonal/Kleene.lean`, zariuq/MeTTapedia@7d2656ba) derives Mathlib's
   `Nat.Partrec.Code.fixed_point` statement from the relative diagonal step and carries `Classical.choice`;
   `kleene_cf` in `ZeroParadox/Computability/KleeneChoiceFree.lean` is a different statement (the

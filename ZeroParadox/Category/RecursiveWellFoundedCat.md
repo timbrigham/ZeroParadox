@@ -15,8 +15,9 @@ on disk under `.claude-local/papers/`:
 * p. 34, **Thm 8.6 (Taylor)**: "Let F be an endofunctor preserving inverse images on a finitely
   complete category with a subobject classifier. Then every recursive F-coalgebra is well-founded."
   AMM credit it to Taylor, *Towards a unified treatment of induction I*, Rem 3.8 (that preprint not
-  retrieved). Taylor states it in *Well-founded coalgebras and recursion*, Proposition 111, p. 6, in a
-  topos: a coalgebra obeying the recursion scheme for every algebra structure on the subobject classifier
+  retrieved). Taylor states it in *Well-founded coalgebras and recursion* (a preprint; the copy
+  consulted carries no publication details), Proposition 111, p. 6, in a topos: a coalgebra obeying the
+  recursion scheme for every algebra structure on the subobject classifier
   is well-founded (credited there to Mikkelsen and Osius). The Lean proof uses uniqueness only at
   `classifierAlgebra`, one algebra on the classifier: one instance of Prop 111's hypothesis, which ranges
   over every algebra structure on the classifier and, as stated on p. 6, carries no inverse-image
