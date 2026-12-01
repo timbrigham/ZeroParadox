@@ -44,6 +44,7 @@ import ZeroParadox.Multihomed.InfoFunctor
 import Mathlib.CategoryTheory.Category.Preorder
 import ZeroParadox.Miniature
 import ZeroParadox.Valuation.PoleCorners
+import ZeroParadox.Computability.IterateComplexity
 import ZeroParadox.Reals.MarkovSpectralGap
 import ZeroParadox.Order.WellFoundedObstruct
 import ZeroParadox.Valuation.PoleCornersBridge
@@ -3686,6 +3687,7 @@ example : (fun i : Fin 3 => i + 1) ≠ (fun i => i + 2) ∧
 #check @ZeroParadox.Pole.pole_polarity_swap      -- Statement: for every motion on `Pole`, raising under `poleViewSwap` is lowering under `poleView`
 #check @ZeroParadox.Pole.eq_cornerId_of_monotone_bijective -- Statement: a bijection of `Pole` monotone for `poleView` is `cornerId`
 #check @ZeroParadox.Pole.eq_swap_of_antitone_bijective -- Statement: a bijection of `Pole` antitone for `poleView` is `swap`; CONTROL in the home file: both collapses are monotone and antitone
+#check @ZeroParadox.pole_corner_kolmogorov        -- Statement: letterwise on bit strings, every corner's plain complexity bound runs forward; the bound back holds iff the corner is bijective (`ZeroParadox/Computability/IterateComplexity.lean` § IV)
 #check @ZeroParadox.towerToZp2Hom                -- Statement: `cnfToZp2` maps the steps of `ofFun omegaPowNote` on `NONote` to those of `ofFun towerImageStep` on ℤ_[2]
 #check @ZeroParadox.towerToOrdHom                -- Statement: `NONote.repr` maps the same steps to those of `ofFun (ω^·)` on `Ordinal`
 #check @ZeroParadox.towerNONote_orbits           -- Statement: the `n`-th stage maps to `towerImageStep^[n] 0` and to `fundamentalSeq n`

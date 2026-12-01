@@ -1,0 +1,356 @@
+-- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): plain Kolmogorov complexity of the full cube of length-`n` bit strings (the ensemble at depth `n`) against that of `n`, both directions, beside the prefix map of one fair-coin tape: a Martin-Löf random tape breaks the bound, the constant tapes keep it, and an `InfinitudeFloor ℕ` carrying a tape's prefixes inherits the tape's side. Curated results indexed in ZeroParadox/MANIFEST.md.
+import ZeroParadox.Information.BrudnoBridge
+import ZeroParadox.Information.BottomTotality
+import ZeroParadox.Valuation.KolmogorovValuation
+import KolmogorovMathlib.AlgorithmicStatistics.StrongModels.PlainProfile
+import KolmogorovMathlib.AlgorithmicStatistics.TwoPart.CurveRealization
+import KolmogorovMathlib.AlgorithmicStatistics.TwoPart.DescriptionShift
+import KolmogorovMathlib.AlgorithmicStatistics.TwoPart.ModelsToSets2
+import KolmogorovMathlib.Complexity.Properties
+import KolmogorovMathlib.Complexity.NatComplexity
+import KolmogorovMathlib.Foundation.NatEncoding
+import Mathlib.Tactic
+
+/-!
+# The ensemble at depth `n` against one tape's prefix
+
+## Engineer's Take
+
+This file is one of a series of iterative attempts on this branch to build a map of how the various
+bottoms interconnect, and by extension how bottom moves from being the floor, a thing (a noun), to a
+verb (an action). The Lean here is our attempt, one way or the other, to get a clean verification. I
+defer to my AI assistant regarding the specifics of how the internals work.
+
+---
+
+## Formal Overview (AI-assisted)
+
+§ I the full cube `stringsOfLength n` against `K(n)`, both ways; § II constant tapes; § III one random
+tape; § IV an `InfinitudeFloor ℕ` carrying a tape; § V joint. Long form: `EnsembleTape.md`.
+-/
+
+set_option maxHeartbeats 400000
+
+namespace ZeroParadox
+
+open Kolmogorov Kolmogorov.CodedFiniteDistribution MeasureTheory Filter
+
+/-! ### § I. The full cube, both directions -/
+
+/-- `Statement:` for an optimal `U`, some `c` has `plainSetComplexity U (stringsOfLength n) ≤ K(n) + c`
+for all `n`. -/
+theorem fullCube_plainSetComplexity_le (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ n : ℕ, plainSetComplexity U (stringsOfLength n) (codedStringsOfLength_nonempty n) ≤
+      plainKNat U n + (c : ℕ∞) := by
+  have hg : Computable (fun n : ℕ =>
+      canonicalUniformCodeOfList (canonicalFinsetList (stringsOfLength n))) :=
+    canonicalUniformCodeOfList_computable.comp
+      ((canonicalFinsetList_toFinset_primrec.comp allStrings_primrec).to_comp.of_eq (fun _ => rfl))
+  obtain ⟨c, hc⟩ := plainK_code_le_plainKNat _ hg U hU
+  refine ⟨c, fun n => ?_⟩
+  have h := hc n
+  rw [canonicalUniformCodeOfList_canonicalFinsetList _ (codedStringsOfLength_nonempty n)] at h
+  exact h
+
+/-- `Statement:` the first entry of the canonical listing of `stringsOfLength n` has length `n`. -/
+theorem length_headI_canonicalFinsetList_stringsOfLength (n : ℕ) :
+    (canonicalFinsetList (stringsOfLength n)).headI.length = n := by
+  have hpos : 0 < (canonicalFinsetList (stringsOfLength n)).length := by
+    rw [length_canonicalFinsetList, card_stringsOfLength]; positivity
+  obtain ⟨a, l, hl⟩ := List.exists_cons_of_length_pos hpos
+  have ha : a ∈ canonicalFinsetList (stringsOfLength n) := by rw [hl]; simp
+  rw [hl, List.headI_cons]
+  exact (mem_stringsOfLength n a).mp (mem_canonicalFinsetList.mp ha)
+
+/-- `Statement:` for an optimal `U`, some `c` has `K(n) ≤ plainSetComplexity U (stringsOfLength n) + c`
+for all `n`. -/
+theorem plainKNat_le_fullCube_plainSetComplexity (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ n : ℕ, plainKNat U n ≤
+      plainSetComplexity U (stringsOfLength n) (codedStringsOfLength_nonempty n) + (c : ℕ∞) := by
+  have hf : Computable (fun t : BitString =>
+      Nat.bits (((decodeDistributionData t).map CodedDistributionEntry.point).headI.length)) :=
+    natBits_computable.comp (Primrec.list_length.comp (Primrec.list_headI.comp
+      (Primrec.list_map decodeDistributionData_primrec
+        (entry_point_primrec.comp Primrec.snd).to₂))).to_comp
+  obtain ⟨c, hc⟩ := plainK_map_le U hU _ hf
+  refine ⟨c, fun n => ?_⟩
+  have h := hc (codedUniformOn (stringsOfLength n) (codedStringsOfLength_nonempty n)).code
+  rw [dataPoints_codedUniformOn, length_headI_canonicalFinsetList_stringsOfLength] at h
+  exact h
+
+/-- `Statement:` CONTROL, the constant map sending every `n` to the code of the depth-`0` cube breaks
+the bound of `plainKNat_le_fullCube_plainSetComplexity` (`not_plainKNat_le_plainK_code`). -/
+example (U : Map) (hU : isOptimalConditional U) :
+    ¬ ∃ c : ℕ, ∀ n : ℕ, plainKNat U n ≤ plainK U ((fun _ : ℕ =>
+      (codedUniformOn (stringsOfLength 0) (codedStringsOfLength_nonempty 0)).code) n) + (c : ℕ∞) :=
+  not_plainKNat_le_plainK_code _
+    (codedUniformOn (stringsOfLength 0) (codedStringsOfLength_nonempty 0)).code
+    (by simpa using Set.infinite_univ (α := ℕ)) U hU
+
+/-- `Statement:` the full cube at depth `n` has `2 ^ n` members (`card_stringsOfLength`). -/
+example (n : ℕ) : (stringsOfLength n).card = 2 ^ n := card_stringsOfLength n
+
+/-! ### § II. The constant tapes -/
+
+/-- `Statement:` the length-`n` prefix of the constant tape at `b` is `n` copies of `b`. -/
+theorem cantorPrefix_const (b : Bool) (n : ℕ) :
+    _root_.cantorPrefix (fun _ => b) n = List.replicate n b := by
+  simp [_root_.cantorPrefix, List.ofFn_const]
+
+/-- `Statement:` the prefix map of the constant tape at `b` is computable. -/
+theorem const_prefix_computable (b : Bool) :
+    Computable (fun n : ℕ => _root_.cantorPrefix (fun _ => b) n) := by
+  refine (Primrec.list_replicate.comp Primrec.id (Primrec.const b)).to_comp.of_eq ?_
+  intro n; simp [cantorPrefix_const]
+
+/-- `Statement:` for an optimal `U` and the constant tape at `b`, some `c` has, for all `n`, both
+`K(prefix n) ≤ K(n) + c` and `K(n) ≤ K(prefix n) + c`. -/
+theorem const_prefix_within_const (U : Map) (hU : isOptimalConditional U) (b : Bool) :
+    ∃ c : ℕ, ∀ n : ℕ,
+      plainK U (_root_.cantorPrefix (fun _ => b) n) ≤ plainKNat U n + (c : ℕ∞) ∧
+      plainKNat U n ≤ plainK U (_root_.cantorPrefix (fun _ => b) n) + (c : ℕ∞) := by
+  obtain ⟨c1, h1⟩ := plainK_code_le_plainKNat _ (const_prefix_computable b) U hU
+  obtain ⟨c2, h2⟩ := plainK_map_le U hU (fun s : BitString => Nat.bits s.length)
+    (natBits_computable.comp Computable.list_length)
+  refine ⟨max c1 c2, fun n => ⟨(h1 n).trans (by gcongr; exact_mod_cast le_max_left _ _), ?_⟩⟩
+  have h := h2 (List.replicate n b)
+  rw [List.length_replicate] at h
+  rw [cantorPrefix_const]
+  exact h.trans (by gcongr; exact_mod_cast le_max_right _ _)
+
+/-! ### § III. One Martin-Löf random tape -/
+
+/-- `Statement:` for an optimal `U` and a Martin-Löf random fair tape `w`, no `c` has
+`K(w↾n) ≤ K(n) + c` for all `n`. No computability hypothesis. -/
+theorem MLRandom_prefix_breaks_bridge (U : Map) (hU : isOptimalConditional U)
+    {w : ℕ → Bool} (hw : MLRandom (trials (1 / 2) (by norm_num)) w) :
+    ¬ ∃ c : ℕ, ∀ n : ℕ, plainK U (_root_.cantorPrefix w n) ≤ plainKNat U n + (c : ℕ∞) := by
+  rintro ⟨c, hc⟩
+  obtain ⟨c0, hc0⟩ := plainK_le_length U hU
+  have ht := brudno_fair_of_MLRandom U hU hw
+  have hev : ∀ᶠ N : ℕ in atTop,
+      (1 / 2 : ℝ) < ((plainK U (_root_.cantorPrefix w N)).toNat : ℝ) / N :=
+    ht.eventually (lt_mem_nhds (by norm_num))
+  obtain ⟨N0, hN0⟩ := eventually_atTop.1 hev
+  set m := N0 + c + c0 + 8 with hm
+  set k := 2 * m with hk
+  have hlen : (Nat.bits (2 ^ k)).length = k + 1 := by
+    rw [Nat.size_eq_bits_len, Nat.size_pow]
+  have hub : plainK U (_root_.cantorPrefix w (2 ^ k)) ≤ ((k + 1 + c0 + c : ℕ) : ℕ∞) := by
+    calc plainK U (_root_.cantorPrefix w (2 ^ k)) ≤ plainKNat U (2 ^ k) + c := hc _
+      _ ≤ (((Nat.bits (2 ^ k)).length : ℕ∞) + c0) + c := by
+          gcongr; exact hc0 _
+      _ = ((k + 1 + c0 + c : ℕ) : ℕ∞) := by rw [hlen]; push_cast; rfl
+  have hfin : (plainK U (_root_.cantorPrefix w (2 ^ k))).toNat ≤ k + 1 + c0 + c := by
+    have := (ENat.toNat_le_toNat hub (ENat.natCast_ne_top _))
+    exact this.trans_eq (ENat.toNat_natCast _)
+  have hmm : m < 2 ^ m := Nat.lt_two_pow_self
+  have hsq : 2 ^ k = 2 ^ m * 2 ^ m := by rw [hk, two_mul, pow_add]
+  have hbig : 2 * (k + 1 + c0 + c) < 2 ^ k := by
+    rw [hsq]
+    have h1 : m * m ≤ 2 ^ m * 2 ^ m := Nat.mul_le_mul hmm.le hmm.le
+    have h2 : 2 * (k + 1 + c0 + c) < m * m := by
+      rw [hk]; nlinarith
+    omega
+  have hN : N0 ≤ 2 ^ k := by omega
+  have hlt := hN0 _ hN
+  have hpos : (0 : ℝ) < (2 ^ k : ℕ) := by positivity
+  rw [lt_div_iff₀ (by exact_mod_cast hpos)] at hlt
+  have : ((plainK U (_root_.cantorPrefix w (2 ^ k))).toNat : ℝ) ≤ (k + 1 + c0 + c : ℕ) := by
+    exact_mod_cast hfin
+  have hb : ((2 * (k + 1 + c0 + c) : ℕ) : ℝ) < ((2 ^ k : ℕ) : ℝ) := by exact_mod_cast hbig
+  push_cast at hb this hlt
+  linarith
+
+/-! ### § IV. An `InfinitudeFloor ℕ` carrying a tape -/
+
+/-- `Statement:` appending `true` to `l` and reading the result as a little-endian number gives back
+`l ++ [true]` under `Nat.bits`. -/
+theorem natBits_decodeBits_append_true (l : List Bool) :
+    Nat.bits (decodeBits (l ++ [true])) = l ++ [true] := by
+  induction l with
+  | nil => decide
+  | cons b l ih =>
+    have hne : decodeBits (l ++ [true]) ≠ 0 := by
+      intro h; have := congrArg Nat.bits h; rw [ih] at this; simp at this
+    have hbit : decodeBits ((b :: l) ++ [true]) = Nat.bit b (decodeBits (l ++ [true])) := by
+      cases b <;> simp [decodeBits, Nat.bit]
+    rw [hbit, Nat.bits_append_bit _ _ (fun h => absurd h hne), ih]
+    rfl
+
+/-- `Statement:` `v2` at even `n`; at odd `n` the number whose little-endian bits are `w↾(n / 2)`
+followed by `true`. -/
+def tapeCx (w : ℕ → Bool) (n : ℕ) : ℕ∞ :=
+  if n % 2 = 1 then (decodeBits (_root_.cantorPrefix w (n / 2) ++ [true]) : ℕ∞) else v2 n
+
+/-- `Statement:` ℕ with floor `0` of ℕ, `cx := tapeCx w`, members `2 ^ (n + 1)`, is an
+`InfinitudeFloor`; floor and members are even, where `tapeCx w` is `v2`. A `def`, not an `instance`. -/
+@[reducible] def tapeInfinitudeFloor (w : ℕ → Bool) : InfinitudeFloor ℕ where
+  floor := 0
+  cx := tapeCx w
+  member := fun n => 2 ^ (n + 1)
+  cx_member_strictMono := by
+    intro a b h
+    have he : ∀ n, (2 ^ (n + 1)) % 2 = 0 := fun n => by
+      rw [pow_succ]; simp
+    show tapeCx w (2 ^ (a + 1)) < tapeCx w (2 ^ (b + 1))
+    simp only [tapeCx, he, zero_ne_one, ↓reduceIte]
+    exact natV2InfinitudeFloor.cx_member_strictMono h
+  cx_floor_eq_iSup := by
+    have he : ∀ n, (2 ^ (n + 1)) % 2 = 0 := fun n => by
+      rw [pow_succ]; simp
+    show tapeCx w 0 = ⨆ n, tapeCx w (2 ^ (n + 1))
+    simp only [tapeCx, he, Nat.zero_mod, zero_ne_one, ↓reduceIte]
+    exact natV2InfinitudeFloor.cx_floor_eq_iSup
+
+/-- `Statement:` the code of `tapeCx w` at `2 * m + 1` is `true :: (w↾m ++ [true])`. -/
+theorem tapeCx_code_odd (w : ℕ → Bool) (m : ℕ) :
+    encENat (tapeCx w (2 * m + 1)) = true :: (_root_.cantorPrefix w m ++ [true]) := by
+  have h1 : (2 * m + 1) % 2 = 1 := by omega
+  have h2 : (2 * m + 1) / 2 = m := by omega
+  simp only [tapeCx, h1, h2, ↓reduceIte, encENat, ENat.natCast_ne_top, ENat.toNat_natCast]
+  rw [natBits_decodeBits_append_true]
+
+/-- `Statement:` for an optimal `U`, if the code of `tapeInfinitudeFloor w` meets the bound
+`K(code (cx n)) ≤ K(n) + c` for some `c`, then the prefix map of `w` meets `K(w↾n) ≤ K(n) + c'` for
+some `c'`. -/
+theorem prefix_bound_of_tapeFloor_bound (U : Map) (hU : isOptimalConditional U) (w : ℕ → Bool)
+    (h : ∃ c : ℕ, ∀ n : ℕ,
+      plainK U (encENat ((tapeInfinitudeFloor w).cx n)) ≤ plainKNat U n + (c : ℕ∞)) :
+    ∃ c : ℕ, ∀ n : ℕ, plainK U (_root_.cantorPrefix w n) ≤ plainKNat U n + (c : ℕ∞) := by
+  obtain ⟨c, hc⟩ := h
+  obtain ⟨c1, h1⟩ := plainK_map_le U hU (fun s : BitString => s.tail.take (s.length - 2))
+    (Primrec.list_take.comp (Primrec.nat_sub.comp Primrec.list_length (Primrec.const 2))
+      Primrec.list_tail).to_comp
+  obtain ⟨c2, h2⟩ := plainK_code_le_plainKNat (fun m => Nat.bits (2 * m + 1))
+    (natBits_computable.comp
+      (Primrec.succ.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id)).to_comp) U hU
+  refine ⟨c1 + c + c2, fun m => ?_⟩
+  have hrec := h1 (encENat (tapeCx w (2 * m + 1)))
+  rw [tapeCx_code_odd] at hrec
+  have hs : (true :: (_root_.cantorPrefix w m ++ [true])).tail.take
+      ((true :: (_root_.cantorPrefix w m ++ [true])).length - 2) = _root_.cantorPrefix w m := by
+    simp
+  rw [hs] at hrec
+  have hb := hc (2 * m + 1)
+  have hc2 : plainKNat U (2 * m + 1) ≤ plainKNat U m + c2 := h2 m
+  calc plainK U (_root_.cantorPrefix w m)
+      ≤ plainK U (true :: (_root_.cantorPrefix w m ++ [true])) + c1 := hrec
+    _ = plainK U (encENat ((tapeInfinitudeFloor w).cx (2 * m + 1))) + c1 := by
+        rw [← tapeCx_code_odd]; rfl
+    _ ≤ (plainKNat U (2 * m + 1) + c) + c1 := by gcongr
+    _ ≤ ((plainKNat U m + c2) + c) + c1 := by gcongr
+    _ = plainKNat U m + ((c1 + c + c2 : ℕ) : ℕ∞) := by push_cast; ring
+
+/-- `Statement:` the code of `tapeInfinitudeFloor w` is computable iff the prefix map of `w` is. -/
+theorem tapeFloor_code_computable_iff (w : ℕ → Bool) :
+    Computable (fun n => encENat ((tapeInfinitudeFloor w).cx n)) ↔
+      Computable (fun n : ℕ => _root_.cantorPrefix w n) := by
+  constructor
+  · intro hc
+    have hr : Computable (fun s : BitString => s.tail.take (s.length - 2)) :=
+      (Primrec.list_take.comp (Primrec.nat_sub.comp Primrec.list_length (Primrec.const 2))
+        Primrec.list_tail).to_comp
+    have hodd : Computable (fun m : ℕ => 2 * m + 1) :=
+      (Primrec.succ.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id)).to_comp
+    refine (hr.comp (hc.comp hodd)).of_eq (fun m => ?_)
+    show (encENat (tapeCx w (2 * m + 1))).tail.take ((encENat (tapeCx w (2 * m + 1))).length - 2) = _
+    rw [tapeCx_code_odd]
+    simp
+  · intro hp
+    refine Computable.of_eq (f := fun n : ℕ =>
+        bif n % 2 == 1 then true :: (_root_.cantorPrefix w (n / 2) ++ [true])
+        else encENat (natV2InfinitudeFloor.cx n)) ?_ ?_
+    · exact Computable.cond
+        (Primrec.beq.comp (Primrec.nat_mod.comp Primrec.id (Primrec.const 2))
+          (Primrec.const 1)).to_comp
+        (Computable.list_cons.comp (Computable.const true)
+          ((Primrec.list_append.to_comp).comp
+            (hp.comp (Primrec.nat_div.comp Primrec.id (Primrec.const 2)).to_comp)
+            (Computable.const [true])))
+        v2_code_computable
+    · intro n
+      by_cases h : n % 2 = 1
+      · obtain ⟨m, rfl⟩ : ∃ m, n = 2 * m + 1 := ⟨n / 2, by omega⟩
+        have h2 : (2 * m + 1) / 2 = m := by omega
+        show _ = encENat (tapeCx w (2 * m + 1))
+        rw [tapeCx_code_odd]
+        simp [h, h2]
+      · show _ = encENat (tapeCx w n)
+        simp [h, tapeCx]
+        rfl
+
+/-- `Statement:` for an optimal `U` and a Martin-Löf random fair tape `w`, the code of
+`tapeInfinitudeFloor w` breaks the bound `K(code (cx n)) ≤ K(n) + c` for every `c`, and is not
+computable. -/
+theorem tapeFloor_breaks_bridge (U : Map) (hU : isOptimalConditional U)
+    {w : ℕ → Bool} (hw : MLRandom (trials (1 / 2) (by norm_num)) w) :
+    (¬ ∃ c : ℕ, ∀ n : ℕ,
+        plainK U (encENat ((tapeInfinitudeFloor w).cx n)) ≤ plainKNat U n + (c : ℕ∞)) ∧
+      ¬ Computable (fun n => encENat ((tapeInfinitudeFloor w).cx n)) := by
+  have hbreak : ¬ ∃ c : ℕ, ∀ n : ℕ,
+      plainK U (encENat ((tapeInfinitudeFloor w).cx n)) ≤ plainKNat U n + (c : ℕ∞) :=
+    fun h => MLRandom_prefix_breaks_bridge U hU hw (prefix_bound_of_tapeFloor_bound U hU w h)
+  exact ⟨hbreak, fun hcomp => hbreak (plainK_cx_code_le (tapeInfinitudeFloor w) hcomp U hU)⟩
+
+/-- `Statement:` for every optimal `U` some `InfinitudeFloor ℕ` has a code that breaks the bound of
+`plainK_cx_code_le` and is not computable. -/
+theorem exists_infinitudeFloor_breaks_bridge (U : Map) (hU : isOptimalConditional U) :
+    ∃ I : InfinitudeFloor ℕ, (¬ ∃ c : ℕ, ∀ n : ℕ,
+        plainK U (encENat (I.cx n)) ≤ plainKNat U n + (c : ℕ∞)) ∧
+      ¬ Computable (fun n => encENat (I.cx n)) := by
+  obtain ⟨w, hw⟩ := exists_MLRandom (1 / 2) (by norm_num)
+  exact ⟨tapeInfinitudeFloor w, tapeFloor_breaks_bridge U hU hw⟩
+
+/-- `Statement:` CONTROL, at ⊥ of `ℕ → Bool` the code of `tapeInfinitudeFloor` is computable, so
+`plainK_cx_code_le` applies to it. -/
+example : Computable (fun n => encENat ((tapeInfinitudeFloor (⊥ : ℕ → Bool)).cx n)) :=
+  (tapeFloor_code_computable_iff ⊥).2 (const_prefix_computable false)
+
+/-! ### § V. The joint statement -/
+
+/-- `Statement:` for an optimal `U`: the full cube's plain set complexity is within one constant of
+`K(n)` both ways; every Martin-Löf random fair tape's prefix map breaks `K(w↾n) ≤ K(n) + c` for every
+`c`; the prefix map of ⊥ of `ℕ → Bool` is within one constant of `K(n)` both ways; and ⊥ of
+`ℕ → Bool` is not Martin-Löf random for the fair coin. -/
+theorem ensemble_vs_tape (U : Map) (hU : isOptimalConditional U) :
+    (∃ c : ℕ, ∀ n : ℕ,
+      plainSetComplexity U (stringsOfLength n) (codedStringsOfLength_nonempty n) ≤
+          plainKNat U n + (c : ℕ∞) ∧
+        plainKNat U n ≤
+          plainSetComplexity U (stringsOfLength n) (codedStringsOfLength_nonempty n) + (c : ℕ∞)) ∧
+    (∀ w : ℕ → Bool, MLRandom (trials (1 / 2) (by norm_num)) w →
+      ¬ ∃ c : ℕ, ∀ n : ℕ, plainK U (_root_.cantorPrefix w n) ≤ plainKNat U n + (c : ℕ∞)) ∧
+    (∃ c : ℕ, ∀ n : ℕ,
+      plainK U (_root_.cantorPrefix (⊥ : ℕ → Bool) n) ≤ plainKNat U n + (c : ℕ∞) ∧
+        plainKNat U n ≤ plainK U (_root_.cantorPrefix (⊥ : ℕ → Bool) n) + (c : ℕ∞)) ∧
+    ¬ MLRandom (trials (1 / 2) (by norm_num)) (⊥ : ℕ → Bool) := by
+  obtain ⟨c1, h1⟩ := fullCube_plainSetComplexity_le U hU
+  obtain ⟨c2, h2⟩ := plainKNat_le_fullCube_plainSetComplexity U hU
+  refine ⟨⟨max c1 c2, fun n => ⟨(h1 n).trans (by gcongr; exact_mod_cast le_max_left _ _),
+      (h2 n).trans (by gcongr; exact_mod_cast le_max_right _ _)⟩⟩,
+    fun w hw => MLRandom_prefix_breaks_bridge U hU hw, const_prefix_within_const U hU false, ?_⟩
+  exact bot_not_MLRandom (1 / 2) (by norm_num) (by norm_num)
+
+end ZeroParadox
+
+/-! ## Axiom Purity Check -/
+section PurityCheck
+open ZeroParadox
+#print axioms fullCube_plainSetComplexity_le
+#print axioms length_headI_canonicalFinsetList_stringsOfLength
+#print axioms plainKNat_le_fullCube_plainSetComplexity
+#print axioms cantorPrefix_const
+#print axioms const_prefix_computable
+#print axioms const_prefix_within_const
+#print axioms MLRandom_prefix_breaks_bridge
+#print axioms natBits_decodeBits_append_true
+#print axioms tapeCx
+#print axioms tapeInfinitudeFloor
+#print axioms tapeCx_code_odd
+#print axioms prefix_bound_of_tapeFloor_bound
+#print axioms tapeFloor_code_computable_iff
+#print axioms tapeFloor_breaks_bridge
+#print axioms exists_infinitudeFloor_breaks_bridge
+#print axioms ensemble_vs_tape
+end PurityCheck

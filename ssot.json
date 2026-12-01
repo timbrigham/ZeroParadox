@@ -481494,8 +481494,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5670,
-        "files": 273
+        "declarations": 5724,
+        "files": 276
       },
       "entries": [
         {
@@ -481529,6 +481529,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0028af57-e4dd-4b57-9cb9-a1f63551d41b",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_code_le_encode",
+            "short": "plainK_code_le_encode"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_code_le_encode",
+            "short": "plainK_code_le_encode",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -484653,6 +484691,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0418159b-c429-4f42-b558-463f94f2c223",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_size_add_lt",
+            "short": "exists_size_add_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_size_add_lt",
+            "short": "exists_size_add_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -488542,6 +488617,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "08838b10-b542-43a9-a3eb-5d9258d3ebc3",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorPrefix_const",
+            "short": "cantorPrefix_const"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorPrefix_const",
+            "short": "cantorPrefix_const",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "0885fa70-e0c1-4bb0-abb7-d13c7f0244ef",
           "new": {
@@ -489650,6 +489762,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Category/WellFoundedCoalgebra.lean: AMM next-time operator + intrinsic well-foundedness for PFunctor coalgebras",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "09591eb7-3def-4905-a2d3-311b8314b366",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ensemble_vs_tape",
+            "short": "ensemble_vs_tape"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ensemble_vs_tape",
+            "short": "ensemble_vs_tape",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -492438,6 +492587,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0c706cf3-43ae-4027-bcc5-44a8bd9f1635",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.const_prefix_within_const",
+            "short": "const_prefix_within_const"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.const_prefix_within_const",
+            "short": "const_prefix_within_const",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -495248,6 +495434,44 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0fd8de0b-4537-4197-9e06-7a8e51bd2c2f",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.two_pow_ratio_not_one",
+            "short": "two_pow_ratio_not_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.two_pow_ratio_not_one",
+            "short": "two_pow_ratio_not_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -503731,6 +503955,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1a3dca3a-9ec5-4d4a-bcc9-3b8245f3d9a4",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_prefix_breaks_bridge",
+            "short": "MLRandom_prefix_breaks_bridge"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_prefix_breaks_bridge",
+            "short": "MLRandom_prefix_breaks_bridge",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1a44ed8a-7c38-4a24-8705-cde8859da465",
           "new": {
             "file": "ZeroParadox/Valuation/DenseValueSet.lean",
@@ -504504,6 +504765,43 @@
             ]
           },
           "reason": "Ruling 281 (batch Q6 A+B, 2026-11-15): start bit and end bit on N -> Bool; the eventually-false tapes as one set (shifted copies of bottom, silentFrom, the local floors through tapeIso), countable, trials-null for 0 < p, measure one at p = 0 (StartBit.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1b55e242-a905-4e2e-a999-77420e2b8862",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.const_prefix_computable",
+            "short": "const_prefix_computable"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.const_prefix_computable",
+            "short": "const_prefix_computable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -508270,6 +508568,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "205b4355-e57e-4729-aa9f-cd47207349c7",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.iterate_log_succ_ne_of_log_ne",
+            "short": "iterate_log_succ_ne_of_log_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.iterate_log_succ_ne_of_log_ne",
+            "short": "iterate_log_succ_ne_of_log_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc g item g4 (Tim D-1201-19): CnfLogFibres § V sharp form, log ω fixes a floor iff its whole cell lands on it; witness theorem; basin_iff forward direction at every floor.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "205b60b7-0829-46d9-98a4-c2778c5b4784",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -508787,6 +509124,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "212cd5a0-7ffe-49c8-a516-5d14d5dbe0a0",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_iterate_le_size",
+            "short": "condK_iterate_le_size"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_iterate_le_size",
+            "short": "condK_iterate_le_size",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -509901,6 +510275,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "23011626-f97a-4577-a251-a8ec7f840748",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.length_headI_canonicalFinsetList_stringsOfLength",
+            "short": "length_headI_canonicalFinsetList_stringsOfLength"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.length_headI_canonicalFinsetList_stringsOfLength",
+            "short": "length_headI_canonicalFinsetList_stringsOfLength",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "23119e72-506c-4147-944c-113152958f92",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -510450,6 +510861,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "23d77e10-ff66-4de9-acd6-cc3f127a0c3d",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_prefix_not_computable",
+            "short": "MLRandom_prefix_not_computable"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_prefix_not_computable",
+            "short": "MLRandom_prefix_not_computable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -521043,6 +521492,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "30864d56-2272-457b-9459-3907d5fc4607",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_cornerId",
+            "short": "cornerWord_cornerId"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_cornerId",
+            "short": "cornerWord_cornerId",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "308ff6a9-ce80-4e36-94b3-494efe377c11",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -524874,6 +525361,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "357a0da2-e448-4ee9-b2b0-d7aaedaf7372",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cx_toNat_unbounded",
+            "short": "cx_toNat_unbounded"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cx_toNat_unbounded",
+            "short": "cx_toNat_unbounded",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -536465,6 +536990,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "43fea815-3dd1-475a-b212-3930a00bdf1d",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fixed_iff_cell_lands",
+            "short": "log_fixed_iff_cell_lands"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fixed_iff_cell_lands",
+            "short": "log_fixed_iff_cell_lands",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc g item g4 (Tim D-1201-19): CnfLogFibres § V sharp form, log ω fixes a floor iff its whole cell lands on it; witness theorem; basin_iff forward direction at every floor.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "44161de4-1a31-4621-821f-d636617fb7d9",
           "new": {
@@ -537346,6 +537910,45 @@
             ]
           },
           "reason": "Orbit family as die motions, with controls and obstructions (ZeroParadox/Multihomed/OrbitDie.lean; Tim: \"Land them\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "452409ae-8d04-42cb-a312-d63141ef580f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.lt_nfp_of_iterate_log_eq",
+            "short": "lt_nfp_of_iterate_log_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.lt_nfp_of_iterate_log_eq",
+            "short": "lt_nfp_of_iterate_log_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc g item g4 (Tim D-1201-19): CnfLogFibres § V sharp form, log ω fixes a floor iff its whole cell lands on it; witness theorem; basin_iff forward direction at every floor.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -545178,6 +545781,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4eeb3b9e-9799-40c5-86f6-bb90fec73c9e",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.iterateDecomp",
+            "short": "iterateDecomp"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.iterateDecomp",
+            "short": "iterateDecomp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4f00ed5f-9254-4c8f-ab10-d313eb4516f8",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -549649,6 +550289,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "54b85f4b-f926-43d3-90c7-b971b4245643",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.comb_kolmogorov_one_way",
+            "short": "comb_kolmogorov_one_way"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.comb_kolmogorov_one_way",
+            "short": "comb_kolmogorov_one_way",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "54d0d222-e1c5-4881-b8ff-bf2d3288a987",
           "new": {
             "file": "ZeroParadox/Category/NextTimeCategorical.lean",
@@ -552425,6 +553103,44 @@
             ]
           },
           "reason": "Ruling 280 (a): universe-zoom probe landed (UniverseZoom.lean). Below Ordinal.univ a copy of the lower level, one succ over it leaves every copy; lift commutes with omega-power and fixes epsilon-zero; roleAbove gives epsilon-zero at {0} and univ at the range of lift (H-ONE-MOVE, ordinal instance) (2026-11-15).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "57f8d1c0-ac22-4c39-b7ea-9e86dffe31f3",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleBit",
+            "short": "poleBit"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleBit",
+            "short": "poleBit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -556639,6 +557355,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5d0ddf32-fc5e-4490-a3c5-cc58b5b1c732",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_code_within_const_of_leftInverse",
+            "short": "plainK_code_within_const_of_leftInverse"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_code_within_const_of_leftInverse",
+            "short": "plainK_code_within_const_of_leftInverse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5d0f9106-d9f3-4f20-baf3-52c6b61958d3",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTape.lean",
@@ -557182,6 +557935,43 @@
             ]
           },
           "reason": "Isometries of Z_p preserve Haar and intertwine with D^alpha (Jeong Prop 2.5; Albeverio-Kozyrev Sec 3 eq (2)); quine_mod_exists via fixed_point2_unbounded",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5d922362-7346-4f87-b777-37487f1114bf",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_succ_iterate_zero",
+            "short": "condK_succ_iterate_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_succ_iterate_zero",
+            "short": "condK_succ_iterate_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -563728,6 +564518,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6617b486-b8fb-4a01-94a5-91e3d5144abf",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeCx_code_odd",
+            "short": "tapeCx_code_odd"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeCx_code_odd",
+            "short": "tapeCx_code_odd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6618472d-4e44-455f-bda2-bf117bb9387f",
           "new": {
@@ -564534,6 +565361,44 @@
             ]
           },
           "reason": "Dial § XV + Givens (Tim 2026-11-28, key/keyway/tolerance): bands of Int.log 2 (fibres of Mathlib's Galois coinsertion Int.zpowLogGi); 2-adic norms on the left ends (rounding = valuation); § XIII gaps = bands minus left end; no first step off bottom of WithBot Int.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "66c2d4ad-5f4e-493e-8d4c-4488b1e403bd",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bitPole",
+            "short": "bitPole"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bitPole",
+            "short": "bitPole",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -567363,6 +568228,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6a864feb-5672-4dc2-a3df-1583a8329828",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeFloor_breaks_bridge",
+            "short": "tapeFloor_breaks_bridge"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeFloor_breaks_bridge",
+            "short": "tapeFloor_breaks_bridge",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6aa7e4b8-a3e1-4c15-9ee0-68d56312a900",
           "new": {
             "file": "ZeroParadox/Information/Surprisal.lean",
@@ -568844,6 +569746,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6c719825-3234-45e5-8ade-fc5c368bc263",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeCx",
+            "short": "tapeCx"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeCx",
+            "short": "tapeCx",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -576531,6 +577470,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "75f1f5cf-2cec-4d4c-95b0-abebd670573b",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.combCx_code_computable",
+            "short": "combCx_code_computable"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.combCx_code_computable",
+            "short": "combCx_code_computable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "75fc8e6b-68d5-409e-8c2e-a48b3175b0ce",
           "new": {
@@ -578228,6 +579205,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "781cba2c-3fce-4979-90d4-cbe5bbc46a8d",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.code_bridge_cases",
+            "short": "code_bridge_cases"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.code_bridge_cases",
+            "short": "code_bridge_cases",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -580352,6 +581366,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7afd8b51-9143-4372-aaaf-a60f26a97646",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_cornerZero",
+            "short": "cornerWord_cornerZero"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_cornerZero",
+            "short": "cornerWord_cornerZero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -585110,6 +586162,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "80a9d719-86fa-41ab-8e49-51890c757a6c",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_not_le_plainKNat",
+            "short": "v2_not_le_plainKNat"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_not_le_plainKNat",
+            "short": "v2_not_le_plainKNat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "80ad8fac-6dc9-4f86-bc6f-ec8400ecda3e",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -588976,6 +590066,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8597f855-6063-4772-b46f-5608b97724d8",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_swap_swap",
+            "short": "cornerWord_swap_swap"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_swap_swap",
+            "short": "cornerWord_swap_swap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "859d853d-16dd-4835-9709-92cb01c66aeb",
           "new": {
             "file": "ZeroParadox/Settheory/Curry.lean",
@@ -589189,6 +590317,43 @@
             ]
           },
           "reason": "Die computability face (halting as arrival, clock machine), quotients of a motion (drawing vs set: hypersets, codes), carrier-changing steps (wrap, Option), PoleEnds with inhabitation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "85e1aad0-555d-4a4b-aef4-d294bbbde04b",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_iterate_le",
+            "short": "condK_iterate_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_iterate_le",
+            "short": "condK_iterate_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -592152,6 +593317,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "89cf7cd4-f822-4c8e-8b05-d953e9cb135d",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_iterate_add_le_steps",
+            "short": "condK_iterate_add_le_steps"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_iterate_add_le_steps",
+            "short": "condK_iterate_add_le_steps",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -601452,6 +602654,43 @@
         {
           "claims": {
             "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "95a9d1c4-af72-4521-807c-dc6f1081ca3b",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_infinitudeFloor_breaks_bridge",
+            "short": "exists_infinitudeFloor_breaks_bridge"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_infinitudeFloor_breaks_bridge",
+            "short": "exists_infinitudeFloor_breaks_bridge",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
             "witness_of": [
               "node-computability"
             ]
@@ -607546,6 +608785,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "9ca70de8-3a28-4d5d-bde2-363e7d356394",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_cornerInfty",
+            "short": "cornerWord_cornerInfty"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_cornerInfty",
+            "short": "cornerWord_cornerInfty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "9cbcafe5-9ce7-47e4-9333-627329846c42",
           "new": {
@@ -609393,6 +610670,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9ecc3aca-0ff1-4041-ac68-14c7556baa64",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_encode_le_code_of_injective",
+            "short": "not_encode_le_code_of_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_encode_le_code_of_injective",
+            "short": "not_encode_le_code_of_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9eda7838-376b-466c-aa8b-2df531ef712e",
           "new": {
             "file": "ZeroParadox/Ordinal/SnapNucleusConstructive.lean",
@@ -609934,6 +611249,43 @@
             ]
           },
           "reason": "Typicality bridge (2026-11-01): CrossingTrials § IV-VII — almost surely gives some run; zero-block tests; typicality as an explicit hypothesis; the slot machine as a die motion.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9f734e7a-5d14-4264-91c4-2279b4437ffe",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_step_not_condK_iterate_le",
+            "short": "exists_step_not_condK_iterate_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_step_not_condK_iterate_le",
+            "short": "exists_step_not_condK_iterate_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -620977,6 +622329,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "ad0f17d8-73b4-4c55-99b0-0fe3e461cc75",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord",
+            "short": "cornerWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord",
+            "short": "cornerWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "ad1a3d99-5130-42be-bdd6-beae6dcc42ed",
           "new": {
@@ -621041,6 +622431,44 @@
             "role": []
           },
           "reason": "DieNucleus against the corpus nucleus layer: snapNucleusTop on WithTop Ordinal as a die member (landings = top and lifted epsilon-numbers), excluded middle as the die form of em_iff_dnegNucleus_trivial",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ad5ee657-7d57-496c-a07d-3e518fc464e0",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pole_corner_kolmogorov",
+            "short": "pole_corner_kolmogorov"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pole_corner_kolmogorov",
+            "short": "pole_corner_kolmogorov",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -624482,6 +625910,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b1147bc7-e005-4a1d-8a3d-b5608b79cdca",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_plainK_le_plainK_replicate",
+            "short": "not_plainK_le_plainK_replicate"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_plainK_le_plainK_replicate",
+            "short": "not_plainK_le_plainK_replicate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b11b728d-59fb-45e5-8a77-4048349f9c7a",
           "new": {
             "file": "ZeroParadox/Category/ExcludedMiddleBridge.lean",
@@ -624654,6 +626119,43 @@
             ]
           },
           "reason": "Occurrence.lean completed to Miniature's shape: pole swap (flipPoles involution), the fan-out finding (determinism is what blocks the snap), uniqueness limit, and the capstone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b146069d-dd0c-440c-824c-333a33d9661b",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fullCube_plainSetComplexity_le",
+            "short": "fullCube_plainSetComplexity_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fullCube_plainSetComplexity_le",
+            "short": "fullCube_plainSetComplexity_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -631721,6 +633223,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b96c9669-be15-47ac-92c5-8cacea4cdddf",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.iterateDecomp_isDecompressor",
+            "short": "iterateDecomp_isDecompressor"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.iterateDecomp_isDecompressor",
+            "short": "iterateDecomp_isDecompressor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b96fb107-4d47-41b5-8486-a1121b1a625e",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -638462,6 +640001,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c2354df7-b761-447d-9273-7165976d953b",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.computable_chain_ratio_not_one",
+            "short": "computable_chain_ratio_not_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.computable_chain_ratio_not_one",
+            "short": "computable_chain_ratio_not_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c236acba-ea57-41c3-a23d-940547ae72ac",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -640015,6 +641592,44 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c40dab8c-78eb-4a83-b89e-03d9c2c5af83",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_cx_le_plainKNat",
+            "short": "not_cx_le_plainKNat"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_cx_le_plainKNat",
+            "short": "not_cx_le_plainKNat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644341,6 +645956,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c970a231-d155-4f19-bbb1-dedd4605e2a1",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeInfinitudeFloor",
+            "short": "tapeInfinitudeFloor"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeInfinitudeFloor",
+            "short": "tapeInfinitudeFloor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c980ae81-cbac-4365-a082-6aa1e9eef0b0",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -647482,6 +649134,43 @@
             ]
           },
           "reason": "KleeneChoiceFree: code-form Kleene second recursion theorem with choice-free proofs, clean re-proofs of Mathlib pairing/sqrt/eval lemmas, statement controls",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ccf4ae16-c243-4f40-9ba6-693628c704db",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_condK_succ_iterate_bounded",
+            "short": "not_condK_succ_iterate_bounded"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_condK_succ_iterate_bounded",
+            "short": "not_condK_succ_iterate_bounded",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651183,6 +652872,44 @@
             ]
           },
           "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d105d409-53f2-4fdd-9b26-814a8b60fab4",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.combEquiv",
+            "short": "combEquiv"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.combEquiv",
+            "short": "combEquiv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -660041,6 +661768,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dabd188b-0f15-42b1-b736-a20ddf11d1b4",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.natBits_decodeBits_append_true",
+            "short": "natBits_decodeBits_append_true"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.natBits_decodeBits_append_true",
+            "short": "natBits_decodeBits_append_true",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dabd52b6-9d79-448b-aee9-a1dfb18305be",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
@@ -661434,6 +663198,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dcdb1ecb-01cc-4570-b842-e5d06376c6d6",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.computable_iterate",
+            "short": "computable_iterate"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.computable_iterate",
+            "short": "computable_iterate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dce13bb4-0f4d-4d45-a799-85bb2a02365a",
           "new": {
             "file": "ZeroParadox/Category/ExcludedMiddleBridge.lean",
@@ -662426,6 +664227,81 @@
             ]
           },
           "reason": "c123-digit-tape: Z_[2] digit tape is a homeomorphism to End conjugating x2 to boundaryDouble (DepthIsWait § V); depth law through padicTape (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ddf50fc8-066a-4b01-b9cf-a37e609e5f90",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prefix_bound_of_tapeFloor_bound",
+            "short": "prefix_bound_of_tapeFloor_bound"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prefix_bound_of_tapeFloor_bound",
+            "short": "prefix_bound_of_tapeFloor_bound",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ddfdc5e4-a97d-463a-bfa1-0e382b9f46ee",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.combPrimcodable",
+            "short": "combPrimcodable"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.combPrimcodable",
+            "short": "combPrimcodable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -673853,6 +675729,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ea834cd0-0dfe-4c31-b74c-4d4dcff173cf",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_iterate_le_of_code",
+            "short": "condK_iterate_le_of_code"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_iterate_le_of_code",
+            "short": "condK_iterate_le_of_code",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ea95ba20-d9b2-41c1-9e5c-0bb1fb10a9e4",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -679506,6 +681419,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "f1c1c40f-70ab-4ce0-b8bd-9f4c5319675c",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeFloor_code_computable_iff",
+            "short": "tapeFloor_code_computable_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeFloor_code_computable_iff",
+            "short": "tapeFloor_code_computable_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "f1c5ec0a-210d-44f5-868d-c1237967d57f",
           "new": {
@@ -685119,6 +687069,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f831d8c1-42ab-4584-9d29-d381a25952f7",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plainKNat_le_fullCube_plainSetComplexity",
+            "short": "plainKNat_le_fullCube_plainSetComplexity"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plainKNat_le_fullCube_plainSetComplexity",
+            "short": "plainKNat_le_fullCube_plainSetComplexity",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f84412b2-836b-4d44-b760-234e008c2002",
           "new": {
             "file": "ZeroParadox/Information/CrossingTrials.lean",
@@ -689797,6 +691784,44 @@
             ]
           },
           "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fdf1e9ad-7546-4454-9f36-751778d7a65a",
+          "new": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_computable",
+            "short": "cornerWord_computable"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/IterateComplexity.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cornerWord_computable",
+            "short": "cornerWord_computable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
           "verify": {
             "axioms": null,
             "sorry_free": null
