@@ -791,7 +791,7 @@ POSITIVE = [
     ("generation", "verb", "the floor generates the tower above it (ε₀ is the least fixed point of α ↦ ω^α seeded at the base, and equally that tower's supremum)",
      ["epsilon0_min_eq_max", "epsilonZero_eq_nfp"]),
     ("dynamics", "verb", "⊥'s one-way approach and departure - two sub-senses: **inbound** (↓, orbits converge *to* ⊥ - a sink) and **outbound** (↑, structure departs *from* ⊥ irreversibly - a source); ↕ = both, only at a seam (μ=ν)",
-     ["contraction_orbit_tendsto_zero", "t_snap_derived", "fC_no_return"]),
+     ["contraction_orbit_tendsto_zero", "t_snap_derived", "t_snap_irreversible", "fC_no_return"]),
 ]
 
 def leading_witness(txt):
@@ -1169,8 +1169,9 @@ no continuous path from a nonzero point of ℚ₂ *to* 0, and the two-distinct-e
 ZeroParadox/Valuation/Padic.lean says the same of any two distinct points, so no path leaves 0 either: it is
 direction-free and sets neither direction. The p-adic row's inbound direction comes from
 `contraction_orbit_tendsto_zero`, a limit statement: its orbits converge to 0 of ℚ₂.
-`fullMix_not_injective` says the relaxation of one chain, `fullMix`, loses information - again inbound. Re-sorted,
-both are pure sinks, and `↕` becomes a seam diagnostic. Each one-way direction has its own witness on its own
+`fullMix_not_injective` says the relaxation of one chain, `fullMix`, loses information, an inbound fact. Re-sorted,
+both rows are pure sinks: the p-adic row's direction is carried by `contraction_orbit_tendsto_zero`, the Markov
+row's by `doubly_stochastic_mean_ergodic` with `fullMix_not_injective`, and `↕` becomes a seam diagnostic. Each one-way direction has its own witness on its own
 carrier, one direction per bottom: inbound, orbits in ℚ₂ converge toward 0 of ℚ₂
 (`contraction_orbit_tendsto_zero`); outbound, once a join in a `ZPSemilattice` has left ⊥ of that semilattice,
 no further join returns to it (`t_snap_irreversible`). Neither bottom is given both directions; one that had

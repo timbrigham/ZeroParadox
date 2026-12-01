@@ -115,7 +115,7 @@ not.*
 | concurrency | hinge | the fixed point where least and greatest coincide (operation = result) - `Statement:` COINCIDENCE | [`unique_fp`](ZeroParadox/Computability/SelfApp.lean) *(class field of AbstractSelfApp - assumed by the class, discharged by each instance)*, [`selfApp_bot_is_both_extremal`](ZeroParadox/Multihomed/SelfAppSeam.lean) |
 | self-reference | hinge | the self-containing fixed point: the Quine atom (x = {x}), and in computability a code fixed by self-application up to evaluation | [`kleene_quine_is_bot`](ZeroParadox/Computability/Kleene.lean), [`quine_period_is_goedel`](ZeroParadox/Computability/Kleene.lean) |
 | generation | verb | the floor generates the tower above it (ε₀ is the least fixed point of α ↦ ω^α seeded at the base, and equally that tower's supremum) | [`epsilon0_min_eq_max`](ZeroParadox/Ordinal/Epsilon0MinMax.lean), [`epsilonZero_eq_nfp`](ZeroParadox/Ordinal/Gentzen.lean) |
-| dynamics | verb | ⊥'s one-way approach and departure - two sub-senses: **inbound** (↓, orbits converge *to* ⊥ - a sink) and **outbound** (↑, structure departs *from* ⊥ irreversibly - a source); ↕ = both, only at a seam (μ=ν) | [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean), [`t_snap_derived`](ZeroParadox/Order/Snap.lean), [`fC_no_return`](ZeroParadox/Multihomed/InfoFunctor.lean) |
+| dynamics | verb | ⊥'s one-way approach and departure - two sub-senses: **inbound** (↓, orbits converge *to* ⊥ - a sink) and **outbound** (↑, structure departs *from* ⊥ irreversibly - a source); ↕ = both, only at a seam (μ=ν) | [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean), [`t_snap_derived`](ZeroParadox/Order/Snap.lean), [`t_snap_irreversible`](ZeroParadox/Order/Snap.lean), [`fC_no_return`](ZeroParadox/Multihomed/InfoFunctor.lean) |
 
 ---
 
@@ -202,8 +202,9 @@ no continuous path from a nonzero point of ℚ₂ *to* 0, and the two-distinct-e
 ZeroParadox/Valuation/Padic.lean says the same of any two distinct points, so no path leaves 0 either: it is
 direction-free and sets neither direction. The p-adic row's inbound direction comes from
 `contraction_orbit_tendsto_zero`, a limit statement: its orbits converge to 0 of ℚ₂.
-`fullMix_not_injective` says the relaxation of one chain, `fullMix`, loses information - again inbound. Re-sorted,
-both are pure sinks, and `↕` becomes a seam diagnostic. Each one-way direction has its own witness on its own
+`fullMix_not_injective` says the relaxation of one chain, `fullMix`, loses information, an inbound fact. Re-sorted,
+both rows are pure sinks: the p-adic row's direction is carried by `contraction_orbit_tendsto_zero`, the Markov
+row's by `doubly_stochastic_mean_ergodic` with `fullMix_not_injective`, and `↕` becomes a seam diagnostic. Each one-way direction has its own witness on its own
 carrier, one direction per bottom: inbound, orbits in ℚ₂ converge toward 0 of ℚ₂
 (`contraction_orbit_tendsto_zero`); outbound, once a join in a `ZPSemilattice` has left ⊥ of that semilattice,
 no further join returns to it (`t_snap_irreversible`). Neither bottom is given both directions; one that had
@@ -242,7 +243,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ∅ - no self-application operation on surprisal / distributions
 - `SELF` ✓* - [`da1_closed_concrete`](ZeroParadox/Computability/Kleene.lean)
 - `GEN` ∅ - unbounded ascent, with no distinct level above it constructed - GEN asks the floor to generate the tower over it, and nothing here builds one
-- `DYN` ↑* - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (snap off the machine null c₀; ZP-E bridge)
+- `DYN` ↑* - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (snap off the machine null c₀; ZP-E bridge; shape only, that it occurs follows from the occurrence commitment together with DA-1)
 
 **#4 Kleisli (Fin 0)**
 - `CANT` ✓ - [`kleisli_bottom_not_zero`](ZeroParadox/Category/SeamUniqueness.lean)
@@ -292,7 +293,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓ - [`computational_quine_exists`](ZeroParadox/Computability/Kleene.lean)
 - `SELF` ✓ - [`quine_period_is_goedel`](ZeroParadox/Computability/Kleene.lean)
 - `GEN` ∅ - self-coincident fixed point (reading ⊥ as the quine itself is the [`KleeneStructure`](ZeroParadox/Computability/Kleene.lean) requirement, [`botCode_is_quine`](ZeroParadox/Computability/Kleene.lean), not a theorem) - carries SELF, not floor-generates-tower
-- `DYN` ↓* - [`quine_encodings_approach_bot`](ZeroParadox/Multihomed/PadicBridge.lean) (for every ε > 0 some quine's 2-adic encoding 2^(encode c) lies within ε of ℤ_[2]'s 0, a carrier other than the codes; an existence statement through the 2-adic bridge, not a converging orbit)
+- `DYN` ↓* - [`quine_encodings_approach_bot`](ZeroParadox/Multihomed/PadicBridge.lean) (for every ε > 0 some quine's 2-adic encoding 2^(encode c) lies within ε of ℤ_[2]'s 0, a carrier other than the codes; an existence statement through the 2-adic bridge, not a converging orbit, so ↓* here means points approach ℤ_[2]'s 0)
 
 **ε₀ (ordinal, ZPL/M)**
 - `CANT` ✓* - [`kruskal_is_wqo_not_descent`](ZeroParadox/Ordinal/ProofFloorCanonical.lean)
