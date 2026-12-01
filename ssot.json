@@ -444498,6 +444498,369 @@
           "signature": "example@L422 (in § III) builds c on Finset Bool with c s = s for s ⊆ {false}, else univ; its type asserts only c.IsClosed ∅, c.IsClosed {false}, ∅ ⋖ {true}, c {true} = univ, ¬IsLeast {z | c.IsClosed z ∧ ∅ < z} (c {true}). That closure meets both fields: corner at (∅, {true}), and covers at the only non-maximal closed points ∅ (by {true}) and {false} (by univ). Its Statement names no field."
         },
         {
+          "decl": "module header (Engineer's Take)",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4a37838c121cdf4574c5a850a09bccee6a3243b0bbaf09986e67893da9012c5c",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the reader), 2026-11-30, under the same carry-ordinary practice as the previous runs on this file. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "2315b097db68ab50dcb8c6156ecaa5a7289edabf1bcf1161d5dd9227792e9577",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in Tim's ruling-139 comment edit (the § IV block heading and one replaced sentence), and the round is a re-read for that change, not a remediation arc; the .lean comment wording is Tim's to change. carried from the previous run (rc-99aaef96-cat5-2026-11-30#1), text unchanged at this blob; the reader's DIFF 1 #1: 'no inbound edges from anything outside itself' is wider than the class field ax_g2, which excludes only objects not isomorphic to the initial object. Engineer's Take is Tim's text. Ordinary.",
+              "utc": "2026-11-30T14:43:04+00:00"
+            }
+          ],
+          "git_blob_id": "fabcab83678825311666cb8ea43034e455b5893b",
+          "id": "rc-01e51980-cat6-2026-11-30#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-99aaef96-cat5-2026-11-30#1), text unchanged at this blob; the reader's DIFF 1 #1: 'no inbound edges from anything outside itself' is wider than the class field ax_g2, which excludes only objects not isomorphic to the initial object. Engineer's Take is Tim's text. Ordinary.",
+          "line": 17,
+          "line_sha256": "4a37838c121cdf4574c5a850a09bccee6a3243b0bbaf09986e67893da9012c5c",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "graph. It has no inbound edges from anything outside itself. Both of those",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-01e51980-cat6-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon6"
+        },
+        {
+          "decl": "ZeroParadox.t1_initial_unique",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e49717a219302bbe79c45832aea00c43bcf78a1351f67eb95c2df633c158c004",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the reader), 2026-11-30, under the same carry-ordinary practice as the previous runs on this file. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "63716200391c6fa4a872e80095180076911b2675f5d2125403ad7524e919bffa",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in Tim's ruling-139 comment edit (the § IV block heading and one replaced sentence), and the round is a re-read for that change, not a remediation arc; the .lean comment wording is Tim's to change. carried from the previous run (rc-99aaef96-cat5-2026-11-30#2), text unchanged at this blob; the reader's DIFF 1 #2: 'uniquely isomorphic'; the type is Nonempty (A ≅ B), uniqueness is in example@L134. Ordinary.",
+              "utc": "2026-11-30T14:43:04+00:00"
+            }
+          ],
+          "git_blob_id": "fabcab83678825311666cb8ea43034e455b5893b",
+          "id": "rc-01e51980-cat6-2026-11-30#2",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-99aaef96-cat5-2026-11-30#2), text unchanged at this blob; the reader's DIFF 1 #2: 'uniquely isomorphic'; the type is Nonempty (A ≅ B), uniqueness is in example@L134. Ordinary.",
+          "line": 126,
+          "line_sha256": "e49717a219302bbe79c45832aea00c43bcf78a1351f67eb95c2df633c158c004",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "Any two initial objects in C are uniquely isomorphic.",
+          "registry_id": "d0288fa5-1a1c-41c0-ade5-7905bcca85eb",
+          "registry_id_reason": null,
+          "run_id": "rc-01e51980-cat6-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon6"
+        },
+        {
+          "decl": "scope note (T6-b/c block)",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4503a690a130bb3d23bc87487a14372ae70f7023d00ef637913cb47e3edf1ab3",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the reader), 2026-11-30, under the same carry-ordinary practice as the previous runs on this file. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "a67db7e5288381f401477b895e158d63943b1d5fc9fcd91f646845aefe7dbb9e",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in Tim's ruling-139 comment edit (the § IV block heading and one replaced sentence), and the round is a re-read for that change, not a remediation arc; the .lean comment wording is Tim's to change. carried from the previous run (rc-99aaef96-cat5-2026-11-30#3), text unchanged at this blob (moved L184 -> L185); the reader's DIFF 1 #3: 'separately proved in t2_diverges using Q₂'s specific structure'; surprisal n is (n : ℝ), circPartial n = n and the proof is exists_nat_gt, no 2-adic object or sequence appears, and the bare bottom names no carrier. The ruling-139 edit two lines above leaves it unchanged. Ordinary.",
+              "utc": "2026-11-30T14:43:04+00:00"
+            }
+          ],
+          "git_blob_id": "fabcab83678825311666cb8ea43034e455b5893b",
+          "id": "rc-01e51980-cat6-2026-11-30#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-99aaef96-cat5-2026-11-30#3), text unchanged at this blob (moved L184 -> L185); the reader's DIFF 1 #3: 'separately proved in t2_diverges using Q₂'s specific structure'; surprisal n is (n : ℝ), circPartial n = n and the proof is exists_nat_gt, no 2-adic object or sequence appears, and the bare bottom names no carrier. The ruling-139 edit two lines above leaves it unchanged. Ordinary.",
+          "line": 185,
+          "line_sha256": "4503a690a130bb3d23bc87487a14372ae70f7023d00ef637913cb47e3edf1ab3",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "separately proved in t2_diverges using Q₂'s specific structure, without K. -/",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-01e51980-cat6-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon6"
+        },
+        {
+          "decl": "ZeroParadox.t6c_surprisal_sum_nonneg",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c6f710c0f89e429ae0cd64f00090483a061fe9ad6c35778fe02b8bbf49ffef2f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the reader), 2026-11-30, under the same carry-ordinary practice as the previous runs on this file. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "ca8bbaeb16cccafce0219c94782e6db7eed96aaf9f8e9a597e056417c0f4bcc3",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in Tim's ruling-139 comment edit (the § IV block heading and one replaced sentence), and the round is a re-read for that change, not a remediation arc; the .lean comment wording is Tim's to change. carried from the previous run (rc-99aaef96-cat5-2026-11-30#4), text unchanged at this blob (moved L206 -> L207); the reader's DIFF 1 #4: same misdescription of t2_diverges ('uses the specific structure of Q₂'). Ordinary.",
+              "utc": "2026-11-30T14:43:04+00:00"
+            }
+          ],
+          "git_blob_id": "fabcab83678825311666cb8ea43034e455b5893b",
+          "id": "rc-01e51980-cat6-2026-11-30#4",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-99aaef96-cat5-2026-11-30#4), text unchanged at this blob (moved L206 -> L207); the reader's DIFF 1 #4: same misdescription of t2_diverges ('uses the specific structure of Q₂'). Ordinary.",
+          "line": 207,
+          "line_sha256": "c6f710c0f89e429ae0cd64f00090483a061fe9ad6c35778fe02b8bbf49ffef2f",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "result proved in t2_diverges, which uses the specific structure of Q₂. -/",
+          "registry_id": "3af06d40-9d01-445d-bd67-d10916cee8cb",
+          "registry_id_reason": null,
+          "run_id": "rc-01e51980-cat6-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon6"
+        },
+        {
+          "decl": "ZeroParadox.t7_categorical_zero_paradox",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "93d9ed67b2d52f9280e5d16db5351e58170c4b4dff5a706dc36415500e23ee51",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the reader), 2026-11-30, under the same carry-ordinary practice as the previous runs on this file. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "8d649d788e69fdc6ed9812a228d962db890e6a9ece45db589c945407b198ca76",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in Tim's ruling-139 comment edit (the § IV block heading and one replaced sentence), and the round is a re-read for that change, not a remediation arc; the .lean comment wording is Tim's to change. carried from the previous run (rc-99aaef96-cat5-2026-11-30#5), text unchanged at this blob (moved L239 -> L240); the reader's DIFF 1 #5: 'the unique object unreachable from outside (Part II)'; Part II has no uniqueness conjunct. Ordinary.",
+              "utc": "2026-11-30T14:43:04+00:00"
+            }
+          ],
+          "git_blob_id": "fabcab83678825311666cb8ea43034e455b5893b",
+          "id": "rc-01e51980-cat6-2026-11-30#5",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-99aaef96-cat5-2026-11-30#5), text unchanged at this blob (moved L239 -> L240); the reader's DIFF 1 #5: 'the unique object unreachable from outside (Part II)'; Part II has no uniqueness conjunct. Ordinary.",
+          "line": 240,
+          "line_sha256": "93d9ed67b2d52f9280e5d16db5351e58170c4b4dff5a706dc36415500e23ee51",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "(Part I) and the unique object unreachable from outside (Part II). Chains from 0 are",
+          "registry_id": "00b0e9e0-ddf9-4e33-8802-dd03fe3cec16",
+          "registry_id_reason": null,
+          "run_id": "rc-01e51980-cat6-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon6"
+        },
+        {
+          "decl": "ZeroParadox.t7_categorical_zero_paradox",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0753b5e0ee706c0c1b2a52af1ce492fa4a222966a454ac2f75ea1073320298ab",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the reader), 2026-11-30, under the same carry-ordinary practice as the previous runs on this file. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "d9fe420873901b03627f8ac3ed23ff6fc77fb63b2d73d87c835e54313ce8de1f",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in Tim's ruling-139 comment edit (the § IV block heading and one replaced sentence), and the round is a re-read for that change, not a remediation arc; the .lean comment wording is Tim's to change. carried from the previous run (rc-99aaef96-cat5-2026-11-30#6), text unchanged at this blob (moved L240 -> L241); the reader's DIFF 1 #6: 'Chains from 0 are forward-only (Part III)'; Part III is about one object with an unused argument and T4's own gloss says no chain is stated; CLAIMS.md L240 repeats 'forward-only structure'. Ordinary.",
+              "utc": "2026-11-30T14:43:04+00:00"
+            }
+          ],
+          "git_blob_id": "fabcab83678825311666cb8ea43034e455b5893b",
+          "id": "rc-01e51980-cat6-2026-11-30#6",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-99aaef96-cat5-2026-11-30#6), text unchanged at this blob (moved L240 -> L241); the reader's DIFF 1 #6: 'Chains from 0 are forward-only (Part III)'; Part III is about one object with an unused argument and T4's own gloss says no chain is stated; CLAIMS.md L240 repeats 'forward-only structure'. Ordinary.",
+          "line": 241,
+          "line_sha256": "0753b5e0ee706c0c1b2a52af1ce492fa4a222966a454ac2f75ea1073320298ab",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "forward-only (Part III). 0 is an informational singularity: defined outward,",
+          "registry_id": "00b0e9e0-ddf9-4e33-8802-dd03fe3cec16",
+          "registry_id_reason": null,
+          "run_id": "rc-01e51980-cat6-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon6"
+        },
+        {
+          "decl": "T5 note",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "1b34e5019a714c27b5221729e3e92975397c5b68b4a22aa7d0d0a1e0705468ff",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the reader), 2026-11-30, under the same carry-ordinary practice as the previous runs on this file. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "8dfc0fa2962b52094772a4ccbba83205deb184704dc1af9d842d5fc185ebb499",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in Tim's ruling-139 comment edit (the § IV block heading and one replaced sentence), and the round is a re-read for that change, not a remediation arc; the .lean comment wording is Tim's to change. carried from the previous run (rc-99aaef96-cat5-2026-11-30#7), text unchanged at this blob (moved L256 -> L257); the reader's DIFF 1 #7: all four functors F_A..F_D 'verified' to send 0 to an initial object; F_A's leg is only an anonymous example in an order category (CategoricalBridge.lean L84-92). Ordinary.",
+              "utc": "2026-11-30T14:43:04+00:00"
+            }
+          ],
+          "git_blob_id": "fabcab83678825311666cb8ea43034e455b5893b",
+          "id": "rc-01e51980-cat6-2026-11-30#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-99aaef96-cat5-2026-11-30#7), text unchanged at this blob (moved L256 -> L257); the reader's DIFF 1 #7: all four functors F_A..F_D 'verified' to send 0 to an initial object; F_A's leg is only an anonymous example in an order category (CategoricalBridge.lean L84-92). Ordinary.",
+          "line": 257,
+          "line_sha256": "1b34e5019a714c27b5221729e3e92975397c5b68b4a22aa7d0d0a1e0705468ff",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "For each instantiation functor F ∈ {F_A, F_B, F_C, F_D}, F(0) is initial in the codomain.",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-01e51980-cat6-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon6"
+        },
+        {
+          "decl": "ZeroParadox.snap_is_frameflip",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "dcf76ccbb4569edc1e08ef5ec46747f392d75c3b06bd8f877c877a997409d43b",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "fdd5a80b4e05b5035d243ee228e2e099bd24398281ecb47bcfd1cc26d753d976",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; the reader's D1-b verdict CARRIES: the Statement gloss carries content not in the type ('do not realize epsilon-zero there' holds only by cnf_encode's domain; epsilon0_ne_bot is a different theorem). Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "3c5ae88d270c95ce8ac71db63b1a415bc2d2b67b",
+          "id": "rc-07bf28cb-snord2-2026-11-29#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; the reader's D1-b verdict CARRIES: the Statement gloss carries content not in the type ('do not realize epsilon-zero there' holds only by cnf_encode's domain; epsilon0_ne_bot is a different theorem). Ordinary.",
+          "line": 76,
+          "line_sha256": "dcf76ccbb4569edc1e08ef5ec46747f392d75c3b06bd8f877c877a997409d43b",
+          "path": "ZeroParadox/Multihomed/SnapFrameChange.lean",
+          "prose": "`Statement:` **CARRIER** — the encodings converge to ℤ_[2]'s `0`; they do not realize ε₀ there, and ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_bot`).",
+          "registry_id": "b6af115b-d39d-44f8-9af0-b42b99a06a88",
+          "registry_id_reason": null,
+          "run_id": "rc-07bf28cb-snord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "ZeroParadox.snap_frameflip_tower_tendsto_infty",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9eb6f8663ccdcac4ffe5c48c6aae2ac41fc880f186473b06e566286762cef373",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "08b7e1c3460d98f25dd23b8e218f6176e153ca62f98c64dfe894946053470315",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; the reader's D1-c verdict CARRIES: docstring carries no Statement:/Reading: tag; content matches the type. The reader's DIFF 3 #2 also lands here: the result holds for every 2-adic sequence tending to 0 (rInv_map_nhds_zero, FullCopy.lean L96), with no pointer. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "3c5ae88d270c95ce8ac71db63b1a415bc2d2b67b",
+          "id": "rc-07bf28cb-snord2-2026-11-29#2",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; the reader's D1-c verdict CARRIES: docstring carries no Statement:/Reading: tag; content matches the type. The reader's DIFF 3 #2 also lands here: the result holds for every 2-adic sequence tending to 0 (rInv_map_nhds_zero, FullCopy.lean L96), with no pointer. Ordinary.",
+          "line": 32,
+          "line_sha256": "9eb6f8663ccdcac4ffe5c48c6aae2ac41fc880f186473b06e566286762cef373",
+          "path": "ZeroParadox/Multihomed/SnapFrameChange.lean",
+          "prose": "**The tower, viewed through the frame-change, rises to `∞`.**",
+          "registry_id": "1df4ac94-e7f7-420c-9128-f9f5c6630383",
+          "registry_id_reason": null,
+          "run_id": "rc-07bf28cb-snord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "ZeroParadox.snap_is_frameflip",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "514812d1ab168438c25a7e03c35559826401ce58b3d74780fa3214808d44493d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "28e54f50baed8cffb4659cb7271b694d21699a3a584462b92e3ae780cc243efd",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). new at this blob; the reader's N3: the third conjunct (rInv swaps 0 and infinity) does not mention the sequence. Wording. Ordinary, low.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "3c5ae88d270c95ce8ac71db63b1a415bc2d2b67b",
+          "id": "rc-07bf28cb-snord2-2026-11-29#3",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "new at this blob; the reader's N3: the third conjunct (rInv swaps 0 and infinity) does not mention the sequence. Wording. Ordinary, low.",
+          "line": 64,
+          "line_sha256": "514812d1ab168438c25a7e03c35559826401ce58b3d74780fa3214808d44493d",
+          "path": "ZeroParadox/Multihomed/SnapFrameChange.lean",
+          "prose": "`Statement:` **INVERSION** — a three-part conjunction about ONE sequence",
+          "registry_id": "b6af115b-d39d-44f8-9af0-b42b99a06a88",
+          "registry_id_reason": null,
+          "run_id": "rc-07bf28cb-snord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "Reading comment (file close)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "67b8e9b8a2c68c9bd17edd9f5b0d26134b1807773d29b18c8b1922ce4546b390",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "4d9d8a906aedb0b493b0c70a2302a82c3df1672a149b94379d50438493829ce5",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). new at this blob; the reader's N1, introduced by the round-1 fix of D1-f: a one-chart claim. Both clauses hold only at the 0 end: at the infinity end realInftyTail is a translation, an isometry, so the metric does not tell (a, infinity) from (0, infinity); and in Ordinal every ray from a is order-isomorphic to the ray from 0. Both counterexamples elaborated by the reader. The order-reversal half of D1-f is FIXED. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "687d36f5358d3bb7104a0221ab484bada17131ff",
+          "id": "rc-07bf28cb-snord2-2026-11-29#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob; the reader's N1, introduced by the round-1 fix of D1-f: a one-chart claim. Both clauses hold only at the 0 end: at the infinity end realInftyTail is a translation, an isometry, so the metric does not tell (a, infinity) from (0, infinity); and in Ordinal every ray from a is order-isomorphic to the ray from 0. Both counterexamples elaborated by the reader. The order-reversal half of D1-f is FIXED. Ordinary.",
+          "line": 196,
+          "line_sha256": "67b8e9b8a2c68c9bd17edd9f5b0d26134b1807773d29b18c8b1922ce4546b390",
+          "path": "ZeroParadox/Valuation/FullCopy.lean",
+          "prose": "-- REVERSED (`realInv`); the metric tells copies at the same end apart (the diameter control, `(0, 1/2)` against `(0, 1)`). In `Ordinal` the order alone tells.",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-07bf28cb-snord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
           "decl": "ZeroParadox.cd_tiz_control_source",
           "diff_kind": "wrong_witness",
           "dispositions": [
@@ -444859,6 +445222,237 @@
           "registry_id_reason": "prose location, not a declaration",
           "run_id": "rc-0823929e-Miniature-2026-11-19",
           "signature": "bot_is_quine_atom : IsQuineAtom bot := ⟨AFAStructure.bot_self_mem, fun x hx => AFAStructure.quine_unique x bot hx AFAStructure.bot_self_mem⟩"
+        },
+        {
+          "decl": "#check stationary_attractor_no_order_placement (and section header L278)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9a929638831a54842c1a2f8b34b0f22521942d0f4d60262757dbb5ec6e2f453d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "138af908c6c4e2f0396956e5ec77e039e704ebc2619a24d437a84549a8471a21",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; missing genericity fence: for n >= 2 no point of the simplex is least or greatest (re-elaborated for n = 2 from simplex_antichain); only existence of a stationary distribution is chain-specific. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "64188b8d672bd2037115dd3ae3703cf298ab1dc4",
+          "id": "rc-08e7d0f4-bcb2-2026-11-29#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; missing genericity fence: for n >= 2 no point of the simplex is least or greatest (re-elaborated for n = 2 from simplex_antichain); only existence of a stationary distribution is chain-specific. Ordinary.",
+          "line": 280,
+          "line_sha256": "9a929638831a54842c1a2f8b34b0f22521942d0f4d60262757dbb5ec6e2f453d",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "the Markov interpretation cannot be a single ordered or unique point",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-08e7d0f4-bcb2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "#check-index Reading on square_embed_forces_btree",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4d929715733932fd3d16cdafbcd46d9f381eabb02c7f73a5eaaf44b0ce21726e",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "07165e9934acdbdea0901a524a7a4351614425237acc65f64d70133c6b350080",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; Set.Iic bot is one point in every partial order with a bottom and Unit ≃o Unit × Unit (re-elaborated); a one-point triviality presented as a property of the bottom. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "64188b8d672bd2037115dd3ae3703cf298ab1dc4",
+          "id": "rc-08e7d0f4-bcb2-2026-11-29#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; Set.Iic bot is one point in every partial order with a bottom and Unit ≃o Unit × Unit (re-elaborated); a one-point triviality presented as a property of the bottom. Ordinary.",
+          "line": 616,
+          "line_sha256": "4d929715733932fd3d16cdafbcd46d9f381eabb02c7f73a5eaaf44b0ce21726e",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "at ⊥ only it holds in every carrier (`poleCellDouble`)",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-08e7d0f4-bcb2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "#check boolNInfL_bot_cover_and_limit",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "198579dcdde011f2dff7a83d731797797c77523fdade00320621ef0f9dadd8a3",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "718004b952a56ff17d67580dcd52aaf188f4c7be8d350b6138009c672c6ada57",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; the type carries BotHasFirstStep and no cover of the form (false, x); the specific cover is boolNInfL_bot_cover_unique, not cited. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "64188b8d672bd2037115dd3ae3703cf298ab1dc4",
+          "id": "rc-08e7d0f4-bcb2-2026-11-29#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; the type carries BotHasFirstStep and no cover of the form (false, x); the specific cover is boolNInfL_bot_cover_unique, not cited. Ordinary.",
+          "line": 973,
+          "line_sha256": "198579dcdde011f2dff7a83d731797797c77523fdade00320621ef0f9dadd8a3",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "has a first step, the cover `(true, ⊥)`",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-08e7d0f4-bcb2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "#check field_no_GCoincidence_any",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "531cc22c72a88ae46a2b2e98764ee3315e5dbbe0322cf712b74fe0c1623af2f6",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "8f8632593055f75e3a59818eaf424087d229ce72322045357ff9a717566c0ebf",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; under-statement: the type quantifies over every preorder on the field. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "64188b8d672bd2037115dd3ae3703cf298ab1dc4",
+          "id": "rc-08e7d0f4-bcb2-2026-11-29#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; under-statement: the type quantifies over every preorder on the field. Ordinary.",
+          "line": 1116,
+          "line_sha256": "531cc22c72a88ae46a2b2e98764ee3315e5dbbe0322cf712b74fe0c1623af2f6",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "on every field, any characteristic",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-08e7d0f4-bcb2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "#check-index Reading (Adamek initial-algebra colimit)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "a2e67168a4be9bc5c4fa429b76b3ddf65f8410ae2bb56068a635abcb6be17e8b",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "fae0ad8d8ee6d46e55866936e960bd1e6ddd6bcb6c62d728875e2f683f0396ce",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; absence claim with no 'searched as follows' clause. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "64188b8d672bd2037115dd3ae3703cf298ab1dc4",
+          "id": "rc-08e7d0f4-bcb2-2026-11-29#5",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; absence claim with no 'searched as follows' clause. Ordinary.",
+          "line": 657,
+          "line_sha256": "a2e67168a4be9bc5c4fa429b76b3ddf65f8410ae2bb56068a635abcb6be17e8b",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "not located in Mathlib as of 2026-08-08",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-08e7d0f4-bcb2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "#check strict_fix_isEmpty",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e45ccd5e2d2cc06379d3175c98711fc4c7b0c80acf9524520421ff4faed29afb",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "e9b7ce7372369f53970eccd6de2f1c54f9dd1a4ae2eb9347c1b09dd45ea5e9f0",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). new at this blob; #print shows idPF_RootCutTrichotomy = { A := PUnit, B := fun _ => PUnit }, the identity polynomial functor; 'trichotomy' names the file, not the object. Ordinary, minor.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "64188b8d672bd2037115dd3ae3703cf298ab1dc4",
+          "id": "rc-08e7d0f4-bcb2-2026-11-29#6",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob; #print shows idPF_RootCutTrichotomy = { A := PUnit, B := fun _ => PUnit }, the identity polynomial functor; 'trichotomy' names the file, not the object. Ordinary, minor.",
+          "line": 327,
+          "line_sha256": "e45ccd5e2d2cc06379d3175c98711fc4c7b0c80acf9524520421ff4faed29afb",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "-- Statement: the `W`-type of the trichotomy functor is empty.",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-08e7d0f4-bcb2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "#check-index Readings at zp_btree_embeds_of_hereditary_depth (L765-766) and btree_embeds_of_independent (L760)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "8dbfe0ef3f03ecd5814a397eec7c0dd3a1411367a23e12aa5997d39b9ab89ac5",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "9d9aeb17bf5399dacdcc58e6b14aea867a1ddff6c1459bb8f9c3eccf8edc2ba9",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). new at this blob; low confidence, wording: the type gives one embedding of the binary tree rooted at the bottom ('everywhere' overreaches); L760 calls the independence hypothesis S.sup a <= T.sup a <-> S subset T 'self-similarity'. Ordinary, low.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "64188b8d672bd2037115dd3ae3703cf298ab1dc4",
+          "id": "rc-08e7d0f4-bcb2-2026-11-29#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob; low confidence, wording: the type gives one embedding of the binary tree rooted at the bottom ('everywhere' overreaches); L760 calls the independence hypothesis S.sup a <= T.sup a <-> S subset T 'self-similarity'. Ordinary, low.",
+          "line": 765,
+          "line_sha256": "8dbfe0ef3f03ecd5814a397eec7c0dd3a1411367a23e12aa5997d39b9ab89ac5",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "forces forks everywhere / self-similarity is a hypothesis",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-08e7d0f4-bcb2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
         },
         {
           "decl": "ZeroParadox.PointwiseSearchable",
@@ -445769,6 +446363,270 @@
           "registry_id_reason": null,
           "run_id": "rc-197f20e6-OrbitDie-2026-11-19",
           "signature": "The cast ℕ → ℚ_[2] carries halving steps into the all-true relation on ℚ_[2], and (1 : ℚ_[2]) ≠ 0."
+        },
+        {
+          "decl": "example@L759 docstring",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "d3054d9832e03075213bbb005f35591e124925efc34272ec39a89341cee559a5",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "a25ff67f99c8e4b599ca5d54f615f8f9b49ab4f9364ddbc9498416ff0385e2ca",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (bd-Q1-2026-11-16#3), text unchanged at this blob; the reader's DIFF 1 #1: 'So a nondegenerate WheelValuationStructure is not an AddValuation' is drawn from the parity map, which is itself ultrametric (the reader elaborated min (parity x) (parity y) <= parity (x+y)), so it is AddValuation data; the only separating witness is the v2+v3 map, prose only (L583-586). Ordinary; on the bedrock boundary under a universal reading, graded ordinary by the reader.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+          "id": "rc-1bd4ec45-whl5-2026-11-30#1",
+          "key_kind": "example_line",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (bd-Q1-2026-11-16#3), text unchanged at this blob; the reader's DIFF 1 #1: 'So a nondegenerate WheelValuationStructure is not an AddValuation' is drawn from the parity map, which is itself ultrametric (the reader elaborated min (parity x) (parity y) <= parity (x+y)), so it is AddValuation data; the only separating witness is the v2+v3 map, prose only (L583-586). Ordinary; on the bedrock boundary under a universal reading, graded ordinary by the reader.",
+          "line": 756,
+          "line_sha256": "d3054d9832e03075213bbb005f35591e124925efc34272ec39a89341cee559a5",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "So a nondegenerate `WheelValuationStructure` is **not** an `AddValuation`: nondegeneracy restores",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (example_line); keyed by (path, blob, line)",
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.WheelValuationStructure.wvs_val_mul",
+          "diff_kind": "mischaracterized",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "43f625296c48ae2ed574adc587b1f101b894a4c06739ccad5fd18c651e8d1b4b",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "186c0e5b7a7e20536e47ed1445c1fed7a23d373c2e41c4611c3e830782975d4b",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (bd-Q1-2026-11-16#2), text unchanged at this blob; the reader's DIFF 1 #2: the field states only v(xy) = v x + v y; no additivity and no v 1 = 0, so it is neither a semiring nor a monoid homomorphism. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+          "id": "rc-1bd4ec45-whl5-2026-11-30#2",
+          "key_kind": "decl_name",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (bd-Q1-2026-11-16#2), text unchanged at this blob; the reader's DIFF 1 #2: the field states only v(xy) = v x + v y; no additivity and no v 1 = 0, so it is neither a semiring nor a monoid homomorphism. Ordinary.",
+          "line": 642,
+          "line_sha256": "43f625296c48ae2ed574adc587b1f101b894a4c06739ccad5fd18c651e8d1b4b",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "/-- Multiplicativity: val is a semiring homomorphism to (ℕ∞, +). -/",
+          "registry_id": null,
+          "registry_id_reason": "structure field with no registry entry; keyed by qualified name",
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.ZPWheelElem",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "15a1adcfd0d13556dc3eae103dd8a71e4207334a07a4748a0dba06e885097b88",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "05f3946c5e38a60f7ddf6715e4f61211f69b7d13d782c07c81072082522041c6",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (bd-Q1-2026-11-16#1), text unchanged at this blob; the reader's DIFF 1 #3: 'the minimal type witnessing ...' is asserted, not proved; inf_ne_bot elaborates on WheelFrac (bottom submonoid of ZMod 2), a quotient of a 4-element type. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+          "id": "rc-1bd4ec45-whl5-2026-11-30#3",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (bd-Q1-2026-11-16#1), text unchanged at this blob; the reader's DIFF 1 #3: 'the minimal type witnessing ...' is asserted, not proved; inf_ne_bot elaborates on WheelFrac (bottom submonoid of ZMod 2), a quotient of a 4-element type. Ordinary.",
+          "line": 209,
+          "line_sha256": "15a1adcfd0d13556dc3eae103dd8a71e4207334a07a4748a0dba06e885097b88",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "This is the minimal type witnessing that the 0/∞ exchange and the absorbing element 0·/0 sit",
+          "registry_id": "225e09ac-beb1-4864-8dd4-70c5f57b29f3",
+          "registry_id_reason": null,
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.zpw_top_val_iff_inv_is_inf",
+          "diff_kind": "decorative",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "6d764b431e35fd0d67e7c68de3a75ed7a14b3e236d6aae74aad55955300a8e53",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "47ac4c85fd735be27e737a40814e3488523163c1826dd2248eab9c97714eea94",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #4 (also zpwVal docstring L520 and header L67): zpwVal is not multiplicative (zpwVal(2*3) = 1, not 2; zpwVal 1 = 1), so it is an indicator function and the theorem says only x = 0 iff /x = infinity; 'a concrete instance of the kind the open pinning half is about' is a label. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+          "id": "rc-1bd4ec45-whl5-2026-11-30#4",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #4 (also zpwVal docstring L520 and header L67): zpwVal is not multiplicative (zpwVal(2*3) = 1, not 2; zpwVal 1 = 1), so it is an indicator function and the theorem says only x = 0 iff /x = infinity; 'a concrete instance of the kind the open pinning half is about' is a label. Ordinary.",
+          "line": 538,
+          "line_sha256": "6d764b431e35fd0d67e7c68de3a75ed7a14b3e236d6aae74aad55955300a8e53",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "/-- For ZPWheelElem: the element with infinite valuation (fin 0) is exactly the element",
+          "registry_id": "368f58e9-02db-466e-927e-8edb436e6b3c",
+          "registry_id_reason": null,
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.nondegenerate_iff_map_one",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "74c940ea10379d797cc5d80b8af01fd7e0f6ba05066dbdc696b1ed590f41979f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "e9ecd156cf949dd0c9d9d4d48246274b45b15620364f0ee6b112060b61531bb5",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #5: stale line pointer '§ VII:420'; L420 is in § V, the one-way half now sits at L579-580. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+          "id": "rc-1bd4ec45-whl5-2026-11-30#5",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #5: stale line pointer '§ VII:420'; L420 is in § V, the one-way half now sits at L579-580. Ordinary.",
+          "line": 724,
+          "line_sha256": "74c940ea10379d797cc5d80b8af01fd7e0f6ba05066dbdc696b1ed590f41979f",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "PRIOR ART block above records this class as dropping. § VII:420 carried the one-way half",
+          "registry_id": "509370cb-df55-448c-a15f-2339dc1f4ea6",
+          "registry_id_reason": null,
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "example@L446 Statement gloss",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "1037e4e64d7b2c53ec036b103d1553282437627c0c7149c00a4e47d243b37cc4",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "ed736d01d7d86cb4c0551ca2c1e789113e1e37386eb4c65cab141eea67d22a86",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #6: the gloss says 'the same carrier, as a commutative ring with the identity as inverse'; the elaborated type uses no CommRing and no Inv (id stands in for inverse, Mathlib's PUnit instances, not the L432 wheel's), and its third conjunct elaborates at a separate universe. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+          "id": "rc-1bd4ec45-whl5-2026-11-30#6",
+          "key_kind": "example_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #6: the gloss says 'the same carrier, as a commutative ring with the identity as inverse'; the elaborated type uses no CommRing and no Inv (id stands in for inverse, Mathlib's PUnit instances, not the L432 wheel's), and its third conjunct elaborates at a separate universe. Ordinary.",
+          "line": 442,
+          "line_sha256": "1037e4e64d7b2c53ec036b103d1553282437627c0c7149c00a4e47d243b37cc4",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "-- Statement: and the same carrier, as a commutative ring with the identity as inverse, meets the",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (example_line); keyed by (path, blob, line)",
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.winv_one",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "304d29a2963d68fde55eadf9cdc8726f93d6b65816c299077e5e6348c74fbf39",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "c4763c7f44b3c3ad3de5e39fff34bed4367032a6171347a14ca707bb7ee75f86",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #7: proof sketch mis-transcribed, 'winv(winv 1) = (winv 1)·(winv 1)' should read winv(winv 1)·(winv 1); the theorem is fine. Ordinary, trivial.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+          "id": "rc-1bd4ec45-whl5-2026-11-30#7",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #7: proof sketch mis-transcribed, 'winv(winv 1) = (winv 1)·(winv 1)' should read winv(winv 1)·(winv 1); the theorem is fine. Ordinary, trivial.",
+          "line": 192,
+          "line_sha256": "304d29a2963d68fde55eadf9cdc8726f93d6b65816c299077e5e6348c74fbf39",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "Apply at x = winv 1: winv(winv 1) = (winv 1)·(winv 1); W7 gives 1 = 1·(winv 1).",
+          "registry_id": "7e1a29dd-bd45-464e-9389-bdc98b44ac03",
+          "registry_id_reason": null,
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "example@L457 docstring heading",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5822e8086f06881d5b4099d2daca6b43ccf5a1b057e568a721eaf0ada59467ee",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "4a7bed00b686a5b22f427ff6430a4572428176e566cf6f08169f6e378566ece6",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #8: 'fails, and exactly at ∞ ≠ ⊥ₗ' — the Lean exhibits one failing triple; nothing measures 'exactly'. The Statement clause after the tag is consistent. Ordinary, minor.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+          "id": "rc-1bd4ec45-whl5-2026-11-30#8",
+          "key_kind": "example_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob relative to the previous run (bd-Q1-2026-11-16); the reader's DIFF 1 #8: 'fails, and exactly at ∞ ≠ ⊥ₗ' — the Lean exhibits one failing triple; nothing measures 'exactly'. The Statement clause after the tag is consistent. Ordinary, minor.",
+          "line": 449,
+          "line_sha256": "5822e8086f06881d5b4099d2daca6b43ccf5a1b057e568a721eaf0ada59467ee",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "/-- **Full distributivity fails, and exactly at `∞ ≠ ⊥ₗ`.** `Statement:` the unweakened law",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (example_line); keyed by (path, blob, line)",
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
         },
         {
           "decl": "module header overview L31-33",
@@ -452556,6 +453414,626 @@
           "signature": "ZeroParadox.Th3JsdAlong : Motion (BinaryState → ℝ) → Prop := fun M => ∀ mp ∈ M.up P_real, ∀ mq ∈ M.up Q_real, 1/2 * klDiv P_real mp + 1/2 * klDiv Q_real mq = Real.log 2, with klDiv p q = ∑ i, p i * Real.log (p i / q i)"
         },
         {
+          "decl": "ZeroParadox.snap_is_frameflip",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "408e2b4410f8c0b16e6114d300a14b6db666adc591d21ab1b47a7de103c93527",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "70359d4d029a074c4962703f5a3759940068d276",
+          "id": "rc-7aed9da1-snord-2026-11-29#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #1: the Reading reads the COINCIDENCE face (one bottom that is both 0 and infinity) off the INVERSION witness: the type's third conjunct says rInv swaps two DISTINCT points of the sphere (rInv 0 = infinity, rInv infinity = 0). CLAUDE.md R-BEDROCK: never cite the inversion for the coincidence; the coincidence witness is infinitude_forces_infinite_complexity. FullCopy.lean L91 reads the same map correctly ('distinct and exchanged ... identify no two points'). The type is not misdescribed (it is a Reading); the reader graded it BEDROCK, borderline, and left the grade to the caller.",
+          "line": 68,
+          "line_sha256": "408e2b4410f8c0b16e6114d300a14b6db666adc591d21ab1b47a7de103c93527",
+          "path": "ZeroParadox/Multihomed/SnapFrameChange.lean",
+          "prose": "`Reading:` **the FRAME CHANGE is ⊥ being both `0` and `∞`** — the two readings of the bottom — and `rInv` is what exchanges them.",
+          "registry_id": "b6af115b-d39d-44f8-9af0-b42b99a06a88",
+          "registry_id_reason": null,
+          "run_id": "rc-7aed9da1-snord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.snap_is_frameflip",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "7f20ae89bf988fbb09031f2f52894bffb9b84d97463c0045e4b5e18301acdfd6",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "86eefc4221e6eb1c50af784dfb17f31eb1b3bb078e5c8f6887842319ef13686b",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #1 (second half): the same Reading calls AX-B1 'a commitment'; R-FRAMEWORK and SnapCannotBe section V call it a PRECONDITION (a chart choice). Stale vocabulary. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "70359d4d029a074c4962703f5a3759940068d276",
+          "id": "rc-7aed9da1-snord-2026-11-29#2",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #1 (second half): the same Reading calls AX-B1 'a commitment'; R-FRAMEWORK and SnapCannotBe section V call it a PRECONDITION (a chart choice). Stale vocabulary. Ordinary.",
+          "line": 70,
+          "line_sha256": "7f20ae89bf988fbb09031f2f52894bffb9b84d97463c0045e4b5e18301acdfd6",
+          "path": "ZeroParadox/Multihomed/SnapFrameChange.lean",
+          "prose": "(`bot ⋖ a`, `HasFirstStep`, AX-B1), which is a commitment, not a chart change.",
+          "registry_id": "b6af115b-d39d-44f8-9af0-b42b99a06a88",
+          "registry_id_reason": null,
+          "run_id": "rc-7aed9da1-snord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.snap_is_frameflip",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "37bbd6328080571b0ca1120493028b3e1ede0255cc74626593fcb25f08991135",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "a11b55fc84ccdf9a983522072834b3e4f804eac112df2e1eabbd0f77e9f87201",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #2: Statement gloss carries content not in the type: 'do not realize epsilon-zero there' holds only by cnf_encode's domain, and 'epsilon-zero is not the bottom of Ordinal' is a different theorem (epsilon0_ne_bot); should be a pointer or a Reading. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "70359d4d029a074c4962703f5a3759940068d276",
+          "id": "rc-7aed9da1-snord-2026-11-29#3",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #2: Statement gloss carries content not in the type: 'do not realize epsilon-zero there' holds only by cnf_encode's domain, and 'epsilon-zero is not the bottom of Ordinal' is a different theorem (epsilon0_ne_bot); should be a pointer or a Reading. Ordinary.",
+          "line": 74,
+          "line_sha256": "37bbd6328080571b0ca1120493028b3e1ede0255cc74626593fcb25f08991135",
+          "path": "ZeroParadox/Multihomed/SnapFrameChange.lean",
+          "prose": "`Statement:` **CARRIER** — the encodings converge to ℤ_[2]'s `0`; they do not realize ε₀ there, and ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_bot`).",
+          "registry_id": "b6af115b-d39d-44f8-9af0-b42b99a06a88",
+          "registry_id_reason": null,
+          "run_id": "rc-7aed9da1-snord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.snap_frameflip_tower_tendsto_infty",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e613ee45e5202a45e3c884d133b636bcd0341a8cd6aec42c0ddb729b1e9db787",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "70f307f8ecce05f5f90af49f21e1f06596d41cce4a16b3742ca88eb2772f4086",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #3: docstring carries no Statement:/Reading: tag (R-COREOBJ); content matches the type. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "70359d4d029a074c4962703f5a3759940068d276",
+          "id": "rc-7aed9da1-snord-2026-11-29#4",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #3: docstring carries no Statement:/Reading: tag (R-COREOBJ); content matches the type. Ordinary.",
+          "line": 32,
+          "line_sha256": "e613ee45e5202a45e3c884d133b636bcd0341a8cd6aec42c0ddb729b1e9db787",
+          "path": "ZeroParadox/Multihomed/SnapFrameChange.lean",
+          "prose": "**The tower, viewed through the frame-change, rises to `∞`.**",
+          "registry_id": "1df4ac94-e7f7-420c-9128-f9f5c6630383",
+          "registry_id_reason": null,
+          "run_id": "rc-7aed9da1-snord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "example L140",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "7efffa871ba4f5abd11c4eb3e50460649f187b9a6f63fe68d01799f019a2c87f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "6cd43e870689d732aed5bc3f3dcbc02a9a06f18049bd6e8d25641c608740d81a",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #4: the example's type says, for arbitrary s, x -> join s x is the identity everywhere iff s is the bottom; nothing is evaluated at the bottom and the example has no S. Gloss misdescribes the type's quantifier shape. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "344880f0a57812e095148fc90ba2db78c4800a41",
+          "id": "rc-7aed9da1-snord-2026-11-29#5",
+          "key_kind": "example_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #4: the example's type says, for arbitrary s, x -> join s x is the identity everywhere iff s is the bottom; nothing is evaluated at the bottom and the example has no S. Gloss misdescribes the type's quantifier shape. Ordinary.",
+          "line": 138,
+          "line_sha256": "7efffa871ba4f5abd11c4eb3e50460649f187b9a6f63fe68d01799f019a2c87f",
+          "path": "ZeroParadox/Order/SnapMotion.lean",
+          "prose": "`Statement:` the same map at ⊥ of `L` is the identity iff `S 1` is ⊥ of `L`",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (example_line); keyed by (path, blob, line)",
+          "run_id": "rc-7aed9da1-snord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "Reading comment (section I close)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "2d480cc0b77f7e7bb12fda0dfa34d4abb2ff74e5ca1bf0fad64276d64a6996b6",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "8797d883bcc725ffee4b983609c3c66ca18b7f239ca0b01bba58dd76b98c3211",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #5: says a 2-adic ball is a copy in 'order type'; no cited declaration gives the 2-adic numbers an order. Backed: set bijection, Z_2-linear isomorphism, dilation, set form. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "b304dce770631cc7550bd583c0dc7d49156c17d8",
+          "id": "rc-7aed9da1-snord-2026-11-29#6",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #5: says a 2-adic ball is a copy in 'order type'; no cited declaration gives the 2-adic numbers an order. Backed: set bijection, Z_2-linear isomorphism, dilation, set form. Ordinary.",
+          "line": 85,
+          "line_sha256": "2d480cc0b77f7e7bb12fda0dfa34d4abb2ff74e5ca1bf0fad64276d64a6996b6",
+          "path": "ZeroParadox/Valuation/FullCopy.lean",
+          "prose": "-- Reading: CARRIER. \"A ball about 0 cannot tell how close to 0 it sits\" holds in the structural sense, order type, ...",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-7aed9da1-snord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "Reading comment (file close)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "fbb973eae25d2abae3da38d13ea84791842f353442810fbcc7c00f6dac04ac75",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "204b96e6d27424ab8df2a88a8c3825a062a3020608756e34190638cc6ed095be",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #6: realInv reverses order, so (0,1) and (1,infinity) agree only up to reversal; the diameter control compares two intervals at the same end, so it does not back 'the metric tells them apart'. Ordinary, low.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "b304dce770631cc7550bd583c0dc7d49156c17d8",
+          "id": "rc-7aed9da1-snord-2026-11-29#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #6: realInv reverses order, so (0,1) and (1,infinity) agree only up to reversal; the diameter control compares two intervals at the same end, so it does not back 'the metric tells them apart'. Ordinary, low.",
+          "line": 193,
+          "line_sha256": "fbb973eae25d2abae3da38d13ea84791842f353442810fbcc7c00f6dac04ac75",
+          "path": "ZeroParadox/Valuation/FullCopy.lean",
+          "prose": "-- Reading: CARRIER. In `ℝ` the order types agree at both ends (`realZeroCopy`, `realInftyTail`, `realInv`) and the metric tells them apart (the diameter control)",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-7aed9da1-snord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.ZPSemilattice.cc1",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e7a1363c9f048bf139aae89a1640aae51ea57341f9814b1c9b47914f29c5db2c",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "da4f77ac8716d3793d0a656739aa42004e38fdc74f41b91a6708ac28a07f7bd7",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (bd-Q2-2026-11-16#1), text unchanged at this blob; the reader's DIFF 1 #1: the conclusion is unconditional and follows from A4 (bot_le); both hypotheses are bound to _ and the reader's probe closes the goal with bot_le _ alone; only the premise S 0 = bottom is the commitment. CLAIMS.md L34 already carries the corrected wording. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "3114075d17cf42b284e7b0df023312910e077663",
+          "id": "rc-80333067-lat5-2026-11-30#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (bd-Q2-2026-11-16#1), text unchanged at this blob; the reader's DIFF 1 #1: the conclusion is unconditional and follows from A4 (bot_le); both hypotheses are bound to _ and the reader's probe closes the goal with bot_le _ alone; only the premise S 0 = bottom is the commitment. CLAIMS.md L34 already carries the corrected wording. Ordinary.",
+          "line": 227,
+          "line_sha256": "e7a1363c9f048bf139aae89a1640aae51ea57341f9814b1c9b47914f29c5db2c",
+          "path": "ZeroParadox/Order/Lattice.lean",
+          "prose": "/-- CC-1: If the sequence is initialised at ⊥, then ⊥ ≼ S(n) for all n.",
+          "registry_id": "93d9ed2e-af66-4ef9-bae9-6e60b53585c3",
+          "registry_id_reason": null,
+          "run_id": "rc-80333067-lat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "module header",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5827fc995cd1175b26b876b933814253c17b44550a7340628a303fc1af337140",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "1c10a8a4ef0d6eaae4aebb7c982d4b9a06cdb631e02e4c933e6e7f48fedc425d",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. new at this blob relative to the previous run (bd-Q2-2026-11-16); the reader's DIFF 1 #2: 'no topology or probability imported' — measured: importing the module brings TopologicalSpace, MetricSpace and Filter into the environment via Mathlib.Tactic; MeasureTheory and ProbabilityTheory absent. True of what is used, false of what is imported. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "3114075d17cf42b284e7b0df023312910e077663",
+          "id": "rc-80333067-lat5-2026-11-30#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob relative to the previous run (bd-Q2-2026-11-16); the reader's DIFF 1 #2: 'no topology or probability imported' — measured: importing the module brings TopologicalSpace, MetricSpace and Filter into the environment via Mathlib.Tactic; MeasureTheory and ProbabilityTheory absent. True of what is used, false of what is imported. Ordinary.",
+          "line": 30,
+          "line_sha256": "5827fc995cd1175b26b876b933814253c17b44550a7340628a303fc1af337140",
+          "path": "ZeroParadox/Order/Lattice.lean",
+          "prose": "Self-contained within semilattice theory; no topology or probability imported.",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-80333067-lat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "example@L76 Statement gloss",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "bcbd535dc8e53f215584699b6f1f61ec38823cd032aba399244e3c487722f30f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "ff8e0c8a505383e58dd3525841e1dac35ef6fee74640591f48fc981e4949e117",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. new at this blob relative to the previous run (bd-Q2-2026-11-16); the reader's DIFF 1 #3: 'inhabitation is the ONLY obstruction'; this example's type IsEmpty (ZPSemilattice Empty) shows only that emptiness blocks the structure, for Empty; the 'only' direction is example@L64. The pair is backed together. Ordinary, low.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "3114075d17cf42b284e7b0df023312910e077663",
+          "id": "rc-80333067-lat5-2026-11-30#3",
+          "key_kind": "example_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob relative to the previous run (bd-Q2-2026-11-16); the reader's DIFF 1 #3: 'inhabitation is the ONLY obstruction'; this example's type IsEmpty (ZPSemilattice Empty) shows only that emptiness blocks the structure, for Empty; the 'only' direction is example@L64. The pair is backed together. Ordinary, low.",
+          "line": 75,
+          "line_sha256": "bcbd535dc8e53f215584699b6f1f61ec38823cd032aba399244e3c487722f30f",
+          "path": "ZeroParadox/Order/Lattice.lean",
+          "prose": "-- Statement: inhabitation is the ONLY obstruction — the `bot` field demands a point.",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (example_line); keyed by (path, blob, line)",
+          "run_id": "rc-80333067-lat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "module header (Engineer's Take)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "91a7f43d33ef31510655bed63bbb404b44a08243c05addac78665aaf65503059",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "6c2bf5685601f4b70a72c808ee72e427aba19c8f4bf412b69564cfde305cd3e4",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. new at this blob relative to the previous run (bd-Q2-2026-11-16); the reader's DIFF 1 #4: 'Bottom is where we define the starting point to be. ZPJ derives it from structure.' — CLAIMS.md L169 says CC-1 is 'Restated, not forced' and the starting-point choice remains a ZP-A Conditional Claim; cc1_derived / t_exec_iff were outside the reader's sample, checked against CLAIMS.md only. Engineer's Take is Tim's text. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "3114075d17cf42b284e7b0df023312910e077663",
+          "id": "rc-80333067-lat5-2026-11-30#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob relative to the previous run (bd-Q2-2026-11-16); the reader's DIFF 1 #4: 'Bottom is where we define the starting point to be. ZPJ derives it from structure.' — CLAIMS.md L169 says CC-1 is 'Restated, not forced' and the starting-point choice remains a ZP-A Conditional Claim; cc1_derived / t_exec_iff were outside the reader's sample, checked against CLAIMS.md only. Engineer's Take is Tim's text. Ordinary.",
+          "line": 19,
+          "line_sha256": "91a7f43d33ef31510655bed63bbb404b44a08243c05addac78665aaf65503059",
+          "path": "ZeroParadox/Order/Lattice.lean",
+          "prose": "algebra forces here. Bottom is where we define the starting point to be. ZPJ",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-80333067-lat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "module Reading (subsection close)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "a4e9641c0ab4a19fedeb249fdd9e7ff0b3beea414300addd4b611227ebe683c2",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "424c959bb76ea8e73bac71a9d6bd8277a9f46acac3456b19069cabb27c5bb16b",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #1: false universal scope. The subsection runs to L392 and includes card_epsilon0 (L341), epsilon0_ne_zero (L371), epsilon0_eq_veblen_one_zero (L391); measured: epsilon_(succ omega_1) is additively principal and uncountable, and 0 is additively principal (Ordinal.isPrincipal_zero). The companion .md L144-147 scopes it correctly. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "cf48a9e4ff90941e84792a8fd0db721767fe33a1",
+          "id": "rc-8bb468b0-catord-2026-11-29#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #1: false universal scope. The subsection runs to L392 and includes card_epsilon0 (L341), epsilon0_ne_zero (L371), epsilon0_eq_veblen_one_zero (L391); measured: epsilon_(succ omega_1) is additively principal and uncountable, and 0 is additively principal (Ordinal.isPrincipal_zero). The companion .md L144-147 scopes it correctly. Ordinary.",
+          "line": 232,
+          "line_sha256": "a4e9641c0ab4a19fedeb249fdd9e7ff0b3beea414300addd4b611227ebe683c2",
+          "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+          "prose": "Every fact in this subsection except the exponential closure holds for every additively principal ordinal, ω included",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "example L181",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "29869e10c16dbd9582df58d7f1458edca3db742d8a298f03aa712270cecdf5ab",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "d40c6e78721d33930ae2aed38032e53d181fb3c2899beb814f382ba1e5a87186",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #2 (with .md L20): square orientation. In IsPullback fst snd f g the mono is g, which the corpus's own PreservesInverseImages gloss (RecursiveWellFoundedCat.lean L38, .md L41) calls the BOTTOM edge; as worded, the square has a non-mono bottom edge. The type is correct. Also carries the witness square (proof-internal, item #5). Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "bdf5e3eb01d62c51d30398fc62e2a0be2f455d55",
+          "id": "rc-8bb468b0-catord-2026-11-29#2",
+          "key_kind": "example_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #2 (with .md L20): square orientation. In IsPullback fst snd f g the mono is g, which the corpus's own PreservesInverseImages gloss (RecursiveWellFoundedCat.lean L38, .md L41) calls the BOTTOM edge; as worded, the square has a non-mono bottom edge. The type is correct. Also carries the witness square (proof-internal, item #5). Ordinary.",
+          "line": 178,
+          "line_sha256": "29869e10c16dbd9582df58d7f1458edca3db742d8a298f03aa712270cecdf5ab",
+          "path": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+          "prose": "`Statement:` CONTROL, second route (AMM Ex 2.3(5)'s own witness): the square with corners ... bottom edge const 1, right edge the mono picking 0",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (example_line); keyed by (path, blob, line)",
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "#check-index Statement (section close)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c71ef9043b83a394364428425a01293d68c6a19d213f5894abb50df53673a3fa",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "8d206591a266bd60929c841569e37b98f5a80d18d0a9a8dede4ddf4fb1b809e2",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #3: over-quantified: eps0_edge (L238) uses it as a point with covers, card_epsilon0 (L239) under .card, repr_surj_below_epsilon0 (L240) as a bound. The second sentence (never at a floor) holds. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "21f8e3a6e5431940128f7d8820405a88f15b4ca1",
+          "id": "rc-8bb468b0-catord-2026-11-29#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #3: over-quantified: eps0_edge (L238) uses it as a point with covers, card_epsilon0 (L239) under .card, repr_surj_below_epsilon0 (L240) as a bound. The second sentence (never at a floor) holds. Ordinary.",
+          "line": 225,
+          "line_sha256": "c71ef9043b83a394364428425a01293d68c6a19d213f5894abb50df53673a3fa",
+          "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean",
+          "prose": "epsilon-zero occurs only as a LANDING and as an ORDER TYPE in the lines below",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.onote_omegaPow_not_selfOnlyAt",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "da78fce870781f101dc74dd4e390469b93e38ed54540499b9598f9a739145933",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "9f37a98e66c471fd4254394b5108fdd81dd445dfd76b4f7a93c2aba79811ed31",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #4: duplicates omegaPow_ne_self (SnapNucleusConstructive.lean) / omegaPow_no_fixedpoint via a new onoteExpDepth with footprint [propext, Quot.sound]; routed through omegaPow_ne_self the same statement is [propext] only (measured); no pointer to the canonical home. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "cf48a9e4ff90941e84792a8fd0db721767fe33a1",
+          "id": "rc-8bb468b0-catord-2026-11-29#4",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #4: duplicates omegaPow_ne_self (SnapNucleusConstructive.lean) / omegaPow_no_fixedpoint via a new onoteExpDepth with footprint [propext, Quot.sound]; routed through omegaPow_ne_self the same statement is [propext] only (measured); no pointer to the canonical home. Ordinary.",
+          "line": 474,
+          "line_sha256": "da78fce870781f101dc74dd4e390469b93e38ed54540499b9598f9a739145933",
+          "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+          "prose": "`Statement:` CONTROL: under `Motion.ofFun omegaPow` on `ONote`, no notation steps to itself",
+          "registry_id": "816cda30-e705-4694-887e-54b7e33429b2",
+          "registry_id_reason": null,
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.isRecursiveCoalgCat_distinctPairCoalg",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "2845551a5e9bf3113147131780d9d80c1edf6554981a9cb6d4b6880bd06104c9",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "9c3eed1a8dd2c37564abc93b4005458b623a6e7a30364a8253ddf7051a3553f0",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #5: Statement gloss carries proof-internal content (the unique solution is the constant map) not in the type. Ordinary, low.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "bdf5e3eb01d62c51d30398fc62e2a0be2f455d55",
+          "id": "rc-8bb468b0-catord-2026-11-29#5",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #5: Statement gloss carries proof-internal content (the unique solution is the constant map) not in the type. Ordinary, low.",
+          "line": 109,
+          "line_sha256": "2845551a5e9bf3113147131780d9d80c1edf6554981a9cb6d4b6880bd06104c9",
+          "path": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+          "prose": "`Statement:` `(C, γ)` is recursive: for every algebra `A`, the unique solution is the constant map at `A.str d`.",
+          "registry_id": "6670b6f2-5820-43dc-abc0-9f399db114c4",
+          "registry_id_reason": null,
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.not_isWellFoundedCoalgCat_distinctPairCoalg",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9664d7381ecb2a290930b1dbd41d9adf62bacb3e67ebd5c2d4b5cd472e608730",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "3d1220732138f6eb203b33d580c6a4e4808369cba33cde5936a0063d6c497cef",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #5: Statement gloss carries proof-internal content (the empty subobject is fixed) not in the type. Ordinary, low.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "bdf5e3eb01d62c51d30398fc62e2a0be2f455d55",
+          "id": "rc-8bb468b0-catord-2026-11-29#6",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #5: Statement gloss carries proof-internal content (the empty subobject is fixed) not in the type. Ordinary, low.",
+          "line": 134,
+          "line_sha256": "9664d7381ecb2a290930b1dbd41d9adf62bacb3e67ebd5c2d4b5cd472e608730",
+          "path": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
+          "prose": "`Statement:` `(C, γ)` is not well-founded: the empty subobject is a fixed point of next time.",
+          "registry_id": "80dc4a63-0c39-440a-aa1e-0818d4e09abc",
+          "registry_id_reason": null,
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.not_isWellFoundedCoalgCat_selfLoop",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "585bbed9dfed9a2a5e52f6b020ea6cfe05f50e69036dcdda16ab3d70598245ba",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "18d1fde49947a6aee5dbe98a213a5c90bac12729c53c58a58aa250d17db9cde9",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #5: Statement gloss carries proof-internal content (every subobject is fixed) not in the type. Ordinary, low.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "49742f6c189b644497614ea53b81d35e372ed745",
+          "id": "rc-8bb468b0-catord-2026-11-29#7",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #5: Statement gloss carries proof-internal content (every subobject is fixed) not in the type. Ordinary, low.",
+          "line": 202,
+          "line_sha256": "585bbed9dfed9a2a5e52f6b020ea6cfe05f50e69036dcdda16ab3d70598245ba",
+          "path": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
+          "prose": "`Statement:` CONTROL. ... every subobject is a fixed point of next time, including the empty one.",
+          "registry_id": "c1e3ef53-2dc9-4d0a-a6f7-348b1ad14a7e",
+          "registry_id_reason": null,
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "ZeroParadox.epsilon0_eq_veblen_one_zero",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "2d4911c10a3f2300d4cd7c1c1542cda886aa9aed2d528d80f69e23d7b9923b04",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "f3d622762ff395ac82c749a9f3070d1e18911f59ceca5588f9f0e0e2bb81c1a4",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #6: unlabelled docstrings (no Statement:/Reading:) at L30, L34-36, L368-370, L377-381, L386-390; L386-390 adds 'the framework lives below Gamma_0', which no declaration in the file backs; L483 writes -- Statement: without backticks (cosmetic). Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "cf48a9e4ff90941e84792a8fd0db721767fe33a1",
+          "id": "rc-8bb468b0-catord-2026-11-29#8",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #6: unlabelled docstrings (no Statement:/Reading:) at L30, L34-36, L368-370, L377-381, L386-390; L386-390 adds 'the framework lives below Gamma_0', which no declaration in the file backs; L483 writes -- Statement: without backticks (cosmetic). Ordinary.",
+          "line": 386,
+          "line_sha256": "2d4911c10a3f2300d4cd7c1c1542cda886aa9aed2d528d80f69e23d7b9923b04",
+          "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+          "prose": "**ε₀'s Veblen coordinates are (1, 0).** ... the framework lives below Γ₀",
+          "registry_id": "f74fc6c8-44be-491c-ac63-3011b15b9dca",
+          "registry_id_reason": null,
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
           "decl": "example@L1204",
           "diff_kind": "not_stated",
           "dispositions": [
@@ -453851,6 +455329,468 @@
           "signature": "see the elaborated type in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\rc_wait\\Dial_enum.log"
         },
         {
+          "decl": "module header (Engineer's Take)",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0e090371dc2859a49343e9e844eecf777bb7b1b750b705d9579099c1e4272f7f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "3a8390a1bc010ee2f343dd42075431676b34a047ae428791fb307403f5a15f8d",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (rc-72faba06-Category-2026-11-25#1), text unchanged at this blob; the reader's DIFF 1 #1: 'no inbound edges from anything outside itself' is wider than the class field, which excludes only objects not isomorphic to the initial object. Engineer's Take is Tim's text. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "d2e2737dde85c68a4ff521c0b70686f896d261fc",
+          "id": "rc-99aaef96-cat5-2026-11-30#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-72faba06-Category-2026-11-25#1), text unchanged at this blob; the reader's DIFF 1 #1: 'no inbound edges from anything outside itself' is wider than the class field, which excludes only objects not isomorphic to the initial object. Engineer's Take is Tim's text. Ordinary.",
+          "line": 17,
+          "line_sha256": "0e090371dc2859a49343e9e844eecf777bb7b1b750b705d9579099c1e4272f7f",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "graph. It has no inbound edges from anything outside itself. Both of those",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-99aaef96-cat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.t1_initial_unique",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "00f015d0de3864699b401d5d255d68d90ba26a55a344e9ea10617dfc5ac5ea19",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "5225fd7fe881a7f5f29abc12d677c07e6aad9097566191ac9913c121327593f7",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (rc-72faba06-Category-2026-11-25#2), text unchanged at this blob; the reader's DIFF 1 #2: 'uniquely isomorphic'; the type is Nonempty (A ≅ B), uniqueness is in example@L134. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "d2e2737dde85c68a4ff521c0b70686f896d261fc",
+          "id": "rc-99aaef96-cat5-2026-11-30#2",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-72faba06-Category-2026-11-25#2), text unchanged at this blob; the reader's DIFF 1 #2: 'uniquely isomorphic'; the type is Nonempty (A ≅ B), uniqueness is in example@L134. Ordinary.",
+          "line": 126,
+          "line_sha256": "00f015d0de3864699b401d5d255d68d90ba26a55a344e9ea10617dfc5ac5ea19",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "Any two initial objects in C are uniquely isomorphic.",
+          "registry_id": "d0288fa5-1a1c-41c0-ade5-7905bcca85eb",
+          "registry_id_reason": null,
+          "run_id": "rc-99aaef96-cat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "scope note (T6-b/c Lean Scope Note)",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "12a003f1e5e1cfbe4e91108b9fc32001792ac79dd89263a27b0507db61cf4c94",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "5cccf7dc1593d39bc005799b358e0a2c5695f19aff4410e38907048eeac872c8",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (rc-72faba06-Category-2026-11-25#3), text unchanged at this blob; the reader's DIFF 1 #3: 'separately proved in t2_diverges using Q₂'s specific structure'; surprisal n is (n : ℝ) and the proof is exists_nat_gt, no 2-adic object or sequence appears, and the bare bottom names no carrier. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "d2e2737dde85c68a4ff521c0b70686f896d261fc",
+          "id": "rc-99aaef96-cat5-2026-11-30#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-72faba06-Category-2026-11-25#3), text unchanged at this blob; the reader's DIFF 1 #3: 'separately proved in t2_diverges using Q₂'s specific structure'; surprisal n is (n : ℝ) and the proof is exists_nat_gt, no 2-adic object or sequence appears, and the bare bottom names no carrier. Ordinary.",
+          "line": 184,
+          "line_sha256": "12a003f1e5e1cfbe4e91108b9fc32001792ac79dd89263a27b0507db61cf4c94",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "separately proved in t2_diverges using Q₂'s specific structure, without K. -/",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-99aaef96-cat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.t6c_surprisal_sum_nonneg",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "61636684aae3c3306f0c3c63c48568925264d7e56b9338b86b1068264defa937",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "523edd6fb498e861cfc1f2b39b4760996328dbeec10866990cd22674cb5c0e09",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (rc-72faba06-Category-2026-11-25#4), text unchanged at this blob; the reader's DIFF 1 #4: same misdescription of t2_diverges as the scope note ('uses the specific structure of Q₂'). Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "d2e2737dde85c68a4ff521c0b70686f896d261fc",
+          "id": "rc-99aaef96-cat5-2026-11-30#4",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-72faba06-Category-2026-11-25#4), text unchanged at this blob; the reader's DIFF 1 #4: same misdescription of t2_diverges as the scope note ('uses the specific structure of Q₂'). Ordinary.",
+          "line": 206,
+          "line_sha256": "61636684aae3c3306f0c3c63c48568925264d7e56b9338b86b1068264defa937",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "result proved in t2_diverges, which uses the specific structure of Q₂. -/",
+          "registry_id": "3af06d40-9d01-445d-bd67-d10916cee8cb",
+          "registry_id_reason": null,
+          "run_id": "rc-99aaef96-cat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.t7_categorical_zero_paradox",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "54bd3d9c76ab1ceeac8a0a0cfff866666a5a2faf6a104fec9c583ab9361ac49f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "a6ccceeec29d4f421344bfc0cf02e7b12ceed3a5801efc6ce0df54e64769bd74",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (rc-72faba06-Category-2026-11-25#5), text unchanged at this blob; the reader's DIFF 1 #5: 'the unique object unreachable from outside (Part II)'; Part II has no uniqueness conjunct. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "d2e2737dde85c68a4ff521c0b70686f896d261fc",
+          "id": "rc-99aaef96-cat5-2026-11-30#5",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-72faba06-Category-2026-11-25#5), text unchanged at this blob; the reader's DIFF 1 #5: 'the unique object unreachable from outside (Part II)'; Part II has no uniqueness conjunct. Ordinary.",
+          "line": 239,
+          "line_sha256": "54bd3d9c76ab1ceeac8a0a0cfff866666a5a2faf6a104fec9c583ab9361ac49f",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "(Part I) and the unique object unreachable from outside (Part II). Chains from 0 are",
+          "registry_id": "00b0e9e0-ddf9-4e33-8802-dd03fe3cec16",
+          "registry_id_reason": null,
+          "run_id": "rc-99aaef96-cat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "ZeroParadox.t7_categorical_zero_paradox",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9892c29e02031b5940e3ec38e0df656f3986ce25804f4a6541b30355bab5aaf5",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "e17d975a80df4d91b7125d615309034055d4bdf244d907acdf0887331bc5508e",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (rc-72faba06-Category-2026-11-25#6), text unchanged at this blob; the reader's DIFF 1 #6: 'Chains from 0 are forward-only (Part III)'; Part III is about one object with an unused argument and T4's own gloss says no chain is stated; CLAIMS.md L240 repeats 'forward-only structure'. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "d2e2737dde85c68a4ff521c0b70686f896d261fc",
+          "id": "rc-99aaef96-cat5-2026-11-30#6",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-72faba06-Category-2026-11-25#6), text unchanged at this blob; the reader's DIFF 1 #6: 'Chains from 0 are forward-only (Part III)'; Part III is about one object with an unused argument and T4's own gloss says no chain is stated; CLAIMS.md L240 repeats 'forward-only structure'. Ordinary.",
+          "line": 240,
+          "line_sha256": "9892c29e02031b5940e3ec38e0df656f3986ce25804f4a6541b30355bab5aaf5",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "forward-only (Part III). 0 is an informational singularity: defined outward,",
+          "registry_id": "00b0e9e0-ddf9-4e33-8802-dd03fe3cec16",
+          "registry_id_reason": null,
+          "run_id": "rc-99aaef96-cat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "T5 note",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "79d0790c47e9b80671f22a9d10e1ab0e80a494ed594d5f31062eb9e0e93fdb19",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-30, under the same carry-ordinary practice as the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "199bbde08c9ee469021ee449bd685864b5044aab35375a2ad4f123adde2f3557",
+              "reason": "ordinary, carried as outstanding: this blob differs from the previous one only in comment rewording of stale build-script paths, and the round is a re-read for that change, not a remediation arc; the .lean comment edits are Tim's wording to change. carried from the previous run (rc-72faba06-Category-2026-11-25#7), text unchanged at this blob; the reader's DIFF 1 #7: all four functors F_A..F_D 'verified' to send 0 to an initial object; CategoricalBridge.lean L53 says F_A has no functor term, its leg is an anonymous example in an order category. Ordinary.",
+              "utc": "2026-11-30T14:04:25+00:00"
+            }
+          ],
+          "git_blob_id": "d2e2737dde85c68a4ff521c0b70686f896d261fc",
+          "id": "rc-99aaef96-cat5-2026-11-30#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from the previous run (rc-72faba06-Category-2026-11-25#7), text unchanged at this blob; the reader's DIFF 1 #7: all four functors F_A..F_D 'verified' to send 0 to an initial object; CategoricalBridge.lean L53 says F_A has no functor term, its leg is an anonymous example in an order category. Ordinary.",
+          "line": 256,
+          "line_sha256": "79d0790c47e9b80671f22a9d10e1ab0e80a494ed594d5f31062eb9e0e93fdb19",
+          "path": "ZeroParadox/Category/Category.lean",
+          "prose": "For each instantiation functor F ∈ {F_A, F_B, F_C, F_D}, F(0) is initial in the codomain.",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-99aaef96-cat5-2026-11-30",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon5"
+        },
+        {
+          "decl": "#check card_epsilon0",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "88e3c137a3d1dfa9e0560ea5af62f901d0d88a83c78a203a9031120f23485e9f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "e4784bf05a5bd9e9c0e99692d9645b6da0ca2bd4057354ca1ba5da38587b3e8d",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). new at this blob; the reader's #1: false universal. omega_1 is a limit ordinal, so limit_cell_eq_singleton makes the cell at epsilon_(omega_1) a single point, countable; only successor-indexed cells past the countable indices are uncountable (the control at Epsilon0LeastFP L362 is one). Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "82cb15f73688cbef70e07e95f0b108a00a5a140b",
+          "id": "rc-9a00c784-catord2-2026-11-29#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob; the reader's #1: false universal. omega_1 is a limit ordinal, so limit_cell_eq_singleton makes the cell at epsilon_(omega_1) a single point, countable; only successor-indexed cells past the countable indices are uncountable (the control at Epsilon0LeastFP L362 is one). Ordinary.",
+          "line": 239,
+          "line_sha256": "88e3c137a3d1dfa9e0560ea5af62f901d0d88a83c78a203a9031120f23485e9f",
+          "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean",
+          "prose": "A cell indexed past the countable ordinals is not countable (the control in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-9a00c784-catord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "module Reading (cells)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "100531f5eb44b151d822f9b0865c9ed9fd7b987c0718e2e571fd9d6bbd82dd62",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "428ed59e9f42ecb0ecbf80f72e54726669af19adfedbbe9c8d8776798198d4c3",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). new at this blob; the reader's #1, second site: the same false universal as Epsilon0CannotBe L239 (limit-indexed cells are singletons at any index). Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "25606255e827600cbbf86b53a935c8fe3f4cc918",
+          "id": "rc-9a00c784-catord2-2026-11-29#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob; the reader's #1, second site: the same false universal as Epsilon0CannotBe L239 (limit-indexed cells are singletons at any index). Ordinary.",
+          "line": 114,
+          "line_sha256": "100531f5eb44b151d822f9b0865c9ed9fd7b987c0718e2e571fd9d6bbd82dd62",
+          "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+          "prose": "and a cell past the countable indices is not (the control below).",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-9a00c784-catord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "example L328",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "642aee6f22421ff7d77b4c48f400ec05c94262947ce519f25987657ef6bbd68d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "bc437798bf9a542183e7b2d0ccd3850b38216c4e08f5d4140471f65ab680e6d3",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). new at this blob; the reader's #2: relation direction reversed. The type states ω ⋖ ω + 1 (ω + 1 COVERS ω); the gloss says ω + 1 is covered by ω, and gives that as the reason for the conclusion. The same file uses 'covered by' correctly at L308 and L313. Graded ordinary by the reader as a CLOSE CALL (the elaborated type beside it is correct and nothing cites the sentence); a strict reading of 'false premise carrying a conclusion' would make it bedrock. Caller confirmed the line and the type at the source.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "25606255e827600cbbf86b53a935c8fe3f4cc918",
+          "id": "rc-9a00c784-catord2-2026-11-29#3",
+          "key_kind": "example_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob; the reader's #2: relation direction reversed. The type states ω ⋖ ω + 1 (ω + 1 COVERS ω); the gloss says ω + 1 is covered by ω, and gives that as the reason for the conclusion. The same file uses 'covered by' correctly at L308 and L313. Graded ordinary by the reader as a CLOSE CALL (the elaborated type beside it is correct and nothing cites the sentence); a strict reading of 'false premise carrying a conclusion' would make it bedrock. Caller confirmed the line and the type at the source.",
+          "line": 327,
+          "line_sha256": "642aee6f22421ff7d77b4c48f400ec05c94262947ce519f25987657ef6bbd68d",
+          "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+          "prose": "-- `Statement:` CONTROL, ω + 1 is covered by ω, so it is not a successor limit.",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (example_line); keyed by (path, blob, line)",
+          "run_id": "rc-9a00c784-catord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "#check-index Statement (section VII header)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "193a4a63926971078ffe8e2dfd38d061019b41b6b605bfa64361e03708d4c424",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "c803cc69389e214d80c144511545d025b6a90d5c24f5387a16e62b5e889181f8",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; the reader's verdict: still there, narrowed (eps0_edge moved up to L188); card_epsilon0, repr_surj_below_epsilon0 and the example at L232 still use epsilon-zero otherwise. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "82cb15f73688cbef70e07e95f0b108a00a5a140b",
+          "id": "rc-9a00c784-catord2-2026-11-29#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; the reader's verdict: still there, narrowed (eps0_edge moved up to L188); card_epsilon0, repr_surj_below_epsilon0 and the example at L232 still use epsilon-zero otherwise. Ordinary.",
+          "line": 226,
+          "line_sha256": "193a4a63926971078ffe8e2dfd38d061019b41b6b605bfa64361e03708d4c424",
+          "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean",
+          "prose": "-- Statement: in the lines below ε₀ occurs only as a LANDING (the least fixed point a seed reaches)",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-9a00c784-catord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "ZeroParadox.onote_omegaPow_not_selfOnlyAt",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c27e0ad53f3a70c3acbeb388b92fbabe1de51780e66eaca8aad26cd9d37880d5",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "af0d12411453e3ce8c115b6f99f770592e80f91df9b4eeca9b4750b86cb2fa4e",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; re-proves omegaPow_ne_self (SnapNucleusConstructive.lean L224) / omegaPow_no_fixedpoint (ConstructiveOrdinals.lean L52) with no pointer. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "25606255e827600cbbf86b53a935c8fe3f4cc918",
+          "id": "rc-9a00c784-catord2-2026-11-29#5",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; re-proves omegaPow_ne_self (SnapNucleusConstructive.lean L224) / omegaPow_no_fixedpoint (ConstructiveOrdinals.lean L52) with no pointer. Ordinary.",
+          "line": 476,
+          "line_sha256": "c27e0ad53f3a70c3acbeb388b92fbabe1de51780e66eaca8aad26cd9d37880d5",
+          "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+          "prose": "`Statement:` CONTROL: under `Motion.ofFun omegaPow` on `ONote`, no notation steps to itself only.",
+          "registry_id": "816cda30-e705-4694-887e-54b7e33429b2",
+          "registry_id_reason": null,
+          "run_id": "rc-9a00c784-catord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "ZeroParadox.epsilon0_eq_veblen_one_zero",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "8e0a196291e0a632898c2ec1d0fdaec19f1fb967e5d998534d81743db17f7f87",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "6a54441026e36c8d3427d8b9bcee33a762882ab7b6045221688332498253baa9",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). carried from round 1 (2ab3dcca), unchanged at this blob; untagged docstrings (no Statement:/Reading:) at L30, L34-36, L370-372, L379-383, L388-392; L391-392 'the framework lives below Gamma_0' backed by no declaration in the file; L485 Statement: without backticks. Ordinary.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "25606255e827600cbbf86b53a935c8fe3f4cc918",
+          "id": "rc-9a00c784-catord2-2026-11-29#6",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "carried from round 1 (2ab3dcca), unchanged at this blob; untagged docstrings (no Statement:/Reading:) at L30, L34-36, L370-372, L379-383, L388-392; L391-392 'the framework lives below Gamma_0' backed by no declaration in the file; L485 Statement: without backticks. Ordinary.",
+          "line": 388,
+          "line_sha256": "8e0a196291e0a632898c2ec1d0fdaec19f1fb967e5d998534d81743db17f7f87",
+          "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+          "prose": "**ε₀'s Veblen coordinates are (1, 0).** ... the framework lives below Γ₀",
+          "registry_id": "f74fc6c8-44be-491c-ac63-3011b15b9dca",
+          "registry_id_reason": null,
+          "run_id": "rc-9a00c784-catord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
+          "decl": "module docstrings L42, L47",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "1d3831bf1ce898f5648af93fa93f904d9c831686de0b7c2c84321bbd90a71c17",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the three readers), 2026-11-29, under the orchestrator's round-2 ORDINARY-cap instruction. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "a9dc81158479acd200421647cd7132fe1eb6dcac22d0c000e37d20fce5b3661c",
+              "reason": "ordinary (other), round 2 is the ORDINARY cap (STOP-ORDINARY): carried as outstanding; .lean comment edits are Tim's, for his Lean-wording queue (.claude-local/queue/tim-lean-wording-2026-11-29-landing.md; new items to be appended there by the orchestrator). new at this blob; cosmetic: a bare bottom symbol for 0 of Ordinal without naming the carrier. Ordinary, low.",
+              "utc": "2026-11-30T03:00:59+00:00"
+            }
+          ],
+          "git_blob_id": "25606255e827600cbbf86b53a935c8fe3f4cc918",
+          "id": "rc-9a00c784-catord2-2026-11-29#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "new at this blob; cosmetic: a bare bottom symbol for 0 of Ordinal without naming the carrier. Ordinary, low.",
+          "line": 42,
+          "line_sha256": "1d3831bf1ce898f5648af93fa93f904d9c831686de0b7c2c84321bbd90a71c17",
+          "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+          "prose": "checkable half of \"ε₀ is the minimum distinct step above ⊥\". / and ⊥ is not a landing either",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-9a00c784-catord2-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon4"
+        },
+        {
           "decl": "ZeroParadox.cd_banks_offset",
           "diff_kind": "dropped_hypothesis",
           "dispositions": [
@@ -454759,6 +456699,171 @@
           "registry_id_reason": null,
           "run_id": "rc-a346c837-GIVP2-2026-11-25",
           "signature": "not (GReturnToStart ordinalTowerMotion (n => (omega^.)^[n] 0)): only the negative; the closure value epsilon-zero appears inside the proof (from ordinalTowerMotion_stageClosure), not in the statement"
+        },
+        {
+          "decl": "#check stationary_attractor_no_order_placement (and section header L278)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c3c429611fad9a50eb023f34a74d84e7986afc39d67e0281a4e2308276b6c485",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "537660f779f578635c4b08ff798e872aa6bfe6e34005beb5b8ee1b20cd5fca5a",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #1: missing genericity fence: for n >= 2 no point of the probability simplex is least or greatest (stdSimplex_no_order_placement, re-elaborated); the only chain-specific part is existence of a stationary distribution, yet the header draws its conclusion from the generic part. The file fences the same pattern at faces_iso_unique but not here. Adjacent, out of scope: ZeroParadox/Order/MarkovPlacement.lean L69-71, L140-143. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "9835374fd23a7df12fbbcec574337f3afcfbafc3",
+          "id": "rc-a842bbb7-bcb-2026-11-29#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #1: missing genericity fence: for n >= 2 no point of the probability simplex is least or greatest (stdSimplex_no_order_placement, re-elaborated); the only chain-specific part is existence of a stationary distribution, yet the header draws its conclusion from the generic part. The file fences the same pattern at faces_iso_unique but not here. Adjacent, out of scope: ZeroParadox/Order/MarkovPlacement.lean L69-71, L140-143. Ordinary.",
+          "line": 280,
+          "line_sha256": "c3c429611fad9a50eb023f34a74d84e7986afc39d67e0281a4e2308276b6c485",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "the Markov interpretation cannot be a single ordered or unique point",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-a842bbb7-bcb-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "#check-index Reading on square_embed_forces_btree",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "128d60a6d78132a49a3576c76d578890f0a8f88fc50622a466c1a7dba54d6468",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "ab22d6f12f9a1730d7f23cff2c5ec1909ee32c5690e8c43059f35e93285cfcaa",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #2: holds because the set below the bottom is a one-point order, a subsingleton, and every one-point order is isomorphic to its own square (elaborated on Unit); the Reading presents a triviality as content without saying so. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "9835374fd23a7df12fbbcec574337f3afcfbafc3",
+          "id": "rc-a842bbb7-bcb-2026-11-29#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #2: holds because the set below the bottom is a one-point order, a subsingleton, and every one-point order is isomorphic to its own square (elaborated on Unit); the Reading presents a triviality as content without saying so. Ordinary.",
+          "line": 615,
+          "line_sha256": "128d60a6d78132a49a3576c76d578890f0a8f88fc50622a466c1a7dba54d6468",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "self-similarity holds at ⊥ only, in every carrier (poleCellDouble)",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-a842bbb7-bcb-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "#check boolNInfL_bot_cover_and_limit",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c2f03d0cc16313a37b47d0d321361bd40f1ff8ce2eda5bc308701c7462722838",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "f3aa7ea673ec8d7d0af78966b361cea3f6f343ba588cd99e36dfe907e77bcafb",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #3: the type only says the bottom has some cover and none of the form (false, x); the specific cover and its uniqueness come from boolNInfL_bot_cover_unique, which DieCannotBe L5488 cites and this gloss does not. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "9835374fd23a7df12fbbcec574337f3afcfbafc3",
+          "id": "rc-a842bbb7-bcb-2026-11-29#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #3: the type only says the bottom has some cover and none of the form (false, x); the specific cover and its uniqueness come from boolNInfL_bot_cover_unique, which DieCannotBe L5488 cites and this gloss does not. Ordinary.",
+          "line": 972,
+          "line_sha256": "c2f03d0cc16313a37b47d0d321361bd40f1ff8ce2eda5bc308701c7462722838",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "gloss names the specific cover (true, ⊥)",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-a842bbb7-bcb-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "#check field_no_GCoincidence_any",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "bcbe99886df5241a2c61f6fc5428acb37793630751992d5efe2da61ca835a222",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "122f687562f32fdaab7c5d5a40cc6695429bc2d96f4c14210e874ef0541edfde",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #4: under-statement: the type covers every preorder on the field; DieCannotBe L5492 records that version. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "9835374fd23a7df12fbbcec574337f3afcfbafc3",
+          "id": "rc-a842bbb7-bcb-2026-11-29#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #4: under-statement: the type covers every preorder on the field; DieCannotBe L5492 records that version. Ordinary.",
+          "line": 1115,
+          "line_sha256": "bcbe99886df5241a2c61f6fc5428acb37793630751992d5efe2da61ca835a222",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "on every field, any characteristic",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-a842bbb7-bcb-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
+        },
+        {
+          "decl": "#check-index Reading (Adamek initial-algebra colimit)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4ffa2cb1682a8817af9274a6087bc729d107062bf43879a6803baefb85af32ad",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Orchestrating agent (caller of this recorder), 2026-11-29: carried to Tim's queue. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "909814b64a019c435ebc884d85749c04e705549fa1be42b2ebb325c67a8c0fbb",
+              "reason": "ordinary (other): carried to Tim's Lean-wording queue; .lean comment edits are his. The reader's DIFF 1 #5: absence claim with no search description, against the file's own convention (L126-128, L601-604). The reader's own search (pinned Mathlib, 'Adamek'/'Adámek', CategoryTheory/Endofunctor colimit/initial algebra) agrees with the claim as of 2026-11-29. Ordinary.",
+              "utc": "2026-11-30T02:23:41+00:00"
+            }
+          ],
+          "git_blob_id": "9835374fd23a7df12fbbcec574337f3afcfbafc3",
+          "id": "rc-a842bbb7-bcb-2026-11-29#5",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The reader's DIFF 1 #5: absence claim with no search description, against the file's own convention (L126-128, L601-604). The reader's own search (pinned Mathlib, 'Adamek'/'Adámek', CategoryTheory/Endofunctor colimit/initial algebra) agrees with the claim as of 2026-11-29. Ordinary.",
+          "line": 656,
+          "line_sha256": "4ffa2cb1682a8817af9274a6087bc729d107062bf43879a6803baefb85af32ad",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "not located in Mathlib as of 2026-08-08",
+          "registry_id": null,
+          "registry_id_reason": "not attached to a declaration of this file (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-a842bbb7-bcb-2026-11-29",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\recon3"
         },
         {
           "decl": "example@L181",
@@ -478133,6 +480238,354 @@
           "run_id": "rc-bde36b49-rwfc-2026-11-29",
           "skipped": [],
           "started_utc": "2026-11-29T22:20:29+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "2ab3dcca67649c286dcdd9cb0b667ca00d68cc71",
+          "diff1_count": 7,
+          "examined": [
+            {
+              "git_blob_id": "344880f0a57812e095148fc90ba2db78c4800a41",
+              "path": "ZeroParadox/Order/SnapMotion.lean"
+            },
+            {
+              "git_blob_id": "8ecea858184005b80a17157ce34d7efc21c961fa",
+              "path": "ZeroParadox/Order/CoverGap.lean"
+            },
+            {
+              "git_blob_id": "b304dce770631cc7550bd583c0dc7d49156c17d8",
+              "path": "ZeroParadox/Valuation/FullCopy.lean"
+            },
+            {
+              "git_blob_id": "70359d4d029a074c4962703f5a3759940068d276",
+              "path": "ZeroParadox/Multihomed/SnapFrameChange.lean"
+            },
+            {
+              "git_blob_id": "7433c40ddfe07920d5253e5e478f9c95fdab7f91",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T02:21:09+00:00",
+          "line_sha256": "f87da0f4da42eca036b7e67b0c75b4f4a470552bb1404f8c70a67382b96a12d1",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "eccd539a55e480b70fd13bd14e45cbc4a706cbf1",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/eccd539a55e480b70fd13bd14e45cbc4a706cbf1.md"
+          },
+          "run_id": "rc-7aed9da1-snord-2026-11-29",
+          "skipped": [],
+          "started_utc": "2026-11-30T02:10:36+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "2ab3dcca67649c286dcdd9cb0b667ca00d68cc71",
+          "diff1_count": 8,
+          "examined": [
+            {
+              "git_blob_id": "bdf5e3eb01d62c51d30398fc62e2a0be2f455d55",
+              "path": "ZeroParadox/Category/RecursiveWellFoundedControl.lean"
+            },
+            {
+              "git_blob_id": "49742f6c189b644497614ea53b81d35e372ed745",
+              "path": "ZeroParadox/Category/RecursiveWellFoundedCat.lean"
+            },
+            {
+              "git_blob_id": "cf48a9e4ff90941e84792a8fd0db721767fe33a1",
+              "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean"
+            },
+            {
+              "git_blob_id": "21f8e3a6e5431940128f7d8820405a88f15b4ca1",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "c054bab1930365a1568463050f5d8703b325ee12",
+              "path": "ZeroParadox/Computability/ComputationCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T02:20:58+00:00",
+          "line_sha256": "3d9e44c415cb6c13df210b13c82bc2fe9b4b88a6c35efc8b6a0e72223949b3d3",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "f76e37200d2dc3b26dd10c173025475c443a8c6f",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/f76e37200d2dc3b26dd10c173025475c443a8c6f.md"
+          },
+          "run_id": "rc-8bb468b0-catord-2026-11-29",
+          "skipped": [],
+          "started_utc": "2026-11-30T02:10:36+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "2ab3dcca67649c286dcdd9cb0b667ca00d68cc71",
+          "diff1_count": 5,
+          "examined": [
+            {
+              "git_blob_id": "9835374fd23a7df12fbbcec574337f3afcfbafc3",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T02:17:35+00:00",
+          "line_sha256": "92365c2071d1decdcc64e32068c96ade4da65893e207196b9f87f2604ea22997",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "5c2cc69c51dd4187d81c03f48c5e7b16e02b617e",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/5c2cc69c51dd4187d81c03f48c5e7b16e02b617e.md"
+          },
+          "run_id": "rc-a842bbb7-bcb-2026-11-29",
+          "skipped": [],
+          "started_utc": "2026-11-30T02:10:36+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "76cbe77dff512b781096c956813cc4f6301701dc",
+          "diff1_count": 4,
+          "examined": [
+            {
+              "git_blob_id": "725ae56cbefd4ce2c3e474de6a62cd6d3c887a68",
+              "path": "ZeroParadox/Order/SnapMotion.lean"
+            },
+            {
+              "git_blob_id": "687d36f5358d3bb7104a0221ab484bada17131ff",
+              "path": "ZeroParadox/Valuation/FullCopy.lean"
+            },
+            {
+              "git_blob_id": "3c5ae88d270c95ce8ac71db63b1a415bc2d2b67b",
+              "path": "ZeroParadox/Multihomed/SnapFrameChange.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T02:57:17+00:00",
+          "line_sha256": "cedb4d4bdd3beeeadb1da333044f95e635b53dda4e015357701ed2cdac9a17cf",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "435a1425c62d65f733bf8854453637cab1993740",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/435a1425c62d65f733bf8854453637cab1993740.md"
+          },
+          "run_id": "rc-07bf28cb-snord2-2026-11-29",
+          "skipped": [],
+          "started_utc": "2026-11-30T02:47:45+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "76cbe77dff512b781096c956813cc4f6301701dc",
+          "diff1_count": 7,
+          "examined": [
+            {
+              "git_blob_id": "a7cf0d5445d78978d9c4e9a1f12e923b75bdb9c5",
+              "path": "ZeroParadox/Category/RecursiveWellFoundedControl.lean"
+            },
+            {
+              "git_blob_id": "25606255e827600cbbf86b53a935c8fe3f4cc918",
+              "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean"
+            },
+            {
+              "git_blob_id": "82cb15f73688cbef70e07e95f0b108a00a5a140b",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "89a5ef1e1a43820dae290832dde956ca4b4ac6a0",
+              "path": "ZeroParadox/Computability/ComputationCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T02:58:48+00:00",
+          "line_sha256": "ccaea222810fc21129ffd887654c684377d1c842257a0d62731fd0330aada204",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "51fed99641564e7e90cba0849fbc6364289aa1fc",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/51fed99641564e7e90cba0849fbc6364289aa1fc.md"
+          },
+          "run_id": "rc-9a00c784-catord2-2026-11-29",
+          "skipped": [],
+          "started_utc": "2026-11-30T02:47:45+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "76cbe77dff512b781096c956813cc4f6301701dc",
+          "diff1_count": 7,
+          "examined": [
+            {
+              "git_blob_id": "64188b8d672bd2037115dd3ae3703cf298ab1dc4",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T02:55:36+00:00",
+          "line_sha256": "4d53bd1af5c12277196bf3c688a35696b0ecaf280bc0cd82b1e859f999d3ca22",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "30b97107afbb3614067b558ad00ca316432885b5",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/30b97107afbb3614067b558ad00ca316432885b5.md"
+          },
+          "run_id": "rc-08e7d0f4-bcb2-2026-11-29",
+          "skipped": [],
+          "started_utc": "2026-11-30T02:47:45+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "b8dc790b555a75b516e3de3deef8195f574992c8",
+          "diff1_count": 7,
+          "examined": [
+            {
+              "git_blob_id": "d2e2737dde85c68a4ff521c0b70686f896d261fc",
+              "path": "ZeroParadox/Category/Category.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T13:59:16+00:00",
+          "line_sha256": "c1c64e6a74de6adc7045934c769bdf8f9547fc1e18f0eece9a8a8a574d26e9d4",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "8319fbe96b5fee2b8c3c47619fc9bfb344603e80",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/8319fbe96b5fee2b8c3c47619fc9bfb344603e80.md"
+          },
+          "run_id": "rc-99aaef96-cat5-2026-11-30",
+          "skipped": [],
+          "started_utc": "2026-11-30T13:53:52+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "b8dc790b555a75b516e3de3deef8195f574992c8",
+          "diff1_count": 8,
+          "examined": [
+            {
+              "git_blob_id": "25c89f15ed5012edd1441bebdecea1be7ce0f859",
+              "path": "ZeroParadox/Algebra/Wheel.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T14:02:23+00:00",
+          "line_sha256": "638a3ca098697f27b6bce94104a8fffa99956a28d57e7a35c45b5037f66545d5",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "6802dc1f6fb03a24887c43c60636b748f2dad16a",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/6802dc1f6fb03a24887c43c60636b748f2dad16a.md"
+          },
+          "run_id": "rc-1bd4ec45-whl5-2026-11-30",
+          "skipped": [],
+          "started_utc": "2026-11-30T13:53:52+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "b8dc790b555a75b516e3de3deef8195f574992c8",
+          "diff1_count": 4,
+          "examined": [
+            {
+              "git_blob_id": "3114075d17cf42b284e7b0df023312910e077663",
+              "path": "ZeroParadox/Order/Lattice.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T14:00:21+00:00",
+          "line_sha256": "d719caf5107672f131641fa998775ec2b41c6239327e656fadabbfd672bf1982",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "343a5e6b4d852478a3ea5e2c8cbac69878622255",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/343a5e6b4d852478a3ea5e2c8cbac69878622255.md"
+          },
+          "run_id": "rc-80333067-lat5-2026-11-30",
+          "skipped": [],
+          "started_utc": "2026-11-30T13:53:52+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "d7bf9dae4fd96d5e292c4baf4c9dd5ea01e87262",
+          "diff1_count": 7,
+          "examined": [
+            {
+              "git_blob_id": "fabcab83678825311666cb8ea43034e455b5893b",
+              "path": "ZeroParadox/Category/Category.lean"
+            }
+          ],
+          "finished_utc": "2026-11-30T14:41:55+00:00",
+          "line_sha256": "44c705c0140ef761d5ce12192e1a28ba486175ff1df7cf325f851b3a668ca0a7",
+          "reader_model": "claude-opus-5-5",
+          "reader_prompt": {
+            "git_blob_id": "edb84c158566dadfc408310a8d8a041118503de2",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/edb84c158566dadfc408310a8d8a041118503de2.md"
+          },
+          "run_id": "rc-01e51980-cat6-2026-11-30",
+          "skipped": [],
+          "started_utc": "2026-11-30T14:37:01+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "d3642ae3166d2d26139a6f98cfba3af65c79aae7",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "2cd7ac9f6d1c03ed0f1c660a2990a45459a0e7aa",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "d6bff7da5fc8959efb1f20ffe882e1ea8857bf76",
+              "path": "ZeroParadox/Die.lean"
+            },
+            {
+              "git_blob_id": "75df6e33e0f480fc52f8f8017685ec53499318f2",
+              "path": "ZeroParadox/Meta/AxiomLedger.lean"
+            }
+          ],
+          "finished_utc": "2026-12-01T03:40:12+00:00",
+          "line_sha256": "428362f530190d7cab559bca0c3fbb73b4f4303fe7ce1b43fa678ad873e25697",
+          "reader_model": "unrecorded",
+          "reader_prompt": {
+            "git_blob_id": "5fa52ff98522ae6f76c16315b2df57ede2e9eb66",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/5fa52ff98522ae6f76c16315b2df57ede2e9eb66.md"
+          },
+          "run_id": "rc-ea74099b-DieAxL-2026-11-30",
+          "skipped": [],
+          "started_utc": "2026-12-01T03:31:42+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "2cd7ac9f6d1c03ed0f1c660a2990a45459a0e7aa",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "d6bff7da5fc8959efb1f20ffe882e1ea8857bf76",
+              "path": "ZeroParadox/Die.lean"
+            },
+            {
+              "git_blob_id": "75df6e33e0f480fc52f8f8017685ec53499318f2",
+              "path": "ZeroParadox/Meta/AxiomLedger.lean"
+            }
+          ],
+          "finished_utc": "2026-12-01T03:40:12+00:00",
+          "line_sha256": "af284606905fefc30ee2e92833b89598a391e8cca99947cc9f11d9138cc3f3fc",
+          "reader_model": "unrecorded",
+          "reader_prompt": {
+            "git_blob_id": "3063e8ea67f3c98f8a4c5403817f62aea5386a22",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/3063e8ea67f3c98f8a4c5403817f62aea5386a22.md"
+          },
+          "run_id": "rc-41a83e8f-DieAxL-2026-11-30",
+          "skipped": [],
+          "started_utc": "2026-12-01T03:31:42+00:00"
         }
       ],
       "schema_version": "1"
@@ -478633,7 +481086,7 @@
         },
         {
           "claim_id": "MC-1-identity",
-          "date": null,
+          "date": "2026-11-30",
           "domain": [
             "category",
             "information",
@@ -478649,13 +481102,17 @@
             {
               "date": null,
               "status": "retired"
+            },
+            {
+              "date": "2026-11-30",
+              "status": "retired"
             }
           ],
           "id": "b8c3c9d6-9e2b-4836-b486-96729baa7484",
           "object": [
             "bottom"
           ],
-          "reason": "MC-1 cross-category identity retired as ill-typed (not a well-formed proposition); 2026-07-15 convention. Members provably distinct; shared diagonal shape survives apophatically.",
+          "reason": "MC-1 cross-category identity retired as ill-typed (not a well-formed proposition); 2026-07-15 convention. Members differ by property (`seam_unique_among_named`); shared diagonal shape survives apophatically.",
           "statement": "The four domain bottoms are numerically one object (MC-1, identity half — a modeling commitment, not type-statable).",
           "status": "retired",
           "to": null
@@ -478809,8 +481266,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5471,
-        "files": 264
+        "declarations": 5483,
+        "files": 266
       },
       "entries": [
         {
@@ -481250,6 +483707,44 @@
             ]
           },
           "reason": "The one-wayness as an algebraic fact, CONDITIONAL on a valuation-0 point existing: that layer has no scale-predecessor, so scale is not surjective there. Not a class-level property — unit_scale_is_bijective is the carrier where the hypothesis is unsatisfiable and scale is a bijection. Inbound (nu) face, sibling of c3_irreversible.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "035f8372-2e75-43c6-8b3d-08fd1c4c1bbe",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Q2ValueSet",
+            "short": "Q2ValueSet"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Q2ValueSet",
+            "short": "Q2ValueSet",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -488891,6 +491386,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0c2fe974-5d4d-460b-8354-36e5d33bfb41",
+          "new": {
+            "file": "ZeroParadox/Computability/ExecutionPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.machinePhase_exec_poles",
+            "short": "machinePhase_exec_poles"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ExecutionPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.machinePhase_exec_poles",
+            "short": "machinePhase_exec_poles",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land ExecutionPoles: the execution chart's two poles under a step function (stay iff halted or looping in place; depart iff stepping onward), at MachinePhase with the step function free, and the dial-zero waiting computation never halting (2026-11-30).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -499984,6 +502518,84 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1a44ed8a-7c38-4a24-8705-cde8859da465",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Cp2ValueSet",
+            "short": "Cp2ValueSet"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Cp2ValueSet",
+            "short": "Cp2ValueSet",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1a52fd82-d73b-4950-9983-816a4202440c",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2_norm_lift_no_covBy",
+            "short": "cp2_norm_lift_no_covBy"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2_norm_lift_no_covBy",
+            "short": "cp2_norm_lift_no_covBy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [
+              "snap"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1a5c4821-498d-4d5a-8040-6a5074a24cb9",
           "new": {
             "file": "ZeroParadox/Valuation/Interleave.lean",
@@ -506674,6 +509286,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "24012aba-5032-4e3c-bde0-de7a8ef98e00",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2_q2_separation",
+            "short": "cp2_q2_separation"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2_q2_separation",
+            "short": "cp2_q2_separation",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [
+              "snap"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "240a21a0-b95f-4a03-ba3d-0d3d6bbe1775",
           "new": {
             "file": "ZeroParadox/Category/IgnoranceSeam.lean",
@@ -508222,6 +510874,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "260b995a-e297-4482-89b2-1ce2ccc524c9",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2_norm_between",
+            "short": "cp2_norm_between"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2_norm_between",
+            "short": "cp2_norm_between",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -520376,6 +523065,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3549c2a4-0911-42d3-b73d-a9994c45be33",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2ValueSet_no_firstStep",
+            "short": "cp2ValueSet_no_firstStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2ValueSet_no_firstStep",
+            "short": "cp2ValueSet_no_firstStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [
+              "snap"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "35542c10-23a5-441e-9390-4e99faf34244",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -521183,40 +523912,6 @@
             ]
           },
           "reason": "Carried ordinaries: contLevel = charLevel on paCharHom, ball/dual-ball drift, w^-1 hypothesis dropped, dTwist isometry, involutive swap on Z_2, no tree on a finite carrier (2026-11-21).",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
-          "id": "36b01c36-db87-4ad3-ac2d-338552570def",
-          "new": {
-            "file": "ZeroParadox/Ordinal/OrdinalChoiceEssential.lean",
-            "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.order_footprint_is_uninformative",
-            "short": "order_footprint_is_uninformative"
-          },
-          "old": {
-            "file": null,
-            "kind": null,
-            "line": null,
-            "prefix": null,
-            "qualified": null,
-            "short": null
-          },
-          "ontology": {
-            "domain": [
-              "ordinal"
-            ],
-            "object": [],
-            "role": []
-          },
-          "reason": "OrdinalChoiceEssential: the framework's first ESSENTIAL choice case - comparability of arbitrary well-orders yields excluded middle (Kraus-Nordvall Forsberg-Xu taboo, cited); plus the demonstration that Ordinal order footprints are uninformative",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -528753,6 +531448,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "40ab4316-c68a-4c94-a1dc-6eafdae998fc",
+          "new": {
+            "file": "ZeroParadox/Computability/ExecutionPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.stays_iff_extremal",
+            "short": "stays_iff_extremal"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ExecutionPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.stays_iff_extremal",
+            "short": "stays_iff_extremal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land ExecutionPoles: the execution chart's two poles under a step function (stay iff halted or looping in place; depart iff stepping onward), at MachinePhase with the step function free, and the dial-zero waiting computation never halting (2026-11-30).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "40b083b8-d23b-4565-8411-17d4dbd4b554",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -533975,6 +536709,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "46eb7291-d12e-4e2b-b913-19b8d1ededb6",
+          "new": {
+            "file": "ZeroParadox/Computability/ExecutionPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.departs_iff_steps_onward",
+            "short": "departs_iff_steps_onward"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ExecutionPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.departs_iff_steps_onward",
+            "short": "departs_iff_steps_onward",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land ExecutionPoles: the execution chart's two poles under a step function (stay iff halted or looping in place; depart iff stepping onward), at MachinePhase with the step function free, and the dial-zero waiting computation never halting (2026-11-30).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -546757,6 +549530,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "57a7ef9b-3c2c-43d1-abe7-c8b89b5717d4",
+          "new": {
+            "file": "ZeroParadox/Computability/ExecutionPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.toComp_det_never_halts_ae_zero",
+            "short": "toComp_det_never_halts_ae_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ExecutionPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.toComp_det_never_halts_ae_zero",
+            "short": "toComp_det_never_halts_ae_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land ExecutionPoles: the execution chart's two poles under a step function (stay iff halted or looping in place; depart iff stepping onward), at MachinePhase with the step function free, and the dial-zero waiting computation never halting (2026-11-30).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "57ad5083-2402-456a-a430-0369bfc90946",
           "new": {
             "file": "ZeroParadox/Order/UpAndOver.lean",
@@ -557774,6 +560587,46 @@
             ]
           },
           "reason": "Round 22: emit the printer's own type-walk (two rfl theorems differing only in binder type) and the load-bearing addition premise that was asserted in one file and consumed in another.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "65b5954a-0f5e-4ae7-a765-0847ff0d934d",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2ValueSet_half_covBy_one",
+            "short": "q2ValueSet_half_covBy_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2ValueSet_half_covBy_one",
+            "short": "q2ValueSet_half_covBy_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [
+              "snap"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -588580,6 +591433,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8ec95d96-911a-4fa5-bce0-b7d75ceff4ca",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2ValueSet_dense",
+            "short": "cp2ValueSet_dense"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cp2ValueSet_dense",
+            "short": "cp2ValueSet_dense",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8ed9d870-2388-4ae1-a756-8e933fa606f9",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -590053,6 +592944,46 @@
             ]
           },
           "reason": "lane K1: ZP-K § VIII (infinitely many fixed points, padding, self-printing universal code, occurrence controls)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "908ea473-25da-4130-8391-de4a70a1abb2",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.totallyDisconnected_not_imp_firstStep",
+            "short": "totallyDisconnected_not_imp_firstStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.totallyDisconnected_not_imp_firstStep",
+            "short": "totallyDisconnected_not_imp_firstStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [
+              "snap"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -677035,40 +679966,6 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
-          "id": "fad8768d-cb05-41ed-a00a-1e0e77a62cea",
-          "new": {
-            "file": "ZeroParadox/Category/ExcludedMiddleBridge.lean",
-            "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.fin3Biheyting",
-            "short": "fin3Biheyting"
-          },
-          "old": {
-            "file": null,
-            "kind": null,
-            "line": null,
-            "prefix": null,
-            "qualified": null,
-            "short": null
-          },
-          "ontology": {
-            "domain": [
-              "category"
-            ],
-            "object": [],
-            "role": []
-          },
-          "reason": "ExcludedMiddleBridge: choice fragment -> EM -> Prop nucleus trivial, plus the Fin 3 non-Boolean fence",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
           "disposition": "renamed",
           "id": "fada06f7-d04d-4ee8-8c0c-8642f96e52ac",
           "new": {
@@ -678940,6 +681837,44 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fce60562-3cb5-423d-af6d-14ff9ad84561",
+          "new": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2ValueSet_not_dense",
+            "short": "q2ValueSet_not_dense"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/DenseValueSet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2ValueSet_not_dense",
+            "short": "q2ValueSet_not_dense",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
