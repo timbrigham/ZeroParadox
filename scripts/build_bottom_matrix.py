@@ -272,8 +272,11 @@ READOUT = """\
   (↑, depart FROM ⊥ irreversibly) - now merged into one directional column. ⊥'s dynamics is single-
   directional, set by its μ/ν polarity: **source (μ/initial) → ↑ outbound; sink (ν/limit/attractor) → ↓
   inbound; seam (μ=ν zero object) → ↕ both.** The apparent "both" of p-adic and Markov was a MIS-FILING:
-  `c3_irreversible` (no continuous path TO 0 - the *arrival* is a jump) and `fullMix_not_injective` (one
-  chain, `fullMix`, is lossy toward its stationary state) are inbound-irreversibility, not departures - re-sorted to ↓. So ↕
+  `c3_irreversible` (no continuous path TO 0) is DIRECTION-FREE - the two-distinct-endpoints `example` after
+  it in `ZeroParadox/Valuation/Padic.lean` rules out a path between any two distinct points, so none leaves 0
+  either - and sets neither direction; p-adic's ↓ comes from `contraction_orbit_tendsto_zero`. And
+  `fullMix_not_injective` (one chain, `fullMix`, is lossy toward its stationary state) is
+  inbound-irreversibility, not a departure. Both rows re-sorted to ↓. So ↕
   is a SEAM diagnostic; the only genuine ↕ is Hilbert (ε₀ shows ↕ because its row IS the snap-arc 0→ε₀).
 
 **SELF has two sub-senses (#5-Hilbert probe 2026-06-30).** self-APPLICATION (Kleene-quine: a code acts on
