@@ -56,6 +56,8 @@ Execution chart, where halting (`f s = none`) is one way of staying:
 - Under any step function: `stays_iff_extremal`, `departs_iff_steps_onward`
   (`ZeroParadox/Computability/ExecutionPoles.lean` § I).
 - At `MachinePhase`, the step function a free argument: `machinePhase_exec_poles` (§ II).
+- At `Ordinal` under one `log ω` step: `logStep_stays_iff`, the staying configurations are 0 of
+  `Ordinal` and the epsilon numbers, looping in place (`ZeroParadox/Computability/LogStepPoles.lean`).
 
 Halting chart, the tape's waiting computation `toComp (det w)`:
 

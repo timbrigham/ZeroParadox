@@ -481494,8 +481494,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5601,
-        "files": 270
+        "declarations": 5666,
+        "files": 273
       },
       "entries": [
         {
@@ -482533,6 +482533,44 @@
             ]
           },
           "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "014fa066-821b-4d22-9f5f-43644e84bf80",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_code_computable",
+            "short": "v2_code_computable"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_code_computable",
+            "short": "v2_code_computable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -488467,6 +488505,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "0882a7fa-03a5-401c-bdb7-6e87d8f30546",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_ae_ne_of_coord_null",
+            "short": "not_ae_ne_of_coord_null"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_ae_ne_of_coord_null",
+            "short": "not_ae_ne_of_coord_null",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "0885fa70-e0c1-4bb0-abb7-d13c7f0244ef",
           "new": {
@@ -488530,6 +488605,44 @@
             ]
           },
           "reason": "common meadow Q_a + wheel_three_distinct in WheelFrac.lean (2026-11-14)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "088c1f04-9e16-4e46-9e64-94a9ef558881",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.codeAvoiding_reverse_holds",
+            "short": "codeAvoiding_reverse_holds"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.codeAvoiding_reverse_holds",
+            "short": "codeAvoiding_reverse_holds",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -495220,6 +495333,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0ffb589b-b9fc-4d16-ae0f-83b954ec3da3",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.firstStep_law_ref_free_iff_forall_measurePreserving",
+            "short": "firstStep_law_ref_free_iff_forall_measurePreserving"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.firstStep_law_ref_free_iff_forall_measurePreserving",
+            "short": "firstStep_law_ref_free_iff_forall_measurePreserving",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0ffd3776-2441-4f49-9548-90a8c42f9c65",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -495765,6 +495915,44 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1093f9fb-586c-4273-b744-8011850dfa00",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.encENat",
+            "short": "encENat"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.encENat",
+            "short": "encENat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -497590,6 +497778,46 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "12dfa57c-9fcb-426a-a951-232bfd02a089",
+          "new": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep'_stays_iff",
+            "short": "logStep'_stays_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep'_stays_iff",
+            "short": "logStep'_stays_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -500181,6 +500409,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "161602cf-0334-4051-83e3-484db5dc0657",
+          "new": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep_reaches_iff",
+            "short": "logStep_reaches_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep_reaches_iff",
+            "short": "logStep_reaches_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "16182e6d-28bc-44b4-bed7-018bf8633a9b",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
@@ -501066,6 +501334,46 @@
               "probe": "lean #print axioms"
             },
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "173f1c28-4d0d-44f7-94e6-404ce3dd01f3",
+          "new": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep_departs_iff",
+            "short": "logStep_departs_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep_departs_iff",
+            "short": "logStep_departs_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -502085,6 +502393,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "18a56577-9c64-4532-aba3-56ba46ab1b4f",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2Step",
+            "short": "v2Step"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2Step",
+            "short": "v2Step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "18c2c1ec-5868-4958-abe6-bddcd14579b2",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -502558,6 +502904,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1960202c-5f32-44c3-ab2e-ee98ae8ad3c0",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.decENat",
+            "short": "decENat"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.decENat",
+            "short": "decENat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -504339,6 +504723,44 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1b980660-512b-4bad-8376-6e3cd142500c",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_cx_top_code_finite",
+            "short": "floor_cx_top_code_finite"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_cx_top_code_finite",
+            "short": "floor_cx_top_code_finite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -507232,6 +507654,43 @@
             "role": []
           },
           "reason": "ninf-retraction-1030: the round trip through ofOption: a left inverse is a right inverse (Escardó's density lemma), hence LPO; LPO data gives NInf ≃ Option ℕ; ofOption onto iff LPO; the round trip as a motion on Option ℕ ⊕ NInf (Die § XXIII); Tim ruling 2026-10-30",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1fcbd8a3-3f10-4a3a-a67e-d509bcd9a2a8",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ae_ne_every_ref_iff",
+            "short": "ae_ne_every_ref_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ae_ne_every_ref_iff",
+            "short": "ae_ne_every_ref_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -518663,6 +519122,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2e414d63-5bf2-4d1c-a093-4e3608779e29",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_cx_code_le",
+            "short": "plainK_cx_code_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_cx_code_le",
+            "short": "plainK_cx_code_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2e447cc5-3881-466b-a52a-03d1a0b2efb3",
           "new": {
             "file": "ZeroParadox/Valuation/PadicWavelet.lean",
@@ -519530,6 +520027,45 @@
             ]
           },
           "reason": "Name the absorption lemma in APG.lean (Tim, 2026-11-09: \"Name it\")",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2f72899d-b768-4e1d-833d-a017c93b1cd9",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_iterate_log_eq",
+            "short": "exists_iterate_log_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_iterate_log_eq",
+            "short": "exists_iterate_log_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -521721,6 +522257,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "32172a34-4686-4d7b-97ba-7b74d196017a",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logIci_bot",
+            "short": "logIci_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logIci_bot",
+            "short": "logIci_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "32399d9d-a026-428a-adbd-25e8a4719d3e",
           "new": {
             "file": "ZeroParadox/Order/SnapMotion.lean",
@@ -522446,6 +523021,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "32df12d7-0ff7-47a9-aa67-4510e027f96e",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.backward_chain",
+            "short": "backward_chain"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.backward_chain",
+            "short": "backward_chain",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -523231,6 +523843,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "33f7d7f7-d4a3-454b-995d-9f97b687270c",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.decENat_encENat",
+            "short": "decENat_encENat"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.decENat_encENat",
+            "short": "decENat_encENat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "33fda06e-434c-4ce7-b59f-df4fcf0b1b47",
           "new": {
             "file": "ZeroParadox/Information/StartBit.lean",
@@ -523438,6 +524088,46 @@
             "role": []
           },
           "reason": "PricedInterface: the constructive/classical boundary with its cost measured - carrier choice-free, crossing carries Classical.choice at every declaration. The carrier has the shape of Casteran's ON_plus with a one-point right summand and is not an instance of it (its order is not well-founded); the map has two of ON_correct's three fields (into, onto) and not the comparator field. Cited; the measurement is the delta.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "347aafaa-2588-4ebb-856d-aa9df77d08ff",
+          "new": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep_stays_iff",
+            "short": "logStep_stays_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep_stays_iff",
+            "short": "logStep_stays_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -525042,6 +525732,43 @@
             ]
           },
           "reason": "QHOST-SELFMEM-1 build-both (2026-10-20): the singleton-reading strengthening of QuineHost and its measurements",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "36d383a9-5da8-44c9-9d70-e36051d3386e",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_kraft_of_heavy",
+            "short": "not_kraft_of_heavy"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_kraft_of_heavy",
+            "short": "not_kraft_of_heavy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -527217,6 +527944,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "39b3b5c4-8b14-4327-a090-ddea3caec127",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.encENat_injective",
+            "short": "encENat_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.encENat_injective",
+            "short": "encENat_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "39d5e219-387b-47b7-a2e6-613affb2316a",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -529310,6 +530075,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3c1fa20a-c476-4bbe-95fe-917892ea4fc0",
+          "new": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep",
+            "short": "logStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep",
+            "short": "logStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3c2583cc-eae0-4c03-a24e-f7eeca9008d1",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -531126,6 +531929,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3ea448bb-82e1-47cc-9779-29a5207180d5",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.kraft_bound_iff",
+            "short": "kraft_bound_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.kraft_bound_iff",
+            "short": "kraft_bound_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3eaa05b0-ed14-42c3-80ae-597c94552b4c",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -532045,6 +532885,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3fcb5b71-07f1-4b46-875b-d89fec1ee33e",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_cx_code_given_object_le",
+            "short": "condK_cx_code_given_object_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_cx_code_given_object_le",
+            "short": "condK_cx_code_given_object_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -537667,6 +538545,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "46991e6b-60b9-46bd-a5d0-eaaca2042181",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_pow_gap",
+            "short": "exists_pow_gap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_pow_gap",
+            "short": "exists_pow_gap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "469af0be-ce7c-4075-81bd-7bde481e81e0",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -542047,6 +542962,45 @@
             ]
           },
           "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c4348cc-a9c7-4cd8-809a-bec37addc0e2",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fixed_iff",
+            "short": "log_fixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fixed_iff",
+            "short": "log_fixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553801,6 +554755,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5ab9ed33-ae9a-4ff1-ab40-757cc2c24e05",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_diag_computable",
+            "short": "v2nat_diag_computable"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2nat_diag_computable",
+            "short": "v2nat_diag_computable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5ac35f0d-2af4-4b9c-9972-0412f063c48a",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -557275,6 +558267,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5efae924-5972-4abf-a0cd-6fd95eb070d4",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_kolmogorov_one_way",
+            "short": "v2_kolmogorov_one_way"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_kolmogorov_one_way",
+            "short": "v2_kolmogorov_one_way",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5efc6ded-efc3-4962-9916-bfcf3cff315a",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -558476,6 +559506,43 @@
             ]
           },
           "reason": "New experimental files ZeroParadox/Information/BrudnoBridge.lean (trials and MLRandom bridged to Milovanov's kolmogorov-complexity-lean, citing his Brudno and Levin-Schnorr theorems) and ZeroParadox/Information/SnapEpsilonZero.lean (snap_of_firstStep_MLRandom instantiated on WithBot Ordinal and on EpsilonOrZero, with an order isomorphism between them).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "60c929c8-da50-429e-a27d-a7a7a0ff2193",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_prestep_above",
+            "short": "exists_prestep_above"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_prestep_above",
+            "short": "exists_prestep_above",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -561022,6 +562089,44 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "63f7b4ca-0ce2-4ce5-b06d-62020c88e605",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2Step_primrec",
+            "short": "v2Step_primrec"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2Step_primrec",
+            "short": "v2Step_primrec",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -572124,6 +573229,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7263f37d-b1b2-453d-bdbe-da5282f10c32",
+          "new": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep'",
+            "short": "logStep'"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logStep'",
+            "short": "logStep'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "726bc71b-3701-4943-92b6-78024287ce15",
           "new": {
             "file": "ZeroParadox/Information/MaxEntropy.lean",
@@ -574119,6 +575262,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "74a0145e-31ea-464f-a0f3-d65b190f878b",
+          "new": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phase_snap_of_fires",
+            "short": "phase_snap_of_fires"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phase_snap_of_fires",
+            "short": "phase_snap_of_fires",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "SNAPML-EXISTS-PHI-1 (ruling D-1201-14): SnapEpsilonZero.lean restores the stage-0 conjunct in phase_snap_of_MLRandom and epsilonOrZero_snap_of_MLRandom and adds the hypothesis-free fixed-map companions phase_snap_of_fires and epsilonOrZero_snap_of_fires, their maps phaseSnapMap and epsilonOrZeroSnapMap, and firedRun_indep.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -581547,6 +582727,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "7e103ec2-f88e-4f70-83f1-01b5689d40d1",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.codeAvoidingMap",
+            "short": "codeAvoidingMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.codeAvoidingMap",
+            "short": "codeAvoidingMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "7e10718c-df2d-49a6-b19a-6ce0dca4e1f4",
           "new": {
@@ -583323,6 +584541,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "80248176-473d-4c1f-bdf7-124eade0e2bc",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logIci_reaches_bot",
+            "short": "logIci_reaches_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logIci_reaches_bot",
+            "short": "logIci_reaches_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "803d4f38-be92-4ef4-989c-e00ff27273d1",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -583461,6 +584718,43 @@
             ]
           },
           "reason": "Dial § XII every-window subsection: n-time reversal under detailed balance for any observer, and coarse_graining_trade.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "805a46f3-946d-42bd-bb4b-43f7a40c4dde",
+          "new": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilonOrZeroSnapMap",
+            "short": "epsilonOrZeroSnapMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilonOrZeroSnapMap",
+            "short": "epsilonOrZeroSnapMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "SNAPML-EXISTS-PHI-1 (ruling D-1201-14): SnapEpsilonZero.lean restores the stage-0 conjunct in phase_snap_of_MLRandom and epsilonOrZero_snap_of_MLRandom and adds the hypothesis-free fixed-map companions phase_snap_of_fires and epsilonOrZero_snap_of_fires, their maps phaseSnapMap and epsilonOrZeroSnapMap, and firedRun_indep.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -584846,6 +586140,44 @@
             ]
           },
           "reason": "Land PoleWithinEnsemble and TowerTape: ⊥ of ℕ → Bool null yet in the support of trials p hp (iff p < 1) and in the closure of random firing tapes; local floors as subtape poles; a local tower as one tape; limit and value forms (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "82020992-8e72-4537-bf41-3090c1d1d1f2",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_condK_object_given_cx_code_le",
+            "short": "not_condK_object_given_cx_code_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_condK_object_given_cx_code_le",
+            "short": "not_condK_object_given_cx_code_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -590679,6 +592011,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "89924b2f-833a-464e-9d7f-e04d5a4a0818",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ae_ne_every_ref_iff_entropy_pos",
+            "short": "ae_ne_every_ref_iff_entropy_pos"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ae_ne_every_ref_iff_entropy_pos",
+            "short": "ae_ne_every_ref_iff_entropy_pos",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "89929a18-78bd-4632-82ba-44774e583fdb",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -592260,6 +593629,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8bd60b09-fb15-4613-9cca-707269ee826b",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.snap_ae_and_ref_free",
+            "short": "snap_ae_and_ref_free"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.snap_ae_and_ref_free",
+            "short": "snap_ae_and_ref_free",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -599863,6 +601269,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "95908fe2-058c-4022-930f-5659f2e69b50",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_xorOffset_true_iff",
+            "short": "exists_xorOffset_true_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_xorOffset_true_iff",
+            "short": "exists_xorOffset_true_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "95940c02-38e5-40ce-bb7a-45a8f4befe56",
           "new": {
             "file": "ZeroParadox/Category/IgnoranceSeam.lean",
@@ -602236,6 +603679,43 @@
             ]
           },
           "reason": "Section V of GroundZero: the well-founded coalgebra predicate applied to step functions = halting",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9863865d-9566-494b-8c25-6ecafbd0278b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fibre_infinite",
+            "short": "log_fibre_infinite"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fibre_infinite",
+            "short": "log_fibre_infinite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -605026,6 +606506,81 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9b52de98-66e4-469c-9dd8-34cc0fdfcf84",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_code_not_le_plainKNat",
+            "short": "exists_code_not_le_plainKNat"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_code_not_le_plainKNat",
+            "short": "exists_code_not_le_plainKNat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9b554029-29e3-4fe1-b4d0-addae314245a",
+          "new": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseSnapMap",
+            "short": "phaseSnapMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseSnapMap",
+            "short": "phaseSnapMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "SNAPML-EXISTS-PHI-1 (ruling D-1201-14): SnapEpsilonZero.lean restores the stage-0 conjunct in phase_snap_of_MLRandom and epsilonOrZero_snap_of_MLRandom and adds the hypothesis-free fixed-map companions phase_snap_of_fires and epsilonOrZero_snap_of_fires, their maps phaseSnapMap and epsilonOrZeroSnapMap, and firedRun_indep.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9b5e8d62-2dfc-493f-a9e6-54673890fa68",
           "new": {
             "file": "ZeroParadox/Settheory/GraphBisim.lean",
@@ -607313,6 +608868,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9e51688d-e658-45a4-8923-41fded44292e",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.basin_iff",
+            "short": "basin_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.basin_iff",
+            "short": "basin_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9e63f2a6-11e1-4e41-98f8-a98b6609c9ea",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -608079,6 +609673,44 @@
             ]
           },
           "reason": "The stuttering witness family: no self-loop anywhere, never halts, every step a stutter, and the capstone showing a state can be in the trichotomy's third case forever while its observable never changes. Corrects the file's own claim that the modality is encoded solely as the function-vs-relation choice.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9f214c63-b15b-4fdb-ac85-ce5534dfcc2e",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_fibre_zero_infinite",
+            "short": "v2_fibre_zero_infinite"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_fibre_zero_infinite",
+            "short": "v2_fibre_zero_infinite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611460,6 +613092,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a3c1cac8-1198-4b44-b1df-66c7dbed130e",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fibre_zero",
+            "short": "log_fibre_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fibre_zero",
+            "short": "log_fibre_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -617593,6 +619262,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ab8877e4-1e59-48f7-96ff-91d068be7ffc",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.firstStep_law_ref_free_iff",
+            "short": "firstStep_law_ref_free_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.firstStep_law_ref_free_iff",
+            "short": "firstStep_law_ref_free_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627567,6 +629273,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b680ddcc-cfef-42d2-9a75-2ddcfa674527",
+          "new": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilonOrZero_snap_of_fires",
+            "short": "epsilonOrZero_snap_of_fires"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilonOrZero_snap_of_fires",
+            "short": "epsilonOrZero_snap_of_fires",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "SNAPML-EXISTS-PHI-1 (ruling D-1201-14): SnapEpsilonZero.lean restores the stage-0 conjunct in phase_snap_of_MLRandom and epsilonOrZero_snap_of_MLRandom and adds the hypothesis-free fixed-map companions phase_snap_of_fires and epsilonOrZero_snap_of_fires, their maps phaseSnapMap and epsilonOrZeroSnapMap, and firedRun_indep.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b6af115b-d39d-44f8-9af0-b42b99a06a88",
           "new": {
             "file": "ZeroParadox/Multihomed/SnapFrameChange.lean",
@@ -628338,6 +630081,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b77ba7cf-5daa-409b-ae66-fb8e91ae3e76",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_plainKNat_le_cx_code",
+            "short": "not_plainKNat_le_cx_code"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_plainKNat_le_cx_code",
+            "short": "not_plainKNat_le_cx_code",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -629670,6 +631451,43 @@
             ]
           },
           "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b92f17be-bc9d-4abf-a1d9-76a4bc60e733",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.kraft_bound_iff_maxEnt",
+            "short": "kraft_bound_iff_maxEnt"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.kraft_bound_iff_maxEnt",
+            "short": "kraft_bound_iff_maxEnt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -634697,6 +636515,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bfa1ae5c-ed6d-4e73-8f0b-9c3e0b96c91d",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plainKNat_two_pow_within_const",
+            "short": "plainKNat_two_pow_within_const"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plainKNat_two_pow_within_const",
+            "short": "plainKNat_two_pow_within_const",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bfa77586-ff2d-4f93-8313-5ace26beb1cb",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -636680,6 +638536,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "c252e775-c7ba-493f-b66a-6b4d562bad8b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.logIci",
+            "short": "logIci"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.logIci",
+            "short": "logIci",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "c25c85a1-ace1-4f17-868e-cb71094248b3",
           "new": {
@@ -636969,6 +638862,43 @@
             ]
           },
           "reason": "Dipole (pointwise north-south dynamics on the UP leg) in LimitMotion § VI: lmSinkOf, lmDipole, the OnePoint Q2 doubling/halving instance, OVER-level and reverse-partner facts, R and identity controls (Tim ruling 33, 2026-11-22)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c2a3b8f1-57f1-4a20-8149-38d8a71d4785",
+          "new": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.reaches_some_iff",
+            "short": "reaches_some_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/LogStepPoles.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.reaches_some_iff",
+            "short": "reaches_some_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637454,6 +639384,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c3480011-60f1-44b6-9312-ace940805e37",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.finite_setOf_condK_le_cond",
+            "short": "finite_setOf_condK_le_cond"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.finite_setOf_condK_le_cond",
+            "short": "finite_setOf_condK_le_cond",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -638193,6 +640161,44 @@
             ]
           },
           "reason": "Dial § XIV (Tim 2026-11-28): zooming out on the 2-adic tower ZMod (2^(n+1)) -> ZMod (2^n) is a coarse-graining observer; lumping, reversibility and the arrow erased only at the last zoom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c45ac08c-3f9b-4bbd-9391-aa9b69d94bfd",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_two_pow",
+            "short": "v2_two_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2_two_pow",
+            "short": "v2_two_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -639973,6 +641979,43 @@
             ]
           },
           "reason": "Ruling 281 (batch Q6 D, 2026-11-15, plus Tim's same-day class addition): one tape-to-program decoder (gapDecode, the gap after the start bit read as a code number, ONE CHOICE among many) and the predicate ReachesEveryCode it witnesses; any member reaches the self-printing universal codes with positive probability; controls: constant decoder and gapDecode at p = 1 are non-members (GapDecoder.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c6753ddd-442b-4132-be03-556a3b9b8cb6",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.le_iterate_log_of_log_fixed",
+            "short": "le_iterate_log_of_log_fixed"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.le_iterate_log_of_log_fixed",
+            "short": "le_iterate_log_of_log_fixed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -642469,6 +644512,44 @@
             ]
           },
           "reason": "Sibling faces of the diagonal fixed point, built 2026-07-16: Tarski (truth/wall), Curry (explosion/wall), Rice (computability undecidability, cites Mathlib), Löb (provability, from-scratch ProvabilityLogic typeclass + Gödel 2). Each wired to the bottom element via the family's μ/ν structure.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c9dc3d10-805b-40f6-a9d5-47bb4e26d5ca",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.v2Step_iterate_snd",
+            "short": "v2Step_iterate_snd"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.v2Step_iterate_snd",
+            "short": "v2Step_iterate_snd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -646701,6 +648782,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ce5cb063-abfd-4c57-888b-48e7c6acd5c7",
+          "new": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.firedRun_indep",
+            "short": "firedRun_indep"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.firedRun_indep",
+            "short": "firedRun_indep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "SNAPML-EXISTS-PHI-1 (ruling D-1201-14): SnapEpsilonZero.lean restores the stage-0 conjunct in phase_snap_of_MLRandom and epsilonOrZero_snap_of_MLRandom and adds the hypothesis-free fixed-map companions phase_snap_of_fires and epsilonOrZero_snap_of_fires, their maps phaseSnapMap and epsilonOrZeroSnapMap, and firedRun_indep.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -652472,6 +654590,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d4d89fff-5d60-4acb-85d4-0705aa8edbd8",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.maxEnt_iff_half",
+            "short": "maxEnt_iff_half"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.maxEnt_iff_half",
+            "short": "maxEnt_iff_half",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d4e62dab-357c-4ec4-95f7-3602af346ef3",
           "new": {
             "file": "ZeroParadox/Ordinal/Incompleteness.lean",
@@ -653761,6 +655916,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d65c9342-6644-433d-b695-7e0d07dc1b7c",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_opow_mul_natSucc",
+            "short": "log_opow_mul_natSucc"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_opow_mul_natSucc",
+            "short": "log_opow_mul_natSucc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -655323,6 +657515,44 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d864d47a-7526-4157-9f8c-4396468bf31b",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.encENat_top",
+            "short": "encENat_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.encENat_top",
+            "short": "encENat_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -659423,6 +661653,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dd1ece5d-f392-4171-885a-66dba4811076",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_fibre_subsingleton",
+            "short": "opow_fibre_subsingleton"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_fibre_subsingleton",
+            "short": "opow_fibre_subsingleton",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dd27b5ff-5e09-4609-b7dd-86dc14c9c4db",
           "new": {
             "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
@@ -662695,6 +664962,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e1053241-59e7-4c8a-8ee4-0a7a9f4176a6",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.firstStep_law_ref_free_iff_maxEnt",
+            "short": "firstStep_law_ref_free_iff_maxEnt"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.firstStep_law_ref_free_iff_maxEnt",
+            "short": "firstStep_law_ref_free_iff_maxEnt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "FairCoinLadder.lean (ruling D-1201-13, 2026-12-01): for trials p hp, firing against every reference tape iff 0 < p < 1; the first-step law the same against every reference tape iff p = 1/2; the coding bound on compressible tapes over all prefix-free decoders iff p = 1/2; the snap needs only 0 < p <= 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -671546,6 +673850,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "eaa0671d-b8c5-4329-997c-b9b8f009edc3",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.iterate_log_stays",
+            "short": "iterate_log_stays"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.iterate_log_stays",
+            "short": "iterate_log_stays",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "eaac2973-3f93-4e74-87d1-b4d148ed4aec",
           "new": {
@@ -676775,6 +679118,45 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f1680693-17ea-4f8d-95c1-47d2e132bc1f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cell_unique_fixed",
+            "short": "cell_unique_fixed"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cell_unique_fixed",
+            "short": "cell_unique_fixed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -687609,6 +689991,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "fe39c1ac-6fe1-4ae3-a3e4-028aaa16ec8c",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fibre_eq_Ico",
+            "short": "log_fibre_eq_Ico"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_fibre_eq_Ico",
+            "short": "log_fibre_eq_Ico",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "fe3ca950-385a-4c45-a597-b0d845f9a6a6",
           "new": {
@@ -688227,6 +690646,44 @@
             ]
           },
           "reason": "AxiomLedger: axiom-profile ledger gate over KleeneChoiceFree (sqrt projections, 14 same-statement bridges, ledger data)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fee47cc7-b8ce-449f-a581-19c383774952",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.natV2InfinitudeFloor",
+            "short": "natV2InfinitudeFloor"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.natV2InfinitudeFloor",
+            "short": "natV2InfinitudeFloor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
           "verify": {
             "axioms": null,
             "sorry_free": null

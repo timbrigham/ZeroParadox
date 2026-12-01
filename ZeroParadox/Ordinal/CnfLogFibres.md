@@ -66,6 +66,45 @@ injective.
   § I-b); the iterates stay in that carrier, and ε₀, its floor, is a genuine fixed point of `log ω`,
   not the only one (`log_omega0_eq_self_of_opow_eq`; `log ω ε₁ = ε₁` is the `example` after it).
 
+## § V: one step of `log ω`
+
+§ IV counts how many steps a descent takes; § V looks at a single step and at where descents stop.
+
+- Lateral, the fibre (preimage) of one step: `log_fibre_eq_Ico` (over `β ≠ 0`) and `log_fibre_zero`
+  (over 0, where 0 of `Ordinal` sits with every positive natural number, by Mathlib's convention
+  `Ordinal.log_zero_right`). `log_fibre_infinite`: every fibre is infinite, so `log ω` is
+  infinite-to-one. `opow_fibre_subsingleton`: the up-step `ω^·` is one-to-one. The anonymous
+  `example` after it: `log ω` is a left inverse of `ω^·` and not injective. CONTROL: `Order.succ`
+  is finite-to-one (the `example` after that).
+- `log ω` is a function, so each ordinal has exactly one successor. Many pre-steps is
+  non-injectivity, not non-determinism (`ZeroParadox/Computability/ExecutionPoles.lean` § I is
+  stated for a step function).
+- Depth, along one orbit backwards: `exists_prestep_above` and `backward_chain` (a strictly
+  increasing chain of pre-steps from any `β`). Strictly increasing, so well-foundedness does not
+  block it. That the backward chains form an infinitely-branching tree follows from combining this
+  with `log_fibre_infinite`; it is argued here, not stated in Lean.
+- Fixed points: `log_fixed_iff` adds the case 0 of `Ordinal` to `log_omega0_eq_self_iff_opow_eq`
+  (§ IV); the `example` after it restates it with Mathlib's `Function.IsFixedPt`, and the next
+  one obtains `log_omega0_eq_self_of_opow_eq` from Mathlib's `Function.IsFixedPt.to_leftInverse`.
+- Basins of attraction: for a fixed point `e` of `log ω`, `basin_iff` (both directions, for `α ≥ e`),
+  built from `exists_iterate_log_eq` (finite landing), `iterate_log_stays` (absorbing) and
+  `le_iterate_log_of_log_fixed` (the fixed-point-of-`log ω` form of `le_iterate_log_of_opow_eq`).
+  `cell_unique_fixed`: `e` is the only fixed point in its cell. `logIci`, `logIci_bot`,
+  `logIci_reaches_bot`: the same on the carrier `Set.Ici e`, whose ⊥ is `e`.
+- `Statement:` INVARIANT over two charts, both anonymous `example`s: at the floor 0, ⊥ of `Ordinal`, every `α < ε₀` lands on 0
+  (fixed by `log ω` by convention, not by `ω^·`); at the floor ε₀, ⊥ of `Set.Ici ε₀`, every
+  `ε₀ ≤ α < ε₁` lands on ε₀ (fixed by both). What stays fixed across them: finite landing,
+  absorbing, unique in its cell.
+- CONTROLS: at the floors 1 and ω, which `log ω` does not fix, the descent never equals the floor.
+  The infinitely-many-fixed-points `example` uses `Ordinal.veblen_right_strictMono`.
+- The step-function form, `logStep`, is in `ZeroParadox/Computability/LogStepPoles.lean`, kept
+  apart so this file does not import `ExecutionPoles`.
+- Reading, not a theorem linking carriers: on `End` the floor is reached only in the limit
+  (`iterate_boundaryDouble_ne_bot`, `ZeroParadox/Valuation/OneWayFlow.lean`), and only that floor
+  has an infinite backward orbit (`one_way_flow`); here the floor is reached at a finite step and
+  every ordinal has one (`backward_chain`). The tape analogue of `cell_unique_fixed` is
+  `localPush_unique_fp` (`ZeroParadox/Valuation/LocalTowers.lean`).
+
 ## Directions
 
 - The fibre characterisation and the iterate lemma are both directions.
@@ -81,6 +120,10 @@ injective.
   0 being fixed by `ω^·`.
 - At the floor 0 of `Ordinal`, `cellLogDepth_zero_eq_cnfLogDepth` is an equality, so it runs both
   ways: every § I–III fact about `cnfLogDepth` is a fact about `cellLogDepth 0` and back.
+- § V: the fibre equalities, `log_fixed_iff` and `basin_iff` are both directions; `basin_iff`
+  needs `e` fixed by `log ω` and `e ≤ α`. `cell_unique_fixed`, `iterate_log_stays` and
+  `backward_chain` are one way. Left inverse runs one way only: `log ω (ω ^ α) = α`, while
+  `ω ^ log ω α = α` fails off the powers of ω.
 
 ## Prior art
 
@@ -124,6 +167,19 @@ injective.
   `thys/Ordinal/OrdinalOmega.thy`, read at isabelle-prover/mirror-afp-devel@e2e37a66:
   `oLog_omega_less`, `0 < x → x < ε₀ → oLog ω x < x`, the one-step strict descent below ε₀, beside
   `omega_exp_epsilon0`, `ω ** ε₀ = ε₀`. Source read, not run.
+- § V: Mathlib's `Ordinal.log_eq_iff` is the one-step interval behind `log_fibre_eq_Ico`, and
+  `Function.IsFixedPt.to_leftInverse` gives the epsilon-number half of `log_fixed_iff`. Adjacent at
+  the floor 0: `log_omega0_lt_self` in FormalizedFormalLogic/goodstein-independence@cc0bfad5
+  (`GoodsteinPA/ToMathlib/Ordinal/Epsilon0.lean`), `log ω o < o` for `0 ≠ o < ε₀`, so no fixed point
+  of `log ω` lies strictly between 0 and ε₀; `cell_unique_fixed` states this at every fixed floor.
+  Also `oLog_omega_less` (Isabelle AFP, above). Snippets read from code search, not run. A fibre,
+  infinitude, basin or cell-uniqueness statement for the ordinal log was not located as of
+  2026-12-01, searched as follows: corpus grep for each § V name; pinned Mathlib grep of
+  `SetTheory/Ordinal` for `log` beside `Infinite`, `preimage` or `⁻¹'`, and of `Dynamics` for
+  absorbing or basin predicates; `exact?` on `log_fibre_eq_Ico`, `log_fixed_iff` and
+  `log_fibre_infinite` (none closed); GitHub code search for `"log ω" IsFixedPt`,
+  `"Ordinal.log" preimage Infinite` and `"log ω" "nfp" "^["` in Lean, `oLog epsilon fixed` in
+  Isabelle, `ordinal log fixpoint epsilon` in Coq and `ordinal log fixed epsilon` in Agda.
 
 ## Fences
 

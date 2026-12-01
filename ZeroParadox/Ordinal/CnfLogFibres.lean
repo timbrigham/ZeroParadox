@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the fibres of B6's log-depth `cnfLogDepth` below ε₀ are the half-open tower intervals; it is P8's tower rank minus one, so `cnf_log_encode` is half of `cnf_encode`, is not injective, and has no left inverse; § IV relativizes the descent to every ordinal floor. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the fibres of B6's log-depth `cnfLogDepth` below ε₀ are the half-open tower intervals; it is P8's tower rank minus one, so `cnf_log_encode` is half of `cnf_encode`, is not injective, and has no left inverse; § IV relativizes the descent to every ordinal floor; § V: one `log ω` step is infinite-to-one, and each of its fixed points absorbs exactly its cell. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Ordinal.B6_CanonicalCNF
 import Mathlib.Tactic
 
@@ -15,9 +15,9 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ---
 
 ## Formal Overview (AI-assisted)
-§ I the fibres of `cnfLogDepth` are the tower intervals; § II `cnfRank = cnfLogDepth + 1`; § III no
-left inverse, and the retraction onto the tower; § IV the descent to every floor `f`, its exact
-depth, and why it stops at 0 of `Ordinal` and at ε₀. Long form: `CnfLogFibres.md`.
+§ I fibres of `cnfLogDepth`; § II `cnfRank = cnfLogDepth + 1`; § III no left inverse, the retraction
+onto the tower; § IV the descent to every floor `f` and its depth; § V one `log ω` step: infinite
+fibres, the fixed points of `log ω` and their basins. Long form: `CnfLogFibres.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -446,6 +446,237 @@ theorem cnf_log_encode_eq_two_pow_cellLogDepth_zero (α : {α : Ordinal.{u} // �
       (2 : ℤ_[2]) ^ cellLogDepth 0 ⟨α.1, α.2.trans_eq nfp_opow_succ_zero_eq_epsilon0.symm⟩ := by
   rw [cellLogDepth_zero_eq_cnfLogDepth, cnf_log_encode]
 
+/-! ### § V. One step: the fibres of `log ω`, its fixed points, and their basins -/
+
+/-- `Statement:` for `β ≠ 0`, the fibre (preimage) of `log ω` over `β` is `[ω ^ β, ω ^ (β + 1))`. -/
+theorem log_fibre_eq_Ico {β : Ordinal.{u}} (hβ : β ≠ 0) :
+    {α : Ordinal.{u} | log ω α = β} = Set.Ico (ω ^ β) (ω ^ (β + 1)) := by
+  ext α
+  simp only [Set.mem_ofPred_eq, Set.mem_Ico]
+  rcases eq_or_ne α 0 with rfl | h0
+  · rw [log_zero_right]
+    constructor
+    · intro h; exact absurd h.symm hβ
+    · rintro ⟨h, _⟩
+      exact absurd (le_antisymm h zero_le) (opow_pos _ omega0_pos).ne'
+  · exact log_eq_iff one_lt_omega0 h0 β
+
+/-- `Statement:` the fibre of `log ω` over `0` is `Set.Iio ω`, 0 of `Ordinal` included. -/
+theorem log_fibre_zero : {α : Ordinal.{u} | log ω α = 0} = Set.Iio ω := by
+  ext α
+  simp only [Set.mem_ofPred_eq, Set.mem_Iio]
+  rcases eq_or_ne α 0 with rfl | h0
+  · simp [log_zero_right, omega0_pos]
+  · rw [log_eq_iff one_lt_omega0 h0 0]
+    simp only [opow_zero, zero_add, opow_one]
+    exact ⟨fun h => h.2, fun h => ⟨Order.one_le_iff_pos.2 (pos_iff_ne_zero.2 h0), h⟩⟩
+
+/-- `Statement:` 0 of `Ordinal` lies in the fibre over `β` iff `β = 0`. -/
+example (β : Ordinal.{u}) : (0 : Ordinal.{u}) ∈ {α | log ω α = β} ↔ β = 0 := by
+  simp only [Set.mem_ofPred_eq, log_zero_right]; exact eq_comm
+
+/-- `Statement:` `log ω (ω ^ β * (n + 1)) = β` for every `n : ℕ`. -/
+theorem log_opow_mul_natSucc (β : Ordinal.{u}) (n : ℕ) :
+    log ω (ω ^ β * ((n : Ordinal.{u}) + 1)) = β := by
+  rw [log_opow_mul one_lt_omega0 β (by exact_mod_cast Nat.succ_ne_zero n)]
+  rw [log_eq_zero (by exact_mod_cast natCast_lt_omega0 (n + 1)), add_zero]
+
+/-- `Statement:` every fibre of `log ω` is `Set.Infinite`: `log ω` is infinite-to-one. -/
+theorem log_fibre_infinite (β : Ordinal.{u}) : {α : Ordinal.{u} | log ω α = β}.Infinite := by
+  refine Set.infinite_of_injective_forall_mem
+    (f := fun n : ℕ => ω ^ β * ((n : Ordinal.{u}) + 1)) (fun a b h => ?_)
+    (fun n => log_opow_mul_natSucc β n)
+  have h' := mul_left_cancel₀ (opow_pos β omega0_pos).ne' h
+  have h'' : (a + 1 : ℕ) = b + 1 := by exact_mod_cast h'
+  omega
+
+/-- `Statement:` every fibre of `ω^·` is `Set.Subsingleton`: the up-step is one-to-one. -/
+theorem opow_fibre_subsingleton (γ : Ordinal.{u}) :
+    {α : Ordinal.{u} | ω ^ α = γ}.Subsingleton := by
+  rintro a ha b hb
+  exact (isNormal_opow one_lt_omega0).strictMono.injective (ha.trans hb.symm)
+
+/-- `Statement:` `log ω` is a left inverse of `ω^·` and is not injective. -/
+example : Function.LeftInverse (fun α : Ordinal.{u} => log ω α) (fun α => ω ^ α) ∧
+    ¬ Function.Injective (fun α : Ordinal.{u} => log ω α) := by
+  refine ⟨fun α => log_opow one_lt_omega0 α, fun h => ?_⟩
+  have := h (show log ω (1 : Ordinal.{u}) = log ω 2 by
+    rw [log_one_right, log_eq_zero (by exact_mod_cast natCast_lt_omega0 2)])
+  exact absurd this (by norm_num)
+
+/-- `Statement:` CONTROL, `Order.succ` on `Ordinal` has subsingleton fibres, empty over 0, so not
+every fibre is infinite. -/
+example : (∀ β : Ordinal.{u}, {α : Ordinal.{u} | Order.succ α = β}.Subsingleton) ∧
+    {α : Ordinal.{u} | Order.succ α = 0} = ∅ ∧
+    ¬ ∀ β : Ordinal.{u}, {α : Ordinal.{u} | Order.succ α = β}.Infinite := by
+  have hsub : ∀ β : Ordinal.{u}, {α : Ordinal.{u} | Order.succ α = β}.Subsingleton :=
+    fun β a ha b hb => Order.succ_injective (ha.trans hb.symm)
+  refine ⟨hsub, ?_, fun h => h 0 (hsub 0).finite⟩
+  ext α; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+  exact (Order.bot_lt_succ α).ne'
+
+/-- `Statement:` every `β` has a pre-step strictly above it: `β < ω ^ β * 2` and
+`log ω (ω ^ β * 2) = β`. -/
+theorem exists_prestep_above (β : Ordinal.{u}) : ∃ α, β < α ∧ log ω α = β := by
+  refine ⟨ω ^ β * 2, ?_, ?_⟩
+  · have hp : 0 < ω ^ β := opow_pos β omega0_pos
+    calc β ≤ ω ^ β := right_le_opow β one_lt_omega0
+      _ = ω ^ β * 1 := (mul_one _).symm
+      _ < ω ^ β * 2 := (mul_lt_mul_iff_right₀ hp).2 one_lt_two
+  · simpa [one_add_one_eq_two] using log_opow_mul_natSucc β 1
+
+/-- `Statement:` from every `β` a strictly increasing `c : ℕ → Ordinal` with `c 0 = β` and
+`log ω (c (n + 1)) = c n`. -/
+theorem backward_chain (β : Ordinal.{u}) :
+    ∃ c : ℕ → Ordinal.{u}, c 0 = β ∧ StrictMono c ∧ ∀ n, log ω (c (n + 1)) = c n := by
+  refine ⟨fun n => (fun x => ω ^ x * 2)^[n] β, rfl, ?_, fun n => ?_⟩
+  · refine strictMono_nat_of_lt_succ fun n => ?_
+    rw [Function.iterate_succ_apply']
+    have hp : 0 < ω ^ ((fun x => ω ^ x * 2)^[n] β) := opow_pos _ omega0_pos
+    calc _ ≤ ω ^ ((fun x => ω ^ x * 2)^[n] β) := right_le_opow _ one_lt_omega0
+      _ = ω ^ ((fun x => ω ^ x * 2)^[n] β) * 1 := (mul_one _).symm
+      _ < _ := (mul_lt_mul_iff_right₀ hp).2 one_lt_two
+  · show log ω ((fun x => ω ^ x * 2)^[n + 1] β) = (fun x => ω ^ x * 2)^[n] β
+    rw [Function.iterate_succ_apply']
+    simpa [one_add_one_eq_two] using log_opow_mul_natSucc ((fun x => ω ^ x * 2)^[n] β) 1
+
+/-- `Statement:` the fixed points of `log ω` are 0 of `Ordinal` and the epsilon numbers; the `e ≠ 0`
+case is `log_omega0_eq_self_iff_opow_eq` (§ IV). -/
+theorem log_fixed_iff (e : Ordinal.{u}) : log ω e = e ↔ e = 0 ∨ ω ^ e = e := by
+  rcases eq_or_ne e 0 with rfl | h0
+  · simp [log_zero_right]
+  · rw [log_omega0_eq_self_iff_opow_eq h0]; simp [h0]
+
+/-- `Statement:` the same in Mathlib's `Function.IsFixedPt`. -/
+example (e : Ordinal.{u}) : Function.IsFixedPt (fun a => log ω a) e ↔ e = 0 ∨ ω ^ e = e :=
+  log_fixed_iff e
+
+/-- `Statement:` `log_omega0_eq_self_of_opow_eq` (§ IV) is Mathlib's
+`Function.IsFixedPt.to_leftInverse` at `log ω ∘ ω^· = id`. -/
+example {e : Ordinal.{u}} (he : ω ^ e = e) : Function.IsFixedPt (fun a => log ω a) e :=
+  Function.IsFixedPt.to_leftInverse (f := fun a => ω ^ a) he (fun a => log_opow one_lt_omega0 a)
+
+/-- `Statement:` at a fixed point `e` of `log ω`, every iterate from `α ≥ e` stays `≥ e`. -/
+theorem le_iterate_log_of_log_fixed {e : Ordinal.{u}} (he : log ω e = e) (m : ℕ)
+    (α : Ordinal.{u}) (h : e ≤ α) : e ≤ (fun a => log ω a)^[m] α := by
+  induction m generalizing α with
+  | zero => exact h
+  | succ m ih =>
+    rw [Function.iterate_succ_apply]
+    exact ih _ (he.symm.le.trans (log_mono_right _ h))
+
+/-- `Statement:` for a fixed point `e` of `log ω` and `e ≤ α < nfp (ω^·) (succ e)`, some iterate
+`(log ω)^[m] α` equals `e`. -/
+theorem exists_iterate_log_eq {e : Ordinal.{u}} (he : log ω e = e) (α : Ordinal.{u})
+    (h1 : e ≤ α) (h2 : α < nfp (fun a => ω ^ a) (Order.succ e)) :
+    ∃ m, (fun a => log ω a)^[m] α = e := by
+  obtain ⟨m, hm⟩ := exists_iterate_log_le_of_lt_nfp e α h2
+  exact ⟨m, le_antisymm hm (le_iterate_log_of_log_fixed he m α h1)⟩
+
+/-- `Statement:` once `(log ω)^[m] α = e` with `e` fixed, `(log ω)^[m + k] α = e` for every `k`. -/
+theorem iterate_log_stays {e : Ordinal.{u}} (he : log ω e = e) (α : Ordinal.{u}) (m : ℕ)
+    (hm : (fun a => log ω a)^[m] α = e) (k : ℕ) : (fun a => log ω a)^[m + k] α = e := by
+  rw [add_comm, Function.iterate_add_apply, hm]
+  exact Function.iterate_fixed he k
+
+/-- `Statement:` for a fixed point `e` of `log ω` and `e ≤ α`,
+`(∃ m, (log ω)^[m] α = e) ↔ α < nfp (ω^·) (succ e)`. -/
+theorem basin_iff {e : Ordinal.{u}} (he : log ω e = e) (α : Ordinal.{u}) (h1 : e ≤ α) :
+    (∃ m, (fun a => log ω a)^[m] α = e) ↔ α < nfp (fun a => ω ^ a) (Order.succ e) :=
+  ⟨fun ⟨m, hm⟩ => (exists_iterate_log_le_iff_lt_nfp e α).1 ⟨m, hm.le⟩,
+    exists_iterate_log_eq he α h1⟩
+
+/-- `Statement:` every fixed point `x` of `log ω` with `e ≤ x < nfp (ω^·) (succ e)` is `e`. -/
+theorem cell_unique_fixed {e : Ordinal.{u}} (x : Ordinal.{u}) (h1 : e ≤ x)
+    (h2 : x < nfp (fun a => ω ^ a) (Order.succ e)) (hx : log ω x = x) : x = e := by
+  rcases (log_fixed_iff x).1 hx with rfl | hfix
+  · exact (le_antisymm h1 zero_le).symm
+  · by_contra hne
+    have hlt : e < x := lt_of_le_of_ne h1 (Ne.symm hne)
+    have := nfp_le_fp (isNormal_opow one_lt_omega0).strictMono.monotone
+      (Order.succ_le_of_lt hlt) hfix.le
+    exact absurd h2 (not_lt.2 this)
+
+/-- `Statement:` for a fixed point `e` of `log ω`, `log ω` restricted to a self-map of `Set.Ici e`. -/
+noncomputable def logIci {e : Ordinal.{u}} (he : log ω e = e) (x : Set.Ici e) : Set.Ici e :=
+  ⟨log ω x.1, he.symm.le.trans (log_mono_right _ x.2)⟩
+
+/-- `Statement:` `logIci he` fixes ⊥ of `Set.Ici e`. -/
+theorem logIci_bot {e : Ordinal.{u}} (he : log ω e = e) : Function.IsFixedPt (logIci he) ⊥ :=
+  Subtype.ext he
+
+/-- `Statement:` every `x` of `Set.Ici e` below `nfp (ω^·) (succ e)` has an `m` with
+`(logIci he)^[m + k] x = ⊥` for every `k`. -/
+theorem logIci_reaches_bot {e : Ordinal.{u}} (he : log ω e = e) (x : Set.Ici e)
+    (h2 : x.1 < nfp (fun a => ω ^ a) (Order.succ e)) :
+    ∃ m, ∀ k, (logIci he)^[m + k] x = ⊥ := by
+  have hcomm : ∀ n (y : Set.Ici e), ((logIci he)^[n] y).1 = (fun a => log ω a)^[n] y.1 := by
+    intro n; induction n with
+    | zero => intro y; rfl
+    | succ n ih => intro y; rw [Function.iterate_succ_apply, ih, Function.iterate_succ_apply]; rfl
+  obtain ⟨m, hm⟩ := exists_iterate_log_eq he x.1 x.2 h2
+  exact ⟨m, fun k => Subtype.ext (by rw [hcomm]; exact iterate_log_stays he x.1 m hm k)⟩
+
+/-- `Statement:` at the floor 0, ⊥ of `Ordinal`: every `α < ε₀` reaches 0 and stays. -/
+example (α : Ordinal.{u}) (h : α < ε₀) : ∃ m, ∀ k, (fun a => log ω a)^[m + k] α = 0 := by
+  have he : log ω (0 : Ordinal.{u}) = 0 := log_zero_right _
+  obtain ⟨m, hm⟩ := exists_iterate_log_eq he α zero_le
+    (h.trans_eq nfp_opow_succ_zero_eq_epsilon0.symm)
+  exact ⟨m, iterate_log_stays he α m hm⟩
+
+/-- `Statement:` at the floor ε₀, ⊥ of `Set.Ici ε₀`: every `ε₀ ≤ α < ε₁` reaches ε₀ and stays. -/
+example (α : Ordinal.{u}) (h1 : ε₀ ≤ α) (h2 : α < epsilon 1) :
+    ∃ m, ∀ k, (fun a => log ω a)^[m + k] α = ε₀ := by
+  have he : log ω (ε₀ : Ordinal.{u}) = ε₀ :=
+    log_omega0_eq_self_of_opow_eq (omega0_opow_epsilon 0)
+  have hn : nfp (fun a => ω ^ a) (Order.succ (epsilon 0 : Ordinal.{u})) = epsilon 1 := by
+    rw [Order.succ_eq_add_one, ← epsilon_add_one_eq_nfp, zero_add]
+  obtain ⟨m, hm⟩ := exists_iterate_log_eq he α h1 (h2.trans_eq hn.symm)
+  exact ⟨m, iterate_log_stays he α m hm⟩
+
+/-- `Statement:` `log ω` has infinitely many fixed points (the `ε_n`, `n : ℕ`). -/
+example : {e : Ordinal.{u} | log ω e = e}.Infinite :=
+  Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (epsilon (n : Ordinal.{u})))
+    (fun a b h => by exact_mod_cast (veblen_right_strictMono 1).injective h)
+    (fun n => log_omega0_eq_self_of_opow_eq (omega0_opow_epsilon _))
+
+/-- `Statement:` CONTROL, floor 1 (`log ω 1 = 0`): from 2, with `1 ≤ 2 < nfp (ω^·) (succ 1)`, no
+iterate equals 1. -/
+example : (1 : Ordinal.{u}) ≤ 2 ∧ (2 : Ordinal.{u}) < nfp (fun a => ω ^ a) (Order.succ 1) ∧
+    ∀ m, (fun a => log ω a)^[m] (2 : Ordinal.{u}) ≠ 1 := by
+  have hs : Order.succ (1 : Ordinal.{u}) = 2 := by
+    rw [Order.succ_eq_add_one, one_add_one_eq_two]
+  refine ⟨one_le_two, ?_, ?_⟩
+  · have := (succ_lt_omega0_opow_succ (1 : Ordinal.{u})).trans
+      (omegaTowerAbove_lt_nfp (1 : Ordinal.{u}) 1)
+    rw [hs] at this ⊢
+    exact this
+  · have h2 : log ω (2 : Ordinal.{u}) = 0 := log_eq_zero (by exact_mod_cast natCast_lt_omega0 2)
+    intro m
+    cases m with
+    | zero => simp
+    | succ k =>
+      rw [Function.iterate_succ_apply, h2, Function.iterate_fixed (log_zero_right _)]
+      exact zero_ne_one
+
+/-- `Statement:` CONTROL, floor ω (`log ω ω = 1`): from `ω ^ 2 ≥ ω` no iterate equals ω. -/
+example : ω ≤ (ω ^ (2 : Ordinal.{u}) : Ordinal.{u}) ∧
+    ∀ m, (fun a => log ω a)^[m] (ω ^ (2 : Ordinal.{u}) : Ordinal.{u}) ≠ ω := by
+  have h2 : log ω (2 : Ordinal.{u}) = 0 := log_eq_zero (by exact_mod_cast natCast_lt_omega0 2)
+  have hlt : (ω : Ordinal.{u}) < ω ^ (2 : Ordinal.{u}) := by
+    have := (isNormal_opow (a := (ω : Ordinal.{u})) one_lt_omega0).strictMono
+      (show (1 : Ordinal.{u}) < 2 from one_lt_two)
+    simpa using this
+  refine ⟨hlt.le, ?_⟩
+  intro m
+  rcases m with _ | _ | k
+  · exact hlt.ne'
+  · simp only [zero_add, Function.iterate_one, log_opow one_lt_omega0]
+    exact (by exact_mod_cast natCast_lt_omega0 2 : (2 : Ordinal.{u}) < ω).ne
+  · simp only [Function.iterate_succ_apply, log_opow one_lt_omega0, h2]
+    rw [Function.iterate_fixed (log_zero_right _)]
+    exact omega0_pos.ne
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -496,4 +727,20 @@ open ZeroParadox
 #print axioms omegaTowerAbove_zero
 #print axioms cellLogDepth_zero_eq_cnfLogDepth
 #print axioms cnf_log_encode_eq_two_pow_cellLogDepth_zero
+#print axioms log_fibre_eq_Ico
+#print axioms log_fibre_zero
+#print axioms log_opow_mul_natSucc
+#print axioms log_fibre_infinite
+#print axioms opow_fibre_subsingleton
+#print axioms exists_prestep_above
+#print axioms backward_chain
+#print axioms log_fixed_iff
+#print axioms le_iterate_log_of_log_fixed
+#print axioms exists_iterate_log_eq
+#print axioms iterate_log_stays
+#print axioms basin_iff
+#print axioms cell_unique_fixed
+#print axioms logIci
+#print axioms logIci_bot
+#print axioms logIci_reaches_bot
 end PurityCheck

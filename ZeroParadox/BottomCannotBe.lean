@@ -49,6 +49,7 @@ import ZeroParadox.Multihomed.TwoFacesBot
 import ZeroParadox.Computability.SelfCopyReference
 import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Valuation.InfinitudeFloor
+import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Multihomed.LimitMotion
 import ZeroParadox.Valuation.Scale
 import ZeroParadox.Information.Disjunctive
@@ -498,6 +499,11 @@ example : (fun x : ℤ => -x) (0 : ℤ) = 0 := rfl
 -- Reading: the min face is the step fixed point (0 of `ℚ_[2]` steps only to itself), not least norm;
 -- how least norm and greatest `cxQ2` relate is the `Reading:` on this theorem in
 -- `ZeroParadox/Multihomed/LimitMotion.lean` § VII.
+-- Statement: in every `InfinitudeFloor`, `cx floor = ⊤` of `ℕ∞`, its code `encENat ⊤` is `[false]`, and
+-- for an optimal `U` that code has `plainK` below ⊤ (`ZeroParadox/Valuation/KolmogorovValuation.lean` § V).
+#check @ZeroParadox.floor_cx_top_code_finite
+-- Reading: at the floor of an `InfinitudeFloor`, ⊤ of `ℕ∞` in the valuation, a constant in description
+-- length; reading the two as Tim's "simultaneously minimally and maximally complex" is interpretation.
 -- Statement: Mathlib's `IsInitial.op` — the opposite of an initial object is terminal.
 -- Reading: CITED, not ZP-proved; attribution is the point. Passing to `Cᵒᵖ` is the categorical face
 -- of inversion, swapping the μ-bottom to a terminal object.
@@ -797,6 +803,10 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: there are infinitely many distinct local floors `localBotEnd v`.
 -- Reading: ⊥ of `End` is one local floor among infinitely many, not the only one.
 #check @ZeroParadox.localFloors_infinite
+-- Reading: the ordinal chart has the same shape with a finite reach: under `log ω`, 0, ⊥ of
+-- `Ordinal`, and each epsilon number absorb their cell at a finite step (`basin_iff`,
+-- `cell_unique_fixed`, `ZeroParadox/Ordinal/CnfLogFibres.lean` § V), where ⊥ of `End` is reached
+-- only in the limit (`iterate_boundaryDouble_ne_bot`). A Reading only; no theorem links the carriers.
 -- Statement: every tower member is a local floor: `localMember v n = localBotEnd (v ++ 0ⁿ ++ [1])`.
 #check @ZeroParadox.localMember_is_floor
 -- Statement: no order isomorphism `End ≃o (ℕ → Fin 3)`.
