@@ -21,8 +21,9 @@ Ride-along for `ZeroParadox/Information/RoundedNorm.lean`. `log2WithBot`
 ## Directions
 
 - `log2WithBot_norm_eq` is an equation, both directions.
-- `n2_rung_slot` says rounding down and then raising 2 to the result returns the input exactly on
-  `N2`. The controls `real_rung_slot_fails` and
+- `n2_rung_slot` says rounding down and then raising 2 to the result returns the input exactly at
+  every point of `N2` other than ⊥ of `N2` (0 of `ℝ≥0`); at ⊥ of `N2` it does not, since a power of 2
+  is never 0. The controls `real_rung_slot_fails` and
   `real_log2WithBot_not_injective` (at 3 / 2, and at 1 against 3 / 2) show both fail on ℝ.
 
 ## Prior art
