@@ -10,6 +10,7 @@ import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Information.SnapEpsilonZero
 import ZeroParadox.Ordinal.UniverseZoom
 import ZeroParadox.Valuation.TowerHeightFloor
+import ZeroParadox.Ordinal.CnfLogFibres
 
 /-!
 # Machine-checked characterization index of ε₀ — what ε₀ IS and what it IS NOT
@@ -157,6 +158,9 @@ example : (∀ a : Ordinal.{u}, Ordinal.nfp (fun α => Ordinal.omega0 ^ α) a =
           rw [← Ordinal.nfp_fp hn a]; exact hn.strictMono.monotone (Ordinal.le_nfp _ _)))
       exact Ordinal.nfp_le_fp hn.strictMono.monotone hs (le_of_eq (Ordinal.nfp_fp hn _))
   exact ⟨key, (key 0).2 ZeroParadox.bot_is_not_a_step⟩
+#check @ZeroParadox.iterate_log_le_iff_lt_omegaTowerAbove -- Statement: at every floor `f`, `(log ω)^[m] α ≤ f ↔ α < (ω^·)^[m] (succ f)`; so every ordinal below the strict form `nfp (ω^·) (succ f)` reaches `f` or below in finitely many `log ω` steps (`exists_iterate_log_le_of_lt_nfp`, `ZeroParadox/Ordinal/CnfLogFibres.lean` § IV)
+#check @ZeroParadox.log_omega0_fixes_zero_and_epsilon0 -- Statement: `log ω 0 = 0` by Mathlib's convention while `ω ^ 0 ≠ 0`, at 0, ⊥ of `Ordinal`; `log ω ε₀ = ε₀` because `ω ^ ε₀ = ε₀`
+#check @ZeroParadox.range_two_pow_cellLogDepth -- Statement: INVARIANT over floors `f`: the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is `{2 ^ n | n : ℕ}`
 -- Statement: the strict form in the floor-below boundary model: `↑ε₀` is the least closed point
 -- (landing) of `phaseUpAndOver.up` strictly above ⊥ of `WithBot Ordinal`.
 #check @ZeroParadox.phase_epsilon0_isLeast_landing_above_floor

@@ -448279,6 +448279,138 @@
           "signature": "∀ x : ℚ₂, x ≠ 0 → ∀ n, 2^n * x ≠ 0 — no convergence; a no-zero-divisors fact true equally in ℚ and ℝ (argued, not elaborated: example (x : ℚ) (hx : x ≠ 0) : ∀ n : ℕ, (2:ℚ)^n * x ≠ 0 := fun n => mul_ne_zero (pow_ne_zero n (by norm_num)) hx)"
         },
         {
+          "decl": "ZeroParadox.nf_not_upRaises_red",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "b2142605ae1ca17dea3a2122d0aa4d35d0c960b4a2334a5a5ad8b1cd72d428f7",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "rejected",
+              "line_sha256": "306a4c558e9882c6b3dafd9c9187ebf39939650add579cf8b5b484ffb867e441",
+              "reason": "rejected as a .lean finding: the site is RoundingDie.md, not the .lean; the .lean docstring is backed ('over Bool'). The .md text is being corrected by the round-1 prose fix. Ordinary.",
+              "utc": "2026-12-01T10:22:39+00:00"
+            }
+          ],
+          "git_blob_id": "0c421c1dfc31650216ba71a6788cfff5b0f7eeca",
+          "id": "rc-28595136-c1six-2026-12-01#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "the reader's DIFF 1 #1: the ride-along .md states the word-reduction 'does not raise' unscoped in the generic-alphabet paragraph; nf_not_upRaises_red is proved over Bool only and is false at alphabet Empty (reader's probe). The .lean docstring (L238) correctly says 'over Bool'. Ordinary.",
+          "line": 238,
+          "line_sha256": "b2142605ae1ca17dea3a2122d0aa4d35d0c960b4a2334a5a5ad8b1cd72d428f7",
+          "path": "ZeroParadox/Category/RoundingDie.lean",
+          "prose": "ZeroParadox/Category/RoundingDie.md L22-25 (ride-along): \"[nfMotion's] UP ... does not raise in the reduction order\", in the generic-alphabet paragraph",
+          "registry_id": "e94b74f6-ede3-4dcb-8b68-999965b233e2",
+          "registry_id_reason": null,
+          "run_id": "rc-28595136-c1six-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\gates_c1\\reconstruct"
+        },
+        {
+          "decl": "Statement comment on example (ValuativeRel.IsDiscrete)",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "11b6c44e37297fdfb3dcdb0d191d6a7f17b01d5462a3d93b4a05aa5223a2dd56",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "d8e5a3bf7c198b5da7b04a89db5e210a24fc014590f46ac6475afd265d7de3af",
+              "reason": "ordinary, carried as outstanding: the .lean text is Tim's; queued as DV-1 under 'Arc c1' in .claude-local/queue/tim-lean-wording-proposals-2026-11-30.md. The DenseValueSet.md L31 copy goes to the round-1 prose fix.",
+              "utc": "2026-12-01T10:22:39+00:00"
+            }
+          ],
+          "git_blob_id": "987ee9dd983ef1a22a51e5e9302cf5562b23b083",
+          "id": "rc-28595136-c1six-2026-12-01#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "the reader's DIFF 1 #2 (L105-106, and DenseValueSet.md L31): the example at L107 backs only 'ℚ_[2] carries the ValuativeRel.IsDiscrete instance'; no declaration links IsDiscrete to the property at issue (a cover in Q2ValueSet, or non-density). Interpretation filed under Statement:. Ordinary.",
+          "line": 105,
+          "line_sha256": "11b6c44e37297fdfb3dcdb0d191d6a7f17b01d5462a3d93b4a05aa5223a2dd56",
+          "path": "ZeroParadox/Valuation/DenseValueSet.lean",
+          "prose": "-- Statement: Mathlib's name for the property ℚ_[2] has here is a discrete valuation,",
+          "registry_id": null,
+          "registry_id_reason": "a comment on an anonymous example, not attached to a registry declaration (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-28595136-c1six-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\gates_c1\\reconstruct"
+        },
+        {
+          "decl": "ZeroParadox.stays_iff_extremal",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e77781c614a396b0ee1a721629e3d69418777cfedba6517aed0d4566d024d38d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "c7789baa1263d1cbff58f1a341a59b098e31834d8f87c5f10650e7797b588f3a",
+              "reason": "ordinary, carried as outstanding to Tim: already queued as EP-L2 in .claude-local/queue/tim-lean-wording-proposals-2026-11-30.md (the .lean docstring wording is Tim's).",
+              "utc": "2026-12-01T10:22:39+00:00"
+            }
+          ],
+          "git_blob_id": "884e51ba85f0da461dff6f0f92c38e5c2c8fe47c",
+          "id": "rc-28595136-c1six-2026-12-01#3",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "the reader graded this 'backed, with a note' (its item 3), recorded as a DIFF-1 item by the caller's disposition: the gloss says the halted case right to left IS Mathlib's StateTransition.eval_maximal; the statement is correct and that derivation valid, but the proof inducts on ReflTransGen and never uses eval_maximal. A proof-route description the proof does not carry; no mathematical defect. Ordinary.",
+          "line": 39,
+          "line_sha256": "e77781c614a396b0ee1a721629e3d69418777cfedba6517aed0d4566d024d38d",
+          "path": "ZeroParadox/Computability/ExecutionPoles.lean",
+          "prose": "`StateTransition.eval_maximal` applied at `s ∈ eval f s`, and the looping case is `loop_is_a_trap`. -/",
+          "registry_id": "40ab4316-c68a-4c94-a1dc-6eafdae998fc",
+          "registry_id_reason": null,
+          "run_id": "rc-28595136-c1six-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\gates_c1\\reconstruct"
+        },
+        {
+          "decl": "CONTROL comment on example (⊥ identity for <|>)",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "73f2fc1b4e8450e6ff3184ecde104e9e49d8aba47c2683b8c1ac46bd69a26abe",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "168a1da3b71cfd1e5e4199795a75116f0c6a93e60b73cd8bc834f03f01d0807c",
+              "reason": "ordinary, carried as outstanding to Tim: queued as TR-3 under 'Arc c1' in .claude-local/queue/tim-lean-wording-proposals-2026-11-30.md.",
+              "utc": "2026-12-01T10:22:39+00:00"
+            }
+          ],
+          "git_blob_id": "fd5e74e50d1e1ff75a8e6bf2cbd27d6b87ca55df",
+          "id": "rc-28595136-c1six-2026-12-01#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "the reader graded this 'backed, with a note' (its item 4), recorded as a DIFF-1 item by the caller's disposition: 'an identity' while the example at L166 states only the LEFT identity (⊥ ⊔ r); the right one follows from the commutativity of DIFF 3 F1 but nothing states it. Ordinary.",
+          "line": 165,
+          "line_sha256": "73f2fc1b4e8450e6ff3184ecde104e9e49d8aba47c2683b8c1ac46bd69a26abe",
+          "path": "ZeroParadox/Information/TapeRace.lean",
+          "prose": "-- Statement: CONTROL, ⊥ of `ℕ → Bool` is an identity for the `<|>`: its run never halts.",
+          "registry_id": null,
+          "registry_id_reason": "a comment on an anonymous example, not attached to a registry declaration (prose_line); keyed by (path, blob, line)",
+          "run_id": "rc-28595136-c1six-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\gates_c1\\reconstruct"
+        },
+        {
           "decl": "ZeroParadox.APG",
           "diff_kind": "other",
           "dispositions": [
@@ -480586,6 +480718,74 @@
           "run_id": "rc-41a83e8f-DieAxL-2026-11-30",
           "skipped": [],
           "started_utc": "2026-12-01T03:31:42+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "c2af33ffc47b17addc3fb6e921967431378b3997",
+          "diff1_count": 4,
+          "examined": [
+            {
+              "git_blob_id": "987ee9dd983ef1a22a51e5e9302cf5562b23b083",
+              "path": "ZeroParadox/Valuation/DenseValueSet.lean"
+            },
+            {
+              "git_blob_id": "fd5e74e50d1e1ff75a8e6bf2cbd27d6b87ca55df",
+              "path": "ZeroParadox/Information/TapeRace.lean"
+            },
+            {
+              "git_blob_id": "6ed791d0519a70f90687226500803044e466f358",
+              "path": "ZeroParadox/Information/RoundedNorm.lean"
+            },
+            {
+              "git_blob_id": "f1c2406c53b78695cbeb901c6d27618a396b93f1",
+              "path": "ZeroParadox/Ordinal/CnfLogFibres.lean"
+            },
+            {
+              "git_blob_id": "0c421c1dfc31650216ba71a6788cfff5b0f7eeca",
+              "path": "ZeroParadox/Category/RoundingDie.lean"
+            },
+            {
+              "git_blob_id": "884e51ba85f0da461dff6f0f92c38e5c2c8fe47c",
+              "path": "ZeroParadox/Computability/ExecutionPoles.lean"
+            }
+          ],
+          "finished_utc": "2026-12-01T10:19:34+00:00",
+          "line_sha256": "d39dafad901f5371640a4f5e30f64e0b879387f630ded81f0794190274430bd5",
+          "reader_model": "unrecorded",
+          "reader_prompt": {
+            "git_blob_id": "6bd3fb2fe52361e0879ae30715eabff556a9d625",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/6bd3fb2fe52361e0879ae30715eabff556a9d625.md"
+          },
+          "run_id": "rc-28595136-c1six-2026-12-01",
+          "skipped": [],
+          "started_utc": "2026-12-01T10:08:48+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "ad1051889d85d71b0914cfb3c519c590aef906a9",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "fb0f3ade821dde9e03e45cd6597571ab5e68f734",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-01T11:25:41+00:00",
+          "line_sha256": "4a563603e132ddb556316fe7d90b1653ef33c03c1300e1997e082a03dcd9d5b6",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "7741e6172bc242f2306efb5a1ef1557f7618ed6f",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/7741e6172bc242f2306efb5a1ef1557f7618ed6f.md"
+          },
+          "run_id": "rc-b216e293-snapcannotbe-2026-12-01",
+          "skipped": [],
+          "started_utc": "2026-12-01T11:19:27+00:00"
         }
       ],
       "schema_version": "1"
@@ -481266,7 +481466,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5575,
+        "declarations": 5589,
         "files": 270
       },
       "entries": [
@@ -487748,6 +487948,43 @@
             ]
           },
           "reason": "Die v2 final batch: the four corners as die motions and the tower as a span of motions (experimental PoleCorners / PoleCornersBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "07f2475c-e1f4-41a2-8d46-a89ca035f716",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.iterate_log_le_iff_lt_omegaTowerAbove",
+            "short": "iterate_log_le_iff_lt_omegaTowerAbove"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.iterate_log_le_iff_lt_omegaTowerAbove",
+            "short": "iterate_log_le_iff_lt_omegaTowerAbove",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -541978,6 +542215,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4ca25465-b178-45af-9180-15cd77397806",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.iterate_log_omegaTowerAbove",
+            "short": "iterate_log_omegaTowerAbove"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.iterate_log_omegaTowerAbove",
+            "short": "iterate_log_omegaTowerAbove",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4ca67619-abd3-4b0b-a469-d5b2bfc90dc3",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleBridge.lean",
@@ -563024,6 +563298,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "670bf909-db26-415a-aada-552533dba78a",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_strictMono",
+            "short": "omegaTowerAbove_strictMono"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_strictMono",
+            "short": "omegaTowerAbove_strictMono",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "671288ba-7825-43ac-926a-bfe626e741b1",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -568245,6 +568556,43 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6dab7a77-9c8b-40e7-8cdd-96ff9121814c",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_pos",
+            "short": "omegaTowerAbove_pos"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_pos",
+            "short": "omegaTowerAbove_pos",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -593462,6 +593810,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8eed9f86-f4a8-4dbf-bda3-585d98e7cd45",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.succ_lt_omega0_opow_succ",
+            "short": "succ_lt_omega0_opow_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.succ_lt_omega0_opow_succ",
+            "short": "succ_lt_omega0_opow_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8ef71113-73f0-48cc-b903-83b923d96964",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -613141,6 +613526,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a7403241-8cc7-410f-838a-2e95df496b11",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_succ",
+            "short": "omegaTowerAbove_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_succ",
+            "short": "omegaTowerAbove_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a751150d-dd8d-4cdd-8a97-aecdafde0b54",
           "new": {
             "file": "ZeroParadox/Category/RoundingDie.lean",
@@ -625375,6 +625797,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "b5058169-44e8-4d0a-8fb0-d416aa8fa81e",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.range_two_pow_cellLogDepth",
+            "short": "range_two_pow_cellLogDepth"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.range_two_pow_cellLogDepth",
+            "short": "range_two_pow_cellLogDepth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "b5151d32-24ab-4bbf-9f61-5c09702f595e",
           "new": {
@@ -637308,6 +637768,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c46d0078-501c-40a7-9a0a-c86f9db4f8b8",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth",
+            "short": "cellLogDepth"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth",
+            "short": "cellLogDepth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c4818591-ccd1-468c-b56d-54eb53c25559",
           "new": {
             "file": "ZeroParadox/Valuation/OneWayFlow.lean",
@@ -648177,6 +648674,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d1155e47-faee-4076-965b-2e9d7fb2a1a7",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_lt_nfp",
+            "short": "omegaTowerAbove_lt_nfp"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_lt_nfp",
+            "short": "omegaTowerAbove_lt_nfp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d11a4f20-8d21-41ec-8d26-5c7ca35a0e01",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -649129,6 +649663,43 @@
             ]
           },
           "reason": "Dial § IV step-off event: the mass of snap_ae_of_firstStep's event for every carrier L (stepOff_mass), its a.e. iff, the linear-order atom corollary, the one-way dense corollary with the W control; Givens § II-1/II-3: 0 of Q_2 has no first step in lmSphN though GDiscrete holds, and two_charts_snap.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d2604736-38d8-401f-aefc-8e363f7076da",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilon0_le_iterate_log",
+            "short": "epsilon0_le_iterate_log"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilon0_le_iterate_log",
+            "short": "epsilon0_le_iterate_log",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654695,6 +655266,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "d8c29d3d-fe15-4f07-8789-3280a43f24eb",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_omega0_fixes_zero_and_epsilon0",
+            "short": "log_omega0_fixes_zero_and_epsilon0"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_omega0_fixes_zero_and_epsilon0",
+            "short": "log_omega0_fixes_zero_and_epsilon0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "d8d2243b-4456-4c4e-927c-2e5abb35225e",
           "new": {
@@ -657845,6 +658453,43 @@
             ]
           },
           "reason": "RecursiveWellFoundedCat.lean: AMM Thm 8.6 (Taylor) recursive => well-founded with a subobject classifier; Type u classifier; controls (2026-11-28, r6)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dc704e37-5c25-4964-abe2-d2ad96ccc915",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_iterate_log_le_of_lt_nfp",
+            "short": "exists_iterate_log_le_of_lt_nfp"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_iterate_log_le_of_lt_nfp",
+            "short": "exists_iterate_log_le_of_lt_nfp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -663768,6 +664413,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e37b9d6d-e787-4e58-848a-eda3c816dc2a",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_omegaTowerAbove",
+            "short": "cellLogDepth_omegaTowerAbove"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_omegaTowerAbove",
+            "short": "cellLogDepth_omegaTowerAbove",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e38f0d2d-e878-4807-a1fd-7e02c66f8dd1",
           "new": {
@@ -669641,6 +670323,43 @@
             "role": []
           },
           "reason": "die-pinnedlimit-1103: Tim's die role PinnedLimit (Die.lean § XXIV: role, NInf order + occupant, link, WLPO separation, WithTop control) and the ε₀ occupant (Epsilon0MinMax § III); Tim ruled 2026-11-03",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e993ec38-c534-4ede-8540-1c20280d7f30",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove",
+            "short": "omegaTowerAbove"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove",
+            "short": "omegaTowerAbove",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
           "verify": {
             "axioms": null,
             "sorry_free": null
