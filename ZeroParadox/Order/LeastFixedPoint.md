@@ -15,11 +15,23 @@ the seed — as one order-generic schema, and places the framework's recurring �
 
 `IsLeastFixedPointFrom r f seed mu` (a `Prop` predicate, deliberately NOT a typeclass — see the fence)
 says: with respect to a relation `r`, `mu` is a fixed point of `f` that is the **least** fixed point at
-or above `seed`. This is the Knaster–Tarski / μ-calculus characterization of a least fixed point (the
-least *pre*fixed point), stated over a bare relation so it applies across the framework's distinct
-carriers (Ordinal, the ZP semilattice `L`) rather than one lattice. The "closure = supremum of the
+or above `seed`. This is the Knaster–Tarski / μ-calculus characterization of a least fixed point (least
+among the FIXED points at or above the seed: the `least` field of the structure `IsLeastFixedPointFrom`
+in `ZeroParadox/Order/LeastFixedPoint.lean` ranges over fixed points only; for a monotone map on a
+complete lattice from seed ⊥ its μ is `OrderHom.lfp` (`lfp_isLeastFixedPointFrom`), which is also least
+among the points with `f a ≤ a` (Mathlib's `OrderHom.isLeast_lfp_le`), and without monotonicity it need
+not be, as the `example` below shows), stated over a bare relation so it applies across the framework's
+distinct carriers (Ordinal, the ZP semilattice `L`) rather than one lattice. The "closure = supremum of the
 ascending iterates" content (the Kleene construction of that μ) is exposed per-face where it holds — for
 ε₀ via `nfp` — since the supremum lives in a different type for each face.
+
+```lean
+-- Statement: on `Fin 3` with `f = ![1, 0, 2]` and seed `0`, the schema holds at μ = 2, while
+-- `f 1 ≤ 1` and `1 < 2`.
+example : ZeroParadox.IsLeastFixedPointFrom (· ≤ ·) (![1, 0, 2] : Fin 3 → Fin 3) 0 2 ∧
+    (![1, 0, 2] : Fin 3 → Fin 3) 1 ≤ 1 ∧ (1 : Fin 3) < 2 :=
+  ⟨⟨by decide, by decide, by decide⟩, by decide, by decide⟩
+```
 
 ## The faces
 

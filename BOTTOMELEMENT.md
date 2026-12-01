@@ -130,7 +130,7 @@ map cell's own witness, or the reason it has none, is in *Why each cell* below.)
 
 | construction | CANT | NARR | MEAS | INV | CONC | SELF | GEN | DYN |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Lat ⊥ (ZPA/ZPE) | ✓ | ✓ | ∅ | ∅ | ✓* | ✓* | ∅ | ↑ |
+| Lat ⊥ (ZPA/ZPE) | ✓ | ✓ | ∅ | ∅ | ✓* | ✓* | ∅ | ↑* |
 | p-adic (ℚ₂/ℤ₂) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓* | ∅ | ↓ |
 | Info (ZPC) | ✓* | ∅ | ✓ | ∅ | ∅ | ✓* | ∅ | ↑* |
 | #4 Kleisli (Fin 0) | ✓ | ≝ | ∅ | ≝ | ∅ | ∅ | ✓ | ↑ |
@@ -216,7 +216,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓* - [`selfApp_bot_is_both_extremal`](ZeroParadox/Multihomed/SelfAppSeam.lean)
 - `SELF` ✓* - [`derived_bot_self_mem`](ZeroParadox/Computability/SelfApp.lean)
 - `GEN` ∅ - [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean) STATES no infinite joins, so ⊔ₙfⁿ(⊥) is not expressible from the class alone; ε₀-generation lives in the ordinal row. ⚠ NOT that no member has them: ``CompleteLattice` Unit` exists and `[`trivialZPSemilattice`](ZeroParadox/Valuation/Scale.lean)` is a member - the class/member slip corrected in the INV cell above, swept here 2026-08-29
-- `DYN` ↑ - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (⊥=c₀ departs to c₁ - source/μ)
+- `DYN` ↑* - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (the step off c₀, ⊥ of [`MachinePhase`](ZeroParadox/Information/Surprisal.lean), to c₁ is an ascending join; shape only, that it occurs is DA-1 - source/μ)
 
 **p-adic (ℚ₂/ℤ₂)**
 - `CANT` ✓ - [`padic_bottom_not_initial`](ZeroParadox/Multihomed/TreeObstructions.lean)
@@ -226,7 +226,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓ - [`q2_zero_is_fixed`](ZeroParadox/Computability/SelfApp.lean)
 - `SELF` ✓* - [`valuation_bot_is_quine`](ZeroParadox/Valuation/ValuationAFA.lean)
 - `GEN` ∅ - ν-limit (inverse limit of balls) - carries inbound dynamics, not GEN (μ/ν fork)
-- `DYN` ↓ - [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean) (converge) + [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (arrival is a jump) - sink/ν
+- `DYN` ↓ - [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean) (converge) - sink/ν; [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (no continuous path into 0 of Q₂) is direction-free, since no path leaves 0 either (the two-distinct-endpoints example after it in ZeroParadox/Valuation/Padic.lean), so it does not set the direction
 
 **Info (ZPC)**
 - `CANT` ✓* - [`description_instantiation_gap_closed`](ZeroParadox/Computability/Kleene.lean)
@@ -266,7 +266,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ∅ - DEGENERATE, and that is the finding. The cone apex is a SUBSINGLETON, so ``ContinuousMap`.id` is an intrinsic self-map and EVERY self-map fixes every point - CONC holds VACUOUSLY, carrying no content about this bottom. ⚠ The earlier reason claimed no self-map exists; that was refuted by compilation 2026-08-29. No ZP witness is cited because none is owed for a degeneracy
 - `SELF` ∅ - SELF asks for a DIAGONAL (a self-application whose fixed point is the object), which the limit object does not carry. ⚠ Not that it has no self-map at all - the apex is a subsingleton and ``ContinuousMap`.id` is one; that degeneracy is recorded under CONC
 - `GEN` ∅ - ν-limit ({0} as a topological limit) - carries inbound dynamics, not GEN (μ/ν fork)
-- `DYN` ↓* - [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (topological no-return; stated on ambient Q₂) - sink/ν
+- `DYN` ↓* - [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (no continuous path into 0 of Q₂, stated on ambient Q₂; direction-free, since no path leaves 0 either, so the inbound direction is inherited from the p-adic row's [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean)) - sink/ν
 
 **#2 Markov (attractor)**
 - `CANT` ✓ - [`markov_node_no_universal_property`](ZeroParadox/Computability/MarkovNuUniversal.lean)
@@ -286,7 +286,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓ - [`computational_quine_exists`](ZeroParadox/Computability/Kleene.lean)
 - `SELF` ✓ - [`quine_period_is_goedel`](ZeroParadox/Computability/Kleene.lean)
 - `GEN` ∅ - self-coincident fixed point (reading ⊥ as the quine itself is the [`KleeneStructure`](ZeroParadox/Computability/Kleene.lean) requirement, [`botCode_is_quine`](ZeroParadox/Computability/Kleene.lean), not a theorem) - carries SELF, not floor-generates-tower
-- `DYN` ↓ - [`quine_encodings_approach_bot`](ZeroParadox/Multihomed/PadicBridge.lean) (encodings approach ⊥; a static point)
+- `DYN` ↓ - [`quine_encodings_approach_bot`](ZeroParadox/Multihomed/PadicBridge.lean) (the 2-adic encodings 2^(encode c) of quines approach ℤ_[2]'s 0; a static point)
 
 **ε₀ (ordinal, ZPL/M)**
 - `CANT` ✓* - [`kruskal_is_wqo_not_descent`](ZeroParadox/Ordinal/ProofFloorCanonical.lean)
@@ -307,7 +307,7 @@ lemmas are the statements, the analogy is not one.)
 - `SELF` ✓ - [`derived_bot_self_mem`](ZeroParadox/Computability/SelfApp.lean)
 - `GEN` ∅ - self-coincident (μ=ν seam, ⊥ = the least fixed point) - carries SELF/CONC, not GEN
 - `DYN` ↑* - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (inherited; the static seam-point does not itself move)
-- Control: every [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean) carries an [`AbstractSelfApp`](ZeroParadox/Computability/SelfApp.lean), [`trivialSelfApp`](ZeroParadox/Computability/SelfApp.lean), whose map is the constant map to ⊥ of that [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean); there ⊥ still occupies the Quine-atom role (the CONTROL example after [`selfApp_quine_role_iff`](ZeroParadox/Settheory/QuineDichotomy.lean) in ZeroParadox/Settheory/QuineDichotomy.lean), so that occupancy comes from the class fields, whatever the map is
+- Control: every [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean) carries an [`AbstractSelfApp`](ZeroParadox/Computability/SelfApp.lean), [`trivialSelfApp`](ZeroParadox/Computability/SelfApp.lean), whose map is the constant map to ⊥ of that [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean); there ⊥ still occupies the Quine-atom role (the [`trivialSelfApp`](ZeroParadox/Computability/SelfApp.lean) CONTROL example in ZeroParadox/Settheory/QuineDichotomy.lean, which applies [`selfApp_quine_role_iff`](ZeroParadox/Settheory/QuineDichotomy.lean) at [`trivialSelfApp`](ZeroParadox/Computability/SelfApp.lean)), so that occupancy comes from the class fields, whatever the map is
 
 </details>
 

@@ -21,9 +21,16 @@ readings are true of different orders:
   operator's image *is* its fixed points, so the first landing is the least one.
 * **In the ORDINAL order it is not adjacent, and no covering claim is made.** ⊥ ⋖ ε₀ is false;
   ordinals sit strictly between (`epsilonZero_tower_lt` with `fundamentalSeq_strictMono`), and
-  applied to `Ordinal` the corpus's `HasFirstStep` is witnessed by `1`. So
+  applied to `Ordinal` the corpus's `HasFirstStep` (`ZeroParadox/Reals/OrderedField.lean`) is
+  witnessed by `1`, by Mathlib's `Order.covBy_succ` (the `example` below). So
   `epsilon0_least_fixedpoint` must never be cited as proving a covering relation — and note it is
   only the lower-bound half; the full `IsLeast` is `epsilon0_min_eq_max`.
+
+  ```lean
+  -- Statement: ⊥ of `Ordinal`, `0`, has a first step, the cover `1`.
+  example : ZeroParadox.HasFirstStep (0 : Ordinal) :=
+    ⟨1, by simpa using Order.covBy_succ (0 : Ordinal)⟩
+  ```
 
 `Reading:` **ε₀ is the minimum step next to the pole, never the pole.** Each part has its own scope:
 * **The pole** ⊥ = 0 = ∞ is a CHART claim, not a point identity, indexed in
@@ -48,8 +55,8 @@ readings are true of different orders:
 `ε₀ ≠ ⊥` there (`epsilon0_ne_bot`): that ⊥ is the *base fed in*, ε₀ the *closure that comes out* —
 never equal. Any prose, figure, or docstring that entertains `ε₀ = 0` (a "fence," a "co-location at
 0") is wrong by this guard. When `cnfToZp2` sends the tower's images toward the value 0, that 0 is
-ℤ_[2]'s 0, least in ℤ_[2] read by its norm (read as a successor null — the 2-adic arc in fact
-reapproaches the same 0), NOT ε₀. Along the tower, `cnfToZp2` agrees with ordinal order in the 2-adic
+ℤ_[2]'s 0, least in ℤ_[2] read by its norm (the same 0 the images start at, `snap_arc_z2_loop`;
+reading it as a new null is a commitment, not a theorem), NOT ε₀. Along the tower, `cnfToZp2` agrees with ordinal order in the 2-adic
 valuation (`tower_orders_agree`; at the seed only by Mathlib's `valuation 0 = 0`) and reverses it in
 the norm from stage 1 on, so from stage 1 the ordinal ascent toward ε₀ is the descent of the images'
 norm toward ℤ_[2]'s 0. At the seed the norm rises from 0 at stage 0 (`snap_arc_z2_loop`;
