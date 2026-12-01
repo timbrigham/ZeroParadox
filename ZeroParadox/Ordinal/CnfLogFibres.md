@@ -93,16 +93,22 @@ injective.
   `logIci_reaches_bot`: the same on the carrier `Set.Ici e`, whose ⊥ is `e`.
 - `Statement:` INVARIANT over two charts, both anonymous `example`s: at the floor 0, ⊥ of `Ordinal`, every `α < ε₀` lands on 0
   (fixed by `log ω` by convention, not by `ω^·`); at the floor ε₀, ⊥ of `Set.Ici ε₀`, every
-  `ε₀ ≤ α < ε₁` lands on ε₀ (fixed by both). What stays fixed across them: finite landing,
-  absorbing, unique in its cell.
-- CONTROLS: at the floors 1 and ω, which `log ω` does not fix, the descent never equals the floor.
+  `ε₀ ≤ α < ε₁` lands on ε₀ (fixed by both). What stays fixed across them: each start lands at its
+  own finite step, the landing is absorbing (`iterate_log_stays`), and the floor is the only fixed
+  point of `log ω` in its cell (`cell_unique_fixed`).
+- CONTROLS, at floors `log ω` does not fix: at the floor 1, from the start 2, which lies in
+  `[1, nfp (ω^·) (succ 1))`, no iterate equals 1; at the floor ω, from the start `ω ^ 2`, no iterate
+  equals ω. Other starts do land on those floors: one step takes ω to 1 and `ω ^ ω` to ω (the
+  `example` after the two controls). So at a non-fixed floor the equivalence of `basin_iff` fails,
+  though some starts still land on the floor.
   The infinitely-many-fixed-points `example` uses `Ordinal.veblen_right_strictMono`.
 - The step-function form, `logStep`, is in `ZeroParadox/Computability/LogStepPoles.lean`, kept
   apart so this file does not import `ExecutionPoles`.
 - Reading, not a theorem linking carriers: on `End` the floor is reached only in the limit
   (`iterate_boundaryDouble_ne_bot`, `ZeroParadox/Valuation/OneWayFlow.lean`), and only that floor
-  has an infinite backward orbit (`one_way_flow`); here the floor is reached at a finite step and
-  every ordinal has one (`backward_chain`). The tape analogue of `cell_unique_fixed` is
+  has an infinite backward orbit (`one_way_flow`); here each start in the cell reaches the floor at
+  its own finite step, with no bound uniform over the cell (`cellLogDepth_surjective`: the step count
+  is onto ℕ), and every ordinal has an infinite backward chain (`backward_chain`). The tape analogue of `cell_unique_fixed` is
   `localPush_unique_fp` (`ZeroParadox/Valuation/LocalTowers.lean`).
 
 ## Directions

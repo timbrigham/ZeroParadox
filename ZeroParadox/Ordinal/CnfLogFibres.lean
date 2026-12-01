@@ -677,6 +677,13 @@ example : ω ≤ (ω ^ (2 : Ordinal.{u}) : Ordinal.{u}) ∧
     rw [Function.iterate_fixed (log_zero_right _)]
     exact omega0_pos.ne
 
+/-- `Statement:` at the two control floors some starts do land: one step of `log ω` takes ω to 1
+and `ω ^ ω` to ω. -/
+example : (fun a : Ordinal.{u} => log ω a)^[1] ω = 1 ∧
+    (fun a : Ordinal.{u} => log ω a)^[1] (ω ^ ω) = ω := by
+  simp only [Function.iterate_one]
+  exact ⟨by simpa using log_opow one_lt_omega0 (1 : Ordinal.{u}), log_opow one_lt_omega0 ω⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
