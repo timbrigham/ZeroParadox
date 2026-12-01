@@ -37,6 +37,8 @@ The two bounds of the first four rows, and the failures of their reverses, are s
 applies it to the constant map `n ↦ code 0` and states that no `InfinitudeFloor ℕ` has `cx` constantly
 `0`.
 
+Uses of `plainK_code_le_plainKNat`: `ZeroParadox/Valuation/KolmogorovComputableBounds.lean`.
+
 `v2_kolmogorov_one_way` states all four rows for the 2-adic valuation `v2` on ℕ (`natV2InfinitudeFloor`,
 floor `0` of ℕ, `cx := v2`, members `2 ^ (n + 1)`), whose fibre over `0` of `ℕ∞` holds every odd number
 (`v2_fibre_zero_infinite`) and whose code is computable (`v2_code_computable`, through
@@ -62,8 +64,8 @@ Following the commitments-in-hypotheses convention, the test is whether it can b
 optimal `U`, a choice-built `g : ℕ → BitString` violating the first row's bound. The general form
 `plainK_code_le_plainKNat` is stated for any code map, so that `g` is its necessity control: the
 `example` after it shows `g` is not computable and breaks the bound, so the hypothesis cannot be dropped.
-Whether the code of some `InfinitudeFloor ℕ` breaks the bound is a narrower question this file does not
-settle. So `plainK_code_le_plainKNat`, `condK_code_given_object_le`, `plainK_cx_code_le` and
+That the code of some `InfinitudeFloor ℕ` breaks the bound is `exists_infinitudeFloor_breaks_bridge`
+(`ZeroParadox/Information/EnsembleTape.lean`). So `plainK_code_le_plainKNat`, `condK_code_given_object_le`, `plainK_cx_code_le` and
 `condK_cx_code_given_object_le` take computability as an explicit argument, and `natV2InfinitudeFloor`
 discharges it.
 

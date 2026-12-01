@@ -66,6 +66,7 @@ import ZeroParadox.Valuation.PadicStillPoint
 import ZeroParadox.Valuation.UltrametricView
 import ZeroParadox.Valuation.PadicWavelet
 import ZeroParadox.Information.BottomTotality
+import ZeroParadox.Information.EnsembleTape
 import ZeroParadox.Valuation.PadicKoopmanVladimirov
 import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
@@ -954,6 +955,7 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- Reading: the law is minimal in description (one condition fixes it) and maximal in entropy; no
 -- description length is measured.
 #check @ZeroParadox.law_two_faces
+#check @ZeroParadox.ensemble_vs_tape -- Statement: for an optimal `U`, the full cube of length-`n` strings is within one constant of `K(n)` both ways, every Martin-Löf random fair tape's prefix map exceeds `K(n) + c` for every `c`, and ⊥ of `ℕ → Bool`'s prefix map is within one constant both ways (`ZeroParadox/Information/EnsembleTape.lean`)
 
 /-! ### The dial: the chance of changing state as the parameter `p` of `trials p hp` -/
 

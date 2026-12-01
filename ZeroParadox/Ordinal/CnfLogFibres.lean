@@ -721,6 +721,81 @@ example (f : Ordinal.{u}) (hf : log ω f ≠ f) :
     rw [Function.iterate_succ_apply]
     exact ((hiter k _).trans_lt hltf).ne
 
+/-- `Statement:` at every floor `f`, fixed by `log ω` or not, if some iterate `(log ω)^[m] α`
+equals `f` then `α < nfp (ω^·) (succ f)`: `basin_iff`'s forward direction, without its hypothesis. -/
+theorem lt_nfp_of_iterate_log_eq (f α : Ordinal.{u})
+    (h : ∃ m, (fun a => log ω a)^[m] α = f) : α < nfp (fun a => ω ^ a) (Order.succ f) :=
+  (exists_iterate_log_le_iff_lt_nfp f α).1 (h.imp fun _ hm => hm.le)
+
+/-- `Statement:` for every floor `f` with `log ω f ≠ f`, the start `succ f` satisfies
+`f ≤ succ f < nfp (ω^·) (succ f)` and `(log ω)^[m] (succ f) ≠ f` for every `m`. -/
+theorem iterate_log_succ_ne_of_log_ne (f : Ordinal.{u}) (hf : log ω f ≠ f) :
+    f ≤ Order.succ f ∧ Order.succ f < nfp (fun a => ω ^ a) (Order.succ f) ∧
+      ∀ m, (fun a => log ω a)^[m] (Order.succ f) ≠ f := by
+  have hf0 : f ≠ 0 := by rintro rfl; exact hf (log_zero_right _)
+  have hfix : ω ^ f ≠ f := fun h => hf (log_omega0_eq_self_of_opow_eq h)
+  refine ⟨Order.le_succ f, ?_, ?_⟩
+  · simpa [omegaTowerAbove] using omegaTowerAbove_lt_nfp f 0
+  have hlt1 : log ω (Order.succ f) < Order.succ f := by
+    refine lt_of_le_of_ne (log_le_self _ _) fun h => ?_
+    rcases (log_fixed_iff _).1 h with h0 | h1
+    · exact Order.succ_ne_bot f h0
+    · exact (succ_lt_omega0_opow_succ f).ne' h1
+  have hne : log ω (Order.succ f) ≠ f := by
+    intro h
+    have h1 : ω ^ f ≤ Order.succ f := by
+      have := opow_log_le_self ω (Order.succ_ne_bot f)
+      rwa [h] at this
+    have h2 : f ≤ ω ^ f := right_le_opow f one_lt_omega0
+    rcases h1.lt_or_eq with h3 | h3
+    · exact hfix (le_antisymm (Order.lt_succ_iff.1 h3) h2)
+    · have hl : Order.IsSuccLimit (ω ^ f) := isSuccLimit_opow_left isSuccLimit_omega0 hf0
+      exact Order.not_isSuccLimit_succ f (h3 ▸ hl)
+  have hltf : log ω (Order.succ f) < f :=
+    lt_of_le_of_ne (Order.lt_succ_iff.1 hlt1) hne
+  have hiter : ∀ m (x : Ordinal.{u}), (fun a => log ω a)^[m] x ≤ x := by
+    intro m; induction m with
+    | zero => intro x; exact le_rfl
+    | succ m ih => intro x; rw [Function.iterate_succ_apply]; exact (ih _).trans (log_le_self _ _)
+  intro m
+  cases m with
+  | zero => exact (Order.lt_succ f).ne'
+  | succ k =>
+    rw [Function.iterate_succ_apply]
+    exact ((hiter k _).trans_lt hltf).ne
+
+/-- `Statement:` for every floor `f`, every `α` with `f ≤ α < nfp (ω^·) (succ f)` has some iterate
+`(log ω)^[m] α = f` iff `log ω f = f`. -/
+theorem log_fixed_iff_cell_lands (f : Ordinal.{u}) :
+    (∀ α, f ≤ α → α < nfp (fun a => ω ^ a) (Order.succ f) →
+        ∃ m, (fun a => log ω a)^[m] α = f) ↔ log ω f = f := by
+  refine ⟨fun h => ?_, fun hf α h1 h2 => exists_iterate_log_eq hf α h1 h2⟩
+  by_contra hf
+  obtain ⟨h1, h2, h3⟩ := iterate_log_succ_ne_of_log_ne f hf
+  obtain ⟨m, hm⟩ := h _ h1 h2
+  exact h3 m hm
+
+/-- `Statement:` CONTROLS, floors 1 and ω are not fixed by `log ω`, so some start in each cell
+never lands; ε₁ and 0 of `Ordinal` are fixed, so every start in each cell lands. -/
+example :
+    ¬ (∀ α, (1 : Ordinal.{u}) ≤ α → α < nfp (fun a => ω ^ a) (Order.succ 1) →
+        ∃ m, (fun a => log ω a)^[m] α = 1) ∧
+    ¬ (∀ α, (ω : Ordinal.{u}) ≤ α → α < nfp (fun a => ω ^ a) (Order.succ ω) →
+        ∃ m, (fun a => log ω a)^[m] α = ω) ∧
+    (∀ α, (epsilon 1 : Ordinal.{u}) ≤ α →
+        α < nfp (fun a => ω ^ a) (Order.succ (epsilon 1)) →
+        ∃ m, (fun a => log ω a)^[m] α = epsilon 1) ∧
+    (∀ α, (0 : Ordinal.{u}) ≤ α → α < nfp (fun a => ω ^ a) (Order.succ 0) →
+        ∃ m, (fun a => log ω a)^[m] α = 0) := by
+  have h1 : log ω (1 : Ordinal.{u}) ≠ 1 := by rw [log_one_right]; exact zero_ne_one
+  have hω : log ω (ω : Ordinal.{u}) ≠ ω := by
+    have h := log_opow one_lt_omega0 (1 : Ordinal.{u})
+    rw [opow_one] at h; rw [h]; exact one_lt_omega0.ne
+  exact ⟨fun h => h1 ((log_fixed_iff_cell_lands 1).1 h),
+    fun h => hω ((log_fixed_iff_cell_lands ω).1 h),
+    (log_fixed_iff_cell_lands _).2 (log_omega0_eq_self_of_opow_eq (omega0_opow_epsilon 1)),
+    (log_fixed_iff_cell_lands 0).2 (log_zero_right _)⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -787,4 +862,7 @@ open ZeroParadox
 #print axioms logIci
 #print axioms logIci_bot
 #print axioms logIci_reaches_bot
+#print axioms lt_nfp_of_iterate_log_eq
+#print axioms iterate_log_succ_ne_of_log_ne
+#print axioms log_fixed_iff_cell_lands
 end PurityCheck

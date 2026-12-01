@@ -102,7 +102,15 @@ injective.
   equals ω. Other starts do land on those floors: one step takes ω to 1 and `ω ^ ω` to ω (the
   `example` after the two controls). At every floor `f` that `log ω` does not fix, the equivalence
   of `basin_iff` fails: the start `succ f` lies in `[f, nfp (ω^·) (succ f))` and no iterate equals
-  `f` (the `example` closing § V).
+  `f` (`iterate_log_succ_ne_of_log_ne`, which names the witness in its type; the anonymous
+  `example` before it states the same with the witness existential).
+- The sharp form, `log_fixed_iff_cell_lands`: at every floor `f`, every start in
+  `[f, nfp (ω^·) (succ f))` lands on `f` iff `log ω f = f`. Its backward half is
+  `exists_iterate_log_eq`, its forward half is `iterate_log_succ_ne_of_log_ne`. CONTROLS (the
+  `example` after it): the floors 1 and ω fail the left side, ε₁ and 0 of `Ordinal` satisfy it.
+- `lt_nfp_of_iterate_log_eq`: `basin_iff`'s forward direction (landing on `f` implies
+  `α < nfp (ω^·) (succ f)`) holds at every floor, fixed or not; only the backward direction
+  needs the fixed point.
   The infinitely-many-fixed-points `example` uses `Ordinal.veblen_right_strictMono`.
 - The step-function form, `logStep`, is in `ZeroParadox/Computability/LogStepPoles.lean`, kept
   apart so this file does not import `ExecutionPoles`.
@@ -129,7 +137,10 @@ injective.
 - At the floor 0 of `Ordinal`, `cellLogDepth_zero_eq_cnfLogDepth` is an equality, so it runs both
   ways: every § I–III fact about `cnfLogDepth` is a fact about `cellLogDepth 0` and back.
 - § V: the fibre equalities, `log_fixed_iff` and `basin_iff` are both directions; `basin_iff`
-  needs `e` fixed by `log ω` and `e ≤ α`. `cell_unique_fixed`, `iterate_log_stays` and
+  needs `e` fixed by `log ω` and `e ≤ α`, but only for its backward direction (bound implies
+  landing); landing implies the bound at every floor (`lt_nfp_of_iterate_log_eq`).
+  `log_fixed_iff_cell_lands` is both directions, over the whole cell at once; per start, a
+  non-fixed floor still admits landings (one step takes ω to 1). `cell_unique_fixed`, `iterate_log_stays` and
   `backward_chain` are one way. Left inverse runs one way only: `log ω (ω ^ α) = α`, while
   `ω ^ log ω α = α` fails off the powers of ω.
 
@@ -188,6 +199,17 @@ injective.
   `log_fibre_infinite` (none closed); GitHub code search for `"log ω" IsFixedPt`,
   `"Ordinal.log" preimage Infinite` and `"log ω" "nfp" "^["` in Lean, `oLog epsilon fixed` in
   Isabelle, `ordinal log fixpoint epsilon` in Coq and `ordinal log fixed epsilon` in Agda.
+- § V, the sharp form: `log_fixed_iff_cell_lands` combines `exists_iterate_log_eq` with
+  `iterate_log_succ_ne_of_log_ne`; the standard term is a basin of attraction of a fixed point. A
+  statement that a floor attracts its whole cell exactly when it is fixed, for the ordinal log, was
+  not located as of 2026-12-01, searched as follows: corpus grep for `basin_iff`, `log ω f = f` and
+  `log ω f ≠ f`; `exact?` on the iff, on the witness and on `lt_nfp_of_iterate_log_eq`, with the
+  corpus and the pinned Mathlib imported (none closed; a fact about the probe); GitHub code search
+  for `"log ω" "IsFixedPt" nfp`, `"Ordinal.log" iterate fixed basin` and
+  `"log ω" "nfp" "Order.succ"` in Lean (no hits) and `ordinal log fixpoint epsilon iterate` in Coq
+  (four hits, none about the ordinal log); theoremsearch, two informal phrasings and one formal
+  (hits: basin-of-attraction definitions in real and complex dynamics, Mathlib's `Ordinal.epsilon`
+  API); LeanExplore (`Ordinal.nfp`, `Ordinal.log`, `Ordinal.log_eq_iff`, nothing on basins).
 
 ## Fences
 

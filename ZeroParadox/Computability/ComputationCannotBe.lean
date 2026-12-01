@@ -14,10 +14,12 @@ import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Computability.Periodicity
 import ZeroParadox.Valuation.ScaleChainComplexity
 import ZeroParadox.Valuation.KolmogorovValuation
+import ZeroParadox.Valuation.KolmogorovComputableBounds
 import ZeroParadox.Category.NextTimeCategorical
 import ZeroParadox.Category.RecursiveWellFoundedCat
 import ZeroParadox.Category.RecursiveWellFoundedControl
 import ZeroParadox.Computability.LogStepPoles
+import ZeroParadox.Computability.IterateComplexity
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -688,5 +690,36 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 -- Reading: the bound runs from the object to the code of its valuation; run backwards it fails on
 --   every infinite fibre, and along `2 ^ k`, where `k ↦ 2 ^ k` is a computable section of the
 --   valuation, it runs both ways.
+-- Statement: for a computable `g : ℕ → BitString` with `n ≤ |g n|` and an optimal `U`,
+--   `(plainK U (g n)).toNat / |g n|` does not tend to `1`
+--   (`ZeroParadox/Valuation/KolmogorovComputableBounds.lean`).
+#check @ZeroParadox.computable_chain_ratio_not_one
+-- Statement: for a fair `MLRandom` tape `w`, the ratio along `n ↦ cantorPrefix w n` tends to `1` and
+--   that map is not computable.
+#check @ZeroParadox.MLRandom_prefix_not_computable
+-- Statement: for a computable `g : α → BitString` on a `Primcodable` carrier and an optimal `U`, one `c`
+--   has `plainK U (g a) ≤ plainKNat U (encode a) + c` for all `a`.
+#check @ZeroParadox.plainK_code_le_encode
+-- Statement: for an `InfinitudeFloor ℕ` with `n ↦ (cx n).toNat` computable and an optimal `U`, no `c`
+--   has `(cx n).toNat ≤ plainKNat U n + c` for all `n`.
+#check @ZeroParadox.not_cx_le_plainKNat
+
+/-! ### § XIII. Iterates of a computable step, and the pole corners on bit strings
+
+`ZeroParadox/Computability/IterateComplexity.lean`. -/
+
+-- Statement: for an optimal `U` and a computable `f` (a hypothesis), one `c` has
+--   `condK U (f^[n] x) x ≤ plainKNat U n + c` for all `n` and `x`.
+#check @ZeroParadox.condK_iterate_le
+-- Statement: for every margin `C` some step count `n` has `condK U (f^[n] x) x + C ≤ n` for every `x`.
+#check @ZeroParadox.condK_iterate_add_le_steps
+-- Statement: CONTROL, for an optimal `U` some step breaks the bound; the `example` after it in the home
+--   file shows that step is not computable.
+#check @ZeroParadox.exists_step_not_condK_iterate_le
+-- Statement: for a computable `g : ℕ → BitString`, the bound to `g n` holds, the bound back holds
+--   under a computable left inverse, and fails on an infinite fibre.
+#check @ZeroParadox.code_bridge_cases
+-- Statement: letterwise on bit strings, the bound back holds iff the pole corner is bijective.
+#check @ZeroParadox.pole_corner_kolmogorov
 
 end ComputationCannotBeIndex
