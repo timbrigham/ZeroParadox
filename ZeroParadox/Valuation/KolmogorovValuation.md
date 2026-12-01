@@ -37,7 +37,8 @@ The two bounds of the first four rows, and the failures of their reverses, are s
 applies it to the constant map `n ↦ code 0` and states that no `InfinitudeFloor ℕ` has `cx` constantly
 `0`.
 
-Uses of `plainK_code_le_plainKNat`: `ZeroParadox/Valuation/KolmogorovComputableBounds.lean`.
+Uses of `plainK_code_le_plainKNat`: `ZeroParadox/Valuation/KolmogorovComputableBounds.lean`,
+`ZeroParadox/Computability/IterateComplexity.lean`, `ZeroParadox/Information/EnsembleTape.lean`.
 
 `v2_kolmogorov_one_way` states all four rows for the 2-adic valuation `v2` on ℕ (`natV2InfinitudeFloor`,
 floor `0` of ℕ, `cx := v2`, members `2 ^ (n + 1)`), whose fibre over `0` of `ℕ∞` holds every odd number

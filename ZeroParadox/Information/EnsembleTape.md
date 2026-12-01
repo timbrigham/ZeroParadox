@@ -8,14 +8,19 @@ Write `K` for plain Kolmogorov complexity (`Kolmogorov.plainK`, kolmogorov-compl
 `K(n)` for `plainKNat U n`, `w↾n` for `cantorPrefix w n`, and "the cube at depth `n`" for the finite set
 `stringsOfLength n` of all `2 ^ n` bit strings of length `n` (`card_stringsOfLength`), whose plain
 complexity as a finite-set model is the library's `plainSetComplexity` (plain complexity of the code of
-the uniform distribution on the set). Every statement takes an optimal `U` (`isOptimalConditional U`).
+the uniform distribution on the set). Every complexity bound here takes an optimal `U`
+(`isOptimalConditional U`); `tapeCx_code_odd`, `cantorPrefix_const`, `const_prefix_computable` and
+`tapeFloor_code_computable_iff` mention no `U`.
 
 ## What the file states, as conditionals
 
 - § I. `fullCube_plainSetComplexity_le` and `plainKNat_le_fullCube_plainSetComplexity`: the cube at depth
   `n` and the number `n` bound each other's complexity up to one additive constant. No tape is involved.
 - § II. `const_prefix_within_const`: for the constant tape at `b` the prefix `w↾n` and `n` bound each
-  other's complexity up to one constant. At `b = false` that tape is ⊥ of `ℕ → Bool`.
+  other's complexity up to one constant. At `b = false` that tape is ⊥ of `ℕ → Bool`. The same prefix
+  is the image of every length-`n` string under the zero pole corner of
+  `ZeroParadox/Computability/IterateComplexity.md` § IV; the `example` after `pole_corner_kolmogorov`
+  in `ZeroParadox/Computability/ComputationCannotBe.lean` § XIII states that link.
 - § III. `MLRandom_prefix_breaks_bridge`: if `w` is Martin-Löf random for the fair coin, then no `c` has
   `K(w↾n) ≤ K(n) + c` for all `n`. No computability hypothesis.
 - § IV. `tapeInfinitudeFloor w`, an `InfinitudeFloor ℕ` (floor `0` of ℕ, members `2 ^ (n + 1)`), equal to
@@ -54,11 +59,18 @@ of `tapeInfinitudeFloor w`, obtained from § III through `plainK_cx_code_le`.
 - Optimality of `U` is a hypothesis of every bound here; the existing control for it is
   `codeAvoiding_reverse_holds` (`ZeroParadox/Valuation/KolmogorovValuation.lean`), under which every
   `encENat` code has `plainK` equal to `⊤`. No control for it is built in this file.
-- First unjustified step in the reading that this file measures the "minimal face" of
-  `tape_totality_two_faces`: that theorem's minimal face is "one condition fixes the law" (its
-  `Reading:` says no description length is measured), while § I measures the description complexity of
-  the cube, a finite set, not of the measure `fairTape`. The two are different quantities, and no theorem
-  here connects them.
+- First unjustified step in the reading that § I measures the "minimal face" of
+  `tape_totality_two_faces` (`ZeroParadox/Information/BottomTotality.lean`). That theorem's `Reading:`
+  (CARRIER) puts the minimal face in two charts: on the point (⊥ of `ℕ → Bool` is not Martin-Löf
+  random, `bot_not_MLRandom`) and on the law (one condition, the unique `p` with
+  `binEntropy p = log 2`, fixes it); the maximal face sits on almost every member (incompressible,
+  `ae_incompressible`). The sentence "no description length is measured" is the `Reading:` of
+  `law_two_faces` (`ZeroParadox/Information/Dial.lean` § VI), about the law: minimal in description,
+  one condition fixing it, is maximal in entropy. § I measures the description complexity of the
+  cube, a finite set, not of the measure `fairTape`, so it measures nothing about the law.
+  `Reading:` CARRIER, in the point chart this file does measure both faces in `K`: § II puts the
+  prefixes of ⊥ of `ℕ → Bool` within a constant of `K(n)`, and § III puts a random member's prefixes
+  above `K(n) + c` for every `c` at some `n`. No theorem here connects either to the law.
 
 ## Prior art (2026-12-01)
 
@@ -84,7 +96,13 @@ of `tapeInfinitudeFloor w`, obtained from § III through `plainK_cx_code_le`.
 - Literature, statement text through theoremsearch, PDFs not read. G. Davie, arXiv 2208.00423, Theorem
   3.2: a sequence is computable iff some `d` has `C(α↾n) ≤ C(n) + d` for all `n`; his Theorem 3.7,
   marked there as Chaitin's, states the same with `C(0ₙ)`, the complexity of `n` zeros, in place of
-  `C(n)`. M. Ferbus-Zanda and S. Grigorieff, arXiv 0801.0289, Theorem 25: computability of a sequence is
+  `C(n)`. V. Vovk and D. Pavlovic, "Universal probability-free prediction", arXiv 1603.04283,
+  Theorem 20, statement text through theoremsearch, PDF not read: `𝐂(oⁿ) = C(n) + O(1)` for the string
+  of `n` copies of one symbol, with prefix and a-priori forms beside it; there the bold `𝐂` is their
+  complexity of a data sequence through laws (the remark beside it: the least complexity of a binary
+  program enumerating a prefix-free set that contains the sequence), not the plain complexity of the
+  string itself, so it is adjacent to `const_prefix_within_const` rather than the same statement.
+  M. Ferbus-Zanda and S. Grigorieff, arXiv 0801.0289, Theorem 25: computability of a sequence is
   equivalent to `|K(a₀…aₙ) − K(n)| ≤ O(1)` among other conditions. § III is consistent with these and is
   derived differently, from the fair-coin rate `brudno_fair_of_MLRandom`. P. Gács, J. Tromp and
   P. Vitányi, "Algorithmic Statistics", arXiv math/0006233, Lemma 3.9: a set written `S_n` is a minimal
@@ -117,6 +135,11 @@ here.
 
 - Nothing here is about the measure `fairTape` as a description: § I measures a finite set.
 - § III is one direction; that a bound failure implies randomness is not stated.
-- § IV shows the class `InfinitudeFloor` does not force computability of the code. It says nothing about
-  `v2`, `cxQ2`, `towerCx` or any other named valuation, whose codes are untouched.
+- § IV shows the class `InfinitudeFloor` does not force computability of the code. The reason is that
+  an `InfinitudeFloor ℕ` constrains `cx` only at the floor and at the members (`cx_floor_eq_iSup`,
+  `cx_member_strictMono`); every other point is free data, and `tapeInfinitudeFloor w` writes the tape
+  into the odd points. A scratch probe of the arc g adversary review elaborated the same freedom
+  another way: `natV2InfinitudeFloor` with `cx` set to `⊤` at every odd point is still an
+  `InfinitudeFloor ℕ`. § IV says nothing about `v2`, `cxQ2`, `towerCx` or any other named valuation,
+  whose codes are untouched.
 - That one object is both the cube's face and a random member's face is a `Reading:`, not a theorem here.
