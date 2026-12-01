@@ -21,7 +21,7 @@ on its reading:
 
 - Read as set inclusion: `t_snap_accessible_proper_subset` (`ZeroParadox/Order/Snap.lean`), at every
   position other than the least element of a ZP semilattice (its hypothesis excludes that element). At the
-  least element itself the up-set is the whole carrier, so there the outside view is replicated. The
+  least element itself the up-set is the whole carrier (Mathlib's `Set.Ici_bot`), so there the outside view is replicated. The
   `example` in § V of the Lean file runs it on ℕ under `max`, where ⊥ of ℕ is 0.
 - Read as either predicate: it holds or fails by carrier, per the list above. So a theorem that uses either
   predicate takes it as an explicit hypothesis.
@@ -59,7 +59,8 @@ on its reading:
 - One direction links `AccessShrinks` to **Dedekind-infinity** (a set equinumerous with a proper subset):
   a failure of `AccessShrinks` at a point `p` other than the least element ⊥ of the carrier makes
   `Set.Ici p`, which omits that least element, a proper subset of the same cardinality, so a carrier failing
-  `AccessShrinks` is Dedekind-infinite. The converse fails: `MOmega` is countably infinite (`mOmega_mk`) and
+  `AccessShrinks` is Dedekind-infinite. This is the argument of the proof of Lemma 2.1 of arXiv:2011.01916
+(p. 3), made there for upho posets. The converse fails: `MOmega` is countably infinite (`mOmega_mk`) and
   satisfies `AccessShrinks` (`mOmega_accessShrinks`). Scratch `example`s compiled 2026-11-30 for each step:
   `Set.Ici p ⊂ Set.univ` with `#(Set.Ici p) = #α` from `p ≠ ⊥` and `¬ #(Set.Ici p) < #α`;
   `¬ AccessShrinks α → Infinite α`; and `Infinite MOmega ∧ AccessShrinks MOmega`. Mathlib's `IsDedekindFiniteMonoid` (`a * b = 1 → b * a = 1`) is the monoid form, related to
