@@ -22,6 +22,7 @@ import ZeroParadox.Multihomed.TwoAdicBend
 import ZeroParadox.Order.PerspectiveReplication
 import ZeroParadox.Order.SnapMotion
 import ZeroParadox.Order.CoverGap
+import ZeroParadox.Valuation.DenseValueSet
 
 /-!
 # Machine-checked characterization index of the snap ⊥ → ε₀ — what the snap IS and IS NOT
@@ -329,6 +330,7 @@ owes no step. -/
 #check @ZeroParadox.accPt_ballRadii_iff               -- Statement: the radii `ballRadii = {2 ^ (-n) | n : ℤ}` of the vertices, in `ℝ≥0∞`, have accumulation points exactly 0 and ⊤ of `ℝ≥0∞`, and each radius is an isolated point (`ballRadii_discrete`). Reading: CARRIER — the radii are discrete away from the two ends and accumulate only at them, the ends at which `WithBot (WithTop ℤ)` has no cover (`end_bot_no_first_step`, `end_top_covers_nothing`); ℤ in ℝ, the control beside it, accumulates nowhere. No first step is supplied, and AX-B1 stays a precondition (chart choice)
 #check @ZeroParadox.real_no_snap                      -- Statement: CARRIER — ℝ is NOT totally disconnected
 #check @ZeroParadox.padic_snaps                       -- Statement: CARRIER — ℚ_p IS totally disconnected. Reading: this removes the obstruction and supplies no first step — norms accumulate at 0 in ANY non-trivially normed field (Mathlib `NormedField.exists_norm_lt`), ℝ included, so that half is not p-adic
+#check @ZeroParadox.totallyDisconnected_not_imp_firstStep -- Statement: ℂ_[2] is totally disconnected and no value in its set of nonzero norm values has a first step; ℚ_[2]'s has `‖2‖ ⋖ 1` (`cp2_q2_separation`, `ZeroParadox/Valuation/DenseValueSet.lean`). Reading: CARRIER, one way: total disconnectedness does not supply the step, non-density of the value set does
 #check @ZeroParadox.snap_dichotomy                    -- Statement: every ℚ_p is totally disconnected and ℝ is not, and for NONTRIVIAL absolute values on ℚ, real and p-adic are exclusive and exhaustive (Ostrowski). ⚠ SCOPE: completions of ℚ only
 #check @ZeroParadox.spanGap_eq_zero_iff_interval      -- Statement: for `S ⊆ ℝ` closed, bounded and nonempty, span minus material (`ediam S - volume S`) is 0 iff `S = Icc (sInf S) (sSup S)`; controls `spanGap_cantorSet` (= 1) and `irr_unit_spanGap_zero_not_ordConnected` (closedness needed) (`ZeroParadox/Reals/ConnectedNoFirstStep.lean`)
 #check @ZeroParadox.q2_arc_zero                       -- Statement: every continuous `γ : ℝ → ℚ_[2]` has `eVariationOn` 0 on every set; in ℂ the unit circle's arc over `[0, θ]` is `θ` (`arc_unitCirc`) and every finite chord sum falls short of it (`chordSum_lt`) (`ZeroParadox/Multihomed/TwoAdicBend.lean` § VIII)
