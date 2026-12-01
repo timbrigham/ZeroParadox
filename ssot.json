@@ -481266,8 +481266,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5533,
-        "files": 269
+        "declarations": 5575,
+        "files": 270
       },
       "entries": [
         {
@@ -481559,6 +481559,44 @@
             ]
           },
           "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0088e8e4-f305-4302-8be8-aaf9b23ff8ab",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_round_same_landings_different_collapse",
+            "short": "floor_round_same_landings_different_collapse"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_round_same_landings_different_collapse",
+            "short": "floor_round_same_landings_different_collapse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -482240,6 +482278,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "014f9889-0c46-4639-bcf6-c61ba162f72b",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_isLanding_iff",
+            "short": "ceil_isLanding_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_isLanding_iff",
+            "short": "ceil_isLanding_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "01699162-d47c-4268-a937-18b7e2ea4b93",
           "new": {
             "file": "ZeroParadox/Settheory/ForkDuality.lean",
@@ -482779,6 +482855,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "022bb86c-bb9a-4fc5-b4ad-d1e0522fc480",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilR_mono",
+            "short": "ceilR_mono"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilR_mono",
+            "short": "ceilR_mono",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -483459,6 +483572,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0300de66-a912-427d-8bd4-f26018b3be68",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_isLanding_iff",
+            "short": "floor_isLanding_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_isLanding_iff",
+            "short": "floor_isLanding_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0304a2c7-293a-43a3-aebe-1b4ff8df8657",
           "new": {
             "file": "ZeroParadox/Ordinal/NaturalOpsPow.lean",
@@ -484003,6 +484154,44 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "03a96f11-63ec-4a8d-985c-59ac2ac7b49c",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ofNucleus_ceil",
+            "short": "ofNucleus_ceil"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ofNucleus_ceil",
+            "short": "ofNucleus_ceil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -485677,6 +485866,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "05c92c22-a384-4c6b-88e9-e0c48b6b9004",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.round_not_nucleus",
+            "short": "round_not_nucleus"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.round_not_nucleus",
+            "short": "round_not_nucleus",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "05e86070-d572-4cbb-b608-7b89ae0eaada",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -486752,6 +486979,43 @@
             ]
           },
           "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "06da436b-5a65-4eba-b700-ef7b96454476",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfControlWord",
+            "short": "nfControlWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfControlWord",
+            "short": "nfControlWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -491028,6 +491292,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0bca33a8-35b7-4212-a798-bd4693dcb4e9",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilR_idem",
+            "short": "ceilR_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilR_idem",
+            "short": "ceilR_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0bd04b75-3820-48cf-b45c-39e3916cdb6c",
           "new": {
             "file": "ZeroParadox/Ordinal/UniverseZoom.lean",
@@ -492208,6 +492510,44 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0cf120e7-de3a-4b5f-9e9e-12f766e604b5",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_upRaises",
+            "short": "ceil_upRaises"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_upRaises",
+            "short": "ceil_upRaises",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -499086,6 +499426,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1588fb10-04cf-4fe9-b5d3-743ae930cf6e",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_not_upLowers",
+            "short": "ceil_not_upLowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_not_upLowers",
+            "short": "ceil_not_upLowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -530635,6 +531013,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "3efddb53-9bde-4dba-af87-ddd2fee996ec",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floorMotion",
+            "short": "floorMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floorMotion",
+            "short": "floorMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "3eff020b-4d6c-4d40-8a6f-46dc5a39125c",
           "new": {
@@ -548316,6 +548732,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "55835c6e-eca2-4be1-9ab3-6031bcfe398e",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.round_threeFifths",
+            "short": "round_threeFifths"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.round_threeFifths",
+            "short": "round_threeFifths",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "559fe863-b2e5-4493-82ed-cca2d1ca2de2",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -549229,6 +549682,44 @@
             ]
           },
           "reason": "Meta helper renamed in source to remove ExtractDeps/Snapshot qualified collision",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "56bdfbbf-d9c4-4a6b-a558-6fc41532a6c2",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_upLowers",
+            "short": "floor_upLowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_upLowers",
+            "short": "floor_upLowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -550635,6 +551126,43 @@
             ]
           },
           "reason": "NO-GO: at every finite stage, not-having-crossed retains positive probability. No finite number of trials makes the crossing certain.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "581fd2bc-d66b-4aff-af6d-e2b97727fc4b",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cancelFirstPair_not_up",
+            "short": "cancelFirstPair_not_up"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cancelFirstPair_not_up",
+            "short": "cancelFirstPair_not_up",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -557807,6 +558335,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "612b9c31-7400-408d-908a-71c66a10c02f",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_upLowers_red",
+            "short": "nf_upLowers_red"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_upLowers_red",
+            "short": "nf_upLowers_red",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "612d3898-1709-45b7-b7e3-ebe607dede3c",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -561891,6 +562456,43 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "66662237-fcd3-4e23-ad0b-a3ea7a9e9f80",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.idem_of_up_eq_some",
+            "short": "idem_of_up_eq_some"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.idem_of_up_eq_some",
+            "short": "idem_of_up_eq_some",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -570034,6 +570636,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "70f0743d-01c0-40b7-a6ac-dd8d8191b9ce",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.round_not_upRaises_not_upLowers",
+            "short": "round_not_upRaises_not_upLowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.round_not_upRaises_not_upLowers",
+            "short": "round_not_upRaises_not_upLowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "70f2e94e-1f3c-4ee2-83d3-a38f68a3f54b",
           "new": {
             "file": "ZeroParadox/Information/Disjunctive.lean",
@@ -574819,6 +575459,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7752ddcb-8c58-4437-8ef8-16bc8995ad26",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.negFloorCeilIso",
+            "short": "negFloorCeilIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.negFloorCeilIso",
+            "short": "negFloorCeilIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "77644648-9ba3-46c1-83cc-87650a1b6cf8",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -576972,6 +577650,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "79e88d70-78a6-49ce-a992-4f753f445577",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_not_upRaises",
+            "short": "floor_not_upRaises"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_not_upRaises",
+            "short": "floor_not_upRaises",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "79ff7b1a-7229-4adb-aab4-cc247d3ed1a9",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -577265,6 +577981,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7a3cc254-072d-4652-9d4a-ac212114c2f1",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.roundMotion",
+            "short": "roundMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.roundMotion",
+            "short": "roundMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7a755be2-f7d4-4ca3-82a0-6d8a58019bae",
           "new": {
             "file": "ZeroParadox/Multihomed/OrbitDie.lean",
@@ -577445,6 +578199,44 @@
             ]
           },
           "reason": "New experimental probe OrbitDichotomy.lean — the 1-or-∞ (no finite middle) dichotomy as an orbit argument (Tim's meta-pattern trunk; linear/scaling branch)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7ab88546-04ad-4cdd-a523-6a8f09344083",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilMotion",
+            "short": "ceilMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilMotion",
+            "short": "ceilMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -583355,6 +584147,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8208af6f-132e-4516-b056-f7afbfd81b6f",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.round_twoFifths",
+            "short": "round_twoFifths"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.round_twoFifths",
+            "short": "round_twoFifths",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "820c2504-46a1-4245-9236-6f5720d1c8a1",
           "new": {
             "file": "ZeroParadox/Information/Disjunctive.lean",
@@ -587779,6 +588608,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "87ce584a-c3b2-45bf-978f-67061763064f",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cancelFirstPair_not_idem",
+            "short": "cancelFirstPair_not_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cancelFirstPair_not_idem",
+            "short": "cancelFirstPair_not_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "87da5875-5858-4b20-8ad8-dc66ce6f9fda",
           "new": {
             "file": "ZeroParadox/Ordinal/SnapNucleusConstructive.lean",
@@ -591549,6 +592415,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8d4a1ccd-2d00-4291-9c5f-481ce4ae26b3",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.round_isLanding_iff",
+            "short": "round_isLanding_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.round_isLanding_iff",
+            "short": "round_isLanding_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8d5081f0-5247-426a-b561-a96e5bbe4baa",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -594483,6 +595387,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "91165882-5f47-4236-bc55-71befd7ac86f",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilR",
+            "short": "ceilR"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilR",
+            "short": "ceilR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "9116aeff-c50b-4065-82aa-855c3d6c051e",
           "new": {
@@ -595920,6 +596862,43 @@
             ]
           },
           "reason": "New experimental probe RequirementsGap.lean — instance-vs-requirements gap as a fork instance (object-level of Tim's conjecture)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "92e03ff8-9b62-412b-a572-5256927b5b16",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfMotion",
+            "short": "nfMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfMotion",
+            "short": "nfMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -599678,6 +600657,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "978a5581-56fa-4ce1-9094-c89b70db2d97",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_isLanding_iff",
+            "short": "nf_isLanding_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_isLanding_iff",
+            "short": "nf_isLanding_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "979216c2-b0ac-450d-8f24-22879f40a712",
           "new": {
             "file": "ZeroParadox/Information/CrossingTrials.lean",
@@ -599851,6 +600867,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "97be8d3b-c8ab-46e3-8d26-d84124658b93",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cancelFirstPair_controlWord",
+            "short": "cancelFirstPair_controlWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cancelFirstPair_controlWord",
+            "short": "cancelFirstPair_controlWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -612088,6 +613141,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a751150d-dd8d-4cdd-8a97-aecdafde0b54",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilNucleus",
+            "short": "ceilNucleus"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceilNucleus",
+            "short": "ceilNucleus",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a76927b2-e392-4cbc-9a70-f873afdb913f",
           "new": {
             "file": "ZeroParadox/Valuation/Scale.lean",
@@ -619851,6 +620942,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "afe7bf3c-550d-43da-959c-be8f33731ad9",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.shiftFloor_not_idem",
+            "short": "shiftFloor_not_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.shiftFloor_not_idem",
+            "short": "shiftFloor_not_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "afe9628c-487d-4b04-b336-f3150a658e49",
           "new": {
@@ -621679,6 +622807,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "b2250d4f-da8a-4653-90b3-c67648e4f4a5",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.shiftFloor_not_up",
+            "short": "shiftFloor_not_up"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.shiftFloor_not_up",
+            "short": "shiftFloor_not_up",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "b22d3ab0-200d-466d-b0cd-aa40d1faad3d",
           "new": {
@@ -623006,6 +624172,44 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b3a5650d-8448-4ca8-9a3e-dc0f0aa5e110",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floorR",
+            "short": "floorR"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floorR",
+            "short": "floorR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627940,6 +629144,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b9c9dc53-cd41-4de9-9d70-402a9ce3afcb",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_half",
+            "short": "floor_half"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_half",
+            "short": "floor_half",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -642897,6 +644138,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ccc1b78b-4e4f-4b07-8f95-2d4c1efd06a0",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.roundR_idem",
+            "short": "roundR_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.roundR_idem",
+            "short": "roundR_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ccc9e3ec-8986-4b60-b1c9-6b3853d82dc3",
           "new": {
             "file": "ZeroParadox/Valuation/Interleave.lean",
@@ -646777,6 +648056,44 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d103f028-8c44-47d0-852f-b01ad3d43fcc",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.roundR",
+            "short": "roundR"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.roundR",
+            "short": "roundR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651938,6 +653255,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d73e6156-dcfa-42d2-b052-dae5bab9494d",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_isLanding_iff_toWord",
+            "short": "nf_isLanding_iff_toWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_isLanding_iff_toWord",
+            "short": "nf_isLanding_iff_toWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d7409068-641f-449f-90f4-0e12e7a18176",
           "new": {
             "file": "ZeroParadox/Category/RecursiveWellFoundedCat.lean",
@@ -655106,6 +656460,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "da7a4dc8-7ada-47d5-9ca5-6d62d9fca3b6",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_upLowers_length",
+            "short": "nf_upLowers_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_upLowers_length",
+            "short": "nf_upLowers_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -663190,6 +664581,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e46349b8-d0b5-407e-a4f7-e7daaec32d28",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_half",
+            "short": "ceil_half"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_half",
+            "short": "ceil_half",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e46cb825-ed87-49d1-b10e-89110450af3e",
           "new": {
             "file": "ZeroParadox/Computability/GroundZero.lean",
@@ -666711,6 +668139,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e84b6db7-1ad1-4846-9f9e-ebae92ff2a2d",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floorR_idem",
+            "short": "floorR_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floorR_idem",
+            "short": "floorR_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category",
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e862204b-e9b5-4b9a-9051-6e28108b629e",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -667956,6 +669422,43 @@
             ]
           },
           "reason": "FinSuppHaar.lean (ruling 130 item 3, 2026-11-28): a probability measure on N -> Bool preserved by every finitely supported xor translation, or by every single-coordinate flip, is preserved by every translation and equals fairTape; iff forms.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e94b74f6-ede3-4dcb-8b68-999965b233e2",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_not_upRaises_red",
+            "short": "nf_not_upRaises_red"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_not_upRaises_red",
+            "short": "nf_not_upRaises_red",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -672235,6 +673738,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ee4633b2-f2ce-47ff-8664-c75d851e90f6",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_ker_iff",
+            "short": "nf_ker_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nf_ker_iff",
+            "short": "nf_ker_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ee484b5c-eb5e-40e9-9cfe-e1e8c79a77f5",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -672778,6 +674318,43 @@
             "role": []
           },
           "reason": "die-premise-controls-1111: first non-members of ADoublingEmb (finite carriers, fin3Motion) and UpLowers (ordinalTowerMotion), first named member of FanIn (fin3Motion at 1). Tim approved batch 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ef497daa-e3bc-4589-85d5-2d69e5e137af",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cancelFirstPair",
+            "short": "cancelFirstPair"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cancelFirstPair",
+            "short": "cancelFirstPair",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
           "verify": {
             "axioms": null,
             "sorry_free": null
