@@ -57,7 +57,7 @@ No `Classical.choice`; at most propositional extensionality and quotient soundne
 
 ## Tier 3 — Proved, Inherits `Classical.choice` From Mathlib (Analytic Realizations)
 
-These *realize* the snap floor inside standard analytic structures and inherit `Classical.choice` from Mathlib's classically-built topology / inner-product / category / probability / computability / ordinal libraries. **The dependence is in the realization, not in any core claim** (those are Tier 1–2). All report `[propext, Classical.choice, Quot.sound]`. **Of the rows below, one is the exception: the fixed-point-free construction, whose `classical` is the framework's own and is not inherited. The framework's other own `classical`s, the die's in `ZeroParadox/Die.lean`, have no row in this table; their reductions are cases 3 to 5 of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV.**
+These *realize* the snap floor inside standard analytic structures and inherit `Classical.choice` from Mathlib's classically-built topology / inner-product / category / probability / computability / ordinal libraries. **The dependence is in the realization, not in any core claim** (those are Tier 1–2). All report `[propext, Classical.choice, Quot.sound]`. **Of the rows below, one is the exception: the fixed-point-free construction, whose `classical` is the framework's own and is not inherited. The die's class witnesses `botCovered_botIntervalTwo_classical`, `Motion.registeredDecidable_of_classical` and `Motion.selectedTotal_of_classical`, in `ZeroParadox/Die.lean`, have no row in this table; their reductions are cases 3 to 5 of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV.**
 
 | Claim | Realization | Lean witness |
 |-------|-------------|--------------|
