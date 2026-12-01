@@ -480786,6 +480786,34 @@
           "run_id": "rc-b216e293-snapcannotbe-2026-12-01",
           "skipped": [],
           "started_utc": "2026-12-01T11:19:27+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "1df9c425a02282d91a4dd8e0a8bd741384edd499",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "06074bcf068efd96fff31df524d044f7d9c1a6d3",
+              "path": "ZeroParadox/Ordinal/CnfLogFibres.lean"
+            },
+            {
+              "git_blob_id": "ebcfee1fa4f3c6f4b06ff6bf4364e2b4e41da9e4",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-01T14:39:47+00:00",
+          "line_sha256": "b70a641050d653b0e969b0d1cb9c94da4980dd6f690156943913b0a81414b04a",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "aba77e939253ff1d6ebb101761b6d746eac0d66d",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/aba77e939253ff1d6ebb101761b6d746eac0d66d.md"
+          },
+          "run_id": "rc-7da57115-cnflogs4-2026-12-01",
+          "skipped": [],
+          "started_utc": "2026-12-01T14:33:22+00:00"
         }
       ],
       "schema_version": "1"
@@ -481466,7 +481494,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5589,
+        "declarations": 5596,
         "files": 270
       },
       "entries": [
@@ -512791,6 +512819,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "27437787-1735-46b3-b469-123ad9241bbb",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_iterate_log_le_iff_lt_nfp",
+            "short": "exists_iterate_log_le_iff_lt_nfp"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_iterate_log_le_iff_lt_nfp",
+            "short": "exists_iterate_log_le_iff_lt_nfp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CL-3/4/5/6 in CnfLogFibres § IV (Tim ruling D-1201-6, 2026-12-01): log ω fixes every fixed point of ω^·, iterates stay above it; exact boundary of finite descent at every floor; fibres, non-injectivity and surjectivity of cellLogDepth f.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "274cc363-eb40-4542-ac92-b78101bc7564",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -530412,6 +530477,43 @@
             "role": []
           },
           "reason": "die-joints-1106: ruling 147 (Tim, 2026-11-06), cut points / joints / dual joints of an order and their instances (ZeroParadox/Order/DieJoints.lean), indexed in DieCannotBe § I, § XXVII, § XXIX",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3dab1016-97fa-4eff-b6ae-93f9872b0b73",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_not_injective",
+            "short": "cellLogDepth_not_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_not_injective",
+            "short": "cellLogDepth_not_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land CL-3/4/5/6 in CnfLogFibres § IV (Tim ruling D-1201-6, 2026-12-01): log ω fixes every fixed point of ω^·, iterates stay above it; exact boundary of finite descent at every floor; fibres, non-injectivity and surjectivity of cellLogDepth f.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -554251,6 +554353,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "5bb3796b-ef4b-4057-a968-b6c39bc16d71",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_omega0_eq_self_of_opow_eq",
+            "short": "log_omega0_eq_self_of_opow_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_omega0_eq_self_of_opow_eq",
+            "short": "log_omega0_eq_self_of_opow_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CL-3/4/5/6 in CnfLogFibres § IV (Tim ruling D-1201-6, 2026-12-01): log ω fixes every fixed point of ω^·, iterates stay above it; exact boundary of finite descent at every floor; fibres, non-injectivity and surjectivity of cellLogDepth f.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5bbeaacc-f7c4-40b5-950b-c75f2fedc5e0",
           "new": {
@@ -564625,6 +564764,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "68c526d7-5e47-4b81-ab2d-1380e171a159",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_eq_zero_iff",
+            "short": "cellLogDepth_eq_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_eq_zero_iff",
+            "short": "cellLogDepth_eq_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CL-3/4/5/6 in CnfLogFibres § IV (Tim ruling D-1201-6, 2026-12-01): log ω fixes every fixed point of ω^·, iterates stay above it; exact boundary of finite descent at every floor; fibres, non-injectivity and surjectivity of cellLogDepth f.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "68cc7adf-8195-4c7d-adec-2c9d5247c9ba",
           "new": {
             "file": "ZeroParadox/Settheory/QuineHost.lean",
@@ -565957,6 +566133,43 @@
             ]
           },
           "reason": "The survival recurrence for repeated crossings closes to a power. Independence is an explicit hypothesis, not a definition.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6aad11a2-f32f-4545-b460-f5fc3217c4fa",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_surjective",
+            "short": "cellLogDepth_surjective"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_surjective",
+            "short": "cellLogDepth_surjective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CL-3/4/5/6 in CnfLogFibres § IV (Tim ruling D-1201-6, 2026-12-01): log ω fixes every fixed point of ω^·, iterates stay above it; exact boundary of finite descent at every floor; fibres, non-injectivity and surjectivity of cellLogDepth f.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -574682,6 +574895,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "75c1d48b-0361-416e-b109-39c33c47b596",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.le_iterate_log_of_opow_eq",
+            "short": "le_iterate_log_of_opow_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.le_iterate_log_of_opow_eq",
+            "short": "le_iterate_log_of_opow_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CL-3/4/5/6 in CnfLogFibres § IV (Tim ruling D-1201-6, 2026-12-01): log ω fixes every fixed point of ω^·, iterates stay above it; exact boundary of finite descent at every floor; fibres, non-injectivity and surjectivity of cellLogDepth f.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651330,6 +651580,43 @@
             ]
           },
           "reason": "Land CnfLogFibres (2026-11-30 probe): fibres of cnfLogDepth are the tower intervals; cnfRank = cnfLogDepth + 1; cnf_log_encode not injective, no left inverse; retraction onto the tower.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d40d85a1-0f2a-42e0-b32d-cbc3c8258f5d",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_eq_succ_iff",
+            "short": "cellLogDepth_eq_succ_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_eq_succ_iff",
+            "short": "cellLogDepth_eq_succ_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land CL-3/4/5/6 in CnfLogFibres § IV (Tim ruling D-1201-6, 2026-12-01): log ω fixes every fixed point of ω^·, iterates stay above it; exact boundary of finite descent at every floor; fibres, non-injectivity and surjectivity of cellLogDepth f.",
           "verify": {
             "axioms": null,
             "sorry_free": null

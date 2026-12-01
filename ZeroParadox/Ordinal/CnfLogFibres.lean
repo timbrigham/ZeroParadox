@@ -221,27 +221,37 @@ example (m : ℕ) (α : Ordinal) :
     Function.iterate_succ_apply]
   simp [omegaTowerAbove]
 
-/-- `Statement:` `log ω 0 = 0 ∧ ω ^ 0 ≠ 0 ∧ log ω ε₀ = ε₀ ∧ ω ^ ε₀ = ε₀` in `Ordinal`. At 0, ⊥ of
-`Ordinal`, the first is Mathlib's convention (`Ordinal.log_zero_right`) and 0 is not fixed by `ω^·`
-(`bot_is_not_a_step`); at ε₀ the third follows from the fourth by `Ordinal.log_opow`. -/
-theorem log_omega0_fixes_zero_and_epsilon0 :
-    log ω (0 : Ordinal.{u}) = 0 ∧ ω ^ (0 : Ordinal.{u}) ≠ 0 ∧
-    log ω (epsilon 0 : Ordinal.{u}) = epsilon 0 ∧ ω ^ (epsilon 0 : Ordinal.{u}) = epsilon 0 := by
-  refine ⟨log_zero_right _, by simp, ?_, omega0_opow_epsilon 0⟩
-  conv_lhs => rw [← omega0_opow_epsilon 0]
+/-- `Statement:` every fixed point `e` of `ω^·` (an epsilon number) is fixed by `Ordinal.log ω`. -/
+theorem log_omega0_eq_self_of_opow_eq {e : Ordinal.{u}} (he : ω ^ e = e) : log ω e = e := by
+  conv_lhs => rw [← he]
   exact log_opow one_lt_omega0 _
 
-/-- `Statement:` for `ε₀ ≤ α`, every iterate `(Ordinal.log ω)^[m] α` is at least ε₀. -/
-theorem epsilon0_le_iterate_log (m : ℕ) (α : Ordinal.{u}) (h : epsilon 0 ≤ α) :
-    epsilon 0 ≤ (fun a => log ω a)^[m] α := by
+/-- `Statement:` the instance at ε₁: `log ω ε₁ = ε₁`. -/
+example : log ω (epsilon 1 : Ordinal) = epsilon 1 := log_omega0_eq_self_of_opow_eq (omega0_opow_epsilon 1)
+
+/-- `Statement:` `log ω 0 = 0 ∧ ω ^ 0 ≠ 0 ∧ log ω ε₀ = ε₀ ∧ ω ^ ε₀ = ε₀` in `Ordinal`. At 0, ⊥ of
+`Ordinal`, the first is Mathlib's convention (`Ordinal.log_zero_right`) and 0 is not fixed by `ω^·`
+(`bot_is_not_a_step`); at ε₀ the third follows from the fourth (`log_omega0_eq_self_of_opow_eq`). -/
+theorem log_omega0_fixes_zero_and_epsilon0 :
+    log ω (0 : Ordinal.{u}) = 0 ∧ ω ^ (0 : Ordinal.{u}) ≠ 0 ∧
+    log ω (epsilon 0 : Ordinal.{u}) = epsilon 0 ∧ ω ^ (epsilon 0 : Ordinal.{u}) = epsilon 0 :=
+  ⟨log_zero_right _, by simp, log_omega0_eq_self_of_opow_eq (omega0_opow_epsilon 0),
+    omega0_opow_epsilon 0⟩
+
+/-- `Statement:` for every fixed point `e` of `ω^·` and `e ≤ α`, every iterate
+`(Ordinal.log ω)^[m] α` is at least `e`. -/
+theorem le_iterate_log_of_opow_eq {e : Ordinal.{u}} (he : ω ^ e = e) (m : ℕ) (α : Ordinal.{u})
+    (h : e ≤ α) : e ≤ (fun a => log ω a)^[m] α := by
   induction m generalizing α with
   | zero => exact h
   | succ m ih =>
     rw [Function.iterate_succ_apply]
-    apply ih
-    calc (epsilon 0 : Ordinal.{u}) = log ω (epsilon 0 : Ordinal.{u}) :=
-          log_omega0_fixes_zero_and_epsilon0.{u}.2.2.1.symm
-      _ ≤ log ω α := log_mono_right _ h
+    exact ih _ ((log_omega0_eq_self_of_opow_eq he).symm.le.trans (log_mono_right _ h))
+
+/-- `Statement:` the instance `e = ε₀` of `le_iterate_log_of_opow_eq`. -/
+theorem epsilon0_le_iterate_log (m : ℕ) (α : Ordinal.{u}) (h : epsilon 0 ≤ α) :
+    epsilon 0 ≤ (fun a => log ω a)^[m] α :=
+  le_iterate_log_of_opow_eq (omega0_opow_epsilon 0) m α h
 
 /-- `Statement:` so for `ε₀ ≤ α`, an iterate is at or below ε₀ exactly when it equals ε₀. -/
 example (m : ℕ) (α : Ordinal) (h : epsilon 0 ≤ α) :
@@ -289,6 +299,14 @@ theorem omegaTowerAbove_lt_nfp (f : Ordinal.{u}) (n : ℕ) :
     omegaTowerAbove f n < nfp (fun a => ω ^ a) (Order.succ f) :=
   lt_of_lt_of_le (omegaTowerAbove_strictMono f (Nat.lt_succ_self n)) (iterate_le_nfp _ _ _)
 
+/-- `Statement:` for every floor `f` and ordinal `α`,
+`(∃ m, (Ordinal.log ω)^[m] α ≤ f) ↔ α < nfp (ω^·) (succ f)`: below that fixed point finitely many
+logs reach `f` or below, and at or above it no finite number does. -/
+theorem exists_iterate_log_le_iff_lt_nfp (f α : Ordinal.{u}) :
+    (∃ m, (fun a => log ω a)^[m] α ≤ f) ↔ α < nfp (fun a => ω ^ a) (Order.succ f) :=
+  ⟨fun ⟨m, hm⟩ => ((iterate_log_le_iff_lt_omegaTowerAbove f m α).1 hm).trans
+    (omegaTowerAbove_lt_nfp f m), exists_iterate_log_le_of_lt_nfp f α⟩
+
 /-- `Statement:` `n` iterations of `Ordinal.log ω` leave `omegaTowerAbove f n` above `f`, and
 `n + 1` bring it to `f` or below. -/
 theorem iterate_log_omegaTowerAbove (f : Ordinal.{u}) (n : ℕ) :
@@ -311,24 +329,64 @@ theorem cellLogDepth_omegaTowerAbove (f : Ordinal.{u}) (n : ℕ) :
   rw [iterate_log_le_iff_lt_omegaTowerAbove] at h
   exact absurd h (not_lt.2 ((omegaTowerAbove_strictMono f).monotone (Nat.lt_succ_iff.1 hm)))
 
-/-- `Statement:` INVARIANT over floors `f`: the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is
-`{2 ^ n | n : ℕ}`, at 0 of `Ordinal` and at ε₀ alike. -/
+/-- `Statement:` `cellLogDepth f α = 0 ↔ α ≤ f`. -/
+theorem cellLogDepth_eq_zero_iff (f : Ordinal.{u})
+    (α : {α : Ordinal.{u} // α < nfp (fun a => ω ^ a) (Order.succ f)}) :
+    cellLogDepth f α = 0 ↔ α.1 ≤ f := by
+  unfold cellLogDepth
+  rw [Nat.find_eq_zero]
+  rfl
+
+/-- `Statement:` `cellLogDepth f α = n + 1 ↔ omegaTowerAbove f n ≤ α < omegaTowerAbove f (n + 1)`. -/
+theorem cellLogDepth_eq_succ_iff (f : Ordinal.{u})
+    (α : {α : Ordinal.{u} // α < nfp (fun a => ω ^ a) (Order.succ f)}) (n : ℕ) :
+    cellLogDepth f α = n + 1 ↔ omegaTowerAbove f n ≤ α.1 ∧ α.1 < omegaTowerAbove f (n + 1) := by
+  unfold cellLogDepth
+  rw [Nat.find_eq_iff]
+  simp only [iterate_log_le_iff_lt_omegaTowerAbove, not_lt]
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨h2 n (Nat.lt_succ_self n), h1⟩
+  · rintro ⟨h1, h2⟩
+    exact ⟨h2, fun m hm => le_trans ((omegaTowerAbove_strictMono f).monotone
+      (Nat.lt_succ_iff.1 hm)) h1⟩
+
+/-- `Statement:` `cellLogDepth f` is not injective: `succ f` and `succ (succ f)` both have depth 1.
+At the floor 0 of `Ordinal` the pair is 1 and 2, as in `cnf_log_encode_one_eq_two` (§ III). -/
+theorem cellLogDepth_not_injective (f : Ordinal.{u}) : ¬ Function.Injective (cellLogDepth f) := by
+  intro hinj
+  have h1 : Order.succ f < omegaTowerAbove f 1 := omegaTowerAbove_strictMono f Nat.zero_lt_one
+  have h2 : Order.succ (Order.succ f) < omegaTowerAbove f 1 := by
+    have hl : Order.IsSuccLimit (omegaTowerAbove f 1) := by
+      rw [omegaTowerAbove_succ]
+      exact isSuccLimit_opow_left isSuccLimit_omega0 (omegaTowerAbove_pos f 0).ne'
+    exact hl.succ_lt h1
+  have hlt := omegaTowerAbove_lt_nfp f 1
+  have e1 : cellLogDepth f ⟨Order.succ f, h1.trans hlt⟩ = 0 + 1 :=
+    (cellLogDepth_eq_succ_iff f _ 0).2 ⟨le_rfl, h1⟩
+  have e2 : cellLogDepth f ⟨Order.succ (Order.succ f), h2.trans hlt⟩ = 0 + 1 :=
+    (cellLogDepth_eq_succ_iff f _ 0).2 ⟨Order.le_succ _, h2⟩
+  have := congrArg Subtype.val (hinj (e1.trans e2.symm))
+  exact (Order.lt_succ (Order.succ f)).ne this
+
+/-- `Statement:` at the floor 0 of `Ordinal` the witnesses `succ 0` and `succ (succ 0)` are 1 and 2. -/
+example : Order.succ (0 : Ordinal) = 1 ∧ Order.succ (Order.succ (0 : Ordinal)) = 2 := by
+  simp only [Order.succ_eq_add_one, zero_add, one_add_one_eq_two, and_self]
+
+/-- `Statement:` `cellLogDepth f` is surjective onto ℕ. -/
+theorem cellLogDepth_surjective (f : Ordinal.{u}) : Function.Surjective (cellLogDepth f) := by
+  intro n
+  cases n with
+  | zero =>
+    exact ⟨⟨f, (Order.lt_succ f).trans_le (le_nfp _ _)⟩, (cellLogDepth_eq_zero_iff f _).2 le_rfl⟩
+  | succ k => exact ⟨_, cellLogDepth_omegaTowerAbove f k⟩
+
+/-- `Statement:` for every floor `f`, the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is
+`{2 ^ n | n : ℕ}`. INVARIANT over floors is only `cellLogDepth_surjective`, at 0 of `Ordinal` and
+at ε₀ alike; the fibres vary with `f` (`cellLogDepth_eq_succ_iff`). -/
 theorem range_two_pow_cellLogDepth (f : Ordinal.{u}) :
-    Set.range (fun α => (2 : ℤ_[2]) ^ cellLogDepth f α) = Set.range (fun n : ℕ => (2 : ℤ_[2]) ^ n) := by
-  ext x; constructor
-  · rintro ⟨α, rfl⟩; exact ⟨_, rfl⟩
-  · rintro ⟨n, rfl⟩
-    cases n with
-    | zero =>
-      refine ⟨⟨f, lt_of_lt_of_le (Order.lt_succ f) (le_nfp _ _)⟩, ?_⟩
-      have : cellLogDepth f ⟨f, lt_of_lt_of_le (Order.lt_succ f) (le_nfp _ _)⟩ = 0 := by
-        unfold cellLogDepth
-        rw [Nat.find_eq_zero]
-        exact le_rfl
-      simp only [this]
-    | succ k =>
-      exact ⟨⟨omegaTowerAbove f k, omegaTowerAbove_lt_nfp f k⟩, by
-        simp only [cellLogDepth_omegaTowerAbove]⟩
+    Set.range (fun α => (2 : ℤ_[2]) ^ cellLogDepth f α) = Set.range (fun n : ℕ => (2 : ℤ_[2]) ^ n) :=
+  (cellLogDepth_surjective f).range_comp (fun n : ℕ => (2 : ℤ_[2]) ^ n)
 
 end ZeroParadox
 
@@ -358,14 +416,21 @@ open ZeroParadox
 #print axioms omegaTowerAbove_succ
 #print axioms omegaTowerAbove_pos
 #print axioms iterate_log_le_iff_lt_omegaTowerAbove
+#print axioms log_omega0_eq_self_of_opow_eq
 #print axioms log_omega0_fixes_zero_and_epsilon0
+#print axioms le_iterate_log_of_opow_eq
 #print axioms epsilon0_le_iterate_log
 #print axioms exists_iterate_log_le_of_lt_nfp
 #print axioms succ_lt_omega0_opow_succ
 #print axioms omegaTowerAbove_strictMono
 #print axioms omegaTowerAbove_lt_nfp
+#print axioms exists_iterate_log_le_iff_lt_nfp
 #print axioms iterate_log_omegaTowerAbove
 #print axioms cellLogDepth
 #print axioms cellLogDepth_omegaTowerAbove
+#print axioms cellLogDepth_eq_zero_iff
+#print axioms cellLogDepth_eq_succ_iff
+#print axioms cellLogDepth_not_injective
+#print axioms cellLogDepth_surjective
 #print axioms range_two_pow_cellLogDepth
 end PurityCheck

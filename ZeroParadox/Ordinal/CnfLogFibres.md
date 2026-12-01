@@ -29,25 +29,35 @@ injective.
 - `iterate_log_le_iff_lt_omegaTowerAbove`: `m` iterations of `Ordinal.log ω` land at or below `f`
   iff the ordinal lies below `omegaTowerAbove f m`. At 0 of `Ordinal` this is
   `iterate_log_eq_zero_iff` (the control `example` after it).
-- `exists_iterate_log_le_of_lt_nfp`: every ordinal below `nfp (ω^·) (succ f)` reaches `f` or below in
-  finitely many logs. At the floor ε₀ (epsilon-zero) that bound is ε₁ (the `example` after it, from
-  `Ordinal.epsilon_add_one_eq_nfp`).
+- `exists_iterate_log_le_iff_lt_nfp`: an ordinal reaches `f` or below in finitely many logs exactly
+  when it lies below `nfp (ω^·) (succ f)`, the fixed point seeded strictly above `f`; the forward
+  half alone is `exists_iterate_log_le_of_lt_nfp`. At the floor 0 of `Ordinal` that bound is ε₀
+  (epsilon-zero), at the floor ε₀ it is ε₁ (the `example` after `exists_iterate_log_le_of_lt_nfp`,
+  from `Ordinal.epsilon_add_one_eq_nfp`).
 - `iterate_log_omegaTowerAbove`: `n` logs leave stage `n` above `f` and `n + 1` bring it to `f` or
   below. So `cellLogDepth f`, the least such count, is exactly `n + 1` there
   (`cellLogDepth_omegaTowerAbove`). Depth 0 is every `α ≤ f` in the domain, `f` included, and no
   tower stage (the `m = 0` case of `iterate_log_le_iff_lt_omegaTowerAbove`); `α = f` is the witness
   `range_two_pow_cellLogDepth` uses. Together, the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is `{2 ^ n | n : ℕ}`
   for every floor `f` (`range_two_pow_cellLogDepth`).
+- `cellLogDepth_eq_zero_iff` and `cellLogDepth_eq_succ_iff`: the fibres of `cellLogDepth f`, depth 0
+  is `α ≤ f` and depth `n + 1` is `[omegaTowerAbove f n, omegaTowerAbove f (n + 1))`.
+- `cellLogDepth_not_injective`: `succ f` and `succ (succ f)` share depth 1. It is the floor-relative
+  form of `cnf_log_encode_one_eq_two` (§ III); at the floor 0 of `Ordinal` the pair is 1 and 2 (the
+  `example` after it).
+- `cellLogDepth_surjective`: the depth is onto ℕ at every floor. That surjectivity is what
+  `range_two_pow_cellLogDepth` keeps INVARIANT over floors; the fibres vary with `f`.
 - `log_omega0_fixes_zero_and_epsilon0`: `log ω` fixes 0 of `Ordinal` and ε₀, for different reasons.
   At 0, ⊥ of `Ordinal`, arriving is genuine (one `log ω` sends every `α` with `0 < α < ω` to 0:
   `iterate_log_le_iff_lt_omegaTowerAbove` at `f = 0`, `m = 1`; `Ordinal.log_one_right` is the case
   `α = 1`) and staying is not: no power of ω is at most 0, and Mathlib's `Ordinal.log` docstring says it special-cases
   `log b 0 = 0` (`Ordinal.log_zero_right`), while `ω ^ 0 ≠ 0` (`bot_is_not_a_step`). At ε₀,
   `ω ^ ε₀ = ε₀`, so `log ω ε₀ = ε₀`. At or above ε₀ every iterate stays at least ε₀
-  (`epsilon0_le_iterate_log`), so "at or below ε₀" there means "equal to ε₀". In the other chart, ε₀
+  (`epsilon0_le_iterate_log`, the instance `e = ε₀` of `le_iterate_log_of_opow_eq`, which holds at
+  every fixed point `e` of `ω^·`), so "at or below ε₀" there means "equal to ε₀". In the other chart, ε₀
   is ⊥ of the carrier `Set.Ici ε₀`, never ⊥ of `Ordinal` (`ZeroParadox/Ordinal/Epsilon0CannotBe.lean`
   § I-b); the iterates stay in that carrier, and ε₀, its floor, is a genuine fixed point of `log ω`,
-  not the only one (`log ω ε₁ = ε₁`, checked in a scratch probe, not stated in the corpus).
+  not the only one (`log_omega0_eq_self_of_opow_eq`; `log ω ε₁ = ε₁` is the `example` after it).
 
 ## Directions
 
@@ -56,10 +66,12 @@ injective.
   (`Function.LeftInverse.injective`).
 - `cnfRank = cnfLogDepth + 1` implies `cnf_encode = 2 * cnf_log_encode`, so injectivity of either map
   would transfer to the other; both fail.
-- § IV: `iterate_log_le_iff_lt_omegaTowerAbove` is both directions. The file derives
-  `log ω ε₀ = ε₀` from `ω ^ ε₀ = ε₀` via `Ordinal.log_opow`; the converse (a nonzero fixed point of
-  `log ω` is fixed by `ω^·`) is not proved in this file, see Prior art (`log_lt_self_of_ne_fp`). It
-  fails at 0 of `Ordinal`: `log ω 0 = 0` holds without 0 being fixed by `ω^·`.
+- § IV: `iterate_log_le_iff_lt_omegaTowerAbove`, `exists_iterate_log_le_iff_lt_nfp` and the two
+  fibre iffs are both directions. The file derives `log ω e = e` from `ω ^ e = e`
+  (`log_omega0_eq_self_of_opow_eq`, via `Ordinal.log_opow`); the converse (a nonzero fixed point of
+  `log ω` is fixed by `ω^·`) is not proved in this file, see Prior art (`log_lt_self_of_ne_fp`).
+  Without the nonzero hypothesis, the converse fails at 0 of `Ordinal`: `log ω 0 = 0` holds without
+  0 being fixed by `ω^·`.
 
 ## Prior art
 
