@@ -160,7 +160,10 @@ example : (∀ a : Ordinal.{u}, Ordinal.nfp (fun α => Ordinal.omega0 ^ α) a =
   exact ⟨key, (key 0).2 ZeroParadox.bot_is_not_a_step⟩
 #check @ZeroParadox.iterate_log_le_iff_lt_omegaTowerAbove -- Statement: at every floor `f`, `(log ω)^[m] α ≤ f ↔ α < (ω^·)^[m] (succ f)`; so an ordinal reaches `f` or below in finitely many `log ω` steps exactly when it lies below `nfp (ω^·) (succ f)`, the fixed point seeded strictly above f, and never from at or above it (`exists_iterate_log_le_iff_lt_nfp`, `ZeroParadox/Ordinal/CnfLogFibres.lean` § IV)
 #check @ZeroParadox.log_omega0_fixes_zero_and_epsilon0 -- Statement: `log ω 0 = 0` by Mathlib's convention while `ω ^ 0 ≠ 0`, at 0, ⊥ of `Ordinal`; `log ω ε₀ = ε₀` because `ω ^ ε₀ = ε₀`
+#check @ZeroParadox.log_omega0_eq_self_iff_opow_eq -- Statement: for `e ≠ 0`, `log ω e = e ↔ ω ^ e = e`; ε₀, ⊥ of `Set.Ici ε₀`, satisfies both sides, and 0, ⊥ of `Ordinal`, is the one fixed point of `log ω` that `ω^·` does not fix
 #check @ZeroParadox.range_two_pow_cellLogDepth -- Statement: for every floor `f`, the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is `{2 ^ n | n : ℕ}`; INVARIANT over floors is the depth's surjectivity onto ℕ (`cellLogDepth_surjective`), while the fibres vary with `f` (`cellLogDepth_eq_succ_iff`)
+#check @ZeroParadox.cellLogDepth_zero_eq_cnfLogDepth -- Statement: for every `α < ε₀`, `cellLogDepth 0 α = cnfLogDepth α`: at the floor 0, ⊥ of `Ordinal`, the floor-relative depth is the log-depth below ε₀; at the floor ε₀, ⊥ of `Set.Ici ε₀`, the cell runs up to ε₁ instead (the ε₁ `example` in `ZeroParadox/Ordinal/CnfLogFibres.lean` § IV)
+#check @ZeroParadox.cnf_log_encode_eq_two_pow_cellLogDepth_zero -- Statement: for every `α < ε₀`, `cnf_log_encode α = 2 ^ cellLogDepth 0 α` in ℤ_[2]
 -- Statement: the strict form in the floor-below boundary model: `↑ε₀` is the least closed point
 -- (landing) of `phaseUpAndOver.up` strictly above ⊥ of `WithBot Ordinal`.
 #check @ZeroParadox.phase_epsilon0_isLeast_landing_above_floor

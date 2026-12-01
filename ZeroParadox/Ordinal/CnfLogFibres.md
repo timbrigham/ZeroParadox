@@ -32,21 +32,28 @@ injective.
 - `exists_iterate_log_le_iff_lt_nfp`: an ordinal reaches `f` or below in finitely many logs exactly
   when it lies below `nfp (ω^·) (succ f)`, the fixed point seeded strictly above `f`; the forward
   half alone is `exists_iterate_log_le_of_lt_nfp`. At the floor 0 of `Ordinal` that bound is ε₀
-  (epsilon-zero), at the floor ε₀ it is ε₁ (the `example` after `exists_iterate_log_le_of_lt_nfp`,
-  from `Ordinal.epsilon_add_one_eq_nfp`).
+  (epsilon-zero) (`nfp_opow_succ_zero_eq_epsilon0`, the `n = 0` case of `ordinalCornerStep_iterate`
+  in `ZeroParadox/Order/UpAndOver.lean`); at the floor ε₀ it is ε₁ (the `example` after
+  `exists_iterate_log_le_of_lt_nfp`, from `Ordinal.epsilon_add_one_eq_nfp`).
 - `iterate_log_omegaTowerAbove`: `n` logs leave stage `n` above `f` and `n + 1` bring it to `f` or
   below. So `cellLogDepth f`, the least such count, is exactly `n + 1` there
-  (`cellLogDepth_omegaTowerAbove`). Depth 0 is every `α ≤ f` in the domain, `f` included, and no
-  tower stage (the `m = 0` case of `iterate_log_le_iff_lt_omegaTowerAbove`); `α = f` is the witness
-  `range_two_pow_cellLogDepth` uses. Together, the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is `{2 ^ n | n : ℕ}`
-  for every floor `f` (`range_two_pow_cellLogDepth`).
+  (`cellLogDepth_omegaTowerAbove`), and no tower stage has depth 0.
 - `cellLogDepth_eq_zero_iff` and `cellLogDepth_eq_succ_iff`: the fibres of `cellLogDepth f`, depth 0
-  is `α ≤ f` and depth `n + 1` is `[omegaTowerAbove f n, omegaTowerAbove f (n + 1))`.
-- `cellLogDepth_not_injective`: `succ f` and `succ (succ f)` share depth 1. It is the floor-relative
-  form of `cnf_log_encode_one_eq_two` (§ III); at the floor 0 of `Ordinal` the pair is 1 and 2 (the
-  `example` after it).
-- `cellLogDepth_surjective`: the depth is onto ℕ at every floor. That surjectivity is what
-  `range_two_pow_cellLogDepth` keeps INVARIANT over floors; the fibres vary with `f`.
+  is `α ≤ f`, `f` included, and depth `n + 1` is `[omegaTowerAbove f n, omegaTowerAbove f (n + 1))`.
+  The fibres depend on `f`: the ordinal 1 has depth 1 at the floor 0 and depth 0 at the floor 1 (the
+  `example` after `range_two_pow_cellLogDepth`).
+- `cellLogDepth_not_injective`: `succ f` and `succ (succ f)` share depth 1; at the floor 0 of
+  `Ordinal` the pair is 1 and 2 (the `example` after it), the pair of `cnf_log_encode_one_eq_two`
+  (§ III).
+- `cellLogDepth_surjective`: the depth is onto ℕ at every floor; depth 0 is reached at `α = f`
+  (its zero case, through `cellLogDepth_eq_zero_iff`). So the range of `α ↦ 2 ^ cellLogDepth f α` in
+  ℤ_[2] is `{2 ^ n | n : ℕ}` for every floor `f` (`range_two_pow_cellLogDepth`): that surjectivity
+  is what the range statement keeps INVARIANT over floors, while the fibres vary with `f`.
+- At the floor 0 of `Ordinal`, § IV is §§ I–III: `omegaTowerAbove 0 n = omegaTower (n + 1)`
+  (`omegaTowerAbove_zero`), `cellLogDepth 0 α = cnfLogDepth α` for every `α < ε₀`
+  (`cellLogDepth_zero_eq_cnfLogDepth`), and so `cnf_log_encode α = 2 ^ cellLogDepth 0 α`
+  (`cnf_log_encode_eq_two_pow_cellLogDepth_zero`). At the floor ε₀, ⊥ of `Set.Ici ε₀`, the domain
+  is `α < ε₁` instead (the ε₁ `example` above).
 - `log_omega0_fixes_zero_and_epsilon0`: `log ω` fixes 0 of `Ordinal` and ε₀, for different reasons.
   At 0, ⊥ of `Ordinal`, arriving is genuine (one `log ω` sends every `α` with `0 < α < ω` to 0:
   `iterate_log_le_iff_lt_omegaTowerAbove` at `f = 0`, `m = 1`; `Ordinal.log_one_right` is the case
@@ -67,11 +74,13 @@ injective.
 - `cnfRank = cnfLogDepth + 1` implies `cnf_encode = 2 * cnf_log_encode`, so injectivity of either map
   would transfer to the other; both fail.
 - § IV: `iterate_log_le_iff_lt_omegaTowerAbove`, `exists_iterate_log_le_iff_lt_nfp` and the two
-  fibre iffs are both directions. The file derives `log ω e = e` from `ω ^ e = e`
-  (`log_omega0_eq_self_of_opow_eq`, via `Ordinal.log_opow`); the converse (a nonzero fixed point of
-  `log ω` is fixed by `ω^·`) is not proved in this file, see Prior art (`log_lt_self_of_ne_fp`).
+  fibre iffs are both directions. `ω ^ e = e` implies `log ω e = e`
+  (`log_omega0_eq_self_of_opow_eq`, via `Ordinal.log_opow`), and for `e ≠ 0` the two are equivalent
+  (`log_omega0_eq_self_iff_opow_eq`, via `Ordinal.opow_log_le_self` and `Ordinal.right_le_opow`).
   Without the nonzero hypothesis, the converse fails at 0 of `Ordinal`: `log ω 0 = 0` holds without
   0 being fixed by `ω^·`.
+- At the floor 0 of `Ordinal`, `cellLogDepth_zero_eq_cnfLogDepth` is an equality, so it runs both
+  ways: every § I–III fact about `cnfLogDepth` is a fact about `cellLogDepth 0` and back.
 
 ## Prior art
 
@@ -105,10 +114,16 @@ injective.
   hyperlogarithms `ℓ^ξ` with `ℓ^ξ 0 = 0` stipulated, and Lemma 4.1, whose strict clause runs one way
   only (`α < e^ξ β` gives `ℓ^ξ α < β`) beside a separate equality clause. Their `ℓ` is the end-logarithm (the last Cantor-normal-form exponent), under which the
   § IV iff fails (`ℓ(ω^ω + 1) = 0`).
-- § IV, the converse, for every nonzero `b`: `log_lt_self_of_ne_fp` in paulklemstine/Lean@97c0b276
+- § IV, the converse, adjacent: `log_lt_self_of_ne_fp` in paulklemstine/Lean@97c0b276
   (`Catalog/Bridges/OrdinalAnalysisBridgeContinuity.lean`), `b ≠ 0 → ω ^ b ≠ b → log ω b < b` at
   `Ordinal.{0}`: a nonzero fixed point of `log ω` is a fixed point of `ω^·`. Source read at that
-  commit, not elaborated here.
+  commit, not elaborated here. `log_omega0_eq_self_iff_opow_eq` states both directions at every
+  universe. At the pinned Mathlib, `exact?` closed neither it nor its converse half nor
+  `nfp_opow_succ_zero_eq_epsilon0` (2026-12-01; a fact about the probe, not the library).
+- § IV at the floor 0, adjacent: Isabelle AFP *Countable Ordinals* (Brian Huffman, 2005),
+  `thys/Ordinal/OrdinalOmega.thy`, read at isabelle-prover/mirror-afp-devel@e2e37a66:
+  `oLog_omega_less`, `0 < x → x < ε₀ → oLog ω x < x`, the one-step strict descent below ε₀, beside
+  `omega_exp_epsilon0`, `ω ** ε₀ = ε₀`. Source read, not run.
 
 ## Fences
 

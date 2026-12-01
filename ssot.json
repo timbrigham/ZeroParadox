@@ -481494,7 +481494,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5596,
+        "declarations": 5601,
         "files": 270
       },
       "entries": [
@@ -500170,6 +500170,44 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "16182e6d-28bc-44b4-bed7-018bf8633a9b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cnf_log_encode_eq_two_pow_cellLogDepth_zero",
+            "short": "cnf_log_encode_eq_two_pow_cellLogDepth_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cnf_log_encode_eq_two_pow_cellLogDepth_zero",
+            "short": "cnf_log_encode_eq_two_pow_cellLogDepth_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "CnfLogFibres § IV link items (Tim ruling D-1201-13, 2026-12-01): the converse log ω e = e ↔ ω ^ e = e for e ≠ 0, and the floor-0 bridge from § IV to §§ I-III (nfp (ω^·) (succ 0) = ε₀, omegaTowerAbove 0 n = omegaTower (n+1), cellLogDepth 0 = cnfLogDepth, cnf_log_encode = 2 ^ cellLogDepth 0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -540790,6 +540828,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "4addf2fb-793e-41dc-9a4b-066c97c4f55c",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_zero",
+            "short": "omegaTowerAbove_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.omegaTowerAbove_zero",
+            "short": "omegaTowerAbove_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "CnfLogFibres § IV link items (Tim ruling D-1201-13, 2026-12-01): the converse log ω e = e ↔ ω ^ e = e for e ≠ 0, and the floor-0 bridge from § IV to §§ I-III (nfp (ω^·) (succ 0) = ε₀, omegaTowerAbove 0 n = omegaTower (n+1), cellLogDepth 0 = cnfLogDepth, cnf_log_encode = 2 ^ cellLogDepth 0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4af324b2-8411-4a41-8cc2-e93dcae077cf",
           "new": {
@@ -548649,6 +548724,43 @@
             ]
           },
           "reason": "New file Order/UpAndOver.lean — atlas core v1: the up-and-over shape (closure + cover), controls, ordinal instance",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5524beff-9ec9-4044-8f0a-ca581ad916e5",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_zero_eq_cnfLogDepth",
+            "short": "cellLogDepth_zero_eq_cnfLogDepth"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cellLogDepth_zero_eq_cnfLogDepth",
+            "short": "cellLogDepth_zero_eq_cnfLogDepth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "CnfLogFibres § IV link items (Tim ruling D-1201-13, 2026-12-01): the converse log ω e = e ↔ ω ^ e = e for e ≠ 0, and the floor-0 bridge from § IV to §§ I-III (nfp (ω^·) (succ 0) = ε₀, omegaTowerAbove 0 n = omegaTower (n+1), cellLogDepth 0 = cnfLogDepth, cnf_log_encode = 2 ^ cellLogDepth 0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -594724,6 +594836,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8faeb6b7-aa3e-4a3f-ae3a-0d60f73b78a3",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_succ_zero_eq_epsilon0",
+            "short": "nfp_opow_succ_zero_eq_epsilon0"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_succ_zero_eq_epsilon0",
+            "short": "nfp_opow_succ_zero_eq_epsilon0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "CnfLogFibres § IV link items (Tim ruling D-1201-13, 2026-12-01): the converse log ω e = e ↔ ω ^ e = e for e ≠ 0, and the floor-0 bridge from § IV to §§ I-III (nfp (ω^·) (succ 0) = ε₀, omegaTowerAbove 0 n = omegaTower (n+1), cellLogDepth 0 = cnfLogDepth, cnf_log_encode = 2 ^ cellLogDepth 0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8fb53c65-e51e-4991-9e4a-0ff7d9cd7674",
           "new": {
             "file": "ZeroParadox/Multihomed/Boundary.lean",
@@ -634346,6 +634495,43 @@
             ]
           },
           "reason": "common meadow Q_a + wheel_three_distinct in WheelFrac.lean (2026-11-14)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bf68c3bc-493d-4c28-bfcd-d02284c36b2d",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log_omega0_eq_self_iff_opow_eq",
+            "short": "log_omega0_eq_self_iff_opow_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log_omega0_eq_self_iff_opow_eq",
+            "short": "log_omega0_eq_self_iff_opow_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "CnfLogFibres § IV link items (Tim ruling D-1201-13, 2026-12-01): the converse log ω e = e ↔ ω ^ e = e for e ≠ 0, and the floor-0 bridge from § IV to §§ I-III (nfp (ω^·) (succ 0) = ε₀, omegaTowerAbove 0 n = omegaTower (n+1), cellLogDepth 0 = cnfLogDepth, cnf_log_encode = 2 ^ cellLogDepth 0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
