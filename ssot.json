@@ -481494,7 +481494,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5666,
+        "declarations": 5670,
         "files": 273
       },
       "entries": [
@@ -530839,6 +530839,44 @@
             ]
           },
           "reason": "Die computability face (halting as arrival, clock machine), quotients of a motion (drawing vs set: hypersets, codes), carrier-changing steps (wrap, Option), PoleEnds with inhabitation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3d0510cc-d3b4-4d53-9680-ea872ed788cc",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_condK_object_given_code_le",
+            "short": "not_condK_object_given_code_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_condK_object_given_code_le",
+            "short": "not_condK_object_given_code_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc f fix r1 (reconstruct K1): the four Kolmogorov bounds over any code map g : N -> BitString; computability stays a hypothesis on the forward forms",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -669932,6 +669970,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e68b242a-fd9d-4268-8410-9afd73268747",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_code_le_plainKNat",
+            "short": "plainK_code_le_plainKNat"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_code_le_plainKNat",
+            "short": "plainK_code_le_plainKNat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc f fix r1 (reconstruct K1): the four Kolmogorov bounds over any code map g : N -> BitString; computability stays a hypothesis on the forward forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e693ec2e-a006-48f7-9a78-f0d66c21c3d4",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -682357,6 +682433,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f599e49d-ac90-4435-acad-068f93707fd4",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_code_given_object_le",
+            "short": "condK_code_given_object_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_code_given_object_le",
+            "short": "condK_code_given_object_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc f fix r1 (reconstruct K1): the four Kolmogorov bounds over any code map g : N -> BitString; computability stays a hypothesis on the forward forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f5a143fc-7b20-4f3e-b4e3-770f88998d4b",
           "new": {
             "file": "ZeroParadox/Settheory/Loeb.lean",
@@ -690497,6 +690611,44 @@
             ]
           },
           "reason": "Dial § XII every-window subsection: n-time reversal under detailed balance for any observer, and coarse_graining_trade.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "feab983c-c172-4052-a482-f9cfa414bcec",
+          "new": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_plainKNat_le_plainK_code",
+            "short": "not_plainKNat_le_plainK_code"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_plainKNat_le_plainK_code",
+            "short": "not_plainKNat_le_plainK_code",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Arc f fix r1 (reconstruct K1): the four Kolmogorov bounds over any code map g : N -> BitString; computability stays a hypothesis on the forward forms",
           "verify": {
             "axioms": null,
             "sorry_free": null

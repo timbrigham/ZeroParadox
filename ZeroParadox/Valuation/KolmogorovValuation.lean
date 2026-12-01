@@ -321,6 +321,93 @@ theorem plainKNat_two_pow_within_const (U : Map) (hU : isOptimalConditional U) :
     rw [v2nat_two_pow] at this
     exact this.trans (by gcongr; exact_mod_cast le_max_right c1 c2)
 
+/-! ### § VIII. The four bounds for any code map `g : ℕ → BitString` -/
+
+/-- `Statement:` for a computable `g : ℕ → BitString` (a hypothesis) and an optimal `U`, some `c` has
+`plainK U (g n) ≤ plainKNat U n + c` for all `n`; `plainK_cx_code_le` is the case
+`g n = encENat (cx n)`. -/
+theorem plainK_code_le_plainKNat (g : ℕ → BitString) (hg : Computable g)
+    (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ n : ℕ, plainK U (g n) ≤ plainKNat U n + (c : ℕ∞) :=
+  plainKNat_invariance U hU g (fun w => g (decodeBits w)) (hg.comp decodeBits_computable)
+    (fun n => by simp [decodeBits_natBits])
+
+/-- `Statement:` CONTROL, for an optimal `U` the choice-built map of `exists_code_not_le_plainKNat`
+is not computable and breaks the bound of `plainK_code_le_plainKNat`, so that theorem's
+computability hypothesis cannot be dropped. -/
+example (U : Map) (hU : isOptimalConditional U) :
+    ∃ g : ℕ → BitString, ¬ Computable g ∧
+      ¬ ∃ c : ℕ, ∀ n : ℕ, plainK U (g n) ≤ plainKNat U n + (c : ℕ∞) := by
+  obtain ⟨g, hg⟩ := exists_code_not_le_plainKNat U hU
+  exact ⟨g, fun hc => hg (plainK_code_le_plainKNat g hc U hU), hg⟩
+
+/-- `Statement:` if a fibre of `g : ℕ → BitString` is infinite then, for an optimal `U`, no `c` has
+`plainKNat U n ≤ plainK U (g n) + c` for all `n`. No computability hypothesis. -/
+theorem not_plainKNat_le_plainK_code (g : ℕ → BitString) (v : BitString)
+    (hfib : (g ⁻¹' {v}).Infinite) (U : Map) (hU : isOptimalConditional U) :
+    ¬ ∃ c : ℕ, ∀ n : ℕ, plainKNat U n ≤ plainK U (g n) + (c : ℕ∞) := by
+  rintro ⟨c, hc⟩
+  obtain ⟨c0, hc0⟩ := plainK_le_length U hU
+  let e := hfib.natEmbedding
+  have hinj : Function.Injective (fun k : ℕ => Nat.bits (e k : ℕ)) :=
+    natBits_injective.comp (Subtype.val_injective.comp e.injective)
+  obtain ⟨k, hk⟩ := exists_complex_injective hinj U (programLength v + c0 + c)
+  have hv : g (e k : ℕ) = v := (e k).2
+  have h1 := hc (e k : ℕ)
+  rw [hv] at h1
+  have hle : plainK U (Nat.bits (e k : ℕ)) ≤ ((programLength v + c0 + c : ℕ) : ℕ∞) :=
+    calc plainK U (Nat.bits (e k : ℕ)) = plainKNat U (e k : ℕ) := rfl
+      _ ≤ plainK U v + c := h1
+      _ ≤ ((programLength v : ℕ∞) + c0) + c := by gcongr; exact hc0 _
+      _ = ((programLength v + c0 + c : ℕ) : ℕ∞) := by push_cast; rfl
+  exact (not_le.2 hk) hle
+
+/-- `Statement:` `not_plainKNat_le_cx_code` is the case `g n = encENat (cx n)` of
+`not_plainKNat_le_plainK_code`, at the string `encENat v`. -/
+example (I : InfinitudeFloor ℕ) (v : ℕ∞) (hfib : (I.cx ⁻¹' {v}).Infinite) (U : Map)
+    (hU : isOptimalConditional U) :
+    ¬ ∃ c : ℕ, ∀ n : ℕ, plainKNat U n ≤ plainK U (encENat (I.cx n)) + (c : ℕ∞) :=
+  not_plainKNat_le_plainK_code (fun n => encENat (I.cx n)) (encENat v)
+    (hfib.mono fun n hn => by
+      simp only [Set.mem_preimage, Set.mem_singleton_iff] at hn ⊢
+      rw [hn]) U hU
+
+/-- `Statement:` CONTROL, the constant map `n ↦ encENat 0` is not `encENat ∘ cx` for the `cx` of any
+`InfinitudeFloor ℕ` (that `cx` takes the value `0` everywhere would contradict
+`cx_member_strictMono`), and `not_plainKNat_le_plainK_code` applies to it. -/
+example (U : Map) (hU : isOptimalConditional U) :
+    (¬ ∃ I : InfinitudeFloor ℕ, I.cx = fun _ => 0) ∧
+      ¬ ∃ c : ℕ, ∀ n : ℕ, plainKNat U n ≤ plainK U ((fun _ => encENat 0) n) + (c : ℕ∞) := by
+  refine ⟨?_, not_plainKNat_le_plainK_code _ (encENat 0) (by simpa using Set.infinite_univ) U hU⟩
+  rintro ⟨I, hI⟩
+  have h := I.cx_member_strictMono (show (0 : ℕ) < 1 by norm_num)
+  simp [hI] at h
+
+/-- `Statement:` for a computable `g : ℕ → BitString` (a hypothesis) and an optimal `U`, some `c`
+bounds `condK U (g n) (Nat.bits n)` for all `n`; `condK_cx_code_given_object_le` is the case
+`g n = encENat (cx n)`. -/
+theorem condK_code_given_object_le (g : ℕ → BitString) (hg : Computable g)
+    (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ n : ℕ, condK U (g n) (Nat.bits n) ≤ (c : ℕ∞) := by
+  obtain ⟨c, hc⟩ := condK_comp U hU (fun w => g (decodeBits w)) (hg.comp decodeBits_computable)
+  exact ⟨c, fun n => by simpa [decodeBits_natBits] using hc (Nat.bits n)⟩
+
+/-- `Statement:` if a fibre of `g : ℕ → BitString` is infinite then, for EVERY `U : Map`, no `c`
+bounds `condK U (Nat.bits n) (g n)` for all `n`. -/
+theorem not_condK_object_given_code_le (g : ℕ → BitString) (v : BitString)
+    (hfib : (g ⁻¹' {v}).Infinite) (U : Map) :
+    ¬ ∃ c : ℕ, ∀ n : ℕ, condK U (Nat.bits n) (g n) ≤ (c : ℕ∞) := by
+  rintro ⟨c, hc⟩
+  let e := hfib.natEmbedding
+  have hinj : Function.Injective (fun k : ℕ => Nat.bits (e k : ℕ)) :=
+    natBits_injective.comp (Subtype.val_injective.comp e.injective)
+  refine Set.not_infinite.mpr (finite_setOf_condK_le_cond U v c) ?_
+  refine Set.infinite_of_injective_forall_mem hinj (fun k => ?_)
+  have hv : g (e k : ℕ) = v := (e k).2
+  have h1 := hc (e k : ℕ)
+  rw [hv] at h1
+  exact h1
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -350,4 +437,8 @@ open ZeroParadox
 #print axioms not_condK_object_given_cx_code_le
 #print axioms v2_kolmogorov_one_way
 #print axioms plainKNat_two_pow_within_const
+#print axioms plainK_code_le_plainKNat
+#print axioms not_plainKNat_le_plainK_code
+#print axioms condK_code_given_object_le
+#print axioms not_condK_object_given_code_le
 end PurityCheck

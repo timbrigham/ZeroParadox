@@ -10,15 +10,15 @@ All four levels are conditions on the bias `p ≤ 1` of `trials p hp`, the indep
 - § A. If ⊥ of `L` has a first step and `0 < p ≤ 1`, almost every tape gives the snap
   (`snap_ae_of_firstStep`, `ZeroParadox/Information/TwoRequirements.lean`, not restated). The `p = 1`
   CONTROL has binary entropy 0 and meets that hypothesis.
-- § B. `ae_ne_every_ref_iff`: for every reference tape `t`, almost every tape differs from `t` iff
-  `0 < p < 1`; `ae_ne_every_ref_iff_entropy_pos` states the right side as `0 < binEntropy p`. Both
+- § B. `ae_ne_every_ref_iff`: (for every reference tape `t`, almost every tape differs from `t`) iff
+  `0 < p < 1`, the quantifier over `t` inside the left side; `ae_ne_every_ref_iff_entropy_pos` states the right side as `0 < binEntropy p`. Both
   directions. "Differs from `t`" is "fires read against `t`" (`exists_xorOffset_true_iff`).
-- § C. `firstStep_law_ref_free_iff`: the law of the first-step time read against `t`
-  (`det (xorOffset t w)`) equals the law read against ⊥ of `ℕ → Bool` (`det w`) at every finite stage,
-  for every `t`, iff `p = 1/2`; `firstStep_law_ref_free_iff_maxEnt` states the right side as
+- § C. `firstStep_law_ref_free_iff`: (for every `t` and every finite stage, the law of the first-step
+  time read against `t` (`det (xorOffset t w)`) equals the law read against ⊥ of `ℕ → Bool` (`det w`))
+  iff `p = 1/2`; `firstStep_law_ref_free_iff_maxEnt` states the right side as
   `binEntropy p = log 2`. Both directions.
-- § D. `kraft_bound_iff`: the coding bound `trials p hp (compressibleTapes D c) ≤ 2⁻ᶜ`, for every
-  prefix-free decoder `D` and every `c`, holds iff `p = 1/2`; `kraft_bound_iff_maxEnt` states it with
+- § D. `kraft_bound_iff`: (for every prefix-free decoder `D` and every `c`, the coding bound
+  `trials p hp (compressibleTapes D c) ≤ 2⁻ᶜ`) iff `p = 1/2`; `kraft_bound_iff_maxEnt` states it with
   `binEntropy p = log 2`. Both directions.
 
 ## Directions
@@ -27,7 +27,8 @@ All four levels are conditions on the bias `p ≤ 1` of `trials p hp`, the indep
   not imply B (the `p = 1` CONTROL meets A and fails B).
 - B and C, one way: C implies `p = 1/2`, which implies B; B does not imply C (the `p = 1/4` CONTROL).
 - C and D: each is equivalent to `p = 1/2`, so they are equivalent to each other within the coin family.
-  Neither is proved for measures outside the family.
+  Neither iff is proved for measures outside the family. D's failure direction is: `not_kraft_of_heavy`
+  holds for any measure on `ℕ → Bool` with a constant block of cylinder masses `q ^ n`, `q > 1/2`.
 - `snap_ae_and_ref_free` conjoins A and C under `binEntropy p = log 2`; one way, and only the C conjunct
   uses maximality.
 - C within the translation results: `firstStep_law_ref_free_iff_forall_measurePreserving` states C iff
@@ -54,8 +55,7 @@ All four levels are conditions on the bias `p ≤ 1` of `trials p hp`, the indep
   `MeasureTheory.Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure`, used through Dial § X.
   `MeasureTheory.Measure.ae_ne`: under `NullSingletonClass μ`, almost every point differs from `a`;
   located by `exact?` on B's backward shape. B's backward direction is that fact at `trials p hp`, whose
-  singletons are null for `0 < p < 1` (`trials_support_null`); no `NullSingletonClass` instance is
-  registered for `trials p hp`. Kraft's inequality: `InformationTheory.IsPrefixFree` and
+  singletons are null for `0 < p < 1` (`trials_support_null`). Kraft's inequality: `InformationTheory.IsPrefixFree` and
   `InformationTheory.IsPrefixFree.tsum_one_div_card_pow_length_le_one`
   (`Mathlib/InformationTheory/Coding/PrefixFree.lean`, `Mathlib/InformationTheory/Coding/Kraft.lean`,
   citing Cover and Thomas, Chapter 5); Mathlib's `IsPrefixFree` has the same body as the corpus's
@@ -75,7 +75,23 @@ All four levels are conditions on the bias `p ≤ 1` of `trials p hp`, the indep
   "bernoulli MeasurePreserving xor", "infinitePi isAddHaarMeasure", "kraft compressible bernoulli"; Agda
   "fair coin" "translation invariant"; Isabelle "bernoulli 1/2 shift invariant uniform cantor" and
   "bernoulli_pmf 1/2 uniform"; Coq "bernoulli xor invariant 1/2". Each null is evidence about those queries.
-  The literature ladder was not run.
+  The prior-art review of 2026-12-01 then ran the literature ladder (theoremsearch, LeanExplore, Reservoir
+  and GitHub code search per assistant) and did not locate either characterization.
+- Literature, from that review. D's backward direction is the textbook incompressibility proportion bound:
+  Shen, Uspensky and Vereshchagin, *Kolmogorov Complexity and Algorithmic Randomness* (AMS, 2017),
+  Theorem 5, and Ferbus-Zanda and Grigorieff, arXiv 0801.0354, Proposition 20 (both read in their PDFs by
+  that review). Miller and Rute, arXiv 1509.00524, Proposition 2.2 (`μ`-randomness iff
+  `KM ≥ −log μ − C`; statement text only) frames why a bound against literal length singles out the
+  uniform measure.
+- kolmogorov-complexity-lean at the pin, already a dependency. `Kolmogorov.measurePreserving_bitComplement_uniform`
+  (`KolmogorovMathlib/AlgorithmicRandomness/RandomnessConservation.lean`): bitwise complement preserves
+  `uniformMeasure`, C's backward direction at the single translation by the all-`true` tape (source
+  read at the pin; its module is not built here, so not elaborated).
+  `Kolmogorov.uniformMeasure_setOf_exists_prefix_KA_add_lt_le`
+  (`KolmogorovMathlib/MonotoneComplexity/LevinSchnorrMass.lean`, elaborated by `#check`): the uniform
+  measure of the sequences with a prefix of length `n` whose a-priori complexity `KA` is below `n − c`
+  is at most `2⁻ᶜ`, the closest formal analogue of D's backward direction
+  (`fairTape_compressibleTapes_le`), for one universal complexity rather than every prefix-free decoder.
 
 ## Fences
 

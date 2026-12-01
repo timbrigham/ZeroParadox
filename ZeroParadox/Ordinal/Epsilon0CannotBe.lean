@@ -166,6 +166,9 @@ example : (∀ a : Ordinal.{u}, Ordinal.nfp (fun α => Ordinal.omega0 ^ α) a =
 #check @ZeroParadox.cnf_log_encode_eq_two_pow_cellLogDepth_zero -- Statement: for every `α < ε₀`, `cnf_log_encode α = 2 ^ cellLogDepth 0 α` in ℤ_[2]
 #check @ZeroParadox.basin_iff                  -- Statement: for a fixed point `e` of `log ω` and `e ≤ α`, some iterate `(log ω)^[m] α` equals `e` iff `α < nfp (ω^·) (succ e)`: the basin of 0, ⊥ of `Ordinal`, is `α < ε₀`, and of ε₀, ⊥ of `Set.Ici ε₀`, is `ε₀ ≤ α < ε₁` (`ZeroParadox/Ordinal/CnfLogFibres.lean` § V)
 #check @ZeroParadox.cell_unique_fixed          -- Statement: `e` is the only fixed point of `log ω` in `[e, nfp (ω^·) (succ e))`
+#check @ZeroParadox.log_fixed_iff              -- Statement: `log ω e = e ↔ e = 0 ∨ ω ^ e = e`: the fixed points of `log ω` are 0, ⊥ of `Ordinal`, and the epsilon numbers (`ZeroParadox/Ordinal/CnfLogFibres.lean` § V)
+#check @ZeroParadox.log_fibre_infinite         -- Statement: for every `β`, `{α | log ω α = β}` is infinite: run backwards, one `log ω` step has infinitely many pre-steps
+#check @ZeroParadox.backward_chain             -- Statement: from every `β` some strictly increasing `c` has `c 0 = β` and `log ω (c (n + 1)) = c n` for all `n`: the arrow of `basin_iff` run backwards never stops
 -- Statement: at the floor ε₀, ⊥ of `Set.Ici ε₀`, every `ε₀ ≤ α < ε₁` reaches ε₀ under `log ω` and stays.
 example (α : Ordinal.{u}) (h1 : Ordinal.epsilon 0 ≤ α) (h2 : α < Ordinal.epsilon 1) :
     ∃ m, ∀ k, (fun a => Ordinal.log Ordinal.omega0 a)^[m + k] α = Ordinal.epsilon 0 := by
