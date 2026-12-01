@@ -7,8 +7,8 @@ authoritative**.
 
 ## The probe
 
-The probe (2026-06-15) showed that ZP-L's `Classical.choice` at ε₀ is *inherited* from Mathlib's classically-built `Ordinal` machinery — the order
-instance and the operations, NOT the type, which measures `[propext, Quot.sound]` — but the
+The probe (2026-06-15) showed that ZP-L's `Classical.choice` at ε₀ is *inherited* from Mathlib's classically-built `Ordinal` machinery (the order
+instance and the operations, NOT the type, which measures `[propext, Quot.sound]`), but the
 syntactic notation substrate (`ONote.cmp`) is choice-free (`propext`-only). Its `Ordinal`-side
 measurements are reprinted by the purity blocks of `ZeroParadox/Ordinal/OrdinalChoiceEssential.lean` and
 `ZeroParadox/Ordinal/PricedInterface.lean`; `ONote.cmp` is printed in neither, and its definition
@@ -28,7 +28,7 @@ every notation denotes below ε₀ (`repr_lt_epsilon0`, `ZeroParadox/Ordinal/Pri
 
 The snap-from-below is **choice-free**: `exp_lt_term`, `omegaPow_no_fixedpoint`, `tower_strictMono` all
 report `[propext]` only — no `Classical.choice` — in contrast to every ε₀ result in ZP-L (all carry
-`Classical.choice`, which enters through the Mathlib `Ordinal` operations their statements mention). What that shows is narrow and worth
+`Classical.choice`, which enters through the Mathlib `Ordinal` order instance and operations their statements mention). What that shows is narrow and worth
 stating narrowly: **the snap's downward structure is constructive** (the ω-tower climbs without bound; no
 notation is a fixed point of `ω^·`).
 
@@ -57,8 +57,9 @@ are choice-free, on which ε₀'s fixed point is derived, by a choice-free deriv
 was not located as of 2026-10-13 (the record of that search is `ZeroParadox/Ordinal/SnapNucleus.md`
 § Axiom footprint), and again as of 2026-11-01, searched as follows: `ZeroParadox/**/*.lean` for
 `WellFounded`, `IsWellOrder` and `Acc` together with ε₀ / `epsilon` / `nfp` (every hit naming the ordinal
-ε₀ is on `Ordinal`, on a type built from it such as `WithBot Ordinal`, or on `E0Note`; other hits use the
-name for a point of an abstract carrier); the pinned Mathlib for `ε₀` / `epsilon0` / `epsilon_zero` (the hits naming the ordinal ε₀, as
+ε₀ is on `Ordinal`, on a type built from it such as `WithBot Ordinal`, or on `E0Note`; another hit, re-run
+2026-11-30, uses the name `ε₀'` for a point of an abstract carrier `L'`, in `t_iz_complete`,
+`ZeroParadox/Valuation/SemilatticeInstance.lean`); the pinned Mathlib for `ε₀` / `epsilon0` / `epsilon_zero` (the hits naming the ordinal ε₀, as
 opposed to real-valued variables of that name, are only `SetTheory/Ordinal/Veblen.lean`, on `Ordinal`, and `SetTheory/Ordinal/Notation.lean`, whose
 `fastGrowingε₀` docstring says ε₀ "is not an `ONote`"); and LeanExplore for a well-founded notation carrying a
 fixed point of ω^· (hits on `Ordinal`, `ONote`'s well-foundedness, and generic fixed-point
@@ -121,12 +122,13 @@ which no notation names (`tower_no_upper_bound`; across the crossing, `repr_lt_e
 derivation on a well-founded Lean carrier whose statements are choice-free is part of the derived reading of the open
 item under Result above, where the searched scope and its dates are stated.
 
-A search for leastness alone, on such a carrier, located no lemma stating that the fixed point of ω^· at ε₀ is
+A search for leastness alone, on a well-founded Lean carrier whose statements are choice-free, located no lemma stating that the fixed point of ω^· at ε₀ is
 least, as of 2026-11-30, searched as follows: `ZeroParadox/**/*.lean` for `IsLeast` / `IsLeastFixedPointFrom` /
 `_le_fixedPoint` / `PinnedLimit` (every hit that carries ε₀ is on `Ordinal`, on its subtypes such as `Set.Icc` and
 `EpsilonOrZero`, or on `WithBot Ordinal` / `WithTop Ordinal`, each ordered through `Ordinal`; the schema
-`IsLeastFixedPointFrom` is defined in `ZeroParadox/Order/LeastFixedPoint.lean`, and the same grep finds its
-instances on other carriers, none of them at ε₀); `exact?` on the shape `ω ^ o = o → ε₀ ≤ o`, which returns
+`IsLeastFixedPointFrom` is defined in `ZeroParadox/Order/LeastFixedPoint.lean`, and the same grep, re-run
+2026-11-30, finds its instances at ε₀ only on `Ordinal` and `WithBot Ordinal`, so among the hits above);
+`exact?` on the shape `ω ^ o = o → ε₀ ≤ o`, in a file importing `ZeroParadox.Ordinal.Epsilon0LeastFP`, which returns
 `epsilon0_least_fixedpoint` (`ZeroParadox/Ordinal/Epsilon0LeastFP.lean`, on `Ordinal`); the pinned Mathlib
 `SetTheory/` for leastness stated at `epsilon` (one hit, `Ordinal.epsilon_zero_le_of_omega0_opow_le`, on
 `Ordinal`, `[propext, Classical.choice, Quot.sound]`; the generic leastness lemmas, such as `Ordinal.nfp_le_fp`,
@@ -161,7 +163,7 @@ formalised in cubical Agda; the extended version is N. Kraus, F. Nordvall Forsbe
 "Type-Theoretic Approaches to Ordinals", arXiv:2208.03844. Their MFCS abstract states a related split: in a constructive
 setting the classically equivalent notions of ordinal "split apart", and "for Cantor normal forms, most
 properties are decidable, whereas for wellfounded extensional transitive orders, most are undecidable".
-Read from the arXiv v2 PDF:
+Read from the arXiv:2104.02549v2 PDF:
 
 * **Theorem 1** (p. 6): on their Cantor normal forms `Cnf`, `<` is trichotomous and `≤` connex; for the
   set-theoretic ordinals `Ord` these statements are equivalent to excluded middle. ZP-N works on the
