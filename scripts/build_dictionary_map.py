@@ -791,7 +791,7 @@ POSITIVE = [
     ("generation", "verb", "the floor generates the tower above it (ε₀ is the least fixed point of α ↦ ω^α seeded at the base, and equally that tower's supremum)",
      ["epsilon0_min_eq_max", "epsilonZero_eq_nfp"]),
     ("dynamics", "verb", "⊥'s one-way approach and departure - two sub-senses: **inbound** (↓, orbits converge *to* ⊥ - a sink) and **outbound** (↑, structure departs *from* ⊥ irreversibly - a source); ↕ = both, only at a seam (μ=ν)",
-     ["contraction_orbit_tendsto_zero", "t_snap_derived", "c3_irreversible", "fC_no_return"]),
+     ["contraction_orbit_tendsto_zero", "t_snap_derived", "fC_no_return"]),
 ]
 
 def leading_witness(txt):
