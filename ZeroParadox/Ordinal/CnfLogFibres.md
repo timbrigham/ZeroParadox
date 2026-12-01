@@ -34,17 +34,20 @@ injective.
   `Ordinal.epsilon_add_one_eq_nfp`).
 - `iterate_log_omegaTowerAbove`: `n` logs leave stage `n` above `f` and `n + 1` bring it to `f` or
   below. So `cellLogDepth f`, the least such count, is exactly `n + 1` there
-  (`cellLogDepth_omegaTowerAbove`). Depth 0 comes from `α = f` itself, which needs no log, not from
-  any tower stage. Together, the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is `{2 ^ n | n : ℕ}`
+  (`cellLogDepth_omegaTowerAbove`). Depth 0 is every `α ≤ f` in the domain, `f` included, and no
+  tower stage (the `m = 0` case of `iterate_log_le_iff_lt_omegaTowerAbove`); `α = f` is the witness
+  `range_two_pow_cellLogDepth` uses. Together, the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is `{2 ^ n | n : ℕ}`
   for every floor `f` (`range_two_pow_cellLogDepth`).
 - `log_omega0_fixes_zero_and_epsilon0`: `log ω` fixes 0 of `Ordinal` and ε₀, for different reasons.
-  At 0, ⊥ of `Ordinal`, arriving is genuine (`Ordinal.log_one_right`: `log ω 1 = 0`) and staying is
-  not: no power of ω is at most 0, and Mathlib's `Ordinal.log` docstring says it special-cases
+  At 0, ⊥ of `Ordinal`, arriving is genuine (one `log ω` sends every `α` with `0 < α < ω` to 0:
+  `iterate_log_le_iff_lt_omegaTowerAbove` at `f = 0`, `m = 1`; `Ordinal.log_one_right` is the case
+  `α = 1`) and staying is not: no power of ω is at most 0, and Mathlib's `Ordinal.log` docstring says it special-cases
   `log b 0 = 0` (`Ordinal.log_zero_right`), while `ω ^ 0 ≠ 0` (`bot_is_not_a_step`). At ε₀,
   `ω ^ ε₀ = ε₀`, so `log ω ε₀ = ε₀`. At or above ε₀ every iterate stays at least ε₀
   (`epsilon0_le_iterate_log`), so "at or below ε₀" there means "equal to ε₀". In the other chart, ε₀
   is ⊥ of the carrier `Set.Ici ε₀`, never ⊥ of `Ordinal` (`ZeroParadox/Ordinal/Epsilon0CannotBe.lean`
-  § I-b); the iterates stay in that carrier, and the genuine fixed point is its floor.
+  § I-b); the iterates stay in that carrier, and ε₀, its floor, is a genuine fixed point of `log ω`,
+  not the only one (`log ω ε₁ = ε₁`, checked in a scratch probe, not stated in the corpus).
 
 ## Directions
 
@@ -53,9 +56,10 @@ injective.
   (`Function.LeftInverse.injective`).
 - `cnfRank = cnfLogDepth + 1` implies `cnf_encode = 2 * cnf_log_encode`, so injectivity of either map
   would transfer to the other; both fail.
-- § IV: `iterate_log_le_iff_lt_omegaTowerAbove` is both directions. At ε₀, `log ω ε₀ = ε₀` follows
-  from `ω ^ ε₀ = ε₀` (`Ordinal.log_opow`), not the converse; at 0 of `Ordinal`, `log ω 0 = 0` holds
-  without 0 being fixed by `ω^·`, so a fixed point of `log ω` need not be one of `ω^·`.
+- § IV: `iterate_log_le_iff_lt_omegaTowerAbove` is both directions. The file derives
+  `log ω ε₀ = ε₀` from `ω ^ ε₀ = ε₀` via `Ordinal.log_opow`; the converse (a nonzero fixed point of
+  `log ω` is fixed by `ω^·`) is not proved in this file, see Prior art (`log_lt_self_of_ne_fp`). It
+  fails at 0 of `Ordinal`: `log ω 0 = 0` holds without 0 being fixed by `ω^·`.
 
 ## Prior art
 
@@ -73,7 +77,7 @@ injective.
   SteveWmoc/lean-ordinal-analysis@0aa35519 (`OrdinalAnalysis/Epsilon0/Completeness.lean`). Partly
   verified: source read, not elaborated.
 - § IV: Mathlib's `Ordinal.lt_nfp_iff` is the existence half at every floor, and the § IV iff chains
-  Mathlib's one-step `Ordinal.lt_opow_iff_log_lt` (`x < b ^ c ↔ log b x < c`, for `x ≠ 0`) `m`
+  Mathlib's one-step `Ordinal.lt_opow_iff_log_lt` (`x < b ^ c ↔ log b x < c`, for `1 < b` and `x ≠ 0`) `m`
   times, with `Ordinal.log_zero_right` at 0. A floor-relative
   iterated-log statement was not located as of 2026-12-01, searched as follows: corpus grep for
   `iterate_log`, `log ω a)^[` and `nfp (fun a => ω ^ a) (Order.succ`; grep of the pinned Mathlib
@@ -85,11 +89,11 @@ injective.
   `omega_tower` is seeded at 1 (`theories/ordinals/Epsilon0/T1.v`, `theories/ordinals/Schutte/AP.v`)
   and `T1log` (`theories/gaia/nfwfgaia.v`) is the leading exponent below ε₀; nothing floor-relative.
 - § IV, adjacent: Fernández-Duque and Joosten, *Models of transfinite provability logic*,
-  arXiv:1204.4837 (J. Symbolic Logic 2013), § 4, as read by the 2026-12-01 prior-art review: iterated
-  hyperlogarithms `ℓ^ξ` with `ℓ^ξ 0 = 0` stipulated, and Lemma 4.1, one way only (`α < e^ξ β` gives
-  `ℓ^ξ α < β`). Their `ℓ` is the end-logarithm (the last Cantor-normal-form exponent), under which the
+  arXiv:1204.4837, J. Symbolic Logic 78(2) (2013) 543–561, doi:10.2178/jsl.7802110, § 4: iterated
+  hyperlogarithms `ℓ^ξ` with `ℓ^ξ 0 = 0` stipulated, and Lemma 4.1, whose strict clause runs one way
+  only (`α < e^ξ β` gives `ℓ^ξ α < β`) beside a separate equality clause. Their `ℓ` is the end-logarithm (the last Cantor-normal-form exponent), under which the
   § IV iff fails (`ℓ(ω^ω + 1) = 0`).
-- § IV, the converse at ε₀: `log_lt_self_of_ne_fp` in paulklemstine/Lean@97c0b276
+- § IV, the converse, for every nonzero `b`: `log_lt_self_of_ne_fp` in paulklemstine/Lean@97c0b276
   (`Catalog/Bridges/OrdinalAnalysisBridgeContinuity.lean`), `b ≠ 0 → ω ^ b ≠ b → log ω b < b` at
   `Ordinal.{0}`: a nonzero fixed point of `log ω` is a fixed point of `ω^·`. Source read at that
   commit, not elaborated here.
