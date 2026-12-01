@@ -29,6 +29,8 @@ imap-email-mcp/
 # OS artifacts
 .DS_Store
 Thumbs.db
+# Git Bash / MSYS crash dumps (Windows), written to the working directory
+*.stackdump
 
 # --- Lean 4 / Lake ---
 # Ignore the build artifacts and local toolchain
