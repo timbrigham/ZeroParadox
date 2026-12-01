@@ -1,8 +1,10 @@
 # Prior art and citations for `ZeroParadox/Ordinal/DyadicCollapse.lean`
 
-Search record for the file, from the prior-art sweep of 2026-11-30. Every external declaration below was
-retrieved at a pinned commit (Mathlib `56a00585`, the rev in `lake-manifest.json`) and elaborated with
-`#check` and `#print axioms` in a scratch file outside the repository; none is quoted from memory.
+Search record for the file, from the prior-art sweep of 2026-11-30. Every Mathlib declaration below was
+retrieved at the pinned commit (Mathlib `56a00585`, the rev in `lake-manifest.json`) and elaborated with
+`#check` and `#print axioms` in a scratch file outside the repository. `Goodstein.Dom.evalNat` is from another
+repository, not a dependency of this one: it was retrieved as source at the commit named in its row and not
+elaborated. None is quoted from memory.
 
 ## Closest prior art, and the relation
 
@@ -11,11 +13,26 @@ retrieved at a pinned commit (Mathlib `56a00585`, the rev in `lake-manifest.json
 | `v2nat_two_mul` | Mathlib `padicValNat_base_mul` (`Mathlib/Data/Nat/PadicValNat.lean`) | same statement at `p = 2`, for `padicValNat` instead of `v2nat`; the two counts agree by `v2nat_eq_padicValNat` | footprint, below |
 | `v2nat_two_pow` | Mathlib `padicValNat_base_pow` (same file); also `padicValNat.prime_pow` (`Mathlib/NumberTheory/Padics/PadicVal/Basic.lean`) | same statement at `p = 2`, for `padicValNat` | footprint, below |
 | `tendsto_of_dyadicCollapse` | Mathlib `tendsto_pow_atTop_nhds_zero_of_norm_lt_one` (`Mathlib/Analysis/SpecificLimits/Normed.lean`), with `PadicInt.norm_p` | adjacent: the same limit by a different route. From stage 1 on, the image sequence is `(2 : ℤ_[2]) ^ (n + 1)` (`cnfToNat_tower_succ`, `cnfToNat_natToZ2`, `towerNONote_val`), and the Mathlib lemma at `x = 2` gives that sequence's limit | the route here goes through `dyadicCollapse`, whose statement is on `ℕ` and choice-free |
-| `cnfToNat` | `Goodstein.Dom.evalNat`, FormalizedFormalLogic/goodstein-independence @ `cc0bfad5`, `GoodsteinPA/ToMathlib/Goodstein/Domination/Growth.lean` | adjacent: a different structural recursion `ONote → ℕ` (hereditary base-`(b+1)` evaluation, used for Goodstein sequences). At `b = 1` it puts `2 ^ evalNat b e` in the exponent slot where `cnfToNat` puts `2 ^ (v2nat (cnfToNat e) (cnfToNat e) + 1)`; neither map is a special case of the other | a different map |
+| `cnfToNat` | `Goodstein.Dom.evalNat`, FormalizedFormalLogic/goodstein-independence @ `cc0bfad5`, `GoodsteinPA/ToMathlib/Goodstein/Domination/Growth.lean` | adjacent: a different structural recursion `ONote → ℕ` (hereditary base-`(b+1)` evaluation, used for Goodstein sequences). At `b = 1` it sends `ω^e · n + r` to `n * 2 ^ evalNat 1 e + evalNat 1 r`, where `cnfToNat` gives `2 ^ (v2nat (cnfToNat e) (cnfToNat e) + 1) * n + cnfToNat r`. `cnfToNat` is not `evalNat b` for any `b`: at the notation `1`, `evalNat b 1 = 1` for every `b` (by hand, from the definition quoted below) and `cnfToNat 1 = 2` (`decide`, scratch check 2026-11-30) | a different map |
 
-The two scratch checks behind the third row compiled on 2026-11-30: the stage identity
-`cnfToZp2 (towerNONote (n + 1)) = (2 : ℤ_[2]) ^ (n + 1)` by `rw [← cnfToNat_natToZ2, towerNONote_val, cnfToNat_tower_succ]`,
-and `Tendsto (fun n => (2 : ℤ_[2]) ^ n) atTop (𝓝 0)` by `tendsto_pow_atTop_nhds_zero_of_norm_lt_one` with `PadicInt.norm_p`.
+The two scratch checks behind the third row compiled on 2026-11-30, as run in a file importing
+`ZeroParadox.Ordinal.DyadicCollapse` under `open ZeroParadox`:
+
+```
+example (n : ℕ) : cnfToZp2 (towerNONote (n + 1)) = (2 : ℤ_[2]) ^ (n + 1) := by
+  rw [← cnfToNat_natToZ2, towerNONote_val, cnfToNat_tower_succ]
+  simp [natToZ2]
+
+example : Filter.Tendsto (fun n : ℕ => (2 : ℤ_[2]) ^ n) Filter.atTop (nhds 0) := by
+  apply tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+  have h := PadicInt.norm_p (p := 2)
+  push_cast at h
+  rw [h]
+  norm_num
+```
+
+The `rw` line alone leaves `natToZ2 (2 ^ (n + 1)) = 2 ^ (n + 1)`, which the `simp` line closes by unfolding
+`natToZ2`, the cast `ℕ → ℤ_[2]`.
 
 `evalNat` as retrieved (GitHub contents API, at the commit above), in namespace `Goodstein.Dom`:
 
