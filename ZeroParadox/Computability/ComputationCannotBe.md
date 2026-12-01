@@ -48,3 +48,18 @@ load-bearing, the commitment carrying it is named.
 Not one of the commitments above. For whether the snap occurs, see the DA-1 row of `CLAIMS.md`. The `.lean` glosses' term "the occurrence commitment" names it. T-SNAP holds with nothing moving
 (`tsnap_holds_but_nothing_moves`). In the computational face the framework reads occurrence as
 halting (`occurs_iff_halts`); that identification is a modelling choice, not a theorem.
+
+## Staying and departing, chart by chart
+
+Execution chart, where halting (`f s = none`) is one way of staying:
+
+- Under any step function: `stays_iff_extremal`, `departs_iff_steps_onward`
+  (`ZeroParadox/Computability/ExecutionPoles.lean` § I).
+- At `MachinePhase`, the step function a free argument: `machinePhase_exec_poles` (§ II).
+
+Halting chart, the tape's waiting computation `toComp (det w)`:
+
+- For almost every tape at dial zero, `toComp (det w)` never terminates:
+  `toComp_det_never_halts_ae_zero` (§ III). `Reading:` INVERSION on the halted face — in this chart
+  halting is the step off ⊥ of `ℕ → Bool` (the all-false tape) and never halting is the stay, while
+  in the execution chart halting is a stay.
