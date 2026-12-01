@@ -128,7 +128,7 @@ CELLS = {
         "INV": "na: −log prob↔info is a coordinate change, not a ⊥↔∞ involution",
         "CONC": "na: no self-application operation on surprisal / distributions",
         "SELF": "da1_closed_concrete*", "GEN": "na: unbounded ascent, with no distinct level above it constructed - GEN asks the floor to generate the tower over it, and nothing here builds one",
-        "DYN": "out* t_snap_derived (snap off the machine null c₀; ZP-E bridge)"},
+        "DYN": "out* t_snap_derived (snap off the machine null c₀; ZP-E bridge; shape only, that it occurs follows from the occurrence commitment together with DA-1)"},
     "#4 Kleisli (Fin 0)": {
         "CANT": "kleisli_bottom_not_zero", "NARR": "fC_zero_isInitial",
         "MEAS": "na: the empty type carries no distribution at all, so no scalar exists to diverge. ⚠ `IsEmpty (PMF (Fin 0))` elaborates, so the stronger mark - a proved obstruction (✗) rather than a category error - is AVAILABLE and unbuilt as of 2026-08-29. Upgrading it costs one theorem; the mark stays ∅ until that theorem exists, because a cell may not cite a witness the corpus does not contain",
@@ -176,7 +176,7 @@ CELLS = {
         "INV": "na: programs carry no ∞-counterpart for an inversion to swap the bottom WITH. ⚠ NOT that no involution exists - `Equiv.swap` on two distinct codes is one, compiled 2026-08-29. Narrowed to the half that stands, matching the Markov INV correction",
         "CONC": "computational_quine_exists", "SELF": "quine_period_is_goedel",
         "GEN": "na: self-coincident fixed point (reading ⊥ as the quine itself is the KleeneStructure requirement, botCode_is_quine, not a theorem) - carries SELF, not floor-generates-tower",
-        "DYN": "in* quine_encodings_approach_bot (for every ε > 0 some quine's 2-adic encoding 2^(encode c) lies within ε of ℤ_[2]'s 0, a carrier other than the codes; an existence statement through the 2-adic bridge, not a converging orbit)",
+        "DYN": "in* quine_encodings_approach_bot (for every ε > 0 some quine's 2-adic encoding 2^(encode c) lies within ε of ℤ_[2]'s 0, a carrier other than the codes; an existence statement through the 2-adic bridge, not a converging orbit, so ↓* here means points approach ℤ_[2]'s 0)",
     },
     "ε₀ (ordinal, ZPL/M)": {
         "CANT": "kruskal_is_wqo_not_descent*",
