@@ -481266,8 +481266,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5483,
-        "files": 266
+        "declarations": 5501,
+        "files": 267
       },
       "entries": [
         {
@@ -494716,6 +494716,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "103478a2-b079-49a6-b89b-7ec0ec1088b6",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_ofNat_zero_left",
+            "short": "ninfMin_ofNat_zero_left"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_ofNat_zero_left",
+            "short": "ninfMin_ofNat_zero_left",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -526717,6 +526754,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3a67c8de-4ae0-4bc0-8bf1-e4380667c71d",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_le_left",
+            "short": "ninfMin_le_left"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_le_left",
+            "short": "ninfMin_le_left",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3a6fa34b-7e26-4bde-b1d4-bf6d4d1ff066",
           "new": {
             "file": "ZeroParadox/Information/CrossingTrials.lean",
@@ -531808,6 +531883,43 @@
             ]
           },
           "reason": "Ball line radii in ENNReal: isolated points accumulating only at 0 and top (BallLine.lean section V)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "41184cf1-19ab-49e6-87b9-e32a3ff3db47",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_ofNat_zero_of",
+            "short": "eq_ofNat_zero_of"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_ofNat_zero_of",
+            "short": "eq_ofNat_zero_of",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -539999,6 +540111,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4ba055f7-2b86-4c9d-8e69-396bfbedcbf3",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin",
+            "short": "ninfMin"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin",
+            "short": "ninfMin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4ba99c42-3de7-4d46-9b7b-8b0421121e53",
           "new": {
             "file": "ZeroParadox/Valuation/BottomInvariant.lean",
@@ -542187,6 +542336,44 @@
             ]
           },
           "reason": "New experimental files ZeroParadox/Information/BrudnoBridge.lean (trials and MLRandom bridged to Milovanov's kolmogorov-complexity-lean, citing his Brudno and Levin-Schnorr theorems) and ZeroParadox/Information/SnapEpsilonZero.lean (snap_of_firstStep_MLRandom instantiated on WithBot Ordinal and on EpsilonOrZero, with an order isomorphism between them).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4e009132-58c7-4cc5-90c8-1ad9cf86114a",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.toComp_ofNat_zero",
+            "short": "toComp_ofNat_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.toComp_ofNat_zero",
+            "short": "toComp_ofNat_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -559893,6 +560080,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6491e3ed-423f-4a13-8aa5-228c306a129c",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.succ_ninfShift",
+            "short": "succ_ninfShift"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.succ_ninfShift",
+            "short": "succ_ninfShift",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "649d94aa-7142-46ed-b441-eb8b3fa078ab",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -567946,6 +568170,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6f28bb0d-d07c-4f28-9ad4-724e4f6880ae",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.race_is_join_not_meet",
+            "short": "race_is_join_not_meet"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.race_is_join_not_meet",
+            "short": "race_is_join_not_meet",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6f3fa6e1-05b9-42f3-9e35-2d5e1bac0448",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -573351,6 +573613,46 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "763d34bb-3f2e-4d57-881a-2b10e52eba2f",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.one_tape_width_depth",
+            "short": "one_tape_width_depth"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.one_tape_width_depth",
+            "short": "one_tape_width_depth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -628119,6 +628421,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bb3c39b7-d444-48c2-a002-c9240c079bdc",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.endVal_sup",
+            "short": "endVal_sup"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.endVal_sup",
+            "short": "endVal_sup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bb44bfa3-9a0d-4e36-8be7-c251b21ce93c",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -637503,6 +637843,44 @@
             ]
           },
           "reason": "Land PoleWithinEnsemble and TowerTape: ⊥ of ℕ → Bool null yet in the support of trials p hp (iff p < 1) and in the closure of random firing tapes; local floors as subtape poles; a local tower as one tape; limit and value forms (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c7ad2121-0f8d-4fb4-aad8-3fdab6a99c23",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.toComp_det_sup",
+            "short": "toComp_det_sup"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.toComp_det_sup",
+            "short": "toComp_det_sup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -650915,6 +651293,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "d79d90f1-9a45-4d13-bc37-b6320cf54325",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.det_sup",
+            "short": "det_sup"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.det_sup",
+            "short": "det_sup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "d7a544f2-0230-4e1e-b085-820baaaa54db",
           "new": {
@@ -652530,6 +652946,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d9bd4b9d-badf-4ac7-8fa8-e01166c58630",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_ofNat_zero_right",
+            "short": "ninfMin_ofNat_zero_right"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_ofNat_zero_right",
+            "short": "ninfMin_ofNat_zero_right",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654281,6 +654734,43 @@
             ]
           },
           "reason": "MODAL-2 pass 2 r2: t4_state_gap (distinct ZP-D states sqrt 2 apart, the ZP-H companion pointer) and quine_unique_independent (in-frame countermodel for ZP-J) (2026-10-14)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "db867501-1351-430a-8a60-82767a61ac81",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_succ",
+            "short": "ninfMin_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_succ",
+            "short": "ninfMin_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -659503,6 +659993,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e22f3105-62a0-4277-8398-2d16ed789416",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_le_right",
+            "short": "ninfMin_le_right"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfMin_le_right",
+            "short": "ninfMin_le_right",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e2554d39-24a2-445b-b741-aca30504f501",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -659718,6 +660246,81 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e28dfede-1064-45a3-aa1b-3faf8dc9374f",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.toComp_ninfMin",
+            "short": "toComp_ninfMin"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.toComp_ninfMin",
+            "short": "toComp_ninfMin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e290192c-374c-4e1e-8e2a-153a7c909761",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfShift",
+            "short": "ninfShift"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ninfShift",
+            "short": "ninfShift",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -675551,6 +676154,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "f5a50d11-330e-479b-968b-7881dcde2cee",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.le_ninfMin",
+            "short": "le_ninfMin"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.le_ninfMin",
+            "short": "le_ninfMin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "f5bf278d-0600-463b-9b20-fe3095d139f5",
           "new": {
@@ -680356,6 +680997,46 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fb221f27-2236-413c-a34b-b92dc5e59451",
+          "new": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.meet_not_max",
+            "short": "meet_not_max"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TapeRace.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.meet_not_max",
+            "short": "meet_not_max",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "computability"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
           "verify": {
             "axioms": null,
             "sorry_free": null
