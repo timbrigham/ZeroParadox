@@ -82,8 +82,9 @@ of `tapeInfinitudeFloor w`, obtained from § III through `plainK_cx_code_le`.
   `cantorPrefix_const_false` (`MonotoneComplexity/PlainMonotoneSeparation.lean`), the `b = false` case of
   `cantorPrefix_const`.
 - Literature, statement text through theoremsearch, PDFs not read. G. Davie, arXiv 2208.00423, Theorem
-  3.2 (attributed there to Chaitin): a sequence is computable iff some `d` has `C(α↾n) ≤ C(n) + d` for all
-  `n`. M. Ferbus-Zanda and S. Grigorieff, arXiv 0801.0289, Theorem 25: computability of a sequence is
+  3.2: a sequence is computable iff some `d` has `C(α↾n) ≤ C(n) + d` for all `n`; his Theorem 3.7,
+  marked there as Chaitin's, states the same with `C(0ₙ)`, the complexity of `n` zeros, in place of
+  `C(n)`. M. Ferbus-Zanda and S. Grigorieff, arXiv 0801.0289, Theorem 25: computability of a sequence is
   equivalent to `|K(a₀…aₙ) − K(n)| ≤ O(1)` among other conditions. § III is consistent with these and is
   derived differently, from the fair-coin rate `brudno_fair_of_MLRandom`. P. Gács, J. Tromp and
   P. Vitányi, "Algorithmic Statistics", arXiv math/0006233, Lemma 3.9: a set written `S_n` is a minimal
