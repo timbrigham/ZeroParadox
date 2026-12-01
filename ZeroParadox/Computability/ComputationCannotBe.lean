@@ -726,6 +726,12 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 -- Statement: CONTROL, for an optimal `U` some step breaks the bound; the `example` after it in the home
 --   file shows that step is not computable.
 #check @ZeroParadox.exists_step_not_condK_iterate_le
+-- Statement: CONTROL, for every `U : Map` no `c` has
+--   `condK U (Nat.bits (Nat.succ^[n] x)) (Nat.bits x) ≤ c` for all `n` and `x`: the `K(n)` term is needed.
+#check @ZeroParadox.not_condK_succ_iterate_bounded
+-- Statement: for every `U : Map` and `n`, `condK U (Nat.bits (Nat.succ^[n] 0)) (Nat.bits 0) =
+--   plainKNat U n`: from `0` the successor attains the `K(n)` term.
+#check @ZeroParadox.condK_succ_iterate_zero
 -- Statement: for a computable `g : ℕ → BitString`, the bound to `g n` holds, the bound back holds
 --   under a computable left inverse, and fails on an infinite fibre.
 #check @ZeroParadox.code_bridge_cases
@@ -748,5 +754,24 @@ example (U : Map) (hU : isOptimalConditional U) :
   have h := hc w.length
   rw [cantorPrefix_const] at h
   exact h
+-- Statement: the other collapsing corner. For an optimal `U`, one `c` has, for every bit string `w`,
+--   `plainK U (cornerWord Pole.cornerInfty w) ≤ plainKNat U |w| + c` and
+--   `plainKNat U |w| ≤ plainK U (cornerWord Pole.cornerInfty w) + c`. Proof route: the infinity
+--   corner's image of `w` is the length-`|w|` prefix of the all-true tape, which is ⊤ of `ℕ → Bool`
+--   (the top, not the least element; the next `example`), through `cornerWord_cornerInfty`,
+--   `cantorPrefix_const` and `const_prefix_within_const` at `true`.
+open ZeroParadox Kolmogorov in
+example (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ w : BitString,
+      plainK U (cornerWord Pole.cornerInfty w) ≤ plainKNat U w.length + (c : ℕ∞) ∧
+        plainKNat U w.length ≤ plainK U (cornerWord Pole.cornerInfty w) + (c : ℕ∞) := by
+  obtain ⟨c, hc⟩ := const_prefix_within_const U hU true
+  refine ⟨c, fun w => ?_⟩
+  rw [cornerWord_cornerInfty]
+  have h := hc w.length
+  rw [cantorPrefix_const] at h
+  exact h
+-- Statement: the all-true tape is ⊤ of `ℕ → Bool` (pointwise order).
+example : (⊤ : ℕ → Bool) = fun _ => true := rfl
 
 end ComputationCannotBeIndex

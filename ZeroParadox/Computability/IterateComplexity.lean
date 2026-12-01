@@ -112,6 +112,24 @@ example {α : Type*} [Primcodable α] [Inhabited α] (f : α → α) (hf : Compu
       (Computable.const default))
     (fun a => by simp [decodeBits_natBits, Encodable.encodek]) f hf U hU
 
+/-- `Statement:` the same bound on every `Primcodable` carrier `α`, with no inhabitant assumed: on a
+nonempty carrier the left inverse uses an inhabitant as its default, and on an empty one the bound
+holds vacuously. -/
+example {α : Type*} [Primcodable α] (f : α → α) (hf : Computable f) (U : Map)
+    (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ (n : ℕ) (x : α),
+      condK U (Nat.bits (Encodable.encode (f^[n] x))) (Nat.bits (Encodable.encode x))
+        ≤ plainKNat U n + (c : ℕ∞) := by
+  by_cases h : Nonempty α
+  · obtain ⟨a⟩ := h
+    exact condK_iterate_le_of_code (fun a => Nat.bits (Encodable.encode a))
+      (fun s => (Encodable.decode (α := α) (decodeBits s)).getD a)
+      (natBits_computable.comp Computable.encode)
+      (Computable.option_getD (Computable.decode.comp decodeBits_computable)
+        (Computable.const a))
+      (fun a => by simp [decodeBits_natBits, Encodable.encodek]) f hf U hU
+  · exact ⟨0, fun _ x => (h ⟨x⟩).elim⟩
+
 /-! ### § II. Step count against the bound; controls -/
 
 /-- `Statement:` for an optimal `U` and a computable `f`, some `c` has
@@ -254,6 +272,16 @@ example (U : Map) (hU : isOptimalConditional U) :
       decodeBits_natBits,
     (code_bridge_cases (fun _ => []) (Computable.const _) U hU).2.2 []
       (by simpa using Set.infinite_univ)⟩
+
+/-- `Statement:` CONTROL, the left-inverse branch of `code_bridge_cases` where the bound back is not
+definitional: for an optimal `U`, `g n = List.replicate n false` with left inverse `List.length` gives
+some `c` with `plainKNat U n ≤ plainK U (List.replicate n false) + c` for all `n`. -/
+example (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ n, plainKNat U n ≤ plainK U (List.replicate n false) + (c : ℕ∞) :=
+  (code_bridge_cases (fun n => List.replicate n false)
+      ((Primrec.list_map (f := List.range) (g := fun _ _ => false) Primrec.list_range
+        (Primrec.const false)).to_comp.of_eq (fun n => by simp [List.map_const']))
+      U hU).2.1 List.length Primrec.list_length.to_comp (fun n => List.length_replicate)
 
 /-! ### § IV. The four pole corners on bit strings -/
 

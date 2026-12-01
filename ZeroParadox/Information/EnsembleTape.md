@@ -97,11 +97,11 @@ of `tapeInfinitudeFloor w`, obtained from § III through `plainK_cx_code_le`.
   3.2: a sequence is computable iff some `d` has `C(α↾n) ≤ C(n) + d` for all `n`; his Theorem 3.7,
   marked there as Chaitin's, states the same with `C(0ₙ)`, the complexity of `n` zeros, in place of
   `C(n)`. V. Vovk and D. Pavlovic, "Universal probability-free prediction", arXiv 1603.04283,
-  Theorem 20, statement text through theoremsearch, PDF not read: `𝐂(oⁿ) = C(n) + O(1)` for the string
-  of `n` copies of one symbol, with prefix and a-priori forms beside it; there the bold `𝐂` is their
-  complexity of a data sequence through laws (the remark beside it: the least complexity of a binary
-  program enumerating a prefix-free set that contains the sequence), not the plain complexity of the
-  string itself, so it is adjacent to `const_prefix_within_const` rather than the same statement.
+  Theorem 20, statement text through theoremsearch, PDF not read: `𝐂(oⁿ) = C(n) + O(1)`, with prefix and
+  a-priori forms beside it. The bold `𝐂` is not plain `C`: their Theorem 5 states `𝐂(σ) ≤ C(|σ|) + O(1)`
+  for every finite data sequence `σ`, a bound plain complexity fails on incompressible strings. The
+  definition of `𝐂` is in the unread PDF. So Theorem 20 is adjacent to `const_prefix_within_const`
+  rather than the same statement.
   M. Ferbus-Zanda and S. Grigorieff, arXiv 0801.0289, Theorem 25: computability of a sequence is
   equivalent to `|K(a₀…aₙ) − K(n)| ≤ O(1)` among other conditions. § III is consistent with these and is
   derived differently, from the fair-coin rate `brudno_fair_of_MLRandom`. P. Gács, J. Tromp and
@@ -138,8 +138,7 @@ here.
 - § IV shows the class `InfinitudeFloor` does not force computability of the code. The reason is that
   an `InfinitudeFloor ℕ` constrains `cx` only at the floor and at the members (`cx_floor_eq_iSup`,
   `cx_member_strictMono`); every other point is free data, and `tapeInfinitudeFloor w` writes the tape
-  into the odd points. A scratch probe of the arc g adversary review elaborated the same freedom
-  another way: `natV2InfinitudeFloor` with `cx` set to `⊤` at every odd point is still an
-  `InfinitudeFloor ℕ`. § IV says nothing about `v2`, `cxQ2`, `towerCx` or any other named valuation,
+  into the odd points; the `example` CONTROL at the end of § IV of the Lean file sets `cx` to `⊤` at
+  every odd point of `natV2InfinitudeFloor` and still has an `InfinitudeFloor ℕ`. § IV says nothing about `v2`, `cxQ2`, `towerCx` or any other named valuation,
   whose codes are untouched.
 - That one object is both the cube's face and a random member's face is a `Reading:`, not a theorem here.
