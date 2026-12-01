@@ -1,7 +1,8 @@
 # The join of two tapes is the race of their runs: prior art, directions and fences
 
-Ride-along for `ZeroParadox/Information/TapeRace.lean`. It states the order facts
-(`endVal_antitone`, `endVal_gc`, `ZeroParadox/Valuation/DepthIsWait.lean`) and the halting facts
+Ride-along for `ZeroParadox/Information/TapeRace.lean`. It brings together the order facts
+(`endVal_antitone`, `endVal_gc`, stated in `ZeroParadox/Valuation/DepthIsWait.lean`; `TapeRace.lean`
+restates antitonicity only as the first conjunct of `one_tape_width_depth`) and the halting facts
 (`toComp_det_results_iff`, `endVal_results_iff`, `ZeroParadox/Information/TapeHalting.lean`) in one
 place: the join of two tapes against an operation on their runs. Another corpus statement putting the
 two side by side was not located as of 2026-11-30 (the corpus grep under Prior art).
@@ -35,19 +36,21 @@ two side by side was not located as of 2026-11-30 (the corpus grep under Prior a
 - Coinductive naturals: `ninfMin` is Escardó's `min` on ℕ∞, the pointwise minimum of binary sequences
   (martinescardo/TypeTopology@acb7c0bc, `source/TypeTopology/GenericConvergentSequence.lagda`
   L726-727). `source/CoNaturals/Arithmetic.lagda` defines `min` by corecursion with `min-eq₀`
-  (min Zero v = Zero) and `min-eq₂` (min (Succ u) (Succ v) = Succ (min u v)), the counterparts of
-  `ninfMin_ofNat_zero_left` and `ninfMin_succ`; `min-unit` (∞ is a unit) and
-  `min-equations-characterize-homomorphisms` (any map satisfying those equations is `min`, by
+  (min Zero v = Zero), `min-eq₁` (min (Succ u) Zero = Zero) and `min-eq₂`
+  (min (Succ u) (Succ v) = Succ (min u v)), the counterparts of `ninfMin_ofNat_zero_left`,
+  `ninfMin_ofNat_zero_right` and `ninfMin_succ`; `min-unit` (∞ is a unit) and
+  `min-equations-characterize-homomorphisms` (any map satisfying those three equations is `min`, by
   finality) are the counterparts of the ⊥ identity control and of the uniqueness the bisimulation
   proof of `toComp_ninfMin` uses. `source/TypeTopology/DelayMonad.lagda` takes ℕ∞ as the time of a
-  delayed computation. TapeRace is an instance of Escardó's ℕ∞-as-time picture; the statement that
+  delayed computation. TapeRace follows Escardó's ℕ∞-as-time picture; the statement that
   `min` on ℕ∞ is the race of runs, against Mathlib's `Computation.orElse`, and the tape side
   (`det_sup`) were not located there. Partly verified: source read at that commit, not elaborated.
   Adjacent: `Codata.Sized.Conat._⊓_` in agda/agda-stdlib@f311241e, with the same equations.
 - Probability: Grass, arXiv:2307.03618, Prop. 4.1 (p. 14) is stated for two barriers whose hitting
   times generate the same law, and concludes that their union generates that law with hitting time
-  the minimum of the two. The general identity, that the hitting time of a union is the minimum, is
-  used there, not asserted.
+  the minimum of the two. The minimum is asserted there only for two barriers generating the same
+  law; the unconditional identity, that the hitting time of a union is the minimum, is not stated
+  there.
 - Finite lists, Lean core: `List.min_findIdx_findIdx : min (findIdx p xs) (findIdx q xs) =
   findIdx (fun a => p a || q a) xs`, the finite-list form of `det_sup`.
 - Formal: `raceᵈ : Delayed A m → Delayed A n → Delayed A (min m n)` in clayrat/guarded-cm,
