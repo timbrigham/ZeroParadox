@@ -86,10 +86,11 @@ injective.
 - Fixed points: `log_fixed_iff` adds the case 0 of `Ordinal` to `log_omega0_eq_self_iff_opow_eq`
   (§ IV); the `example` after it restates it with Mathlib's `Function.IsFixedPt`, and the next
   one obtains `log_omega0_eq_self_of_opow_eq` from Mathlib's `Function.IsFixedPt.to_leftInverse`.
-- Basins of attraction: for a fixed point `e` of `log ω`, `basin_iff` (both directions, for `α ≥ e`),
-  built from `exists_iterate_log_eq` (finite landing), `iterate_log_stays` (absorbing) and
-  `le_iterate_log_of_log_fixed` (the fixed-point-of-`log ω` form of `le_iterate_log_of_opow_eq`).
-  `cell_unique_fixed`: `e` is the only fixed point in its cell. `logIci`, `logIci_bot`,
+- Basins of attraction: for a fixed point `e` of `log ω`, `basin_iff` (both directions, for `α ≥ e`);
+  its proof uses `exists_iterate_log_le_iff_lt_nfp` (landing implies the bound) and
+  `exists_iterate_log_eq` (the bound implies landing, proved through `le_iterate_log_of_log_fixed`,
+  the fixed-point-of-`log ω` form of `le_iterate_log_of_opow_eq`). `iterate_log_stays`: the landing
+  is absorbing. `cell_unique_fixed`: `e` is the only fixed point in its cell. `logIci`, `logIci_bot`,
   `logIci_reaches_bot`: the same on the carrier `Set.Ici e`, whose ⊥ is `e`.
 - `Statement:` INVARIANT over two charts, both anonymous `example`s: at the floor 0, ⊥ of `Ordinal`, every `α < ε₀` lands on 0
   (fixed by `log ω` by convention, not by `ω^·`); at the floor ε₀, ⊥ of `Set.Ici ε₀`, every
@@ -99,8 +100,9 @@ injective.
 - CONTROLS, at floors `log ω` does not fix: at the floor 1, from the start 2, which lies in
   `[1, nfp (ω^·) (succ 1))`, no iterate equals 1; at the floor ω, from the start `ω ^ 2`, no iterate
   equals ω. Other starts do land on those floors: one step takes ω to 1 and `ω ^ ω` to ω (the
-  `example` after the two controls). So at a non-fixed floor the equivalence of `basin_iff` fails,
-  though some starts still land on the floor.
+  `example` after the two controls). At every floor `f` that `log ω` does not fix, the equivalence
+  of `basin_iff` fails: the start `succ f` lies in `[f, nfp (ω^·) (succ f))` and no iterate equals
+  `f` (the `example` closing § V).
   The infinitely-many-fixed-points `example` uses `Ordinal.veblen_right_strictMono`.
 - The step-function form, `logStep`, is in `ZeroParadox/Computability/LogStepPoles.lean`, kept
   apart so this file does not import `ExecutionPoles`.

@@ -684,6 +684,43 @@ example : (fun a : Ordinal.{u} => log ω a)^[1] ω = 1 ∧
   simp only [Function.iterate_one]
   exact ⟨by simpa using log_opow one_lt_omega0 (1 : Ordinal.{u}), log_opow one_lt_omega0 ω⟩
 
+/-- `Statement:` at every floor `f` not fixed by `log ω`, the start `succ f` lies in
+`[f, nfp (ω^·) (succ f))` and no iterate of `log ω` from it equals `f`. -/
+example (f : Ordinal.{u}) (hf : log ω f ≠ f) :
+    ∃ α, f ≤ α ∧ α < nfp (fun a => ω ^ a) (Order.succ f) ∧
+      ∀ m, (fun a => log ω a)^[m] α ≠ f := by
+  have hf0 : f ≠ 0 := by rintro rfl; exact hf (log_zero_right _)
+  have hfix : ω ^ f ≠ f := fun h => hf (log_omega0_eq_self_of_opow_eq h)
+  refine ⟨Order.succ f, Order.le_succ f, ?_, ?_⟩
+  · simpa [omegaTowerAbove] using omegaTowerAbove_lt_nfp f 0
+  have hlt1 : log ω (Order.succ f) < Order.succ f := by
+    refine lt_of_le_of_ne (log_le_self _ _) fun h => ?_
+    rcases (log_fixed_iff _).1 h with h0 | h1
+    · exact Order.succ_ne_bot f h0
+    · exact (succ_lt_omega0_opow_succ f).ne' h1
+  have hne : log ω (Order.succ f) ≠ f := by
+    intro h
+    have h1 : ω ^ f ≤ Order.succ f := by
+      have := opow_log_le_self ω (Order.succ_ne_bot f)
+      rwa [h] at this
+    have h2 : f ≤ ω ^ f := right_le_opow f one_lt_omega0
+    rcases h1.lt_or_eq with h3 | h3
+    · exact hfix (le_antisymm (Order.lt_succ_iff.1 h3) h2)
+    · have hl : Order.IsSuccLimit (ω ^ f) := isSuccLimit_opow_left isSuccLimit_omega0 hf0
+      exact Order.not_isSuccLimit_succ f (h3 ▸ hl)
+  have hltf : log ω (Order.succ f) < f :=
+    lt_of_le_of_ne (Order.lt_succ_iff.1 hlt1) hne
+  have hiter : ∀ m (x : Ordinal.{u}), (fun a => log ω a)^[m] x ≤ x := by
+    intro m; induction m with
+    | zero => intro x; exact le_rfl
+    | succ m ih => intro x; rw [Function.iterate_succ_apply]; exact (ih _).trans (log_le_self _ _)
+  intro m
+  cases m with
+  | zero => exact (Order.lt_succ f).ne'
+  | succ k =>
+    rw [Function.iterate_succ_apply]
+    exact ((hiter k _).trans_lt hltf).ne
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/

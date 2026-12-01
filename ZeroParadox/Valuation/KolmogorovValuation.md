@@ -29,12 +29,13 @@ because the injective family `Nat.bits` along that fibre has unbounded complexit
 (`exists_complex_injective`) while its codes are one fixed string. The conditional rows say the same
 in the conditional chart.
 
-The four rows hold for any code map `g : ℕ → BitString` in place of `n ↦ code (cx n)` (Lean § VIII):
-`plainK_code_le_plainKNat` and `condK_code_given_object_le` (`g` computable, `U` optimal),
+The two bounds of the first four rows, and the failures of their reverses, are stated for any code map
+`g : ℕ → BitString` in place of `n ↦ code (cx n)` (Lean § VIII): `plainK_code_le_plainKNat` and `condK_code_given_object_le` (`g` computable, `U` optimal),
 `not_plainKNat_le_plainK_code` (a fibre of `g` infinite, `U` optimal) and
 `not_condK_object_given_code_le` (a fibre of `g` infinite, every `U`). The `example` after
 `not_plainKNat_le_plainK_code` obtains the second row from it at `g n = code (cx n)`, and the next one
-applies it to the constant map `n ↦ code 0`, which is `code ∘ cx` for no `InfinitudeFloor ℕ`.
+applies it to the constant map `n ↦ code 0` and states that no `InfinitudeFloor ℕ` has `cx` constantly
+`0`.
 
 `v2_kolmogorov_one_way` states all four rows for the 2-adic valuation `v2` on ℕ (`natV2InfinitudeFloor`,
 floor `0` of ℕ, `cx := v2`, members `2 ^ (n + 1)`), whose fibre over `0` of `ℕ∞` holds every odd number
@@ -77,17 +78,15 @@ discharges it.
 
 ## The refuted R-BRIDGE route
 
-The `CLAIMS.md` row R-BRIDGE records as refuted the route from unbounded valuation depth to a
-complexity-to-length ratio tending to 1, with counterexample `Sₙ = 2ⁿ`. This file does not restate that
-route and does not show it to be the reverse of the first row; `plainKNat_two_pow_within_const` is a
-statement about the same chain `2 ^ k`.
+See the R-BRIDGE row of `CLAIMS.md` (refuted, counterexample `Sₙ = 2ⁿ`); this file does not restate it.
+`plainKNat_two_pow_within_const` is a statement about the same chain `2 ^ k`.
 
 ## Footprints (2026-12-01, `#print axioms`)
 
 `v2Step` and `codeAvoidingMap`: no axioms. `decENat`: `[propext]`. `encENat`, `natV2InfinitudeFloor` and
 every theorem: `[propext, Classical.choice, Quot.sound]`. Where the choice enters is not traced here.
 
-## Prior art (2026-12-01; lightweight, the full prior-art gate follows)
+## Prior art (2026-12-01)
 
 - kolmogorov-complexity-lean, read at the pin: `plainK_map_le` (`KolmogorovMathlib/Complexity/Properties.lean`)
   and `plainKNat_invariance` (`KolmogorovMathlib/Complexity/NatComplexity.lean`) are the
@@ -97,19 +96,23 @@ every theorem: `[propext, Classical.choice, Quot.sound]`. Where the choice enter
   coding, and `finite_setOf_condK_le_cond` states it for an arbitrary condition `y`, by the membership
   argument of `exists_complex_injective` (`KolmogorovMathlib/Complexity/Incompressibility.lean`).
   Closer still is the library's `private theorem finite_condK_le`
-  (`KolmogorovMathlib/StrongMerging/Upper/Profiles.lean:53`), `{P | condK D P y ≤ r}.Finite` at an
+  (`KolmogorovMathlib/StrongMerging/Upper/Profiles.lean`), `{P | condK D P y ≤ r}.Finite` at an
   arbitrary condition `y`, the same statement; being `private`, it cannot be cited from this file.
 - Textbook home of the first row: A. Shen, V. A. Uspensky and N. Vereshchagin, *Kolmogorov Complexity
   and Algorithmic Randomness* (AMS, 2017), Theorem 3: for every algorithm `A` some `c` has
-  `C(A(x)) ≤ C(x) + c` whenever `A(x)` is defined. Both arrows along `2 ^ k`
-  (`plainKNat_two_pow_within_const`) are the case of a map with a computable inverse; M. Ferbus-Zanda and S. Grigorieff, "Is randomness native to
-  computer science?", arXiv 0801.0289, Proposition 7: `K(f(x)) ≤ K(x) + O(1)` for partial computable
-  `f`, and `K(f(x)) = K(x) + O(1)` when `f` is also injective. A. Alpeev, "Kolmogorov complexity and
-  the Garden of Eden theorem", arXiv 1212.1901, Proposition 5: for computable `f` and `x = f(y)`,
-  `log |f⁻¹(x)| ≥ C(y) − C(x) − O(log |C(y) − C(x)|)`, the fibre-size form of the second row's failure.
-  The prior-art review of 2026-12-01 read the textbook in its PDF and the two arXiv statements as
-  statement text through theoremsearch, PDFs not retrieved. Credit runs one way: the rows are
-  instances of these standard facts, formalized over kolmogorov-complexity-lean.
+  `C(A(x)) ≤ C(x) + c` whenever `A(x)` is defined. M. Ferbus-Zanda and S. Grigorieff, "Is randomness
+  native to computer science?", arXiv 0801.0289, Proposition 7: `K(f(x)) ≤ K(x) + O(1)` for partial
+  computable `f`, and `K(f(x)) = K(x) + O(1)` when `f` is also injective. Both arrows along `2 ^ k`
+  (`plainKNat_two_pow_within_const`) are that injective clause at `f(k) = 2 ^ k`. A. Alpeev,
+  "Kolmogorov complexity and the Garden of Eden theorem", arXiv 1212.1901, Proposition 5: for
+  computable `f` and `x = f(y)`, `log |f⁻¹(x)| ≥ C(y) − C(x) − O(log |C(y) − C(x)|)`. It runs from a
+  complexity gap to a large fibre, for computable `f`: the converse, or necessity, form of the second
+  row's failure, which runs from an infinite fibre to an unbounded gap with no computability
+  hypothesis. The prior-art review of 2026-12-01 read the textbook in its PDF and the two arXiv
+  statements as statement text through theoremsearch, PDFs not retrieved. Credit runs one way: the
+  first row and the `2 ^ k` row are instances of SUV Theorem 3 and Ferbus-Zanda and Grigorieff
+  Proposition 7, formalized over kolmogorov-complexity-lean. The second and fourth rows are counting
+  arguments (`exists_complex_injective`, `finite_setOf_condK_le_cond`), not instances of these facts.
 - `exact?` on three shapes (the first row for an arbitrary computable `g : ℕ → BitString`; the
   finiteness at an arbitrary condition; `Computable (fun n => padicValNat 2 n)`): no result. A null
   is about the probe.
