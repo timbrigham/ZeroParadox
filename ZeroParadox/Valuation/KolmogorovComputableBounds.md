@@ -33,9 +33,10 @@ Statement: `not_cx_le_plainKNat` applies the library's `not_computable_unbounded
 `n ↦ (cx n).toNat - c`, which is unbounded by `cx_toNat_unbounded` (the members' `cx` values strictly
 increase, `cx_member_strictMono`, and are finite, `member_cx_lt_top`).
 
-Reading: the R-BRIDGE row of `CLAIMS.md` records the complexity-to-length ratio route as refuted by
-`2 ^ n`; `two_pow_ratio_not_one` is that counterexample and `computable_chain_ratio_not_one` the same
-failure for every computable chain with `n ≤ |g n|`. This file does not restate the row.
+See the R-BRIDGE row of `CLAIMS.md` ("the K-ratio route", refuted by `Sₙ = 2ⁿ`). Beside it,
+`two_pow_ratio_not_one` states that `(plainK U (Nat.bits (2 ^ n))).toNat / |Nat.bits (2 ^ n)|` does not
+tend to `1`, and `computable_chain_ratio_not_one` the same for every computable chain with `n ≤ |g n|`.
+Whether this ratio is the row's K-ratio is not settled here; the row is not restated.
 
 ## Controls
 
@@ -59,8 +60,9 @@ failure for every computable chain with `n ≤ |g n|`. This file does not restat
 
 ## Prior art (2026-12-01)
 
-No novelty is claimed: P1 and P3 are corollaries of standard facts, formalized over
-kolmogorov-complexity-lean.
+No novelty is claimed: `computable_chain_ratio_not_one`, `MLRandom_prefix_not_computable`,
+`plainK_code_le_encode`, `not_encode_le_code_of_injective` and `not_cx_le_plainKNat`, with their instances,
+are corollaries of standard facts, formalized over kolmogorov-complexity-lean.
 
 - Textbook homes, read in the PDF in `.claude-local/papers/`: A. Shen, V. A. Uspensky and N. Vereshchagin,
   *Kolmogorov Complexity and Algorithmic Randomness* (AMS, 2017). Theorem 3 (p. 5): for every algorithm `A`
@@ -73,7 +75,13 @@ kolmogorov-complexity-lean.
 - Statement text only, through theoremsearch, PDFs not retrieved: M. Ferbus-Zanda and S. Grigorieff,
   "Is randomness native to computer science?", arXiv 0801.0289, Theorem 6 (a computable lower bound of
   `K_U` on a computable set is bounded) and Theorem 25 (a sequence is computable iff
-  `K(a_0 … a_n | n) = O(1)`, iff `|K(a_0 … a_n) − K(n)| ≤ O(1)`, iff `|K(a_0 … a_n) − log n| ≤ O(1)`); the
+  `K(a_0 … a_n | n) = O(1)`, iff `|K(a_0 … a_n) − K(n)| ≤ O(1)`, and, as retrieved, iff
+  `|K(a_0 … a_n) − log n| ≤ O(1)`). That last condition is not used here and, read with plain `K`, is
+  false: the all-zero sequence is computable, its prefixes have complexity within a constant of `K(n)`
+  (`const_prefix_within_const`, `ZeroParadox/Information/EnsembleTape.lean`), and along `n = 2 ^ k`,
+  `K(n)` is within a constant of `K(k)` (`plainKNat_two_pow_within_const`), which is at most the length
+  of `Nat.bits k` plus a constant, not within a constant of `k`. Whether the extraction or the source
+  is at fault was not checked, since the PDF was not read. The
   same authors, arXiv 0801.0354, Theorem 17, and arXiv 1010.3201, Theorem 2.1 (no unbounded partial
   recursive lower bound of `K`).
 - kolmogorov-complexity-lean, read at the pin: `not_computable_unbounded_lowerBound` and
@@ -94,7 +102,7 @@ kolmogorov-complexity-lean.
   `exists_complexity_universal_comp_le` (`K(f x) ≤ K(x) + O(1)` for computable `f`),
   `exists_complexity_universal_lt_of_computable` (no computable unbounded function is a lower bound for
   `K`) and `frequently_complexity_universal_lt_of_computable` (a computable unbounded function exceeds `K`
-  infinitely often), the closest formal neighbours of P3 and of the forward bound; facebookresearch/atlas-lean
+  infinitely often), the closest formal neighbours of `not_cx_le_plainKNat` and of the forward bound; facebookresearch/atlas-lean
   `CSLibExtTest/Computability/Kolmogorov/SemicomputableTests.lean` (a test that `|x| / 2 ≤ K x` fails
   somewhere). `"Kolmogorov complexity prefix \"not computable\" random sequence" extension:lean` (5,
   `incomplete_results: false`): kolmogorov-complexity-lean's `not_computable_of_isMisesChurchRandom`, in its

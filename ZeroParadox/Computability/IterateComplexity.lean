@@ -96,6 +96,22 @@ theorem condK_iterate_le_of_code {α : Type*} [Primcodable α] (enc : α → Bit
       simp [hde]
   exact ⟨c, fun n x => by rw [← key]; exact hc n (enc x)⟩
 
+/-- `Statement:` for every inhabited `Primcodable` carrier `α`, a computable `f : α → α` and an
+optimal `U`, some `c` has `condK U (Nat.bits (encode (f^[n] x))) (Nat.bits (encode x)) ≤
+plainKNat U n + c` for all `n` and `x`: `condK_iterate_le_of_code` at `enc := Nat.bits ∘ encode`
+with the left inverse `s ↦ (decode (decodeBits s)).getD default`. -/
+example {α : Type*} [Primcodable α] [Inhabited α] (f : α → α) (hf : Computable f) (U : Map)
+    (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ (n : ℕ) (x : α),
+      condK U (Nat.bits (Encodable.encode (f^[n] x))) (Nat.bits (Encodable.encode x))
+        ≤ plainKNat U n + (c : ℕ∞) :=
+  condK_iterate_le_of_code (fun a => Nat.bits (Encodable.encode a))
+    (fun s => (Encodable.decode (α := α) (decodeBits s)).getD default)
+    (natBits_computable.comp Computable.encode)
+    (Computable.option_getD (Computable.decode.comp decodeBits_computable)
+      (Computable.const default))
+    (fun a => by simp [decodeBits_natBits, Encodable.encodek]) f hf U hU
+
 /-! ### § II. Step count against the bound; controls -/
 
 /-- `Statement:` for an optimal `U` and a computable `f`, some `c` has

@@ -20,6 +20,7 @@ import ZeroParadox.Category.RecursiveWellFoundedCat
 import ZeroParadox.Category.RecursiveWellFoundedControl
 import ZeroParadox.Computability.LogStepPoles
 import ZeroParadox.Computability.IterateComplexity
+import ZeroParadox.Information.EnsembleTape
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -675,6 +676,10 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 -- Statement: if the code `n ↦ encENat (cx n)` is computable (a hypothesis) and `U` is optimal, one `c`
 --   has `plainK U (encENat (cx n)) ≤ plainKNat U n + c` for all `n`.
 #check @ZeroParadox.plainK_cx_code_le
+-- Statement: CONTROL, for an optimal `U` some `InfinitudeFloor ℕ` has a code `n ↦ encENat (cx n)` that
+--   is not computable and for which no `c` has `plainK U (encENat (cx n)) ≤ plainKNat U n + c` for all
+--   `n` (`ZeroParadox/Information/EnsembleTape.lean`).
+#check @ZeroParadox.exists_infinitudeFloor_breaks_bridge
 -- Statement: if a fibre of `cx` is infinite and `U` is optimal, no `c` has
 --   `plainKNat U n ≤ plainK U (encENat (cx n)) + c` for all `n`.
 #check @ZeroParadox.not_plainKNat_le_cx_code
@@ -711,6 +716,11 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 -- Statement: for an optimal `U` and a computable `f` (a hypothesis), one `c` has
 --   `condK U (f^[n] x) x ≤ plainKNat U n + c` for all `n` and `x`.
 #check @ZeroParadox.condK_iterate_le
+-- Statement: for a carrier `α` coded by computable `enc : α → BitString` with computable left inverse
+--   `dec`, a computable `f : α → α` and an optimal `U`, one `c` has
+--   `condK U (enc (f^[n] x)) (enc x) ≤ plainKNat U n + c` for all `n` and `x`; the `example` after it in
+--   the home file instantiates it on every inhabited `Primcodable` carrier.
+#check @ZeroParadox.condK_iterate_le_of_code
 -- Statement: for every margin `C` some step count `n` has `condK U (f^[n] x) x + C ≤ n` for every `x`.
 #check @ZeroParadox.condK_iterate_add_le_steps
 -- Statement: CONTROL, for an optimal `U` some step breaks the bound; the `example` after it in the home
@@ -721,5 +731,22 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 #check @ZeroParadox.code_bridge_cases
 -- Statement: letterwise on bit strings, the bound back holds iff the pole corner is bijective.
 #check @ZeroParadox.pole_corner_kolmogorov
+-- Statement: for an optimal `U`, one `c` has, for every bit string `w`,
+--   `plainK U (cornerWord Pole.cornerZero w) ≤ plainKNat U |w| + c` and
+--   `plainKNat U |w| ≤ plainK U (cornerWord Pole.cornerZero w) + c`. Proof route: the zero corner's
+--   image of `w` is the length-`|w|` prefix of the all-false tape, ⊥ of `ℕ → Bool`
+--   (`cornerWord_cornerZero`, `cantorPrefix_const`), and `const_prefix_within_const` bounds that prefix
+--   both ways (`ZeroParadox/Information/EnsembleTape.lean`).
+open ZeroParadox Kolmogorov in
+example (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ w : BitString,
+      plainK U (cornerWord Pole.cornerZero w) ≤ plainKNat U w.length + (c : ℕ∞) ∧
+        plainKNat U w.length ≤ plainK U (cornerWord Pole.cornerZero w) + (c : ℕ∞) := by
+  obtain ⟨c, hc⟩ := const_prefix_within_const U hU false
+  refine ⟨c, fun w => ?_⟩
+  rw [cornerWord_cornerZero]
+  have h := hc w.length
+  rw [cantorPrefix_const] at h
+  exact h
 
 end ComputationCannotBeIndex

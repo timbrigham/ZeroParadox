@@ -210,6 +210,14 @@ injective.
   (four hits, none about the ordinal log); theoremsearch, two informal phrasings and one formal
   (hits: basin-of-attraction definitions in real and complex dynamics, Mathlib's `Ordinal.epsilon`
   API); LeanExplore (`Ordinal.nfp`, `Ordinal.log`, `Ordinal.log_eq_iff`, nothing on basins).
+- § V, adjacent, a build-side code-search miss (found by the prior-art gate's
+  `"Ordinal.log" iterate fixed extension:lean`): koteitan/googology-lean@6da2de5c.
+  `log_lt_self_of_lt_eps1` (`Googology/Notation/ExBuchholz/Opow.lean`, source read at that commit, not
+  elaborated): for its own `eps0` and `eps1` (`nfp` of `ω ^ ·` from 0, and of `x ↦ eps0 * ω ^ x` from
+  0), `eps0 < a < eps1` gives `log ω a < a`, a strict one-step descent inside the cell above ε₀, adjacent
+  to the landing direction of `log_fixed_iff_cell_lands` at the floor ε₀. `log_lt_self_of_lt_epsN_succ`
+  (`Eps.lean`) and `log_lt_self_of_lt_eps_succ` (`Ladder.lean`): code-search snippets only, not read
+  at the commit. None of the three states the iff.
 
 ## Fences
 
