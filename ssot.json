@@ -481266,8 +481266,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5501,
-        "files": 267
+        "declarations": 5516,
+        "files": 268
       },
       "entries": [
         {
@@ -481522,6 +481522,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0082481c-c681-41cb-a5ca-a8521aa22b98",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log2_norm_eq_log_mulValuation",
+            "short": "log2_norm_eq_log_mulValuation"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log2_norm_eq_log_mulValuation",
+            "short": "log2_norm_eq_log_mulValuation",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -487373,6 +487410,43 @@
             "role": []
           },
           "reason": "SnapNucleusConstructive: machine-checked IMPOSSIBILITY - no idempotent endomap of ONote has epsilon-number closed points; obstruction is expressive reach (the carrier cannot name the closure), NOT choice",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "07d3494f-1042-495f-9272-97bcf1d8b242",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.real_log2_three_halves",
+            "short": "real_log2_three_halves"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.real_log2_three_halves",
+            "short": "real_log2_three_halves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -496762,6 +496836,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "12adbbfb-df1e-4197-95f6-a010227ee25e",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.real_log2WithBot_not_injective",
+            "short": "real_log2WithBot_not_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.real_log2WithBot_not_injective",
+            "short": "real_log2WithBot_not_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -521995,6 +522106,81 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "3373dc64-b684-41d3-8345-dd7586ce4d42",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log2WithBot_e2",
+            "short": "log2WithBot_e2"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log2WithBot_e2",
+            "short": "log2WithBot_e2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "337dc127-e3ca-415b-b9bf-5bd67096a75d",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.real_clog2_three_halves",
+            "short": "real_clog2_three_halves"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.real_clog2_three_halves",
+            "short": "real_clog2_three_halves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "withdrawn",
           "id": "337e0196-a0e1-46bf-9cb6-a8e2230555a9",
           "new": {
@@ -527794,6 +527980,43 @@
             ]
           },
           "reason": "Dial § IV (ruling 125 Q3): N2, the norm image of Z_2 in NNReal; e2 : N-inf order dual =o N2; normN2 = e2 after q2Val; the both-faces bottom carried onto Bool x N2 by transport from boolNInfL_bot_cover_and_limit.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3b9c59b4-99cd-4047-a1c0-d35485c22198",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.real_rung_slot_fails",
+            "short": "real_rung_slot_fails"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.real_rung_slot_fails",
+            "short": "real_rung_slot_fails",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -540843,6 +541066,44 @@
             ]
           },
           "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c3b3151-62d3-4c04-81ca-8cbc26a9bb0f",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log2WithBot_norm_eq",
+            "short": "log2WithBot_norm_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log2WithBot_norm_eq",
+            "short": "log2WithBot_norm_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -564758,6 +565019,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6ae8a751-bcdf-4a07-995e-cff784165388",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat_top",
+            "short": "negENat_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat_top",
+            "short": "negENat_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6aea0c81-78a7-49da-89f7-f5e93e400c05",
           "new": {
             "file": "ZeroParadox/Settheory/LawvereBridge.lean",
@@ -565463,6 +565761,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6bc72787-4325-4a91-bb1a-c024e82e70fc",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat_le_zero",
+            "short": "negENat_le_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat_le_zero",
+            "short": "negENat_le_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -577156,6 +577491,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7b3b05a9-8362-4622-9f98-31e57dd0987e",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat_strictAnti",
+            "short": "negENat_strictAnti"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat_strictAnti",
+            "short": "negENat_strictAnti",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7b3d8d2f-e142-4b18-91d1-cb9b9032d2c3",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -579802,6 +580175,44 @@
             "role": []
           },
           "reason": "PoleChartSelection: NEGATIVE result - chart selection at the built pole is axiom-free, refuting the naive 'choice = chart selection' reading; § II is a labelled conditional model",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7e9b648f-f5be-4a1b-9249-732bb62196dc",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.n2_rung_slot",
+            "short": "n2_rung_slot"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.n2_rung_slot",
+            "short": "n2_rung_slot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -585050,6 +585461,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "850e3aea-4391-4fd2-9c17-c16a80f1972b",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat_coe",
+            "short": "negENat_coe"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat_coe",
+            "short": "negENat_coe",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -621452,6 +621900,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b29ac281-cd34-426f-9abd-c2fa24af9fe7",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat",
+            "short": "negENat"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.negENat",
+            "short": "negENat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b2c1338a-448f-4f1b-b22e-738937a42939",
           "new": {
             "file": "ZeroParadox/Order/UpAndOver.lean",
@@ -645283,6 +645768,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d06d24ed-ae9e-46b2-825d-a6851a561de9",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.range_log2WithBot_norm",
+            "short": "range_log2WithBot_norm"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.range_log2WithBot_norm",
+            "short": "range_log2WithBot_norm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -679814,6 +680337,44 @@
             ]
           },
           "reason": "Land DepthIsWait: endVal on End is the first hitting time det of its digit tape, read in ENat (2026-11-10).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f9f93d88-0cae-4682-9408-1ef4c824b479",
+          "new": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.log2WithBot_strictMono_N2",
+            "short": "log2WithBot_strictMono_N2"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/RoundedNorm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.log2WithBot_strictMono_N2",
+            "short": "log2WithBot_strictMono_N2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
           "verify": {
             "axioms": null,
             "sorry_free": null
