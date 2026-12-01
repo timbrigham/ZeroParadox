@@ -164,11 +164,22 @@ example : (∀ a : Ordinal.{u}, Ordinal.nfp (fun α => Ordinal.omega0 ^ α) a =
 #check @ZeroParadox.range_two_pow_cellLogDepth -- Statement: for every floor `f`, the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is `{2 ^ n | n : ℕ}`; INVARIANT over floors is the depth's surjectivity onto ℕ (`cellLogDepth_surjective`), while the fibres vary with `f` (`cellLogDepth_eq_succ_iff`)
 #check @ZeroParadox.cellLogDepth_zero_eq_cnfLogDepth -- Statement: for every `α < ε₀`, `cellLogDepth 0 α = cnfLogDepth α`: at the floor 0, ⊥ of `Ordinal`, the floor-relative depth is the log-depth below ε₀; at the floor ε₀, ⊥ of `Set.Ici ε₀`, the cell runs up to ε₁ instead (the ε₁ `example` in `ZeroParadox/Ordinal/CnfLogFibres.lean` § IV)
 #check @ZeroParadox.cnf_log_encode_eq_two_pow_cellLogDepth_zero -- Statement: for every `α < ε₀`, `cnf_log_encode α = 2 ^ cellLogDepth 0 α` in ℤ_[2]
+#check @ZeroParadox.basin_iff                  -- Statement: for a fixed point `e` of `log ω` and `e ≤ α`, some iterate `(log ω)^[m] α` equals `e` iff `α < nfp (ω^·) (succ e)`: the basin of 0, ⊥ of `Ordinal`, is `α < ε₀`, and of ε₀, ⊥ of `Set.Ici ε₀`, is `ε₀ ≤ α < ε₁` (`ZeroParadox/Ordinal/CnfLogFibres.lean` § V)
+#check @ZeroParadox.cell_unique_fixed          -- Statement: `e` is the only fixed point of `log ω` in `[e, nfp (ω^·) (succ e))`
+-- Statement: at the floor ε₀, ⊥ of `Set.Ici ε₀`, every `ε₀ ≤ α < ε₁` reaches ε₀ under `log ω` and stays.
+example (α : Ordinal.{u}) (h1 : Ordinal.epsilon 0 ≤ α) (h2 : α < Ordinal.epsilon 1) :
+    ∃ m, ∀ k, (fun a => Ordinal.log Ordinal.omega0 a)^[m + k] α = Ordinal.epsilon 0 := by
+  have he := ZeroParadox.log_omega0_eq_self_of_opow_eq (Ordinal.omega0_opow_epsilon (0 : Ordinal.{u}))
+  have hn : Ordinal.nfp (fun a => Ordinal.omega0 ^ a) (Order.succ (Ordinal.epsilon 0 : Ordinal.{u}))
+      = Ordinal.epsilon 1 := by
+    rw [Order.succ_eq_add_one, ← Ordinal.epsilon_add_one_eq_nfp, zero_add]
+  obtain ⟨m, hm⟩ := (ZeroParadox.basin_iff he α h1).2 (h2.trans_eq hn.symm)
+  exact ⟨m, ZeroParadox.iterate_log_stays he α m hm⟩
 -- Statement: the strict form in the floor-below boundary model: `↑ε₀` is the least closed point
 -- (landing) of `phaseUpAndOver.up` strictly above ⊥ of `WithBot Ordinal`.
 #check @ZeroParadox.phase_epsilon0_isLeast_landing_above_floor
-#check @ZeroParadox.phase_snap_of_MLRandom        -- Statement: CORNER: on `WithBot Ordinal` under join `max`, if the tape `w` is Martin-Löf random for `trials p hp` with `0 < p`, some run's first step covers ⊥ of `WithBot Ordinal` at the snap `↑0`, not at `↑ε₀`, and `phaseUpAndOver.up` sends `↑0` to `↑ε₀`; one way
-#check @ZeroParadox.epsilonOrZero_snap_of_MLRandom -- Statement: COVER: on `EpsilonOrZero`, whose ⊥ is 0 of `Ordinal`, under the same hypothesis some run's first step covers that ⊥ with value ε₀ ≠ 0; one way. Reading: ε₀ occupies the cover of that floor, never the floor (§ I)
+#check @ZeroParadox.phase_snap_of_MLRandom        -- Statement: CORNER: on `WithBot Ordinal` under join `max`, if the tape `w` is Martin-Löf random for `trials p hp` with `0 < p`, some run starting at ⊥ of `WithBot Ordinal` has its first step cover that ⊥ at the snap `↑0`, not at `↑ε₀`, and `phaseUpAndOver.up` sends `↑0` to `↑ε₀`; the randomness enters only through the tape firing (`phase_snap_of_fires`); one way
+#check @ZeroParadox.epsilonOrZero_snap_of_MLRandom -- Statement: COVER: on `EpsilonOrZero`, whose ⊥ is 0 of `Ordinal`, under the same hypothesis some run starting at that ⊥ has its first step cover it with value ε₀ ≠ 0 (`epsilonOrZero_snap_of_fires` without the randomness); one way. Reading: ε₀ occupies the cover of that floor, never the floor (§ I)
 
 /-! ### § II. What ε₀ IS — the construction: first fixed point of the ω-tower from ⊥ of `Ordinal` -/
 #check @ZeroParadox.epsilon0_eq_nfp_bot       -- Statement: ε₀ = nfp (ω^·) ⊥, seeded at ⊥ of `Ordinal`

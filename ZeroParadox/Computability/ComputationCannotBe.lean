@@ -13,9 +13,11 @@ import ZeroParadox.Computability.GapDecoder
 import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Computability.Periodicity
 import ZeroParadox.Valuation.ScaleChainComplexity
+import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Category.NextTimeCategorical
 import ZeroParadox.Category.RecursiveWellFoundedCat
 import ZeroParadox.Category.RecursiveWellFoundedControl
+import ZeroParadox.Computability.LogStepPoles
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -278,6 +280,12 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 
 -- Statement: everything reachable from a self-looping configuration is that configuration.
 #check @ZeroParadox.loop_is_a_trap
+
+-- Statement: under `logStep α := some (log ω α)` on `Ordinal`, `α` reaches only itself iff
+--   `α = 0 ∨ ω ^ α = α`: 0, ⊥ of `Ordinal`, and the epsilon numbers loop in place, the rest depart.
+--   Under `logStep'`, undefined at 0, 0 halts instead and the set is the same
+--   (`ZeroParadox/Computability/LogStepPoles.lean`).
+#check @ZeroParadox.logStep_stays_iff
 
 -- Statement: no configuration of a deterministic machine is both its own fixed point AND
 --   departed from.
@@ -657,5 +665,28 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 #check @ZeroParadox.scaleChain_depth_vs_condK
 -- Statement: CONTROL, for every `U` some sequence `g` has `n ≤ condK U (g n) (Nat.bits n)`.
 #check @ZeroParadox.exists_seq_condK_ge_index
+
+/-! ### § XII. Kolmogorov complexity against an `InfinitudeFloor ℕ`'s `cx`
+
+`ZeroParadox/Valuation/KolmogorovValuation.lean`. -/
+
+-- Statement: if the code `n ↦ encENat (cx n)` is computable (a hypothesis) and `U` is optimal, one `c`
+--   has `plainK U (encENat (cx n)) ≤ plainKNat U n + c` for all `n`.
+#check @ZeroParadox.plainK_cx_code_le
+-- Statement: if a fibre of `cx` is infinite and `U` is optimal, no `c` has
+--   `plainKNat U n ≤ plainK U (encENat (cx n)) + c` for all `n`.
+#check @ZeroParadox.not_plainKNat_le_cx_code
+-- Statement: for `v2` and an optimal `U`, the plain and conditional bounds from object to code hold
+--   and the bounds back fail.
+#check @ZeroParadox.v2_kolmogorov_one_way
+-- Statement: for an optimal `U`, `plainKNat U (2 ^ k)` and `plainKNat U k` agree within one constant.
+#check @ZeroParadox.plainKNat_two_pow_within_const
+-- Statement: CONTROL, for an optimal `U` some `g : ℕ → BitString` is not bounded by `plainKNat U n + c`.
+#check @ZeroParadox.exists_code_not_le_plainKNat
+-- Statement: CONTROL, under `codeAvoidingMap` the bound back from `v2` holds with `c = 0`.
+#check @ZeroParadox.codeAvoiding_reverse_holds
+-- Reading: the bound runs from the object to the code of its valuation; run backwards it fails on
+--   every infinite fibre, and along `2 ^ k`, where `k ↦ 2 ^ k` is a computable section of the
+--   valuation, it runs both ways.
 
 end ComputationCannotBeIndex
