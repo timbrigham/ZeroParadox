@@ -27,8 +27,12 @@ All four levels are conditions on the bias `p ≤ 1` of `trials p hp`, the indep
   not imply B (the `p = 1` CONTROL meets A and fails B).
 - B and C, one way: C implies `p = 1/2`, which implies B; B does not imply C (the `p = 1/4` CONTROL).
 - C and D: each is equivalent to `p = 1/2`, so they are equivalent to each other within the coin family.
-  Neither iff is proved for measures outside the family. D's failure direction is: `not_kraft_of_heavy`
-  holds for any measure on `ℕ → Bool` with a constant block of cylinder masses `q ^ n`, `q > 1/2`.
+  Neither `firstStep_law_ref_free_iff` nor `kraft_bound_iff` is proved for measures outside the
+  family `trials p hp` (the Haar-uniqueness statement below concerns invariance under every
+  `xorOffset t`, not these two conditions). The failure of D's bound does extend beyond the family:
+  `not_kraft_of_heavy` applies to any measure `μ` on `ℕ → Bool` such that, for some symbol `b` and
+  some `q > 1/2`, `μ (constBlock b 0 n) = q ^ n` for every `n`, that is, the run of `n` copies of `b`
+  from stage 0 has mass `q ^ n` at every length `n`.
 - `snap_ae_and_ref_free` conjoins A and C under `binEntropy p = log 2`; one way, and only the C conjunct
   uses maximality.
 - C within the translation results: `firstStep_law_ref_free_iff_forall_measurePreserving` states C iff
@@ -77,11 +81,20 @@ All four levels are conditions on the bias `p ≤ 1` of `trials p hp`, the indep
   "bernoulli_pmf 1/2 uniform"; Coq "bernoulli xor invariant 1/2". Each null is evidence about those queries.
   The prior-art review of 2026-12-01 then ran the literature ladder (theoremsearch, LeanExplore, Reservoir
   and GitHub code search per assistant) and did not locate either characterization.
-- Literature, from that review. D's backward direction is the textbook incompressibility proportion bound:
-  Shen, Uspensky and Vereshchagin, *Kolmogorov Complexity and Algorithmic Randomness* (AMS, 2017),
-  Theorem 5, and Ferbus-Zanda and Grigorieff, arXiv 0801.0354, Proposition 20 (both read in their PDFs by
-  that review). Miller and Rute, arXiv 1509.00524, Proposition 2.2 (`μ`-randomness iff
-  `KM ≥ −log μ − C`; statement text only) frames why a bound against literal length singles out the
+- Literature, from that review. D's backward direction shares the counting argument of the textbook
+  incompressibility bound, and is a different statement: Shen, Uspensky and Vereshchagin, *Kolmogorov
+  Complexity and Algorithmic Randomness* (AMS, 2017), Theorem 5 and the remark after it (fewer than
+  `2 ^ n` strings have plain complexity below `n`, so among the strings of length `n` the fraction of
+  complexity below `n − c` is below `2⁻ᶜ`), and Ferbus-Zanda and Grigorieff, arXiv 0801.0354,
+  Proposition 20 (the proportion of `c`-incompressible strings of length `n` is at least `1 − 2⁻ᶜ`),
+  both checked in their PDFs, 2026-12-01. Those count the strings of one length by the plain
+  complexity of one optimal machine; D bounds the measure of a union over all prefix lengths, for
+  every prefix-free decoder. Stated for every prefix code, as D is: the no-hypercompression
+  inequality, Kontoyiannis and Verdú, arXiv 1212.2668, Theorem 5 (for any prefix code `f` and
+  `τ ≥ 0`, `P[ℓ(f(X)) < ı_X(X) − τ] ≤ 2^−τ`), and McGoff, arXiv 1006.1325, Lemma 5.1 (the same form
+  for a shift-invariant `μ`); statement text only, PDFs not read. Miller and Rute, arXiv 1509.00524,
+  Proposition 2.2 (`μ`-randomness iff `KM^μ ≥ −log μ − C` on every prefix, `KM^μ` being complexity
+  relative to `μ`; statement text only) frames why a bound against literal length singles out the
   uniform measure.
 - kolmogorov-complexity-lean at the pin, already a dependency. `Kolmogorov.measurePreserving_bitComplement_uniform`
   (`KolmogorovMathlib/AlgorithmicRandomness/RandomnessConservation.lean`): bitwise complement preserves
