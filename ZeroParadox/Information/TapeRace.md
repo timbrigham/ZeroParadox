@@ -1,9 +1,10 @@
 # The join of two tapes is the race of their runs: prior art, directions and fences
 
-Ride-along for `ZeroParadox/Information/TapeRace.lean`. Before it, the order facts
+Ride-along for `ZeroParadox/Information/TapeRace.lean`. It states the order facts
 (`endVal_antitone`, `endVal_gc`, `ZeroParadox/Valuation/DepthIsWait.lean`) and the halting facts
-(`toComp_det_results_iff`, `endVal_results_iff`, `ZeroParadox/Information/TapeHalting.lean`) were
-separate theorems; no statement put the join of tapes and an operation on their runs side by side.
+(`toComp_det_results_iff`, `endVal_results_iff`, `ZeroParadox/Information/TapeHalting.lean`) in one
+place: the join of two tapes against an operation on their runs. Another corpus statement putting the
+two side by side was not located as of 2026-11-30 (the corpus grep under Prior art).
 
 ## What the file states
 
@@ -21,13 +22,34 @@ separate theorems; no statement put the join of tapes and an operation on their 
 
 - Join of tapes, minimum of hitting times and `<|>` of runs: equalities, both directions.
 - Meet of tapes and maximum of hitting times: NOT equal. `meet_not_max` exhibits two tapes that each
-  halt and whose meet, ⊥ of `ℕ → Bool`, never does. `det` preserves joins as the lower adjoint of a
-  Galois connection into the order dual; lower adjoints preserve joins, not meets.
+  halt and whose meet, ⊥ of `ℕ → Bool`, never does.
+- Two Galois connections sit under this. `det` into the order dual of `NInf` is the lower adjoint,
+  with upper adjoint `negS` (`NInf.det_gc`, `ZeroParadox/Die.lean`); on `End`, `endVal` into the
+  order dual of `ℕ∞` is the lower adjoint (`endVal_gc`), and `endVal_sup` is derived from it. A lower
+  adjoint preserves every join that exists and need not preserve meets. `det_sup` itself is proved
+  pointwise, not from `NInf.det_gc`, since no `SemilatticeInf NInf` instance is registered (`#synth`
+  fails at the project pin) and `ninfMin` is defined by hand.
 
 ## Prior art
 
-- Probability: the hitting time of a union of sets is the minimum of the hitting times, located by the
-  2026-11-30 probe as arXiv:2307.03618, Prop. 4.1.
+- Coinductive naturals: `ninfMin` is Escardó's `min` on ℕ∞, the pointwise minimum of binary sequences
+  (martinescardo/TypeTopology@acb7c0bc, `source/TypeTopology/GenericConvergentSequence.lagda`
+  L726-727). `source/CoNaturals/Arithmetic.lagda` defines `min` by corecursion with `min-eq₀`
+  (min Zero v = Zero) and `min-eq₂` (min (Succ u) (Succ v) = Succ (min u v)), the counterparts of
+  `ninfMin_ofNat_zero_left` and `ninfMin_succ`; `min-unit` (∞ is a unit) and
+  `min-equations-characterize-homomorphisms` (any map satisfying those equations is `min`, by
+  finality) are the counterparts of the ⊥ identity control and of the uniqueness the bisimulation
+  proof of `toComp_ninfMin` uses. `source/TypeTopology/DelayMonad.lagda` takes ℕ∞ as the time of a
+  delayed computation. TapeRace is an instance of Escardó's ℕ∞-as-time picture; the statement that
+  `min` on ℕ∞ is the race of runs, against Mathlib's `Computation.orElse`, and the tape side
+  (`det_sup`) were not located there. Partly verified: source read at that commit, not elaborated.
+  Adjacent: `Codata.Sized.Conat._⊓_` in agda/agda-stdlib@f311241e, with the same equations.
+- Probability: Grass, arXiv:2307.03618, Prop. 4.1 (p. 14) is stated for two barriers whose hitting
+  times generate the same law, and concludes that their union generates that law with hitting time
+  the minimum of the two. The general identity, that the hitting time of a union is the minimum, is
+  used there, not asserted.
+- Finite lists, Lean core: `List.min_findIdx_findIdx : min (findIdx p xs) (findIdx q xs) =
+  findIdx (fun a => p a || q a) xs`, the finite-list form of `det_sup`.
 - Formal: `raceᵈ : Delayed A m → Delayed A n → Delayed A (min m n)` in clayrat/guarded-cm,
   `src/Guarded/Partial/Delayed.agda` (guarded cubical Agda, finite indices, no tape side), located by
   GitHub code search on 2026-11-30.

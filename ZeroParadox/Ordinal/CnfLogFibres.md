@@ -1,8 +1,8 @@
 # The fibres of the ordinal log-depth encoding: prior art, directions and fences
 
-Ride-along for `ZeroParadox/Ordinal/CnfLogFibres.lean`. It answers the question left open by
-`cnf_log_encode` (`ZeroParadox/Ordinal/B6_CanonicalCNF.lean`): does it have a left inverse? It does
-not, because it is not injective.
+Ride-along for `ZeroParadox/Ordinal/CnfLogFibres.lean`. It asks whether `cnf_log_encode`
+(`ZeroParadox/Ordinal/B6_CanonicalCNF.lean`) has a left inverse. It does not, because it is not
+injective.
 
 ## What the file states
 
@@ -34,16 +34,22 @@ not, because it is not injective.
 
 - Mathlib: `Ordinal.lt_epsilon_zero` (`o < ε₀ ↔ ∃ n, o < (ω^·)^[n] 0`) is the existence half;
   `Ordinal.lt_opow_iff_log_lt` and `Ordinal.log_zero_right` supply the step.
-- Standard framing: the exponential height of an ordinal below ε₀.
 - An iterated-log fibre statement was not located as of 2026-11-30, searched as follows: corpus grep
   for `cnfRank`, `cnfLogDepth` and "log-depth" (hits only in `P8.lean` and `B6_CanonicalCNF.lean`);
   theoremsearch, informal and formal phrasings; GitHub code search for `"log ω" "^[" epsilon` in Lean.
-  Agda, Coq and Isabelle were not searched.
+- Searched 2026-12-01: GitHub code search in Agda (`ε₀ tower ω^ height`), Coq (`epsilon0 height
+  omega tower`) and Isabelle (`omega_tower epsilon0`, no hits), and repository archives read at the
+  commits named below. Two adjacent ω-towers were found, and neither states the fibre
+  characterisation: `omega_tower` in rocq-community/hydra-battles@ed8e6048
+  (`theories/ordinals/Epsilon0/T1.v`; in `theories/ordinals/Schutte/AP.v` the proof of `lt_phi0`
+  extracts the tower interval inline), and a private `omegaTower_eq_iterate` in
+  SteveWmoc/lean-ordinal-analysis@0aa35519 (`OrdinalAnalysis/Epsilon0/Completeness.lean`). Partly
+  verified: source read, not elaborated.
 
 ## Fences
 
 - `B6_CanonicalCNF.lean` defines `cnfLogDepth` by `log ω`-iteration alone, "the independence P8
   lacked". That holds of the definitions; as functions the two ranks differ by one everywhere below
-  ε₀ (`cnfRank_eq_cnfLogDepth_succ`). That file is not edited here.
+  ε₀ (`cnfRank_eq_cnfLogDepth_succ`).
 - `cnfLogBack` is `noncomputable`, as `Ordinal` is; no computable inverse on `ONote` is attempted.
 - Every footprint is `[propext, Classical.choice, Quot.sound]`; `omegaTower` already carries it.

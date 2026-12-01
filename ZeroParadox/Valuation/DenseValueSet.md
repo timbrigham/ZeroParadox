@@ -1,4 +1,4 @@
-# A dense value set: prior art, directions and fences
+# A densely ordered value set: prior art, directions and fences
 
 Ride-along for `ZeroParadox/Valuation/DenseValueSet.lean`. It adds the ℂ_[2] row beside the two
 rows of `ZeroParadox/Order/CoverGap.lean` § II (the 2-adic norm order, which has a cover at every
@@ -20,9 +20,9 @@ doubling step, and the real absolute-value order, which has none).
 
 ## Directions
 
-- `Reading:` CARRIER. Total disconnectedness does not imply a first step in the value set: ℂ_[2] is the counterexample.
-  The converse is not addressed here.
-- In the value set's order, a first step exists iff the order is not dense: that is
+- One way only: total disconnectedness does not imply a first step in the value set, with ℂ_[2] the
+  counterexample (`totallyDisconnected_not_imp_firstStep`, above). The converse is not addressed here.
+- In the value set's order, a first step exists iff the value set is not densely ordered: that is
   `axb1_fails_everywhere_iff_dense` (`ZeroParadox/Reals/OrderedField.lean`), both directions, and at
   0 of an additive group `cover_at_zero_iff_not_dense` (`ZeroParadox/Valuation/PolePassage.lean`).
 
@@ -30,13 +30,18 @@ doubling step, and the real absolute-value order, which has none).
 
 - The property ℚ_[2] has here is a discrete valuation; Mathlib's name is `ValuativeRel.IsDiscrete`,
   and ℚ_[2] carries the instance (the `example` in § III).
-- That the value group of a valuation extended to an algebraic closure is divisible, hence dense
-  when nontrivial, is textbook: located by the 2026-11-30 probe as Novacoski and de Souza,
-  arXiv:2308.13322, Remark 2.2, which cites Engler and Prestel, *Valued Fields*, p. 79.
-- A Lean statement that ℂ_[p]'s value group is dense was not located as of 2026-11-30, searched as
-  follows: grep of the pinned Mathlib for `DenselyOrdered` and `Divisible` beside `valueGroup` and
-  `IsAlgClosed`; LeanExplore; GitHub code search for `PadicComplex` with `DenselyOrdered`, `CovBy` or
-  `IsDiscrete`.
+- That the value group of a valuation extended to an algebraic closure is divisible is textbook:
+  Novacoski and de Souza, arXiv:2308.13322, Remark 2.2, which cites Engler and Prestel, *Valued
+  Fields*, p. 79. The step from divisible to densely ordered is this page's, not the remark's; for
+  ℂ_[2] it is the square root in `cp2_norm_between`.
+- Adjacent standard framing: Mathlib's `DenselyNormedField`, whose field `lt_norm_lt` gives a norm
+  value strictly between any two reals `0 ≤ x < y`, density of the norm values in the reals rather
+  than in their own order. `#synth DenselyNormedField ℂ_[2]` fails at the project's Mathlib pin
+  (probe of 2026-12-01): no instance is registered, which settles nothing about whether one holds.
+- A Lean statement that ℂ_[p]'s value group is densely ordered was not located as of 2026-11-30,
+  searched as follows: grep of the pinned Mathlib for `DenselyOrdered` and `Divisible` beside
+  `valueGroup` and `IsAlgClosed`; LeanExplore; GitHub code search for `PadicComplex` with
+  `DenselyOrdered`, `CovBy` or `IsDiscrete`.
 
 ## Fences
 
