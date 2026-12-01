@@ -23,6 +23,24 @@ injective.
   or below `α`, the input of the composite `cnfLogBack ∘ cnf_log_encode` (`cnfLogBack_is_floor`). The range of the
   map is `{2 ^ n | n : ℕ}` (`range_cnf_log_encode`).
 
+## § IV: every ordinal floor
+
+- `omegaTowerAbove f n` is the ω-tower stage `(ω^·)^[n] (succ f)`, seeded just above the floor `f`.
+- `iterate_log_le_iff_lt_omegaTowerAbove`: `m` iterations of `Ordinal.log ω` land at or below `f`
+  iff the ordinal lies below `omegaTowerAbove f m`. At 0 of `Ordinal` this is
+  `iterate_log_eq_zero_iff` (the control `example` after it).
+- `exists_iterate_log_le_of_lt_nfp`: every ordinal below `nfp (ω^·) (succ f)` reaches `f` or below in
+  finitely many logs. At the floor ε₀ (epsilon-zero) that bound is ε₁ (the `example` after it, from
+  `Ordinal.epsilon_add_one_eq_nfp`).
+- `iterate_log_omegaTowerAbove`: stage `n` takes exactly `n + 1` logs. So `cellLogDepth f`, the least
+  such count, is `n + 1` there (`cellLogDepth_omegaTowerAbove`), and the range of
+  `α ↦ 2 ^ cellLogDepth f α` is `{2 ^ n | n : ℕ}` for every floor `f`
+  (`range_two_pow_cellLogDepth`).
+- `log_omega0_fixes_zero_and_epsilon0`: `log ω` fixes both floors, for different reasons. At 0, ⊥ of
+  `Ordinal`, `log ω 0 = 0` is Mathlib's convention while `ω ^ 0 ≠ 0` (`bot_is_not_a_step`). At ε₀,
+  `ω ^ ε₀ = ε₀`, so `log ω ε₀ = ε₀`. Above ε₀ every iterate stays at least ε₀
+  (`epsilon0_le_iterate_log`), so "at or below ε₀" there means "equal to ε₀".
+
 ## Directions
 
 - The fibre characterisation and the iterate lemma are both directions.
@@ -46,6 +64,15 @@ injective.
   extracts the tower interval inline), and a private `omegaTower_eq_iterate` in
   SteveWmoc/lean-ordinal-analysis@0aa35519 (`OrdinalAnalysis/Epsilon0/Completeness.lean`). Partly
   verified: source read, not elaborated.
+- § IV: Mathlib's `Ordinal.lt_nfp_iff` is the existence half at every floor. A floor-relative
+  iterated-log statement was not located as of 2026-12-01, searched as follows: corpus grep for
+  `iterate_log`, `log ω a)^[` and `nfp (fun a => ω ^ a) (Order.succ`; grep of the pinned Mathlib
+  `SetTheory/Ordinal` for `^[` beside `log` or `succ`; `exact?` on the § IV iff and on
+  `succ f < ω ^ succ f` (both closed no goal); GitHub code search for `"log ω" "^[" nfp` and
+  `"Ordinal.log" iterate "lt_opow_iff_log_lt"` in Lean, iterated log ordinal epsilon tower in Agda,
+  and `log omega tower epsilon0` in Coq. Hits: Mathlib's `Principal.lean` and its mirrors (an iterate
+  beside `nfp`, no `log`), and the definitions `T1log` and `omega_tower` in rocq-community's
+  hydra-battles and gaia, seen as search fragments only, not read.
 
 ## Fences
 
