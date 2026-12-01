@@ -233,7 +233,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓ - [`q2_zero_is_fixed`](ZeroParadox/Computability/SelfApp.lean)
 - `SELF` ✓* - [`valuation_bot_is_quine`](ZeroParadox/Valuation/ValuationAFA.lean)
 - `GEN` ∅ - ν-limit (inverse limit of balls) - carries inbound dynamics, not GEN (μ/ν fork)
-- `DYN` ↓ - [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean) (converge) - sink/ν; [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (no continuous path into 0 of ℚ₂) is direction-free, since no path leaves 0 either (the two-distinct-endpoints example after it in ZeroParadox/Valuation/Padic.lean), so it does not set the direction
+- `DYN` ↓ - [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean) (orbits of multiplication by a c with ‖c‖ < 1 converge to 0 of ℚ₂) - sink/ν; [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (no continuous path into 0 of ℚ₂) is direction-free, since no path leaves 0 either (the two-distinct-endpoints example after it in ZeroParadox/Valuation/Padic.lean), so it does not set the direction
 
 **Info (ZPC)**
 - `CANT` ✓* - [`description_instantiation_gap_closed`](ZeroParadox/Computability/Kleene.lean)
@@ -283,7 +283,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓ - [`exists_stationary`](ZeroParadox/Reals/PerronFrobenius.lean)
 - `SELF` ∅ - no self-application; its fixed point is CONC, no self-similarity
 - `GEN` ∅ - ν-attractor - carries inbound dynamics, not GEN (μ/ν fork)
-- `DYN` ↓ - [`doubly_stochastic_mean_ergodic`](ZeroParadox/State/MeanErgodic.lean) (converge) + [`fullMix_not_injective`](ZeroParadox/Reals/MarkovSpectralGap.lean) (that one chain is lossy) - sink/ν
+- `DYN` ↓ - [`doubly_stochastic_mean_ergodic`](ZeroParadox/State/MeanErgodic.lean) (time averages of a doubly stochastic kernel converge) + [`fullMix_not_injective`](ZeroParadox/Reals/MarkovSpectralGap.lean) (that one chain is lossy) - sink/ν
 
 **Kleene (quine, ZPK)**
 - `CANT` ✓ - [`self_halting_undecidable`](ZeroParadox/Computability/Kleene.lean)
