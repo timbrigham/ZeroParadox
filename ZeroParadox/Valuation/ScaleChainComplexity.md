@@ -10,7 +10,7 @@ the repository.
 
 | Here | Closest located (kolmogorov-complexity-lean) | Relation |
 |---|---|---|
-| `condK_two_pow_given_index_le` | `computable_iff_condK_prefix_bounded` (`KolmogorovMathlib/Complexity/InfiniteSequences/MonotoneComparison.lean`, SUV Exercise 48) | adjacent: the same bound shape `condK U (· n) (Nat.bits n) ≤ c`, for the prefixes `seqPrefix w n` of a computable Boolean sequence `w`; here the bounded objects are the values `Nat.bits (2 ^ n)`. The proof here is `condK_comp` (`KolmogorovMathlib/Complexity/Properties.lean`) at `n ↦ 2 ^ n` |
+| `condK_two_pow_given_index_le` | `computable_iff_condK_prefix_bounded` (`KolmogorovMathlib/Complexity/InfiniteSequences/MonotoneComparison.lean`; its docstring cites Exercise 48 of SUV, reference below) | adjacent: an iff whose right side is `∃ c, ∀ n, condK U (seqPrefix w n) (Nat.bits n) ≤ c`, for a Boolean sequence `w`; its computable-implies-bounded direction has the bound shape used here, where the bounded objects are the values `Nat.bits (2 ^ n)`. The proof here is `condK_comp` (`KolmogorovMathlib/Complexity/Properties.lean`) at the map `fun w => Nat.bits (2 ^ decodeBits w)`, evaluated at `Nat.bits n` |
 | `plainK_two_pow_unbounded` | `exists_plainKNat_gt` (`KolmogorovMathlib/Complexity/NatComplexity.lean`), with `plainKNat U n := plainK U (Nat.bits n)` | both are `exists_complex_injective` (`KolmogorovMathlib/Complexity/Incompressibility.lean`) along an injection into bit strings: `Nat.bits` upstream, `n ↦ Nat.bits (2 ^ n)` here. One direction holds: `plainK_two_pow_unbounded` implies `exists_plainKNat_gt`, with witness `2 ^ n`; the library statement does not give the converse, since its witness need not be a power of 2 |
 | `scaleChain_depth_vs_condK` | none beyond the two rows above; `plainKNat_invariance` (`NatComplexity.lean`) is adjacent | the conjunction is this file's own |
 
@@ -18,6 +18,10 @@ The implication in the second row was checked on 2026-11-30 by a scratch `exampl
 `∃ n, plainKNat U n > L` from `plainK_two_pow_unbounded U` at `fun n => 2 ^ n`; it compiled.
 `computable_iff_condK_prefix_bounded` was read in source only: its module's `.olean` is not built in this
 checkout's package build, so it was not elaborated.
+
+SUV is A. Shen, V. A. Uspensky and N. Vereshchagin, *Kolmogorov Complexity and Algorithmic Randomness*,
+Mathematical Surveys and Monographs 220, American Mathematical Society, 2017, the background reference
+kolmogorov-complexity-lean names, as SUV, in its root module `KolmogorovMathlib.lean`.
 
 ## Footprints measured (2026-11-30, `#print axioms`)
 
