@@ -198,14 +198,16 @@ level above rather than sitting at one point.
 
 **The correction that reading forced.** Two constructions, p-adic and Markov, *looked* two-directional because
 two irreversibility theorems sat in the outbound column and do not belong there. `c3_irreversible` says there is
-no continuous path from a nonzero point *to* 0, and the two-distinct-endpoints `example` after it in
+no continuous path from a nonzero point of ℚ₂ *to* 0, and the two-distinct-endpoints `example` after it in
 ZeroParadox/Valuation/Padic.lean says the same of any two distinct points, so no path leaves 0 either: it is
 direction-free and sets neither direction. The p-adic row's inbound direction comes from
-`contraction_orbit_tendsto_zero`, a limit statement: its orbits converge to 0.
+`contraction_orbit_tendsto_zero`, a limit statement: its orbits converge to 0 of ℚ₂.
 `fullMix_not_injective` says the relaxation of one chain, `fullMix`, loses information - again inbound. Re-sorted,
-both are pure sinks, and `↕` becomes a seam diagnostic. ⊥'s one-way irreversibility has a separate witness for
-each direction: orbits converge toward ⊥ (`contraction_orbit_tendsto_zero`), and once a join has left ⊥ no
-further join returns to it (`t_snap_irreversible`). (Physics calls one-wayness an
+both are pure sinks, and `↕` becomes a seam diagnostic. Each one-way direction has its own witness on its own
+carrier, one direction per bottom: inbound, orbits in ℚ₂ converge toward 0 of ℚ₂
+(`contraction_orbit_tendsto_zero`); outbound, once a join in a `ZPSemilattice` has left ⊥ of that semilattice,
+no further join returns to it (`t_snap_irreversible`). Neither bottom is given both directions; one that had
+both would read `↕`. (Physics calls one-wayness an
 arrow of time; the framework is inspired by the analogy and claims nothing about physics - the irreversibility
 lemmas are the statements, the analogy is not one.)
 
