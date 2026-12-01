@@ -118,6 +118,25 @@ theorem const_prefix_within_const (U : Map) (hU : isOptimalConditional U) (b : B
   rw [cantorPrefix_const]
   exact h.trans (by gcongr; exact_mod_cast le_max_right _ _)
 
+/-- `Statement:` for an optimal `U`, the all-false tape is computable, and some `c` has, for all `k`,
+`K(prefix (2 ^ k)) ≤ K(k) + c` and `K(k) ≤ K(prefix (2 ^ k)) + c`: at length `n = 2 ^ k` the prefix
+is within one constant of `plainKNat U k`, through `const_prefix_within_const` and
+`plainKNat_two_pow_within_const`. -/
+example (U : Map) (hU : isOptimalConditional U) :
+    Computable (fun _ : ℕ => false) ∧ ∃ c : ℕ, ∀ k : ℕ,
+      plainK U (_root_.cantorPrefix (fun _ => false) (2 ^ k)) ≤ plainKNat U k + (c : ℕ∞) ∧
+      plainKNat U k ≤ plainK U (_root_.cantorPrefix (fun _ => false) (2 ^ k)) + (c : ℕ∞) := by
+  obtain ⟨c1, h1⟩ := const_prefix_within_const U hU false
+  obtain ⟨c2, h2⟩ := plainKNat_two_pow_within_const U hU
+  refine ⟨Computable.const false, c1 + c2, fun k => ⟨?_, ?_⟩⟩
+  · calc _ ≤ plainKNat U (2 ^ k) + (c1 : ℕ∞) := (h1 (2 ^ k)).1
+      _ ≤ (plainKNat U k + c2) + c1 := by gcongr; exact (h2 k).1
+      _ = plainKNat U k + ((c1 + c2 : ℕ) : ℕ∞) := by push_cast; ring
+  · calc plainKNat U k ≤ plainKNat U (2 ^ k) + (c2 : ℕ∞) := (h2 k).2
+      _ ≤ (plainK U (_root_.cantorPrefix (fun _ => false) (2 ^ k)) + c1) + c2 := by
+          gcongr; exact (h1 (2 ^ k)).2
+      _ = _ := by push_cast; ring
+
 /-! ### § III. One Martin-Löf random tape -/
 
 /-- `Statement:` for an optimal `U` and a Martin-Löf random fair tape `w`, no `c` has
@@ -306,6 +325,22 @@ theorem exists_infinitudeFloor_breaks_bridge (U : Map) (hU : isOptimalConditiona
 `plainK_cx_code_le` applies to it. -/
 example : Computable (fun n => encENat ((tapeInfinitudeFloor (⊥ : ℕ → Bool)).cx n)) :=
   (tapeFloor_code_computable_iff ⊥).2 (const_prefix_computable false)
+
+/-- `Statement:` CONTROL, `natV2InfinitudeFloor` with `cx` set to `⊤` at every odd point is still an
+`InfinitudeFloor ℕ`: the class constrains `cx` only at the floor and at the members. -/
+example : InfinitudeFloor ℕ :=
+  { floor := 0
+    cx := fun n => if n % 2 = 1 then ⊤ else v2 n
+    member := fun n => 2 ^ (n + 1)
+    cx_member_strictMono := by
+      intro a b h
+      have he : ∀ n, (2 ^ (n + 1)) % 2 = 0 := fun n => by rw [pow_succ]; simp
+      simp only [he, zero_ne_one, ↓reduceIte]
+      exact natV2InfinitudeFloor.cx_member_strictMono h
+    cx_floor_eq_iSup := by
+      have he : ∀ n, (2 ^ (n + 1)) % 2 = 0 := fun n => by rw [pow_succ]; simp
+      simp only [he, Nat.zero_mod, zero_ne_one, ↓reduceIte]
+      exact natV2InfinitudeFloor.cx_floor_eq_iSup }
 
 /-! ### § V. The joint statement -/
 

@@ -3,9 +3,9 @@
 Directions, controls, scope and prior art for `ZeroParadox/Computability/IterateComplexity.lean`. The Lean
 file holds the declarations and their glosses. `K` is plain Kolmogorov complexity (`Kolmogorov.plainK`,
 kolmogorov-complexity-lean), `K(· | ·)` conditional complexity (`Kolmogorov.condK`), `K(n)` is
-`plainKNat U n`, and `U` is a decompressor (`Kolmogorov.Map`), optimal (`isOptimalConditional U`)
-wherever a row or statement says so: `condK_succ_iterate_zero` and `not_condK_succ_iterate_bounded` hold
-for every `U`.
+`plainKNat U n`, and `U` is a decompressor (`Kolmogorov.Map`). Every row and `Statement:` below that
+mentions `K` takes `U` optimal (`isOptimalConditional U`) as a hypothesis, except
+`condK_succ_iterate_zero` and `not_condK_succ_iterate_bounded`, which hold for every `U`.
 
 ## The iterate bound (§ I, § II)
 
@@ -13,7 +13,8 @@ for every `U`.
 |---|---|---|---|
 | `K(f^[n] x \| x) ≤ K(n) + c`, all `n`, `x` | yes | `condK_iterate_le` | `f : BitString → BitString` computable |
 | the same through a code `enc` with left inverse `dec` | yes | `condK_iterate_le_of_code` | `enc`, `dec`, `f` computable, `dec ∘ enc = id` |
-| the same on every inhabited `Primcodable` carrier | yes | the `example` after `condK_iterate_le_of_code` | `f` computable; `enc := Nat.bits ∘ encode` |
+| the same with `enc := Nat.bits ∘ encode` | yes | the first `example` after `condK_iterate_le_of_code` | `[Primcodable α]`, `[Inhabited α]`, `f` computable |
+| the same on every `Primcodable` carrier | yes | the second `example` after `condK_iterate_le_of_code` | `[Primcodable α]`, `f` computable |
 | `K(f^[n] x \| x) ≤ Nat.size n + c` | yes | `condK_iterate_le_size` | `f` computable |
 | for every `C` some `n` has `K(f^[n] x \| x) + C ≤ n`, every `x` | yes | `condK_iterate_add_le_steps` | `f` computable |
 | `K(f^[n] x \| x) ≤ c` (no `K(n)` term) | no | `not_condK_succ_iterate_bounded` | successor on ℕ, every `U` |
@@ -50,7 +51,10 @@ is unbounded (`not_condK_succ_iterate_bounded`). The `example` after it states b
 
 The third row is `not_plainKNat_le_plainK_code` (`ZeroParadox/Valuation/KolmogorovValuation.lean`
 § VIII). The first is `plainK_code_le_plainKNat`, same section. The `example` after `code_bridge_cases`
-instantiates the two branches: `Nat.bits` with left inverse `decodeBits`, and the constant map `_ ↦ []`.
+instantiates two branches: `Nat.bits` with left inverse `decodeBits`, and the constant map `_ ↦ []`.
+The `Nat.bits` bound back holds with `c = 0` for every `U`, since `plainKNat U n` is defined as
+`plainK U (Nat.bits n)`. The second `example` exercises the left-inverse branch where it is not
+definitional: `n ↦ List.replicate n false` with left inverse `List.length`.
 
 ## The four pole corners on bit strings (§ IV)
 
@@ -82,9 +86,10 @@ send `w` to `List.replicate w.length b` (`cornerWord_cornerZero`, `cornerWord_co
   fibre. The two failures in this file have different mechanisms: § III by an infinite fibre of a map
   out of ℕ, § IV by fibres of unbounded finite size.
 - What a collapsing corner's image costs: the zero corner sends `w` to the length-`|w|` prefix of the
-  all-false tape, and its complexity is within one constant of `K(|w|)` both ways (the `example` after
-  `pole_corner_kolmogorov` in `ZeroParadox/Computability/ComputationCannotBe.lean` § XIII, through
-  `const_prefix_within_const`, `ZeroParadox/Information/EnsembleTape.md` § II).
+  all-false tape, ⊥ of `ℕ → Bool`, and the infinity corner to the length-`|w|` prefix of the all-true
+  tape, ⊤ of `ℕ → Bool`; each image is within one constant of `K(|w|)` both ways (the two `example`s
+  after `pole_corner_kolmogorov` in `ZeroParadox/Computability/ComputationCannotBe.lean` § XIII, through
+  `const_prefix_within_const` at `false` and at `true`, `ZeroParadox/Information/EnsembleTape.md` § II).
 
 ## Two directions, and the other chart
 
@@ -108,12 +113,14 @@ send `w` to `List.replicate w.length b` (`cornerWord_cornerZero`, `cornerWord_co
 
 ## Fences
 
-- The three conjuncts of `code_bridge_cases` are sufficient conditions, not a classification of
-  computable `g : ℕ → BitString`. A computable injective `g` whose range is not decidable has no
-  infinite fibre and no total computable left inverse (with one, `y ∈ range g` iff `g (h y) = y`
-  would be decidable), so neither the second nor the third conjunct applies to it, and this file
-  states nothing about its bound back. § IV's collapses are a further case outside both conjuncts:
-  maps on bit strings with finite fibres of unbounded size and no left inverse.
+- The first conjunct of `code_bridge_cases` is the forward bound, unconditional for computable
+  `g : ℕ → BitString`. The second and third are sufficient conditions on the bound back, not a
+  classification. A computable injective `g` whose range is not decidable has no infinite fibre and
+  no total computable left inverse (with one, `y ∈ range g` iff `g (h y) = y` would be decidable), so
+  neither applies to it; its bound back is covered in the literature through a partial computable
+  inverse (Ferbus-Zanda and Grigorieff, Proposition 7 part 2, below), and is not formalized here.
+  § IV's collapses are maps on bit strings, not maps out of ℕ, so they are outside the type of
+  `code_bridge_cases`.
 - A correspondence between the four corners and ways information can move is not proved here. What
   is proved is `pole_corner_kolmogorov`: on the letterwise action, the bound back holds iff the corner
   is bijective.
@@ -166,10 +173,8 @@ Quot.sound]`; where the choice enters is not traced here.
   Kolmogorov` in Coq, Isabelle, Agda (0); `"Kolmogorov complexity" language:Isabelle` (1, prose).
 - LeanExplore "Kolmogorov complexity of iterate of computable function": iterate and computability
   lemmas only.
-- Closest formal neighbour, a build-side code-search miss (the build's `Kolmogorov iterate
-  language:Lean` read only the first page of 137 hits on 2026-12-01; the gate's `iterate Kolmogorov
-  condK computable extension:lean -repo:timbrigham/ZeroParadox`, 21 hits on 2026-12-01,
-  `incomplete_results: false`, returned it):
+- Closest formal neighbour, returned by GitHub code search `iterate Kolmogorov condK computable
+  extension:lean -repo:timbrigham/ZeroParadox` (21 hits on 2026-12-01, `incomplete_results: false`):
   corpetty/information-book at commit `95a47fa946ecd417c1c7cb9cdfe55e4a5a25b0c5`, source read at that
   commit, not elaborated here. `formal/Complexity/Conditional.lean`: `Conditional.K_iterate_le`, for
   computable `f : ℕ → ℕ`, `K(f^[t] x) ≤ K(x) + K(t) + c`, with `K` that library's complexity for its
@@ -187,6 +192,6 @@ Quot.sound]`; where the choice enters is not traced here.
   of the forward bound; code-search snippets only, as recorded in
   `ZeroParadox/Valuation/KolmogorovComputableBounds.md`, not read at a commit.
 - A formal statement of the conditional form `K(f^[n] x | x) ≤ K(n) + c`: not located as of
-  2026-12-01, searched as follows: the searches above, which used `language:Lean`, and the gate's
-  `extension:lean` query above. Repositories reached only as code-search snippets were not read at an
+  2026-12-01, searched as follows: the searches above, the `language:Lean` queries and the
+  `extension:lean` query. Repositories reached only as code-search snippets were not read at an
   archive (no download), so no "none located" is recorded for them.

@@ -1,4 +1,4 @@
-# Computable maps and Kolmogorov complexity: three uses of the invariance bound
+# Computable maps and Kolmogorov complexity: uses of the invariance bound
 
 Directions, controls, footprints and prior art for `ZeroParadox/Valuation/KolmogorovComputableBounds.lean`.
 The Lean file holds the declarations and the per-declaration glosses. `K` is plain Kolmogorov complexity
@@ -9,7 +9,8 @@ The Lean file holds the declarations and the per-declaration glosses. `K` is pla
 
 For a computable `g : ℕ → BitString`, `K(g n) ≤ K(n) + c` (`plainK_code_le_plainKNat`,
 `ZeroParadox/Valuation/KolmogorovValuation.lean` § VIII). The implication runs from "`g` is computable" to
-"the output costs no more than the input, up to a constant". This file uses it three ways.
+"the output costs no more than the input, up to a constant". The table names each use and its instances;
+the lower side rests on the library's bound on computable lower bounds instead.
 
 | Use | Declaration | Hypotheses | Conclusion |
 |---|---|---|---|
@@ -64,7 +65,7 @@ No novelty is claimed: `computable_chain_ratio_not_one`, `MLRandom_prefix_not_co
 `plainK_code_le_encode`, `not_encode_le_code_of_injective` and `not_cx_le_plainKNat`, with their instances,
 are corollaries of standard facts, formalized over kolmogorov-complexity-lean.
 
-- Textbook homes, read in the PDF in `.claude-local/papers/`: A. Shen, V. A. Uspensky and N. Vereshchagin,
+- Textbook homes, read in the PDF: A. Shen, V. A. Uspensky and N. Vereshchagin,
   *Kolmogorov Complexity and Algorithmic Randomness* (AMS, 2017). Theorem 3 (p. 5): for every algorithm `A`
   some `c` has `C(A(x)) ≤ C(x) + c` wherever `A(x)` is defined, the bound used by every row above.
   Theorem 6 (p. 9): a computable, not necessarily total, function `k` with `k(x) ≤ C(x)` wherever defined
@@ -76,12 +77,12 @@ are corollaries of standard facts, formalized over kolmogorov-complexity-lean.
   "Is randomness native to computer science?", arXiv 0801.0289, Theorem 6 (a computable lower bound of
   `K_U` on a computable set is bounded) and Theorem 25 (a sequence is computable iff
   `K(a_0 … a_n | n) = O(1)`, iff `|K(a_0 … a_n) − K(n)| ≤ O(1)`, and, as retrieved, iff
-  `|K(a_0 … a_n) − log n| ≤ O(1)`). That last condition is not used here and, read with plain `K`, is
-  false: the all-zero sequence is computable, its prefixes have complexity within a constant of `K(n)`
-  (`const_prefix_within_const`, `ZeroParadox/Information/EnsembleTape.lean`), and along `n = 2 ^ k`,
-  `K(n)` is within a constant of `K(k)` (`plainKNat_two_pow_within_const`), which is at most the length
-  of `Nat.bits k` plus a constant, not within a constant of `k`. Whether the extraction or the source
-  is at fault was not checked, since the PDF was not read. The
+  `|K(a_0 … a_n) − log n| ≤ O(1)`). That last condition is not used here. Read with plain `K` it fails
+  for the all-false sequence: the `example` after `const_prefix_within_const`
+  (`ZeroParadox/Information/EnsembleTape.lean` § II) states that sequence computable and its prefix of
+  length `n = 2 ^ k` within one constant of `K(k)`, where `log n = k`, and `K(k)` is at most the bit
+  length of `k` plus a constant (the library's `plainK_le_length`), so not within a constant of `k`. Whether the extraction or the
+  source is at fault was not checked, since the PDF was not read. The
   same authors, arXiv 0801.0354, Theorem 17, and arXiv 1010.3201, Theorem 2.1 (no unbounded partial
   recursive lower bound of `K`).
 - kolmogorov-complexity-lean, read at the pin: `not_computable_unbounded_lowerBound` and
@@ -109,7 +110,7 @@ are corollaries of standard facts, formalized over kolmogorov-complexity-lean.
   module documentation at `fceb9439`, not at the pin. `Kolmogorov complexity computable sequence
   extension:agda` (0, `incomplete_results: false`); `Kolmogorov complexity Lemma Qed extension:v` (8, none a
   computable-map or lower-bound statement in the snippets); `Kolmogorov complexity extension:thy` (1, prose).
-  No repository archive was downloaded (the build brief forbids downloads), so the archive rung is NOT RUN
+  No repository archive was downloaded, so the archive rung is NOT RUN
   and no "none located" is recorded for these repositories.
 - Reservoir `kolmogorov`: this library and RemyDegenne/kolmogorov_extension4 (unrelated).
 - LeanExplore, two phrasings (no computable unbounded lower bound; prefixes of a computable sequence):
