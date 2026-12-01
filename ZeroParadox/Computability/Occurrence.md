@@ -97,8 +97,10 @@ abstraction.
 Beyond `Reaches` and `eval` it already carries `Reaches₁`, a full `Reaches₀` family (`trans`, `refl`,
 `single`, `head`, `tail`, `tail'`), `reaches₁_eq`, `reaches_total`, `mem_eval`, `evalInduction`, and
 **`eval_maximal₁`** and its non-subscript sibling **`eval_maximal`** — *a halted state reaches nothing
-further* — which are adjacent to `loop_is_a_trap` and are nowhere cited in this corpus. `reaches_total`
-is likewise uncited; § VI is the natural place to point at it, though § VI's own result is a one-step
+further* — which are adjacent to `loop_is_a_trap`. `eval_maximal` is cited in
+`ZeroParadox/Computability/ExecutionPoles.lean` (the docstring of `stays_iff_extremal`); `eval_maximal₁`
+was not located elsewhere in the corpus as of 2026-12-01 (grep of `ZeroParadox/` `.lean` and `.md`).
+`reaches_total` was not located outside this page by the same grep; § VI is the natural place to point at it, though § VI's own result is a one-step
 fact (via `Option.some_injective`) and `reaches_total` is the reachability-level form — adjacent, not
 the lemma § VI applies. Several results in the Lean file are already known to duplicate Lean-core or
 Mathlib lemmas (see the prior-art section above); that gate looked at `Option` and `PartrecCode`,

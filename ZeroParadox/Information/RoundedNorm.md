@@ -4,11 +4,11 @@ Ride-along for `ZeroParadox/Information/RoundedNorm.lean`. `log2WithBot`
 (`ZeroParadox/Information/Dial.lean`) rounds a positive real down to its base-2 logarithm,
 `Int.log 2`, and sends everything else to ⊥ of `WithBot ℤ`.
 
-## What the file states, and what was already landed
+## What the file states, and its neighbour in `Dial.lean`
 
-- Already in `ZeroParadox/Information/Dial.lean` § XV, for NONZERO points: `z2_log2_norm` and
+- `ZeroParadox/Information/Dial.lean` § XV states the NONZERO points: `z2_log2_norm` and
   `q2_log2_norm` (`Int.log 2 ‖x‖` is minus the valuation), `log2_e2_toDual_coe`.
-- New here: the TOTAL form. `negENat` sends ⊤ of `ℕ∞` to ⊥ of `WithBot ℤ` and `n` to `-n`;
+- This file states the TOTAL form. `negENat` sends ⊤ of `ℕ∞` to ⊥ of `WithBot ℤ` and `n` to `-n`;
   `log2WithBot_norm_eq` gives `log2WithBot ‖x‖ = negENat (q2Val x)` for every `x : ℤ_[2]`, 0 of ℤ_[2]
   included, where both sides are ⊥ of `WithBot ℤ`. The proof goes through `normN2_eq_e2_q2Val` and
   `log2WithBot_e2`.
@@ -23,8 +23,9 @@ Ride-along for `ZeroParadox/Information/RoundedNorm.lean`. `log2WithBot`
 - `log2WithBot_norm_eq` is an equation, both directions.
 - `n2_rung_slot` says rounding down and then raising 2 to the result returns the input exactly at
   every point of `N2` other than ⊥ of `N2` (0 of `ℝ≥0`); at ⊥ of `N2` it does not, since a power of 2
-  is never 0. The controls `real_rung_slot_fails` and
-  `real_log2WithBot_not_injective` (at 3 / 2, and at 1 against 3 / 2) show both fail on ℝ.
+  is never 0. Each statement has its own control on ℝ: `real_rung_slot_fails` (at 3 / 2) kills both
+  equations of `n2_rung_slot`, and `real_log2WithBot_not_injective` (1 against 3 / 2) shows
+  `log2WithBot` is not injective on the positive reals, the control for `log2WithBot_strictMono_N2`.
 
 ## Prior art
 
@@ -38,5 +39,5 @@ Ride-along for `ZeroParadox/Information/RoundedNorm.lean`. `log2WithBot`
 
 ## Fences
 
-- Nothing here touches the gap-count logarithm, which is parked.
+- Nothing here touches the gap count of `ZeroParadox/Information/Dial.lean` §§ XIII and XV.
 - Every footprint is `[propext, Classical.choice, Quot.sound]`, and `negENat` already carries it.
