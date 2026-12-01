@@ -37,11 +37,13 @@ two side by side was not located as of 2026-11-30 (the corpus grep under Prior a
   (martinescardo/TypeTopology@acb7c0bc, `source/TypeTopology/GenericConvergentSequence.lagda`
   L726-727). `source/CoNaturals/Arithmetic.lagda` defines `min` by corecursion with `min-eq₀`
   (min Zero v = Zero), `min-eq₁` (min (Succ u) Zero = Zero) and `min-eq₂`
-  (min (Succ u) (Succ v) = Succ (min u v)), the counterparts of `ninfMin_ofNat_zero_left`,
-  `ninfMin_ofNat_zero_right` and `ninfMin_succ`; `min-unit` (∞ is a unit) and
-  `min-equations-characterize-homomorphisms` (any map satisfying those three equations is `min`, by
-  finality) are the counterparts of the ⊥ identity control and of the uniqueness the bisimulation
-  proof of `toComp_ninfMin` uses. `source/TypeTopology/DelayMonad.lagda` takes ℕ∞ as the time of a
+  (min (Succ u) (Succ v) = Succ (min u v)). `ninfMin_ofNat_zero_left` and `ninfMin_succ` are the
+  counterparts of `min-eq₀` and `min-eq₂`; `ninfMin_ofNat_zero_right` holds for every `x`, so it
+  matches Escardó's derived `min-eq₃` (min u Zero = Zero) and implies `min-eq₁`. `min-unit` (∞ is a
+  unit) is the counterpart of the ⊥ identity control. `min-equations-characterize-homomorphisms`
+  concludes that any map satisfying the three equations is a coalgebra homomorphism; equality with
+  `min` is the further step `homomorphism-uniqueness`, as in `min＝`. That route is analogous to the
+  bisimulation proof of `toComp_ninfMin`, which uses `Computation.eq_of_bisim`. `source/TypeTopology/DelayMonad.lagda` takes ℕ∞ as the time of a
   delayed computation. TapeRace follows Escardó's ℕ∞-as-time picture; the statement that
   `min` on ℕ∞ is the race of runs, against Mathlib's `Computation.orElse`, and the tape side
   (`det_sup`) were not located there. Partly verified: source read at that commit, not elaborated.
