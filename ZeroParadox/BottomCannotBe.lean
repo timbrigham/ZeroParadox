@@ -785,6 +785,8 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: the Haar mass of `padicTape ⁻¹' {w | det w = ofNat n}` in ℤ_[2] equals the `trials 2⁻¹`
 -- mass of `{w | det w = ofNat n}` (`ZeroParadox/Information/PoleWithinEnsemble.lean`).
 #check @ZeroParadox.haarZp_padicTape_det_eq_trials
+-- Statement: `padicTape` carries `haarZp` on ℤ_[2] to `fairTape` (same file, § XI).
+#check @ZeroParadox.padicTape_measurePreserving
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

@@ -67,7 +67,7 @@ are corollaries of standard facts, formalized over kolmogorov-complexity-lean.
 
 - Textbook homes, read in the PDF: A. Shen, V. A. Uspensky and N. Vereshchagin,
   *Kolmogorov Complexity and Algorithmic Randomness* (AMS, 2017). Theorem 3 (p. 5): for every algorithm `A`
-  some `c` has `C(A(x)) ≤ C(x) + c` wherever `A(x)` is defined, the bound used by every row above.
+  some `c` has `C(A(x)) ≤ C(x) + c` wherever `A(x)` is defined, the bound used by the forward rows above, their instances and the contrapositive.
   Theorem 6 (p. 9): a computable, not necessarily total, function `k` with `k(x) ≤ C(x)` wherever defined
   is bounded; `not_cx_le_plainKNat` is its instance at `(cx n).toNat - c`. The same text (§ 3.4, p. 67) says
   "We know already that an ML-random sequence is not computable"; `MLRandom_prefix_not_computable` reaches

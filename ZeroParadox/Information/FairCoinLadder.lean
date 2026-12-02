@@ -1,5 +1,6 @@
 -- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): for the coin `trials p hp` on `ℕ → Bool`, the first-step time read against a reference tape `t` has the same law for every `t` iff `p = 1/2`, firing against every `t` is almost sure iff `0 < p < 1`, and the coding bound on compressible tapes holds iff `p = 1/2`; the snap needs only `0 < p ≤ 1`. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Information.Dial
+import Mathlib.Probability.Moments.Covariance
 import Mathlib.Tactic
 
 /-!
@@ -316,6 +317,145 @@ example : ¬ ∀ (D : List Bool → Option (List Bool)), PrefixFree {d | (D d).i
     ∀ c, trials 1 le_rfl (compressibleTapes D c) ≤ 2⁻¹ ^ c := by
   rw [kraft_bound_iff]; norm_num
 
+/-! ### § E. The `±1` coordinates: orthogonal iff `p = 1/2`; centred, orthogonal at every `p` -/
+
+/-- the `±1` coordinate at stage `i` (a Rademacher-type function): `1` where `w i`, `-1` elsewhere. -/
+def sgnCoord (i : ℕ) (w : ℕ → Bool) : ℝ := if w i then 1 else -1
+
+/-- `Statement:` `sgnCoord i` is measurable. -/
+theorem measurable_sgnCoord (i : ℕ) : Measurable (sgnCoord i) :=
+  (measurable_of_finite (fun b : Bool => if b then (1 : ℝ) else -1)).comp (measurable_pi_apply i)
+
+/-- `Statement:` for `i ≠ j`, `trials p hp (fires i ∩ fires j) = p * p`. -/
+theorem trials_fires_inter (p : NNReal) (hp : p ≤ 1) {i j : ℕ} (hij : i ≠ j) :
+    trials p hp (fires i ∩ fires j) = (p : ENNReal) * p := by
+  have h := (fires_iIndepSet p hp).meas_biInter {i, j}
+  simp only [Finset.set_biInter_insert, Finset.set_biInter_singleton] at h
+  rw [h, Finset.prod_pair hij, trials_fires, trials_fires]
+
+/-- `Statement:` `sgnCoord i * sgnCoord j = 4·1[fires i ∩ fires j] - 2·1[fires i] - 2·1[fires j] + 1`. -/
+theorem sgnCoord_mul (i j : ℕ) (w : ℕ → Bool) :
+    sgnCoord i w * sgnCoord j w =
+      4 * (fires i ∩ fires j).indicator 1 w - 2 * (fires i).indicator 1 w
+        - 2 * (fires j).indicator 1 w + 1 := by
+  simp only [sgnCoord, Set.indicator, fires, Set.mem_inter_iff, Set.mem_ofPred_eq, Pi.one_apply]
+  by_cases h1 : w i = true <;> by_cases h2 : w j = true <;> simp [h1, h2] <;> norm_num
+
+/-- `Statement:` for `i ≠ j` and `p ≤ 1`, `∫ sgnCoord i * sgnCoord j ∂(trials p hp) = (2p - 1)²`. -/
+theorem integral_sgnCoord_mul (p : NNReal) (hp : p ≤ 1) {i j : ℕ} (hij : i ≠ j) :
+    ∫ w, sgnCoord i w * sgnCoord j w ∂(trials p hp) = (2 * (p : ℝ) - 1) ^ 2 := by
+  have hmi := fires_measurable i
+  have hmj := fires_measurable j
+  have hmij := hmi.inter hmj
+  have Ii : Integrable ((fires i).indicator (1 : (ℕ → Bool) → ℝ)) (trials p hp) :=
+    (integrable_const (1 : ℝ)).indicator hmi
+  have Ij : Integrable ((fires j).indicator (1 : (ℕ → Bool) → ℝ)) (trials p hp) :=
+    (integrable_const (1 : ℝ)).indicator hmj
+  have Iij : Integrable ((fires i ∩ fires j).indicator (1 : (ℕ → Bool) → ℝ)) (trials p hp) :=
+    (integrable_const (1 : ℝ)).indicator hmij
+  simp_rw [sgnCoord_mul]
+  set A := (fires i ∩ fires j).indicator (1 : (ℕ → Bool) → ℝ)
+  set B := (fires i).indicator (1 : (ℕ → Bool) → ℝ)
+  set C := (fires j).indicator (1 : (ℕ → Bool) → ℝ)
+  have h1 : ∫ w, 4 * A w - 2 * B w - 2 * C w + 1 ∂(trials p hp) =
+      ∫ w, 4 * A w - 2 * B w - 2 * C w ∂(trials p hp) + ∫ _w, (1 : ℝ) ∂(trials p hp) :=
+    integral_add (((Iij.const_mul 4).sub (Ii.const_mul 2)).sub (Ij.const_mul 2)) (integrable_const 1)
+  have h2 : ∫ w, 4 * A w - 2 * B w - 2 * C w ∂(trials p hp) =
+      ∫ w, 4 * A w - 2 * B w ∂(trials p hp) - ∫ w, 2 * C w ∂(trials p hp) :=
+    integral_sub ((Iij.const_mul 4).sub (Ii.const_mul 2)) (Ij.const_mul 2)
+  have h3 : ∫ w, 4 * A w - 2 * B w ∂(trials p hp) =
+      ∫ w, 4 * A w ∂(trials p hp) - ∫ w, 2 * B w ∂(trials p hp) :=
+    integral_sub (Iij.const_mul 4) (Ii.const_mul 2)
+  rw [h1, h2, h3, integral_const_mul, integral_const_mul,
+    integral_const_mul, integral_indicator_one hmij, integral_indicator_one hmi,
+    integral_indicator_one hmj, integral_const]
+  simp only [measureReal_def, trials_fires_inter p hp hij, trials_fires, measure_univ,
+    ENNReal.toReal_mul, ENNReal.coe_toReal, ENNReal.toReal_one, smul_eq_mul, mul_one]
+  ring
+
+/-- `Statement:` `∫ sgnCoord i * sgnCoord i ∂(trials p hp) = 1` for every `p ≤ 1`. -/
+theorem integral_sgnCoord_sq (p : NNReal) (hp : p ≤ 1) (i : ℕ) :
+    ∫ w, sgnCoord i w * sgnCoord i w ∂(trials p hp) = 1 := by
+  have : ∀ w, sgnCoord i w * sgnCoord i w = 1 := fun w => by
+    simp only [sgnCoord]; split_ifs <;> norm_num
+  simp [this]
+
+/-- `Statement:` `∫ sgnCoord i ∂(trials p hp) = 2p - 1`. -/
+theorem integral_sgnCoord (p : NNReal) (hp : p ≤ 1) (i : ℕ) :
+    ∫ w, sgnCoord i w ∂(trials p hp) = 2 * (p : ℝ) - 1 := by
+  have hmi := fires_measurable i
+  have Ii : Integrable ((fires i).indicator (1 : (ℕ → Bool) → ℝ)) (trials p hp) :=
+    (integrable_const (1 : ℝ)).indicator hmi
+  have h : ∀ w, sgnCoord i w = 2 * (fires i).indicator 1 w - 1 := fun w => by
+    simp only [sgnCoord, Set.indicator, fires, Set.mem_ofPred_eq, Pi.one_apply]
+    by_cases h1 : w i = true
+    · simp [h1]; norm_num
+    · simp [h1]
+  simp_rw [h]
+  rw [integral_sub (Ii.const_mul 2) (integrable_const 1), integral_const_mul,
+    integral_indicator_one hmi, integral_const]
+  simp [measureReal_def, trials_fires]
+
+/-- `Statement:` for `p ≤ 1` and `i ≠ j`, `∫ sgnCoord i * sgnCoord j ∂(trials p hp) = 0` iff
+`p = 1/2`; both directions. -/
+theorem sgnCoord_orthogonal_iff (p : NNReal) (hp : p ≤ 1) {i j : ℕ} (hij : i ≠ j) :
+    ∫ w, sgnCoord i w * sgnCoord j w ∂(trials p hp) = 0 ↔ p = 1/2 := by
+  rw [integral_sgnCoord_mul p hp hij, sq_eq_zero_iff, sub_eq_zero]
+  constructor
+  · intro h; apply NNReal.eq; push_cast; linarith
+  · rintro rfl; push_cast; norm_num
+
+/-- `Statement:` for `p ≤ 1` and `i ≠ j`, `∫ sgnCoord i * sgnCoord j - ∫ sgnCoord i * ∫ sgnCoord j = 0`. -/
+theorem sgnCoord_cov_zero (p : NNReal) (hp : p ≤ 1) {i j : ℕ} (hij : i ≠ j) :
+    ∫ w, sgnCoord i w * sgnCoord j w ∂(trials p hp)
+      - (∫ w, sgnCoord i w ∂(trials p hp)) * (∫ w, sgnCoord j w ∂(trials p hp)) = 0 := by
+  rw [integral_sgnCoord_mul p hp hij, integral_sgnCoord, integral_sgnCoord]; ring
+
+/-- `Statement:` the same in Mathlib's `ProbabilityTheory.covariance`: for `p ≤ 1` and `i ≠ j`,
+`covariance (sgnCoord i) (sgnCoord j) (trials p hp) = 0`. -/
+theorem sgnCoord_covariance_eq_zero (p : NNReal) (hp : p ≤ 1) {i j : ℕ} (hij : i ≠ j) :
+    ProbabilityTheory.covariance (sgnCoord i) (sgnCoord j) (trials p hp) = 0 := by
+  have hL : ∀ k, MemLp (sgnCoord k) 2 (trials p hp) := fun k =>
+    MemLp.of_bound (measurable_sgnCoord k).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall fun w => by simp only [sgnCoord]; split_ifs <;> norm_num)
+  rw [ProbabilityTheory.covariance_eq_sub (hL i) (hL j)]
+  exact sgnCoord_cov_zero p hp hij
+
+-- Statement: CONTROL `p = 0` and `p = 1`: for `i ≠ j` the inner product is 1, not 0.
+example {i j : ℕ} (hij : i ≠ j) :
+    ∫ w, sgnCoord i w * sgnCoord j w ∂(trials 0 zero_le_one) = 1 := by
+  rw [integral_sgnCoord_mul _ _ hij]; norm_num
+example {i j : ℕ} (hij : i ≠ j) :
+    ∫ w, sgnCoord i w * sgnCoord j w ∂(trials 1 le_rfl) = 1 := by
+  rw [integral_sgnCoord_mul _ _ hij]; norm_num
+
+-- Statement: CONTROL `p = 1/4`: for `i ≠ j` the inner product is `1/4`, and the covariance is 0.
+example {i j : ℕ} (hij : i ≠ j) :
+    ∫ w, sgnCoord i w * sgnCoord j w
+      ∂(trials (1/4) (div_le_one_of_le₀ (by norm_num) (by norm_num))) = 1/4 := by
+  rw [integral_sgnCoord_mul _ _ hij]; norm_num
+example {i j : ℕ} (hij : i ≠ j) :
+    ProbabilityTheory.covariance (sgnCoord i) (sgnCoord j)
+      (trials (1/4) (div_le_one_of_le₀ (by norm_num) (by norm_num))) = 0 :=
+  sgnCoord_covariance_eq_zero _ _ hij
+
+-- Statement: CONTROL `i = j`: under `fairTape` the inner product of a coordinate with itself is 1.
+example (i : ℕ) : ∫ w, sgnCoord i w * sgnCoord i w ∂fairTape = 1 :=
+  integral_sgnCoord_sq _ _ i
+
+/-- `Statement:` under `haarZp` on ℤ_[2], `∫ sgnCoord i (padicTape x) * sgnCoord j (padicTape x)` is
+`1` if `i = j` and `0` otherwise. -/
+theorem padic_sgnDigit_orthonormal {i j : ℕ} :
+    ∫ x, sgnCoord i (padicTape x) * sgnCoord j (padicTape x) ∂(haarZp (p := 2)) =
+      if i = j then 1 else 0 := by
+  have hg : Measurable (fun w => sgnCoord i w * sgnCoord j w) :=
+    (measurable_sgnCoord i).mul (measurable_sgnCoord j)
+  rw [← integral_map (continuous_padicTape.measurable.aemeasurable) hg.aestronglyMeasurable,
+    map_padicTape_haarZp]
+  split_ifs with hij
+  · subst hij; exact integral_sgnCoord_sq _ _ i
+  · exact (sgnCoord_orthogonal_iff _ _ hij).2 rfl
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -334,4 +474,15 @@ open ZeroParadox
 #print axioms not_kraft_of_heavy
 #print axioms kraft_bound_iff
 #print axioms kraft_bound_iff_maxEnt
+#print axioms sgnCoord
+#print axioms measurable_sgnCoord
+#print axioms trials_fires_inter
+#print axioms sgnCoord_mul
+#print axioms integral_sgnCoord_mul
+#print axioms integral_sgnCoord_sq
+#print axioms integral_sgnCoord
+#print axioms sgnCoord_orthogonal_iff
+#print axioms sgnCoord_cov_zero
+#print axioms sgnCoord_covariance_eq_zero
+#print axioms padic_sgnDigit_orthonormal
 end PurityCheck
