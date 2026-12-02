@@ -445689,6 +445689,138 @@
           "signature": "§ V proves: ordinalTowerMotion = limitMotion (ω^·) plus the dichotomy for it (L643); the tower stages close at epsilon-zero without arrival (L684); the NONote images in ℤ_2 are nonzero from stage 1 and tend to ℤ_2's 0 (L693). No declaration relates a landing of one chart to an approach in the other."
         },
         {
+          "decl": "ZeroParadox.padic_sgnDigit_orthonormal (via FairCoinLadder.md section E Fences bullet, L226 at 7e566cba)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "852593fe3012595c1dbde0b5f057a28427b1504e9139ee22f47c4bdb4a6371b5",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "f9eb42c0613671c16fd26cf2d24c9c9eb139f692ded55fa8adf56bcdfc95db0d",
+              "reason": "fixed in a newer blob: commit 9a766fc2 landed the digit-character examples (FairCoinLadder.lean section E, digit 0 a character, digit 1 not) and removed the FairCoinLadder.md 'that is not probed' sentence; verified by the recorder absent from FairCoinLadder.md at 69008397 and at HEAD 82b6b9c2. Ordinary.",
+              "utc": "2026-12-02T05:42:07+00:00"
+            }
+          ],
+          "git_blob_id": "755c6dd2898aa72d67b7f96597be6e4bd84f385e",
+          "id": "rc-1649d127-arch1-2026-12-01#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "PRIMARY DIFF 1 (ORDINARY): an absence-shaped sentence about a cheaply decidable question; by hand reasoning (not elaborated) digit 0's +-1 function is a character and digit i >= 1 is not (carry), so a one-example probe would turn the sentence into a pointer. The site is FairCoinLadder.md L226 at 7e566cba, not the .lean; no line of the .lean blob is indicted. At 69008397 the sentence is replaced by the two character examples (the round-2 primary reports it resolved by examples L478/L498).",
+          "line": 448,
+          "line_sha256": "852593fe3012595c1dbde0b5f057a28427b1504e9139ee22f47c4bdb4a6371b5",
+          "path": "ZeroParadox/Information/FairCoinLadder.lean",
+          "prose": "- Nothing here says the digit functions are characters of the additive group of ℤ_[2]; that is not probed.",
+          "registry_id": "29f9745d-bc00-40f3-88d7-616241459933",
+          "registry_id_reason": "the site is the ride-along .md (not in the examined set), so the item is keyed to the declaration the bullet is about, at its theorem line in this blob, as precedent rc-28595136-c1six-2026-12-01#1 keyed an .md-site item. NO DISPOSITION WAS HANDED TO THE RECORDER for this item; left open for the caller (precedent rc-4d562371-arcf1-2026-12-01: open items recorded open, dispositioned by the caller afterwards).",
+          "run_id": "rc-1649d127-arch1-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\arc_h\\reconstruct"
+        },
+        {
+          "decl": "module Formal Overview (header docstring)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5cd38fe8b5ee784d64eb9d3ba0b6074806592db7c44a89a1d1f4f13e973124b9",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "0db6d89112b46cf6b6d0b143eb6169caebd88d28cd488d434eb65486936824bc",
+              "reason": "ordinary, carried as outstanding to Tim: queued as KV-30 in .claude-local/queue/tim-lean-wording-proposals-2026-11-30.md (the FairCoinLadder.lean Formal Overview omits section E; the .lean wording is Tim's).",
+              "utc": "2026-12-02T05:42:07+00:00"
+            }
+          ],
+          "git_blob_id": "755c6dd2898aa72d67b7f96597be6e4bd84f385e",
+          "id": "rc-1649d127-arch1-2026-12-01#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "SHADOW DIFF 1 (ORDINARY, 'stale header, not a false mathematical claim'): the Formal Overview names sections A to D and omits section E (the +-1 coordinates and the 2-adic digit law), and line 1's summary does not mention them. The same lines are unchanged at HEAD 82b6b9c2 (FairCoinLadder.lean L18-21), which round 2 did not judge.",
+          "line": 19,
+          "line_sha256": "5cd38fe8b5ee784d64eb9d3ba0b6074806592db7c44a89a1d1f4f13e973124b9",
+          "path": "ZeroParadox/Information/FairCoinLadder.lean",
+          "prose": "Conditions on the bias `p` of `trials p hp`: § A the snap needs `0 < p ≤ 1`; § B firing against every\nreference tape iff `0 < p < 1`; § C the first-step law against every reference tape, and § D Kraft's\ncoding bound, each iff `p = 1/2`. Long form: `FairCoinLadder.md`.",
+          "registry_id": null,
+          "registry_id_reason": "a module header has no registry declaration; keyed by (path, blob, line). NO DISPOSITION WAS HANDED TO THE RECORDER for this item; left open for the caller (precedent rc-4d562371-arcf1-2026-12-01: open items recorded open, dispositioned by the caller afterwards).",
+          "run_id": "rc-1649d127-arch1-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\arc_h\\reconstruct"
+        },
+        {
+          "decl": "module Formal Overview (header docstring)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e3418bc8f4f5b9c79515a4f936f2e3084a5b68f7a83a2b986cbb79cbb392fad3",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "577f610f2fba07ca19b25c422827c71d2ad837ec7c1bb69934193906890f52ad",
+              "reason": "ordinary, carried as outstanding to Tim: queued as KV-30 in .claude-local/queue/tim-lean-wording-proposals-2026-11-30.md, with #2 (the PoleWithinEnsemble.lean Formal Overview omits sections X and XI; the .lean wording is Tim's).",
+              "utc": "2026-12-02T05:42:07+00:00"
+            }
+          ],
+          "git_blob_id": "b702f5316a74709ecd0c7737e0ca93a68cf5dd09",
+          "id": "rc-1649d127-arch1-2026-12-01#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "SHADOW DIFF 1 (ORDINARY, same item as the FairCoinLadder header): the Formal Overview names sections I to IX and omits section X (pre-existing, the depth law under Haar measure) and section XI (added by 86d6b8b3, the digit map carries Haar measure to the fair coin). This blob is the HEAD blob (unchanged since 7e566cba), so the omission is present in the bytes a push publishes. Prose abridged by the recorder with [...]; full text at L25-28.",
+          "line": 26,
+          "line_sha256": "e3418bc8f4f5b9c79515a4f936f2e3084a5b68f7a83a2b986cbb79cbb392fad3",
+          "path": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+          "prose": "## Formal Overview (AI-assisted)\nFor `0 < p < 1`, ⊥ of `ℕ → Bool` is `trials p hp`-null, in its support, and a limit of random firing tapes whose waits diverge (`pole_within_ensemble` in `ℕ∞`; `pole_within_ensemble_limit` in `NInf`). [...] (§ VI) [...] (§ VII) [...] (§ VIII) [...] (§ II) [...] (§ IX).",
+          "registry_id": null,
+          "registry_id_reason": "a module header has no registry declaration; keyed by (path, blob, line). NO DISPOSITION WAS HANDED TO THE RECORDER for this item; left open for the caller (precedent rc-4d562371-arcf1-2026-12-01: open items recorded open, dispositioned by the caller afterwards).",
+          "run_id": "rc-1649d127-arch1-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\arc_h\\reconstruct"
+        },
+        {
+          "decl": "ZeroParadox.MLRandom_copy_breaks_count (via ConservationRandomInput.md direction bullet, L45 at 7e566cba)",
+          "diff_kind": "not_stated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "731867d0c67d90502b9f55877bd457feb2013682684c99161f1091633a78143f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "0e9cc02f2d674c67f2d43e743568303a24d4fea086b414669b13f931d7d3722c",
+              "reason": "fixed in a newer blob: commit 9a766fc2 removed the ConservationRandomInput.md 'never back' sentence (copy_within_count_of_computable now states the computable half); verified by the recorder absent from ConservationRandomInput.md at 69008397 and at HEAD 82b6b9c2. Ordinary.",
+              "utc": "2026-12-02T05:42:07+00:00"
+            }
+          ],
+          "git_blob_id": "6dd409d57956b70c816e69ea64a92c3fb52cd7bd",
+          "id": "rc-1649d127-arch1-2026-12-01#4",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "SHADOW DIFF 1 / DIFF 3 item 3 (ORDINARY): 'never back' is a direction claim with no backing declaration; the shadow's sketch of a non-random tape that breaks the bound (a random sequence at sparse positions 2^k) was NOT elaborated and is its own named first unjustified step. The primary's D3-2 makes the related point that the dividing line is computability, not randomness (Chaitin; not elaborated: the library module had no .olean). The site is ConservationRandomInput.md L45 at 7e566cba; the sentence is absent at 69008397 and at HEAD.",
+          "line": 146,
+          "line_sha256": "731867d0c67d90502b9f55877bd457feb2013682684c99161f1091633a78143f",
+          "path": "ZeroParadox/Information/ConservationRandomInput.lean",
+          "prose": "- `MLRandom_copy_breaks_count` runs from randomness of the tape to failure of the bound, never back.",
+          "registry_id": "a711ffc8-cb22-45ab-a27e-5fcb16fb0d1d",
+          "registry_id_reason": "the site is the ride-along .md (not in the examined set), so the item is keyed to the declaration the bullet is about, at its theorem line in this blob, as precedent rc-28595136-c1six-2026-12-01#1 keyed an .md-site item. NO DISPOSITION WAS HANDED TO THE RECORDER for this item; left open for the caller (precedent rc-4d562371-arcf1-2026-12-01: open items recorded open, dispositioned by the caller afterwards).",
+          "run_id": "rc-1649d127-arch1-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\arc_h\\reconstruct"
+        },
+        {
           "decl": "module header",
           "diff_kind": "dropped_hypothesis",
           "dispositions": [
@@ -459333,6 +459465,39 @@
           "registry_id_reason": "prose location, not a declaration",
           "run_id": "rc-c2b3e465-Occurrence-2026-11-21",
           "signature": "conjunct 3 of occurrence_shape is Extremal f s ↔ Extremal (flipPoles f) s (preservation of the pole as a set); involutivity (flipPoles_involutive) is mentioned in a comment and not bundled"
+        },
+        {
+          "decl": "ZeroParadox.sgnCoord_cov_zero (via FairCoinLadder.md section E Directions bullet, L156-158 at 69008397)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "7d496c5b7d4d7f11e391fceb7dcfa5d342b0ca9ddaa0399fe13d2ea9de0df13d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-01, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "rejected",
+              "line_sha256": "2285595bc98ed1dd4680a320ae2a76d3aad566a99df982e3df21a584739d668e",
+              "reason": "rejected: recorded decision D-1201-24 (.claude-local/notes/tim_rulings_2026-12-01.md) keeps the whole sentence a Statement because every clause elaborates (integral_sgnCoord gives the mean 2p - 1, which depends on p; sgnCoord_cov_zero / sgnCoord_covariance_eq_zero give covariance 0 at every p); the copy-editor panel copy_editor@6fb7a935b325418319c9d1fca27c0525ec93ed84#0 PASSED it as CORRECTED. The clause IS present at HEAD 82b6b9c2 (FairCoinLadder.md L155-157, restored by 19ac2600). Ordinary.",
+              "utc": "2026-12-02T05:42:07+00:00"
+            }
+          ],
+          "git_blob_id": "04ad4871d2f07b799cad9a4e0cede97777c62214",
+          "id": "rc-c5508f64-arch2-2026-12-01#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "SHADOW DIFF 1 (wording point; mathematical content backed by integral_sgnCoord_mul = (2p-1)^2 and sgnCoord_cov_zero): a Statement:-labelled line carries an interpretive clause ('the bias moves the mean, not the off-diagonal covariance'), where the convention allows Statement or Reading and nothing else. Same shape as rc-f162ca54-three-2026-11-28#1. The site is FairCoinLadder.md L156-158 at 69008397, not the .lean; the clause is absent from FairCoinLadder.md at HEAD 82b6b9c2.",
+          "line": 409,
+          "line_sha256": "7d496c5b7d4d7f11e391fceb7dcfa5d342b0ca9ddaa0399fe13d2ea9de0df13d",
+          "path": "ZeroParadox/Information/FairCoinLadder.lean",
+          "prose": "- `Statement:` `(2p - 1)²` is the product of the two means (`integral_sgnCoord`), so `sgnCoord_cov_zero`\n  says the whole off-diagonal uncentred inner product is the product of the means: the bias moves the\n  mean, not the off-diagonal covariance.",
+          "registry_id": "8c093bd4-ce61-4485-b82a-b6ff80d8d530",
+          "registry_id_reason": "the site is the ride-along .md (not in the examined set), so the item is keyed to the declaration the bullet is about, at its theorem line in this blob, as precedent rc-28595136-c1six-2026-12-01#1 keyed an .md-site item. NO DISPOSITION WAS HANDED TO THE RECORDER for this item; left open for the caller (precedent rc-4d562371-arcf1-2026-12-01: open items recorded open, dispositioned by the caller afterwards).",
+          "run_id": "rc-c5508f64-arch2-2026-12-01",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\arc_h\\reconstruct2"
         },
         {
           "decl": "section header L115",
@@ -480814,6 +480979,86 @@
           "run_id": "rc-7da57115-cnflogs4-2026-12-01",
           "skipped": [],
           "started_utc": "2026-12-01T14:33:22+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "7e566cba5f57a5c570ccf71658f5e67222ee4881",
+          "diff1_count": 4,
+          "examined": [
+            {
+              "git_blob_id": "6dd409d57956b70c816e69ea64a92c3fb52cd7bd",
+              "path": "ZeroParadox/Information/ConservationRandomInput.lean"
+            },
+            {
+              "git_blob_id": "755c6dd2898aa72d67b7f96597be6e4bd84f385e",
+              "path": "ZeroParadox/Information/FairCoinLadder.lean"
+            },
+            {
+              "git_blob_id": "b702f5316a74709ecd0c7737e0ca93a68cf5dd09",
+              "path": "ZeroParadox/Information/PoleWithinEnsemble.lean"
+            },
+            {
+              "git_blob_id": "6245bfbb9ab2f078d46a816208db50badf285de4",
+              "path": "ZeroParadox/Computability/ComputationCannotBe.lean"
+            },
+            {
+              "git_blob_id": "65ddbce2b1cca7d3b5d5af916b1f898fc0e1d2cf",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "0a73b8a6874522597bb93f681c0f6be6f36853ea",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T04:22:53+00:00",
+          "line_sha256": "511c9aa554cee4e7f226892d264f717bc14dbf84d255271e9523f031555d2c8e",
+          "reader_model": "not stated",
+          "reader_prompt": {
+            "git_blob_id": "a721a17903525bb4ff05869a07a684a48b46943c",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/a721a17903525bb4ff05869a07a684a48b46943c.md"
+          },
+          "run_id": "rc-1649d127-arch1-2026-12-01",
+          "skipped": [],
+          "started_utc": "2026-12-02T04:16:36+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "690083973661764f87b7a4aa194538a6f05e03f4",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "398201f1fde30f77823c03a9055eebd0c6d07696",
+              "path": "ZeroParadox/Information/ConservationRandomInput.lean"
+            },
+            {
+              "git_blob_id": "04ad4871d2f07b799cad9a4e0cede97777c62214",
+              "path": "ZeroParadox/Information/FairCoinLadder.lean"
+            },
+            {
+              "git_blob_id": "022558df4c645fe654ea7557712b71c4990719e5",
+              "path": "ZeroParadox/Computability/ComputationCannotBe.lean"
+            },
+            {
+              "git_blob_id": "13b7192fb2849e7a83109f787e4031748524a983",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T04:53:12+00:00",
+          "line_sha256": "5fff0d2836879c351576c3cfa8b933c8780a52978516f8e5d9e5e227290fe573",
+          "reader_model": "not stated",
+          "reader_prompt": {
+            "git_blob_id": "b63a55c9fdd9bb08a116b12a3a732b58b579cfda",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/b63a55c9fdd9bb08a116b12a3a732b58b579cfda.md"
+          },
+          "run_id": "rc-c5508f64-arch2-2026-12-01",
+          "skipped": [],
+          "started_utc": "2026-12-02T04:46:31+00:00"
         }
       ],
       "schema_version": "1"
@@ -481494,8 +481739,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5757,
-        "files": 277
+        "declarations": 5786,
+        "files": 278
       },
       "entries": [
         {
@@ -490722,6 +490967,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0a9120d7-7798-4a1b-9ec4-25a9faf89a8f",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.biasedWalsh",
+            "short": "biasedWalsh"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.biasedWalsh",
+            "short": "biasedWalsh",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -511286,6 +511568,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2414521d-3739-4e57-8afb-7b7f33aa0462",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh_mul",
+            "short": "integral_walsh_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh_mul",
+            "short": "integral_walsh_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "24313a4f-7f3a-4cb0-9b9c-a913a573b4d5",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -514246,6 +514565,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "27a0337d-5612-44f6-b186-730fd3ec538e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.det_gram4_ne_zero_iff",
+            "short": "det_gram4_ne_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.det_gram4_ne_zero_iff",
+            "short": "det_gram4_ne_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "27ac2bba-2f61-474b-8dfd-7847db262b6c",
           "new": {
@@ -515026,6 +515382,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "285b8319-c2d8-4957-bbc9-b66b801aa5b7",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_biasedWalsh_mul",
+            "short": "integral_biasedWalsh_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_biasedWalsh_mul",
+            "short": "integral_biasedWalsh_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -519933,6 +520326,43 @@
             ]
           },
           "reason": "Land four probes: UltrametricView (isosceles from a centre, doubling on Z_2, homogeneity), PadicBallWave (ball integrals of p-adic characters), DieBranches (branches of the tree_of_square word tree), PadicWavelet (character times ball indicator: mean zero, orthogonality, D^alpha eigenfunction) (2026-11-20).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2e4cc2bf-6d2e-4206-bbcb-7d4aa93d04d9",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bSig",
+            "short": "bSig"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bSig",
+            "short": "bSig",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -532862,6 +533292,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3e761c0c-55cf-452a-bef5-ee00f504cb3e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.measurable_walsh",
+            "short": "measurable_walsh"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.measurable_walsh",
+            "short": "measurable_walsh",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3e7e1f86-e69b-4fea-a931-be988039a5e4",
           "new": {
             "file": "ZeroParadox/State/FermiStepDie.lean",
@@ -543125,6 +543592,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4b582cdd-1aa7-40e0-a43f-ecd385309524",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh",
+            "short": "walsh"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh",
+            "short": "walsh",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4b5bfdd3-e774-4fce-8b0f-aeb69b28c59a",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -544275,6 +544779,43 @@
             ]
           },
           "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c674c60-50d6-4123-9c39-3532f4dded63",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_prod_coord",
+            "short": "integral_prod_coord"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_prod_coord",
+            "short": "integral_prod_coord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -546227,6 +546768,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4ebdf1dd-270f-4b7b-96a4-8abb9e3ad4af",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.twoAtoms",
+            "short": "twoAtoms"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.twoAtoms",
+            "short": "twoAtoms",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4ebfb804-2282-4498-b2b0-95cc7e1719a3",
           "new": {
             "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
@@ -547139,6 +547717,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4fce7480-75ed-4d80-83a3-7a9fe8c580ff",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_coord",
+            "short": "integral_coord"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_coord",
+            "short": "integral_coord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -548918,6 +549533,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "51ac4213-6562-4007-b20c-39e53a5cf801",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.card_sets4",
+            "short": "card_sets4"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.card_sets4",
+            "short": "card_sets4",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "51b8af1d-49b5-4afb-bf50-df1fc4bb5f5d",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -550589,6 +551241,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "542209d6-e5f0-4830-967e-364ed0ecd2b5",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bitChar",
+            "short": "bitChar"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bitChar",
+            "short": "bitChar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "542a5314-26be-4270-bc74-6bb375201410",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -551065,6 +551754,43 @@
             ]
           },
           "reason": "New file Order/UpAndOver.lean — atlas core v1: the up-and-over shape (closure + cover), controls, ordinal instance",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "55205151-425d-4cff-95c5-ff60150c5c17",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.biasedBit",
+            "short": "biasedBit"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.biasedBit",
+            "short": "biasedBit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -570615,6 +571341,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6c844b6c-5f32-4e02-83f0-2cd2ab130c4e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_mul_prod_split",
+            "short": "prod_mul_prod_split"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_mul_prod_split",
+            "short": "prod_mul_prod_split",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6c8bd287-2e29-44e7-a034-894eddf81bf5",
           "new": {
             "file": "ZeroParadox/Valuation/PoleCorners.lean",
@@ -581707,6 +582470,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7a3e28e6-6ad6-4ccc-af91-c0cb6611538c",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gram4",
+            "short": "gram4"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gram4",
+            "short": "gram4",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7a755be2-f7d4-4ca3-82a0-6d8a58019bae",
           "new": {
             "file": "ZeroParadox/Multihomed/OrbitDie.lean",
@@ -583890,6 +584690,43 @@
             ]
           },
           "reason": "Round 20: emit the numeral claim where the claim lives. The docstring says the ℕ∞ numerals 0 and 1 carry choice and ≥2 do not; these print that at the level of the numerals rather than the bundles they resolve through.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7d18be04-13ac-479d-aa1a-771bc3dae285",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh",
+            "short": "integral_walsh"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh",
+            "short": "integral_walsh",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -586152,6 +586989,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7fc0adbf-9627-47fc-8a23-4e291dcaa108",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cardTab",
+            "short": "cardTab"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cardTab",
+            "short": "cardTab",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7fca2fa4-2c29-4b30-aa9c-c6a2a7bf47a9",
           "new": {
             "file": "ZeroParadox/Multihomed/SelfClosureObstruction.lean",
@@ -588051,6 +588925,43 @@
             ]
           },
           "reason": "Land PoleWithinEnsemble and TowerTape: ⊥ of ℕ → Bool null yet in the support of trials p hp (iff p < 1) and in the closure of random firing tapes; local floors as subtape poles; a local tower as one tape; limit and value forms (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "81fb5ab4-098c-4590-a2b8-ceb236b7b2d6",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_xor",
+            "short": "walsh_xor"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_xor",
+            "short": "walsh_xor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -591472,6 +592383,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "862f0384-0694-4243-87b8-635ce0a98a09",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_linearIndependent",
+            "short": "walsh_linearIndependent"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_linearIndependent",
+            "short": "walsh_linearIndependent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -612260,6 +613208,43 @@
             ]
           },
           "reason": "Dial § IV step-off event: the mass of snap_ae_of_firstStep's event for every carrier L (stepOff_mass), its a.e. iff, the linear-order atom corollary, the one-way dense corollary with the W control; Givens § II-1/II-3: 0 of Q_2 has no first step in lmSphN though GDiscrete holds, and two_charts_snap.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9fb72ab6-766d-478d-a44c-16d9a67d5e5a",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.det_gram4",
+            "short": "det_gram4"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.det_gram4",
+            "short": "det_gram4",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -633857,6 +634842,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b911401c-0ddb-4fd2-bbb0-eb156d8d0e71",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_walsh_orthonormal",
+            "short": "padic_walsh_orthonormal"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_walsh_orthonormal",
+            "short": "padic_walsh_orthonormal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b91a2fe6-4357-4f7c-b76e-da09710c7674",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -634145,6 +635168,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b94a4020-9d7a-4226-a4bb-8bf2e771e5ed",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.abs_walsh",
+            "short": "abs_walsh"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.abs_walsh",
+            "short": "abs_walsh",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -650037,6 +651097,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cccbfba6-41b8-47aa-9727-8d96391e872a",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.card_symmDiff_ne_zero",
+            "short": "card_symmDiff_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.card_symmDiff_ne_zero",
+            "short": "card_symmDiff_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cccea705-9f59-46cc-ac11-156433cf2264",
           "new": {
             "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
@@ -651037,6 +652134,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cdff24bd-2c4a-4c07-8605-0d03db066018",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_union_symmDiff",
+            "short": "prod_union_symmDiff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_union_symmDiff",
+            "short": "prod_union_symmDiff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -663413,6 +664547,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "db686a56-2590-4ce6-8404-79850d6aeb2b",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh_sub_const_sq",
+            "short": "integral_walsh_sub_const_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh_sub_const_sq",
+            "short": "integral_walsh_sub_const_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "db72b920-b665-4af9-baab-b5ce491460f0",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -670400,6 +671571,43 @@
         {
           "claims": {
             "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e3997a6c-f610-4ead-91a9-d5c65ca3099d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sets4",
+            "short": "sets4"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sets4",
+            "short": "sets4",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
             "witness_of": [
               "node-order"
             ]
@@ -675361,6 +676569,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8e0ea75-c4db-46cd-896b-6ed72aa46e02",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_twoAtoms",
+            "short": "integral_twoAtoms"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_twoAtoms",
+            "short": "integral_twoAtoms",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -681937,6 +683182,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f0ecd7af-373a-4810-be18-094e44e29d51",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh_mul_fair",
+            "short": "integral_walsh_mul_fair"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh_mul_fair",
+            "short": "integral_walsh_mul_fair",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f0fd00ab-7b21-4edf-b765-d10b7b31fff6",
           "new": {
             "file": "ZeroParadox/Order/SnapMotion.lean",
@@ -687771,6 +689053,43 @@
             "role": []
           },
           "reason": "PoleChartSelection: NEGATIVE result - chart selection at the built pole is axiom-free, refuting the naive 'choice = chart selection' reading; § II is a labelled conditional model",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f79e0912-4e40-4059-b749-2d9ce900fa87",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_orthogonal_iff",
+            "short": "walsh_orthogonal_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_orthogonal_iff",
+            "short": "walsh_orthogonal_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
