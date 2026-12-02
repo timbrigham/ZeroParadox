@@ -73,13 +73,12 @@ the list length, and is not re-declared.
   not, by `exists_incompressible_string`). A start that already holds the bits makes the copy free.
 - ⊥ of `ℕ → Bool`: the copy run keeps `K(t) + c` (`bot_copy_within_count`); so does every tape with a
   computable prefix map (`copy_within_count_of_computable`). Randomness of the tape is sufficient for
-  § III's conjunct about the copy, and the copy alone does not break the bound. A tape neither computable
-  nor random also breaks it, by a chain not elaborated here: a copy keeping `K(t) + c` at some `x` gives
-  `C(w↾t) ≤ log t + c'` (`plainK_le_condK_append`, `plainKNat_le_length`), which forces `w` computable
-  (SUV Problem 49, p. 42, read in the PDF; the library's `computable_of_plainK_prefix_le_log`,
-  `KolmogorovMathlib/Complexity/InfiniteSequences/PrefixComplexity.lean`, statement read at the pin,
-  module without an `.olean` in this build). Its `seqPrefix w n` and `w↾n` are the same first `n` bits
-  (scratch probe, 2026-12-01).
+  § III's conjunct about the copy, and the copy alone does not break the bound. Whether a tape that is
+  neither computable nor random breaks it is not decided here. The characterisation by computability is
+  not stated here: `C(w↾n) ≤ log n + c` for all `n` forces `w` computable (SUV Problem 49, p. 42, read
+  in the PDF; the library's `computable_of_plainK_prefix_le_log`,
+  `KolmogorovMathlib/Complexity/InfiniteSequences/PrefixComplexity.lean`, statement read at the pin),
+  and that library module has no `.olean` in this build, so it was not elaborated.
 - The clock on the whole ensemble: every tape keeps `Nat.size t + c` (the last `example` of § IV), so
   no branch is heavy for the clock, against `ensemble_copy_has_heavy_branch` for the copy.
 - Computability of the step `f` in the clock half: `exists_step_not_condK_iterate_le`

@@ -153,12 +153,13 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
 - `padic_sgnDigit_orthonormal` is `padicTape_measurePreserving` composed with the `p = 1/2` cases of
   `integral_sgnCoord_sq` and `sgnCoord_orthogonal_iff`; it uses only the backward direction of the iff.
 - `Statement:` `(2p - 1)²` is the product of the two means (`integral_sgnCoord`), so `sgnCoord_cov_zero`
-  says the whole off-diagonal uncentred inner product is the product of the means. On the diagonal the variance is `1 - (2p - 1)²` (the `example`
+  says the whole off-diagonal uncentred inner product is the product of the means: the bias moves the
+  mean, not the off-diagonal covariance. On the diagonal the variance is `1 - (2p - 1)²` (the `example`
   before `padic_sgnDigit_orthonormal`). At `p = 0` and `p = 1` the off-diagonal uncentred inner product
   is 1 (the CONTROLs).
 - `Reading:` CARRIER and INVARIANT, the two charts. Uncentred, orthogonality holds iff `p = 1/2`;
   centred, it holds at every `p`. INVARIANT for the off-diagonal covariance, CARRIER for the uncentred
-  product, which needs the fair coin: the bias moves the mean, not the off-diagonal covariance.
+  product, which needs the fair coin.
 
 ### Controls
 
@@ -191,10 +192,11 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
 - Mathlib, pinned. No `MeasurableSpace` or Haar measure on `PadicInt`, not located as of 2026-12-01,
   searched as follows: the pin's `Mathlib/` for `MeasurableSpace`, `MeasureSpace`, `BorelSpace` or
   `IsAddHaarMeasure` applied to `PadicInt` or `ℤ_[`, and `Mathlib/MeasureTheory/` for either name, no
-  hits. `Mathlib/NumberTheory/Padics/Measure/` holds `AbstractMeasure`, continuous linear functionals on
+  hits. `Mathlib/NumberTheory/Padics/Measure/` holds `AbstractMeasure`, continuous linear maps on
   `C(X, R)`, p-adic measures in a different sense (consistent with
-  `PadicHaar.lean`'s prior-art block; the LeanExplore hits below come from the Mathlib that LeanExplore
-  indexes, which differs from the pin); "Rademacher" occurs only as Rademacher's differentiation theorem.
+  `PadicHaar.lean`'s prior-art block; the LeanExplore hits `PadicInt.instMeasureSpace` and
+  `PadicInt.instIsAddHaarMeasure` below are FLT's, `FLT/HaarMeasure/MeasurableSpacePadics.lean`, which
+  that block credits); "Rademacher" occurs only as Rademacher's differentiation theorem.
   Used: `PiNat.isTopologicalBasis_cylinders`, `IsTopologicalBasis.borel_eq_generateFrom`,
   `ext_of_generate_finite`, `ProbabilityTheory.covariance`, `covariance_eq_sub`. The standard general
   form of `sgnCoord_covariance_eq_zero` is `ProbabilityTheory.IndepFun.covariance_eq_zero` (independent
@@ -238,9 +240,9 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
   functions is stated or probed here.
 - Multiplicative under 2-adic addition: the `±1` function of digit 0, `x ↦ -sgnCoord 0 (padicTape x)`,
   is, and that of digit 1 is not, by the carry of `1 + 1 = 2` (the `example`s at the end of § E).
-  Continuity and the other digits are not stated here. Every continuous additive character of ℤ_p is a
-  `paChar` (`paChar_add`, `ZeroParadox/Valuation/PadicCharacter.lean`; `continuous_addChar_eq_paChar`,
-  `ZeroParadox/Valuation/PadicBallWave.lean`).
+  Continuity and the other digits are not stated here. Every continuous additive character of ℤ_p with
+  values in ℂ is a `paChar` (`continuous_addChar_eq_paChar`, `ZeroParadox/Valuation/PadicBallWave.lean`);
+  each `paChar` is additive (`paChar_add`, `ZeroParadox/Valuation/PadicCharacter.lean`).
   The digit functions are orthogonal by independence and zero mean, with full support; `kozWavelet_orthogonal`
   (`ZeroParadox/Valuation/PadicWavelet.lean`) is orthogonality by disjoint support. No theorem links the two.
 - Ordinal log cells are not 2-adic balls; nothing here concerns them.
