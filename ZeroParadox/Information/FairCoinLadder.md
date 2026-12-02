@@ -221,8 +221,8 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
   ℤ_[2] under Haar measure.
 - The depth-`n` cells are the `2 ^ n` balls of radius `2 ^ (-n)`; their indicators span a space of
   dimension `2 ^ n`. The digit functions below depth `n` are `n` functions, so they span `n` of those
-  `2 ^ n` dimensions. Filling the rest needs the products of digit functions (Walsh functions), and their
-  orthonormality is not proved here.
+  `2 ^ n` dimensions. Nothing here says what spans the other `2 ^ n - n`, and no product of digit
+  functions is stated or probed here.
 - Nothing here says the digit functions are characters of the additive group of ℤ_[2]; that is not probed.
   The digit functions are orthogonal by independence and zero mean, with full support; `kozWavelet_orthogonal`
   (`ZeroParadox/Valuation/PadicWavelet.lean`) is orthogonality by disjoint support. No theorem links the two.
