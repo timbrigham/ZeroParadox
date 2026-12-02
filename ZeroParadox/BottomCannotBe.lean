@@ -798,6 +798,12 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: every real function of the depth-`n` residue `toZModPow n x` is a combination of the `2 ^ n`
 -- Walsh products over digits below `n`, as functions on ℤ_[2] (same file, § F).
 #check @ZeroParadox.exists_walsh_expansion
+-- Statement: `walsh S ∘ padicTape` is constant on every depth-`n` cell of ℤ_[2] iff `S ⊆ range n`
+-- (same file, § G).
+#check @ZeroParadox.walsh_padicTape_cell_iff
+-- Statement: the coordinate of `f` at `T` in `walshCellBasis n` is the `haarZp` integral of
+-- `f (toZModPow n x) * walsh T (padicTape x)` (same file, § G).
+#check @ZeroParadox.walshCellBasis_repr_eq_integral
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

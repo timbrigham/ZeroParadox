@@ -481120,6 +481120,34 @@
           "run_id": "rc-eef096bd-arci1-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-02T13:08:15+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "ffc68def51deec8bedeb0ee9be36424872b19378",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "1396823ef91c91fab03b802f61be3ddf6fdec412",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            },
+            {
+              "git_blob_id": "c21f4fd1a1d8c46df7077e5ebcb7550413e8119c",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T16:20:36+00:00",
+          "line_sha256": "f48e6bddb0f17492f4f83ccdeac396752ffd50ec239d1d7af0b03e465e4f9fa5",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "2003b6829e720bbe35f9ee1d9589240fa1d9b782",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/2003b6829e720bbe35f9ee1d9589240fa1d9b782.md"
+          },
+          "run_id": "rc-5f86e60b-arcj1-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-02T16:15:27+00:00"
         }
       ],
       "schema_version": "1"
@@ -481800,7 +481828,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5800,
+        "declarations": 5810,
         "files": 278
       },
       "entries": [
@@ -509738,6 +509766,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "212da2ba-4626-4d83-9b10-776c9780a504",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padicTape_two_pow",
+            "short": "padicTape_two_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padicTape_two_pow",
+            "short": "padicTape_two_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "21404f77-d128-411c-a0b0-ee90e4ec1a4d",
           "new": {
@@ -524681,6 +524747,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3310270d-9aa6-48c0-9164-634a8b818e56",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.appr_two_pow",
+            "short": "appr_two_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.appr_two_pow",
+            "short": "appr_two_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3311ab18-86c6-47e9-abd3-e6a4ae2e771e",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -526452,6 +526556,44 @@
             ]
           },
           "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "359e60b1-7ce6-4b09-a7f8-89696bf57348",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_padicTape_cell_iff",
+            "short": "walsh_padicTape_cell_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_padicTape_cell_iff",
+            "short": "walsh_padicTape_cell_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -561544,6 +561686,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "60078653-e63c-4ea5-8727-7df9159f2704",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_apply",
+            "short": "walshCellBasis_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_apply",
+            "short": "walshCellBasis_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "601173af-2d2c-451a-8bd4-c95e9b80966a",
           "new": {
             "file": "ZeroParadox/Valuation/PricedPadicInterface.lean",
@@ -570765,6 +570945,44 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6ba0b9ac-f087-4ccf-b05d-ef09297a6506",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_repr_eq_integral",
+            "short": "walshCellBasis_repr_eq_integral"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_repr_eq_integral",
+            "short": "walshCellBasis_repr_eq_integral",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -641372,6 +641590,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "c09525f0-7215-4952-a94e-9160e74c50ed",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_padicTape_two_pow",
+            "short": "walsh_padicTape_two_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_padicTape_two_pow",
+            "short": "walsh_padicTape_two_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "c095bdd9-5a66-4335-8679-0ff2f7a5469c",
           "new": {
@@ -642604,6 +642860,44 @@
             ]
           },
           "reason": "Dial § IV (ruling 125 Q3): N2, the norm image of Z_2 in NNReal; e2 : N-inf order dual =o N2; normN2 = e2 after q2Val; the both-faces bottom carried onto Bool x N2 by transport from boolNInfL_bot_cover_and_limit.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c23c6edc-ea46-4ac2-bbc6-667ea2b634d7",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_expansion_repr",
+            "short": "walsh_expansion_repr"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_expansion_repr",
+            "short": "walsh_expansion_repr",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -647188,6 +647482,44 @@
             ]
           },
           "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c7b7af90-e412-4bdb-b9dd-15156e3b36c3",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_padicTape_zero",
+            "short": "walsh_padicTape_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_padicTape_zero",
+            "short": "walsh_padicTape_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -662122,6 +662454,44 @@
           "verify": {
             "axioms": "[Quot.sound]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d86ed12c-0148-4acd-b209-c187e4d98bec",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_expansion_unique",
+            "short": "walsh_expansion_unique"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_expansion_unique",
+            "short": "walsh_expansion_unique",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -680341,6 +680711,44 @@
             ]
           },
           "reason": "Dial.lean § VII-IX (2026-11-26): the wait chart (shifted-geometric mean p^-1 in ENNReal by the tail-sum formula, p = 0 included as the defective endpoint; chart x = p^-1 via OrderIso.invENNReal), packing (unpack along Nat.pairEquiv, measure preserving both directions between trials p and its countable product; reindexing of an infinite product measure), and the two faces pinning the dial (bot of N -> Bool in the support and binEntropy p > 0 iff 0 < p < 1; then firing has mass 1 and bot is a null member).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ec52142f-c2ee-400e-8d25-be1484f51230",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integrable_walsh_mul",
+            "short": "integrable_walsh_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integrable_walsh_mul",
+            "short": "integrable_walsh_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
           "verify": {
             "axioms": null,
             "sorry_free": null
