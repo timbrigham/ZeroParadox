@@ -795,6 +795,9 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: under `haarZp` on ℤ_[2] the Walsh products `x ↦ walsh S (padicTape x)`, `S` a finite set
 -- of digits, are orthonormal (`ZeroParadox/Information/WalshCoin.lean`).
 #check @ZeroParadox.padic_walsh_orthonormal
+-- Statement: every real function of the depth-`n` residue `toZModPow n x` is a combination of the `2 ^ n`
+-- Walsh products over digits below `n`, as functions on ℤ_[2] (same file, § F).
+#check @ZeroParadox.exists_walsh_expansion
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

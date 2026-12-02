@@ -236,8 +236,10 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
   ℤ_[2] under Haar measure.
 - The depth-`n` cells are the `2 ^ n` balls of radius `2 ^ (-n)`; their indicators span a space of
   dimension `2 ^ n`. The digit functions below depth `n` are `n` functions, so they span `n` of those
-  `2 ^ n` dimensions. Nothing here says what spans the other `2 ^ n - n`. Products of digit
-  functions: `ZeroParadox/Information/WalshCoin.lean`.
+  `2 ^ n` dimensions. The `2 ^ n` Walsh products over the digits below `n` are a basis of the
+  functions of the depth-`n` residue (`exists_walsh_expansion`, `walshCellBasis`,
+  `ZeroParadox/Information/WalshCoin.lean` § F); the constant and the products of two or more digits
+  span the other `2 ^ n - n`.
 - Multiplicative under 2-adic addition: the `±1` function of digit 0, `x ↦ -sgnCoord 0 (padicTape x)`,
   is, and that of digit 1 is not, by the carry of `1 + 1 = 2` (the `example`s at the end of § E).
   Continuity and the other digits are not stated here. Every continuous additive character of ℤ_p with
