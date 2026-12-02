@@ -128,6 +128,21 @@ theorem walsh_orthogonal_iff (p : NNReal) (hp : p ≤ 1) {S T : Finset ℕ} (hST
   · intro h; apply NNReal.eq; push_cast; linarith
   · rintro rfl; push_cast; norm_num
 
+/-- `Statement:` for `p ≤ 1`, every two distinct Walsh products are orthogonal under `trials p hp`
+iff `p = 1/2`; both directions. -/
+theorem walsh_pairwise_orthogonal_iff (p : NNReal) (hp : p ≤ 1) :
+    (∀ S T : Finset ℕ, S ≠ T → ∫ w, walsh S w * walsh T w ∂(trials p hp) = 0) ↔ p = 1/2 :=
+  ⟨fun h => (walsh_orthogonal_iff p hp (S := ∅) (T := {0}) (by simp)).1 (h _ _ (by simp)),
+    fun h _ _ hST => (walsh_orthogonal_iff p hp hST).2 h⟩
+
+/-- `Statement:` for every probability measure `μ` on the tape, `∫ walsh S * walsh S ∂μ = 1`. -/
+theorem integral_walsh_mul_self (μ : Measure (ℕ → Bool)) [IsProbabilityMeasure μ] (S : Finset ℕ) :
+    ∫ w, walsh S w * walsh S w ∂μ = 1 := by
+  have e : ∀ w, walsh S w * walsh S w = 1 := fun w => by
+    rw [← abs_mul_abs_self, abs_walsh, one_mul]
+  simp_rw [e]
+  simp
+
 /-- `Statement:` under `fairTape`, `∫ walsh S * walsh T` is 1 if `S = T` and 0 otherwise. -/
 theorem integral_walsh_mul_fair (S T : Finset ℕ) :
     ∫ w, walsh S w * walsh T w ∂fairTape = if S = T then 1 else 0 := by
@@ -755,6 +770,82 @@ example : ¬ ∀ S T : Finset ℕ, S ⊆ Finset.range 1 → T ⊆ Finset.range 1
   rw [integral_dirac] at this
   simp [walsh_padicTape_zero] at this
 
+/-- `Statement:` for any measure `μ` on ℤ_[2] under which the products `walsh S ∘ padicTape`,
+`S ⊆ range n`, are orthonormal, `μ` is a probability measure. -/
+theorem isProbabilityMeasure_of_walsh_orthonormal (μ : Measure ℤ_[2]) (n : ℕ)
+    (hμ : ∀ S T : Finset ℕ, S ⊆ Finset.range n → T ⊆ Finset.range n →
+      ∫ x, walsh S (padicTape x) * walsh T (padicTape x) ∂μ = if S = T then 1 else 0) :
+    IsProbabilityMeasure μ := by
+  have h := hμ ∅ ∅ (by simp) (by simp)
+  have e : ∀ x : ℤ_[2], walsh ∅ (padicTape x) * walsh ∅ (padicTape x) = 1 := by
+    intro x; simp [walsh]
+  simp only [e, ite_true, integral_const, smul_eq_mul, mul_one] at h
+  have hf : μ Set.univ ≠ ⊤ := by
+    intro ht; simp [Measure.real, ht] at h
+  have h1 : (μ Set.univ).toReal = 1 := by simpa [Measure.real] using h
+  refine ⟨?_⟩
+  rw [← ENNReal.ofReal_toReal hf, h1]; simp
+
+/-- `Statement:` for any measure `μ` on ℤ_[2], if the `T`-coordinate of every `f` in
+`walshCellBasis n` is `∫ f (toZModPow n x) * walsh T (padicTape x) ∂μ`, then the products
+`walsh S ∘ padicTape`, `S ⊆ range n`, are orthonormal under `μ`. -/
+theorem walsh_orthonormal_of_repr_eq_integral (μ : Measure ℤ_[2]) (n : ℕ)
+    (h : ∀ (f : ZMod (2 ^ n) → ℝ) (T : Cells n),
+      (walshCellBasis n).repr f T = ∫ x, f (PadicInt.toZModPow n x) * walsh T.1 (padicTape x) ∂μ) :
+    ∀ S T : Finset ℕ, S ⊆ Finset.range n → T ⊆ Finset.range n →
+      ∫ x, walsh S (padicTape x) * walsh T (padicTape x) ∂μ = if S = T then 1 else 0 := by
+  intro S T hS hT
+  have hS' : S ∈ (Finset.range n).powerset := Finset.mem_powerset.2 hS
+  have hT' : T ∈ (Finset.range n).powerset := Finset.mem_powerset.2 hT
+  have h2 := h (walshCellBasis n ⟨S, hS'⟩) ⟨T, hT'⟩
+  rw [Module.Basis.repr_self] at h2
+  have hc : ∫ x, walsh S (padicTape x) * walsh T (padicTape x) ∂μ =
+      ∫ x, walshCellBasis n ⟨S, hS'⟩ (PadicInt.toZModPow n x) * walsh T (padicTape x) ∂μ :=
+    integral_congr_ae (Filter.Eventually.of_forall fun x => by
+      simp only [walshCellBasis_apply]; rw [walshCell_toZModPow hS])
+  rw [hc, ← h2, Finsupp.single_apply]
+  by_cases hst : S = T
+  · subst hst; simp
+  · simp [hst]
+
+/-- `Statement:` for any measure `μ` on ℤ_[2], the `T`-coordinate of every `f` in `walshCellBasis n`
+is `∫ f (toZModPow n x) * walsh T (padicTape x) ∂μ` iff the products `walsh S ∘ padicTape`,
+`S ⊆ range n`, are orthonormal under `μ`; both directions. -/
+theorem walshCellBasis_repr_eq_integral_iff_orthonormal (μ : Measure ℤ_[2]) (n : ℕ) :
+    (∀ (f : ZMod (2 ^ n) → ℝ) (T : Cells n),
+      (walshCellBasis n).repr f T = ∫ x, f (PadicInt.toZModPow n x) * walsh T.1 (padicTape x) ∂μ) ↔
+    ∀ S T : Finset ℕ, S ⊆ Finset.range n → T ⊆ Finset.range n →
+      ∫ x, walsh S (padicTape x) * walsh T (padicTape x) ∂μ = if S = T then 1 else 0 :=
+  ⟨walsh_orthonormal_of_repr_eq_integral μ n, fun hμ f T =>
+    haveI := isProbabilityMeasure_of_walsh_orthonormal μ n hμ
+    walshCellBasis_repr_eq_integral_of_orthonormal μ n hμ f T⟩
+
+-- Statement: CONTROL `(dirac 0 + dirac 1) / 2` on ℤ_[2]: the products over `Cells 1` are
+-- orthonormal under it, and it is not `haarZp`.
+example : (∀ S T : Finset ℕ, S ⊆ Finset.range 1 → T ⊆ Finset.range 1 →
+      ∫ x, walsh S (padicTape x) * walsh T (padicTape x)
+        ∂((1/2 : NNReal) • (Measure.dirac (0 : ℤ_[2]) + Measure.dirac 1)) = if S = T then 1 else 0) ∧
+    (1/2 : NNReal) • (Measure.dirac (0 : ℤ_[2]) + Measure.dirac 1) ≠ haarZp (p := 2) := by
+  set μ1 : Measure ℤ_[2] := (1/2 : NNReal) • (Measure.dirac 0 + Measure.dirac 1) with hμ1
+  have hI : ∀ g : ℤ_[2] → ℝ, ∫ x, g x ∂μ1 = (g 0 + g 1) / 2 := by
+    intro g
+    rw [hμ1, integral_smul_nnreal_measure, integral_add_measure (integrable_dirac enorm_lt_top)
+      (integrable_dirac enorm_lt_top), integral_dirac, integral_dirac]
+    simp only [NNReal.smul_def, smul_eq_mul]
+    push_cast
+    ring
+  have h1 : padicTape (1 : ℤ_[2]) = padicTape (2 ^ 0) := by simp
+  have b : walsh {0} (padicTape 1) = -1 := by rw [h1]; exact walsh_padicTape_two_pow (by simp)
+  have c : walsh {1} (padicTape 1) = 1 := by rw [h1, padicTape_two_pow]; simp [walsh, bitChar]
+  have e : ∀ w, walsh ∅ w = 1 := fun w => by simp [walsh]
+  refine ⟨fun S T hS hT => ?_, fun heq => ?_⟩
+  · simp only [Finset.range_one, Finset.subset_singleton_iff] at hS hT
+    rw [hI]
+    rcases hS with rfl | rfl <;> rcases hT with rfl | rfl <;> simp [walsh_padicTape_zero, b, e]
+  · have h := padic_walsh_orthonormal {1} ∅
+    rw [← heq, hI] at h
+    simp [walsh_padicTape_zero, c, e] at h
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -772,6 +863,8 @@ open ZeroParadox
 #print axioms integral_walsh_mul
 #print axioms integral_walsh
 #print axioms walsh_orthogonal_iff
+#print axioms walsh_pairwise_orthogonal_iff
+#print axioms integral_walsh_mul_self
 #print axioms integral_walsh_mul_fair
 #print axioms padic_walsh_orthonormal
 #print axioms walsh_xor
@@ -814,4 +907,7 @@ open ZeroParadox
 #print axioms walshCellBasis_repr_eq_integral_of_orthonormal
 #print axioms walshCellBasis_repr_eq_integral
 #print axioms walsh_expansion_unique
+#print axioms isProbabilityMeasure_of_walsh_orthonormal
+#print axioms walsh_orthonormal_of_repr_eq_integral
+#print axioms walshCellBasis_repr_eq_integral_iff_orthonormal
 end PurityCheck
