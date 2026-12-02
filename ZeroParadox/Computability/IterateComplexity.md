@@ -134,12 +134,15 @@ Quot.sound]`; where the choice enters is not traced here.
 
 ## Prior art (2026-12-01)
 
-- Standard name: the iterate bound `condK_iterate_le` is the conditional analogue of "complexity does
-  not increase under a computable map", `K(f(x)) ≤ K(x) + O(1)` (Shen, Uspensky and Vereshchagin,
-  Theorem 3, and Ferbus-Zanda and Grigorieff, arXiv 0801.0289, Proposition 7, both as cited in
-  `ZeroParadox/Valuation/KolmogorovValuation.md`), applied to the map `(n, x) ↦ f^[n] x`; those
-  results give the unconditional form, which is not what is proved here. The
-  computable-inverse case of § III and § IV matches Proposition 7 part 2 (`K(f(x)) = K(x) + O(1)` for
+- Standard name: the iterate bound `condK_iterate_le` is an instance of Shen, Uspensky and
+  Vereshchagin, Theorem 18 (pp. 34-35, read in the PDF): its third inequality,
+  `C(f(x, y) | y) ≤ C(x | y) + O(1)` for computable `f`, taken at `f(n, y) := f^[n] y`, then its
+  first, `C(x | y) ≤ C(x) + O(1)`, give `C(f^[n] y | y) ≤ C(n) + O(1)`, with `n` coded as
+  `Nat.bits n`. The forward bounds of § III and § IV (the first conjunct of `code_bridge_cases`, the
+  forward conjunct of `pole_corner_kolmogorov`) are instances of `K(f(x)) ≤ K(x) + O(1)` for
+  computable `f` (the same book, Theorem 3, p. 5, read in the PDF; Ferbus-Zanda and Grigorieff,
+  arXiv 0801.0289, Proposition 7 part 1, as cited in `ZeroParadox/Valuation/KolmogorovValuation.md`).
+  The computable-inverse case of § III and § IV matches Proposition 7 part 2 (`K(f(x)) = K(x) + O(1)` for
   injective `f`) and P. W. Adriaans, arXiv 1809.09871, Lemma 3 (computable bijection with computable
   inverse, both bounds); statement text through theoremsearch only, PDFs not retrieved.
 - Unbounded fibre size against the complexity drop: A. Alpeev, arXiv 1212.1901, Proposition 5
@@ -185,10 +188,10 @@ Quot.sound]`; where the choice enters is not traced here.
   `computable_iterate`; `condK_map_le`, `K(f x | x) ≤ c` for computable `f`.
   `formal/Complexity/Limits.lean`: `Limits.not_iterate_bound_kolmogorov`, for that library's universal
   interpreter no `c` gives `K(tick^[t] x) ≤ K(x) + Nat.size t + c`, the form with no delimiter.
-  What this file adds beside it: the conditional form `K(f^[n] x | x) ≤ K(n) + c` (the start as the
-  condition, not `K(x)` added), plain complexity over kolmogorov-complexity-lean, a bit-string or coded
-  carrier, and the successor equality `condK_succ_iterate_zero` as the control that the `K(n)` term is
-  attained.
+  What this file adds beside it: a Lean statement of the conditional form `K(f^[n] x | x) ≤ K(n) + c`
+  (the start as the condition, not `K(x)` added), plain complexity over kolmogorov-complexity-lean, a
+  bit-string or coded carrier, and the successor equality `condK_succ_iterate_zero` as the control
+  that the `K(n)` term is attained.
 - cslib-community/cslib-frontier `CslibFrontier/Computability/Kolmogorov/Uncomputability.lean` lists
   `exists_complexity_universal_comp_le` (`K(f x) ≤ K(x) + O(1)` for computable `f`), the one-map form
   of the forward bound; code-search snippets only, as recorded in
