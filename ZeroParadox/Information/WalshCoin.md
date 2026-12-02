@@ -15,25 +15,43 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
 - § B. `walsh_xor`: each `walsh S` is a character of `(ℕ → Bool, xor)`. On ℤ_[2] under `+`, digit 0's
   Walsh product is multiplicative and digit 1's is not (two `example`s).
 - § C. `integral_biasedWalsh_mul`: for `0 < p < 1`, the `p`-biased products `biasedWalsh p S` are
-  orthonormal under `trials p hp`.
+  orthonormal under `trials p hp`. At `p = 1/2`, `biasedWalsh (1/2) S = (-1) ^ |S| * walsh S`, and
+  `biasedBit p (w i)` is `sgnCoord i w` centred by `2p - 1` and divided by `bSig p` (`rfl`); both are
+  `example`s in § F.
 - § D. `walsh_linearIndependent` (no measure in the statement); `integral_walsh_sub_const_sq` (the
   variance); `det_gram4` and `det_gram4_ne_zero_iff` (the Gram matrix of the four products on stages
   `{0, 1}`).
+- § F. `walsh_mul_walsh`: `walsh S * walsh T = walsh (S ∆ T)`, pointwise. `walsh_padicTape_eq_of_appr_eq`:
+  for `S ⊆ range n`, `walsh S ∘ padicTape` is constant on each depth-`n` cell, the cell being agreement
+  of `appr n` (`appr_eq_iff_padicTape_eq`, `padicTape_preimage_cylinder`, `PoleWithinEnsemble.lean`
+  § XI); `toZModPow_eq_iff_appr_eq` restates the cell as equal residues mod `2 ^ n`.
+  `walshCell_linearIndependent`, `walshCell_span`, `walshCellBasis`: the `2 ^ n` products read on
+  `ZMod (2 ^ n)` are a basis of `ZMod (2 ^ n) → ℝ`. `exists_walsh_expansion`: every real function of
+  the residue `toZModPow n x` is a combination of the `walsh S (padicTape x)`, `S ⊆ range n`.
 
 ## Directions
 
 - `walsh_orthogonal_iff` needs `S ≠ T`; at `S = T` the inner product is 1 at every `p`.
-  `integral_walsh_mul_fair` uses only its backward direction; `padic_walsh_orthonormal` is that composed
+  `integral_walsh_mul_fair` uses only the backward direction of `walsh_orthogonal_iff`;
+  `padic_walsh_orthonormal` is that composed
   with `map_padicTape_haarZp` (`ZeroParadox/Information/PoleWithinEnsemble.lean` § XI), one way.
 - `Statement:` `walsh_linearIndependent`: the products are linearly independent as functions on the
   tape (no measure in the statement); it is proved through `integral_walsh_mul_fair`.
   `det_gram4_ne_zero_iff`, for the four products on stages `{0, 1}` only: the Gram matrix under
   `trials p hp` is nonsingular iff `0 < p < 1`. `walsh_orthogonal_iff`: orthogonality of two DISTINCT
-  products needs `p = 1/2` (the diagonal is 1 at every `p`); `integral_biasedWalsh_mul`: the biased
-  products are orthonormal for any `0 < p < 1`.
+  products holds iff `p = 1/2` (the diagonal is 1 at every `p`, `integral_walsh_mul`);
+  `integral_biasedWalsh_mul`: the biased products are orthonormal for any `0 < p < 1`.
+- `Statement:` `integral_biasedWalsh_mul` at `{i}`, `{j}` gives `covariance (sgnCoord i) (sgnCoord j) = 0`
+  for `0 < p < 1` (§ F `example`). One way: the covariance is 0 at every `p ≤ 1`
+  (`sgnCoord_covariance_eq_zero`, `FairCoinLadder.lean` § E), at `p = 0` too, where `bSig 0 = 0` (§ F
+  control), so zero covariance does not give back the biased family.
+- `Statement:` § F. `walshCell_linearIndependent` is proved through `padic_walsh_orthonormal`
+  (orthonormal gives independent, one way); `walshCell_span` is that independence and the count
+  `2 ^ n = finrank`. `exists_walsh_expansion` is stated for the functions of `x` that factor through
+  `toZModPow n`.
 - `Reading:` INVARIANT and CARRIER. The measure-free independence above is read as INVARIANT; the
-  Gram and orthogonality statements, which name a measure, are read as CARRIER (the controls at
-  `p = 0` and `p = 1`).
+  Gram statement (the controls at `p = 0` and `p = 1`) and the orthogonality statements (the controls
+  at `p = 1/4` and `twoAtoms`), which name a measure, are read as CARRIER.
 - `walsh_xor` versus 2-adic addition: the tape's group is `xor`, digitwise with no carry, and ℤ_[2]'s
   is `+`, with carry; `padicTape` carries the measure (`PoleWithinEnsemble.lean` § XI) and does not carry the group law at
   digit 1 (the § B CONTROL).
@@ -45,6 +63,12 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `walsh S` is `(-1) ^ |S|` times that product (the § A `example`), so the sign is load-bearing.
 - `twoAtoms` (half the mass on each constant tape): `walsh {0}` and `walsh {1}` have mean 0 and
   `∫ walsh {0} * walsh {1} = 1`, so zero means do not give orthogonality without independence.
+- § F. `S = {n}` is not below `n`: `0` and `2 ^ n` share their residue mod `2 ^ n` and
+  `walsh {n} ∘ padicTape` separates them, so `S ⊆ range n` is load-bearing in the cell lemma. Three
+  functions never span the 4-dimensional `ZMod (2 ^ 2) → ℝ`. Under `dirac 0` on ℤ_[2],
+  `∫ walsh {0} * walsh {1} = 1`, so the orthonormality behind `walshCell_linearIndependent` is a fact
+  about `haarZp`, not about every probability measure. `bSig 0 = 0` while the covariance of
+  `sgnCoord 0` and `sgnCoord 1` under `trials 0` is 0.
 - First unjustified step: none inside the Lean; the `Reading:` above is interpretation.
 
 ## Prior art
@@ -53,22 +77,27 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `padic_sgnDigit_orthonormal` (the `|S| = 1` case up to sign). `map_padicTape_haarZp`
   (`PoleWithinEnsemble.lean` § XI). `iIndepFun.integral_fun_prod_comp` (Mathlib) carries the product
   integral in `integral_prod_coord`.
-- Literature, statement text (theoremsearch), 2026-12-02. Nourdin, Peccati and Reinert, arXiv:0810.2890, Remark 2.8:
-  for the fair Rademacher sequence, `{1}` with the finite products `X_{i_1} ⋯ X_{i_n}` is an orthonormal
-  basis of `L²(σ{X})`; `{-1, +1}^ℕ` under coordinatewise multiplication is the Cantor group, whose
-  normalized Haar measure is the law of `X`, and its dual is exactly those products.
-  Goda, Suzuki and Yoshiki, arXiv:1312.5850, Proposition 4: `b`-adic Walsh functions on `[0, 1]`
-  multiply under digitwise addition `⊕` if `x ⊕ y` is not a `b`-adic rational (item 1); on
-  `[0, 1]^s` they are orthonormal under Lebesgue measure (item 3) and form a complete orthonormal
-  system in `L₂([0, 1]^s)` (item 5). Both are the fair case; neither
+- Literature, 2026-12-02. Nourdin, Peccati and Reinert, arXiv:0810.2890, Remark 2.8 (statement text,
+  theoremsearch): for the fair Rademacher sequence, `{1}` with the finite products `X_{i_1} ⋯ X_{i_n}`
+  over distinct indices `i_1 < ⋯ < i_n` is an orthonormal basis of `L²(σ{X})`; `{-1, +1}^ℕ` under
+  coordinatewise multiplication is the Cantor group, whose normalized Haar measure is the law of `X`,
+  and its dual is exactly those products.
+  Goda, Suzuki and Yoshiki, arXiv:1312.5850, Proposition 4 (items 1 and 3: PDF read, page image filed
+  2026-12-02; item 5: statement text, theoremsearch): for `x, y ∈ [0, 1]` with `x ⊕ y` not a `b`-adic
+  rational, `wal_k(x) wal_l(x) = wal_{k ⊕ l}(x)`, the index side and the analogue of `walsh_mul_walsh`,
+  and `wal_k(x) wal_k(y) = wal_k(x ⊕ y)`, the argument side and the analogue of `walsh_xor` (item 1);
+  on `[0, 1]^s` the Walsh functions are orthonormal under Lebesgue measure (item 3) and form a complete
+  orthonormal system in `L₂([0, 1]^s)` (item 5). Both are the fair case; neither
   states the `(1 - 2p) ^ |S ∆ T|` inner product. Completeness in `L²` is not stated here.
 - p-biased analysis: `Polarnova/FABL@164f830`, `FABL/Chapter08/BiasedAnalysis.lean`, source read at
   the commit, not elaborated (PARTLY VERIFIED), on the finite cube `Fin n`. Its
-  `productMean_biasedSignPMF_monomial` is `integral_walsh` on a finite cube. `biasedMonomial`,
-  `biasedMonomial_apply` (the product of standardized signs on `S`) and `biased_fourier_expansion`
-  formalize O'Donnell, *Analysis of Boolean Functions*, Definition 8.40 (the `p`-biased product Fourier
-  basis; cited through FABL, the book not read); `biasedSiteFourierFunction_orthonormal` is the
-  one-site orthonormality for `0 < p < 1`.
+  `productMean_biasedSignPMF_monomial` is `integral_walsh` on a finite cube. `biasedMonomial_apply` is
+  the product of standardized signs on `S`. The docstrings of `biasedMonomial`, `biasedFourierCoeff`
+  and `biased_fourier_expansion` cite O'Donnell, *Analysis of Boolean Functions*, Definition 8.40 (the
+  `p`-biased product Fourier basis), and FABL's blueprint, `blueprint-verso/FABLBlueprint/Chapter08/Section04.lean`
+  read at the same commit, lists those three, `biasedMonomial_apply` and
+  `biasedSiteFourierFunction_orthonormal` under Definition 8.40 (cited through FABL, the book not
+  read); `biasedSiteFourierFunction_orthonormal` is the one-site orthonormality for `0 < p < 1`.
 - Lean, source read at the commit, not elaborated (PARTLY VERIFIED). `TauCetiProject/TauCeti@f84473e`,
   `TauCeti/Analysis/Fourier/BooleanCube/Walsh.lean`, for any index type `ι`: `TauCeti.walsh` on
   `ι → ZMod 2`, `walsh_add` (the character law), `walsh_mul_walsh` (`walsh S * walsh T = walsh (S ∆ T)`),
@@ -86,19 +115,23 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `OrthogonalMaximal.lean` has `freshCharacter_mul` (`freshCharacter S * freshCharacter T =
   freshCharacter (S ∆ T)`), `integral_freshCharacter_of_nonempty` (mean 0 for nonempty `S`) and
   `integral_f_mul_f` (orthonormality of the products over the prime-factor sets of squarefree
-  integers): up to sign convention, the fair case `p = 1/2` of `integral_walsh` and, for those index
-  sets, of `integral_walsh_mul_fair`, on the same tape. Adjacent: `michael-haufschild-gib/hgt@54e02c6`,
+  integers). Up to sign convention and on the same tape: `freshCharacter_mul` is `walsh_mul_walsh`, for every
+  finite `S` and `T`; `integral_freshCharacter_of_nonempty` is the fair case `p = 1/2` of
+  `integral_walsh` for every nonempty finite `S`; only `integral_f_mul_f`, the fair case of
+  `integral_walsh_mul_fair`, is restricted to those index sets. Adjacent: `michael-haufschild-gib/hgt@54e02c6`,
   `formal/GaloisForLFunctions/HTGeometry/BooleanPrimeDiagonalWeakConvergence.lean`:
   `infiniteBooleanReplicaWalsh` (finite-support Walsh characters on `I → ZMod 2 × ZMod 2`, any `I`),
   `infiniteBooleanReplicaWalsh_add`, and `integral_infiniteBooleanReplicaWalsh_infinitePi` (over
   `Measure.infinitePi μ` on `Nat.Primes → ZMod 2 × ZMod 2`, for any one-site probability laws `μ`,
   the integral of a Walsh character is the product of the one-site integrals).
-- Mathlib, pinned, elaborated by `#check` 2026-12-02: `AddChar.linearIndependent`
-  (`Mathlib/Analysis/Fourier/FiniteAbelian/Orthogonality.lean`) and `AddChar.complexBasis`
-  (`PontryaginDuality.lean`), both for a `Finite` group. The finiteness-free standard route is
-  Dedekind–Artin independence of characters, `linearIndependent_monoidHom`
-  (`Mathlib/LinearAlgebra/LinearIndependent/Basic.lean`). `walsh_linearIndependent` is proved through
-  orthonormality under `fairTape`.
+- Mathlib, pinned, checked at the pin in their files 2026-12-02 (outside WalshCoin's import closure):
+  `AddChar.linearIndependent` (`Mathlib/Analysis/Fourier/FiniteAbelian/Orthogonality.lean`) and
+  `AddChar.complexBasis` (`PontryaginDuality.lean`), both for a `Finite` group. The finiteness-free
+  route is `linearIndependent_monoidHom` (`Mathlib/LinearAlgebra/LinearIndependent/Basic.lean`, whose
+  docstring says "Dedekind's linear independence of characters"); it applies after repackaging the
+  tape as the group `ℕ → ZMod 2`, the `walsh S` as monoid homomorphisms on
+  `Multiplicative (ℕ → ZMod 2)`. `walsh_linearIndependent` is proved through orthonormality under
+  `fairTape`.
 - GitHub code search, 2026-12-02: Lean "walsh biased bernoulli" (43, `incomplete_results: false`),
   snippets read only: `Jiyuan-Tan/CausalSmith` `BernoulliMoments.lean` (centred monomials
   `∏ (1{z j} − p j)`, the biased-cube basis), `paulklemstine/Lean` `BernoulliInfluenceSqrt.lean`,
@@ -107,17 +140,53 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   characters on `n`-bit indices; "walsh orthonormal" (0, false). Coq `extension:v` "walsh" (277, false;
   first page: Walsh–Hadamard matrices over ℚ in `Horsocrates/theory-of-systems-coq`, and non-Coq `.v`
   files) and "walsh bernoulli" (0, false). Agda `extension:agda` "walsh" (57, false; first page
-  unrelated). Lean `extension:lean` "walsh infinitePi" (8, false: the plby and hgt files above),
-  "walsh bernoulli infinitePi" (2, false; neither a Walsh-product integral) and "walsh haar padic"
-  (13, false; first page: import lines only). Not located as of 2026-12-02, searched as follows: a
+  unrelated). Lean `extension:lean` "walsh infinitePi" (8, false: plby `BonamiModel.lean` and
+  `CaichHypercontractive.lean`, not read; hgt `BooleanPrimeDiagonalWeakConvergence.lean`;
+  `TauCetiRoadmap` `Suggested.lean`; `chenle02/walsh-integral-lean` `WhiteNoise.lean` three times, a
+  Walsh stochastic integral, unrelated; `njimaMath` `InequalitiesProofs.lean`, finite Walsh
+  characters), "walsh bernoulli infinitePi" (2, false; neither a Walsh-product integral) and "walsh
+  haar padic" (13, false; first page: import lines, module headers and one finite-level Haar docstring
+  in `moreisee/collatz-conjecture-lean`, none a Walsh-product statement). Not located as of
+  2026-12-02, searched as follows: a
   formal statement of the inner product `(1 - 2p) ^ |S ∆ T|` of Walsh products under an infinite
   `p`-biased product measure, of a `p`-biased orthonormal family on the infinite tape, or of
   Walsh-product orthonormality on ℤ_[2] under Haar measure; searched by the code searches above and
   the Lean files read at the commits above. Each null is evidence about those queries.
+- § F, the depth-`n` basis. Literature, statement text (theoremsearch), 2026-12-02: the Walsh–Paley
+  system, the products of Rademacher functions over the binary digits of the index (Osipov,
+  arXiv:1412.2266, Definition 1); the Walsh basis is an orthonormal basis of `L²[0, 1]` (Dutkay,
+  Picioroaga and Song, arXiv:1212.4134, Proposition 3.10); adjacent, the functions constant on dyadic
+  intervals of a fixed length, with a periodicity, are the span of rescaled Walsh functions (Demeter,
+  arXiv:2002.09529, Corollary 4.5).
+- Lean on a finite cube, source read at the commit, not elaborated (PARTLY VERIFIED).
+  `leanprover-community/physlib@fe7a41c`, `PhyslibAlpha/Mathematics/SpecialFunctions/Walsh.lean`:
+  `walshBasis n`, an `OrthonormalBasis` of `EuclideanSpace ℂ (Fin n → Fin 2)` from the rescaled Walsh
+  vectors. `SamuelSchlesinger/complexitylib-v1@1d31cd7`,
+  `Complexitylib/BooleanAnalysis/PolynomialThreshold/Internal/Walsh.lean`: `walshChar_mul` (the
+  `S ∆ T` law), `walshBasis n : Basis (Finset (Fin n)) ℂ (Cube n → ℂ)` and `fourierSpace_eq_top`.
+  `cmbant/reasoner@d70c685`, `FormalResearch/Blaschke/WalshBasis.lean`:
+  `walshBasis n : Module.Basis (Finset (Fin n)) ℚ (Finset (Fin n) → ℚ)` from
+  `walshVector_linearIndependent` (`walshVector` is defined in `WalshWronskianLinearMap.lean`, not
+  read). Each builds its basis as `walshCellBasis` does: independence from orthogonality, then the count
+  against the dimension.
+- Closest located, source read at the commit, not elaborated (PARTLY VERIFIED):
+  `moreisee/collatz-conjecture-lean@2f505ef`, `Collatz/CollatzKoopmanAndWalshSpectrum.lean`,
+  `walshCollatz_expansion`: every function on `Fin (2 ^ m)` is the combination of the
+  `walshCollatz S`, `S ⊆ range m`, with its coefficients `walshCoeff m f S`; the characters read the
+  Collatz parity bits of `x`, not its binary digits, and `walshCollatz_orthonormal` is their
+  orthonormality under `inner2Avg m`. Not located as of 2026-12-02, searched as follows: a formal
+  statement of the depth-`n` Walsh basis on ℤ_[2] through the digit map, or on the infinite tape;
+  searched by GitHub code search Lean "Walsh OrthonormalBasis" (10, `incomplete_results: false`),
+  "walsh PadicInt" (2, false: two `moreisee` files, snippets), `repo:moreisee/collatz-conjecture-lean`
+  "walsh basis" (4, false), theoremsearch (one informal phrasing; one `formal`: Mathlib's
+  `Pi.orthonormalBasis.toBasis`, `coe_fourierBasis`, `Fin.ofBits`, no Walsh statement), and the Lean
+  files read at the commits above. Each null is evidence about those queries.
 
 ## Fences
 
-- The tape is `ℕ → Bool` with `S` finite; nothing here states completeness in `L²` or an expansion.
+- The tape is `ℕ → Bool` with `S` finite. The finite-depth expansion on ℤ_[2] is stated
+  (`exists_walsh_expansion`, § F); completeness in `L²` (density of the products as `n → ∞`) and an
+  expansion on the tape side are not stated here.
 - The 2-adic statements are about `padicTape` and `haarZp`; continuity and the digits above 1 under `+`
   are not stated here. Additive characters of ℤ_p: `ZeroParadox/Valuation/PadicCharacter.lean`.
 - Footprints: every declaration is `[propext, Classical.choice, Quot.sound]` except `sets4`,

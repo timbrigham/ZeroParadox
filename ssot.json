@@ -463171,6 +463171,39 @@
           "signature": "¬ Monotone (xorOffset t) for t ≠ ⊥ of ℕ → Bool"
         },
         {
+          "decl": "anonymous example at L169 (digit 0's Walsh product is an additive character of Z_[2]); the comment above it",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ccc09ed7f2fdb1204c9e76fe369a11215ec815489b7e711f649d8e03e6e22eed",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-02, as handed to the recording agent; recorded as given. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "23e8efe399e74755597af26dc24ff16caad943864dd291efaf79d891a1888e34",
+              "reason": "ordinary, carried as outstanding to Tim: queued as KV-31 in .claude-local/queue/tim-lean-wording-proposals-2026-11-30.md (the WalshCoin.lean L167-168 comment names the characterization example at FairCoinLadder L469 as the digit-0 law, which is the example at L478-479, and places it 'at the end of section E'; the .lean wording is Tim's).",
+              "utc": "2026-12-02T13:21:29+00:00"
+            }
+          ],
+          "git_blob_id": "75bf727a97ebc580e589ee7a39baa2cd8e8d0acd",
+          "id": "rc-eef096bd-arci1-2026-12-02#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "SHADOW DIFF 1 (ORDINARY, 'wording'): the comment names 'the example on padicTape x 0 at the end of section E' of FairCoinLadder.lean as the digit-0 law; that example (FairCoinLadder L469) is the characterization lemma padicTape x 0 = decide (toZModPow 1 x /= 0), a step toward the law; the law itself is the -sgnCoord 0 (padicTape (x + y)) example at FairCoinLadder L478-479, and neither sits at the end of section E (verified by the recorder at the working tree: section E opens L320, the two examples are at L469 and L478-479, followed by the digit-1 example). The primary read the same file and did not flag it. The example's own statement (L169-170) is backed.",
+          "line": 167,
+          "line_sha256": "ccc09ed7f2fdb1204c9e76fe369a11215ec815489b7e711f649d8e03e6e22eed",
+          "path": "ZeroParadox/Information/WalshCoin.lean",
+          "prose": "-- Statement: digit 0's Walsh product is multiplicative under addition on ℤ_[2]; the digit-0 law is\n-- the `example` on `padicTape x 0` at the end of § E of `ZeroParadox/Information/FairCoinLadder.lean`.",
+          "registry_id": null,
+          "registry_id_reason": "an anonymous example has no registry declaration; keyed by (path, blob, line). The disposition below was handed to the recorder by the caller.",
+          "run_id": "rc-eef096bd-arci1-2026-12-02",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\arc_i\\reconstruct"
+        },
+        {
           "decl": "ZeroParadox.forall_xorOffset_measurePreserving_iff",
           "diff_kind": "not_stated",
           "dispositions": [
@@ -481059,6 +481092,34 @@
           "run_id": "rc-c5508f64-arch2-2026-12-01",
           "skipped": [],
           "started_utc": "2026-12-02T04:46:31+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "a1197ee4c47ac85e5e851a742878da82984967c0",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "75bf727a97ebc580e589ee7a39baa2cd8e8d0acd",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            },
+            {
+              "git_blob_id": "1c879f74380b2c97c2f4f2617cae43d09391f123",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T13:14:14+00:00",
+          "line_sha256": "7e2ee2df0bc9625aac59a15daa28c9dd017a9d342e83788619e17632925fdaef",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "e236e3d5e49642ac63edf975ffd2c335fa215d56",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/e236e3d5e49642ac63edf975ffd2c335fa215d56.md"
+          },
+          "run_id": "rc-eef096bd-arci1-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-02T13:08:15+00:00"
         }
       ],
       "schema_version": "1"
@@ -481739,7 +481800,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5786,
+        "declarations": 5800,
         "files": 278
       },
       "entries": [
@@ -496921,6 +496982,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "110914bf-c719-41a2-9c30-4050e2e62095",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.appr_eq_of_toZModPow_eq",
+            "short": "appr_eq_of_toZModPow_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.appr_eq_of_toZModPow_eq",
+            "short": "appr_eq_of_toZModPow_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "110c2864-104d-4981-b347-03b1a35a3e28",
           "new": {
             "file": "ZeroParadox/Order/PerspectiveReplication.lean",
@@ -498172,6 +498271,44 @@
             ]
           },
           "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "12cd8da1-5258-457c-87f4-0f299a50b2b2",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell_linearIndependent",
+            "short": "walshCell_linearIndependent"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell_linearIndependent",
+            "short": "walshCell_linearIndependent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -509740,6 +509877,44 @@
             ]
           },
           "reason": "Dial § XV + Givens (Tim 2026-11-28, key/keyway/tolerance): bands of Int.log 2 (fibres of Mathlib's Galois coinsertion Int.zpowLogGi); 2-adic norms on the left ends (rounding = valuation); § XIII gaps = bands minus left end; no first step off bottom of WithBot Int.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "21648146-cda9-4a73-8d14-4cf09a4173c0",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.toZModPow_eq_iff_appr_eq",
+            "short": "toZModPow_eq_iff_appr_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.toZModPow_eq_iff_appr_eq",
+            "short": "toZModPow_eq_iff_appr_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -579392,6 +579567,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "769e241f-6f50-464c-b989-2069d7e77342",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bitChar_mul_self",
+            "short": "bitChar_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bitChar_mul_self",
+            "short": "bitChar_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "76a2345b-6c4a-4fd3-873f-d67353650fbc",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -585974,6 +586186,43 @@
             "role": []
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7ede293d-537a-49d2-9d1b-8e60cdf8ed91",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.card_cells",
+            "short": "card_cells"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.card_cells",
+            "short": "card_cells",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -608073,6 +608322,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "99b732ce-d640-4386-8c89-d3e3762f08ae",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_mul_walsh",
+            "short": "walsh_mul_walsh"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_mul_walsh",
+            "short": "walsh_mul_walsh",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "99bdd000-cebe-4a90-9729-34cdacbaaf07",
           "new": {
@@ -616594,6 +616880,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a3f5fbca-5a83-4e25-a960-4d719f2d4f70",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Cells",
+            "short": "Cells"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Cells",
+            "short": "Cells",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a401d902-ed1e-49d9-b33f-6638c177e1ed",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -618852,6 +619175,44 @@
             ]
           },
           "reason": "KleeneChoiceFree: code-form Kleene second recursion theorem with choice-free proofs, clean re-proofs of Mathlib pairing/sqrt/eval lemmas, statement controls",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a73d38d2-0dd5-4f18-891b-34ce7621bcf0",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_walsh_expansion",
+            "short": "exists_walsh_expansion"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_walsh_expansion",
+            "short": "exists_walsh_expansion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -626952,6 +627313,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "aff70444-327b-4d63-b8c7-acdc9800632a",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell",
+            "short": "walshCell"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell",
+            "short": "walshCell",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -640118,6 +640517,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bf84fe02-8441-4a24-a4a3-437425711627",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell_toZModPow",
+            "short": "walshCell_toZModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell_toZModPow",
+            "short": "walshCell_toZModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bf8bac47-66d0-496c-8718-8da35f45bc4d",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -647604,6 +648041,44 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c8dbf948-18f2-43f1-8e22-3439b76916f4",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_padicTape_eq_of_appr_eq",
+            "short": "walsh_padicTape_eq_of_appr_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_padicTape_eq_of_appr_eq",
+            "short": "walsh_padicTape_eq_of_appr_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -658568,6 +659043,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d4d12289-d3b7-4204-bb63-96b57c3448d2",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis",
+            "short": "walshCellBasis"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis",
+            "short": "walshCellBasis",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d4d89fff-5d60-4acb-85d4-0705aa8edbd8",
           "new": {
             "file": "ZeroParadox/Information/FairCoinLadder.lean",
@@ -665002,6 +665515,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dbe87f15-30af-4206-a883-64ac181e19ce",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.finrank_cellFun",
+            "short": "finrank_cellFun"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.finrank_cellFun",
+            "short": "finrank_cellFun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dc18e0c7-b953-46ce-86f6-ebadd6a9cba7",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -667180,6 +667731,44 @@
             ]
           },
           "reason": "Orbit family as die motions, with controls and obstructions (ZeroParadox/Multihomed/OrbitDie.lean; Tim: \"Land them\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "de70ec9d-6068-4745-814f-2909586c451a",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell_span",
+            "short": "walshCell_span"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell_span",
+            "short": "walshCell_span",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
           "verify": {
             "axioms": null,
             "sorry_free": null

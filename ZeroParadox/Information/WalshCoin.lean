@@ -16,7 +16,7 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ## Formal Overview (AI-assisted)
 § A Walsh products and their inner products under `trials p hp`; § B the XOR character law and the
 2-adic contrast; § C the `p`-biased orthonormal family; § D linear independence and the Gram
-determinant; § E controls. Long form, prior art and fences: `WalshCoin.md`.
+determinant; § E controls; § F the depth-`n` Walsh basis on ℤ_[2]. Long form, prior art and fences: `WalshCoin.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -374,6 +374,204 @@ example : ∫ w, walsh {0} w * walsh {1} w ∂twoAtoms = 1 := by
     ((measurable_walsh _).mul (measurable_walsh _))]
   simp [walsh, bitChar]
 
+/-! ### § F. The depth-`n` Walsh basis on ℤ_[2]
+`Reading:` the depth-`n` cell is agreement of `appr n`, the corpus's cell form
+(`appr_eq_iff_padicTape_eq`, `padicTape_preimage_cylinder`, `ZeroParadox/Information/PoleWithinEnsemble.lean`
+§ XI). -/
+
+/-- `Statement:` `bitChar b * bitChar b = 1`. -/
+theorem bitChar_mul_self (b : Bool) : bitChar b * bitChar b = 1 := by
+  cases b <;> simp [bitChar]
+
+/-- `Statement:` `walsh S w * walsh T w = walsh (S ∆ T) w`. -/
+theorem walsh_mul_walsh (S T : Finset ℕ) (w : ℕ → Bool) :
+    walsh S w * walsh T w = walsh (symmDiff S T) w := by
+  rw [walsh, walsh, prod_mul_prod_split, walsh,
+    show (∏ i ∈ symmDiff S T, bitChar (w i)) =
+      ∏ i ∈ S ∪ T, (if i ∈ symmDiff S T then bitChar (w i) else 1) by
+        rw [Finset.prod_ite_mem, Finset.inter_eq_right.2 symmDiff_le_sup]]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  by_cases hS : i ∈ S <;> by_cases hT : i ∈ T <;>
+    simp [hS, hT, Finset.mem_symmDiff, bitChar_mul_self]
+
+/-- `Statement:` for `k ≤ n`, equal residues mod `2 ^ n` give `x.appr k = y.appr k`. -/
+theorem appr_eq_of_toZModPow_eq {n k : ℕ} (hk : k ≤ n) {x y : ℤ_[2]}
+    (h : PadicInt.toZModPow n x = PadicInt.toZModPow n y) : x.appr k = y.appr k := by
+  have hx : PadicInt.toZModPow k x = PadicInt.toZModPow k y := by
+    rw [← PadicInt.cast_toZModPow k n hk, h, PadicInt.cast_toZModPow k n hk]
+  have e : ∀ z : ℤ_[2], (PadicInt.toZModPow k z).val = z.appr k := fun z => by
+    show (((z.appr k : ℕ) : ZMod (2 ^ k))).val = _
+    exact ZMod.val_natCast_of_lt (PadicInt.appr_lt z k)
+  rw [← e x, ← e y, hx]
+
+/-- `Statement:` `toZModPow n x = toZModPow n y` iff `x.appr n = y.appr n`. -/
+theorem toZModPow_eq_iff_appr_eq (n : ℕ) (x y : ℤ_[2]) :
+    PadicInt.toZModPow n x = PadicInt.toZModPow n y ↔ x.appr n = y.appr n :=
+  ⟨appr_eq_of_toZModPow_eq le_rfl, fun h => by
+    show ((x.appr n : ℕ) : ZMod (2 ^ n)) = ((y.appr n : ℕ) : ZMod (2 ^ n)); rw [h]⟩
+
+/-- `Statement:` for `S ⊆ range n`, `x.appr n = y.appr n` gives
+`walsh S (padicTape x) = walsh S (padicTape y)`. -/
+theorem walsh_padicTape_eq_of_appr_eq {n : ℕ} {S : Finset ℕ} (hS : S ⊆ Finset.range n)
+    {x y : ℤ_[2]} (h : x.appr n = y.appr n) :
+    walsh S (padicTape x) = walsh S (padicTape y) := by
+  unfold walsh
+  refine Finset.prod_congr rfl fun i hi => ?_
+  rw [(appr_eq_iff_padicTape_eq x y n).1 h i (Finset.mem_range.1 (hS hi))]
+
+/-- the Walsh product `walsh S ∘ padicTape` read on the residues `ZMod (2 ^ n)`. -/
+noncomputable def walshCell (n : ℕ) (S : Finset ℕ) (r : ZMod (2 ^ n)) : ℝ :=
+  walsh S (padicTape ((r.val : ℕ) : ℤ_[2]))
+
+/-- `Statement:` for `S ⊆ range n`, `walshCell n S (toZModPow n x) = walsh S (padicTape x)`. -/
+theorem walshCell_toZModPow {n : ℕ} {S : Finset ℕ} (hS : S ⊆ Finset.range n) (x : ℤ_[2]) :
+    walshCell n S (PadicInt.toZModPow n x) = walsh S (padicTape x) := by
+  unfold walshCell
+  apply walsh_padicTape_eq_of_appr_eq hS
+  rw [← toZModPow_eq_iff_appr_eq, map_natCast, ZMod.natCast_zmod_val]
+
+/-- the subsets of the stages below `n`. -/
+abbrev Cells (n : ℕ) := {S : Finset ℕ // S ∈ (Finset.range n).powerset}
+
+/-- `Statement:` there are `2 ^ n` of them. -/
+theorem card_cells (n : ℕ) : Fintype.card (Cells n) = 2 ^ n := by
+  simp [Cells, Fintype.card_coe, Finset.card_powerset, Finset.card_range]
+
+/-- `Statement:` the real functions on `ZMod (2 ^ n)` have dimension `2 ^ n`. -/
+theorem finrank_cellFun (n : ℕ) : Module.finrank ℝ (ZMod (2 ^ n) → ℝ) = 2 ^ n := by
+  rw [Module.finrank_fintype_fun_eq_card, ZMod.card]
+
+/-- `Statement:` the `2 ^ n` functions `walshCell n S`, `S ⊆ range n`, are linearly independent. -/
+theorem walshCell_linearIndependent (n : ℕ) :
+    LinearIndependent ℝ (fun S : Cells n => walshCell n S.1) := by
+  rw [Fintype.linearIndependent_iff]
+  intro g hg T
+  have hpt : ∀ x : ℤ_[2], ∑ S : Cells n, g S * walsh S.1 (padicTape x) = 0 := fun x => by
+    have := congrFun hg (PadicInt.toZModPow n x)
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
+    rw [← this]
+    refine Finset.sum_congr rfl fun S _ => ?_
+    rw [walshCell_toZModPow (Finset.mem_powerset.1 S.2)]
+  have hint : ∀ S : Cells n,
+      Integrable (fun x => walsh S.1 (padicTape x) * walsh T.1 (padicTape x)) (haarZp (p := 2)) :=
+    fun S => Integrable.of_bound
+      (((measurable_walsh S.1).comp continuous_padicTape.measurable).mul
+        ((measurable_walsh T.1).comp continuous_padicTape.measurable)).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall fun x => by
+        rw [Real.norm_eq_abs, abs_mul, abs_walsh, abs_walsh]; norm_num)
+  have h0 : ∫ x, (∑ S : Cells n, g S * walsh S.1 (padicTape x)) * walsh T.1 (padicTape x)
+      ∂(haarZp (p := 2)) = 0 :=
+    integral_eq_zero_of_ae (Filter.Eventually.of_forall fun x => by
+      simp only [Pi.zero_apply]; rw [hpt x, zero_mul])
+  simp_rw [Finset.sum_mul, mul_assoc] at h0
+  rw [integral_finsetSum _ (fun S _ => (hint S).const_mul (g S))] at h0
+  simp_rw [integral_const_mul, padic_walsh_orthonormal] at h0
+  simpa [Subtype.val_inj] using h0
+
+/-- `Statement:` they span every real function on `ZMod (2 ^ n)`. -/
+theorem walshCell_span (n : ℕ) :
+    Submodule.span ℝ (Set.range (fun S : Cells n => walshCell n S.1)) = ⊤ :=
+  (walshCell_linearIndependent n).span_eq_top_of_card_eq_finrank'
+    (by rw [card_cells, finrank_cellFun])
+
+/-- the basis of `ZMod (2 ^ n) → ℝ` indexed by `Cells n`, built from `walshCell_linearIndependent`. -/
+noncomputable def walshCellBasis (n : ℕ) : Module.Basis (Cells n) ℝ (ZMod (2 ^ n) → ℝ) :=
+  basisOfLinearIndependentOfCardEqFinrank' _ (walshCell_linearIndependent n)
+    (by rw [card_cells, finrank_cellFun])
+
+/-- `Statement:` for every `f : ZMod (2 ^ n) → ℝ` there are coefficients `c` with
+`f (toZModPow n x) = ∑ S, c S * walsh S (padicTape x)` for every `x : ℤ_[2]`. -/
+theorem exists_walsh_expansion (n : ℕ) (f : ZMod (2 ^ n) → ℝ) :
+    ∃ c : Cells n → ℝ, ∀ x : ℤ_[2],
+      f (PadicInt.toZModPow n x) = ∑ S : Cells n, c S * walsh S.1 (padicTape x) := by
+  have hf : f ∈ Submodule.span ℝ (Set.range (fun S : Cells n => walshCell n S.1)) := by
+    rw [walshCell_span]; trivial
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).1 hf
+  refine ⟨c, fun x => ?_⟩
+  rw [← hc]
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  rw [walshCell_toZModPow (Finset.mem_powerset.1 S.2)]
+
+-- Statement: at `p = 1/2`, `biasedWalsh (1/2) S w = (-1) ^ |S| * walsh S w`.
+example (S : Finset ℕ) (w : ℕ → Bool) :
+    biasedWalsh (1/2) S w = (-1) ^ S.card * walsh S w := by
+  have hσ : bSig 2⁻¹ = 1 := by unfold bSig; push_cast; norm_num
+  rw [biasedWalsh, walsh, ← Finset.prod_neg]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rcases Bool.eq_false_or_eq_true (w i) with h | h <;>
+    simp [biasedBit, hσ, bitChar, h]
+
+-- Statement: `biasedBit p (w i)` is `sgnCoord i w` centred by its mean `2p - 1` and divided by `bSig p`.
+example (p : NNReal) (i : ℕ) (w : ℕ → Bool) :
+    biasedBit p (w i) = (sgnCoord i w - (2 * (p : ℝ) - 1)) / bSig p := rfl
+
+-- Statement: for `0 < p < 1` and `i ≠ j`, `integral_biasedWalsh_mul` at `{i}`, `{j}` gives
+-- `covariance (sgnCoord i) (sgnCoord j) (trials p hp) = 0`; one way.
+example (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (hp1 : p < 1) {i j : ℕ} (hij : i ≠ j) :
+    covariance (sgnCoord i) (sgnCoord j) (trials p hp) = 0 := by
+  have a : (0 : ℝ) < p := by exact_mod_cast hp0
+  have b : (p : ℝ) < 1 := by exact_mod_cast hp1
+  have hσ : bSig p ^ 2 = 4 * p * (1 - p) := by
+    rw [bSig, Real.sq_sqrt (by nlinarith)]; ring
+  have hne : bSig p ≠ 0 := by
+    intro h; rw [h] at hσ; nlinarith
+  have key := integral_biasedWalsh_mul p hp hp0 hp1 {i} {j}
+  have hne' : ({i} : Finset ℕ) ≠ {j} := by simpa using hij
+  simp only [hne', ↓reduceIte] at key
+  simp only [biasedWalsh, Finset.prod_singleton] at key
+  unfold covariance
+  rw [integral_sgnCoord, integral_sgnCoord]
+  have e : ∀ w : ℕ → Bool,
+      (sgnCoord i w - (2 * (p : ℝ) - 1)) * (sgnCoord j w - (2 * (p : ℝ) - 1)) =
+      bSig p ^ 2 * (biasedBit p (w i) * biasedBit p (w j)) := fun w => by
+    simp only [biasedBit, sgnCoord]; field_simp
+  simp_rw [e]
+  rw [integral_const_mul, key, mul_zero]
+
+-- Statement: CONTROL `p = 0`: `bSig 0 = 0`, and the covariance is still 0 (`sgnCoord_covariance_eq_zero`).
+example : bSig 0 = 0 := by simp [bSig]
+example : covariance (sgnCoord 0) (sgnCoord 1) (trials 0 zero_le_one) = 0 :=
+  sgnCoord_covariance_eq_zero 0 zero_le_one (by norm_num)
+
+-- Statement: CONTROL `S = {n}` is not below `n`: `0` and `2 ^ n` share their residue mod `2 ^ n`,
+-- and `walsh {n} ∘ padicTape` separates them.
+example (n : ℕ) : PadicInt.toZModPow n (0 : ℤ_[2]) = PadicInt.toZModPow n ((2 : ℤ_[2]) ^ n) ∧
+    walsh {n} (padicTape 0) ≠ walsh {n} (padicTape ((2 : ℤ_[2]) ^ n)) := by
+  have h0 : ∀ k, (0 : ℤ_[2]).appr k = 0 := fun k =>
+    appr_two_eq_of _ _ _ (by positivity) (by simp)
+  refine ⟨?_, ?_⟩
+  · rw [map_zero, map_pow, map_ofNat]
+    have : ((2 ^ n : ℕ) : ZMod (2 ^ n)) = 0 := ZMod.natCast_self _
+    exact_mod_cast this.symm
+  · have h1 : ((2 : ℤ_[2]) ^ n).appr n = 0 :=
+      appr_two_eq_of _ _ _ (by positivity) (by simp)
+    have h2 : ((2 : ℤ_[2]) ^ n).appr (n + 1) = 2 ^ n :=
+      appr_two_eq_of _ _ _ (Nat.pow_lt_pow_right (by norm_num) (by omega)) (by push_cast; simp)
+    simp only [walsh, bitChar, padicTape, h0, ne_eq, not_true_eq_false, decide_false,
+      Bool.false_eq_true, ↓reduceIte, Finset.prod_const_one, decide_not, Bool.not_eq_eq_eq_not,
+      Bool.not_true, decide_eq_false_iff_not, ite_not, Finset.prod_singleton, h1, h2,
+      left_eq_ite_iff, not_imp]
+    norm_num
+    exact (pow_pos (by norm_num : (0 : ℕ) < 2) n).ne
+
+-- Statement: CONTROL, three functions never span the `4`-dimensional space at `n = 2`.
+example (b : Fin 3 → (ZMod (2 ^ 2) → ℝ)) : Submodule.span ℝ (Set.range b) ≠ ⊤ := by
+  intro h
+  have h1 := finrank_range_le_card (R := ℝ) b
+  rw [Set.finrank, h, finrank_top, finrank_cellFun] at h1
+  simp at h1
+
+-- Statement: CONTROL `dirac 0` on ℤ_[2]: `∫ walsh {0} * walsh {1}` is `1`, not `0`.
+example : ∫ x, walsh {0} (padicTape x) * walsh {1} (padicTape x)
+    ∂(Measure.dirac (0 : ℤ_[2])) = 1 := by
+  have h0 : ∀ k, (0 : ℤ_[2]).appr k = 0 := fun k =>
+    appr_two_eq_of _ _ _ (by positivity) (by simp)
+  rw [integral_dirac' (fun x : ℤ_[2] => walsh {0} (padicTape x) * walsh {1} (padicTape x)) _
+    (((measurable_walsh _).comp continuous_padicTape.measurable).mul
+    ((measurable_walsh _).comp continuous_padicTape.measurable)).stronglyMeasurable]
+  simp [walsh, padicTape, h0, bitChar]
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -408,4 +606,18 @@ open ZeroParadox
 #print axioms det_gram4_ne_zero_iff
 #print axioms twoAtoms
 #print axioms integral_twoAtoms
+#print axioms bitChar_mul_self
+#print axioms walsh_mul_walsh
+#print axioms appr_eq_of_toZModPow_eq
+#print axioms toZModPow_eq_iff_appr_eq
+#print axioms walsh_padicTape_eq_of_appr_eq
+#print axioms walshCell
+#print axioms walshCell_toZModPow
+#print axioms Cells
+#print axioms card_cells
+#print axioms finrank_cellFun
+#print axioms walshCell_linearIndependent
+#print axioms walshCell_span
+#print axioms walshCellBasis
+#print axioms exists_walsh_expansion
 end PurityCheck
