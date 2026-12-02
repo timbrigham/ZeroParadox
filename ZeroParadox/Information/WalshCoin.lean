@@ -1,0 +1,411 @@
+-- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): Walsh products `∏ i ∈ S, (-1) ^ (w i)` on the tape `ℕ → Bool` under the coin `trials p hp`: inner products `(1 - 2p) ^ |S ∆ T|`, orthonormal iff `p = 1/2`, a `p`-biased orthonormal family at every `0 < p < 1`, linearly independent with no measure. Curated results indexed in ZeroParadox/MANIFEST.md.
+import ZeroParadox.Information.FairCoinLadder
+
+/-!
+# Walsh products of the coin's digits
+
+## Engineer's Take
+
+This file is one of a series of iterative attempts on this branch to build a map of how the various
+bottoms interconnect, and by extension how bottom moves from being the floor, a thing (a noun), to a
+verb (an action). The Lean here is our attempt, one way or the other, to get a clean verification. I
+defer to my AI assistant regarding the specifics of how the internals work.
+
+---
+
+## Formal Overview (AI-assisted)
+§ A Walsh products and their inner products under `trials p hp`; § B the XOR character law and the
+2-adic contrast; § C the `p`-biased orthonormal family; § D linear independence and the Gram
+determinant; § E controls. Long form, prior art and fences: `WalshCoin.md`.
+-/
+
+set_option maxHeartbeats 400000
+
+namespace ZeroParadox
+
+open MeasureTheory ProbabilityTheory
+
+/-! ### § A. Walsh products and their inner products under `trials p hp` -/
+
+/-- the character readout of one bit, `(-1) ^ b`: `-1` on `true`, `1` on `false`. -/
+def bitChar (b : Bool) : ℝ := if b then -1 else 1
+
+/-- the Walsh product (Walsh character) of a finite set `S` of stages: `∏ i ∈ S, (-1) ^ (w i)`. -/
+def walsh (S : Finset ℕ) (w : ℕ → Bool) : ℝ := ∏ i ∈ S, bitChar (w i)
+
+/-- `Statement:` `walsh S` is measurable. -/
+theorem measurable_walsh (S : Finset ℕ) : Measurable (walsh S) :=
+  Finset.measurable_prod _ fun i _ => (measurable_of_finite bitChar).comp (measurable_pi_apply i)
+
+/-- `Statement:` `|walsh S w| = 1`. -/
+theorem abs_walsh (S : Finset ℕ) (w : ℕ → Bool) : |walsh S w| = 1 := by
+  rw [walsh, Finset.abs_prod]
+  exact Finset.prod_eq_one fun i _ => by simp only [bitChar]; split_ifs <;> norm_num
+
+-- Statement: `walsh ∅` is the constant 1.
+example (w : ℕ → Bool) : walsh ∅ w = 1 := by simp [walsh]
+
+-- Statement: `walsh S` is `(-1) ^ |S|` times the product of the corpus's `sgnCoord` (`+1` on `true`).
+example (S : Finset ℕ) (w : ℕ → Bool) : walsh S w = (-1) ^ S.card * ∏ i ∈ S, sgnCoord i w := by
+  rw [walsh, ← Finset.prod_neg]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rcases Bool.eq_false_or_eq_true (w i) with h | h <;> simp [bitChar, sgnCoord, h]
+
+/-- `Statement:` for `p ≤ 1`, `∫ g (w i) ∂(trials p hp) = p * g true + (1 - p) * g false`. -/
+theorem integral_coord (p : NNReal) (hp : p ≤ 1) (i : ℕ) (g : Bool → ℝ) :
+    ∫ w, g (w i) ∂(trials p hp) = p * g true + (1 - p) * g false := by
+  have hmi := fires_measurable i
+  have Ii : Integrable ((fires i).indicator (1 : (ℕ → Bool) → ℝ)) (trials p hp) :=
+    (integrable_const (1 : ℝ)).indicator hmi
+  have h : ∀ w : ℕ → Bool,
+      g (w i) = (g true - g false) * (fires i).indicator 1 w + g false := fun w => by
+    simp only [Set.indicator, fires, Set.mem_ofPred_eq, Pi.one_apply]
+    rcases Bool.eq_false_or_eq_true (w i) with h1 | h1 <;> simp [h1]
+  simp_rw [h]
+  rw [integral_add (Ii.const_mul _) (integrable_const _), integral_const_mul,
+    integral_indicator_one hmi, integral_const]
+  simp [measureReal_def, trials_fires]
+  ring
+
+/-- `Statement:` for `p ≤ 1` and a finite `U`, `∫ ∏ i ∈ U, g i (w i) ∂(trials p hp)` is
+`∏ i ∈ U, ∫ g i (w i) ∂(trials p hp)`. -/
+theorem integral_prod_coord (p : NNReal) (hp : p ≤ 1) (U : Finset ℕ) (g : ℕ → Bool → ℝ) :
+    ∫ w, ∏ i ∈ U, g i (w i) ∂(trials p hp) = ∏ i ∈ U, ∫ w, g i (w i) ∂(trials p hp) := by
+  have hX := (coords_iIndep p hp).precomp (g := ((↑) : U → ℕ)) Subtype.val_injective
+  have key := hX.integral_fun_prod_comp (f := fun (i : U) (b : Bool) => g i b)
+    (fun i => (measurable_pi_apply _).aemeasurable)
+    (fun i => (measurable_of_finite _).aestronglyMeasurable)
+  have e : ∀ w : ℕ → Bool, ∏ i ∈ U, g i (w i) = ∏ i : U, g i (w i) :=
+    fun w => (Finset.prod_coe_sort U (fun i => g i (w i))).symm
+  simp_rw [e]
+  rw [key, Finset.prod_coe_sort U (fun i => ∫ w, g i (w i) ∂(trials p hp))]
+
+/-- `Statement:` `(∏ i ∈ S, f i) * ∏ i ∈ T, f i` is the product over `S ∪ T` of the two masked factors. -/
+theorem prod_mul_prod_split (S T : Finset ℕ) (f : ℕ → ℝ) :
+    (∏ i ∈ S, f i) * ∏ i ∈ T, f i =
+      ∏ i ∈ S ∪ T, ((if i ∈ S then f i else 1) * (if i ∈ T then f i else 1)) := by
+  rw [Finset.prod_mul_distrib, Finset.prod_ite_mem, Finset.prod_ite_mem,
+    Finset.union_inter_cancel_left, Finset.union_inter_cancel_right]
+
+/-- `Statement:` `∏ i ∈ S ∪ T, (if i ∈ S ∆ T then c else 1) = c ^ |S ∆ T|`. -/
+theorem prod_union_symmDiff (S T : Finset ℕ) (c : ℝ) :
+    ∏ i ∈ S ∪ T, (if i ∈ symmDiff S T then c else 1) = c ^ (symmDiff S T).card := by
+  rw [Finset.prod_ite_mem, Finset.inter_eq_right.2 symmDiff_le_sup, Finset.prod_const]
+
+/-- `Statement:` if `S ≠ T` then `|S ∆ T| ≠ 0`. -/
+theorem card_symmDiff_ne_zero {S T : Finset ℕ} (hST : S ≠ T) : (symmDiff S T).card ≠ 0 := by
+  rw [Ne, Finset.card_eq_zero, ← Finset.bot_eq_empty, symmDiff_eq_bot]; exact hST
+
+/-- `Statement:` for `p ≤ 1`, `∫ walsh S * walsh T ∂(trials p hp) = (1 - 2p) ^ |S ∆ T|`. -/
+theorem integral_walsh_mul (p : NNReal) (hp : p ≤ 1) (S T : Finset ℕ) :
+    ∫ w, walsh S w * walsh T w ∂(trials p hp) = (1 - 2 * (p : ℝ)) ^ (symmDiff S T).card := by
+  have e : ∀ w : ℕ → Bool, walsh S w * walsh T w =
+      ∏ i ∈ S ∪ T, ((if i ∈ S then bitChar (w i) else 1) * (if i ∈ T then bitChar (w i) else 1)) :=
+    fun w => prod_mul_prod_split S T (fun i => bitChar (w i))
+  simp_rw [e]
+  have key := integral_prod_coord p hp (S ∪ T)
+    (fun i b => (if i ∈ S then bitChar b else 1) * (if i ∈ T then bitChar b else 1))
+  beta_reduce at key
+  rw [key, ← prod_union_symmDiff]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [integral_coord p hp i
+    (fun b => (if i ∈ S then bitChar b else 1) * (if i ∈ T then bitChar b else 1))]
+  by_cases hS : i ∈ S <;> by_cases hT : i ∈ T <;> simp [hS, hT, bitChar, Finset.mem_symmDiff] <;> ring
+
+/-- `Statement:` for `p ≤ 1`, `∫ walsh S ∂(trials p hp) = (1 - 2p) ^ |S|`. -/
+theorem integral_walsh (p : NNReal) (hp : p ≤ 1) (S : Finset ℕ) :
+    ∫ w, walsh S w ∂(trials p hp) = (1 - 2 * (p : ℝ)) ^ S.card := by
+  have := integral_walsh_mul p hp S ∅
+  rw [← Finset.bot_eq_empty, symmDiff_bot] at this
+  simpa [walsh] using this
+
+/-- `Statement:` for `p ≤ 1` and `S ≠ T`, `∫ walsh S * walsh T ∂(trials p hp) = 0` iff `p = 1/2`;
+both directions. -/
+theorem walsh_orthogonal_iff (p : NNReal) (hp : p ≤ 1) {S T : Finset ℕ} (hST : S ≠ T) :
+    ∫ w, walsh S w * walsh T w ∂(trials p hp) = 0 ↔ p = 1/2 := by
+  rw [integral_walsh_mul, pow_eq_zero_iff (card_symmDiff_ne_zero hST), sub_eq_zero]
+  constructor
+  · intro h; apply NNReal.eq; push_cast; linarith
+  · rintro rfl; push_cast; norm_num
+
+/-- `Statement:` under `fairTape`, `∫ walsh S * walsh T` is 1 if `S = T` and 0 otherwise. -/
+theorem integral_walsh_mul_fair (S T : Finset ℕ) :
+    ∫ w, walsh S w * walsh T w ∂fairTape = if S = T then 1 else 0 := by
+  split_ifs with h
+  · subst h
+    rw [integral_walsh_mul, symmDiff_self, Finset.bot_eq_empty, Finset.card_empty, pow_zero]
+  · exact (walsh_orthogonal_iff _ _ h).2 rfl
+
+/-- `Statement:` under `haarZp` on ℤ_[2], `∫ walsh S (padicTape x) * walsh T (padicTape x)` is 1 if
+`S = T` and 0 otherwise. -/
+theorem padic_walsh_orthonormal (S T : Finset ℕ) :
+    ∫ x, walsh S (padicTape x) * walsh T (padicTape x) ∂(haarZp (p := 2)) =
+      if S = T then 1 else 0 := by
+  have hg : Measurable (fun w => walsh S w * walsh T w) :=
+    (measurable_walsh S).mul (measurable_walsh T)
+  rw [← integral_map (continuous_padicTape.measurable.aemeasurable) hg.aestronglyMeasurable,
+    map_padicTape_haarZp]
+  exact integral_walsh_mul_fair S T
+
+/-! ### § B. The XOR character law, and the contrast with 2-adic addition -/
+
+/-- `Statement:` `walsh S (w xor v) = walsh S w * walsh S v`. -/
+theorem walsh_xor (S : Finset ℕ) (w v : ℕ → Bool) :
+    walsh S (fun i => xor (w i) (v i)) = walsh S w * walsh S v := by
+  simp only [walsh, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rcases Bool.eq_false_or_eq_true (w i) with h1 | h1 <;>
+    rcases Bool.eq_false_or_eq_true (v i) with h2 | h2 <;> simp [bitChar, h1, h2]
+
+-- Statement: CONTROL, the product of `sgnCoord` over `S = {0}` breaks the XOR law at the all-`false`
+-- tape: its value there is `-1`, the product of two copies is `1`.
+example : ∏ i ∈ ({0} : Finset ℕ), sgnCoord i (fun j => xor ((fun _ => false) j) ((fun _ => false) j)) ≠
+    (∏ i ∈ ({0} : Finset ℕ), sgnCoord i (fun _ => false)) *
+      ∏ i ∈ ({0} : Finset ℕ), sgnCoord i (fun _ => false) := by
+  simp [sgnCoord]; norm_num
+
+-- Statement: digit 0's Walsh product is multiplicative under addition on ℤ_[2]; the digit-0 law is
+-- the `example` on `padicTape x 0` at the end of § E of `ZeroParadox/Information/FairCoinLadder.lean`.
+example (x y : ℤ_[2]) :
+    walsh {0} (padicTape (x + y)) = walsh {0} (padicTape x) * walsh {0} (padicTape y) := by
+  have key : ∀ z : ℤ_[2], padicTape z 0 = decide (PadicInt.toZModPow 1 z ≠ 0) := by
+    intro z
+    have h0 : z.appr 0 = 0 := by simpa using PadicInt.appr_lt z 0
+    have h1 : z.appr 1 < 2 := by simpa using PadicInt.appr_lt z 1
+    have hz : PadicInt.toZModPow 1 z = ((z.appr 1 : ℕ) : ZMod (2 ^ 1)) := rfl
+    simp only [padicTape, h0, hz]
+    interval_cases (z.appr 1) <;> decide
+  have hx : padicTape (x + y) 0 = xor (padicTape x 0) (padicTape y 0) := by
+    rw [key, key, key, map_add]
+    generalize PadicInt.toZModPow 1 x = a
+    generalize PadicInt.toZModPow 1 y = b
+    revert a b; decide
+  simp only [walsh, Finset.prod_singleton, hx]
+  rcases Bool.eq_false_or_eq_true (padicTape x 0) with h1 | h1 <;>
+    rcases Bool.eq_false_or_eq_true (padicTape y 0) with h2 | h2 <;> simp [bitChar, h1, h2]
+
+-- Statement: CONTROL, digit 1's Walsh product is not multiplicative under addition on ℤ_[2], at
+-- `1 + 1` (the carry; the `sgnCoord 1` form is the last `example` of FairCoinLadder § E).
+example : walsh {1} (padicTape (1 + 1)) ≠ walsh {1} (padicTape 1) * walsh {1} (padicTape 1) := by
+  have a11 : (1 : ℤ_[2]).appr 1 = 1 := appr_two_eq_of 1 1 1 (by norm_num) (by simp)
+  have a12 : (1 : ℤ_[2]).appr 2 = 1 := appr_two_eq_of 1 2 1 (by norm_num) (by simp)
+  have b1 : (1 + 1 : ℤ_[2]).appr 1 = 0 := appr_two_eq_of _ 1 0 (by norm_num) (by norm_num)
+  have b2 : (1 + 1 : ℤ_[2]).appr 2 = 2 := appr_two_eq_of _ 2 2 (by norm_num) (by norm_num)
+  simp only [walsh, Finset.prod_singleton, bitChar, padicTape, a11, a12, b1, b2]
+  norm_num
+
+/-! ### § C. The `p`-biased orthonormal family -/
+
+/-- `√(1 - (2p - 1) ^ 2)`, the standard deviation of the `±1` coordinate under `trials p hp`. -/
+noncomputable def bSig (p : NNReal) : ℝ := Real.sqrt (1 - (2 * (p : ℝ) - 1) ^ 2)
+
+/-- the standardized `±1` readout of one bit: `(sign - (2p - 1)) / bSig p`, sign `+1` on `true`. -/
+noncomputable def biasedBit (p : NNReal) (b : Bool) : ℝ :=
+  ((if b then (1 : ℝ) else -1) - (2 * (p : ℝ) - 1)) / bSig p
+
+/-- the `p`-biased Walsh product `∏ i ∈ S, biasedBit p (w i)`. -/
+noncomputable def biasedWalsh (p : NNReal) (S : Finset ℕ) (w : ℕ → Bool) : ℝ :=
+  ∏ i ∈ S, biasedBit p (w i)
+
+/-- `Statement:` for `0 < p < 1`, `∫ biasedWalsh p S * biasedWalsh p T ∂(trials p hp)` is 1 if
+`S = T` and 0 otherwise. -/
+theorem integral_biasedWalsh_mul (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (hp1 : p < 1)
+    (S T : Finset ℕ) :
+    ∫ w, biasedWalsh p S w * biasedWalsh p T w ∂(trials p hp) = if S = T then 1 else 0 := by
+  have a : (0 : ℝ) < p := by exact_mod_cast hp0
+  have b : (p : ℝ) < 1 := by exact_mod_cast hp1
+  have hσ : bSig p ^ 2 = 4 * p * (1 - p) := by
+    rw [bSig, Real.sq_sqrt (by nlinarith)]; ring
+  have hne : bSig p ≠ 0 := by
+    intro h; rw [h] at hσ; nlinarith
+  have e : ∀ w : ℕ → Bool, biasedWalsh p S w * biasedWalsh p T w =
+      ∏ i ∈ S ∪ T, ((if i ∈ S then biasedBit p (w i) else 1) *
+        (if i ∈ T then biasedBit p (w i) else 1)) :=
+    fun w => prod_mul_prod_split S T (fun i => biasedBit p (w i))
+  simp_rw [e]
+  have key := integral_prod_coord p hp (S ∪ T)
+    (fun i b => (if i ∈ S then biasedBit p b else 1) * (if i ∈ T then biasedBit p b else 1))
+  beta_reduce at key
+  have target : (if S = T then (1 : ℝ) else 0) = (0 : ℝ) ^ (symmDiff S T).card := by
+    split_ifs with h
+    · subst h; simp
+    · rw [zero_pow (card_symmDiff_ne_zero h)]
+  rw [key, target, ← prod_union_symmDiff]
+  refine Finset.prod_congr rfl fun i hi => ?_
+  rw [integral_coord p hp i
+    (fun b => (if i ∈ S then biasedBit p b else 1) * (if i ∈ T then biasedBit p b else 1))]
+  simp only [biasedBit]
+  rcases Finset.mem_union.1 hi with hS | hT
+  · by_cases hT : i ∈ T
+    · simp [hS, hT, Finset.mem_symmDiff]
+      field_simp
+      linear_combination (-1 : ℝ) * hσ
+    · simp [hS, hT, Finset.mem_symmDiff]
+      field_simp
+      ring
+  · by_cases hS : i ∈ S
+    · simp [hS, hT, Finset.mem_symmDiff]
+      field_simp
+      linear_combination (-1 : ℝ) * hσ
+    · simp [hS, hT, Finset.mem_symmDiff]
+      field_simp
+      ring
+
+/-! ### § D. Linear independence, and the Gram determinant against the bias -/
+
+/-- `Statement:` the functions `walsh S`, `S` ranging over finite sets of stages, are linearly
+independent over ℝ. -/
+theorem walsh_linearIndependent : LinearIndependent ℝ (fun S : Finset ℕ => walsh S) := by
+  rw [linearIndependent_iff']
+  intro s g hsum T hT
+  have hpt : ∀ w, ∑ S ∈ s, g S * walsh S w = 0 := fun w => by
+    have := congrFun hsum w
+    simpa [Finset.sum_apply, smul_eq_mul] using this
+  have hint : ∀ S, Integrable (fun w => walsh S w * walsh T w) fairTape := fun S =>
+    Integrable.of_bound ((measurable_walsh S).mul (measurable_walsh T)).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall fun w => by
+        rw [Real.norm_eq_abs, abs_mul, abs_walsh, abs_walsh]; norm_num)
+  have h0 : ∫ w, (∑ S ∈ s, g S * walsh S w) * walsh T w ∂fairTape = 0 := by simp [hpt]
+  simp_rw [Finset.sum_mul, mul_assoc] at h0
+  rw [integral_finsetSum _ (fun S _ => (hint S).const_mul (g S))] at h0
+  simp_rw [integral_const_mul, integral_walsh_mul_fair] at h0
+  simpa [hT] using h0
+
+/-- `Statement:` for `p ≤ 1`, `∫ (walsh S - (1 - 2p) ^ |S|) ^ 2 ∂(trials p hp)` (the variance) is
+`1 - (1 - 2p) ^ (2|S|)`. -/
+theorem integral_walsh_sub_const_sq (p : NNReal) (hp : p ≤ 1) (S : Finset ℕ) :
+    ∫ w, (walsh S w - (1 - 2 * (p : ℝ)) ^ S.card) ^ 2 ∂(trials p hp) =
+      1 - (1 - 2 * (p : ℝ)) ^ (2 * S.card) := by
+  set c := (1 - 2 * (p : ℝ)) ^ S.card with hc
+  have I1 : Integrable (walsh S) (trials p hp) :=
+    Integrable.of_bound (measurable_walsh S).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall fun w => by rw [Real.norm_eq_abs, abs_walsh])
+  have I2 : Integrable (fun w => walsh S w * walsh S w) (trials p hp) :=
+    Integrable.of_bound ((measurable_walsh S).mul (measurable_walsh S)).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall fun w => by
+        rw [Real.norm_eq_abs, abs_mul, abs_walsh]; norm_num)
+  have e : ∀ w, (walsh S w - c) ^ 2 = (walsh S w * walsh S w - 2 * c * walsh S w) + c ^ 2 :=
+    fun w => by ring
+  simp_rw [e]
+  rw [integral_add (f := fun w => walsh S w * walsh S w - 2 * c * walsh S w)
+      (g := fun _ => c ^ 2) (I2.sub (I1.const_mul _)) (integrable_const _),
+    integral_sub (f := fun w => walsh S w * walsh S w) (g := fun w => 2 * c * walsh S w) I2
+      (I1.const_mul _),
+    integral_const_mul, integral_walsh_mul, integral_walsh, integral_const, symmDiff_self,
+    Finset.bot_eq_empty, Finset.card_empty, pow_zero]
+  simp only [smul_eq_mul, hc, measureReal_def, measure_univ, ENNReal.toReal_one]
+  ring
+
+/-- the four subsets of the stages `{0, 1}`: `∅`, `{0}`, `{1}`, `{0, 1}`. -/
+def sets4 : Fin 4 → Finset ℕ := ![∅, {0}, {1}, {0, 1}]
+
+/-- the table of `|sets4 a ∆ sets4 b|`. -/
+def cardTab : Fin 4 → Fin 4 → ℕ :=
+  ![![0, 1, 1, 2], ![1, 0, 2, 1], ![1, 2, 0, 1], ![2, 1, 1, 0]]
+
+/-- `Statement:` `|sets4 a ∆ sets4 b| = cardTab a b`. -/
+theorem card_sets4 : ∀ a b, (symmDiff (sets4 a) (sets4 b)).card = cardTab a b := by decide
+
+/-- the Gram matrix of `walsh (sets4 a)` under `trials p hp`. -/
+noncomputable def gram4 (p : NNReal) (hp : p ≤ 1) : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.of fun a b => ∫ w, walsh (sets4 a) w * walsh (sets4 b) w ∂(trials p hp)
+
+/-- `Statement:` for `p ≤ 1`, `det (gram4 p hp) = (1 - (1 - 2p) ^ 2) ^ 4`. -/
+theorem det_gram4 (p : NNReal) (hp : p ≤ 1) :
+    (gram4 p hp).det = (1 - (1 - 2 * (p : ℝ)) ^ 2) ^ 4 := by
+  have hG : gram4 p hp = Matrix.of fun a b => (1 - 2 * (p : ℝ)) ^ cardTab a b := by
+    ext a b; simp only [gram4, Matrix.of_apply, integral_walsh_mul, card_sets4]
+  rw [hG, Matrix.det_succ_row_zero]
+  simp [Fin.sum_univ_succ, Matrix.det_fin_three, cardTab, Fin.succAbove, Matrix.submatrix]
+  ring
+
+/-- `Statement:` for `p ≤ 1`, `det (gram4 p hp) ≠ 0` iff `0 < p < 1`; both directions. -/
+theorem det_gram4_ne_zero_iff (p : NNReal) (hp : p ≤ 1) :
+    (gram4 p hp).det ≠ 0 ↔ 0 < p ∧ p < 1 := by
+  rw [det_gram4, show (1 : ℝ) - (1 - 2 * (p : ℝ)) ^ 2 = 4 * p * (1 - p) by ring]
+  constructor
+  · intro h
+    have h' : 4 * (p : ℝ) * (1 - p) ≠ 0 := fun h0 => h (by rw [h0]; ring)
+    refine ⟨?_, ?_⟩
+    · rcases (show (0:NNReal) ≤ p from zero_le).lt_or_eq with h1 | h1
+      · exact h1
+      · exfalso; apply h'; rw [← h1]; simp
+    · rcases hp.lt_or_eq with h1 | h1
+      · exact h1
+      · exfalso; apply h'; rw [h1]; simp
+  · rintro ⟨h0, h1⟩
+    have a : (0 : ℝ) < p := by exact_mod_cast h0
+    have b : (p : ℝ) < 1 := by exact_mod_cast h1
+    exact pow_ne_zero _ (ne_of_gt (mul_pos (mul_pos (by norm_num) a) (sub_pos.2 b)))
+
+/-! ### § E. Controls -/
+
+-- Statement: CONTROL `p = 0` and `p = 1`: the Gram determinant is 0.
+example : (gram4 0 zero_le_one).det = 0 := by rw [det_gram4]; norm_num
+example : (gram4 1 le_rfl).det = 0 := by rw [det_gram4]; norm_num
+
+-- Statement: CONTROL `p = 1/4`: `∫ walsh {0} * walsh {0, 1} = 1/2`.
+example : ∫ w, walsh {0} w * walsh {0, 1} w
+    ∂(trials (1/4) (div_le_one_of_le₀ (by norm_num) (by norm_num))) = 1/2 := by
+  rw [integral_walsh_mul, show symmDiff ({0} : Finset ℕ) {0, 1} = {1} by decide]; norm_num
+
+/-- half the mass on the all-`true` tape and half on the all-`false` tape. -/
+noncomputable def twoAtoms : Measure (ℕ → Bool) :=
+  (1/2 : ENNReal) • Measure.dirac (fun _ => true) + (1/2 : ENNReal) • Measure.dirac (fun _ => false)
+
+/-- `Statement:` for measurable `f`, `∫ f ∂twoAtoms` is the average of `f` at the two constant tapes. -/
+theorem integral_twoAtoms (f : (ℕ → Bool) → ℝ) (hf : Measurable f) :
+    ∫ w, f w ∂twoAtoms = (f (fun _ => true) + f (fun _ => false)) / 2 := by
+  have hs := hf.stronglyMeasurable
+  have h2 : (1/2 : ENNReal) ≠ ⊤ := by simp
+  rw [twoAtoms, integral_add_measure ((integrable_dirac' hs (by simp)).smul_measure h2)
+      ((integrable_dirac' hs (by simp)).smul_measure h2),
+    integral_smul_measure, integral_smul_measure, integral_dirac' _ _ hs, integral_dirac' _ _ hs]
+  simp; ring
+
+-- Statement: CONTROL `twoAtoms`: `walsh {0}` and `walsh {1}` have mean 0, and
+-- `∫ walsh {0} * walsh {1} = 1`, not 0.
+example : ∫ w, walsh {0} w ∂twoAtoms = 0 := by
+  rw [integral_twoAtoms _ (measurable_walsh _)]; simp [walsh, bitChar]
+example : ∫ w, walsh {1} w ∂twoAtoms = 0 := by
+  rw [integral_twoAtoms _ (measurable_walsh _)]; simp [walsh, bitChar]
+example : ∫ w, walsh {0} w * walsh {1} w ∂twoAtoms = 1 := by
+  rw [integral_twoAtoms (fun w => walsh {0} w * walsh {1} w)
+    ((measurable_walsh _).mul (measurable_walsh _))]
+  simp [walsh, bitChar]
+
+end ZeroParadox
+
+/-! ## Axiom Purity Check -/
+section PurityCheck
+open ZeroParadox
+#print axioms bitChar
+#print axioms walsh
+#print axioms measurable_walsh
+#print axioms abs_walsh
+#print axioms integral_coord
+#print axioms integral_prod_coord
+#print axioms prod_mul_prod_split
+#print axioms prod_union_symmDiff
+#print axioms card_symmDiff_ne_zero
+#print axioms integral_walsh_mul
+#print axioms integral_walsh
+#print axioms walsh_orthogonal_iff
+#print axioms integral_walsh_mul_fair
+#print axioms padic_walsh_orthonormal
+#print axioms walsh_xor
+#print axioms bSig
+#print axioms biasedBit
+#print axioms biasedWalsh
+#print axioms integral_biasedWalsh_mul
+#print axioms walsh_linearIndependent
+#print axioms integral_walsh_sub_const_sq
+#print axioms sets4
+#print axioms cardTab
+#print axioms card_sets4
+#print axioms gram4
+#print axioms det_gram4
+#print axioms det_gram4_ne_zero_iff
+#print axioms twoAtoms
+#print axioms integral_twoAtoms
+end PurityCheck
