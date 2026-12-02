@@ -31,6 +31,12 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   computable. `exists_infinitudeFloor_breaks_bridge`: for every optimal `U` some `InfinitudeFloor ℕ` has
   such a code (the tape from `exists_MLRandom`, which names none).
 - § V. `ensemble_vs_tape` conjoins § I, § III, the `b = false` case of § II, and `bot_not_MLRandom`.
+- § VI. The cube is the depth-`n` support of `fairTape`, its length-`n` strings of nonzero
+  prefix-cylinder mass (`depthSupport_fairTape`, from `fairTape_prefixCyl`), so § I's bound is a bound
+  on a readout of `fairTape` (`fairTape_depthSupport_plainSetComplexity`). CONTROL: the depth-`n`
+  support of `trials 0 hp`, the point mass at ⊥ of `ℕ → Bool`, is the single string of `n` falses
+  (`depthSupport_trials_zero`), and it meets the same bound both ways (the `example` after it); the
+  two laws are told apart by their members (§ III and § II), not by this bound.
 
 That the prefix map of a Martin-Löf random fair tape is not computable is `MLRandom_prefix_not_computable`
 (`ZeroParadox/Valuation/KolmogorovComputableBounds.lean`) and is not re-declared here; § IV's non-computability conjunct is about the code
@@ -72,10 +78,14 @@ success of `w↾t` keeps `Nat.size t + c`.
   `ae_incompressible`). The sentence "no description length is measured" is the `Reading:` of
   `law_two_faces` (`ZeroParadox/Information/Dial.lean` § VI), about the law: minimal in description,
   one condition fixing it, is maximal in entropy. § I measures the description complexity of the
-  cube, a finite set, not of the measure `fairTape`, so it measures nothing about the law.
+  cube, a finite set, not of the measure `fairTape` as a description; § VI identifies that cube as
+  `fairTape`'s depth-`n` support, so § I measures a finite readout of the law, and the § VI CONTROL
+  shows that readout is equally simple for `trials 0 hp`.
   `Reading:` CARRIER, in the point chart this file does measure both faces in `K`: § II puts the
   prefixes of ⊥ of `ℕ → Bool` within a constant of `K(n)`, and § III puts a random member's prefixes
-  above `K(n) + c` for every `c` at some `n`. No theorem here connects either to the law.
+  above `K(n) + c` for every `c` at some `n`. Two yardsticks, not one: the support face is within an
+  additive constant of `K(n)`; the member face is maximal only as a rate, `K(w↾n)/n → 1`
+  (`brudno_fair_of_MLRandom`), and `n ≤ K(w↾n) + c` is not stated here.
 
 ## Prior art (2026-12-01)
 
@@ -130,6 +140,27 @@ success of `w↾t` keeps `Nat.size t + c`.
   repositories of `tools/process/prior-art.md` § 2-CS not read: their listed overlaps (coalgebras,
   conatural numbers) do not include complexity.
 
+## Prior art for § VI (2026-12-02)
+
+- Standard: the fair-coin product measure gives every cylinder of length `n` mass `2⁻ⁿ`, so it has full
+  support on Cantor space; § VI is that fact read at depth `n`, and the contribution here is only the
+  link to § I. In the corpus: `fairTape_prefixCyl` (`ZeroParadox/Information/MaxEntropy.lean`) and the
+  topological support `trials_support_univ` (`ZeroParadox/Information/PoleWithinEnsemble.lean`). Mathlib
+  at the pin: `MeasureTheory.Measure.pi.isOpenPosMeasure` (finite products) and
+  `MeasureTheory.Measure.support_eq_univ`; a finite-depth support `Finset` not located as of 2026-12-02
+  (grep of the pinned Mathlib and kolmogorov-complexity-lean for `cylinder` with `≠ 0`, positive-mass
+  support definitions; `exact?` on `fairTape (prefixCyl s) ≠ 0`, no result). The library's
+  `codedUniformOn_support` (`AlgorithmicStatistics/CodedFiniteDistribution.lean`): the support of the
+  uniform model on a set is that set. GitHub code search, docstring fragment read, file not read:
+  formal-applied-math/formal-mathfin `MathFin/Models/Binomial/PathMeasure.lean` (at `0804cdc4`), "Full
+  support on cylinders. For `0 < q < 1`, every finite flip sequence has positive probability."
+- Searched, null, evidence about the query only: corpus grep of `ZeroParadox/` for `depthSupport`,
+  `filter` with `prefixCyl` or `cylinder`; GitHub code search Lean `infinitePi support cylinder
+  bernoulli` (17), `"stringsOfLength" support measure` (6, the pinned library and one unrelated), Coq
+  (0), Isabelle (0), Agda `cantor space measure cylinder` (3, unrelated); theoremsearch, three
+  phrasings (full support of Bernoulli(1/2) on Cantor space; the structure-function uniform model;
+  formal, support of an infinite product), statement text only; LeanExplore, one phrasing.
+
 ## Footprints (2026-12-01, `#print axioms`)
 
 `tapeCx`: no axioms. `cantorPrefix_const`, `natBits_decodeBits_append_true`: `[propext, Quot.sound]`.
@@ -138,7 +169,8 @@ here.
 
 ## Fences
 
-- Nothing here is about the measure `fairTape` as a description: § I measures a finite set.
+- Nothing here is about the measure `fairTape` as a description: § I measures a finite set, which
+  § VI shows is `fairTape`'s depth-`n` support.
 - § III is one direction; that a bound failure implies randomness is not stated.
 - § IV shows the class `InfinitudeFloor` does not force computability of the code. The reason is that
   an `InfinitudeFloor ℕ` constrains `cx` only at the floor and at the members (`cx_floor_eq_iSup`,

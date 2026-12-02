@@ -104,8 +104,8 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   quantify over the measure, those holding for every measure in their range are read as INVARIANT:
   `integral_walsh_mul_self` (every probability measure on the tape),
   `walshCellBasis_repr_eq_integral_iff_orthonormal` and
-  `walsh_orthonormal_iff_integral_comp_toZModPow_eq` (every measure on ℤ_[2], each side an
-  equivalence about that measure). Those whose truth needs a specific measure are read as CARRIER:
+  `walsh_orthonormal_iff_integral_comp_toZModPow_eq` (each statement an equivalence holding for every
+  measure on ℤ_[2]; each side alone is a condition on that measure). Those whose truth needs a specific measure are read as CARRIER:
   `walsh_pairwise_orthogonal_iff` (its left side holds under `trials p hp` at `p = 1/2` only), and
   in the marginal characterization the agreement side, which names `haarZp`.
 - `walsh_xor` versus 2-adic addition: the tape's group is `xor`, digitwise with no carry, and ℤ_[2]'s
@@ -298,12 +298,13 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   the depth-`n` cells) has a one-line `[0, 1]` analogue from either source plus orthogonality of the
   Walsh system, by our derivation, stated in neither: for `m ≥ 2^k`, Fact 3 gives
   `𝔼_k w_m = Σ_{n<2^k} (w_m, w_n) w_n = 0` almost everywhere, while `w_m` is `±1` off the dyadic
-  points (Osipov's Rademacher functions are `r_k(x) = sign sin 2^k πx`, 0 at those points; page 2 of
-  the filed PDF, read), so `w_m` is not almost everywhere constant on any dyadic interval of length
+  points (Osipov's Rademacher functions are `r_k(x) = sign sin 2^k πx`, 0 at those points; the filed
+  PDF, page 2; no page image filed), so `w_m` is not almost everywhere constant on any dyadic interval of length
   `2^{−k}`, in particular not constant on its interior. On Demeter's route, without identifying his
   `W_n` (defined by a recursive formula not on the filed page) with Osipov's `w_n`: the first `2^k`
   functions `W_0, …, W_{2^k − 1}` span the functions constant on those intervals (Lemma 4.2) and are
-  orthogonal to any later `W_m` (the proof of Lemma 4.2 uses that the `W_n` are orthogonal), so a
+  orthogonal to any later `W_m` (the page asserts orthogonality of `W_0, …, W_{2^m − 1}` only; applied
+  at a larger `m` it covers `W_m`), so a
   later `W_m` constant on them would be orthogonal to itself, so 0 in `L²`, against the linear
   independence of the `W_n` that the same proof asserts. Not located as of 2026-12-02, searched
   as follows: a statement of the forward direction on ℤ_[2] or on the tape; theoremsearch, three
@@ -393,18 +394,25 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
 - § G, the marginal characterization (`walsh_orthonormal_iff_integral_comp_toZModPow_eq`). Corpus:
   `integral_comp_toZModPow` (`ZeroParadox/Valuation/PadicKozyrev.lean`, ℂ-valued), the `haarZp`
   side: the integral of a function of the residue is the uniform average over `ZMod (p ^ n)`. Lean,
-  snippets read only (code search 2026-12-02), not elaborated:
+  both files read in full at the commit (2026-12-02), not elaborated (PARTLY VERIFIED):
   `x1xhlol/collatz-two-coordinate-obstruction@a7275d5`, `formal-sharp-haar/source/PadicHaarCylinder.lean`,
-  `padicThreeHaar_projection_eq_uniform`: the push-forward of `padicThreeHaar` (defined outside the
-  snippet) under `toZModPow k` is the uniform measure on `ZMod (3 ^ k)`, the Haar side at `p = 3`;
-  in `formal-sharp-haar/source/SyracuseCylinderTransitions.lean` there, a statement whose snippet
+  `padicThreeHaar_projection_eq_uniform`: the push-forward of `padicThreeHaar` (defined in that file as
+  `Measure.addHaarMeasure ⊤`) under `toZModPow k` is the uniform measure on `ZMod (3 ^ k)`, the Haar side at `p = 3`;
+  in `formal-sharp-haar/source/SyracuseCylinderTransitions.lean` there, `padic_projection_map_eq`
   gives equal push-forwards under `toZModPow k` from equal masses on every residue class mod `3 ^ k`.
   Neither names an orthonormal family. The abstract fact is Fourier analysis on a compact abelian
   group; statement text only (theoremsearch, 2026-12-02, the pages not opened): Borel probability
   regular measures on a locally compact abelian group with equal Fourier transforms are equal
-  (Wojcik, arXiv:1307.5597, Theorem 4); the Weyl-criterion form, a map is well distributed with
-  respect to Haar measure iff every nontrivial character has mean zero along it (Meyerovitch,
-  arXiv:2210.01429, Lemma 5.3). The link, ours, stated in neither: the products `walsh U`,
+  (Wojcik, arXiv:1307.5597, Theorem 4); the Weyl-criterion form, a continuous map from a locally
+  compact amenable group into a compact metrizable abelian group is well distributed with respect to
+  Haar measure iff every nontrivial character has mean zero along it (Meyerovitch,
+  arXiv:2210.01429, Lemma 5.3). Finite-cube neighbours, statement text only: on `{0,1}^k`, a
+  nonnegative `f` whose Fourier coefficients of order 1 to `r` vanish gives a measure whose moments of
+  the coordinates up to order `r` equal the uniform measure's (Kolountzakis, Markakis and Mehta,
+  arXiv:math/0504246, Theorem 3.9); Vazirani's XOR lemma, the distance of a distribution on the cube
+  from uniform bounded by its biases at the nonempty sets, source read at the commit, not elaborated
+  (`cslib-community/cslib-frontier@7f249175`, `CslibFrontier/Probability/SmallBias.lean`,
+  `Cslib.BitString.four_mul_dist_uniform_sq_le_sum_bias_sq`). The link, ours, stated in neither: the products `walsh U`,
   `U ⊆ range n`, read through the binary digits of the residue, are the characters of `(ℤ/2)^n`
   under digitwise `xor`, not of the additive group `ZMod (2 ^ n)` (digit 1 is not multiplicative
   under `+`, the § B control); by `walsh_mul_walsh`, orthonormality under `μ` says
@@ -415,7 +423,7 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `walsh_orthonormal_iff_integral_comp_toZModPow_eq` is then an instance at one depth `n`, for every
   measure `μ` (no probability hypothesis; each side forces total mass 1 at `f = 1`). Not located as
   of 2026-12-02, searched as follows: that equivalence for Walsh products under an arbitrary measure,
-  on ℤ_[2], ℤ_p, the tape or `[0, 1]`. `exact?` in a scratch file importing the WalshCoin build of
+  on ℤ_[2], the tape or `[0, 1]`. `exact?` in a scratch file importing the WalshCoin build of
   commit `c67f69ff`, on the iff and on "equal integrals of every residue function give equal
   push-forwards to `ZMod (2 ^ n)`": two "could not close the goal". theoremsearch, three phrasings
   varied by axis (vocabulary: characters of a finite abelian group orthonormal in `L²(μ)` iff `μ` is

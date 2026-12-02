@@ -481228,6 +481228,34 @@
           "run_id": "rc-66a318f1-arcl1-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-02T21:38:15+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "d89ac030d9c849a725fab205d6a947dccebf6bfd",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "c3b3117d67d5ceeb5e8f67009953df2141c43248",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            },
+            {
+              "git_blob_id": "aa7f103574d6cae50d5508bccdae8d3918203fa0",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T22:04:13+00:00",
+          "line_sha256": "f16300adda1496a8403f0155962375a1b9dfbc30d02fed7b6a82540b3279b3a5",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "5f279af8d78aec17fda39223ec7a4080712e2d74",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/5f279af8d78aec17fda39223ec7a4080712e2d74.md"
+          },
+          "run_id": "rc-fd3a9e64-arcl2-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-02T22:00:31+00:00"
         }
       ],
       "schema_version": "1"
@@ -481908,7 +481936,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5818,
+        "declarations": 5822,
         "files": 278
       },
       "entries": [
@@ -505622,6 +505650,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1b8e0387-2a61-4d1f-8f54-28b2d04daaab",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.depthSupport_trials_zero",
+            "short": "depthSupport_trials_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.depthSupport_trials_zero",
+            "short": "depthSupport_trials_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc m (2026-12-02): EnsembleTape.lean § VI, the cube of length-n strings is the depth-n support of fairTape (from fairTape_prefixCyl), linking ensemble_vs_tape's set side to fairTape; control: trials 0 has depth-n support the single all-false string.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -561593,6 +561658,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5f99044f-8571-4d6d-8627-695a2f6c78d4",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fairTape_depthSupport_plainSetComplexity",
+            "short": "fairTape_depthSupport_plainSetComplexity"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fairTape_depthSupport_plainSetComplexity",
+            "short": "fairTape_depthSupport_plainSetComplexity",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc m (2026-12-02): EnsembleTape.lean § VI, the cube of length-n strings is the depth-n support of fairTape (from fairTape_prefixCyl), linking ensemble_vs_tape's set side to fairTape; control: trials 0 has depth-n support the single all-false string.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5fad9829-e4c5-42f8-8eae-2d9fa53aa9bc",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -601845,6 +601947,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9197a8e2-8743-4a6a-b5c1-a594a2b9c347",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.depthSupport",
+            "short": "depthSupport"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.depthSupport",
+            "short": "depthSupport",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc m (2026-12-02): EnsembleTape.lean § VI, the cube of length-n strings is the depth-n support of fairTape (from fairTape_prefixCyl), linking ensemble_vs_tape's set side to fairTape; control: trials 0 has depth-n support the single all-false string.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "91a59cff-5100-479b-8ce1-587cc604eb78",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -610273,6 +610412,43 @@
             ]
           },
           "reason": "lane K1: ZP-K § VIII (infinitely many fixed points, padding, self-printing universal code, occurrence controls)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9b1f9c61-5204-4533-8466-090e24f1ab2b",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.depthSupport_fairTape",
+            "short": "depthSupport_fairTape"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.depthSupport_fairTape",
+            "short": "depthSupport_fairTape",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc m (2026-12-02): EnsembleTape.lean § VI, the cube of length-n strings is the depth-n support of fairTape (from fairTape_prefixCyl), linking ensemble_vs_tape's set side to fairTape; control: trials 0 has depth-n support the single all-false string.",
           "verify": {
             "axioms": null,
             "sorry_free": null

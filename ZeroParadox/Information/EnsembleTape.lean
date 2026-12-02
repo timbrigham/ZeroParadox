@@ -367,6 +367,93 @@ theorem ensemble_vs_tape (U : Map) (hU : isOptimalConditional U) :
     fun w hw => MLRandom_prefix_breaks_bridge U hU hw, const_prefix_within_const U hU false, ?_⟩
   exact bot_not_MLRandom (1 / 2) (by norm_num) (by norm_num)
 
+/-! ### § VI. The cube as the depth-`n` support of `fairTape` -/
+
+/-- `Statement:` the depth-`n` support of a measure `μ` on `ℕ → Bool`: the length-`n` strings whose
+prefix cylinder has nonzero `μ`-mass. -/
+noncomputable def depthSupport (μ : Measure (ℕ → Bool)) (n : ℕ) : Finset BitString := by
+  classical exact (stringsOfLength n).filter (fun s => μ (prefixCyl s) ≠ 0)
+
+/-- `Statement:` the depth-`n` support of `fairTape` is the full cube `stringsOfLength n`. -/
+theorem depthSupport_fairTape (n : ℕ) : depthSupport fairTape n = stringsOfLength n := by
+  unfold depthSupport
+  exact Finset.filter_true_of_mem fun s _ => by
+    rw [fairTape_prefixCyl]; exact pow_ne_zero _ (by norm_num)
+
+/-- `Statement:` for an optimal `U`, some `c` has, for all `n`, the plain set complexity of the
+depth-`n` support of `fairTape` within `c` of `K(n)` both ways. -/
+theorem fairTape_depthSupport_plainSetComplexity (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ n : ℕ, ∀ h : (depthSupport fairTape n).Nonempty,
+      plainSetComplexity U (depthSupport fairTape n) h ≤ plainKNat U n + (c : ℕ∞) ∧
+        plainKNat U n ≤ plainSetComplexity U (depthSupport fairTape n) h + (c : ℕ∞) := by
+  obtain ⟨c, hc⟩ := (ensemble_vs_tape U hU).1
+  refine ⟨c, fun n => ?_⟩
+  rw [depthSupport_fairTape]
+  intro _
+  exact hc n
+
+/-- `Statement:` CONTROL, the depth-`n` support of `trials 0 hp`, the point mass at ⊥ of `ℕ → Bool`
+(`trials_zero_eq_dirac`), is the single string of `n` copies of `false`. -/
+theorem depthSupport_trials_zero (hp : (0 : NNReal) ≤ 1) (n : ℕ) :
+    depthSupport (trials 0 hp) n = {List.replicate n false} := by
+  ext s
+  simp only [depthSupport, Finset.mem_filter, mem_stringsOfLength, Finset.mem_singleton,
+    trials_zero_eq_dirac, Measure.dirac_apply]
+  constructor
+  · rintro ⟨hlen, hne⟩
+    by_cases hmem : (⊥ : ℕ → Bool) ∈ prefixCyl s
+    · rw [List.eq_replicate_iff]
+      refine ⟨hlen, fun b hb => ?_⟩
+      obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hb
+      have := hmem i hi
+      simpa using this.symm
+    · exact absurd (Set.indicator_of_notMem hmem _) hne
+  · rintro rfl
+    refine ⟨List.length_replicate .., ?_⟩
+    rw [Set.indicator_of_mem (show (⊥ : ℕ → Bool) ∈ prefixCyl _ from fun i hi => by simp)]
+    simp
+
+/-- `Statement:` CONTROL, for an optimal `U` the depth-`n` support of `trials 0 hp` also has plain
+set complexity within one constant of `K(n)` both ways, so this bound does not separate `trials 0 hp`
+from `fairTape`; their members do (`ensemble_vs_tape`, second and third conjuncts). -/
+example (U : Map) (hU : isOptimalConditional U) (hp : (0 : NNReal) ≤ 1) :
+    ∃ c : ℕ, ∀ n : ℕ, ∀ h : (depthSupport (trials 0 hp) n).Nonempty,
+      plainSetComplexity U (depthSupport (trials 0 hp) n) h ≤ plainKNat U n + (c : ℕ∞) ∧
+        plainKNat U n ≤ plainSetComplexity U (depthSupport (trials 0 hp) n) h + (c : ℕ∞) := by
+  have hg : Computable (fun n : ℕ => canonicalUniformCodeOfList [List.replicate n false]) :=
+    canonicalUniformCodeOfList_computable.comp (Computable.list_cons.comp
+      (Primrec.list_replicate.comp Primrec.id (Primrec.const false)).to_comp (Computable.const []))
+  obtain ⟨c1, h1⟩ := plainK_code_le_plainKNat _ hg U hU
+  have hf : Computable (fun t : BitString =>
+      Nat.bits (((decodeDistributionData t).map CodedDistributionEntry.point).headI.length)) :=
+    natBits_computable.comp (Primrec.list_length.comp (Primrec.list_headI.comp
+      (Primrec.list_map decodeDistributionData_primrec
+        (entry_point_primrec.comp Primrec.snd).to₂))).to_comp
+  obtain ⟨c2, h2⟩ := plainK_map_le U hU _ hf
+  refine ⟨max c1 c2, fun n => ?_⟩
+  rw [depthSupport_trials_zero]
+  intro hne
+  have hlist : canonicalFinsetList {List.replicate n false} = [List.replicate n false] := by
+    unfold canonicalFinsetList; exact Finset.sort_singleton _ _
+  have hcode : canonicalUniformCodeOfList [List.replicate n false] =
+      (codedUniformOn {List.replicate n false} hne).code := by
+    rw [← hlist, canonicalUniformCodeOfList_canonicalFinsetList]
+  constructor
+  · have := h1 n
+    rw [hcode] at this
+    exact this.trans (by gcongr; exact_mod_cast le_max_left _ _)
+  · have h := h2 (codedUniformOn {List.replicate n false} hne).code
+    rw [dataPoints_codedUniformOn, hlist] at h
+    simp only [List.headI_cons, List.length_replicate] at h
+    exact h.trans (add_le_add le_rfl (by exact_mod_cast le_max_right c1 c2))
+
+/-- `Statement:` CONTROL, the two depth-`n` supports have `2 ^ n` and `1` members. -/
+example (hp : (0 : NNReal) ≤ 1) (n : ℕ) :
+    (depthSupport fairTape n).card = 2 ^ n ∧ (depthSupport (trials 0 hp) n).card = 1 := by
+  rw [depthSupport_fairTape, depthSupport_trials_zero, card_stringsOfLength,
+    Finset.card_singleton]
+  exact ⟨rfl, rfl⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -388,4 +475,8 @@ open ZeroParadox
 #print axioms tapeFloor_breaks_bridge
 #print axioms exists_infinitudeFloor_breaks_bridge
 #print axioms ensemble_vs_tape
+#print axioms depthSupport
+#print axioms depthSupport_fairTape
+#print axioms fairTape_depthSupport_plainSetComplexity
+#print axioms depthSupport_trials_zero
 end PurityCheck
