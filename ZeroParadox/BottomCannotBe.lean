@@ -808,6 +808,10 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- holds for every `f` and `T` iff the Walsh products over digits below `n` are orthonormal under `μ`
 -- (same file, § G).
 #check @ZeroParadox.walshCellBasis_repr_eq_integral_iff_orthonormal
+-- Statement: for any measure `μ` on ℤ_[2], the same coordinate formula holds iff
+-- `∫ f (toZModPow n x) ∂μ = ∫ f (toZModPow n x) ∂haarZp` for every `f : ZMod (2 ^ n) → ℝ`
+-- (same file, § G).
+#check @ZeroParadox.walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

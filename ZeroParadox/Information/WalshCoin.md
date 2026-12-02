@@ -49,6 +49,10 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   every `f` and `T` gives orthonormality of those products under `μ`.
   `Statement:` `walshCellBasis_repr_eq_integral_iff_orthonormal`: for any measure `μ` on ℤ_[2], the
   formula for every `f` and `T` iff those products are orthonormal under `μ`, both directions.
+  `Statement:` `walsh_orthonormal_iff_integral_comp_toZModPow_eq`: for any measure `μ` on ℤ_[2], those
+  products are orthonormal under `μ` iff `∫ f (toZModPow n x) ∂μ = ∫ f (toZModPow n x) ∂haarZp` for
+  every `f : ZMod (2 ^ n) → ℝ`, both directions; `walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq`
+  is the same agreement as the condition for the formula.
 
 ## Directions
 
@@ -82,9 +86,28 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   there. `walsh_expansion_unique` is proved through the formula,
   `padic_walsh_orthonormal` and `integrable_walsh_mul`; the coordinates themselves (`walshCellBasis`)
   name no measure.
+- `Statement:` § G. For every measure `μ` on ℤ_[2], orthonormality of the products over `Cells n`
+  under `μ` and `∫ f (toZModPow n x) ∂μ = ∫ f (toZModPow n x) ∂haarZp` for every
+  `f : ZMod (2 ^ n) → ℝ` are equivalent (`walsh_orthonormal_iff_integral_comp_toZModPow_eq`): `μ` and
+  `haarZp` integrate every function of the depth-`n` residue alike. Orthonormality to agreement: the
+  formula at `T = ∅` under `μ` and under `haarZp` gives the same coordinate. Agreement to
+  orthonormality: `f = walshCell n S * walshCell n T` with `walshCell_toZModPow`, then
+  `padic_walsh_orthonormal`. Chained with the formula's iff, the formula holds for `μ` at depth `n`
+  iff that agreement holds at depth `n`
+  (`walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq`). Each statement is at one depth
+  `n`; that agreement at every `n` forces `μ = haarZp` is not stated here. `(dirac 0 + dirac 1) / 2`
+  is an instance at depth 1 and a non-instance at depth 2: its residues mod 2 are 0 and 1 with mass
+  `1/2` each, as under `haarZp`, and mod 4 it charges only 0 and 1 (the § G controls).
 - `Reading:` INVARIANT and CARRIER. The measure-free independence above is read as INVARIANT; the
   Gram statement (the controls at `p = 0` and `p = 1`) and the orthogonality statements (the controls
-  at `p = 1/4` and `twoAtoms`), which name a measure, are read as CARRIER.
+  at `p = 1/4` and `twoAtoms`), which name a measure, are read as CARRIER. Of the statements that
+  quantify over the measure, those holding for every measure in their range are read as INVARIANT:
+  `integral_walsh_mul_self` (every probability measure on the tape),
+  `walshCellBasis_repr_eq_integral_iff_orthonormal` and
+  `walsh_orthonormal_iff_integral_comp_toZModPow_eq` (every measure on ℤ_[2], each side an
+  equivalence about that measure). Those whose truth needs a specific measure are read as CARRIER:
+  `walsh_pairwise_orthogonal_iff` (its left side holds under `trials p hp` at `p = 1/2` only), and
+  in the marginal characterization the agreement side, which names `haarZp`.
 - `walsh_xor` versus 2-adic addition: the tape's group is `xor`, digitwise with no carry, and ℤ_[2]'s
   is `+`, with carry; `padicTape` carries the measure (`PoleWithinEnsemble.lean` § XI) and does not carry the group law at
   digit 1 (the § B CONTROL).
@@ -99,8 +122,9 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
 - § F. `S = {n}` is not below `n`: `0` and `2 ^ n` share their residue mod `2 ^ n` and
   `walsh {n} ∘ padicTape` separates them, so `S ⊆ range n` is load-bearing in the cell lemma. Three
   functions never span the 4-dimensional `ZMod (2 ^ 2) → ℝ`. Under `dirac 0` on ℤ_[2],
-  `∫ walsh {0} * walsh {1} = 1`, so the orthonormality behind `walshCell_linearIndependent` is a fact
-  about `haarZp`, not about every probability measure. `bSig 0 = 0` while the covariance of
+  `∫ walsh {0} * walsh {1} = 1`, so the orthonormality behind `walshCell_linearIndependent` does not
+  hold under every probability measure; `dirac 0` is one that fails it, and § G names, depth by
+  depth, the measures under which it holds. `bSig 0 = 0` while the covariance of
   `sgnCoord 0` and `sgnCoord 1` under `trials 0` is 0.
 - § G. Under `dirac 0` on ℤ_[2], at `n = 1`, some coordinate differs from the integral (the
   `example`'s type is existential; a witness, in the proof, is `f = walshCellBasis 1 {0}`, `T = ∅`).
@@ -108,8 +132,9 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `walshCellBasis_repr_eq_integral_of_orthonormal` (a second `example`; its proof uses `S = {0}`, `T = ∅`).
   `(dirac 0 + dirac 1) / 2` on ℤ_[2]: the products over `Cells 1` are orthonormal under it, and it is
   not `haarZp` (an `example`; its proof uses `padic_walsh_orthonormal` at `{1}`, `∅`, which this
-  measure fails), so through `walshCellBasis_repr_eq_integral_iff_orthonormal` the formula at `n = 1`
-  holds for a measure other than `haarZp`.
+  measure fails). `Statement:` the formula at `n = 1` holds for it (an `example`, through
+  `walshCellBasis_repr_eq_integral_iff_orthonormal`), and the formula at `n = 2` fails for it (an
+  `example`; its proof uses orthonormality at `{1}`, `∅`, where this measure gives 1).
 - First unjustified step: none inside the Lean; the `Reading:` above is interpretation.
 
 ## Prior art
@@ -272,11 +297,23 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `walsh_padicTape_cell_iff`. The forward direction (a product with a digit `≥ n` is not constant on
   the depth-`n` cells) has a one-line `[0, 1]` analogue from either source plus orthogonality of the
   Walsh system, by our derivation, stated in neither: for `m ≥ 2^k`, Fact 3 gives
-  `𝔼_k w_m = Σ_{n<2^k} (w_m, w_n) w_n = 0`, while `w_m ≠ 0`, so `w_m` is not constant on the dyadic
-  intervals of length `2^{−k}`; equally, by Lemma 4.2 such a `w_m` would be a combination of
-  `W_0, …, W_{2^k − 1}`, all orthogonal to it. Not located as of 2026-12-02, searched as follows: a
-  statement of the forward direction on ℤ_[2] or on the tape; theoremsearch, three phrasings (the iff;
-  the coefficients vanishing; the polarity form, "takes both values"). Mathlib, pinned, outside WalshCoin's import closure: `fourierBasis_repr`
+  `𝔼_k w_m = Σ_{n<2^k} (w_m, w_n) w_n = 0` almost everywhere, while `w_m` is `±1` off the dyadic
+  points (Osipov's Rademacher functions are `r_k(x) = sign sin 2^k πx`, 0 at those points; page 2 of
+  the filed PDF, read), so `w_m` is not almost everywhere constant on any dyadic interval of length
+  `2^{−k}`, in particular not constant on its interior. On Demeter's route, without identifying his
+  `W_n` (defined by a recursive formula not on the filed page) with Osipov's `w_n`: the first `2^k`
+  functions `W_0, …, W_{2^k − 1}` span the functions constant on those intervals (Lemma 4.2) and are
+  orthogonal to any later `W_m` (the proof of Lemma 4.2 uses that the `W_n` are orthogonal), so a
+  later `W_m` constant on them would be orthogonal to itself, so 0 in `L²`, against the linear
+  independence of the `W_n` that the same proof asserts. Not located as of 2026-12-02, searched
+  as follows: a statement of the forward direction on ℤ_[2] or on the tape; theoremsearch, three
+  phrasings (the iff; the coefficients vanishing; the polarity form, "takes both values"); GitHub code
+  search, `extension:lean`, three queries varied by axis: `walsh constant cylinder iff
+  -repo:timbrigham/ZeroParadox` (34, `incomplete_results: false`; first page, snippets: finite Walsh
+  inversion of cylinder indicators in `openai/math`, prime-Walsh Stone reconstruction in
+  `michael-haufschild-gib/hgt`, none a forward direction), the polarity form `walsh dyadic "not
+  constant"` (0, false) and the digit-map form `walsh appr PadicInt -repo:timbrigham/ZeroParadox` (2,
+  false; two `moreisee/collatz-conjecture-lean` files, snippets, neither a Walsh statement). Mathlib, pinned, outside WalshCoin's import closure: `fourierBasis_repr`
   (`Mathlib/Analysis/Fourier/AddCircle.lean`), the circle analogue: the `i`-th coordinate in
   `fourierBasis` is `fourierCoeff f i`, the `haarAddCircle` integral against `fourier (-i)`. Corpus:
   `integral_comp_toZModPow` (`ZeroParadox/Valuation/PadicKozyrev.lean`, ℂ-valued, every prime): the
@@ -307,24 +344,45 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   direction. Adjacent, snippet read only: `Polarnova/FABL`,
   `FABL/Chapter01/ProbabilityDensitiesAndConvolution.lean`, `binaryWalshBasis_repr_eq_binaryFourierCoeff`,
   docstring "Coordinates in the Mathlib-backed binary Walsh basis are the uniform Fourier
-  coefficients", on a finite cube under the uniform average. Not located as of 2026-12-02, searched
-  as follows: the converse (coordinates equal to `μ`-integrals for every `f` force orthonormality) or
-  the equivalence, for Walsh products or for a general basis and measure; the family form of
-  `walsh_orthogonal_iff`; the diagonal for every probability measure. `exact?` in a scratch file
-  importing the WalshCoin build of commit `fcace1d4`, on the five goals of `walsh_pairwise_orthogonal_iff`,
+  coefficients", on a finite cube under the uniform average. The converse direction, for a general
+  family in a Hilbert space, is frame theory; statement text only (theoremsearch, 2026-12-02, the
+  pages not opened): for a Parseval frame of a separable Hilbert space, being a Riesz basis, being an
+  orthonormal basis and every vector having norm 1 are equivalent (Khachiaa, arXiv:2409.03423,
+  Lemma 7, citing that paper's reference [1]); a Parseval frame is an orthonormal basis iff every
+  vector has norm 1, the proof applying the Parseval identity at `h = φ_j` (Jorgensen and Tian,
+  arXiv:1712.07267, Lemma 3.16). Where the `μ`-pairing is an inner product on the functions of the
+  residue, the formula for every `f` is the reconstruction `f = Σ_T ⟨f, b_T⟩_μ b_T`, so the products
+  are a Parseval frame there, and a basis of a finite-dimensional space is a Riesz basis:
+  `walsh_orthonormal_of_repr_eq_integral` is then an instance of that abstract fact, its proof the
+  formula at `f = walshCellBasis n S`. What the Lean statement adds: it is for every measure `μ` on
+  ℤ_[2], with no hypothesis that the `μ`-pairing is an inner product (it can be degenerate, and for a
+  measure that is not finite the Bochner integral's value 0 on non-integrable functions enters) and no
+  finiteness hypothesis, and the orthonormality-to-formula direction derives that `μ` is a
+  probability measure (`isProbabilityMeasure_of_walsh_orthonormal`) rather than assuming it. Not
+  located as of 2026-12-02, searched as follows: the converse (coordinates equal to `μ`-integrals for
+  every `f` force orthonormality) or the equivalence, for Walsh products on ℤ_[2] or on the tape
+  under an arbitrary measure; the family form of `walsh_orthogonal_iff`; the diagonal for every
+  probability measure. `exact?` in a scratch file importing the WalshCoin build of commit
+  `fcace1d4`, on the five goals of `walsh_pairwise_orthogonal_iff`,
   `integral_walsh_mul_self`, `isProbabilityMeasure_of_walsh_orthonormal`,
   `walsh_orthonormal_of_repr_eq_integral` and `walshCellBasis_repr_eq_integral_iff_orthonormal`: five
   "could not close the goal"; with `import Mathlib` alone on four goals in Mathlib's vocabulary (a
   measure with `∫ 1 = 1` is a probability measure; for a `Module.Basis` of a real inner product space,
   coordinates equal to inner products iff `Orthonormal`, and the converse half alone; a real function
   of absolute value 1 has `∫ f * f = 1` under a probability measure): four "could not close the
-  goal". GitHub code search: Lean `walsh orthonormal repr integral` (15, `incomplete_results: false`;
-  first page: `chenle02/walsh-integral-lean` Gaussian white noise, `Jiyuan-Tan/CausalSmith`
-  `WalshExpansion.lean`, a finite-cube Walsh expansion, FABL above), Lean `walsh IsProbabilityMeasure
-  orthonormal` (12, false; CausalSmith `blockMean_columnWalsh_orthonormal` over `Fin m`, none a
-  converse), Lean `orthonormal_of_repr` (0, false), Isabelle `extension:thy` "walsh orthonormal" (0,
-  false), Coq `extension:v` "walsh orthonormal" (2, false; two `Horsocrates/theory-of-systems-coq`
-  files, a finite Walsh–Hadamard Plancherel), Agda `extension:agda` "walsh orthonormal" (0, false).
+  goal". GitHub code search, the Lean counts with the qualifier `language:Lean` and, re-run
+  2026-12-02, with `extension:lean -repo:timbrigham/ZeroParadox`: `walsh orthonormal repr integral`
+  (15 and 24, `incomplete_results: false`; first page: `chenle02/walsh-integral-lean` Gaussian white
+  noise, `Jiyuan-Tan/CausalSmith` `WalshExpansion.lean`, a finite-cube Walsh expansion, FABL above),
+  `walsh IsProbabilityMeasure orthonormal` (12 and 20, false; CausalSmith
+  `blockMean_columnWalsh_orthonormal` over `Fin m`, none a converse), `orthonormal_of_repr` (0 and 0,
+  false); Isabelle `extension:thy` "walsh orthonormal" (0, false), Coq `extension:v` "walsh
+  orthonormal" (2, false; `Horsocrates/theory-of-systems-coq@8551381`, both files read at that
+  commit: `src/process/ProcessFourierON.v`, a finite Walsh–Hadamard Plancherel over ℚ,
+  `parseval_walsh`, `‖Hf‖² = N‖f‖²` for `N = 2 ^ k`; `src/stdlib/ReductionAtlasParity.v`, the parity
+  character `χ(p) = (−1) ^ p` with the one-bit Hadamard Gram identity `H₁ᵀH₁ = 2I`,
+  `w1_orthogonality`), Agda `extension:agda` "walsh orthonormal" (0, false). theoremsearch, the
+  frame-theory statements above retrieved by `paper_filter` (2409.03423 and 1712.07267).
   theoremsearch, three phrasings (coefficients equal integrals iff orthonormal; Walsh orthonormality
   forcing Haar measure on level-`n` cylinders; one `formal`, "basis representation equals inner
   product with basis vector iff orthonormal": `OrthonormalBasis.repr_apply_apply` and neighbours, no
@@ -332,6 +390,36 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   if the basis is orthonormal": `OrthonormalBasis.repr_apply_apply`, `OrthonormalBasis.inner_eq_ite`,
   no converse; "integral of constant one equals one implies probability measure": `integral_one`,
   `lintegral_one` and neighbours, no such implication). Each null is evidence about those queries.
+- § G, the marginal characterization (`walsh_orthonormal_iff_integral_comp_toZModPow_eq`). Corpus:
+  `integral_comp_toZModPow` (`ZeroParadox/Valuation/PadicKozyrev.lean`, ℂ-valued), the `haarZp`
+  side: the integral of a function of the residue is the uniform average over `ZMod (p ^ n)`. Lean,
+  snippets read only (code search 2026-12-02), not elaborated:
+  `x1xhlol/collatz-two-coordinate-obstruction@a7275d5`, `formal-sharp-haar/source/PadicHaarCylinder.lean`,
+  `padicThreeHaar_projection_eq_uniform`: the push-forward of `padicThreeHaar` (defined outside the
+  snippet) under `toZModPow k` is the uniform measure on `ZMod (3 ^ k)`, the Haar side at `p = 3`;
+  in `formal-sharp-haar/source/SyracuseCylinderTransitions.lean` there, a statement whose snippet
+  gives equal push-forwards under `toZModPow k` from equal masses on every residue class mod `3 ^ k`.
+  Neither names an orthonormal family. Not located as of 2026-12-02, searched as follows: for a
+  measure `μ`, orthonormality of the Walsh products (the characters of `ZMod (2 ^ n)` read through the
+  residue map) under `μ` iff `μ` integrates every function of the residue as Haar measure does, on
+  ℤ_[2], ℤ_p, the tape or `[0, 1]`. `exact?` in a scratch file importing the WalshCoin build of
+  commit `c67f69ff`, on the iff and on "equal integrals of every residue function give equal
+  push-forwards to `ZMod (2 ^ n)`": two "could not close the goal". theoremsearch, three phrasings
+  varied by axis (vocabulary: characters of a finite abelian group orthonormal in `L²(μ)` iff `μ` is
+  the uniform measure, hits: orthogonality under Haar measure only; polarity: a probability measure
+  on the p-adic integers uniform on every `ℤ/p^nℤ` is Haar measure, hits: Haar measure's uniqueness
+  under translation, measures uniform on residue classes of a scheme; the Walsh form: the first `2^n`
+  Walsh functions orthonormal under a measure iff it gives mass `2^{−n}` to each dyadic interval,
+  hits: orthonormality under Lebesgue measure only) and one `formal` (the push-forward of Haar
+  measure on the p-adic integers to `ZMod (p ^ n)` is uniform: `AddEquiv.isAddHaarMeasure_map`,
+  `PadicInt.toZModPow`, no such statement). GitHub code search, `extension:lean`: `toZModPow
+  Measure.map` (47, `incomplete_results: false`; the `x1xhlol` files above), `haar toZModPow
+  integral` (118, false; first page: Haar-side residue integrals on ℤ_[3] and in `openai/math`),
+  `orthonormal toZModPow` (9, false; none an orthonormality statement on residues) and `profinite
+  haar measure "quotient" uniform` (313, false; first page: uniform residue projections of Haar
+  measure on profinite integers, none with a measure other than Haar's). That uniform depth-`n`
+  marginals at every `n` determine `haarZp` is not stated here. Each null is evidence about those
+  queries.
 
 ## Fences
 

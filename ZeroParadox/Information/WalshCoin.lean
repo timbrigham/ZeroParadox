@@ -846,6 +846,80 @@ example : (∀ S T : Finset ℕ, S ⊆ Finset.range 1 → T ⊆ Finset.range 1 �
     rw [← heq, hI] at h
     simp [walsh_padicTape_zero, c, e] at h
 
+/-- `Statement:` for any measure `μ` on ℤ_[2], the products `walsh S ∘ padicTape`, `S ⊆ range n`,
+are orthonormal under `μ` iff `∫ f (toZModPow n x) ∂μ = ∫ f (toZModPow n x) ∂haarZp` for every
+`f : ZMod (2 ^ n) → ℝ`; both directions. -/
+theorem walsh_orthonormal_iff_integral_comp_toZModPow_eq (μ : Measure ℤ_[2]) (n : ℕ) :
+    (∀ S T : Finset ℕ, S ⊆ Finset.range n → T ⊆ Finset.range n →
+      ∫ x, walsh S (padicTape x) * walsh T (padicTape x) ∂μ = if S = T then 1 else 0) ↔
+    ∀ f : ZMod (2 ^ n) → ℝ,
+      ∫ x, f (PadicInt.toZModPow n x) ∂μ = ∫ x, f (PadicInt.toZModPow n x) ∂(haarZp (p := 2)) := by
+  refine ⟨fun hμ f => ?_, fun h S T hS hT => ?_⟩
+  · have hT : (∅ : Finset ℕ) ∈ (Finset.range n).powerset := by simp
+    have e : ∀ x : ℤ_[2], walsh ∅ (padicTape x) = 1 := fun x => by simp [walsh]
+    have h1 := (walshCellBasis_repr_eq_integral_iff_orthonormal μ n).2 hμ f ⟨∅, hT⟩
+    have h2 := walshCellBasis_repr_eq_integral n f ⟨∅, hT⟩
+    simp only [e, mul_one] at h1 h2
+    rw [← h1, ← h2]
+  · have key := h (fun r => walshCell n S r * walshCell n T r)
+    simp only [walshCell_toZModPow hS, walshCell_toZModPow hT] at key
+    rw [key, padic_walsh_orthonormal]
+
+/-- `Statement:` for any measure `μ` on ℤ_[2], the `T`-coordinate of every `f` in `walshCellBasis n`
+is `∫ f (toZModPow n x) * walsh T (padicTape x) ∂μ` iff
+`∫ f (toZModPow n x) ∂μ = ∫ f (toZModPow n x) ∂haarZp` for every `f : ZMod (2 ^ n) → ℝ`; both
+directions. -/
+theorem walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq (μ : Measure ℤ_[2])
+    (n : ℕ) :
+    (∀ (f : ZMod (2 ^ n) → ℝ) (T : Cells n),
+      (walshCellBasis n).repr f T = ∫ x, f (PadicInt.toZModPow n x) * walsh T.1 (padicTape x) ∂μ) ↔
+    ∀ f : ZMod (2 ^ n) → ℝ,
+      ∫ x, f (PadicInt.toZModPow n x) ∂μ = ∫ x, f (PadicInt.toZModPow n x) ∂(haarZp (p := 2)) :=
+  (walshCellBasis_repr_eq_integral_iff_orthonormal μ n).trans
+    (walsh_orthonormal_iff_integral_comp_toZModPow_eq μ n)
+
+-- Statement: CONTROL `(dirac 0 + dirac 1) / 2` on ℤ_[2]: the coefficient formula of
+-- `walshCellBasis_repr_eq_integral_iff_orthonormal` holds for it at `n = 1`.
+example : ∀ (f : ZMod (2 ^ 1) → ℝ) (T : Cells 1), (walshCellBasis 1).repr f T =
+    ∫ x, f (PadicInt.toZModPow 1 x) * walsh T.1 (padicTape x)
+      ∂((1/2 : NNReal) • (Measure.dirac (0 : ℤ_[2]) + Measure.dirac 1)) := by
+  set μ1 : Measure ℤ_[2] := (1/2 : NNReal) • (Measure.dirac 0 + Measure.dirac 1) with hμ1
+  have hI : ∀ g : ℤ_[2] → ℝ, ∫ x, g x ∂μ1 = (g 0 + g 1) / 2 := by
+    intro g
+    rw [hμ1, integral_smul_nnreal_measure, integral_add_measure (integrable_dirac enorm_lt_top)
+      (integrable_dirac enorm_lt_top), integral_dirac, integral_dirac]
+    simp only [NNReal.smul_def, smul_eq_mul]
+    push_cast
+    ring
+  have h1 : padicTape (1 : ℤ_[2]) = padicTape (2 ^ 0) := by simp
+  have b : walsh {0} (padicTape 1) = -1 := by rw [h1]; exact walsh_padicTape_two_pow (by simp)
+  have e : ∀ w, walsh ∅ w = 1 := fun w => by simp [walsh]
+  refine (walshCellBasis_repr_eq_integral_iff_orthonormal μ1 1).2 fun S T hS hT => ?_
+  simp only [Finset.range_one, Finset.subset_singleton_iff] at hS hT
+  rw [hI]
+  rcases hS with rfl | rfl <;> rcases hT with rfl | rfl <;> simp [walsh_padicTape_zero, b, e]
+
+-- Statement: CONTROL `(dirac 0 + dirac 1) / 2` on ℤ_[2]: the coefficient formula fails for it at
+-- `n = 2`.
+example : ¬ ∀ (f : ZMod (2 ^ 2) → ℝ) (T : Cells 2), (walshCellBasis 2).repr f T =
+    ∫ x, f (PadicInt.toZModPow 2 x) * walsh T.1 (padicTape x)
+      ∂((1/2 : NNReal) • (Measure.dirac (0 : ℤ_[2]) + Measure.dirac 1)) := by
+  set μ1 : Measure ℤ_[2] := (1/2 : NNReal) • (Measure.dirac 0 + Measure.dirac 1) with hμ1
+  have hI : ∀ g : ℤ_[2] → ℝ, ∫ x, g x ∂μ1 = (g 0 + g 1) / 2 := by
+    intro g
+    rw [hμ1, integral_smul_nnreal_measure, integral_add_measure (integrable_dirac enorm_lt_top)
+      (integrable_dirac enorm_lt_top), integral_dirac, integral_dirac]
+    simp only [NNReal.smul_def, smul_eq_mul]
+    push_cast
+    ring
+  have h1 : padicTape (1 : ℤ_[2]) = padicTape (2 ^ 0) := by simp
+  have c : walsh {1} (padicTape 1) = 1 := by rw [h1, padicTape_two_pow]; simp [walsh, bitChar]
+  have e : ∀ w, walsh ∅ w = 1 := fun w => by simp [walsh]
+  intro h
+  have h2 := (walshCellBasis_repr_eq_integral_iff_orthonormal μ1 2).1 h {1} ∅ (by simp) (by simp)
+  rw [hI] at h2
+  simp [walsh_padicTape_zero, c, e] at h2
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -910,4 +984,6 @@ open ZeroParadox
 #print axioms isProbabilityMeasure_of_walsh_orthonormal
 #print axioms walsh_orthonormal_of_repr_eq_integral
 #print axioms walshCellBasis_repr_eq_integral_iff_orthonormal
+#print axioms walsh_orthonormal_iff_integral_comp_toZModPow_eq
+#print axioms walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq
 end PurityCheck
