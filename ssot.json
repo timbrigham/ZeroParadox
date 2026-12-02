@@ -481494,7 +481494,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5754,
+        "declarations": 5757,
         "files": 277
       },
       "entries": [
@@ -530076,6 +530076,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "3af8125f-c829-4b51-9def-9acd4a28dbb0",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_copy_breaks_size",
+            "short": "MLRandom_copy_breaks_size"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_copy_breaks_size",
+            "short": "MLRandom_copy_breaks_size",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc h fix 1 (2026-12-01): copy of a tape with computable prefix map stays within K(t)+c; Martin-Lof random fair tape's copy breaks every Nat.size t + c; clock and copy against the one bound Nat.size t + c.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "3b0a6fc4-e902-473a-90e5-abd49e0b23ba",
           "new": {
@@ -577946,6 +577983,43 @@
             "role": []
           },
           "reason": "LawvereTaboo: the general fixed-point-free-endomap principle implies weak excluded middle (choice-free), making Lawvere.lean's classical essential rather than accidental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "75c7e2b2-65e2-4595-9d11-550bf859ada0",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.clock_vs_copy_size",
+            "short": "clock_vs_copy_size"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.clock_vs_copy_size",
+            "short": "clock_vs_copy_size",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc h fix 1 (2026-12-01): copy of a tape with computable prefix map stays within K(t)+c; Martin-Lof random fair tape's copy breaks every Nat.size t + c; clock and copy against the one bound Nat.size t + c.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -673504,6 +673578,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e7180638-7468-46f6-8840-d2980cb6d152",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.copy_within_count_of_computable",
+            "short": "copy_within_count_of_computable"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.copy_within_count_of_computable",
+            "short": "copy_within_count_of_computable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc h fix 1 (2026-12-01): copy of a tape with computable prefix map stays within K(t)+c; Martin-Lof random fair tape's copy breaks every Nat.size t + c; clock and copy against the one bound Nat.size t + c.",
           "verify": {
             "axioms": null,
             "sorry_free": null

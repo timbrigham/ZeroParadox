@@ -791,6 +791,12 @@ example : (⊤ : ℕ → Bool) = fun _ => true := rfl
 #check @ZeroParadox.clock_vs_copy
 -- Statement: CONTROL, at ⊥ of `ℕ → Bool` the copy stays within `K(t) + c` for all `t` and `x`.
 #check @ZeroParadox.bot_copy_within_count
+-- Statement: for an optimal `U` and a Martin-Löf random fair tape `w`, against the one bound
+--   `Nat.size t + c`: the clock run stays within it and the copy run breaks it at every start.
+#check @ZeroParadox.clock_vs_copy_size
+-- Statement: for an optimal `U` and a tape whose prefix map is computable, the copy stays within
+--   `K(t) + c` for all `t` and `x`, with `c` depending on the tape.
+#check @ZeroParadox.copy_within_count_of_computable
 -- Statement: for an optimal `U`, one `c` has, at every depth `t` and start `x`, a length-`t` string `s`
 --   with `t ≤ condK U (x ++ s) x + c`.
 #check @ZeroParadox.ensemble_copy_has_heavy_branch

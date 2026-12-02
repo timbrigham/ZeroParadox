@@ -1,6 +1,7 @@
 -- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): conservation of information under computable maps with random input: a computable map of a coin's bits and a start adds, beyond the start, at most the bits' complexity; copying a Martin-Löf random fair tape's bits breaks every bound `K(t) + c`, while firing a computable step once per success stays within the binary length of `t`. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Computability.IterateComplexity
 import ZeroParadox.Information.EnsembleTape
+import ZeroParadox.Valuation.KolmogorovComputableBounds
 import Mathlib.Tactic
 
 /-!
@@ -167,6 +168,27 @@ theorem bot_copy_within_count (U : Map) (hU : isOptimalConditional U) :
     _ ≤ (plainKNat U t + c2) + c1 := by gcongr; exact (h2 t).1
     _ = plainKNat U t + ((c1 + c2 : ℕ) : ℕ∞) := by push_cast; ring
 
+/-- `Statement:` for an optimal `U` and a tape `w` whose prefix map `n ↦ w↾n` is computable, some `c`
+(depending on `w`) has `condK U (tapeCopyState w t x) x ≤ K(t) + c` for all `t` and `x`. -/
+theorem copy_within_count_of_computable (U : Map) (hU : isOptimalConditional U) (w : ℕ → Bool)
+    (hw : Computable (fun n : ℕ => _root_.cantorPrefix w n)) :
+    ∃ c : ℕ, ∀ (t : ℕ) (x : BitString),
+      condK U (tapeCopyState w t x) x ≤ plainKNat U t + (c : ℕ∞) := by
+  obtain ⟨c1, h1⟩ := condK_read_le_plainK U hU (fun s x => x ++ s)
+    ((Computable.list_append.comp Computable.snd Computable.fst))
+  obtain ⟨c2, h2⟩ := plainK_code_le_plainKNat _ hw U hU
+  refine ⟨c1 + c2, fun t x => ?_⟩
+  calc condK U (tapeCopyState w t x) x ≤ plainK U (_root_.cantorPrefix w t) + c1 := h1 _ x
+    _ ≤ (plainKNat U t + c2) + c1 := by gcongr; exact h2 t
+    _ = plainKNat U t + ((c1 + c2 : ℕ) : ℕ∞) := by push_cast; ring
+
+/-- `Statement:` CONTROL, for an optimal `U` a Martin-Löf random fair tape fails the hypothesis of
+`copy_within_count_of_computable`: its prefix map is not computable (`MLRandom_prefix_not_computable`). -/
+example (U : Map) (hU : isOptimalConditional U) {w : ℕ → Bool}
+    (hw : MLRandom (trials (1 / 2) (by norm_num)) w) :
+    ¬ Computable (fun n : ℕ => _root_.cantorPrefix w n) :=
+  (MLRandom_prefix_not_computable U hU hw).2
+
 /-- `Statement:` the copy separates tapes: different depth-`t` prefixes give different copy states. -/
 example (w w' : ℕ → Bool) (t : ℕ) (x : BitString)
     (h : _root_.cantorPrefix w t ≠ _root_.cantorPrefix w' t) :
@@ -214,6 +236,58 @@ theorem clock_vs_copy (U : Map) (hU : isOptimalConditional U) (f : BitString →
   gcongr
   exact Nat.size_le_size (tapeSuccesses_le w t)
 
+/-- `Statement:` for an optimal `U`, a Martin-Löf random fair tape `w` and every `x`, no `c` has
+`condK U (tapeCopyState w t x) x ≤ Nat.size t + c` for all `t`. -/
+theorem MLRandom_copy_breaks_size (U : Map) (hU : isOptimalConditional U)
+    {w : ℕ → Bool} (hw : MLRandom (trials (1 / 2) (by norm_num)) w) (x : BitString) :
+    ¬ ∃ c : ℕ, ∀ t : ℕ, condK U (tapeCopyState w t x) x ≤ (Nat.size t : ℕ∞) + (c : ℕ∞) := by
+  rintro ⟨c, hc⟩
+  obtain ⟨c2, h2⟩ := plainK_le_condK_append U hU x
+  have ht := brudno_fair_of_MLRandom U hU hw
+  have hev : ∀ᶠ N : ℕ in Filter.atTop,
+      (1 / 2 : ℝ) < ((plainK U (_root_.cantorPrefix w N)).toNat : ℝ) / N :=
+    ht.eventually (lt_mem_nhds (by norm_num))
+  obtain ⟨N0, hN0⟩ := Filter.eventually_atTop.1 hev
+  set m := N0 + c + c2 + 8 with hm
+  set k := 2 * m with hk
+  have hub : plainK U (_root_.cantorPrefix w (2 ^ k)) ≤ ((k + 1 + c + c2 : ℕ) : ℕ∞) := by
+    calc plainK U (_root_.cantorPrefix w (2 ^ k))
+        ≤ condK U (tapeCopyState w (2 ^ k) x) x + c2 := h2 _
+      _ ≤ ((Nat.size (2 ^ k) : ℕ∞) + c) + c2 := by gcongr; exact hc _
+      _ = ((k + 1 + c + c2 : ℕ) : ℕ∞) := by rw [Nat.size_pow]; push_cast; ring
+  have hfin : (plainK U (_root_.cantorPrefix w (2 ^ k))).toNat ≤ k + 1 + c + c2 := by
+    have := (ENat.toNat_le_toNat hub (ENat.natCast_ne_top _))
+    exact this.trans_eq (ENat.toNat_natCast _)
+  have hmm : m < 2 ^ m := Nat.lt_two_pow_self
+  have hsq : 2 ^ k = 2 ^ m * 2 ^ m := by rw [hk, two_mul, pow_add]
+  have hbig : 2 * (k + 1 + c + c2) < 2 ^ k := by
+    rw [hsq]
+    have h1 : m * m ≤ 2 ^ m * 2 ^ m := Nat.mul_le_mul hmm.le hmm.le
+    have h2 : 2 * (k + 1 + c + c2) < m * m := by
+      rw [hk]; nlinarith
+    omega
+  have hN : N0 ≤ 2 ^ k := by omega
+  have hlt := hN0 _ hN
+  have hpos : (0 : ℝ) < (2 ^ k : ℕ) := by positivity
+  rw [lt_div_iff₀ (by exact_mod_cast hpos)] at hlt
+  have : ((plainK U (_root_.cantorPrefix w (2 ^ k))).toNat : ℝ) ≤ (k + 1 + c + c2 : ℕ) := by
+    exact_mod_cast hfin
+  have hb : ((2 * (k + 1 + c + c2) : ℕ) : ℝ) < ((2 ^ k : ℕ) : ℝ) := by exact_mod_cast hbig
+  push_cast at hb this hlt
+  linarith
+
+/-- `Statement:` for an optimal `U`, a computable `f` and a Martin-Löf random fair tape `w`, against
+the one bound `Nat.size t + c`: some `c` has `condK U (f^[tapeSuccesses w t] x) x ≤ Nat.size t + c`
+for all `t` and `x`; and for every `x` no `c` has `condK U (tapeCopyState w t x) x ≤ Nat.size t + c`
+for all `t`. -/
+theorem clock_vs_copy_size (U : Map) (hU : isOptimalConditional U) (f : BitString → BitString)
+    (hf : Computable f) {w : ℕ → Bool} (hw : MLRandom (trials (1 / 2) (by norm_num)) w) :
+    (∃ c : ℕ, ∀ (t : ℕ) (x : BitString),
+      condK U (f^[tapeSuccesses w t] x) x ≤ (Nat.size t : ℕ∞) + (c : ℕ∞)) ∧
+    ∀ x : BitString,
+      ¬ ∃ c : ℕ, ∀ t : ℕ, condK U (tapeCopyState w t x) x ≤ (Nat.size t : ℕ∞) + (c : ℕ∞) :=
+  ⟨(clock_vs_copy U hU f hf hw).1, MLRandom_copy_breaks_size U hU hw⟩
+
 /-! ### § IV. The ensemble at depth `t` -/
 
 /-- `Statement:` for an optimal `U`, some `c` has, for every `t` and `x`, a bit string `s` of length
@@ -249,8 +323,11 @@ open ZeroParadox
 #print axioms copy_within_const
 #print axioms MLRandom_copy_breaks_count
 #print axioms bot_copy_within_count
+#print axioms copy_within_count_of_computable
 #print axioms tapeSuccesses
 #print axioms tapeSuccesses_le
 #print axioms clock_vs_copy
+#print axioms MLRandom_copy_breaks_size
+#print axioms clock_vs_copy_size
 #print axioms ensemble_copy_has_heavy_branch
 end PurityCheck

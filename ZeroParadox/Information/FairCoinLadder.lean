@@ -443,6 +443,14 @@ example {i j : ℕ} (hij : i ≠ j) :
 example (i : ℕ) : ∫ w, sgnCoord i w * sgnCoord i w ∂fairTape = 1 :=
   integral_sgnCoord_sq _ _ i
 
+-- Statement: the diagonal: for `p ≤ 1`, `∫ sgnCoord i ^ 2 - (∫ sgnCoord i) ^ 2` under `trials p hp`
+-- (the variance) is `1 - (2p - 1)²`.
+example (p : NNReal) (hp : p ≤ 1) (i : ℕ) :
+    ∫ w, sgnCoord i w * sgnCoord i w ∂(trials p hp)
+      - (∫ w, sgnCoord i w ∂(trials p hp)) * (∫ w, sgnCoord i w ∂(trials p hp))
+      = 1 - (2 * (p : ℝ) - 1) ^ 2 := by
+  rw [integral_sgnCoord_sq, integral_sgnCoord]; ring
+
 /-- `Statement:` under `haarZp` on ℤ_[2], `∫ sgnCoord i (padicTape x) * sgnCoord j (padicTape x)` is
 `1` if `i = j` and `0` otherwise. -/
 theorem padic_sgnDigit_orthonormal {i j : ℕ} :
@@ -455,6 +463,46 @@ theorem padic_sgnDigit_orthonormal {i j : ℕ} :
   split_ifs with hij
   · subst hij; exact integral_sgnCoord_sq _ _ i
   · exact (sgnCoord_orthogonal_iff _ _ hij).2 rfl
+
+/-- `Statement:` digit 0 of `x : ℤ_[2]` is `true` iff the residue `PadicInt.toZModPow 1 x` is
+nonzero. -/
+example (x : ℤ_[2]) : padicTape x 0 = decide (PadicInt.toZModPow 1 x ≠ 0) := by
+  have h0 : x.appr 0 = 0 := by simpa using PadicInt.appr_lt x 0
+  have h1 : x.appr 1 < 2 := by simpa using PadicInt.appr_lt x 1
+  have hz : PadicInt.toZModPow 1 x = ((x.appr 1 : ℕ) : ZMod (2 ^ 1)) := rfl
+  simp only [padicTape, h0, hz]
+  interval_cases (x.appr 1) <;> decide
+
+/-- `Statement:` the `±1` function of digit 0, `x ↦ -sgnCoord 0 (padicTape x)` (`(-1) ^ digit 0`), is a
+character of `(ℤ_[2], +)`: its value at `x + y` is the product of its values at `x` and at `y`. -/
+example (x y : ℤ_[2]) :
+    -sgnCoord 0 (padicTape (x + y)) = (-sgnCoord 0 (padicTape x)) * (-sgnCoord 0 (padicTape y)) := by
+  have key : ∀ z : ℤ_[2], padicTape z 0 = decide (PadicInt.toZModPow 1 z ≠ 0) := by
+    intro z
+    have h0 : z.appr 0 = 0 := by simpa using PadicInt.appr_lt z 0
+    have h1 : z.appr 1 < 2 := by simpa using PadicInt.appr_lt z 1
+    have hz : PadicInt.toZModPow 1 z = ((z.appr 1 : ℕ) : ZMod (2 ^ 1)) := rfl
+    simp only [padicTape, h0, hz]
+    interval_cases (z.appr 1) <;> decide
+  have hx : padicTape (x + y) 0 = xor (padicTape x 0) (padicTape y 0) := by
+    rw [key, key, key, map_add]
+    generalize PadicInt.toZModPow 1 x = a
+    generalize PadicInt.toZModPow 1 y = b
+    revert a b; decide
+  simp only [sgnCoord, hx]
+  cases padicTape x 0 <;> cases padicTape y 0 <;> norm_num
+
+/-- `Statement:` CONTROL, the `±1` function of digit 1 is not a character of `(ℤ_[2], +)`: digit 1 of
+`1` is `false` and digit 1 of `1 + 1` is `true` (the carry), so its value at `1 + 1` is `-1` and the
+product of its values at `1` and `1` is `1`. -/
+example : -sgnCoord 1 (padicTape (1 + 1)) ≠
+    (-sgnCoord 1 (padicTape 1)) * (-sgnCoord 1 (padicTape 1)) := by
+  have a11 : (1 : ℤ_[2]).appr 1 = 1 := appr_two_eq_of 1 1 1 (by norm_num) (by simp)
+  have a12 : (1 : ℤ_[2]).appr 2 = 1 := appr_two_eq_of 1 2 1 (by norm_num) (by simp)
+  have b1 : (1 + 1 : ℤ_[2]).appr 1 = 0 := appr_two_eq_of _ 1 0 (by norm_num) (by norm_num)
+  have b2 : (1 + 1 : ℤ_[2]).appr 2 = 2 := appr_two_eq_of _ 2 2 (by norm_num) (by norm_num)
+  simp only [sgnCoord, padicTape, a11, a12, b1, b2]
+  norm_num
 
 end ZeroParadox
 
