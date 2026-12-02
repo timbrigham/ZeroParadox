@@ -666,15 +666,55 @@ theorem integrable_walsh_mul (S T : Finset ℕ) :
     (Filter.Eventually.of_forall fun x => by
       rw [Real.norm_eq_abs, abs_mul, abs_walsh, abs_walsh]; norm_num)
 
+/-- `Statement:` for a finite measure `μ` on ℤ_[2] under which the products `walsh S ∘ padicTape`,
+`S ⊆ range n`, are orthonormal, the `T`-coordinate of `f` in `walshCellBasis n` is
+`∫ f (toZModPow n x) * walsh T (padicTape x) ∂μ`. -/
+theorem walshCellBasis_repr_eq_integral_of_orthonormal (μ : Measure ℤ_[2]) [IsFiniteMeasure μ]
+    (n : ℕ)
+    (hμ : ∀ S T : Finset ℕ, S ⊆ Finset.range n → T ⊆ Finset.range n →
+      ∫ x, walsh S (padicTape x) * walsh T (padicTape x) ∂μ = if S = T then 1 else 0)
+    (f : ZMod (2 ^ n) → ℝ) (T : Cells n) :
+    (walshCellBasis n).repr f T = ∫ x, f (PadicInt.toZModPow n x) * walsh T.1 (padicTape x) ∂μ := by
+  have hint : ∀ S T : Finset ℕ,
+      Integrable (fun x : ℤ_[2] => walsh S (padicTape x) * walsh T (padicTape x)) μ := fun S T =>
+    Integrable.of_bound
+      (((measurable_walsh S).comp continuous_padicTape.measurable).mul
+        ((measurable_walsh T).comp continuous_padicTape.measurable)).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall fun x => by
+        rw [Real.norm_eq_abs, abs_mul, abs_walsh, abs_walsh]; norm_num)
+  simp_rw [walsh_expansion_repr n f, Finset.sum_mul, mul_assoc]
+  rw [integral_finsetSum _ (fun S _ => (hint S.1 T.1).const_mul _)]
+  simp_rw [integral_const_mul]
+  have hST : ∀ S : Cells n, ∫ x, walsh S.1 (padicTape x) * walsh T.1 (padicTape x) ∂μ =
+      if S = T then 1 else 0 := by
+    intro S
+    rw [hμ _ _ (Finset.mem_powerset.1 S.2) (Finset.mem_powerset.1 T.2)]
+    by_cases h : S = T
+    · subst h; simp
+    · have h2 : S.1 ≠ T.1 := fun e => h (Subtype.ext e)
+      simp [h, h2]
+  simp_rw [hST]
+  simp
+
 /-- `Statement:` the `T`-coordinate of `f` in `walshCellBasis n` is
 `∫ f (toZModPow n x) * walsh T (padicTape x) ∂haarZp`. -/
 theorem walshCellBasis_repr_eq_integral (n : ℕ) (f : ZMod (2 ^ n) → ℝ) (T : Cells n) :
     (walshCellBasis n).repr f T =
-      ∫ x, f (PadicInt.toZModPow n x) * walsh T.1 (padicTape x) ∂(haarZp (p := 2)) := by
-  simp_rw [walsh_expansion_repr n f, Finset.sum_mul, mul_assoc]
-  rw [integral_finsetSum _ (fun S _ => (integrable_walsh_mul S.1 T.1).const_mul _)]
-  simp_rw [integral_const_mul, padic_walsh_orthonormal]
-  simp
+      ∫ x, f (PadicInt.toZModPow n x) * walsh T.1 (padicTape x) ∂(haarZp (p := 2)) :=
+  walshCellBasis_repr_eq_integral_of_orthonormal _ n
+    (fun S T _ _ => padic_walsh_orthonormal S T) f T
+
+-- Statement: `walshCellBasis_repr_eq_integral` at `f = walshCellBasis n S` gives, for `S T : Cells n`,
+-- `∫ walsh S (padicTape x) * walsh T (padicTape x) ∂haarZp = (Finsupp.single S 1) T`.
+example (n : ℕ) (S T : Cells n) :
+    ∫ x, walsh S.1 (padicTape x) * walsh T.1 (padicTape x) ∂(haarZp (p := 2)) =
+      (Finsupp.single S (1 : ℝ)) T := by
+  have h := walshCellBasis_repr_eq_integral n (walshCellBasis n S) T
+  rw [Module.Basis.repr_self] at h
+  rw [h]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
+  simp only [walshCellBasis_apply]
+  rw [walshCell_toZModPow (Finset.mem_powerset.1 S.2)]
 
 /-- `Statement:` coefficients `c` with `f (toZModPow n x) = ∑ S, c S * walsh S (padicTape x)` for
 every `x : ℤ_[2]` are the coordinates of `f` in `walshCellBasis n`. -/
@@ -704,6 +744,16 @@ example : ∃ (f : ZMod (2 ^ 1) → ℝ) (T : Cells 1), (walshCellBasis 1).repr 
   have h0 : walshCell 1 {0} 0 = 1 := by
     unfold walshCell; simp only [ZMod.val_zero, Nat.cast_zero]; exact walsh_padicTape_zero _
   simp [S0, E, h0, walsh]
+
+-- Statement: CONTROL `dirac 0` on ℤ_[2] fails the orthonormality hypothesis of
+-- `walshCellBasis_repr_eq_integral_of_orthonormal` at `n = 1`.
+example : ¬ ∀ S T : Finset ℕ, S ⊆ Finset.range 1 → T ⊆ Finset.range 1 →
+      ∫ x, walsh S (padicTape x) * walsh T (padicTape x) ∂(Measure.dirac (0 : ℤ_[2])) =
+        if S = T then 1 else 0 := by
+  intro h
+  have := h {0} ∅ (by simp) (by simp)
+  rw [integral_dirac] at this
+  simp [walsh_padicTape_zero] at this
 
 end ZeroParadox
 
@@ -761,6 +811,7 @@ open ZeroParadox
 #print axioms walshCellBasis_apply
 #print axioms walsh_expansion_repr
 #print axioms integrable_walsh_mul
+#print axioms walshCellBasis_repr_eq_integral_of_orthonormal
 #print axioms walshCellBasis_repr_eq_integral
 #print axioms walsh_expansion_unique
 end PurityCheck

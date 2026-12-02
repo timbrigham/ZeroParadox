@@ -24,8 +24,9 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
 - § F. `walsh_mul_walsh`: `walsh S * walsh T = walsh (S ∆ T)`, pointwise. `walsh_padicTape_eq_of_appr_eq`:
   for `S ⊆ range n`, `walsh S ∘ padicTape` is constant on each depth-`n` cell, the cell being agreement
   of `appr n` (`appr_eq_iff_padicTape_eq`, `padicTape_preimage_cylinder`, `PoleWithinEnsemble.lean`
-  § XI); `toZModPow_eq_iff_appr_eq` restates the cell as equal residues mod `p ^ n`, on ℤ_[p] for
-  every prime `p` (with `appr_eq_of_toZModPow_eq`; the `p = 3` instance is an `example`).
+  § XI); `toZModPow_eq_iff_appr_eq` restates agreement of `appr n` (the depth-`n` cell, at `p = 2`)
+  as equal residues mod `p ^ n`, on ℤ_[p] for every prime `p`; `appr_eq_of_toZModPow_eq` carries
+  `k ≤ n`: equal residues mod `p ^ n` give `x.appr k = y.appr k` (the `p = 3` instance is an `example`).
   `walshCell_linearIndependent`, `walshCell_span`, `walshCellBasis`: the `2 ^ n` products read on
   `ZMod (2 ^ n)` are a basis of `ZMod (2 ^ n) → ℝ`. `exists_walsh_expansion`: every real function of
   the residue `toZModPow n x` is a combination of the `walsh S (padicTape x)`, `S ⊆ range n`.
@@ -35,8 +36,12 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   (`appr_two_pow`, `padicTape_two_pow`, `walsh_padicTape_zero`, `walsh_padicTape_two_pow`).
   `Statement:` `walshCellBasis_repr_eq_integral`: the coordinate of `f` at `T` in `walshCellBasis n`
   is `∫ f (toZModPow n x) * walsh T (padicTape x) ∂haarZp`; `walsh_expansion_repr` is the expansion
-  with those coordinates (`walshCellBasis_apply`); `walsh_expansion_unique`: any coefficient family
-  expanding `f` on ℤ_[2] is those coordinates.
+  with those coordinates (`walshCellBasis_apply`); `walsh_expansion_unique`: any family
+  `c : Cells n → ℝ` with `f (toZModPow n x) = ∑ S, c S * walsh S (padicTape x)` for every `x : ℤ_[2]`
+  is those coordinates (`f` is a function of the residue).
+  `Statement:` `walshCellBasis_repr_eq_integral_of_orthonormal`: the same coordinate formula with
+  `haarZp` replaced by any finite measure `μ` on ℤ_[2] under which the products `walsh S ∘ padicTape`,
+  `S ⊆ range n`, are orthonormal.
 
 ## Directions
 
@@ -59,9 +64,15 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   (orthonormal gives independent, one way); `walshCell_span` is that independence and the count
   `2 ^ n = finrank`. `exists_walsh_expansion` is stated for the functions of `x` that factor through
   `toZModPow n`.
-- `Statement:` § G. `walshCellBasis_repr_eq_integral` and `walsh_expansion_unique` are proved through
-  `padic_walsh_orthonormal` and `integrable_walsh_mul`; the coordinates themselves
-  (`walshCellBasis`) name no measure, and the integral formula for them names `haarZp`.
+- `Statement:` § G. Orthonormality gives the formula: `walshCellBasis_repr_eq_integral_of_orthonormal`
+  (any finite `μ` under which the products over `Cells n` are orthonormal), and
+  `walshCellBasis_repr_eq_integral` is its `haarZp` case through `padic_walsh_orthonormal`. The
+  formula gives orthonormality back, for `haarZp`: at `f = walshCellBasis n S` it gives
+  `∫ walsh S * walsh T ∂haarZp = (Finsupp.single S 1) T` for `S`, `T` in `Cells n` (§ G `example`).
+  So for `haarZp` the formula and orthonormality of the products on `Cells n` imply each other; that
+  converse is stated for `haarZp` only. `walsh_expansion_unique` is proved through the formula,
+  `padic_walsh_orthonormal` and `integrable_walsh_mul`; the coordinates themselves (`walshCellBasis`)
+  name no measure.
 - `Reading:` INVARIANT and CARRIER. The measure-free independence above is read as INVARIANT; the
   Gram statement (the controls at `p = 0` and `p = 1`) and the orthogonality statements (the controls
   at `p = 1/4` and `twoAtoms`), which name a measure, are read as CARRIER.
@@ -82,9 +93,10 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `∫ walsh {0} * walsh {1} = 1`, so the orthonormality behind `walshCell_linearIndependent` is a fact
   about `haarZp`, not about every probability measure. `bSig 0 = 0` while the covariance of
   `sgnCoord 0` and `sgnCoord 1` under `trials 0` is 0.
-- § G. Under `dirac 0` on ℤ_[2], at `n = 1`, for `f = walshCellBasis 1 {0}` and `T = ∅`, the
-  coordinate differs from the integral, so `haarZp` is load-bearing in
-  `walshCellBasis_repr_eq_integral`.
+- § G. Under `dirac 0` on ℤ_[2], at `n = 1`, some coordinate differs from the integral (the
+  `example`'s type is existential; a witness, in the proof, is `f = walshCellBasis 1 {0}`, `T = ∅`).
+  At the same `n = 1`, `dirac 0` fails the orthonormality hypothesis of
+  `walshCellBasis_repr_eq_integral_of_orthonormal` (a second `example`; its proof uses `S = {0}`, `T = ∅`).
 - First unjustified step: none inside the Lean; the `Reading:` above is interpretation.
 
 ## Prior art
@@ -212,20 +224,57 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   or ℕ through `testBit`, none on ℤ_[2] or the tape), theoremsearch (one informal phrasing; one `formal`: Mathlib's
   `Pi.orthonormalBasis.toBasis`, `coe_fourierBasis`, `Fin.ofBits`, no Walsh statement), and the Lean
   files read at the commits above. Each null is evidence about those queries.
-- § G. Mathlib, pinned: `PadicInt.ker_toZModPow` (the kernel of `toZModPow n` is the span of
-  `p ^ n`) and `PadicInt.cast_toZModPow` (used in `appr_eq_of_toZModPow_eq`) are adjacent; neither
-  states equality of residues as equality of `appr`. Not located as of 2026-12-02, searched as
-  follows: a Mathlib statement of `walsh_padicTape_cell_iff`, `appr_two_pow`, `padicTape_two_pow`,
-  `walshCellBasis_repr_eq_integral`, `walsh_expansion_unique`, `appr_eq_of_toZModPow_eq` or
-  `toZModPow_eq_iff_appr_eq` (at every prime), or `(toZModPow n x).val = x.appr n`; searched by
-  `exact?` on each statement against the pinned Mathlib with WalshCoin imported (eight goals, each
-  "could not close the goal"), and LeanExplore, three phrasings ("Walsh coefficient equals integral
-  against Haar measure": `Measure.addHaarScalarFactor`, `integral_comp_smul` and test-function
-  integrals, no Walsh statement; "PadicInt appr toZModPow equal residues any prime":
+- § G, the residue lemmas. Mathlib, pinned: `PadicInt.toZModPow` is defined with docstring "A ring hom
+  from `ℤ_[p]` to `ZMod (p^n)`, with underlying function `PadicInt.appr n`"
+  (`Mathlib/NumberTheory/Padics/RingHoms.lean`); `PadicInt.ker_toZModPow` (the kernel of
+  `toZModPow n` is the span of `p ^ n`) and `PadicInt.cast_toZModPow` (used in
+  `appr_eq_of_toZModPow_eq`) are adjacent. Formal statements, source read at the commit, not
+  elaborated (PARTLY VERIFIED): `moreisee/collatz-conjecture-lean@2f505ef`,
+  `Collatz/PadicMatthewsWattsErgodicity.lean`, under `[Fact (Nat.Prime p)]`: `toZModPow_appr_p`
+  (`toZModPow k x = (x.appr k : ZMod (p ^ k))`) and `appr_eq_iff_toZModPow_p`
+  (`x.appr k = y.appr k ↔ toZModPow k x = toZModPow k y`); `facebookresearch/atlas-lean@cffaa0e`,
+  `MathlibExt/NumberTheory/Padics/TateModule.lean`: `TateModule.toZModPow_eq_appr`
+  (`toZModPow n a = (a.appr n : ZMod (p ^ n))`, proved by `rfl`, `[Fact p.Prime]`), in a file whose
+  header says portions are adapted from files of `anthropics/fermats-last-theorem` compared at commit
+  `6e837e7`. `toZModPow_eq_iff_appr_eq` is `appr_eq_iff_toZModPow_p` with the sides swapped, and
+  `appr_eq_of_toZModPow_eq` adds the step from depth `n` to `k ≤ n`. Code search 2026-12-02: Lean
+  `"theorem toZModPow_eq_appr"` (5, `incomplete_results: false`: the same `rfl` statement in
+  `math-proof/lemma`, `LeanPool/lean-pool`, `loefflerd/KN-scratch`,
+  `WeThinkIn/arithmetic-theta-lean4-palomar`, snippets), `toZModPow appr walsh` (2, false: two
+  `moreisee` files, snippets, neither a Walsh statement) and `appr_eq_iff_toZModPow_p
+  repo:moreisee/collatz-conjecture-lean` (2, false).
+- § G, the cell converse and the coefficient formula. Literature: Osipov, arXiv:1412.2266, Fact 3
+  (page image filed, read): for `f ∈ L¹[0, 1]`, `𝔼_k f = Σ_{n=0}^{2^k − 1} (f, w_n) w_n`, `𝔼_k` the
+  conditional expectation on the dyadic intervals of length `2^{−k}`; for `f` constant on those
+  intervals this is the expansion with coefficients `(f, w_n)` under Lebesgue measure, the `[0, 1]`
+  form of `walsh_expansion_repr` with `walshCellBasis_repr_eq_integral`. Demeter, arXiv:2002.09529,
+  Lemma 4.2 (page image filed, read): its proof places `W_0, …, W_{2^m − 1}` in the functions constant
+  on dyadic intervals of length `2^{−m}`, adjacent to the backward direction of
+  `walsh_padicTape_cell_iff`. The forward direction (a product with a digit `≥ n` is not constant on
+  the depth-`n` cells): not located in the literature as of 2026-12-02, searched by theoremsearch,
+  three phrasings (the iff; the coefficients vanishing; the polarity form, "takes both values"). Mathlib, pinned, outside WalshCoin's import closure: `fourierBasis_repr`
+  (`Mathlib/Analysis/Fourier/AddCircle.lean`), the circle analogue: the `i`-th coordinate in
+  `fourierBasis` is `fourierCoeff f i`, the `haarAddCircle` integral against `fourier (-i)`. Corpus:
+  `integral_comp_toZModPow` (`ZeroParadox/Valuation/PadicKozyrev.lean`, ℂ-valued, every prime): the
+  `haarZp` integral of a function of `toZModPow n x` is `(p ^ n)⁻¹` times its sum over
+  `ZMod (p ^ n)`; with `walshCell_toZModPow` the coefficient's integrand is a function of the
+  residue, so after the cast to ℂ that lemma applies to it. The resulting uniform-average form of the
+  coefficient is not stated here as a declaration.
+- § G, the null. Not located as of 2026-12-02, searched as follows: a Mathlib statement of
+  `walsh_padicTape_cell_iff`, `appr_two_pow`, `padicTape_two_pow`, `walshCellBasis_repr_eq_integral`,
+  `walsh_expansion_unique`, `appr_eq_of_toZModPow_eq` or `toZModPow_eq_iff_appr_eq` (at every prime),
+  or `(toZModPow n x).val = x.appr n`. `exact?`, at landing, on all eight goals in a scratch file
+  importing a WalshCoin build without § G (the `appr_two_pow` goal, which § G's own lemma now closes,
+  did not close): eight "could not close the goal"; re-run 2026-12-02 with `import Mathlib` alone on
+  the four goals stated in Mathlib's vocabulary (`appr_two_pow`, the two residue lemmas, the `val`
+  form): four "could not close the goal". LeanExplore, one phrasing per target ("Walsh coefficient
+  equals integral against Haar measure": `Measure.addHaarScalarFactor`, `integral_comp_smul` and
+  test-function integrals, no Walsh statement; "PadicInt appr toZModPow equal residues any prime":
   `PadicInt.appr_mono`, `appr_spec`, `toZModPow`, `appr`; "function constant on cosets of p^n Z_p
   factors through ZMod (p^n)": `Function.FactorsThrough`, `PadicInt.toZModPow`, no factoring
-  statement), plus a fourth by name (`PadicInt.ker_toZModPow`, `appr_spec`). Each null is evidence
-  about those queries.
+  statement), plus one by name (`PadicInt.ker_toZModPow`, `appr_spec`). The residue lemmas are stated
+  outside Mathlib (the formal statements above); ours restate them. Each null is evidence about those
+  queries.
 
 ## Fences
 

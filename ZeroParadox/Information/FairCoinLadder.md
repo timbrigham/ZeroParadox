@@ -240,7 +240,8 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
   functions of the depth-`n` residue (`exists_walsh_expansion`, `walshCellBasis`,
   `ZeroParadox/Information/WalshCoin.lean` § F); in that basis the `n` single-digit products are the
   digit functions up to sign, and the remaining `2 ^ n - n` basis vectors are the constant and the
-  products of two or more digits.
+  products of two or more digits. No Walsh product with a digit `≥ n` is a function of the depth-`n`
+  residue (`walsh_padicTape_cell_iff`, same file, § G).
 - Multiplicative under 2-adic addition: the `±1` function of digit 0, `x ↦ -sgnCoord 0 (padicTape x)`,
   is, and that of digit 1 is not, by the carry of `1 + 1 = 2` (the `example`s at the end of § E).
   Continuity and the other digits are not stated here. Every continuous additive character of ℤ_p with
