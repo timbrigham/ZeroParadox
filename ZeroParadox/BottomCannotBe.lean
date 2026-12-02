@@ -804,6 +804,10 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: the coordinate of `f` at `T` in `walshCellBasis n` is the `haarZp` integral of
 -- `f (toZModPow n x) * walsh T (padicTape x)` (same file, § G).
 #check @ZeroParadox.walshCellBasis_repr_eq_integral
+-- Statement: for any measure `μ` on ℤ_[2], the same coordinate formula with `μ` in place of `haarZp`
+-- holds for every `f` and `T` iff the Walsh products over digits below `n` are orthonormal under `μ`
+-- (same file, § G).
+#check @ZeroParadox.walshCellBasis_repr_eq_integral_iff_orthonormal
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

@@ -481176,6 +481176,30 @@
           "run_id": "rc-9237cbd7-arck1-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-02T20:46:50+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "fcace1d496e90335e15f8b8116069ae3acc3be26",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "df44418de370bed506f294ddadebb0110aea310c",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T21:20:34+00:00",
+          "line_sha256": "debfec8786402f69a13ee57d9f19a964d91f042062a1420dadfab64c613d194a",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "5e1fc34a76e41e8875a3f275431079778c8e7ca7",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/5e1fc34a76e41e8875a3f275431079778c8e7ca7.md"
+          },
+          "run_id": "rc-c4f3f1f9-arck2-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-02T21:14:15+00:00"
         }
       ],
       "schema_version": "1"
@@ -481856,7 +481880,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5811,
+        "declarations": 5816,
         "files": 278
       },
       "entries": [
@@ -519711,6 +519735,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2d4111ff-825d-4a6a-b820-0ae0a157ebf1",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_pairwise_orthogonal_iff",
+            "short": "walsh_pairwise_orthogonal_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_pairwise_orthogonal_iff",
+            "short": "walsh_pairwise_orthogonal_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § A: every two distinct Walsh products orthogonal under trials p iff p = 1/2; the diagonal inner product is 1 under every probability measure. § G: the Walsh coefficient formula on Z_[2] holds for a measure iff the depth-n Walsh products are orthonormal under it; that hypothesis forces a probability measure.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2d53945c-9f8c-4e07-a964-19d9c7ff158b",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -539920,6 +539981,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "45e0e19c-5530-40c7-93d4-57a3a21e400d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh_mul_self",
+            "short": "integral_walsh_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_walsh_mul_self",
+            "short": "integral_walsh_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § A: every two distinct Walsh products orthogonal under trials p iff p = 1/2; the diagonal inner product is 1 under every probability measure. § G: the Walsh coefficient formula on Z_[2] holds for a measure iff the depth-n Walsh products are orthonormal under it; that hypothesis forces a probability measure.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "45ea27b1-f5d1-40dc-b7e4-0742cc922f3a",
           "new": {
             "file": "ZeroParadox/Valuation/UltrametricView.lean",
@@ -541002,6 +541100,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "474fd04c-4415-4bb5-959d-d6bd9da1a722",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isProbabilityMeasure_of_walsh_orthonormal",
+            "short": "isProbabilityMeasure_of_walsh_orthonormal"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isProbabilityMeasure_of_walsh_orthonormal",
+            "short": "isProbabilityMeasure_of_walsh_orthonormal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § A: every two distinct Walsh products orthogonal under trials p iff p = 1/2; the diagonal inner product is 1 under every probability measure. § G: the Walsh coefficient formula on Z_[2] holds for a measure iff the depth-n Walsh products are orthonormal under it; that hypothesis forces a probability measure.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4751a528-9861-4c07-a158-2b38c64f8f22",
           "new": {
@@ -541993,6 +542129,44 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "48b5bbc6-a16f-482b-9079-8f53ac21f5c8",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_orthonormal_of_repr_eq_integral",
+            "short": "walsh_orthonormal_of_repr_eq_integral"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_orthonormal_of_repr_eq_integral",
+            "short": "walsh_orthonormal_of_repr_eq_integral",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § A: every two distinct Walsh products orthogonal under trials p iff p = 1/2; the diagonal inner product is 1 under every probability measure. § G: the Walsh coefficient formula on Z_[2] holds for a measure iff the depth-n Walsh products are orthonormal under it; that hypothesis forces a probability measure.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -646268,6 +646442,44 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c61c249e-4367-4ee3-98a3-b844098f3a5a",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_repr_eq_integral_iff_orthonormal",
+            "short": "walshCellBasis_repr_eq_integral_iff_orthonormal"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_repr_eq_integral_iff_orthonormal",
+            "short": "walshCellBasis_repr_eq_integral_iff_orthonormal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § A: every two distinct Walsh products orthogonal under trials p iff p = 1/2; the diagonal inner product is 1 under every probability measure. § G: the Walsh coefficient formula on Z_[2] holds for a measure iff the depth-n Walsh products are orthonormal under it; that hypothesis forces a probability measure.",
           "verify": {
             "axioms": null,
             "sorry_free": null
