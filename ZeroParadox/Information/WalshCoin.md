@@ -399,10 +399,23 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   snippet) under `toZModPow k` is the uniform measure on `ZMod (3 ^ k)`, the Haar side at `p = 3`;
   in `formal-sharp-haar/source/SyracuseCylinderTransitions.lean` there, a statement whose snippet
   gives equal push-forwards under `toZModPow k` from equal masses on every residue class mod `3 ^ k`.
-  Neither names an orthonormal family. Not located as of 2026-12-02, searched as follows: for a
-  measure `μ`, orthonormality of the Walsh products (the characters of `ZMod (2 ^ n)` read through the
-  residue map) under `μ` iff `μ` integrates every function of the residue as Haar measure does, on
-  ℤ_[2], ℤ_p, the tape or `[0, 1]`. `exact?` in a scratch file importing the WalshCoin build of
+  Neither names an orthonormal family. The abstract fact is Fourier analysis on a compact abelian
+  group; statement text only (theoremsearch, 2026-12-02, the pages not opened): Borel probability
+  regular measures on a locally compact abelian group with equal Fourier transforms are equal
+  (Wojcik, arXiv:1307.5597, Theorem 4); the Weyl-criterion form, a map is well distributed with
+  respect to Haar measure iff every nontrivial character has mean zero along it (Meyerovitch,
+  arXiv:2210.01429, Lemma 5.3). The link, ours, stated in neither: the products `walsh U`,
+  `U ⊆ range n`, read through the binary digits of the residue, are the characters of `(ℤ/2)^n`
+  under digitwise `xor`, not of the additive group `ZMod (2 ^ n)` (digit 1 is not multiplicative
+  under `+`, the § B control); by `walsh_mul_walsh`, orthonormality under `μ` says
+  `∫ walsh U (padicTape x) ∂μ` is 1 at `U = ∅` and 0 at every other `U ⊆ range n`; the digit
+  bijection `ZMod (2 ^ n) ≃ (ℤ/2)^n`, a bijection of sets, carries the uniform measure to the uniform
+  measure; so orthonormality says the push-forward of `μ` to the residues has the uniform measure's
+  Fourier transform on `(ℤ/2)^n`, and uniqueness gives the agreement side.
+  `walsh_orthonormal_iff_integral_comp_toZModPow_eq` is then an instance at one depth `n`, for every
+  measure `μ` (no probability hypothesis; each side forces total mass 1 at `f = 1`). Not located as
+  of 2026-12-02, searched as follows: that equivalence for Walsh products under an arbitrary measure,
+  on ℤ_[2], ℤ_p, the tape or `[0, 1]`. `exact?` in a scratch file importing the WalshCoin build of
   commit `c67f69ff`, on the iff and on "equal integrals of every residue function give equal
   push-forwards to `ZMod (2 ^ n)`": two "could not close the goal". theoremsearch, three phrasings
   varied by axis (vocabulary: characters of a finite abelian group orthonormal in `L²(μ)` iff `μ` is
