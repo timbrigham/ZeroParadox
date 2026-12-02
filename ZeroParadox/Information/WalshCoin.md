@@ -15,9 +15,9 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
 - § B. `walsh_xor`: each `walsh S` is a character of `(ℕ → Bool, xor)`. On ℤ_[2] under `+`, digit 0's
   Walsh product is multiplicative and digit 1's is not (two `example`s).
 - § C. `integral_biasedWalsh_mul`: for `0 < p < 1`, the `p`-biased products `biasedWalsh p S` are
-  orthonormal under `trials p hp`. At `p = 1/2`, `biasedWalsh (1/2) S = (-1) ^ |S| * walsh S`, and
-  `biasedBit p (w i)` is `sgnCoord i w` centred by `2p - 1` and divided by `bSig p` (`rfl`); both are
-  `example`s in § F.
+  orthonormal under `trials p hp`. At `p = 1/2`, `biasedWalsh (1/2) S = (-1) ^ |S| * walsh S`. At
+  every `p`, `biasedBit p (w i)` is `sgnCoord i w` centred by `2p - 1` and divided by `bSig p` (`rfl`).
+  Both are `example`s in § F.
 - § D. `walsh_linearIndependent` (no measure in the statement); `integral_walsh_sub_const_sq` (the
   variance); `det_gram4` and `det_gram4_ne_zero_iff` (the Gram matrix of the four products on stages
   `{0, 1}`).
@@ -41,10 +41,11 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `trials p hp` is nonsingular iff `0 < p < 1`. `walsh_orthogonal_iff`: orthogonality of two DISTINCT
   products holds iff `p = 1/2` (the diagonal is 1 at every `p`, `integral_walsh_mul`);
   `integral_biasedWalsh_mul`: the biased products are orthonormal for any `0 < p < 1`.
-- `Statement:` `integral_biasedWalsh_mul` at `{i}`, `{j}` gives `covariance (sgnCoord i) (sgnCoord j) = 0`
-  for `0 < p < 1` (§ F `example`). One way: the covariance is 0 at every `p ≤ 1`
-  (`sgnCoord_covariance_eq_zero`, `FairCoinLadder.lean` § E), at `p = 0` too, where `bSig 0 = 0` (§ F
-  control), so zero covariance does not give back the biased family.
+- `Statement:` for `i ≠ j`, `integral_biasedWalsh_mul` at `{i}`, `{j}` gives
+  `covariance (sgnCoord i) (sgnCoord j) = 0` for `0 < p < 1` (§ F `example`), a consistency link that
+  adds no strength: for `i ≠ j` the covariance is 0 at every `p ≤ 1` (`sgnCoord_covariance_eq_zero`,
+  `FairCoinLadder.lean` § E). One way: at `p = 0`, `i ≠ j`, the covariance is 0 too while
+  `bSig 0 = 0` (§ F control), so zero covariance does not give back the biased family.
 - `Statement:` § F. `walshCell_linearIndependent` is proved through `padic_walsh_orthonormal`
   (orthonormal gives independent, one way); `walshCell_span` is that independence and the count
   `2 ^ n = finrank`. `exists_walsh_expansion` is stated for the functions of `x` that factor through
@@ -152,33 +153,48 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `p`-biased product measure, of a `p`-biased orthonormal family on the infinite tape, or of
   Walsh-product orthonormality on ℤ_[2] under Haar measure; searched by the code searches above and
   the Lean files read at the commits above. Each null is evidence about those queries.
-- § F, the depth-`n` basis. Literature, statement text (theoremsearch), 2026-12-02: the Walsh–Paley
-  system, the products of Rademacher functions over the binary digits of the index (Osipov,
-  arXiv:1412.2266, Definition 1); the Walsh basis is an orthonormal basis of `L²[0, 1]` (Dutkay,
-  Picioroaga and Song, arXiv:1212.4134, Proposition 3.10); adjacent, the functions constant on dyadic
-  intervals of a fixed length, with a periodicity, are the span of rescaled Walsh functions (Demeter,
-  arXiv:2002.09529, Corollary 4.5).
+- § F, the depth-`n` basis. Literature, statement text (theoremsearch), 2026-12-02: "the Walsh
+  system", the products of Rademacher functions over the binary digits of the index (Osipov,
+  arXiv:1412.2266, Definition 1), and, for `f ∈ L¹`, `𝔼_k f = Σ_{n=0}^{2^k − 1} (f, w_n) w_n`
+  (Fact 3), the depth-`k` expansion in conditional-expectation form (`𝔼_k` is the paper's notation,
+  defined outside the retrieved statement); the Walsh basis is an orthonormal basis of `L²[0, 1]`
+  (Dutkay, Picioroaga and Song, arXiv:1212.4134, Proposition 3.10). The closest literature statement
+  located: `W_0, W_1, …, W_{2^m − 1}` span the real functions on `[0, 1]` constant on dyadic
+  intervals of length `2^{−m}` (Demeter, arXiv:2002.09529, Lemma 4.2); adjacent, the functions
+  constant on dyadic intervals of a fixed length, with a periodicity, are the span of rescaled Walsh
+  functions (Corollary 4.5).
 - Lean on a finite cube, source read at the commit, not elaborated (PARTLY VERIFIED).
   `leanprover-community/physlib@fe7a41c`, `PhyslibAlpha/Mathematics/SpecialFunctions/Walsh.lean`:
   `walshBasis n`, an `OrthonormalBasis` of `EuclideanSpace ℂ (Fin n → Fin 2)` from the rescaled Walsh
   vectors. `SamuelSchlesinger/complexitylib-v1@1d31cd7`,
   `Complexitylib/BooleanAnalysis/PolynomialThreshold/Internal/Walsh.lean`: `walshChar_mul` (the
-  `S ∆ T` law), `walshBasis n : Basis (Finset (Fin n)) ℂ (Cube n → ℂ)` and `fourierSpace_eq_top`.
-  `cmbant/reasoner@d70c685`, `FormalResearch/Blaschke/WalshBasis.lean`:
+  `S ∆ T` law), `walshBasis n : Basis (Finset (Fin n)) ℂ (Cube n → ℂ)` and `fourierSpace_eq_top`;
+  its header says the file is adapted from `openai/math@adc7f12`,
+  `lean/OAI/Combinatorics/GotsmanLinial/Walsh.lean`, read at that commit, where the same three
+  declarations appear. `cmbant/reasoner@d70c685`, `FormalResearch/Blaschke/WalshBasis.lean`:
   `walshBasis n : Module.Basis (Finset (Fin n)) ℚ (Finset (Fin n) → ℚ)` from
   `walshVector_linearIndependent` (`walshVector` is defined in `WalshWronskianLinearMap.lean`, not
-  read). Each builds its basis as `walshCellBasis` does: independence from orthogonality, then the count
-  against the dimension.
+  read). `roos-j/lean-booleanfun@3a75a65`, `BooleanFun/Basic.lean`: `walsh_orthonormal_basis`, an
+  `OrthonormalBasis (Finset (Fin n)) ℝ (BooleanFunc n)`, `BooleanFunc n = (Fin n → Fin 2) → ℝ` under
+  the uniform average, from `walsh_orthonormal`. Each builds its basis as `walshCellBasis` does:
+  independence from orthogonality, then the count against the dimension.
 - Closest located, source read at the commit, not elaborated (PARTLY VERIFIED):
   `moreisee/collatz-conjecture-lean@2f505ef`, `Collatz/CollatzKoopmanAndWalshSpectrum.lean`,
-  `walshCollatz_expansion`: every function on `Fin (2 ^ m)` is the combination of the
-  `walshCollatz S`, `S ⊆ range m`, with its coefficients `walshCoeff m f S`; the characters read the
-  Collatz parity bits of `x`, not its binary digits, and `walshCollatz_orthonormal` is their
-  orthonormality under `inner2Avg m`. Not located as of 2026-12-02, searched as follows: a formal
+  `walshCollatz_expansion`: for `f : ℕ → ℚ` read at `x : Fin (2 ^ m)`, `f x` is the combination of
+  the `walshCollatz S x`, `S ⊆ range m`, with its coefficients `walshCoeff m f S`; the characters read
+  the Collatz parity bits of `x`, not its binary digits, and `walshCollatz_orthonormal` is their
+  orthonormality under `inner2Avg m`. `m-hahn/hidden-reasoning-must-leak@bb3a805`,
+  `lean/ElementaryMultiplication.lean`: `ElementaryMultiplication.walsh R x`, for `R : Finset (Fin N)`
+  and `x : ZMod (2 ^ N)`, the ℂ-valued product over `R` of `-1` where `Nat.testBit x.val i` holds and
+  `1` elsewhere, by the definitions the same object as `walshCell` up to the value field and the index
+  type; the file states `normSq_walsh` and no independence, span or basis statement. Not located as of
+  2026-12-02, searched as follows: a formal
   statement of the depth-`n` Walsh basis on ℤ_[2] through the digit map, or on the infinite tape;
   searched by GitHub code search Lean "Walsh OrthonormalBasis" (10, `incomplete_results: false`),
   "walsh PadicInt" (2, false: two `moreisee` files, snippets), `repo:moreisee/collatz-conjecture-lean`
-  "walsh basis" (4, false), theoremsearch (one informal phrasing; one `formal`: Mathlib's
+  "walsh basis" (4, false), Lean `walsh "ZMod (2 ^"` (6, false, snippets: none on ℤ_[2] or the tape)
+  and `walsh testBit` (60, false; first page of 30 read as snippets: sign characters on `Fin (2 ^ n)`
+  or ℕ through `testBit`, none on ℤ_[2] or the tape), theoremsearch (one informal phrasing; one `formal`: Mathlib's
   `Pi.orthonormalBasis.toBasis`, `coe_fourierBasis`, `Fin.ofBits`, no Walsh statement), and the Lean
   files read at the commits above. Each null is evidence about those queries.
 
