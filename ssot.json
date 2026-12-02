@@ -481148,6 +481148,34 @@
           "run_id": "rc-5f86e60b-arcj1-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-02T16:15:27+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "15ee04d88f3f1923edb7c7e7bb6d14c42fed6e58",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "fab3c3d6939e2ad9eee1e4a8768bfdc8ed868aca",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            },
+            {
+              "git_blob_id": "595cde17ab7f4748145fcbde24dfc30e34fd283a",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T20:56:39+00:00",
+          "line_sha256": "e7cadcbfe558d35dca4f39a3c17c5f347db16deb03166bbbe2663d07772c8033",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "37caa5de140beb45d05a4e164da15e5353d128a5",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/37caa5de140beb45d05a4e164da15e5353d128a5.md"
+          },
+          "run_id": "rc-9237cbd7-arck1-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-02T20:46:50+00:00"
         }
       ],
       "schema_version": "1"
@@ -481828,7 +481856,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5810,
+        "declarations": 5811,
         "files": 278
       },
       "entries": [
@@ -660963,6 +660991,44 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d6aaeddf-c6c6-4c1c-b14f-e36c0250c268",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_repr_eq_integral_of_orthonormal",
+            "short": "walshCellBasis_repr_eq_integral_of_orthonormal"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_repr_eq_integral_of_orthonormal",
+            "short": "walshCellBasis_repr_eq_integral_of_orthonormal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: the Walsh coefficient formula for any finite measure on Z_[2] under which the depth-n Walsh products are orthonormal (haarZp is its instance).",
           "verify": {
             "axioms": null,
             "sorry_free": null
