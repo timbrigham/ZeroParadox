@@ -86,6 +86,11 @@ paragraph and widened past Lean, because that is where the misses below came fro
    | `zariuq/MeTTapedia` | Lean | initial algebras / final coalgebras, `lfp` as an initial algebra, uniform-QPF recursion, well-founded and recursive coalgebras | 2026-11-28 |
    | `agda/agda-categories` | Agda | F-algebras and F-coalgebras, initial/terminal transport under the opposite category, Lambek's lemma and its dual | 2026-11-28 |
    | `martinescardo/TypeTopology` | Agda | the conatural numbers, constructive taboos, choice-free proofs (Escardó's `not-finite-is-∞'`, § 1) | 2026-07-27 |
+   | `corpetty/information-book` | Lean | Kolmogorov complexity of iterates (`Conditional.K_iterate_le`, unconditional prefix form), `condK_map_le`, `iterate_computable`, information dynamics | 2026-12-01 |
+   | `koteitan/googology-lean` | Lean | ordinal logarithm base ω, epsilon numbers (`log_lt_self_of_lt_eps1`), googology ordinals | 2026-12-01 |
+   | `LeanPool/lean-pool` | Lean | 2-adic digit map is measure-preserving, Haar on ℤ_[2] to the fair-coin product (`Collatz.TwoAdic.bits_measurePreserving`) | 2026-12-01 |
+   | `rwst/lean-code` | Lean | Haar on ℤ_[2] to the i.i.d. product on `ℕ → ZMod 2` (`BL/ShiftBernoulli.lean`, private `map_dig`) | 2026-12-01 |
+   | `cslib-community/cslib-frontier` | Lean | Kolmogorov complexity of computable maps, universal machines (`exists_complexity_universal_comp_le`) | 2026-12-01 |
 
    **How the list grows:** every repository a `/prior-art-review` cites that the build-side search
    did not find is added here IN THE CHANGE THAT CITES IT, with its assistant, its overlap in a few
