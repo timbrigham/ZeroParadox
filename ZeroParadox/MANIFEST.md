@@ -327,8 +327,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
   - ride-along docs: `ZeroParadox/Valuation/InfinitudeFloor.md` - What the requirements class pins down, and why non-degeneracy must be an inequation
 - `ZeroParadox/Valuation/Interleave.lean` - Directions inside ⊥ of `End`: interleaving, and seeds as the invariant
 - `ZeroParadox/Valuation/IrreversibilityProbe.lean` - Experimental probe: is irreversibility (the snap direction) a fifth independent requirement?
-- `ZeroParadox/Valuation/KolmogorovComputableBounds.lean` - Computable maps and Kolmogorov complexity: three uses of the invariance bound
-  - ride-along docs: `ZeroParadox/Valuation/KolmogorovComputableBounds.md` - Computable maps and Kolmogorov complexity: three uses of the invariance bound
+- `ZeroParadox/Valuation/KolmogorovComputableBounds.lean` - Computable maps and Kolmogorov complexity: uses of the invariance bound
+  - ride-along docs: `ZeroParadox/Valuation/KolmogorovComputableBounds.md` - Computable maps and Kolmogorov complexity: uses of the invariance bound
 - `ZeroParadox/Valuation/KolmogorovValuation.lean` - Kolmogorov complexity against the complexity-floor valuation
   - ride-along docs: `ZeroParadox/Valuation/KolmogorovValuation.md` - Which way the bound runs: Kolmogorov complexity against an `InfinitudeFloor` valuation
 - `ZeroParadox/Valuation/LocalFloor.lean` - Every node is a floor, literally: a genuine InfinitudeFloor at each node of the generic tree
@@ -493,7 +493,7 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
   - ride-along docs: `ZeroParadox/Computability/ComputableCrossing.md` - Where the obstruction is absent: the universal machine as a reflexive object
 - `ZeroParadox/Computability/ExecutionPoles.lean` - Staying and departing: the execution chart, and the halting chart at dial zero
 - `ZeroParadox/Computability/GapDecoder.lean` - Reading a program off a tape: one decoder, and the class it witnesses under a coin `0 < p < 1`
-- `ZeroParadox/Computability/IterateComplexity.lean` - Iterates carry the information of their step count; the pole corners on bit strings
+- `ZeroParadox/Computability/IterateComplexity.lean` - Iterates add at most the information of their step count; the pole corners on bit strings
   - ride-along docs: `ZeroParadox/Computability/IterateComplexity.md` - Iterates and the pole corners: which way the Kolmogorov bound runs
 - `ZeroParadox/Computability/LogStepPoles.lean` - One `log ω` step in the execution chart
   - ride-along docs: `ZeroParadox/Computability/LogStepPoles.md` - One `log ω` step in the execution chart: directions, prior art and fences

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): three uses of the bound that a computable map raises plain Kolmogorov complexity by at most a constant: the complexity per bit of a computable chain of strings, the bound over any `Primcodable` carrier, and the absence of a computable unbounded valuation below Kolmogorov complexity. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): uses of the bound that a computable map raises plain Kolmogorov complexity by at most a constant: the complexity per bit of a computable chain of strings and the bound over any `Primcodable` carrier; and, through the library's `not_computable_unbounded_lowerBound` instead, the absence of a computable unbounded valuation below Kolmogorov complexity. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Information.BrudnoBridge
 import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Valuation.TreeNotForced
@@ -9,7 +9,7 @@ import KolmogorovMathlib.Foundation.NatEncoding
 import Mathlib.Tactic
 
 /-!
-# Computable maps and Kolmogorov complexity: three uses of the invariance bound
+# Computable maps and Kolmogorov complexity: uses of the invariance bound
 
 ## Engineer's Take
 

@@ -87,8 +87,9 @@ send `w` to `List.replicate w.length b` (`cornerWord_cornerZero`, `cornerWord_co
   out of ℕ, § IV by fibres of unbounded finite size.
 - What a collapsing corner's image costs: the zero corner sends `w` to the length-`|w|` prefix of the
   all-false tape, ⊥ of `ℕ → Bool`, and the infinity corner to the length-`|w|` prefix of the all-true
-  tape, ⊤ of `ℕ → Bool`; each image is within one constant of `K(|w|)` both ways (the two `example`s
-  after `pole_corner_kolmogorov` in `ZeroParadox/Computability/ComputationCannotBe.lean` § XIII, through
+  tape, ⊤ of `ℕ → Bool`; each image is within one constant of `K(|w|)` both ways (the first two of the
+  three `example`s after `pole_corner_kolmogorov` in
+  `ZeroParadox/Computability/ComputationCannotBe.lean` § XIII, one per collapsing corner, through
   `const_prefix_within_const` at `false` and at `true`, `ZeroParadox/Information/EnsembleTape.md` § II).
 
 ## Two directions, and the other chart
@@ -133,10 +134,11 @@ Quot.sound]`; where the choice enters is not traced here.
 
 ## Prior art (2026-12-01)
 
-- Standard name: the forward bounds are instances of "complexity does not increase under a computable
-  map", `K(f(x)) ≤ K(x) + O(1)` (Shen, Uspensky and Vereshchagin, Theorem 3, and Ferbus-Zanda and
-  Grigorieff, arXiv 0801.0289, Proposition 7, both as cited in
-  `ZeroParadox/Valuation/KolmogorovValuation.md`), applied to the map `(n, x) ↦ f^[n] x`. The
+- Standard name: the iterate bound `condK_iterate_le` is the conditional analogue of "complexity does
+  not increase under a computable map", `K(f(x)) ≤ K(x) + O(1)` (Shen, Uspensky and Vereshchagin,
+  Theorem 3, and Ferbus-Zanda and Grigorieff, arXiv 0801.0289, Proposition 7, both as cited in
+  `ZeroParadox/Valuation/KolmogorovValuation.md`), applied to the map `(n, x) ↦ f^[n] x`; those
+  results give the unconditional form, which is not what is proved here. The
   computable-inverse case of § III and § IV matches Proposition 7 part 2 (`K(f(x)) = K(x) + O(1)` for
   injective `f`) and P. W. Adriaans, arXiv 1809.09871, Lemma 3 (computable bijection with computable
   inverse, both bounds); statement text through theoremsearch only, PDFs not retrieved.

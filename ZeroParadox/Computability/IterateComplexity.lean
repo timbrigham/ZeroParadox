@@ -9,7 +9,7 @@ import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic
 
 /-!
-# Iterates carry the information of their step count; the pole corners on bit strings
+# Iterates add at most the information of their step count; the pole corners on bit strings
 
 ## Engineer's Take
 
