@@ -481494,8 +481494,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5724,
-        "files": 276
+        "declarations": 5754,
+        "files": 277
       },
       "entries": [
         {
@@ -481566,7 +481566,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -495471,7 +495471,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -501867,6 +501867,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "17811bc8-1a81-465e-ac8f-2b3ce6729b3d",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_fires_inter",
+            "short": "trials_fires_inter"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_fires_inter",
+            "short": "trials_fires_inter",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1788a01d-b274-4c7b-8a5e-c91343b23b47",
           "new": {
             "file": "ZeroParadox/Valuation/PoleCornersBridge.lean",
@@ -502005,6 +502042,43 @@
             ]
           },
           "reason": "phase-order arc r1 fixes: floor-above member (WithTop), phaseRel compatibility, floor move, least landing above floor, named distinctness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "17ca1724-d4c0-4412-a4ad-43fbad1f97fc",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.copy_within_const",
+            "short": "copy_within_const"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.copy_within_const",
+            "short": "copy_within_const",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -506041,6 +506115,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1cdf7a06-2ad2-4f5e-bb5e-5e45d00de3a7",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord_orthogonal_iff",
+            "short": "sgnCoord_orthogonal_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord_orthogonal_iff",
+            "short": "sgnCoord_orthogonal_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1cec5502-3291-4953-bb63-3a192c00b4b7",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -506252,6 +506363,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1d2171cc-ca5f-48ed-b47e-d55e7df42e77",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeSuccesses",
+            "short": "tapeSuccesses"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeSuccesses",
+            "short": "tapeSuccesses",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -509358,6 +509506,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "21af7603-a698-4325-8894-708466065bff",
+          "new": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.map_padicTape_haarZp",
+            "short": "map_padicTape_haarZp"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.map_padicTape_haarZp",
+            "short": "map_padicTape_haarZp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "21b51719-f01a-4b62-93d7-2addce2471a8",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -510898,7 +511084,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -511757,6 +511943,43 @@
             ]
           },
           "reason": "givens-r1: ruling 86 (a) native absolute value (discrete vs dense value group) and order-relativity control; (b) real halving return",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2526b94a-fcc2-4f5c-b45d-d52fa628f271",
+          "new": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fairTape_cylinder",
+            "short": "fairTape_cylinder"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fairTape_cylinder",
+            "short": "fairTape_cylinder",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -513015,6 +513238,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "26c86050-4bb5-4cdc-b951-d1be2123c6c4",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_sgnCoord_sq",
+            "short": "integral_sgnCoord_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_sgnCoord_sq",
+            "short": "integral_sgnCoord_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -516106,6 +516366,44 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/Disjunctive.lean: disjunctive (rich) sequences; all-false control; choice-free primitive recursive Champernowne-style witness; fair-coin tape disjunctive a.s. (infinite monkey, 2nd Borel-Cantelli); hypothesis-form presence of every Code's word. PRESENCE only, no execution.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "29f9745d-bc00-40f3-88d7-616241459933",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_sgnDigit_orthonormal",
+            "short": "padic_sgnDigit_orthonormal"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_sgnDigit_orthonormal",
+            "short": "padic_sgnDigit_orthonormal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -520153,6 +520451,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2f0a32ef-9894-44f5-be2c-fde70d66749f",
+          "new": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haarZp_two_cylinder",
+            "short": "haarZp_two_cylinder"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haarZp_two_cylinder",
+            "short": "haarZp_two_cylinder",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2f0b0b2a-10ad-46ff-ad83-23f54b5c5c14",
           "new": {
             "file": "ZeroParadox/Settheory/GraphBisim.lean",
@@ -520402,6 +520738,43 @@
             ]
           },
           "reason": "Dial § XII every window, ruling 114: full-law and every-window reversal under detailed balance, and the chain-level rot4 control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2f53ad3c-4b7b-4658-861e-a77fa24fcdbe",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_le_condK_append",
+            "short": "condK_le_condK_append"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_le_condK_append",
+            "short": "condK_le_condK_append",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -524739,6 +525112,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "34a64dd8-c986-4bb2-b0e3-81314545b601",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.clock_vs_copy",
+            "short": "clock_vs_copy"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.clock_vs_copy",
+            "short": "clock_vs_copy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "34c93bb7-4a63-4166-9334-e32bb6b56f3f",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -525147,6 +525557,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3521842b-8792-4870-a469-d22ea4014c7a",
+          "new": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padicTape_preimage_cylinder",
+            "short": "padicTape_preimage_cylinder"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padicTape_preimage_cylinder",
+            "short": "padicTape_preimage_cylinder",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3532ad7a-b837-4324-a24a-d9aa1d2da1da",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -525398,7 +525846,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -529728,6 +530176,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3b20eb2d-9659-4c9a-bdd9-7c10eb2f070c",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeSuccesses_le",
+            "short": "tapeSuccesses_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeSuccesses_le",
+            "short": "tapeSuccesses_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -545221,6 +545706,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4e036068-0123-477a-aa49-bdb709b0ec5c",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord_covariance_eq_zero",
+            "short": "sgnCoord_covariance_eq_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord_covariance_eq_zero",
+            "short": "sgnCoord_covariance_eq_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4e20affb-e012-43dc-97bc-27174644cd8e",
           "new": {
             "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
@@ -545280,6 +545802,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4e43158e-0988-4198-b9ef-331f058c5f2e",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_sgnCoord",
+            "short": "integral_sgnCoord"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_sgnCoord",
+            "short": "integral_sgnCoord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -547910,6 +548469,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "514bedd6-2464-42b4-accd-4a7908058ff7",
+          "new": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padicTape_measurePreserving",
+            "short": "padicTape_measurePreserving"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padicTape_measurePreserving",
+            "short": "padicTape_measurePreserving",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5159b0f8-2bd0-471a-b270-e868a623bcc6",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -550315,7 +550912,44 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "54bff9bd-59a2-4246-a4b8-24ef14cc2003",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_sgnCoord_mul",
+            "short": "integral_sgnCoord_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.integral_sgnCoord_mul",
+            "short": "integral_sgnCoord_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -563797,6 +564431,44 @@
             ]
           },
           "reason": "Orbit family as die motions, with controls and obstructions (ZeroParadox/Multihomed/OrbitDie.lean; Tim: \"Land them\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "64eaad34-ec06-4c94-ab77-425a4aaeffa7",
+          "new": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.appr_eq_iff_padicTape_eq",
+            "short": "appr_eq_iff_padicTape_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.appr_eq_iff_padicTape_eq",
+            "short": "appr_eq_iff_padicTape_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -577497,7 +578169,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -581366,6 +582038,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7af2c61f-9f70-45eb-84e5-b3aa9f5d5205",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ensemble_copy_has_heavy_branch",
+            "short": "ensemble_copy_has_heavy_branch"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ensemble_copy_has_heavy_branch",
+            "short": "ensemble_copy_has_heavy_branch",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -586188,7 +586897,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -595166,6 +595875,43 @@
             ]
           },
           "reason": "Limit retraction (Abate-Bedford) as the UP leg of a die motion: orbit convergence is finite arrival at a landing or a stage closure, with controls, healed/torn conjugacy and Q2/R instances (ZeroParadox/Multihomed/LimitMotion.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8c093bd4-ce61-4485-b82a-b6ff80d8d530",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord_cov_zero",
+            "short": "sgnCoord_cov_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord_cov_zero",
+            "short": "sgnCoord_cov_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -610696,7 +611442,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -615157,6 +615903,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a4b05084-cb52-43e4-ab4d-38cb88a32db6",
+          "new": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isPiSystem_cylinders",
+            "short": "isPiSystem_cylinders"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isPiSystem_cylinders",
+            "short": "isPiSystem_cylinders",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a4b9e463-7ef2-44df-b72a-b5043a8ce251",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -616827,6 +617610,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a711ffc8-cb22-45ab-a27e-5fcb16fb0d1d",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_copy_breaks_count",
+            "short": "MLRandom_copy_breaks_count"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_copy_breaks_count",
+            "short": "MLRandom_copy_breaks_count",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -619437,6 +620257,43 @@
               "probe": "lean #print axioms"
             },
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "aa166f5a-179d-45c2-9857-3db54ffb588c",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord_mul",
+            "short": "sgnCoord_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord_mul",
+            "short": "sgnCoord_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -623939,6 +624796,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "aee90e61-b557-45a5-811b-5798df189e5b",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord",
+            "short": "sgnCoord"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sgnCoord",
+            "short": "sgnCoord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "aefdbf92-86da-4776-8bd7-20c3d6ea6592",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -625185,6 +626079,43 @@
             ]
           },
           "reason": "Die mining landing (ruled 2026-10-21): trap data (emptiness, rank, monotone), no reversal under <, reverse of an injective step, RelHom maps of motions, wheel as a die face",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b0353a67-6b6a-48cb-9914-26f91df0c073",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_le_condK_append",
+            "short": "plainK_le_condK_append"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plainK_le_condK_append",
+            "short": "plainK_le_condK_append",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -640027,7 +640958,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -641603,6 +642534,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c40bca88-06d3-4fd2-a341-f0bee2e009cf",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_copy_within_count",
+            "short": "bot_copy_within_count"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_copy_within_count",
+            "short": "bot_copy_within_count",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c40dab8c-78eb-4a83-b89e-03d9c2c5af83",
           "new": {
             "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
@@ -641629,7 +642597,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -652909,7 +653877,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654575,6 +655543,43 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d2dcbd57-23cd-47bf-adb6-f9ac2ccd61b8",
+          "new": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.measurable_sgnCoord",
+            "short": "measurable_sgnCoord"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/FairCoinLadder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.measurable_sgnCoord",
+            "short": "measurable_sgnCoord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -658131,6 +659136,43 @@
             ]
           },
           "reason": "Die CannotBe mining batch: trap sets (order and function causes), keep-above kernel and a two-node UpAndOver on HSet 2, SelfCopyRef in die form",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d6fc59f4-b424-4896-93cc-ae67b98a0ee5",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_read_le_plainK",
+            "short": "condK_read_le_plainK"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_read_le_plainK",
+            "short": "condK_read_le_plainK",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -662039,6 +663081,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "db119c79-0e77-4df8-b956-fb04c928ee04",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeCopyState",
+            "short": "tapeCopyState"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tapeCopyState",
+            "short": "tapeCopyState",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "db13502a-bcd1-4d1f-90df-b57493305937",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -664301,7 +665380,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Three uses of the computable-map Kolmogorov bound: complexity per bit along computable chains, the Primcodable-carrier bound, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -679476,6 +680555,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ee82724d-ab57-4b7a-9cf6-e766690270d5",
+          "new": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_read_le_condK",
+            "short": "condK_read_le_condK"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ConservationRandomInput.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.condK_read_le_condK",
+            "short": "condK_read_le_condK",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
           "verify": {
             "axioms": null,
             "sorry_free": null

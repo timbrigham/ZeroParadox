@@ -857,6 +857,122 @@ end DepthLaw
 -- Statement: axioms, fifteen of § X's sixteen declarations carry `Classical.choice` (`#print axioms`);
 --   `det_eq_ofNat_set_eq_cylinder` measures `[propext, Quot.sound]`.
 
+/-! ### § XI. The digit map carries Haar measure on ℤ_[2] to the fair coin
+`Reading:` the full law whose depth marginal is § X's `haarZp_padicTape_det_eq_trials`; prior
+formalizations and the fences are in `ZeroParadox/Information/FairCoinLadder.md` § E. -/
+
+section DigitLaw
+
+/-- `Statement:` `x.appr n = y.appr n` iff `padicTape x` and `padicTape y` agree below `n`. -/
+theorem appr_eq_iff_padicTape_eq (x y : ℤ_[2]) (n : ℕ) :
+    x.appr n = y.appr n ↔ ∀ k < n, padicTape x k = padicTape y k := by
+  constructor
+  · intro h k hk
+    have hx := Ideal.mem_span_singleton.1 (PadicInt.appr_spec n x)
+    have hy := Ideal.mem_span_singleton.1 (PadicInt.appr_spec n y)
+    have hd : (2 : ℤ_[2]) ^ n ∣ x - y := by
+      have := dvd_sub hx hy
+      rw [h] at this
+      convert this using 1; ring
+    have h1 := appr_two_eq_of_dvd ((pow_dvd_pow 2 (Nat.le_of_lt hk)).trans hd)
+    have h2 := appr_two_eq_of_dvd ((pow_dvd_pow 2 (Nat.succ_le_of_lt hk)).trans hd)
+    simp only [padicTape, h1, h2]
+  · intro h
+    induction n with
+    | zero => simp [PadicInt.appr]
+    | succ n ih =>
+      rw [appr_two_succ, appr_two_succ, ih (fun k hk => h k (by omega)), h n (by omega)]
+
+/-- `Statement:` the `padicTape` preimage of the cylinder of `padicTape y` of length `n` is the closed
+ball `‖x - y‖ ≤ 2 ^ (-n)`. -/
+theorem padicTape_preimage_cylinder (y : ℤ_[2]) (n : ℕ) :
+    padicTape ⁻¹' PiNat.cylinder (padicTape y) n =
+      {x : ℤ_[2] | ‖x - y‖ ≤ ((2 : ℕ) : ℝ) ^ (-(n : ℤ))} := by
+  ext x
+  simp only [Set.mem_preimage, PiNat.cylinder, Set.mem_ofPred_eq, norm_le_two_pow_iff_dvd]
+  rw [← appr_eq_iff_padicTape_eq]
+  constructor
+  · intro h
+    have hx := Ideal.mem_span_singleton.1 (PadicInt.appr_spec n x)
+    have hy := Ideal.mem_span_singleton.1 (PadicInt.appr_spec n y)
+    have := dvd_sub hx hy
+    rw [h] at this
+    convert this using 1; ring
+  · exact appr_two_eq_of_dvd
+
+/-- `Statement:` that preimage has `haarZp` mass `(2 ^ n)⁻¹`. -/
+theorem haarZp_two_cylinder (y : ℤ_[2]) (n : ℕ) :
+    haarZp (p := 2) (padicTape ⁻¹' PiNat.cylinder (padicTape y) n) = ((2 : ENNReal) ^ n)⁻¹ := by
+  rw [padicTape_preimage_cylinder]
+  have e : {x : ℤ_[2] | ‖x - y‖ ≤ ((2 : ℕ) : ℝ) ^ (-(n : ℤ))} =
+      (fun x => -y + x) ⁻¹' {z : ℤ_[2] | ‖z‖ ≤ ((2 : ℕ) : ℝ) ^ (-(n : ℤ))} := by
+    ext x; simp only [Set.mem_preimage, Set.mem_ofPred_eq]; rw [neg_add_eq_sub]
+  rw [e, measure_preimage_add, haarZp_ball]
+  norm_num
+
+/-- `Statement:` every cylinder of length `n` has `fairTape` mass `(2 ^ n)⁻¹`. -/
+theorem fairTape_cylinder (w : ℕ → Bool) (n : ℕ) :
+    fairTape (PiNat.cylinder w n) = ((2 : ENNReal) ^ n)⁻¹ := by
+  rw [fairTape, trials_cyl]
+  have hf : ∀ i, (if w i then (((1/2 : NNReal)) : ENNReal) else ((1 - 1/2 : NNReal) : ENNReal))
+      = 2⁻¹ := by
+    intro i
+    split_ifs <;> simp
+  rw [Finset.prod_congr rfl (fun i _ => hf i), Finset.prod_const, Finset.card_range, ENNReal.inv_pow]
+
+/-- `Statement:` the cylinders of `ℕ → Bool` form a π-system. -/
+theorem isPiSystem_cylinders :
+    IsPiSystem {s : Set (ℕ → Bool) | ∃ (x : ℕ → Bool) (n : ℕ), s = PiNat.cylinder x n} := by
+  rintro s ⟨x, n, rfl⟩ t ⟨y, m, rfl⟩ ⟨z, hzx, hzy⟩
+  have ex := PiNat.mem_cylinder_iff_eq.1 hzx
+  have ey := PiNat.mem_cylinder_iff_eq.1 hzy
+  rcases le_total n m with h | h
+  · refine ⟨z, m, ?_⟩
+    rw [← ex, ← ey]
+    exact Set.inter_eq_right.2 (PiNat.cylinder_anti z h)
+  · refine ⟨z, n, ?_⟩
+    rw [← ex, ← ey]
+    exact Set.inter_eq_left.2 (PiNat.cylinder_anti z h)
+
+/-- `Statement:` `padicTape` is measure preserving from `haarZp` on ℤ_[2] to `fairTape`. -/
+theorem padicTape_measurePreserving :
+    MeasurePreserving padicTape (haarZp (p := 2)) fairTape := by
+  have hm : Measurable padicTape := continuous_padicTape.measurable
+  refine ⟨hm, ?_⟩
+  refine ext_of_generate_finite
+    {s : Set (ℕ → Bool) | ∃ (x : ℕ → Bool) (n : ℕ), s = PiNat.cylinder x n} ?_
+    isPiSystem_cylinders ?_ ?_
+  · rw [BorelSpace.measurable_eq (α := ℕ → Bool)]
+    exact (PiNat.isTopologicalBasis_cylinders (fun _ : ℕ => Bool)).borel_eq_generateFrom
+  · rintro s ⟨w, n, rfl⟩
+    obtain ⟨y, rfl⟩ := padicTape_surjective w
+    rw [Measure.map_apply hm (PiNat.isOpen_cylinder _ _ _).measurableSet, haarZp_two_cylinder,
+      fairTape_cylinder]
+  · rw [Measure.map_apply hm MeasurableSet.univ]; simp
+
+/-- `Statement:` `(haarZp (p := 2)).map padicTape = fairTape`. -/
+theorem map_padicTape_haarZp : (haarZp (p := 2)).map padicTape = fairTape :=
+  padicTape_measurePreserving.map_eq
+
+-- Statement: § X's marginal at stage `n`, read off `padicTape_measurePreserving`, with `fairTape`
+-- in place of `trials 2⁻¹`.
+example (n : ℕ) : haarZp (p := 2) (padicTape ⁻¹' {w | det w = ofNat n}) =
+    fairTape {w | det w = ofNat n} := by
+  have hm : MeasurableSet {w : ℕ → Bool | det w = ofNat n} := by
+    rw [det_eq_ofNat_set_eq_cylinder]; exact (PiNat.isOpen_cylinder _ _ _).measurableSet
+  exact padicTape_measurePreserving.measure_preimage hm.nullMeasurableSet
+
+-- Statement: CONTROL, `dirac 0` on ℤ_[2] is a probability measure that `padicTape` does not carry
+-- to `fairTape`: it gives the preimage of the length-1 cylinder of `padicTape 0` mass 1, where
+-- `fairTape` gives that cylinder `(2 ^ 1)⁻¹` (`fairTape_cylinder`).
+example : (Measure.dirac (0 : ℤ_[2])) (padicTape ⁻¹' PiNat.cylinder (padicTape 0) 1) = 1 :=
+  Measure.dirac_apply_of_mem fun _ _ => rfl
+
+end DigitLaw
+
+-- Statement: axioms, every § XI declaration carries `Classical.choice` (`#print axioms`) except
+--   `isPiSystem_cylinders`, `[propext, Quot.sound]`.
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -944,4 +1060,11 @@ open ZeroParadox
 #print axioms haarZp_image_two_mul
 #print axioms haarZp_zero_eq_half
 #print axioms haarZp_singleton_zero
+#print axioms appr_eq_iff_padicTape_eq
+#print axioms padicTape_preimage_cylinder
+#print axioms haarZp_two_cylinder
+#print axioms fairTape_cylinder
+#print axioms isPiSystem_cylinders
+#print axioms padicTape_measurePreserving
+#print axioms map_padicTape_haarZp
 end PurityCheck

@@ -5,7 +5,8 @@ controls and the glosses; this file holds the directions of each implication, th
 
 ## What the file states, as conditionals
 
-All four levels are conditions on the bias `p ≤ 1` of `trials p hp`, the independent coin on `ℕ → Bool`.
+The four levels, § A to § D, are conditions on the bias `p ≤ 1` of `trials p hp`, the independent coin on
+`ℕ → Bool`. The `±1` coordinates of § E have their own section below.
 
 - § A. If ⊥ of `L` has a first step and `0 < p ≤ 1`, almost every tape gives the snap
   (`snap_ae_of_firstStep`, `ZeroParadox/Information/TwoRequirements.lean`, not restated). The `p = 1`
@@ -123,3 +124,108 @@ All four levels are conditions on the bias `p ≤ 1` of `trials p hp`, the indep
 - Nothing here constructs a tape law for ⊥ of `L`; `BotHasFirstStep L` stays a hypothesis.
 - `Classical.choice` appears in every declaration's footprint, `[propext, Classical.choice, Quot.sound]`, the
   footprint of `snap_ae_of_firstStep`.
+
+## § E. The `±1` coordinates, and the digit law on ℤ_[2]
+
+`sgnCoord i w` is `1` where stage `i` fires and `-1` elsewhere: the Rademacher-type coordinate of the
+tape. § E of `FairCoinLadder.lean` holds the coordinate results; the measure identity they are carried
+to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
+
+### What is stated, as conditionals
+
+- `Statement:` `integral_sgnCoord_mul`: for `p ≤ 1` and `i ≠ j`, `∫ sgnCoord i * sgnCoord j ∂(trials p hp)
+  = (2p - 1)²`. `integral_sgnCoord`: the mean is `2p - 1`. `integral_sgnCoord_sq`: the square integrates
+  to 1 at every `p`.
+- `Statement:` `sgnCoord_orthogonal_iff`: for `p ≤ 1` and `i ≠ j`, the uncentred inner product is 0 iff
+  `p = 1/2`; both directions.
+- `Statement:` `sgnCoord_cov_zero` and its Mathlib form `sgnCoord_covariance_eq_zero`: for `p ≤ 1` and
+  `i ≠ j`, the covariance (the inner product of the centred coordinates) is 0 at every `p`.
+- `Statement:` `padic_sgnDigit_orthonormal`: on ℤ_[2] under `haarZp`, `x ↦ sgnCoord i (padicTape x)` and
+  `x ↦ sgnCoord j (padicTape x)` integrate against each other to 1 if `i = j` and 0 otherwise.
+- `Statement:` `padicTape_measurePreserving` (`PoleWithinEnsemble.lean` § XI): `padicTape` is measure
+  preserving from `haarZp` on ℤ_[2] to `fairTape`; `map_padicTape_haarZp` states it as an equation of
+  measures. Its first-firing-time marginal is `haarZp_padicTape_det_eq_trials` (§ X), recovered there as
+  an `example`.
+
+### Directions
+
+- `padicTape_measurePreserving` implies `haarZp_padicTape_det_eq_trials`, one way: one marginal does not
+  determine the measure.
+- `padic_sgnDigit_orthonormal` is `padicTape_measurePreserving` composed with the `p = 1/2` cases of
+  `integral_sgnCoord_sq` and `sgnCoord_orthogonal_iff`; it uses only the backward direction of the iff.
+- `Reading:` CARRIER and INVARIANT, the two charts. Uncentred, orthogonality holds iff `p = 1/2`. Centred, it holds at every `p`. Since
+  `(2p - 1)²` is the product of the two means, `sgnCoord_cov_zero` says the whole uncentred inner product
+  is the product of the means: what the bias moves is the mean, not the covariance. At `p = 0` and
+  `p = 1` the uncentred inner product is 1 (the CONTROLs). INVARIANT for the covariance, CARRIER for
+  the uncentred product, which needs the fair coin.
+
+### Controls
+
+- `p = 0` and `p = 1`, `i ≠ j`: the inner product is 1, not 0.
+- `p = 1/4`, `i ≠ j`: the inner product is `1/4`, and the covariance is 0, so the covariance claim
+  does not need the fair coin and the orthogonality claim does.
+- `i = j` under `fairTape`: the inner product is 1, so the diagonal is excluded from the iff.
+- `dirac 0` on ℤ_[2] (`PoleWithinEnsemble.lean` § XI): a probability measure giving the preimage of the
+  length-1 cylinder of `padicTape 0` mass 1, where `fairTape` gives that cylinder `1/2`; so
+  `padicTape_measurePreserving` consumes Haar measure, not probability alone.
+- First unjustified step: none inside the Lean. It is in the reading below, at "copy".
+
+### Prior art
+
+- Corpus. `PoleWithinEnsemble.lean` § X cites Kabluchko and Marynych, arXiv:2311.05369, eq. (2.1), for Haar
+  measure on ℤ_p as the law of the i.i.d. uniform digit series, and its header records the full
+  statement as not stated there; § XI states it. `DepthIsWait.lean` § V cites Kingsbery, Levin, Preygel and
+  Silva, arXiv:math/0701899, Example 3.3, for the digit homeomorphism `padicTapeHomeo`. No `sgnCoord`,
+  Rademacher or Walsh declaration was located in `ZeroParadox/**/*.lean` (identifier grep, 2026-12-01).
+- Prior formalizations of `padicTape_measurePreserving`, both by GitHub code search, source read at the
+  commit, type not elaborated (PARTLY VERIFIED). `LeanPool/lean-pool@c7c63d0`,
+  `LeanPool/Collatz/Bernoulli.lean`: `Collatz.TwoAdic.bits_measurePreserving : MeasurePreserving bits μ
+  bernoulli`, the binary digit map `bits y i = decide (par (shift^[i] y) = 1)` from Haar measure on ℤ_[2]
+  to the product of fair coins, proved through `ofBits_measurePreserving` and a π-system of balls
+  (`LeanPool/Collatz/Haar.lean`); `visvirial/collatz-conjecture-lean@e87dd97` has files of the same
+  names and author with matching fragments (snippets read, not compared).
+  `rwst/lean-code@a58c1a4`, `BL/ShiftBernoulli.lean`: the private `map_dig`, Haar measure on ℤ_[2] mapped by
+  the digit map `dig x n = toZMod (S^[n] x)` is the i.i.d. uniform product on `ℕ → ZMod 2`, used for
+  `BL.S_bernoulli`. Both digit maps are the binary digits; `padicTape` reads the same digits off
+  `appr` (`appr_eq_iff_padicTape_eq`), and no theorem here identifies it with either.
+- Mathlib, pinned. No measurable structure or Haar measure on `PadicInt` (consistent with
+  `PadicHaar.lean`'s prior-art block); "Rademacher" occurs only as Rademacher's differentiation theorem.
+  Used: `PiNat.isTopologicalBasis_cylinders`, `IsTopologicalBasis.borel_eq_generateFrom`,
+  `ext_of_generate_finite`, `ProbabilityTheory.covariance`, `covariance_eq_sub`. The standard general
+  form of `sgnCoord_covariance_eq_zero` is `ProbabilityTheory.IndepFun.covariance_eq_zero` (independent
+  `L²` variables have covariance 0), here computed directly. `exact?` did not close the measure-preserving
+  statement or the `(2p - 1)²` integral (probe run, 2026-12-01).
+- Literature. Rademacher orthonormality, textbook: Niouar, Boukara, Ramdane and Bentaleb, arXiv:2406.19517,
+  Corollary 4.12 (the integral of a product of two distinct Rademacher functions is 0 and of a square is
+  1, in Riesz spaces), statement text only. The bias computation `(2p - 1)²` was not located as a stated
+  result, searched as follows.
+- Searched 2026-12-01. GitHub code search, `extension:lean`: "rademacher orthonormal" (219,
+  `incomplete_results: false`), "PadicInt haar MeasurePreserving" (65, false), "rademacher bernoulli
+  integral_mul" (13, false), "PadicInt infinitePi bernoulli" (5, false), "ℤ_[2]" "ℕ → Bool"
+  MeasurePreserving (6, false). Leads read as snippets only: `facebookresearch/atlas-lean`
+  `LDScoreDesignSequence.lean` (i.i.d. centred unit-variance coordinates orthonormal in `L²`),
+  `RemyDegenne/Maiti2026Power` `Probability/Rademacher.lean` (product integrals through
+  `IndepFun.integral_mul_eq_mul_integral`), `openai/math` `BackwardIntertwiners/HaarBase.lean` (Haar
+  measure on `PadicInt 2`). Isabelle `extension:thy` "rademacher orthonormal" (0, false) and "haar padic
+  digits bernoulli" (0, false); Coq `extension:v` "rademacher Qed" (52, false, every read hit Rademacher's
+  differentiation theorem or Rademacher complexity); Agda `extension:agda` "rademacher" (10, false, the
+  same). theoremsearch, three phrasings, one `formal` (Mathlib's `IndepFun.integral_mul'`,
+  `iIndepFun.integral_fun_prod_comp`). LeanExplore, two phrasings: `PadicInt.instMeasureSpace`,
+  `PadicInt.instIsAddHaarMeasure`, `ProbabilityTheory.bernoulliMeasure`, no digit-map or Rademacher
+  statement. Archives not downloaded; Reservoir not run for this item.
+
+### Fences
+
+- "The tape is an orthogonal copy of the cells at the same depth" is a `Reading:` (Tim's). What is
+  proved is that `padicTape` is measure preserving and that the `±1` digit functions are orthonormal on
+  ℤ_[2] under Haar measure.
+- The depth-`n` cells are the `2 ^ n` balls of radius `2 ^ (-n)`; their indicators span a space of
+  dimension `2 ^ n`. The digit functions below depth `n` are `n` functions, so they span `n` of those
+  `2 ^ n` dimensions. Filling the rest needs the products of digit functions (Walsh functions), and their
+  orthonormality is not proved here.
+- Nothing here says the digit functions are characters of the additive group of ℤ_[2]; that is not probed.
+  The digit functions are orthogonal by independence and zero mean, with full support; `kozWavelet_orthogonal`
+  (`ZeroParadox/Valuation/PadicWavelet.lean`) is orthogonality by disjoint support. No theorem links the two.
+- Ordinal log cells are not 2-adic balls; nothing here concerns them.
+- Footprints: every § E and § XI declaration is `[propext, Classical.choice, Quot.sound]` except
+  `isPiSystem_cylinders`, `[propext, Quot.sound]`.

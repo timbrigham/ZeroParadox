@@ -36,6 +36,11 @@ That the prefix map of a Martin-Löf random fair tape is not computable is `MLRa
 (`ZeroParadox/Valuation/KolmogorovComputableBounds.lean`) and is not re-declared here; § IV's non-computability conjunct is about the code
 of `tapeInfinitudeFloor w`, obtained from § III through `plainK_cx_code_le`.
 
+The copy-coupling counterpart of § III is `clock_vs_copy`
+(`ZeroParadox/Information/ConservationRandomInput.lean` § III): at a Martin-Löf random fair `w`, a run
+appending `w↾t` to its start breaks every `K(t) + c`, while a run firing a computable map once per
+success of `w↾t` keeps `Nat.size t + c`.
+
 ## Directions
 
 - Computable map ⇒ bound holds: the library's `plainK_map_le`, in the corpus as `plainK_code_le_plainKNat`

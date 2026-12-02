@@ -41,6 +41,11 @@ complexity of the `n`-th iterate given the start is exactly `K(n)` (`condK_succ_
 is unbounded (`not_condK_succ_iterate_bounded`). The `example` after it states both the bound (through
 `condK_iterate_le_of_code`) and the equality, so the bound is met for that step.
 
+The copy-coupling counterpart is `clock_vs_copy` (`ZeroParadox/Information/ConservationRandomInput.lean`
+§ III): with the step count set to the successes of a Martin-Löf random fair tape,
+`condK_iterate_le_size` keeps the iterate within `Nat.size t + c`, while a run appending the tape's first
+`t` bits to its start breaks every `K(t) + c`.
+
 ## Both bounds, or one (§ III)
 
 | Statement | Holds? | Declaration | Hypotheses |
@@ -135,10 +140,11 @@ Quot.sound]`; where the choice enters is not traced here.
 ## Prior art (2026-12-01)
 
 - Standard name: the iterate bound `condK_iterate_le` is an instance of Shen, Uspensky and
-  Vereshchagin, Theorem 18 (pp. 34-35, read in the PDF): its third inequality,
-  `C(f(x, y) | y) ≤ C(x | y) + O(1)` for computable `f`, taken at `f(n, y) := f^[n] y`, then its
-  first, `C(x | y) ≤ C(x) + O(1)`, give `C(f^[n] y | y) ≤ C(n) + O(1)`, with `n` coded as
-  `Nat.bits n`. The forward bounds of § III and § IV (the first conjunct of `code_bridge_cases`, the
+  Vereshchagin, Theorem 18 (pp. 34-35, read in the PDF), where `C` is plain complexity, this page's `K`:
+  its third inequality, `C(F(x, y) | y) ≤ C(x | y) + O(1)` for computable `F`, taken at
+  `F(n, y) := f^[n] y` (computable by `computable_iterate`, § I), then its first,
+  `C(x | y) ≤ C(x) + O(1)`, give `C(f^[n] y | y) ≤ C(n) + O(1)`, with `n` coded as `Nat.bits n`.
+  The forward bounds of § III and § IV (the first conjunct of `code_bridge_cases`, the
   forward conjunct of `pole_corner_kolmogorov`) are instances of `K(f(x)) ≤ K(x) + O(1)` for
   computable `f` (the same book, Theorem 3, p. 5, read in the PDF; Ferbus-Zanda and Grigorieff,
   arXiv 0801.0289, Proposition 7 part 1, as cited in `ZeroParadox/Valuation/KolmogorovValuation.md`).
@@ -162,8 +168,11 @@ Quot.sound]`; where the choice enters is not traced here.
 - kolmogorov-complexity-lean at the pin, read: `condK_map_le`, `condK_comp`, `plainK_map_le`
   (`KolmogorovMathlib/Complexity/Properties.lean`), `plainKNat_invariance`, `exists_plainKNat_gt`
   (`NatComplexity.lean`), `exists_incompressible_string` (`Incompressibility.lean`). `condK_map_le`
-  maps the described string only and cannot feed the condition into the map, so the iterate bound goes
-  through optimality directly with `iterateDecomp`. A grep of the package for `iterate` returned no
+  maps the described string only and cannot feed the condition into the map.
+  `condK_partrec_cond_map_le` (`AlgorithmicStatistics/BoundedLists/OmegaPrefix/Part01.lean`) feeds the
+  condition `y` into a partial recursive `g y p`, and bounds `condK V w y` by the length of the
+  program `p`, not by a conditional complexity. The iterate bound goes through optimality directly
+  with `iterateDecomp`. A grep of the package for `iterate` returned no
   iterate lemma. `condK_triangle` (`ConditionalComplexity/Continuity.lean`) carries a logarithmic term
   and is not used.
 - Mathlib: `Primrec.nat_iterate` exists; a `Computable` iterate lemma was not located as of

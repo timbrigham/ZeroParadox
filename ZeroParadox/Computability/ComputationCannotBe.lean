@@ -21,6 +21,7 @@ import ZeroParadox.Category.RecursiveWellFoundedControl
 import ZeroParadox.Computability.LogStepPoles
 import ZeroParadox.Computability.IterateComplexity
 import ZeroParadox.Information.EnsembleTape
+import ZeroParadox.Information.ConservationRandomInput
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -773,5 +774,25 @@ example (U : Map) (hU : isOptimalConditional U) :
   exact h
 -- Statement: the all-true tape is ⊤ of `ℕ → Bool` (pointwise order).
 example : (⊤ : ℕ → Bool) = fun _ => true := rfl
+
+/-! ### § XIV. Conservation of information under computable maps with random input
+
+`ZeroParadox/Information/ConservationRandomInput.lean`. -/
+
+-- Statement: for an optimal `U` and a computable two-argument `F`, one `c` has
+--   `condK U (F s x) x ≤ condK U s x + c` for all `s` and `x`.
+#check @ZeroParadox.condK_read_le_condK
+-- Statement: for an optimal `U` and a fixed start `x`, `condK U (x ++ w↾t) x` and `plainK U (w↾t)` are
+--   within one constant both ways, for every tape `w` and every `t`.
+#check @ZeroParadox.copy_within_const
+-- Statement: for an optimal `U`, a computable `f` and a Martin-Löf random fair tape `w`, firing `f` once
+--   per success stays within `Nat.size t + c` of the start, and copying `w↾t` breaks every `K(t) + c`
+--   at every start.
+#check @ZeroParadox.clock_vs_copy
+-- Statement: CONTROL, at ⊥ of `ℕ → Bool` the copy stays within `K(t) + c` for all `t` and `x`.
+#check @ZeroParadox.bot_copy_within_count
+-- Statement: for an optimal `U`, one `c` has, at every depth `t` and start `x`, a length-`t` string `s`
+--   with `t ≤ condK U (x ++ s) x + c`.
+#check @ZeroParadox.ensemble_copy_has_heavy_branch
 
 end ComputationCannotBeIndex
