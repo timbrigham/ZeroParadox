@@ -14,9 +14,9 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ---
 
 ## Formal Overview (AI-assisted)
-§ A Walsh products and their inner products under `trials p hp`; § B the XOR character law and the
-2-adic contrast; § C the `p`-biased orthonormal family; § D linear independence and the Gram
-determinant; § E controls; § F the depth-`n` Walsh basis on ℤ_[2]. Long form, prior art and fences: `WalshCoin.md`.
+§ A Walsh products, inner products under `trials p hp`; § B the XOR law, the 2-adic contrast;
+§ C the `p`-biased orthonormal family; § D independence, Gram determinant; § E controls; § F the
+depth-`n` Walsh basis on ℤ_[2]; § G its coefficients, the cell converse. Long form: `WalshCoin.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -394,21 +394,28 @@ theorem walsh_mul_walsh (S T : Finset ℕ) (w : ℕ → Bool) :
   by_cases hS : i ∈ S <;> by_cases hT : i ∈ T <;>
     simp [hS, hT, Finset.mem_symmDiff, bitChar_mul_self]
 
-/-- `Statement:` for `k ≤ n`, equal residues mod `2 ^ n` give `x.appr k = y.appr k`. -/
-theorem appr_eq_of_toZModPow_eq {n k : ℕ} (hk : k ≤ n) {x y : ℤ_[2]}
+/-- `Statement:` for a prime `p` and `k ≤ n`, equal residues mod `p ^ n` give
+`x.appr k = y.appr k` on ℤ_[p]. -/
+theorem appr_eq_of_toZModPow_eq {p : ℕ} [Fact p.Prime] {n k : ℕ} (hk : k ≤ n) {x y : ℤ_[p]}
     (h : PadicInt.toZModPow n x = PadicInt.toZModPow n y) : x.appr k = y.appr k := by
   have hx : PadicInt.toZModPow k x = PadicInt.toZModPow k y := by
     rw [← PadicInt.cast_toZModPow k n hk, h, PadicInt.cast_toZModPow k n hk]
-  have e : ∀ z : ℤ_[2], (PadicInt.toZModPow k z).val = z.appr k := fun z => by
-    show (((z.appr k : ℕ) : ZMod (2 ^ k))).val = _
+  have e : ∀ z : ℤ_[p], (PadicInt.toZModPow k z).val = z.appr k := fun z => by
+    show (((z.appr k : ℕ) : ZMod (p ^ k))).val = _
     exact ZMod.val_natCast_of_lt (PadicInt.appr_lt z k)
   rw [← e x, ← e y, hx]
 
-/-- `Statement:` `toZModPow n x = toZModPow n y` iff `x.appr n = y.appr n`. -/
-theorem toZModPow_eq_iff_appr_eq (n : ℕ) (x y : ℤ_[2]) :
+/-- `Statement:` for a prime `p`, on ℤ_[p], `toZModPow n x = toZModPow n y` iff
+`x.appr n = y.appr n`. -/
+theorem toZModPow_eq_iff_appr_eq {p : ℕ} [Fact p.Prime] (n : ℕ) (x y : ℤ_[p]) :
     PadicInt.toZModPow n x = PadicInt.toZModPow n y ↔ x.appr n = y.appr n :=
   ⟨appr_eq_of_toZModPow_eq le_rfl, fun h => by
-    show ((x.appr n : ℕ) : ZMod (2 ^ n)) = ((y.appr n : ℕ) : ZMod (2 ^ n)); rw [h]⟩
+    show ((x.appr n : ℕ) : ZMod (p ^ n)) = ((y.appr n : ℕ) : ZMod (p ^ n)); rw [h]⟩
+
+-- Statement: the residue lemmas at `p = 3`.
+example (n : ℕ) (x y : ℤ_[3]) :
+    PadicInt.toZModPow n x = PadicInt.toZModPow n y ↔ x.appr n = y.appr n :=
+  toZModPow_eq_iff_appr_eq n x y
 
 /-- `Statement:` for `S ⊆ range n`, `x.appr n = y.appr n` gives
 `walsh S (padicTape x) = walsh S (padicTape y)`. -/
@@ -572,6 +579,132 @@ example : ∫ x, walsh {0} (padicTape x) * walsh {1} (padicTape x)
     ((measurable_walsh _).comp continuous_padicTape.measurable)).stronglyMeasurable]
   simp [walsh, padicTape, h0, bitChar]
 
+/-! ### § G. The converse of the cell lemma, and the coefficient formula -/
+
+/-- `Statement:` `(2 ^ m).appr k` on ℤ_[2] is `0` for `k ≤ m` and `2 ^ m` for `k > m`. -/
+theorem appr_two_pow (m k : ℕ) :
+    ((2 : ℤ_[2]) ^ m).appr k = if k ≤ m then 0 else 2 ^ m := by
+  split_ifs with hk
+  · apply appr_two_eq_of _ _ _ (by positivity)
+    simpa using pow_dvd_pow (2 : ℤ_[2]) hk
+  · apply appr_two_eq_of _ _ _ (Nat.pow_lt_pow_right (by norm_num) (by omega))
+    push_cast; simp
+
+/-- `Statement:` `padicTape (2 ^ m)` fires at stage `m` and nowhere else. -/
+theorem padicTape_two_pow (m : ℕ) : padicTape ((2 : ℤ_[2]) ^ m) = fun k => decide (k = m) := by
+  funext k
+  simp only [padicTape, appr_two_pow]
+  by_cases hkm : k = m
+  · subst hkm
+    have : (2 : ℕ) ^ k ≠ 0 := (pow_pos (by norm_num) k).ne'
+    simp [this.symm]
+  · by_cases hlt : k < m
+    · have h1 : k ≤ m := hlt.le
+      have h2 : k + 1 ≤ m := hlt
+      simp [h1, h2, hkm]
+    · have h1 : ¬ k ≤ m := by omega
+      have h2 : ¬ k + 1 ≤ m := by omega
+      simp [h1, h2, hkm]
+
+/-- `Statement:` `walsh S (padicTape 0) = 1`. -/
+theorem walsh_padicTape_zero (S : Finset ℕ) : walsh S (padicTape 0) = 1 := by
+  rw [padicTape_zero]
+  unfold walsh
+  refine Finset.prod_eq_one fun i _ => ?_
+  have : padicTape (0 : ℤ_[2]) i = false := by
+    have h : ∀ j, (0 : ℤ_[2]).appr j = 0 := fun j =>
+      appr_two_eq_of _ _ _ (by positivity) (by simp)
+    simp [padicTape, h]
+  rw [← padicTape_zero, this]; simp [bitChar]
+
+/-- `Statement:` for `m ∈ S`, `walsh S (padicTape (2 ^ m)) = -1`. -/
+theorem walsh_padicTape_two_pow {S : Finset ℕ} {m : ℕ} (hm : m ∈ S) :
+    walsh S (padicTape ((2 : ℤ_[2]) ^ m)) = -1 := by
+  rw [padicTape_two_pow, walsh, ← Finset.mul_prod_erase S _ hm]
+  rw [Finset.prod_eq_one fun i hi => by
+    have : i ≠ m := Finset.ne_of_mem_erase hi
+    simp [bitChar, this]]
+  simp [bitChar]
+
+/-- `Statement:` `walsh S ∘ padicTape` is constant on every depth-`n` cell (agreement of `appr n`)
+iff `S ⊆ range n`; both directions. -/
+theorem walsh_padicTape_cell_iff (n : ℕ) (S : Finset ℕ) :
+    (∀ x y : ℤ_[2], x.appr n = y.appr n → walsh S (padicTape x) = walsh S (padicTape y)) ↔
+      S ⊆ Finset.range n := by
+  refine ⟨fun h => ?_, fun hS x y hxy => walsh_padicTape_eq_of_appr_eq hS hxy⟩
+  intro m hm
+  rw [Finset.mem_range]
+  by_contra hmn
+  have hmn : n ≤ m := Nat.le_of_not_lt hmn
+  have happ : (0 : ℤ_[2]).appr n = ((2 : ℤ_[2]) ^ m).appr n := by
+    simp only [appr_two_pow, hmn, ↓reduceIte]
+    exact appr_two_eq_of _ _ _ (by positivity) (by simp)
+  have := h 0 _ happ
+  rw [walsh_padicTape_zero, walsh_padicTape_two_pow hm] at this
+  norm_num at this
+
+/-- `Statement:` `walshCellBasis n S = walshCell n S`. -/
+theorem walshCellBasis_apply (n : ℕ) (S : Cells n) : walshCellBasis n S = walshCell n S.1 := by
+  unfold walshCellBasis
+  rw [coe_basisOfLinearIndependentOfCardEqFinrank']
+
+/-- `Statement:` `f (toZModPow n x) = ∑ S, (walshCellBasis n).repr f S * walsh S (padicTape x)`. -/
+theorem walsh_expansion_repr (n : ℕ) (f : ZMod (2 ^ n) → ℝ) (x : ℤ_[2]) :
+    f (PadicInt.toZModPow n x) =
+      ∑ S : Cells n, (walshCellBasis n).repr f S * walsh S.1 (padicTape x) := by
+  conv_lhs => rw [← (walshCellBasis n).sum_repr f]
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, walshCellBasis_apply]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  rw [walshCell_toZModPow (Finset.mem_powerset.1 S.2)]
+
+/-- `Statement:` `x ↦ walsh S (padicTape x) * walsh T (padicTape x)` is `haarZp`-integrable. -/
+theorem integrable_walsh_mul (S T : Finset ℕ) :
+    Integrable (fun x => walsh S (padicTape x) * walsh T (padicTape x)) (haarZp (p := 2)) :=
+  Integrable.of_bound
+    (((measurable_walsh S).comp continuous_padicTape.measurable).mul
+      ((measurable_walsh T).comp continuous_padicTape.measurable)).aestronglyMeasurable 1
+    (Filter.Eventually.of_forall fun x => by
+      rw [Real.norm_eq_abs, abs_mul, abs_walsh, abs_walsh]; norm_num)
+
+/-- `Statement:` the `T`-coordinate of `f` in `walshCellBasis n` is
+`∫ f (toZModPow n x) * walsh T (padicTape x) ∂haarZp`. -/
+theorem walshCellBasis_repr_eq_integral (n : ℕ) (f : ZMod (2 ^ n) → ℝ) (T : Cells n) :
+    (walshCellBasis n).repr f T =
+      ∫ x, f (PadicInt.toZModPow n x) * walsh T.1 (padicTape x) ∂(haarZp (p := 2)) := by
+  simp_rw [walsh_expansion_repr n f, Finset.sum_mul, mul_assoc]
+  rw [integral_finsetSum _ (fun S _ => (integrable_walsh_mul S.1 T.1).const_mul _)]
+  simp_rw [integral_const_mul, padic_walsh_orthonormal]
+  simp
+
+/-- `Statement:` coefficients `c` with `f (toZModPow n x) = ∑ S, c S * walsh S (padicTape x)` for
+every `x : ℤ_[2]` are the coordinates of `f` in `walshCellBasis n`. -/
+theorem walsh_expansion_unique (n : ℕ) (f : ZMod (2 ^ n) → ℝ) (c : Cells n → ℝ)
+    (hc : ∀ x : ℤ_[2], f (PadicInt.toZModPow n x) = ∑ S : Cells n, c S * walsh S.1 (padicTape x)) :
+    c = fun T => (walshCellBasis n).repr f T := by
+  funext T
+  rw [walshCellBasis_repr_eq_integral]
+  simp_rw [hc, Finset.sum_mul, mul_assoc]
+  rw [integral_finsetSum _ (fun S _ => (integrable_walsh_mul S.1 T.1).const_mul _)]
+  simp_rw [integral_const_mul, padic_walsh_orthonormal]
+  simp
+
+-- Statement: CONTROL `dirac 0` on ℤ_[2]: at `n = 1`, for `f = walshCellBasis 1 {0}` and `T = ∅`, the
+-- coordinate differs from the `dirac 0` integral, so `haarZp` is load-bearing in
+-- `walshCellBasis_repr_eq_integral`.
+example : ∃ (f : ZMod (2 ^ 1) → ℝ) (T : Cells 1), (walshCellBasis 1).repr f T ≠
+    ∫ x, f (PadicInt.toZModPow 1 x) * walsh T.1 (padicTape x) ∂(Measure.dirac (0 : ℤ_[2])) := by
+  classical
+  let S0 : Cells 1 := ⟨{0}, by simp⟩
+  let E : Cells 1 := ⟨∅, by simp⟩
+  refine ⟨walshCellBasis 1 S0, E, ?_⟩
+  have hne : S0 ≠ E := by intro h; have := congrArg Subtype.val h; simp [S0, E] at this
+  rw [Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right_iff.2 (fun h => absurd h hne)]
+  rw [integral_dirac]
+  rw [walshCellBasis_apply, map_zero]
+  have h0 : walshCell 1 {0} 0 = 1 := by
+    unfold walshCell; simp only [ZMod.val_zero, Nat.cast_zero]; exact walsh_padicTape_zero _
+  simp [S0, E, h0, walsh]
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -620,4 +753,14 @@ open ZeroParadox
 #print axioms walshCell_span
 #print axioms walshCellBasis
 #print axioms exists_walsh_expansion
+#print axioms appr_two_pow
+#print axioms padicTape_two_pow
+#print axioms walsh_padicTape_zero
+#print axioms walsh_padicTape_two_pow
+#print axioms walsh_padicTape_cell_iff
+#print axioms walshCellBasis_apply
+#print axioms walsh_expansion_repr
+#print axioms integrable_walsh_mul
+#print axioms walshCellBasis_repr_eq_integral
+#print axioms walsh_expansion_unique
 end PurityCheck
