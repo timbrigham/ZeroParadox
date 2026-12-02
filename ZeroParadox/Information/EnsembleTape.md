@@ -33,10 +33,21 @@ the uniform distribution on the set). Every complexity bound here takes an optim
 - § V. `ensemble_vs_tape` conjoins § I, § III, the `b = false` case of § II, and `bot_not_MLRandom`.
 - § VI. The cube is the depth-`n` support of `fairTape`, its length-`n` strings of nonzero
   prefix-cylinder mass (`depthSupport_fairTape`, from `fairTape_prefixCyl`), so § I's bound is a bound
-  on a readout of `fairTape` (`fairTape_depthSupport_plainSetComplexity`). CONTROL: the depth-`n`
-  support of `trials 0 hp`, the point mass at ⊥ of `ℕ → Bool`, is the single string of `n` falses
-  (`depthSupport_trials_zero`), and it meets the same bound both ways (the `example` after it); the
-  two laws are told apart by their members (§ III and § II), not by this bound.
+  on a readout of `fairTape` (`fairTape_depthSupport_plainSetComplexity`). The same holds at every
+  `trials p hp` with `0 < p < 1`: its depth-`n` support is the cube
+  (`depthSupport_trials_of_pos_of_lt_one`) and meets the same bound
+  (`trials_depthSupport_plainSetComplexity`). CONTROL: the depth-`n` support of `trials 0 hp`, the
+  point mass at ⊥ of `ℕ → Bool`, is the single string of `n` falses (`depthSupport_trials_zero`); it
+  also meets the bound both ways (the `example` after it), while the two supports have `2 ^ n` and `1`
+  members (the next `example`), so it is the bound on the support's complexity that does not separate
+  the two laws. Their Martin-Löf random members do: every Martin-Löf random fair tape breaks
+  `K(w↾n) ≤ K(n) + c`, for every `c` at some `n` (`ensemble_vs_tape`, second conjunct), while ⊥ of `ℕ → Bool`, the
+  one point of the support of `trials 0 hp` (`bot_support_three`, first conjunct), keeps it (third
+  conjunct) and is not Martin-Löf random for the fair coin (fourth conjunct, `bot_not_MLRandom`).
+  Membership alone does not separate them: `n` falses, the prefix of ⊥ of `ℕ → Bool`, lies in the
+  depth-`n` support of `fairTape` (an `example` at the end of § VI). The other controls there: the
+  zero measure has empty depth-`n` support, and `trials 1 hp`, the point mass at ⊤ of `ℕ → Bool`, has
+  the single string of `n` trues.
 
 That the prefix map of a Martin-Löf random fair tape is not computable is `MLRandom_prefix_not_computable`
 (`ZeroParadox/Valuation/KolmogorovComputableBounds.lean`) and is not re-declared here; § IV's non-computability conjunct is about the code
@@ -58,6 +69,13 @@ success of `w↾t` keeps `Nat.size t + c`.
 - § III runs from randomness to failure of the bound, never back: the converse is not stated here.
 - § IV runs from the floor's code to the tape (`prefix_bound_of_tapeFloor_bound`), one way; computability
   transfers both ways (`tapeFloor_code_computable_iff`).
+- § VI runs from the law to the finite set, never back: every `trials p hp` with `0 < p < 1` has the
+  same depth-`n` support and the same set bound (`depthSupport_trials_of_pos_of_lt_one`,
+  `trials_depthSupport_plainSetComplexity`). The topological form is `trials_support_univ`, and the
+  infinite-depth trichotomy is `bot_support_three` (`ZeroParadox/Information/PoleWithinEnsemble.lean`).
+  Across `trials`, the set readout sorts laws into three: the point mass at ⊥ of `ℕ → Bool`
+  (`depthSupport_trials_zero`), full support, and the point mass at ⊤ of `ℕ → Bool` (the `example` at
+  the end of § VI). It does not single out `fairTape` or maximal entropy.
 
 ## Controls
 
@@ -80,11 +98,14 @@ success of `w↾t` keeps `Nat.size t + c`.
   one condition fixing it, is maximal in entropy. § I measures the description complexity of the
   cube, a finite set, not of the measure `fairTape` as a description; § VI identifies that cube as
   `fairTape`'s depth-`n` support, so § I measures a finite readout of the law, and the § VI CONTROL
-  shows that readout is equally simple for `trials 0 hp`.
+  shows that the readout of `trials 0 hp` is also within one constant of `K(n)` both ways, though it
+  has `1` member against the cube's `2 ^ n`: it is the bound on the support's complexity that does
+  not separate the two laws.
   `Reading:` CARRIER, in the point chart this file does measure both faces in `K`: § II puts the
   prefixes of ⊥ of `ℕ → Bool` within a constant of `K(n)`, and § III puts a random member's prefixes
-  above `K(n) + c` for every `c` at some `n`. Two yardsticks, not one: the support face is within an
-  additive constant of `K(n)`; the member face is maximal only as a rate, `K(w↾n)/n → 1`
+  above `K(n) + c` for every `c` at some `n`. Two yardsticks, not one: the support face, the plain set
+  complexity of `fairTape`'s depth-`n` support (the cube, § VI), is within an additive constant of
+  `K(n)`; the member face is maximal only as a rate, `K(w↾n)/n → 1`
   (`brudno_fair_of_MLRandom`), and `n ≤ K(w↾n) + c` is not stated here.
 
 ## Prior art (2026-12-01)
@@ -142,26 +163,57 @@ success of `w↾t` keeps `Nat.size t + c`.
 
 ## Prior art for § VI (2026-12-02)
 
-- Standard: the fair-coin product measure gives every cylinder of length `n` mass `2⁻ⁿ`, so it has full
-  support on Cantor space; § VI is that fact read at depth `n`, and the contribution here is only the
-  link to § I. In the corpus: `fairTape_prefixCyl` (`ZeroParadox/Information/MaxEntropy.lean`) and the
+- Algorithmic statistics, the framing § VI joins: A. Shen, V. A. Uspensky and N. Vereshchagin,
+  *Kolmogorov Complexity and Algorithmic Randomness*, AMS Mathematical Surveys and Monographs 220
+  (2017), Chapter 14, pp. 425-432 read in a text extraction of the PDF. § 14.1, pp. 425-426: a device
+  that produced only zeros is explained by a singleton, a random-looking output by "the set of all
+  strings"; a model for `x` is a finite set `A` containing `x`, judged by its complexity `C(A)` and the
+  randomness deficiency `log|A| − C(x|A)`. p. 427: a hypothesis may be a distribution with finite
+  support, and if `P(x) = 0` the deficiency is infinite; Problem 348 passes from a distribution `P` to
+  the set `{y : P(y) ≥ p}`. p. 428: a distribution is a finite object, the list of pairs `(x, P(x))`
+  over its support. p. 430, Problem 349: if a sequence is Martin-Löf random for a computable measure,
+  every `n`-bit prefix is `(O(log n), O(log n))`-stochastic. § 14.3, p. 432, Figure 52: for an `n`-bit
+  `x` the set `P_x` of (complexity, log-size) pairs of its finite-set models contains `(0, n)`, for the
+  set of all `n`-bit strings, "with logarithmic precision", and `(C(x), 0)`, for the singleton `{x}`.
+  So the cube and the singleton as the two extreme finite-set models, and the passage from a law to a
+  finite set through its support, are the field's framing. What § VI adds: (a) additive-constant
+  precision both ways, the plain set complexity of the cube within `K(n) ± c`, where the book states
+  the `(0, n)` corner with logarithmic precision; (b) the passage from the law to the finite set is a
+  theorem, through the support of the product measure on Cantor space read at depth `n`
+  (`depthSupport`), not a choice of hypothesis; (c) the `trials 0 hp` CONTROL is proved: the singleton
+  support meets the same `K(n)` bound both ways while the two supports have `2 ^ n` and `1` members,
+  the log-size coordinate of `P_x`.
+- Standard measure fact: the fair-coin product measure gives every cylinder of length `n` mass `2⁻ⁿ`,
+  and for `0 < p < 1` the `p`-coin product measure gives every cylinder positive mass, so these
+  measures have full support on Cantor space; § VI reads that at depth `n`. In the corpus:
+  `fairTape_prefixCyl` (`ZeroParadox/Information/MaxEntropy.lean`), `trials_cyl_pos` and the
   topological support `trials_support_univ` (`ZeroParadox/Information/PoleWithinEnsemble.lean`). Mathlib
   at the pin: `MeasureTheory.Measure.pi.isOpenPosMeasure` (finite products) and
   `MeasureTheory.Measure.support_eq_univ`; a finite-depth support `Finset` not located as of 2026-12-02
   (grep of the pinned Mathlib and kolmogorov-complexity-lean for `cylinder` with `≠ 0`, positive-mass
   support definitions; `exact?` on `fairTape (prefixCyl s) ≠ 0`, no result). The library's
   `codedUniformOn_support` (`AlgorithmicStatistics/CodedFiniteDistribution.lean`): the support of the
-  uniform model on a set is that set. GitHub code search, docstring fragment read, file not read:
-  formal-applied-math/formal-mathfin `MathFin/Models/Binomial/PathMeasure.lean` (at `0804cdc4`), "Full
-  support on cylinders. For `0 < q < 1`, every finite flip sequence has positive probability."
+  uniform model on a set is that set. The library's singleton-model bounds, source read at the pin,
+  those modules not built here: `plainSetComplexity_singleton_le_plainK`
+  (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/StrongProfile.lean`) and
+  `plainSetComplexity_singleton_le_plainK_add_const` (`StrongModels/BudgetedStochasticity.lean`), each:
+  for optimal `V` some `c` has `plainSetComplexity V {x} ≤ plainK V x + c` for every `x`. The forward
+  half of the `trials 0 hp` CONTROL also follows from that bound at `x` = `n` falses together with § II
+  (`cantorPrefix_const`, `const_prefix_within_const`); the `example` proves it directly through
+  `plainK_code_le_plainKNat`. formal-applied-math/formal-mathfin
+  `MathFin/Models/Binomial/PathMeasure.lean` at `0804cdc4`, file read: `coinFlipMeasure_flips_preimage_pos`,
+  for `0 < q < 1` every length-`N` flip sequence has positive mass under `coinFlipMeasure q`, the
+  infinite product of Bernoulli(`q`) on `ℕ → Bool`.
 - Searched, null, evidence about the query only: corpus grep of `ZeroParadox/` for `depthSupport`,
   `filter` with `prefixCyl` or `cylinder`; GitHub code search Lean `infinitePi support cylinder
   bernoulli` (17), `"stringsOfLength" support measure` (6, the pinned library and one unrelated), Coq
-  (0), Isabelle (0), Agda `cantor space measure cylinder` (3, unrelated); theoremsearch, three
-  phrasings (full support of Bernoulli(1/2) on Cantor space; the structure-function uniform model;
-  formal, support of an infinite product), statement text only; LeanExplore, one phrasing.
+  (0), Isabelle (0), Agda `cantor space measure cylinder` (3, unrelated); theoremsearch, statement
+  text only, two phrasings (full support of Bernoulli(1/2) on Cantor space; formal, support of an
+  infinite product); LeanExplore, one phrasing. A third theoremsearch phrasing, the
+  structure-function uniform model, returned no matching statement; that null is about the query
+  only, and the Shen, Uspensky and Vereshchagin chapter above is the source.
 
-## Footprints (2026-12-01, `#print axioms`)
+## Footprints (§§ I to VI, 2026-12-02, `#print axioms`)
 
 `tapeCx`: no axioms. `cantorPrefix_const`, `natBits_decodeBits_append_true`: `[propext, Quot.sound]`.
 Every other declaration: `[propext, Classical.choice, Quot.sound]`. Where the choice enters is not traced
