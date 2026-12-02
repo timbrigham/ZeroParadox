@@ -169,7 +169,7 @@ Quot.sound]`; where the choice enters is not traced here.
   (`KolmogorovMathlib/Complexity/Properties.lean`), `plainKNat_invariance`, `exists_plainKNat_gt`
   (`NatComplexity.lean`), `exists_incompressible_string` (`Incompressibility.lean`). `condK_map_le`
   maps the described string only and cannot feed the condition into the map.
-  `condK_partrec_cond_map_le` (`AlgorithmicStatistics/BoundedLists/OmegaPrefix/Part01.lean`) feeds the
+  `condK_partrec_cond_map_le` (`KolmogorovMathlib/AlgorithmicStatistics/BoundedLists/OmegaPrefix/Part01.lean`) feeds the
   condition `y` into a partial recursive `g y p`, and bounds `condK V w y` by the length of the
   program `p`, not by a conditional complexity. The iterate bound goes through optimality directly
   with `iterateDecomp`. A grep of the package for `iterate` returned no

@@ -74,6 +74,7 @@ import ZeroParadox.Information.FinSuppHaar
 import ZeroParadox.Settheory.ForkSchema
 import ZeroParadox.Valuation.FullCopy
 import ZeroParadox.Order.SnapMotion
+import ZeroParadox.Information.FairCoinLadder
 import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.Order.FixedPoints
 import Mathlib.SetTheory.Ordinal.FixedPoint
@@ -787,6 +788,9 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 #check @ZeroParadox.haarZp_padicTape_det_eq_trials
 -- Statement: `padicTape` carries `haarZp` on ℤ_[2] to `fairTape` (same file, § XI).
 #check @ZeroParadox.padicTape_measurePreserving
+-- Statement: under `haarZp` on ℤ_[2] the `±1` digit functions `x ↦ sgnCoord i (padicTape x)` are
+-- orthonormal (`ZeroParadox/Information/FairCoinLadder.lean` § E).
+#check @ZeroParadox.padic_sgnDigit_orthonormal
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

@@ -153,11 +153,14 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
   determine the measure.
 - `padic_sgnDigit_orthonormal` is `padicTape_measurePreserving` composed with the `p = 1/2` cases of
   `integral_sgnCoord_sq` and `sgnCoord_orthogonal_iff`; it uses only the backward direction of the iff.
-- `Reading:` CARRIER and INVARIANT, the two charts. Uncentred, orthogonality holds iff `p = 1/2`. Centred, it holds at every `p`. Since
-  `(2p - 1)²` is the product of the two means, `sgnCoord_cov_zero` says the whole uncentred inner product
-  is the product of the means: what the bias moves is the mean, not the covariance. At `p = 0` and
-  `p = 1` the uncentred inner product is 1 (the CONTROLs). INVARIANT for the covariance, CARRIER for
-  the uncentred product, which needs the fair coin.
+- `Statement:` `(2p - 1)²` is the product of the two means (`integral_sgnCoord`), so `sgnCoord_cov_zero`
+  says the whole off-diagonal uncentred inner product is the product of the means: the bias moves the
+  mean, not the off-diagonal covariance. On the diagonal the variance is `1 - (2p - 1)²` (the `example`
+  before `padic_sgnDigit_orthonormal`). At `p = 0` and `p = 1` the off-diagonal uncentred inner product
+  is 1 (the CONTROLs).
+- `Reading:` CARRIER and INVARIANT, the two charts. Uncentred, orthogonality holds iff `p = 1/2`;
+  centred, it holds at every `p`. INVARIANT for the off-diagonal covariance, CARRIER for the uncentred
+  product, which needs the fair coin.
 
 ### Controls
 
@@ -173,10 +176,9 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
 ### Prior art
 
 - Corpus. `PoleWithinEnsemble.lean` § X cites Kabluchko and Marynych, arXiv:2311.05369, eq. (2.1), for Haar
-  measure on ℤ_p as the law of the i.i.d. uniform digit series, and its header records the full
+  measure on ℤ_p as the law of the i.i.d. uniform digit series, and its § X docstring records the full
   statement as not stated there; § XI states it. `DepthIsWait.lean` § V cites Kingsbery, Levin, Preygel and
-  Silva, arXiv:math/0701899, Example 3.3, for the digit homeomorphism `padicTapeHomeo`. No `sgnCoord`,
-  Rademacher or Walsh declaration was located in `ZeroParadox/**/*.lean` (identifier grep, 2026-12-01).
+  Silva, arXiv:math/0701899, Example 3.3, for the digit homeomorphism `padicTapeHomeo`.
 - Prior formalizations of `padicTape_measurePreserving`, both by GitHub code search, source read at the
   commit, type not elaborated (PARTLY VERIFIED). `LeanPool/lean-pool@c7c63d0`,
   `LeanPool/Collatz/Bernoulli.lean`: `Collatz.TwoAdic.bits_measurePreserving : MeasurePreserving bits μ
@@ -189,16 +191,25 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
   `BL.S_bernoulli`. Both digit maps are the binary digits; `padicTape` reads the same digits off
   `appr` (`appr_eq_iff_padicTape_eq`), and no theorem here identifies it with either.
 - Mathlib, pinned. No measurable structure or Haar measure on `PadicInt` (consistent with
-  `PadicHaar.lean`'s prior-art block); "Rademacher" occurs only as Rademacher's differentiation theorem.
+  `PadicHaar.lean`'s prior-art block; the LeanExplore hits below come from the Mathlib that LeanExplore
+  indexes, which differs from the pin); "Rademacher" occurs only as Rademacher's differentiation theorem.
   Used: `PiNat.isTopologicalBasis_cylinders`, `IsTopologicalBasis.borel_eq_generateFrom`,
   `ext_of_generate_finite`, `ProbabilityTheory.covariance`, `covariance_eq_sub`. The standard general
   form of `sgnCoord_covariance_eq_zero` is `ProbabilityTheory.IndepFun.covariance_eq_zero` (independent
   `L²` variables have covariance 0), here computed directly. `exact?` did not close the measure-preserving
   statement or the `(2p - 1)²` integral (probe run, 2026-12-01).
 - Literature. Rademacher orthonormality, textbook: Niouar, Boukara, Ramdane and Bentaleb, arXiv:2406.19517,
-  Corollary 4.12 (the integral of a product of two distinct Rademacher functions is 0 and of a square is
-  1, in Riesz spaces), statement text only. The bias computation `(2p - 1)²` was not located as a stated
-  result, searched as follows.
+  Corollary 4.12 (in Riesz spaces, the integral of a product of two distinct Rademacher functions is 0
+  and of a square is the unit `e` of the Riesz space), statement text only.
+- The standard framing of § E is p-biased Fourier analysis: O'Donnell, *Analysis of Boolean Functions*,
+  Definition 8.39, as cited by Polarnova/FABL (the book was not read). Formalized in
+  `Polarnova/FABL@164f830`, `FABL/Chapter08/BiasedAnalysis.lean`, source read at that commit, types not
+  elaborated (PARTLY VERIFIED): `productMean_biasedSignPMF_monomial` (the p-biased moment of a Walsh
+  monomial over `S` is `biasMean p ^ |S|`, with `biasMean p = 1 - 2p`; at `|S| = 2` this is the
+  `(2p - 1)²` of `integral_sgnCoord_mul`), `biasedSiteFourierFunction_orthonormal` (the one-site family
+  `1`, standardized sign is orthonormal at every `0 < p < 1`), `biasedSignPMF_one_half_eq_uniform` (at
+  `p = 1/2` the biased sign law is uniform). FABL's sign is `-1` with probability `p`, so its mean
+  `1 - 2p` is the negative of `integral_sgnCoord`'s `2p - 1`.
 - Searched 2026-12-01. GitHub code search, `extension:lean`: "rademacher orthonormal" (219,
   `incomplete_results: false`), "PadicInt haar MeasurePreserving" (65, false), "rademacher bernoulli
   integral_mul" (13, false), "PadicInt infinitePi bernoulli" (5, false), "ℤ_[2]" "ℕ → Bool"
@@ -223,7 +234,9 @@ to ℤ_[2] by is § XI of `ZeroParadox/Information/PoleWithinEnsemble.lean`.
   dimension `2 ^ n`. The digit functions below depth `n` are `n` functions, so they span `n` of those
   `2 ^ n` dimensions. Nothing here says what spans the other `2 ^ n - n`, and no product of digit
   functions is stated or probed here.
-- Nothing here says the digit functions are characters of the additive group of ℤ_[2]; that is not probed.
+- Characters of `(ℤ_[2], +)`: the `±1` function of digit 0, `x ↦ -sgnCoord 0 (padicTape x)`, is one, and
+  that of digit 1 is not, by the carry of `1 + 1 = 2` (the `example`s at the end of § E). No other digit
+  is stated here.
   The digit functions are orthogonal by independence and zero mean, with full support; `kozWavelet_orthogonal`
   (`ZeroParadox/Valuation/PadicWavelet.lean`) is orthogonality by disjoint support. No theorem links the two.
 - Ordinal log cells are not 2-adic balls; nothing here concerns them.
