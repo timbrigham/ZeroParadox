@@ -303,8 +303,8 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   `2^{−k}`, in particular not constant on its interior. On Demeter's route, without identifying his
   `W_n` (defined by a recursive formula not on the filed page) with Osipov's `w_n`: the first `2^k`
   functions `W_0, …, W_{2^k − 1}` span the functions constant on those intervals (Lemma 4.2) and are
-  orthogonal to any later `W_m` (the page asserts orthogonality of `W_0, …, W_{2^m − 1}` only; applied
-  at a larger `m` it covers `W_m`), so a
+  orthogonal to any later `W_m` (the page asserts orthogonality of `W_0, …, W_{2^j − 1}` only, at its
+  depth `j`; applied at a `j` with `2^j > m` it covers `W_m`), so a
   later `W_m` constant on them would be orthogonal to itself, so 0 in `L²`, against the linear
   independence of the `W_n` that the same proof asserts. Not located as of 2026-12-02, searched
   as follows: a statement of the forward direction on ℤ_[2] or on the tape; theoremsearch, three
@@ -407,7 +407,7 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   compact amenable group into a compact metrizable abelian group is well distributed with respect to
   Haar measure iff every nontrivial character has mean zero along it (Meyerovitch,
   arXiv:2210.01429, Lemma 5.3). Finite-cube neighbours, statement text only: on `{0,1}^k`, a
-  nonnegative `f` whose Fourier coefficients of order 1 to `r` vanish gives a measure whose moments of
+  nonnegative `f` (and not identically 0) whose Fourier coefficients of order 1 to `r` vanish gives a measure whose moments of
   the coordinates up to order `r` equal the uniform measure's (Kolountzakis, Markakis and Mehta,
   arXiv:math/0504246, Theorem 3.9); Vazirani's XOR lemma, the distance of a distribution on the cube
   from uniform bounded by its biases at the nonempty sets, source read at the commit, not elaborated

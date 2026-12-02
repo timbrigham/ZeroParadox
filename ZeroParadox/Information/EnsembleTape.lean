@@ -392,6 +392,30 @@ theorem fairTape_depthSupport_plainSetComplexity (U : Map) (hU : isOptimalCondit
   intro _
   exact hc n
 
+/-- `Statement:` if `0 < p < 1`, the depth-`n` support of `trials p hp` is the full cube
+`stringsOfLength n`. -/
+theorem depthSupport_trials_of_pos_of_lt_one (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (hp1 : p < 1)
+    (n : ℕ) : depthSupport (trials p hp) n = stringsOfLength n := by
+  unfold depthSupport
+  refine Finset.filter_true_of_mem fun s _ h => ?_
+  refine (trials_cyl_pos p hp hp0 hp1 (fun i => s.getD i false) s.length).ne'
+    (measure_mono_null (show PiNat.cylinder _ s.length ⊆ prefixCyl s from fun y hy i hi => ?_) h)
+  rw [PiNat.mem_cylinder_iff.1 hy i hi]
+  simp [List.getD_eq_getElem?_getD, hi]
+
+/-- `Statement:` for an optimal `U` and `0 < p < 1`, some `c` has, for all `n`, the plain set
+complexity of the depth-`n` support of `trials p hp` within `c` of `K(n)` both ways. -/
+theorem trials_depthSupport_plainSetComplexity (U : Map) (hU : isOptimalConditional U)
+    (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (hp1 : p < 1) :
+    ∃ c : ℕ, ∀ n : ℕ, ∀ h : (depthSupport (trials p hp) n).Nonempty,
+      plainSetComplexity U (depthSupport (trials p hp) n) h ≤ plainKNat U n + (c : ℕ∞) ∧
+        plainKNat U n ≤ plainSetComplexity U (depthSupport (trials p hp) n) h + (c : ℕ∞) := by
+  obtain ⟨c, hc⟩ := (ensemble_vs_tape U hU).1
+  refine ⟨c, fun n => ?_⟩
+  rw [depthSupport_trials_of_pos_of_lt_one p hp hp0 hp1]
+  intro _
+  exact hc n
+
 /-- `Statement:` CONTROL, the depth-`n` support of `trials 0 hp`, the point mass at ⊥ of `ℕ → Bool`
 (`trials_zero_eq_dirac`), is the single string of `n` copies of `false`. -/
 theorem depthSupport_trials_zero (hp : (0 : NNReal) ≤ 1) (n : ℕ) :
@@ -454,6 +478,36 @@ example (hp : (0 : NNReal) ≤ 1) (n : ℕ) :
     Finset.card_singleton]
   exact ⟨rfl, rfl⟩
 
+/-- `Statement:` CONTROL, the depth-`n` support of the zero measure is empty. -/
+example (n : ℕ) : depthSupport (0 : Measure (ℕ → Bool)) n = ∅ := by
+  unfold depthSupport; simp
+
+/-- `Statement:` CONTROL, the depth-`n` support of `trials 1 hp`, the point mass at ⊤ of `ℕ → Bool`
+(`trials_one_eq_dirac`), is the single string of `n` copies of `true`. -/
+example (hp : (1 : NNReal) ≤ 1) (n : ℕ) :
+    depthSupport (trials 1 hp) n = {List.replicate n true} := by
+  ext s
+  simp only [depthSupport, Finset.mem_filter, mem_stringsOfLength, Finset.mem_singleton,
+    trials_one_eq_dirac, Measure.dirac_apply]
+  constructor
+  · rintro ⟨hlen, hne⟩
+    by_cases hmem : (⊤ : ℕ → Bool) ∈ prefixCyl s
+    · rw [List.eq_replicate_iff]
+      refine ⟨hlen, fun b hb => ?_⟩
+      obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hb
+      have := hmem i hi
+      simpa using this
+    · exact absurd (Set.indicator_of_notMem hmem _) hne
+  · rintro rfl
+    refine ⟨List.length_replicate .., ?_⟩
+    rw [Set.indicator_of_mem (show (⊤ : ℕ → Bool) ∈ prefixCyl _ from fun i hi => by simp)]
+    simp
+
+/-- `Statement:` CONTROL, the length-`n` prefix of ⊥ of `ℕ → Bool`, `n` copies of `false`, lies in
+the depth-`n` support of `fairTape`. -/
+example (n : ℕ) : List.replicate n false ∈ depthSupport fairTape n := by
+  rw [depthSupport_fairTape]; exact (mem_stringsOfLength n _).2 (List.length_replicate ..)
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -478,5 +532,7 @@ open ZeroParadox
 #print axioms depthSupport
 #print axioms depthSupport_fairTape
 #print axioms fairTape_depthSupport_plainSetComplexity
+#print axioms depthSupport_trials_of_pos_of_lt_one
+#print axioms trials_depthSupport_plainSetComplexity
 #print axioms depthSupport_trials_zero
 end PurityCheck

@@ -481256,6 +481256,34 @@
           "run_id": "rc-fd3a9e64-arcl2-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-02T22:00:31+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "0dc860ad6eae107e75c63caa417d5d58efb8cec5",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "816ed0e13fec3789d1bd00acde0b8d02da2cb1f1",
+              "path": "ZeroParadox/Information/EnsembleTape.lean"
+            },
+            {
+              "git_blob_id": "099aace6eba610a7183e50e202c13b31d220867e",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T23:38:17+00:00",
+          "line_sha256": "c21bf621872644b54e6cbad8fe62bb842416b6cb3b1dd8da8a72c42c6e4b9b64",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "c38d6a1bb45c31a58a3d8d983f808b4eae6e4067",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/c38d6a1bb45c31a58a3d8d983f808b4eae6e4067.md"
+          },
+          "run_id": "rc-ab385a4c-arcm1-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-02T23:33:12+00:00"
         }
       ],
       "schema_version": "1"
@@ -481936,7 +481964,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5822,
+        "declarations": 5824,
         "files": 278
       },
       "entries": [
@@ -575920,6 +575948,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "71701558-133e-4cec-aff5-c19227e8a9f5",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.depthSupport_trials_of_pos_of_lt_one",
+            "short": "depthSupport_trials_of_pos_of_lt_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.depthSupport_trials_of_pos_of_lt_one",
+            "short": "depthSupport_trials_of_pos_of_lt_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc m fix round (2026-12-02): EnsembleTape.lean § VI, for every 0 < p < 1 the depth-n support of trials p is the full cube (from trials_cyl_pos), and its plain set complexity is within one constant of K(n) both ways; the set readout does not single out fairTape.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7176ea3d-77f8-4878-a775-c6e2a915ca3c",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -660999,6 +661064,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d5e91037-8d10-45c6-a023-437907b4e143",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_depthSupport_plainSetComplexity",
+            "short": "trials_depthSupport_plainSetComplexity"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_depthSupport_plainSetComplexity",
+            "short": "trials_depthSupport_plainSetComplexity",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc m fix round (2026-12-02): EnsembleTape.lean § VI, for every 0 < p < 1 the depth-n support of trials p is the full cube (from trials_cyl_pos), and its plain set complexity is within one constant of K(n) both ways; the set readout does not single out fairTape.",
           "verify": {
             "axioms": null,
             "sorry_free": null
