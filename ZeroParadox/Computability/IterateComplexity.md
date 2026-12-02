@@ -43,7 +43,8 @@ is unbounded (`not_condK_succ_iterate_bounded`). The `example` after it states b
 
 The copy-coupling counterpart is `clock_vs_copy` (`ZeroParadox/Information/ConservationRandomInput.lean`
 § III): with the step count set to the successes of a Martin-Löf random fair tape,
-`condK_iterate_le_size` keeps the iterate within `Nat.size t + c`, while a run appending the tape's first
+`condK_iterate_le_size` keeps the iterate within `Nat.size` of the success count plus `c`, which
+`Nat.size_le_size` and `tapeSuccesses_le` lift to `Nat.size t + c`, while a run appending the tape's first
 `t` bits to its start breaks every `K(t) + c`.
 
 ## Both bounds, or one (§ III)

@@ -64,8 +64,8 @@ the list length, and is not re-declared.
 
 ## Controls
 
-- A non-computable `F`: at a Martin-Löf random fair `w`, `(s, x) ↦ w↾|s|` breaks the bound of § I (the
-  `example` after `condK_read_le_plainK`, through `MLRandom_prefix_breaks_bridge` and
+- A non-computable `F`: at a Martin-Löf random fair `w`, `(s, x) ↦ w↾|s|` breaks the bound of `condK_read_le_condK`
+  (the `example` after `condK_read_le_plainK`, through `MLRandom_prefix_breaks_bridge` and
   `const_prefix_within_const`). The first unjustified step without computability is "a decompressor
   can apply `F` to its output".
 - Uniformity in `x` of `plainK_le_condK_append`: no single `c` serves every start (the `example` after
@@ -73,12 +73,13 @@ the list length, and is not re-declared.
   not, by `exists_incompressible_string`). A start that already holds the bits makes the copy free.
 - ⊥ of `ℕ → Bool`: the copy run keeps `K(t) + c` (`bot_copy_within_count`); so does every tape with a
   computable prefix map (`copy_within_count_of_computable`). Randomness of the tape is sufficient for
-  § III's conjunct about the copy, and the copy alone does not break the bound. Whether a tape that is
-  neither computable nor random breaks it is not decided here. The characterisation by computability is
-  not stated here: `C(w↾n) ≤ log n + c` for all `n` forces `w` computable (SUV Problem 49, p. 42, read
-  in the PDF; the library's `computable_of_plainK_prefix_le_log`,
-  `KolmogorovMathlib/Complexity/InfiniteSequences/PrefixComplexity.lean`, statement read at the pin),
-  and that library module has no `.olean` in this build, so it was not elaborated.
+  § III's conjunct about the copy, and the copy alone does not break the bound. A tape neither computable
+  nor random also breaks it, by a chain not elaborated here: a copy keeping `K(t) + c` at some `x` gives
+  `C(w↾t) ≤ log t + c'` (`plainK_le_condK_append`, `plainKNat_le_length`), which forces `w` computable
+  (SUV Problem 49, p. 42, read in the PDF; the library's `computable_of_plainK_prefix_le_log`,
+  `KolmogorovMathlib/Complexity/InfiniteSequences/PrefixComplexity.lean`, statement read at the pin,
+  module without an `.olean` in this build). Its `seqPrefix w n` and `w↾n` are the same first `n` bits
+  (scratch probe, 2026-12-01).
 - The clock on the whole ensemble: every tape keeps `Nat.size t + c` (the last `example` of § IV), so
   no branch is heavy for the clock, against `ensemble_copy_has_heavy_branch` for the copy.
 - Computability of the step `f` in the clock half: `exists_step_not_condK_iterate_le`
@@ -101,15 +102,15 @@ the list length, and is not re-declared.
   (`KolmogorovMathlib/Complexity/NatComplexity.lean`). The ensemble-level standard form, statements
   read, modules not built here so not elaborated:
   `KolmogorovMathlib/Complexity/Information/RandomConservation.lean`, whose module docstring is titled
-  "Conservation of information under random processes", with `randomPair_probability_bound` (Exercise
-  59(a): if `Pr_r[C(y | ⟨r, x⟩) ≤ k] ≥ 2^-l` over uniform `n`-bit `r`, then
+  "Conservation of information under random processes", with `randomPair_probability_bound` (the library's
+  "Exercise 59(a)": if `Pr_r[C(y | ⟨r, x⟩) ≤ k] ≥ 2^-l` over uniform `n`-bit `r`, then
   `C(y | ⟨n, ⟨l, x⟩⟩) ≤ k + l + c`) and `condK_le_condK_pair_add_two_plainK`
   (`C(y | x) ≤ C(y | ⟨w, x⟩) + 2C(w) + c`); and
   `KolmogorovMathlib/Complexity/Information/ConservationBounds.lean`, with
   `relativized_conservation_compose` (the relativized deterministic statement) and
   `levin_information_conservation` (Exercise 59, the probabilistic conservation law, with mutual
-  information `info`). Standard name adopted: conservation of information under randomized
-  computation (SUV Problem 59, p. 45, read in the PDF). This file is one tape at a time; the library's
+  information `info`). SUV, p. 45 (read in the PDF), after Problem 59: "conservation laws for
+  information (about something) in algorithmic or random processes". This file is one tape at a time; the library's
   results are over the uniform ensemble.
 - Literature, statement text through theoremsearch, PDFs not read. A. Kozachinskiy and M. Vyalyi,
   arXiv 1902.07175, Proposition 6: `C(f(x, y) | y) ≤ C(x | y) + O(1)` for computable `f`, the statement
