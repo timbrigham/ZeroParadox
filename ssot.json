@@ -481200,6 +481200,34 @@
           "run_id": "rc-c4f3f1f9-arck2-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-02T21:14:15+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "c67f69ff67bb18993c3098dc64756c158dd6b27c",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "acf62ae0145ab457426a72893cae548e833e5817",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            },
+            {
+              "git_blob_id": "30f6c02769c41e7ea3055693a3e52f759e431b4d",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T21:44:14+00:00",
+          "line_sha256": "07c91590fc8bef891a2e93556c679eaf8f9af6c5af551a87968fd1df246778d0",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "51a8e5fdd1814e0924c4a78135f7255f7a2a0a6d",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/51a8e5fdd1814e0924c4a78135f7255f7a2a0a6d.md"
+          },
+          "run_id": "rc-66a318f1-arcl1-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-02T21:38:15+00:00"
         }
       ],
       "schema_version": "1"
@@ -481880,7 +481908,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5816,
+        "declarations": 5818,
         "files": 278
       },
       "entries": [
@@ -536150,6 +536178,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4180c64a-35d1-4d60-9900-bfbbd335a8d5",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq",
+            "short": "walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq",
+            "short": "walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: depth-n Walsh orthonormality under a measure on Z_[2] iff it integrates every function of the residue mod 2^n as haarZp does; chained with the coefficient-formula iff.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "418edcab-4a0d-4aa0-83c1-aa4ddc821ad1",
           "new": {
             "file": "ZeroParadox/Category/DiagonalWitness.lean",
@@ -557414,6 +557480,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5aa839aa-45a7-4e5f-8eba-53d695a492a5",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_orthonormal_iff_integral_comp_toZModPow_eq",
+            "short": "walsh_orthonormal_iff_integral_comp_toZModPow_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_orthonormal_iff_integral_comp_toZModPow_eq",
+            "short": "walsh_orthonormal_iff_integral_comp_toZModPow_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshCoin.lean § G: depth-n Walsh orthonormality under a measure on Z_[2] iff it integrates every function of the residue mod 2^n as haarZp does; chained with the coefficient-formula iff.",
           "verify": {
             "axioms": null,
             "sorry_free": null
