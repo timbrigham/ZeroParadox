@@ -31,25 +31,34 @@ list for `$ARGUMENTS`:
 ## HARD CONSTRAINTS
 
 - READ-ONLY. Do not create, modify or delete any file anywhere. No scratch files in the repository.
-- Search `ZeroParadox/**/*.lean`, never `**/*.lean`: `.lake/` holds the whole of Mathlib.
-- Windows: use the Grep and Glob tools; never `find`. Direct `git` and `gh` are blocked and not needed.
-- `.claude-local/` is gitignored and Grep honours `.gitignore`. A Grep from the repository root, or
-  one given `.claude-local/**` as its `glob`, returns NOTHING from the private notes (measured
-  2026-11-12: 0 hits for `DC-53` that way, while the same search with `path` set to
-  `.claude-local/notes` finds it). Pass
-  each place in the list below as Grep's `path`, never as its `glob`. A Grep over the whole of
-  `.claude-local` timed out on 2026-11-12: search `.claude-local/notes` and `.claude-local/queue` as
-  separate paths.
-- Before reporting any claim as not located, run a positive control in each place: a Grep with that
-  place as `path` for a token known to be there (`DC-53` with `path` set to `.claude-local/notes`,
-  `theorem` in `ZeroParadox`, and in the memory folder a Glob for `feedback_verify_pointer_status.md`,
-  a file only this project's memory holds). A place whose control returns nothing was not searched;
-  say so instead of reporting "not located". A Grep that reports it stopped before finishing (a time
-  limit, "results are incomplete") also counts as NOT searched, even when its control hit: a partial
-  search passes the control. Re-run it over a narrower `path` until it completes.
-- Read every hit before you report it. A grep line you have not opened is not a finding.
+- Search with `mcp__notesSearch__search` first. Load it with ToolSearch, query
+  `select:mcp__notesSearch__search,mcp__notesSearch__status`. It is a full-text index over four
+  roots: `zp-private` (every `.claude-local/**/*.md`), `zp-memory` (this project's Claude Code
+  auto-memory folder), `zp-corpus` (the Markdown files at the repository root plus
+  `ZeroParadox/**/*.md`) and `zp-lean` (`ZeroParadox/**/*.lean`, as text). One call searches all four
+  and rescans changed files first.
+- Query syntax: bare words must all occur in one paragraph; `"exact phrase"`; `NEAR(a b, 10)`;
+  `prefix*`; `OR` and `NOT` in capitals. Quote a word that contains a hyphen. The default mode does
+  no stemming (`poles` misses `pole`); `mode: "stem"` adds it. `mode: "substring"` matches literal
+  text: use it for symbols such as ⊥ and → and for code fragments. Narrow with `roots` and
+  `path_glob` (`notes/tim_rulings_*.md`; `**/` crosses folders).
+- Counts: `total` (paragraphs) and `total_files` are exact whatever `limit` is, and `truncated` says
+  how many results were not returned. `limit: 0` returns counts only; `group_by_file: true` returns
+  one row per file. Page with `offset` before you report a list as complete.
+- Coverage is the control. Every response carries `complete` and one `coverage` entry per root
+  searched. A root missing from `coverage`, or `complete: false`, means that place was NOT fully
+  searched: say so instead of reporting "not located". A refusal (`isError`) is a failed search,
+  never an empty result.
+- Grep is the fallback for what the index does not hold: `scripts/*.py` (the Markdown generators,
+  which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`) and non-Markdown files under
+  `.claude-local/`, such as `.jsonl` logs. `.claude-local/` is gitignored and Grep honours
+  `.gitignore`, so pass each place as Grep's `path`, never its `glob`. Before reporting a Grep
+  absence, run a positive control in that `path` (a token known to be there). Search
+  `ZeroParadox/**/*.lean`, never `**/*.lean`: `.lake/` holds the whole of Mathlib. Windows: use the
+  Grep and Glob tools, never `find`. Direct `git` and `gh` are blocked and not needed.
+- Read every hit before you report it. A search result you have not opened is not a finding.
 - An unfound topic is "not located as of <date>, searched as follows", with the searches listed. A
-  failed grep is evidence about the search, never about the corpus.
+  failed search is evidence about the search, never about the corpus.
 
 ## The task
 
@@ -62,24 +71,20 @@ If the topic above is empty or only a placeholder, do not search: report "SCOPE 
 given" and stop. Be exhaustive: every place below, every phrasing below.
 
 Search all four places:
-1. the public corpus: `ZeroParadox/**/*.lean`, `ZeroParadox/**/*.md`, the Markdown files at the
-   repository root (list them with Glob, then pass each as Grep's `path`), and the Markdown
-   generators `scripts/*.py`, which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`;
-2. the private notes: `.claude-local/notes/**` (including `future-research/` and `archive/`),
-   `.claude-local/queue/**` (including `queue/wip/`), `.claude-local/DEFECTS.md`,
-   `.claude-local/DEFECT_CLASSES.md`, `.claude-local/handoff.md`, `.claude-local/outreach/`,
-   `.claude-local/autobiography/`;
-3. Tim's rulings: `.claude-local/notes/tim_rulings_*.md`;
-4. the memory files: this project's Claude Code auto-memory folder, the `memory/` folder under
-   `~/.claude/projects/` in the user's home directory whose project folder is named after this
-   repository's path (its index is `MEMORY.md`; the other project memory folders beside it are not
-   this one, and the Glob control above is what tells them apart).
+1. the public corpus: roots `zp-corpus` and `zp-lean`, plus `scripts/*.py` by Grep;
+2. the private notes: root `zp-private`, which holds `notes/**` (including `future-research/` and
+   `archive/`), `queue/**` (including `queue/wip/`), `DEFECTS.md`, `DEFECT_CLASSES.md`,
+   `handoff.md`, `outreach/` and `autobiography/`;
+3. Tim's rulings: root `zp-private` with `path_glob` `notes/tim_rulings_*.md`;
+4. the memory files: root `zp-memory` (its index is `MEMORY.md`).
 
-Use at least three phrasings per claim, varied by POLARITY (how the corpus would say it if it
-DISAGREED), PART OF SPEECH (the verb that builds it, not the noun), and VOCABULARY (the standard
-mathematical term and the ZP shorthand both), and by DISPLAY: never conclude absence from truncated
-output (Grep's default `head_limit` truncates; re-run with `head_limit: 0` or a higher limit before
-reporting a count or an absence). Search declaration NAMES as well as wording.
+Each search returns in about a second, so run many variations: at least three per claim on EACH
+axis, not three in all. Vary by POLARITY (how the corpus would say it if it DISAGREED), PART OF
+SPEECH (the verb that builds it, not the noun), VOCABULARY (the standard mathematical term and the
+ZP shorthand both) and SPELLING (a symbol in substring mode, its spelled-out name, and the
+identifier form, for example ⊥, `bottom` and `bot`). Search declaration NAMES as well as wording:
+word mode matches a name that contains underscores, and `name*` finds its siblings. Never conclude
+absence from truncated output.
 
 ## Report
 
