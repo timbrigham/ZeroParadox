@@ -481992,7 +481992,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5830,
+        "declarations": 5835,
         "files": 279
       },
       "entries": [
@@ -577349,6 +577349,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "73086f7c-a320-41ce-8a4e-497cd8d3105b",
+          "new": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.end_coversOf_infinite",
+            "short": "end_coversOf_infinite"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.end_coversOf_infinite",
+            "short": "end_coversOf_infinite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc n (D-1202-11): cover count of a least element as an order-isomorphism invariant; infinitely many covers at the least element of End (ZeroParadox/Valuation/Interleave.lean section III).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7311a4b8-5394-48cf-934d-43703212d0b1",
           "new": {
             "file": "ZeroParadox/Valuation/Padic.lean",
@@ -638412,6 +638451,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bb9107dd-4c90-4b09-8914-8747434cf6b7",
+          "new": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coversOf_least_infinite",
+            "short": "coversOf_least_infinite"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coversOf_least_infinite",
+            "short": "coversOf_least_infinite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc n (D-1202-11): cover count of a least element as an order-isomorphism invariant; infinitely many covers at the least element of End (ZeroParadox/Valuation/Interleave.lean section III).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bbb193df-ca94-4c38-acb0-7a8f8472c9e9",
           "new": {
             "file": "ZeroParadox/Reals/ConnectedNoFirstStep.lean",
@@ -687075,6 +687153,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f3187a53-f002-458b-a270-53ef8333828b",
+          "new": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coversOf_image",
+            "short": "coversOf_image"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coversOf_image",
+            "short": "coversOf_image",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc n (D-1202-11): cover count of a least element as an order-isomorphism invariant; infinitely many covers at the least element of End (ZeroParadox/Valuation/Interleave.lean section III).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f327b4e7-33e5-46c9-8806-66ee95c832c5",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -693479,6 +693596,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "fad89f25-68bc-4367-85de-ce4676362420",
+          "new": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coversOf",
+            "short": "coversOf"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coversOf",
+            "short": "coversOf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc n (D-1202-11): cover count of a least element as an order-isomorphism invariant; infinitely many covers at the least element of End (ZeroParadox/Valuation/Interleave.lean section III).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "fada06f7-d04d-4ee8-8c0c-8642f96e52ac",
           "new": {
@@ -694723,6 +694879,45 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fc1d00f1-1171-414f-98d5-d333fe4b4ba4",
+          "new": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coversOf_least_card",
+            "short": "coversOf_least_card"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/Interleave.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coversOf_least_card",
+            "short": "coversOf_least_card",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc n (D-1202-11): cover count of a least element as an order-isomorphism invariant; infinitely many covers at the least element of End (ZeroParadox/Valuation/Interleave.lean section III).",
           "verify": {
             "axioms": null,
             "sorry_free": null

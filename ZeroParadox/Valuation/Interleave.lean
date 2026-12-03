@@ -7,6 +7,7 @@ import Mathlib.Order.Cover
 import Mathlib.Logic.Equiv.Nat
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Basic.NNReal.Defs
+import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Tactic
 
 /-!
@@ -22,12 +23,14 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ---
 
 ## Formal Overview (AI-assisted)
-Morton (Z-order) interleaving is an order isomorphism `End ≃o End × End` (`interleaveEnd`), so the
-number of directions is not an order invariant; a push's seeds (`coverSeeds`) are, along conjugating
-order isomorphisms (`coverSeeds_transport`), and digit width is (`no_orderIso_end_fin3`).
+Morton interleaving `End ≃o End × End` (`interleaveEnd`): the number of directions is not an order
+invariant; a push's seeds are, along conjugating order isomorphisms (`coverSeeds_transport`), as are
+digit width (`no_orderIso_end_fin3`) and the cover count of a least element (`coversOf_least_card`).
 -/
 
 set_option maxHeartbeats 400000
+
+universe u
 
 namespace ZeroParadox
 
@@ -348,6 +351,88 @@ theorem no_orderIso_end_fin3 : IsEmpty (End ≃o (ℕ → Fin 3)) := by
   rw [hb] at this
   exact fin3_not_coversSeparate this
 
+/-- The covers of `b`: Mathlib writes this set inline as `{x | a ⋖ x}` (`Mathlib/Order/KonigLemma.lean`). -/
+def coversOf {α : Type*} [Preorder α] (b : α) : Set α := {c | b ⋖ c}
+
+/-- `Statement:` an order isomorphism maps the covers of `b` onto the covers of `φ b`. -/
+theorem coversOf_image {α β : Type*} [PartialOrder α] [PartialOrder β] (φ : α ≃o β) (b : α) :
+    φ '' coversOf b = coversOf (φ b) := by
+  ext y; constructor
+  · rintro ⟨c, hc, rfl⟩; exact (apply_covBy_apply_iff φ).2 hc
+  · intro hy
+    exact ⟨φ.symm y, (apply_covBy_apply_iff φ).1 (by rw [φ.apply_symm_apply]; exact hy),
+      φ.apply_symm_apply y⟩
+
+/-- `Statement:` along an order isomorphism, the least elements have covers of the same cardinality. -/
+theorem coversOf_least_card {α β : Type u} [PartialOrder α] [PartialOrder β] (φ : α ≃o β)
+    (b : α) (hb : ∀ x, b ≤ x) (b' : β) (hb' : ∀ y, b' ≤ y) :
+    Cardinal.mk (coversOf b) = Cardinal.mk (coversOf b') := by
+  rw [← orderIso_map_least φ b hb b' hb', ← coversOf_image]
+  exact (Cardinal.mk_image_eq φ.injective).symm
+
+/-- `Statement:` along an order isomorphism, the least element of one side has infinitely many covers
+iff the least element of the other does; both directions. -/
+theorem coversOf_least_infinite {α β : Type*} [PartialOrder α] [PartialOrder β] (φ : α ≃o β)
+    (b : α) (hb : ∀ x, b ≤ x) (b' : β) (hb' : ∀ y, b' ≤ y) :
+    (coversOf b).Infinite ↔ (coversOf b').Infinite := by
+  rw [← orderIso_map_least φ b hb b' hb', ← coversOf_image]
+  exact (Set.infinite_image_iff φ.injective.injOn).symm
+
+/-- `Statement:` ⊥ of `End` (Mathlib's `Pi` order) has infinitely many covers, the `unitEnd k`. -/
+theorem end_coversOf_infinite : (coversOf botEnd).Infinite := by
+  have : coversOf botEnd = Set.range unitEnd := by
+    ext x; simp only [coversOf, Set.mem_ofPred_eq, Set.mem_range]
+    rw [covBy_botEnd_iff]; exact ⟨fun ⟨k, h⟩ => ⟨k, h.symm⟩, fun ⟨k, h⟩ => ⟨k, h.symm⟩⟩
+  rw [this]; exact Set.infinite_range_of_injective unitEnd_injective
+
+-- Statement: the least element of `ℕ → End` has infinitely many covers, by transport along
+-- `natDirsOrderIso`, not recomputed.
+example : (coversOf ((fun _ => botEnd) : ℕ → End)).Infinite :=
+  (coversOf_least_infinite natDirsOrderIso botEnd (zeroTape_le (q := 0)) (fun _ => botEnd)
+    (fun y i => zeroTape_le (q := 0) (y i))).1 end_coversOf_infinite
+
+-- Statement: the least element of `End × End` has infinitely many covers, by transport along
+-- `interleaveEnd`.
+example : (coversOf ((botEnd, botEnd) : End × End)).Infinite :=
+  (coversOf_least_infinite interleaveEnd botEnd (zeroTape_le (q := 0)) (botEnd, botEnd)
+    (fun y => ⟨zeroTape_le (q := 0) y.1, zeroTape_le (q := 0) y.2⟩)).1 end_coversOf_infinite
+
+-- Statement: control, ⊥ of `Bool` has the one cover `true`.
+example : coversOf (false : Bool) = {true} := by
+  ext c; cases c <;> simp [coversOf]
+
+-- Statement: control, `0` in `ℕ` has the one cover `1`.
+example : coversOf (0 : ℕ) = {1} := by
+  ext c; simp only [coversOf, Set.mem_ofPred_eq, Set.mem_singleton_iff, Nat.covBy_iff_add_one_eq]
+  omega
+
+-- Statement: control, `0` in `NNReal` has no cover (dense order).
+example : coversOf (0 : NNReal) = ∅ :=
+  Set.eq_empty_of_forall_notMem fun _ hc => not_covBy_of_denselyOrdered hc
+
+-- Statement: no order isomorphism `End ≃o ℕ`: ⊥ of `End` has infinitely many covers, `0` in `ℕ` one.
+example : IsEmpty (End ≃o ℕ) := by
+  constructor; intro φ
+  have h := (coversOf_least_infinite φ botEnd (zeroTape_le (q := 0)) 0
+    (fun n => Nat.zero_le n)).1 end_coversOf_infinite
+  have : coversOf (0 : ℕ) = {1} := by
+    ext c; simp only [coversOf, Set.mem_ofPred_eq, Set.mem_singleton_iff, Nat.covBy_iff_add_one_eq]
+    omega
+  rw [this] at h; exact h (Set.finite_singleton 1)
+
+-- Statement: control, the all-zeros tape of `ℕ → Fin 3` also has infinitely many covers, so the
+-- cover count does not separate `End` from `ℕ → Fin 3`; `no_orderIso_end_fin3` does.
+example : (coversOf (zeroTape : ℕ → Fin 3)).Infinite := by
+  have : coversOf (zeroTape : ℕ → Fin 3) =
+      Set.range (fun k : ℕ => (digitInd k 1 : ℕ → Fin 3)) := by
+    ext x; simp only [coversOf, Set.mem_ofPred_eq, Set.mem_range]
+    rw [covers_zeroTape_iff]; exact ⟨fun ⟨k, h⟩ => ⟨k, h.symm⟩, fun ⟨k, h⟩ => ⟨k, h.symm⟩⟩
+  rw [this]
+  refine Set.infinite_range_of_injective fun i j h => ?_
+  by_contra hij
+  have := congrFun h i
+  simp [digitInd, hij] at this
+
 /-! ### § IV. The push, transported, and its seeds. -/
 
 /-- The componentwise push on `End × End`. -/
@@ -503,6 +588,11 @@ open ZeroParadox
 #print axioms fin3_digitInd_two_not_cover
 #print axioms fin3_not_coversSeparate
 #print axioms no_orderIso_end_fin3
+#print axioms coversOf
+#print axioms coversOf_image
+#print axioms coversOf_least_card
+#print axioms coversOf_least_infinite
+#print axioms end_coversOf_infinite
 #print axioms pushPair
 #print axioms interleaveEnd_conj_sq
 #print axioms interleaveEnd_conj_boundaryDouble

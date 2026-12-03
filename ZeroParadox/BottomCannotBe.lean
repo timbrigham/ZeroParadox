@@ -840,6 +840,11 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: no order isomorphism `End ≃o (ℕ → Fin 3)`.
 -- Reading: digit width is an order invariant, not a choice of presentation.
 #check @ZeroParadox.no_orderIso_end_fin3
+-- Statement: along an order isomorphism, the least elements have covers of the same cardinality.
+-- Reading: INVARIANT: the cover count of a least element, not a choice of presentation.
+#check @ZeroParadox.coversOf_least_card
+-- Statement: ⊥ of `End` has infinitely many covers, the `unitEnd k`.
+#check @ZeroParadox.end_coversOf_infinite
 -- Statement: the `InfinitudeFloorInversion End`: floor `botEnd`, members `unitEnd k`, `cx := endVal`.
 -- Reading: CARRIER for `pole_inversion` (§ INVERSION) at ⊥ of `End`.
 #check @ZeroParadox.cellsFloorInversion

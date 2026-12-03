@@ -298,6 +298,14 @@ theorem zero_mass_two_causes (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) :
   · rw [@stepOff_mass Bool boolOrZPS]; simp
   · rw [@stepOff_mass NNReal nnrealMaxZPS]; simp [nnreal_not_botHasFirstStep]
 
+-- Statement: `End` and `Bool` (join `||`) get the same `stepOff` mass at every `p`, though ⊥ of `End`
+-- has infinitely many covers (`end_covers_infinite`) and ⊥ of `Bool` one; the mass reads whether ⊥
+-- has a cover (`stepOff_mass`), not how many.
+example (p : NNReal) (hp : p ≤ 1) :
+    trials p hp (stepOff End) = trials p hp (@stepOff Bool boolOrZPS) := by
+  rw [stepOff_mass, @stepOff_mass Bool boolOrZPS]
+  simp [end_botHasFirstStep, bool_botHasFirstStep]
+
 -- Statement: CONTROL, on `ℕ∞` (join `min`): the mass is 0 at every `p`.
 example (p : NNReal) (hp : p ≤ 1) : trials p hp (stepOff ℕ∞) = 0 := by
   rw [stepOff_of_not_firstStep natInf_not_botHasFirstStep]; simp
