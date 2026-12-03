@@ -49,17 +49,22 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   positive mass is Martin-Löf random in the corpus's blind-test sense (`MLRandom`,
   `ZeroParadox/Information/TwoRequirements.lean` § II). Its general form is `avoidsTests_of_atom`: for
   any class of tests whose members satisfy the level bound `μ (U m) ≤ 2⁻ᵐ`, a point of positive mass
-  avoids every test in the class, and no other property of a test is used; `MLRandom_of_atom` is the
+  avoids every test in the class. The level bound is used only to make each test's intersection
+  `⋂ m, U m` `μ`-null, and `avoidsTests_of_atom_of_null` states the theorem for every class with null
+  intersections, from which `avoidsTests_of_atom` is derived; that class is strictly wider (CONTROL: under
+  `fairTape` the test `U m = univ` for `m ≤ 1`, `∅` after, has an empty intersection and breaks the
+  level bound at level 1, the `example` after `avoidsTests_of_atom_of_null`). `MLRandom_of_atom` is the
   case `MLTest μ`, whose test enumeration does not consult `μ`. So for a non-computable `μ` this is the
   corpus's notion, not that of Shen, Uspensky and Vereshchagin, who state the atom case for a
   computable measure (§ 5.9.1, p. 176; their further claim, that such a point is a computable sequence,
   is not formalized here; Reimann and Slaman credit it to Levin 1970, their Proposition 3.3, p. 7).
-  Reimann and Slaman, "Measures and their random reals", arXiv:0802.2705, p. 1 and § 3.1, p. 6, note
+  Reimann and Slaman, "Measures and their random reals", arXiv:0802.2705v2, p. 1 and § 3.1, p. 6, note
   the atom case for arbitrary probability measures ("every real x is trivially μ-random if it is a
   μ-atom"), with tests enumerable in a representation of `μ`; their Definition 3.1 bounds the
-  `μ`-mass of level `n` by `2⁻ⁿ`, which is the level bound of `avoidsTests_of_atom`, and their test
-  class itself is not formalized here. CONTROL for the level bound: the constant test at `{w}`, which
-  lacks it, catches `w` (the `example` after `avoidsTests_of_atom`). The converse of
+  sum of the `μ`-masses of the cylinders at level `n` by `2⁻ⁿ`, which implies the level bound of
+  `avoidsTests_of_atom` by subadditivity (one way), and their test class itself is not formalized here.
+  CONTROL for the level bound: the constant test at `{w}`, which lacks it whenever `μ {w} > 0`, catches
+  `w` (the `example` after `avoidsTests_of_atom`, at level 1 under `Measure.dirac w`). The converse of
   `MLRandom_of_atom` fails: some tape is Martin-Löf random for `fairTape` and has `fairTape`-mass 0
   (a CONTROL `example` in § VI). Every tape is random for its own point mass (an `example`, an
   instance of `MLRandom_of_atom`: a reach witness, not a control).
@@ -67,9 +72,10 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   (`map_complement_trials`): it sends the point mass at ⊥ of `ℕ → Bool` to the point mass at ⊤ of
   `ℕ → Bool`, fixes `fairTape`, and for `p ≠ 1/2` does not preserve `trials p hp` (CONTROL
   `example`). The same map is `xorOffset ⊤` (an `example` in `ZeroParadox/BottomCannotBe.lean`), so
-  its preservation of `trials p hp` iff `p = 1/2` is also `xorOffset_measurePreserving_iff`
-  (`ZeroParadox/Information/Dial.lean` § X). `Reading:` (ruling 49) a `not` on the readout, a ruler
-  flip; the statement is about the pushforward measure and says nothing about the object.
+  it is a free flip, preserving the law, only at `p = 1/2` (`xorOffset_measurePreserving_iff`,
+  `ZeroParadox/Information/Dial.lean` § X); for `p ≠ 1/2` it carries `trials p hp` to `trials (1 - p)`
+  and ⊥ of `ℕ → Bool` (all-false) to ⊤ of `ℕ → Bool` (all-true) (`map_complement_trials` and the
+  `example`s after it). `Reading:` (ruling 49) the `not` acts on the readout, a ruler flip.
   Membership alone does not separate them: `n` falses, the prefix of ⊥ of `ℕ → Bool`, lies in the
   depth-`n` support of `fairTape` (an `example` at the end of § VI). The other controls there: the
   zero measure has empty depth-`n` support, and `trials 1 hp`, the point mass at ⊤ of `ℕ → Bool`, has
@@ -280,20 +286,28 @@ success of `w↾t` keeps `Nat.size t + c`.
 ## Prior art for `avoidsTests_of_atom` and `map_complement_trials` (2026-12-03)
 
 - The atom case: Reimann and Slaman (on-disk PDF of arXiv:0802.2705v2, pp. 1, 6 and 7 read) and Shen,
-  Uspensky and Vereshchagin § 5.9.1 (cited above). Through theoremsearch, statement text only, PDFs not
-  read: C. P. Porter, "Trivial measures are not so trivial", arXiv 1503.06332, Theorem 4.1, which
-  compares the random sequences of a computable measure with its atoms. Standard name adopted: atom
-  (a point of positive mass).
+  Uspensky and Vereshchagin § 5.9.1 (cited above). C. P. Porter, "Trivial measures are not so trivial",
+  arXiv 1503.06332 (on-disk PDF, p. 4 read): Proposition 2.8 (i)-(ii), for a computable measure `μ`
+  an atom of `μ` is computable and is `μ`-Martin-Löf random (his Definition 2.5, p. 3, is the level
+  bound `μ(U_i) ≤ 2⁻ⁱ`); the remark after it says part (ii) holds for every randomness notion he
+  considers, "since for each such definition, the non-random sequences are captured in some set of
+  μ-measure zero". That remark is the informal null-set form, for computable `μ`, of
+  `avoidsTests_of_atom_of_null`, which is stated for any measure and any class with null
+  intersections. Standard name adopted: atom (a point of positive mass).
 - The complement pushforward: `facebookresearch/atlas-lean` at
   `da9b479e19b3604c25ac0b3c7ccda8a4cedc996f`,
   `MathlibExt/Probability/Percolation/Universality/DualConfigLaw.lean`, read through the GitHub API, not
   elaborated: `map_complement`, negating every coordinate pushes its Bernoulli product measure `ℙ_p` on
   configurations indexed by edges of `ℤ²` to `ℙ_{1-p}`, through `Measure.infinitePi_map_pi`, with
-  `selfDual_density_iff` (`1 - p = p ↔ p = 1/2`). `map_complement_trials` is the same statement for
+  `selfDual_density_iff` (`1 - p = p ↔ p = 2⁻¹`; the form with `1/2`, over ℝ, is
+  `selfDual_density_iff_real`). The one-coordinate form is in the same repository at the same commit,
+  `MathlibExt/Probability/Percolation/Universality/STT.lean`, `bernoulliMeasure_map_not` (negating a
+  `bernoulliMeasure p hp` bit gives `bernoulliMeasure (1 - p)`), read through the GitHub API, not
+  elaborated. `map_complement_trials` is the same statement for
   `trials p hp` on `ℕ → Bool`, built on `PMF.bernoulli`, and the name follows that file. Mathlib at the
   pin: `ProbabilityTheory.map_bernoulliMeasure` (the pushforward of `bernoulliMeasure x y p` by `f` is
-  `bernoulliMeasure (f x) (f y) p`, one coordinate) and `Measure.infinitePi_map_pi`; no `PMF.bernoulli`
-  form not located as of 2026-12-03, searched by grep of the pinned Mathlib for theorem names joining
+  `bernoulliMeasure (f x) (f y) p`, one coordinate) and `Measure.infinitePi_map_pi`; a `PMF.bernoulli`
+  form: not located as of 2026-12-03, searched by grep of the pinned Mathlib for theorem names joining
   `bernoulli` with `not`, `neg`, `compl`, `swap`, `symm` or `one_sub`.
 - Searched, null or count evidence about the query only. Corpus grep of `ZeroParadox/` for
   `of_atom`, `AvoidsTests`, `level bound`, `positive mass` with random or test, and for the complement

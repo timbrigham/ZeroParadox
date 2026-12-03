@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the lazy two-site voter model with coupling `κ`: agreement absorbing, reached from either disagreeing start with probability 1 iff `κ ≠ 0`, and one step read through the agreement bit is the dial's `slotKernel κ`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the lazy two-site voter model with coupling `κ`: agreement absorbing, reached from either disagreeing start with probability 1 iff `κ ≠ 0`, with stay sum `κ⁻¹` (`voter_tsum_stay`), and one step read through the agreement bit is the dial's `slotKernel κ`. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Information.Dial
 import Mathlib.Tactic
 
@@ -17,7 +17,7 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ## Formal Overview (AI-assisted)
 
 § I the lazy two-site voter kernel; § II agreement absorbing, reached from a disagreeing start with
-probability 1 iff `κ ≠ 0`; § III through the agreement bit it is `slotKernel κ`; § IV CONTROL.
+probability 1 iff `κ ≠ 0`, the stay sum `voter_tsum_stay`; § III through the agreement bit it is `slotKernel κ`; § IV CONTROL.
 -/
 
 set_option maxHeartbeats 400000
@@ -149,26 +149,39 @@ theorem voter_stay_eq_trials' (κ : NNReal) (hκ : κ ≤ 1) (k : ℕ) :
     rintro q hq rfl; rfl
   rw [runLaw_stay_eq_trials, key _ _ (by rw [voter_leave_weight' κ hκ]; simp)]
 
+/-- `Statement:` for every Markov kernel `K` on a carrier with measurable singletons and every start
+`x₀`, the sum over `k` of the probability of staying at `x₀` through `k` transitions is
+`(K x₀ {x₀}ᶜ)⁻¹` in `ℝ≥0∞` (`runLaw_stay`, `ZeroParadox/Information/Dial.lean` § XI, and the geometric
+series). -/
+theorem runLaw_tsum_stay {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
+    (K : Kernel α α) [IsMarkovKernel K] (x₀ : α) :
+    ∑' k, runLaw K x₀ {x | ∀ i ≤ k, x i = x₀} = (K x₀ {x₀}ᶜ)⁻¹ := by
+  simp_rw [runLaw_stay]
+  rw [ENNReal.tsum_geometric, prob_compl_eq_one_sub (measurableSet_singleton x₀)]
+
+/-- `Statement:` CONTROL for `runLaw_tsum_stay`, from an agreeing start (`voter_diag_leave`) the sum
+is ⊤ of `ℝ≥0∞` for every `κ`. -/
+example (κ : NNReal) (hκ : κ ≤ 1) (a : Bool) :
+    ∑' k, runLaw (voterKernel κ hκ) (a, a) {x | ∀ i ≤ k, x i = (a, a)} = ⊤ := by
+  rw [runLaw_tsum_stay, voter_diag_leave]; simp
+
 /-- `Statement:` from `(false, true)`, the sum over `k` of the probability of staying there through `k`
-transitions is `κ⁻¹` in `ℝ≥0∞` (`voter_stay_pow` and the geometric series). That sum is the tail-sum
-expression for the mean number of transitions until the two sites agree; its identity with an
-expectation over runs is not stated here. -/
+transitions is `κ⁻¹` in `ℝ≥0∞`: `runLaw_tsum_stay` at leave-weight `κ`. Its identity with an
+expectation over voter runs is not stated. -/
 theorem voter_tsum_stay (κ : NNReal) (hκ : κ ≤ 1) :
     ∑' k, runLaw (voterKernel κ hκ) (false, true) {x | ∀ i ≤ k, x i = (false, true)} =
       (κ : ENNReal)⁻¹ := by
-  simp_rw [voter_stay_pow]
-  rw [ENNReal.tsum_geometric, ← ENNReal.coe_one, ← ENNReal.coe_sub, tsub_tsub_cancel_of_le hκ]
+  rw [runLaw_tsum_stay, voter_leave_weight]
 
 /-- `Statement:` the same from `(true, false)`. -/
 theorem voter_tsum_stay' (κ : NNReal) (hκ : κ ≤ 1) :
     ∑' k, runLaw (voterKernel κ hκ) (true, false) {x | ∀ i ≤ k, x i = (true, false)} =
       (κ : ENNReal)⁻¹ := by
-  simp_rw [voter_stay_pow']
-  rw [ENNReal.tsum_geometric, ← ENNReal.coe_one, ← ENNReal.coe_sub, tsub_tsub_cancel_of_le hκ]
+  rw [runLaw_tsum_stay, voter_leave_weight']
 
-/-- `Statement:` the sum is the mean of `wait + 1` under `trials κ hκ` (`lintegral_wait_succ`,
-`ZeroParadox/Information/Dial.lean` § VII), read through `voter_stay_eq_trials`: the dial's mean wait
-(`lintegral_wait`, `κ⁻¹ - 1`) plus one. -/
+/-- `Statement:` the sum equals `κ⁻¹`, the mean of `wait + 1` under `trials κ hκ`
+(`lintegral_wait_succ`, `ZeroParadox/Information/Dial.lean` § VII), read through
+`voter_stay_eq_trials`: one more than the dial's mean wait (`lintegral_wait`, `κ⁻¹ - 1`). -/
 example (κ : NNReal) (hκ : κ ≤ 1) :
     ∑' k, runLaw (voterKernel κ hκ) (false, true) {x | ∀ i ≤ k, x i = (false, true)} =
       ∫⁻ w, (((waitENat (NInf.det w) : ℕ∞) : ENNReal) + 1) ∂(trials κ hκ) := by
@@ -376,6 +389,7 @@ open ZeroParadox
 #print axioms voter_stay_weight'
 #print axioms voter_stay_pow'
 #print axioms voter_stay_eq_trials'
+#print axioms runLaw_tsum_stay
 #print axioms voter_tsum_stay
 #print axioms voter_tsum_stay'
 #print axioms voter_leaves

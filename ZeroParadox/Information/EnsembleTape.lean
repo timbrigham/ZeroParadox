@@ -471,19 +471,39 @@ example (U : Map) (hU : isOptimalConditional U) (hp : (0 : NNReal) ≤ 1) :
     simp only [List.headI_cons, List.length_replicate] at h
     exact h.trans (add_le_add le_rfl (by exact_mod_cast le_max_right c1 c2))
 
+/-- `Statement:` for every measure `μ` on `ℕ → Bool` and every class `𝒯` of tests each of whose
+intersections `⋂ m, U m` is `μ`-null, a point of positive `μ`-mass avoids every test in `𝒯`
+(`AvoidsTests`, `ZeroParadox/Information/CrossingTrials.lean`). One way. -/
+theorem avoidsTests_of_atom_of_null (μ : Measure (ℕ → Bool)) (𝒯 : (ℕ → Set (ℕ → Bool)) → Prop)
+    (h𝒯 : ∀ U, 𝒯 U → μ (⋂ m, U m) = 0) (w : ℕ → Bool) (hw : 0 < μ {w}) :
+    AvoidsTests 𝒯 w := fun U hU hmem =>
+  hw.ne' (le_antisymm ((measure_mono (Set.singleton_subset_iff.2 hmem)).trans (h𝒯 U hU).le) zero_le)
+
+/-- `Statement:` CONTROL for `avoidsTests_of_atom_of_null`, the null class is strictly wider than the
+level-bounded one below: under `fairTape` the test `U m = univ` for `m ≤ 1`, `∅` after, has a null
+intersection and breaks the level bound at level 1. -/
+example : fairTape (⋂ m : ℕ, if m ≤ 1 then (Set.univ : Set (ℕ → Bool)) else ∅) = 0 ∧
+    ¬ ∀ m : ℕ, fairTape (if m ≤ 1 then (Set.univ : Set (ℕ → Bool)) else ∅) ≤ (2⁻¹ : ENNReal) ^ m := by
+  refine ⟨?_, fun h => ?_⟩
+  · have he : (⋂ m : ℕ, if m ≤ 1 then (Set.univ : Set (ℕ → Bool)) else ∅) = ∅ :=
+      Set.eq_empty_of_forall_notMem fun x hx => by simpa using Set.mem_iInter.1 hx 2
+    rw [he]; exact measure_empty
+  · have h1 := h 1
+    simp only [le_refl, ite_true, measure_univ] at h1
+    norm_num at h1
+
 /-- `Statement:` for every measure `μ` on `ℕ → Bool` and every class `𝒯` of tests whose members
 satisfy the level bound `μ (U m) ≤ 2⁻ᵐ` at every level `m`, a point of positive `μ`-mass avoids every
-test in `𝒯` (`AvoidsTests`, `ZeroParadox/Information/CrossingTrials.lean`). No other condition on a
-test is used. One way: that a point avoiding every such test has positive mass is not claimed. -/
+test in `𝒯`: the level bound makes each intersection `μ`-null (`avoidsTests_of_atom_of_null`). One
+way: that a point avoiding every such test has positive mass is not claimed. -/
 theorem avoidsTests_of_atom (μ : Measure (ℕ → Bool)) (𝒯 : (ℕ → Set (ℕ → Bool)) → Prop)
     (h𝒯 : ∀ U, 𝒯 U → ∀ m, μ (U m) ≤ (2⁻¹ : ENNReal) ^ m) (w : ℕ → Bool) (hw : 0 < μ {w}) :
     AvoidsTests 𝒯 w := by
-  intro U hU hmem
-  have hle : ∀ m : ℕ, μ {w} ≤ (2⁻¹ : ENNReal) ^ m := fun m =>
-    (measure_mono (Set.singleton_subset_iff.2 (Set.mem_iInter.1 hmem m))).trans (h𝒯 U hU m)
+  refine avoidsTests_of_atom_of_null μ 𝒯 (fun U hU => ?_) w hw
   have ht : Tendsto (fun m : ℕ => (2⁻¹ : ENNReal) ^ m) atTop (nhds 0) :=
     ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
-  exact hw.ne' (le_antisymm (ge_of_tendsto' ht hle) zero_le)
+  exact le_antisymm (ge_of_tendsto' ht fun m =>
+    (measure_mono (Set.iInter_subset _ m)).trans (h𝒯 U hU m)) zero_le
 
 /-- `Statement:` CONTROL for `avoidsTests_of_atom`, a test class without the level bound: the constant
 test `U m = {w}` catches `w`, and under `Measure.dirac w` it breaks the level bound at level 1. -/
@@ -521,11 +541,10 @@ theorem top_MLRandom_trials_one (hp : (1 : NNReal) ≤ 1) : MLRandom (trials 1 h
 
 set_option linter.deprecated false in
 /-- `Statement:` the complement map on tapes, `w ↦ fun n => !(w n)`, pushes `trials p hp` forward to
-`trials (1 - p)`, every `p ≤ 1`: flipping every bit of a `p`-coin tape gives a `(1 - p)`-coin tape.
-The same map is `xorOffset ⊤` (`ZeroParadox/Information/Dial.lean` § X); that it preserves
-`trials p hp` iff `p = 1/2` is `xorOffset_measurePreserving_iff` there. `Reading:` (ruling 49) the
-`not` is applied on the readout, a ruler flip; the statement is about the pushforward measure and
-says nothing about the object. -/
+`trials (1 - p)`, every `p ≤ 1`, and sends ⊥ of `ℕ → Bool` (all-false) to ⊤ of `ℕ → Bool`
+(all-true). The same map is `xorOffset ⊤` (`ZeroParadox/Information/Dial.lean` § X): it preserves the
+law, a free flip, only at `p = 1/2` (`xorOffset_measurePreserving_iff`; the CONTROL below).
+`Reading:` (ruling 49) the `not` acts on the readout, a ruler flip. -/
 theorem map_complement_trials (p : NNReal) (hp : p ≤ 1) :
     Measure.map (fun w n => !(w n)) (trials p hp) = trials (1 - p) tsub_le_self := by
   unfold trials
@@ -658,6 +677,7 @@ open ZeroParadox
 #print axioms depthSupport_trials_of_pos_of_lt_one
 #print axioms trials_depthSupport_plainSetComplexity
 #print axioms depthSupport_trials_zero
+#print axioms avoidsTests_of_atom_of_null
 #print axioms avoidsTests_of_atom
 #print axioms MLRandom_of_atom
 #print axioms isMartinLofRandom_of_atom

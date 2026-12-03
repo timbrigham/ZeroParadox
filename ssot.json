@@ -481460,6 +481460,46 @@
           "run_id": "rc-d6cbce2d-arco2-2026-12-03",
           "skipped": [],
           "started_utc": "2026-12-03T14:23:07+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "08fc02dcd2015d4c14a260db740a34513dee38a8",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "95611f7e649eec6ed0c4903f10b9f0b419edcd7a",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "274772a8e7c8a5fa725169ebd2e068bc088ed50e",
+              "path": "ZeroParadox/Information/EnsembleTape.lean"
+            },
+            {
+              "git_blob_id": "c8b8e9701f82986fa82136b568fd6dd9fc68614e",
+              "path": "ZeroParadox/Information/VoterDial.lean"
+            },
+            {
+              "git_blob_id": "03ae0f8e46d80430f19d45fd0e8e99feb3022e8a",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "5e47521894f71459ff3245572153ec9e124fb812",
+              "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean"
+            }
+          ],
+          "finished_utc": "2026-12-03T18:56:50+00:00",
+          "line_sha256": "b4454b9646935b98f46aeed7c0a254689d86ec2a746830e8a92ebfbd36fe3abf",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "42ed472d1f0b63c80a4a81decd687b0dbf4e4b9c",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/42ed472d1f0b63c80a4a81decd687b0dbf4e4b9c.md"
+          },
+          "run_id": "rc-f29e401e-arcp1-2026-12-03",
+          "skipped": [],
+          "started_utc": "2026-12-03T18:49:15+00:00"
         }
       ],
       "schema_version": "1"
@@ -482140,7 +482180,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5870,
+        "declarations": 5875,
         "files": 280
       },
       "entries": [
@@ -524436,6 +524476,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "31f81d2c-8963-4bb5-ae77-94730d9cd255",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_omega0_iff",
+            "short": "nfp_opow_eq_omega0_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_omega0_iff",
+            "short": "nfp_opow_eq_omega0_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p round-1 fixes (2026-12-03): atom avoidance for any test class with null intersections; the stay sum (K x0 {x0}^c)^-1 for every Markov kernel; the exponential base three-way split (omega iff b < omega, epsilon-zero exactly for omega <= b < epsilon-zero, strictly above for b >= epsilon-zero).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "32004c4d-83a8-434e-9ccb-78c0f3d56e15",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -529753,6 +529830,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "38b2cad2-a834-4303-96a7-430d166a6eb2",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_epsilon0",
+            "short": "nfp_opow_eq_epsilon0"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_epsilon0",
+            "short": "nfp_opow_eq_epsilon0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p round-1 fixes (2026-12-03): atom avoidance for any test class with null intersections; the stay sum (K x0 {x0}^c)^-1 for every Markov kernel; the exponential base three-way split (omega iff b < omega, epsilon-zero exactly for omega <= b < epsilon-zero, strictly above for b >= epsilon-zero).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -635590,6 +635704,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "b7125e01-d396-4869-9d6c-2777d8f0c445",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.runLaw_tsum_stay",
+            "short": "runLaw_tsum_stay"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.runLaw_tsum_stay",
+            "short": "runLaw_tsum_stay",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p round-1 fixes (2026-12-03): atom avoidance for any test class with null intersections; the stay sum (K x0 {x0}^c)^-1 for every Markov kernel; the exponential base three-way split (omega iff b < omega, epsilon-zero exactly for omega <= b < epsilon-zero, strictly above for b >= epsilon-zero).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "b7211bd9-e0f6-4600-83ac-e1422f68df70",
           "new": {
@@ -643495,6 +643646,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c0978504-337c-4dc1-a518-362e8d50ba77",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.avoidsTests_of_atom_of_null",
+            "short": "avoidsTests_of_atom_of_null"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.avoidsTests_of_atom_of_null",
+            "short": "avoidsTests_of_atom_of_null",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p round-1 fixes (2026-12-03): atom avoidance for any test class with null intersections; the stay sum (K x0 {x0}^c)^-1 for every Markov kernel; the exponential base three-way split (omega iff b < omega, epsilon-zero exactly for omega <= b < epsilon-zero, strictly above for b >= epsilon-zero).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -667754,6 +667942,43 @@
             ]
           },
           "reason": "The bridge: computational live/dead IS the well-foundedness (nu/mu) divide, joining Occurrence.lean to Multihomed/Boundary.lean's floor_not_wellFounded and Settheory/Wall.lean's wf_no_selfloop.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "db9042ad-46ec-42ec-845a-612ea9bca246",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilon0_lt_nfp_opow_of_epsilon0_le",
+            "short": "epsilon0_lt_nfp_opow_of_epsilon0_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilon0_lt_nfp_opow_of_epsilon0_le",
+            "short": "epsilon0_lt_nfp_opow_of_epsilon0_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p round-1 fixes (2026-12-03): atom avoidance for any test class with null intersections; the stay sum (K x0 {x0}^c)^-1 for every Markov kernel; the exponential base three-way split (omega iff b < omega, epsilon-zero exactly for omega <= b < epsilon-zero, strictly above for b >= epsilon-zero).",
           "verify": {
             "axioms": null,
             "sorry_free": null

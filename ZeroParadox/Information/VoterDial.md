@@ -15,8 +15,10 @@ start after `k` transitions is `(1 - κ) ^ k` (`voter_stay_pow`, `voter_stay_pow
 `voter_stay_eq_trials'`); agreement is reached with probability 1 iff `κ ≠ 0`
 (`voter_reaches_agreement`, `voter_reaches_agreement'`). The sum of those stay probabilities over `k`
 is `κ⁻¹` in `ℝ≥0∞` (`voter_tsum_stay`, `voter_tsum_stay'`), ⊤ of `ℝ≥0∞` at `κ = 0` and 1 at `κ = 1`
-(the `example`s after them); the sum is the tail-sum expression for the mean number of transitions
-until the sites agree, and its identity with an expectation over runs is not stated.
+(the `example`s after them). Both are the case at leave-weight `κ` of `runLaw_tsum_stay`: for every
+Markov kernel `K` on a carrier with measurable singletons and every start `x₀`, the stay sum is
+`(K x₀ {x₀}ᶜ)⁻¹`; from an agreeing start the leave-weight is 0 and the sum is ⊤ of `ℝ≥0∞` for every
+`κ` (CONTROL `example`). The identity of the sum with an expectation over voter runs is not stated.
 
 ## Relation to the dial
 
@@ -35,9 +37,9 @@ gives leaving mass 0 there, and 1 otherwise; `voter_leaves` is its case at `(fal
 `0 < p ≤ 1`. `stepOff_mass`: on a `ZPSemilattice L`, the `trials p hp` mass of `stepOff L` is 1 if ⊥ of
 `L` has a first step (`BotHasFirstStep L`) and `p ≠ 0`, and 0 otherwise.
 
-The voter's stay sum is the dial's mean wait read through `voter_stay_eq_trials`: it is the mean of
-`wait + 1` under `trials κ hκ` (`lintegral_wait_succ`, the `example` after `voter_tsum_stay'`), and
-the mean of `wait` is `κ⁻¹ - 1` (`lintegral_wait`).
+The voter's stay sum is one more than the dial's mean wait (`lintegral_wait`), read through
+`voter_stay_eq_trials`: it equals `κ⁻¹`, the mean of `wait + 1` under `trials κ hκ`
+(`lintegral_wait_succ`, the `example` after `voter_tsum_stay'`), and the mean of `wait` is `κ⁻¹ - 1`.
 
 CONTROL: the synchronous update (`syncVoterMeasure`), in which from disagreement each site copies the
 other independently with probability `κ` in the same step, swaps the pair in one step from either
@@ -70,8 +72,8 @@ created.
   jump chain (the step conditioned on moving) have the same absorption probabilities
   (`SameJumpChain.iSup_event_eq`), a lazy kernel has the jump chain of the original
   (`lazy_sameJumpChain`), and lumping `Kernel.Lumps f K L`, `(K x).map f = L (f x)`, is the same shape
-  as `Lumps` here. That is the general principle behind "agreement is reached iff `κ ≠ 0`" not depending
-  on the size of `κ`; it is not a statement about the two-site `κ` model.
+  as `Lumps` here. That is the nearest general statement to "agreement is reached iff `κ ≠ 0`" not
+  depending on the size of `κ`; it is not a statement about the two-site `κ` model.
 - Adjacent for the stay sum, search fragments only, not read: expected-hitting-time bounds through the
   tail-sum identity under Mathlib kernels in `Jonathangadeaharder/lean-runtime-analysis`, and
   "geometric survival ... expected first hitting time" in `LeanPool/lean-pool` `LeanPool/ECRuntime.lean`.
@@ -91,12 +93,14 @@ created.
 
 ## Reading
 
-`Reading:` Tim, 2026-12-02, on the coupling threshold of synchronizing oscillators, below which they
-stay incoherent and above which they lock: "Isn't this our dial just turned inside out?"
+`Reading:` Tim, 2026-12-02, on the coupling threshold of synchronizing oscillators: "Isn't this our
+dial just turned inside out?"
 `Reading (Claude):` the swap between the agreement and XOR readouts is `not` on the readout: a free
 coordinate flip on the ruler, not a property of the voter chain.
 
 `Reading:` Tim, 2026-12-03: "That loose coupling that only agree at kappa above zero..  that sounds a
 whole lot like the die having its dial above zero..."
-`Reading (Claude):` the zero dial and the never-locking voter share one series, whose sum is the value
-⊤ of `ℝ≥0∞` at `κ = 0`.
+The stay probabilities of the voter are the `trials κ hκ` cylinder masses of the dial
+(`voter_stay_eq_trials`), and at `κ = 0` their sum is ⊤ of `ℝ≥0∞` (the `example` after
+`voter_tsum_stay`).
+`Reading (Claude):` the zero dial and the never-agreeing voter share one series.

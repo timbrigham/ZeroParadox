@@ -397,9 +397,10 @@ theorem epsilon0_eq_veblen_one_zero : ε₀ = Ordinal.veblen 1 0 := rfl
 `ω * ·` row, which also uses the seed 1 (`Ordinal.nfp_mul_one`); `nfp_natOpow_eq_omega0` covers every
 seed `a ≤ ω`. Contrast the seed axis, `first_cell_eq_Iic`: there the step `ω^·` is fixed and every seed
 at or below ε₀ lands on ε₀. For exponential steps from 0: a natural base `b > 1` lands at ω
-(`nfp_natOpow_eq_omega0`), a base `b ≥ ω` at ε₀ or above (`epsilon0_le_nfp_opow_of_omega0_le`); whether
-the destination equals ε₀ for `ω ≤ b < ε₀` is not stated. Together, every base `b > 1` lands at ω or at
-ε₀ or above (`nfp_opow_eq_omega0_or_epsilon0_le`). -/
+(`nfp_natOpow_eq_omega0`), a base `b ≥ ω` at ε₀ or above (`epsilon0_le_nfp_opow_of_omega0_le`), exactly
+at ε₀ for `ω ≤ b < ε₀` (`nfp_opow_eq_epsilon0`) and strictly above it for `b ≥ ε₀`
+(`epsilon0_lt_nfp_opow_of_epsilon0_le`). Together, every base `b > 1` lands at ω or at ε₀ or above
+(`nfp_opow_eq_omega0_or_epsilon0_le`), at ω iff `b < ω` (`nfp_opow_eq_omega0_iff`). -/
 
 /-- `Statement:` for monotone `f` with `f x ≤ g x` at every `x`, `nfp f a ≤ nfp g a` at every seed `a`;
 one way. -/
@@ -436,7 +437,7 @@ theorem epsilon0_le_nfp_opow_of_omega0_le (b : Ordinal.{u}) (hb : ω ≤ b) :
 /-- `Statement:` for every ordinal base `b > 1`, the step `b ^ ·` from 0, ⊥ of `Ordinal`, lands at ω
 or at ε₀ or above: a base below ω is a natural number `n > 1` (`nfp_natOpow_eq_omega0`), a base at or
 above ω gives `epsilon0_le_nfp_opow_of_omega0_le`. No exponential base `b > 1` lands strictly between
-ω and ε₀; equality with ε₀ for `ω ≤ b < ε₀` is not stated. -/
+ω and ε₀; which disjunct holds is `nfp_opow_eq_omega0_iff`. -/
 theorem nfp_opow_eq_omega0_or_epsilon0_le (b : Ordinal.{u}) (hb : 1 < b) :
     Ordinal.nfp (fun x => b ^ x) 0 = ω ∨ ε₀ ≤ Ordinal.nfp (fun x => b ^ x) 0 := by
   rcases lt_or_ge b ω with h | h
@@ -444,6 +445,58 @@ theorem nfp_opow_eq_omega0_or_epsilon0_le (b : Ordinal.{u}) (hb : 1 < b) :
     obtain ⟨n, rfl⟩ := Ordinal.lt_omega0.1 h
     exact nfp_natOpow_eq_omega0 n (by exact_mod_cast hb) 0 (by simp)
   · exact Or.inr (epsilon0_le_nfp_opow_of_omega0_le b h)
+
+/-- `Statement:` for every ordinal base `b > 1`, the step `b ^ ·` from 0, ⊥ of `Ordinal`, lands at ω
+iff `b < ω`: the disjuncts of `nfp_opow_eq_omega0_or_epsilon0_le` are exclusive, decided by `b < ω`. -/
+theorem nfp_opow_eq_omega0_iff (b : Ordinal.{u}) (hb : 1 < b) :
+    Ordinal.nfp (fun x => b ^ x) 0 = ω ↔ b < ω := by
+  refine ⟨fun h => lt_of_not_ge fun hω => ?_, fun h => ?_⟩
+  · have h2 := epsilon0_le_nfp_opow_of_omega0_le b hω
+    rw [h] at h2
+    exact absurd h2 (not_le.2 (Ordinal.omega0_lt_epsilon 0))
+  · obtain ⟨n, rfl⟩ := Ordinal.lt_omega0.1 h
+    exact nfp_natOpow_eq_omega0 n (by exact_mod_cast hb) 0 (by simp)
+
+/-- `Statement:` for every ordinal base `b` with `ω ≤ b < ε₀`, the step `b ^ ·` from 0, ⊥ of `Ordinal`,
+lands exactly at ε₀: `b ^ ε₀ ≤ (ω ^ b) ^ ε₀ = ω ^ (b * ε₀) = ε₀`, through Mathlib's
+`Ordinal.mul_omega0_opow_opow`, and `epsilon0_le_nfp_opow_of_omega0_le` gives the other side. -/
+theorem nfp_opow_eq_epsilon0 (b : Ordinal.{u}) (hb : ω ≤ b) (hb' : b < ε₀) :
+    Ordinal.nfp (fun x => b ^ x) 0 = ε₀ := by
+  refine le_antisymm (Ordinal.nfp_le_fp (fun x y hxy => Ordinal.opow_le_opow_right
+    (Ordinal.omega0_pos.trans_le hb) hxy) zero_le ?_)
+    (epsilon0_le_nfp_opow_of_omega0_le b hb)
+  have hmul : b * ε₀ = ε₀ := by
+    conv_lhs => rw [← Ordinal.omega0_opow_epsilon 0, ← Ordinal.omega0_opow_epsilon 0]
+    rw [Ordinal.mul_omega0_opow_opow (Ordinal.omega0_pos.trans_le hb)
+      (by rwa [Ordinal.omega0_opow_epsilon, Ordinal.omega0_opow_epsilon]),
+      Ordinal.omega0_opow_epsilon, Ordinal.omega0_opow_epsilon]
+  calc b ^ ε₀ ≤ (ω ^ b) ^ ε₀ := Ordinal.opow_le_opow_left _ (Ordinal.right_le_opow b Ordinal.one_lt_omega0)
+    _ = ω ^ (b * ε₀) := (Ordinal.opow_mul _ _ _).symm
+    _ = ε₀ := by rw [hmul, Ordinal.omega0_opow_epsilon]
+
+/-- `Statement:` for every ordinal base `b ≥ ε₀`, the step `b ^ ·` from 0, ⊥ of `Ordinal`, lands
+strictly above ε₀: its third iterate is `b ^ b > b`. So the bound of
+`epsilon0_le_nfp_opow_of_omega0_le` is an equality exactly below ε₀ (`nfp_opow_eq_epsilon0`). -/
+theorem epsilon0_lt_nfp_opow_of_epsilon0_le (b : Ordinal.{u}) (hb : ε₀ ≤ b) :
+    ε₀ < Ordinal.nfp (fun x => b ^ x) 0 := by
+  have h1 : 1 < b :=
+    (Ordinal.one_lt_omega0.trans (Ordinal.omega0_lt_epsilon 0)).trans_le hb
+  have hit : (fun x => b ^ x)^[3] 0 = b ^ b := by simp [Function.iterate_succ_apply']
+  calc ε₀ ≤ b := hb
+    _ = b ^ (1 : Ordinal.{u}) := (Ordinal.opow_one b).symm
+    _ < b ^ b := (Ordinal.opow_lt_opow_iff_right h1).2 h1
+    _ = _ := hit.symm
+    _ ≤ _ := Ordinal.iterate_le_nfp _ _ 3
+
+-- Statement: the base `b = ω ^ ω`, strictly above ω, lands exactly at ε₀ (`nfp_opow_eq_epsilon0`).
+example : Ordinal.nfp (fun x => (ω ^ ω : Ordinal.{0}) ^ x) 0 = ε₀ :=
+  nfp_opow_eq_epsilon0 _ (Ordinal.left_le_opow _ Ordinal.omega0_pos)
+    (by simpa [Ordinal.omega0_opow_epsilon] using
+      (Ordinal.opow_lt_opow_iff_right Ordinal.one_lt_omega0).2 (Ordinal.omega0_lt_epsilon 0))
+-- Statement: CONTROL for `nfp_opow_eq_epsilon0`, the base `b = ε₀`, outside `b < ε₀`, lands strictly
+-- above ε₀.
+example : ε₀ < Ordinal.nfp (fun x => (ε₀ : Ordinal.{0}) ^ x) 0 :=
+  epsilon0_lt_nfp_opow_of_epsilon0_le _ le_rfl
 
 -- Statement: CONTROL for `nfp_opow_eq_omega0_or_epsilon0_le`, the base `b = 1`: from 0 the step
 -- `1 ^ ·` lands at neither ω nor ε₀ or above.
@@ -459,6 +512,19 @@ example : Ordinal.nfp (fun x : Ordinal.{u} => 1 ^ x) 0 ≠ ω ∧
   rw [h1]
   exact ⟨Ordinal.one_lt_omega0.ne,
     not_le.2 (Ordinal.one_lt_omega0.trans (Ordinal.omega0_lt_epsilon 0))⟩
+
+-- Statement: CONTROL for `nfp_opow_eq_omega0_iff`, the base `b = 1`, outside `1 < b`: `1 < ω` holds and
+-- the step `1 ^ ·` from 0 does not land at ω, so the biconditional fails there.
+example : ¬ (Ordinal.nfp (fun x : Ordinal.{u} => 1 ^ x) 0 = ω ↔ (1 : Ordinal.{u}) < ω) := by
+  have h1 : Ordinal.nfp (fun x : Ordinal.{u} => 1 ^ x) 0 = 1 := by
+    simp only [Ordinal.one_opow]
+    refine le_antisymm (Ordinal.nfp_le fun n => ?_) ?_
+    · cases n with
+      | zero => exact zero_le_one
+      | succ k => simp [Function.iterate_succ_apply']
+    · exact Ordinal.iterate_le_nfp (fun _ => (1 : Ordinal.{u})) 0 1
+  rw [h1]
+  exact fun h => Ordinal.one_lt_omega0.ne (h.2 Ordinal.one_lt_omega0)
 
 -- Statement: CONTROL for `epsilon0_le_nfp_opow_of_omega0_le`, the base `b = 1`, below ω: the step
 -- `1 ^ ·` from 0 reaches 1.
@@ -650,6 +716,9 @@ open ZeroParadox
 #print axioms nfp_natOpow_eq_omega0
 #print axioms epsilon0_le_nfp_opow_of_omega0_le
 #print axioms nfp_opow_eq_omega0_or_epsilon0_le
+#print axioms nfp_opow_eq_omega0_iff
+#print axioms nfp_opow_eq_epsilon0
+#print axioms epsilon0_lt_nfp_opow_of_epsilon0_le
 #print axioms ordinalTowerMotion
 #print axioms ordinalTowerMotion_isLanding_iff
 #print axioms ordinalTowerMotion_upStepInvariant
