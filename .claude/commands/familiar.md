@@ -48,12 +48,19 @@ list for `$ARGUMENTS`:
 - Coverage is the control. Every response carries `complete` and one `coverage` entry per root
   searched. A root missing from `coverage`, or `complete: false`, means that place was NOT fully
   searched: say so instead of reporting "not located". A refusal (`isError`) is a failed search,
-  never an empty result.
+  never an empty result. `coverage` speaks for the index only: `complete: true` says nothing about
+  the files the index does not hold, so it never clears a Grep place below.
 - Grep is the fallback for what the index does not hold: `scripts/*.py` (the Markdown generators,
-  which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`) and non-Markdown files under
-  `.claude-local/`, such as `.jsonl` logs. `.claude-local/` is gitignored and Grep honours
+  which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`) and every non-Markdown file under
+  `.claude-local/`. `zp-private` holds only `.md`, and the private places are full of other files:
+  scratch `.lean` probes and their `.log` output under `notes/attachments/`, `.txt`, `.jsonl` and
+  `.tex` (measured 2026-12-03: a token found only in a `notes/` probe returned `total: 0` with
+  `complete: true`, and Grep found it). `.claude-local/` is gitignored and Grep honours
   `.gitignore`, so pass each place as Grep's `path`, never its `glob`. Before reporting a Grep
-  absence, run a positive control in that `path` (a token known to be there). Search
+  absence, run a positive control in that `path` (a token known to be there). A Grep that reports
+  it stopped before finishing (a time limit, "results are incomplete") counts as NOT searched even
+  when its control hit, because a partial search passes the control: re-run it over a narrower
+  `path` until it completes. Search
   `ZeroParadox/**/*.lean`, never `**/*.lean`: `.lake/` holds the whole of Mathlib. Windows: use the
   Grep and Glob tools, never `find`. Direct `git` and `gh` are blocked and not needed.
 - Read every hit before you report it. A search result you have not opened is not a finding.
@@ -72,9 +79,13 @@ given" and stop. Be exhaustive: every place below, every phrasing below.
 
 Search all four places:
 1. the public corpus: roots `zp-corpus` and `zp-lean`, plus `scripts/*.py` by Grep;
-2. the private notes: root `zp-private`, which holds `notes/**` (including `future-research/` and
-   `archive/`), `queue/**` (including `queue/wip/`), `DEFECTS.md`, `DEFECT_CLASSES.md`,
-   `handoff.md`, `outreach/` and `autobiography/`;
+2. the private notes: `notes/**` (including `future-research/` and `archive/`), `queue/**`
+   (including `queue/wip/`), `DEFECTS.md`, `DEFECT_CLASSES.md`, `handoff.md`, `outreach/` and
+   `autobiography/`, all under `.claude-local/`. Their `.md` files are in root `zp-private`; Grep
+   `.claude-local/notes`, `.claude-local/queue`, `.claude-local/outreach` and
+   `.claude-local/autobiography` as well, each as its own `path`, for everything else. A Grep of
+   `.claude-local/outreach` timed out on 2026-12-03 (its `citation_map_2026-11-19/` holds about
+   23,000 JSON files): list its subfolders with Glob and Grep each as its own `path`;
 3. Tim's rulings: root `zp-private` with `path_glob` `notes/tim_rulings_*.md`;
 4. the memory files: root `zp-memory` (its index is `MEMORY.md`).
 
