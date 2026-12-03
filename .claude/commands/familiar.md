@@ -31,13 +31,17 @@ list for `$ARGUMENTS`:
 ## HARD CONSTRAINTS
 
 - READ-ONLY. Do not create, modify or delete any file anywhere. No scratch files in the repository.
+  (The index's own rescan writes its database outside the repository; that is the tool's write, not
+  yours, and is permitted.)
 - Search with `mcp__notesSearch__search` first. Load it with ToolSearch, query
   `select:mcp__notesSearch__search,mcp__notesSearch__status`. It is a full-text index over four
   roots: `zp-private` (every `.claude-local/**/*.md`), `zp-memory` (this project's Claude Code
   auto-memory folder), `zp-corpus` (the Markdown files at the repository root plus
   `ZeroParadox/**/*.md`) and `zp-lean` (`ZeroParadox/**/*.lean`, as text). One call searches all four
   and rescans changed files first.
-- Query syntax: bare words must all occur in one paragraph; `"exact phrase"`; `NEAR(a b, 10)`;
+- Query syntax: bare words must all occur in one paragraph (a blank-line-bounded block of at most 40
+  lines), so a multi-word query misses words that straddle a blank line: prefer single words, a
+  quoted phrase or `NEAR`; `"exact phrase"`; `NEAR(a b, 10)`;
   `prefix*`; `OR` and `NOT` in capitals. Quote a word that contains a hyphen. The default mode does
   no stemming (`poles` misses `pole`); `mode: "stem"` adds it. `mode: "substring"` matches literal
   text: use it for symbols such as ⊥ and → and for code fragments. Narrow with `roots` and
@@ -45,14 +49,24 @@ list for `$ARGUMENTS`:
 - Counts: `total` (paragraphs) and `total_files` are exact whatever `limit` is, and `truncated` says
   how many results were not returned. `limit: 0` returns counts only; `group_by_file: true` returns
   one row per file. Page with `offset` before you report a list as complete.
-- Coverage is the control. Every response carries `complete` and one `coverage` entry per root
-  searched. A root missing from `coverage`, or `complete: false`, means that place was NOT fully
-  searched: say so instead of reporting "not located". A refusal (`isError`) is a failed search,
-  never an empty result. `coverage` speaks for the index only: `complete: true` says nothing about
-  the files the index does not hold, so it never clears a Grep place below.
+- Coverage is the control for freshness, not for the query. Every response carries `complete` and
+  one `coverage` entry per root REQUESTED. A root you asked for that is missing from `coverage`, or
+  `complete: false`, means that place was NOT fully searched: say so instead of reporting "not
+  located". A refusal (`ok: false` with an `error_type`) is a failed search, never an empty result.
+  `complete: true` does not say the query could match: `⊥` in word mode returns `total: 0` with
+  `complete: true` where substring mode finds it, and a `path_glob` that matches no file (a
+  misspelled `notes/tim_ruling_*.md`) also returns `total: 0`, `complete: true`. So run a positive
+  control for every `path_glob` (a term known to be inside it) before reporting any absence from it,
+  and treat a zero from a mode that cannot match its input as not searched. `coverage` speaks for
+  the index only: it says nothing about the files the index does not hold, so it never clears a
+  Grep place below.
+- If the tool fails to load, refuses, or a root is stale or missing, search that place with Grep
+  instead and say so in the report. For the memory, that is the `memory/` folder under
+  `~/.claude/projects/` whose project folder is named after this repository's path.
 - Grep is the fallback for what the index does not hold: `scripts/*.py` (the Markdown generators,
-  which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`) and every non-Markdown file under
-  `.claude-local/`. `zp-private` holds only `.md`, and the private places are full of other files:
+  which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`), `scripts/README.md`, `tools/` (its
+  `.md` files include the rule bodies under `tools/process/`), `.claude/` (the published briefs),
+  `ssot.json`, `.zenodo.json`, and every non-Markdown file under `.claude-local/`. `zp-private` holds only `.md`, and the private places are full of other files:
   scratch `.lean` probes and their `.log` output under `notes/attachments/`, `.txt`, `.jsonl` and
   `.tex` (measured 2026-12-03: a token found only in a `notes/` probe returned `total: 0` with
   `complete: true`, and Grep found it). `.claude-local/` is gitignored and Grep honours
@@ -60,7 +74,8 @@ list for `$ARGUMENTS`:
   absence, run a positive control in that `path` (a token known to be there). A Grep that reports
   it stopped before finishing (a time limit, "results are incomplete") counts as NOT searched even
   when its control hit, because a partial search passes the control: re-run it over a narrower
-  `path` until it completes. Search
+  `path` until it completes. Grep's default `head_limit` truncates its output: re-run with
+  `head_limit: 0` (or a higher limit) before reporting a count or an absence. Search
   `ZeroParadox/**/*.lean`, never `**/*.lean`: `.lake/` holds the whole of Mathlib. Windows: use the
   Grep and Glob tools, never `find`. Direct `git` and `gh` are blocked and not needed.
 - Read every hit before you report it. A search result you have not opened is not a finding.
@@ -78,7 +93,8 @@ If the topic above is empty or only a placeholder, do not search: report "SCOPE 
 given" and stop. Be exhaustive: every place below, every phrasing below.
 
 Search all four places:
-1. the public corpus: roots `zp-corpus` and `zp-lean`, plus `scripts/*.py` by Grep;
+1. the public corpus: roots `zp-corpus` and `zp-lean`, plus by Grep, each as its own `path`:
+   `scripts`, `tools`, `.claude`, `ssot.json` and `.zenodo.json`;
 2. the private notes: `notes/**` (including `future-research/` and `archive/`), `queue/**`
    (including `queue/wip/`), `DEFECTS.md`, `DEFECT_CLASSES.md`, `handoff.md`, `outreach/` and
    `autobiography/`, all under `.claude-local/`. Their `.md` files are in root `zp-private`; Grep
@@ -93,14 +109,17 @@ Each search returns in about a second, so run many variations: at least three pe
 axis, not three in all. Vary by POLARITY (how the corpus would say it if it DISAGREED), PART OF
 SPEECH (the verb that builds it, not the noun), VOCABULARY (the standard mathematical term and the
 ZP shorthand both) and SPELLING (a symbol in substring mode, its spelled-out name, and the
-identifier form, for example ⊥, `bottom` and `bot`). Search declaration NAMES as well as wording:
+identifier form, for example ⊥, `bottom` and `bot`; and every spelling of a symbol, since word mode
+treats them as different words: ε₀ and ε0 return 7183 and 128 paragraphs, and `epsilon0` is the
+identifier form). Search declaration NAMES as well as wording:
 word mode matches a name that contains underscores, and `name*` finds its siblings. Never conclude
 absence from truncated output.
 
 ## Report
 
 For each claim: the earlier appearances that matter (file:line, the date if the file carries one,
-one line on what it says), then ONE verdict:
+one line on what it says), the search log (each query with its mode, roots or Grep `path`,
+`path_glob`, and total), then ONE verdict. The log is owed for EVERY verdict, not only (d):
 
 - **(a) ALREADY IN THE CORPUS** — name the declaration(s) the new work restates.
 - **(b) PARTIALLY** — say exactly what is new.
