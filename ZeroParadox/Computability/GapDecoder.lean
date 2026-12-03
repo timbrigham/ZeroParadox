@@ -227,6 +227,24 @@ theorem gapDecode_p_zero (hp : (0 : NNReal) ≤ 1) :
     trials 0 hp {w | gapDecode w = Option.none} = 1 := by
   rw [trials_zero_eq_dirac]; exact Measure.dirac_apply_of_mem gapDecode_poles.1
 
+/-- `Statement:` the support of `trials p hp` beside what `gapDecode` reads from it, at the three
+cases of `bot_support_three` (`ZeroParadox/Information/PoleWithinEnsemble.lean`): at `p = 0` the
+support is `{⊥}` of `ℕ → Bool` and `gapDecode` returns `none` on a set of measure one
+(`gapDecode_p_zero`); for `0 < p < 1` the support is all of `ℕ → Bool` and `gapDecode` reaches every
+code and decodes almost surely (`gapDecode_mem`); at `p = 1` the support is `{⊤}` of `ℕ → Bool` and
+`gapDecode` returns `Code.zero` on a set of measure one (`gapDecode_p_one`). An assembly of those
+results; no new proof. -/
+theorem trials_support_gapDecode_trichotomy :
+    (∀ hp : (0 : NNReal) ≤ 1, (trials 0 hp).support = {(⊥ : ℕ → Bool)} ∧
+      trials 0 hp {w | gapDecode w = Option.none} = 1) ∧
+    (∀ (p : NNReal) (hp : p ≤ 1), 0 < p → p < 1 → (trials p hp).support = Set.univ ∧
+      ReachesEveryCode (trials p hp) gapDecode ∧ DecodesAlmostSurely (trials p hp) gapDecode) ∧
+    (∀ hp : (1 : NNReal) ≤ 1, (trials 1 hp).support = {(⊤ : ℕ → Bool)} ∧
+      trials 1 hp {w | gapDecode w = some Code.zero} = 1) :=
+  ⟨fun hp => ⟨bot_support_three.1 hp, gapDecode_p_zero hp⟩,
+   fun p hp h0 h1 => ⟨bot_support_three.2.1 p hp h0 h1, gapDecode_mem p hp h0 h1⟩,
+   fun hp => ⟨bot_support_three.2.2 hp, (gapDecode_p_one hp).1⟩⟩
+
 /-- `Statement:` if `0 < p`, every tape Martin-Löf random for `trials p hp` decodes to some code
 under `gapDecode`, and its waiting computation `toComp (det w)` terminates. No `p < 1`, no
 computable `p`. `Reading:` the pointwise form of `trials_gapDecode_none_null` and
@@ -301,6 +319,7 @@ open ZeroParadox
 #print axioms const_not_reachesEveryCode
 #print axioms gapDecode_p_one
 #print axioms gapDecode_p_zero
+#print axioms trials_support_gapDecode_trichotomy
 #print axioms gapDecode_and_halts_of_MLRandom
 #print axioms quine_name_on_random_tapes
 end PurityCheck

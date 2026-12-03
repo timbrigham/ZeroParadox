@@ -966,6 +966,41 @@ theorem interior_of_MLRandom (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (hp1 : p 
     0 < tapeReal w ∧ tapeReal w < 1 ∧ ¬ IsDyadic (tapeReal w) :=
   interior_of_not_eventuallyConst (not_eventuallyConst_of_MLRandom p hp hp0 hp1 w hML)
 
+/-- `Statement:` a tape is not eventually constant iff `true` occurs at infinitely many positions and
+`false` occurs at infinitely many positions; both directions. -/
+theorem not_eventuallyConstTape_iff_frequently (w : ℕ → Bool) :
+    ¬ EventuallyConstTape w ↔ (∃ᶠ n in atTop, w n = true) ∧ (∃ᶠ n in atTop, w n = false) := by
+  constructor
+  · intro h
+    refine ⟨fun hc => h ?_, fun hc => h ?_⟩
+    · obtain ⟨N, hN⟩ := eventually_atTop.1 hc
+      exact ⟨N, false, fun k hk => by simpa using hN k hk⟩
+    · obtain ⟨N, hN⟩ := eventually_atTop.1 hc
+      exact ⟨N, true, fun k hk => by simpa using hN k hk⟩
+  · rintro ⟨ht, hf⟩ ⟨N, b, hb⟩
+    obtain ⟨k, hk, hk'⟩ := frequently_atTop.1 ht N
+    obtain ⟨j, hj, hj'⟩ := frequently_atTop.1 hf N
+    rw [hb k hk] at hk'
+    rw [hb j hj] at hj'
+    subst hk'
+    exact Bool.false_ne_true hj'.symm
+
+-- Statement: a tape is eventually constant iff it converges to some `b` in the discrete sense
+-- (`Tendsto w atTop (pure b)`); Mathlib's `Filter.eventuallyConst_iff_tendsto` through the `example`
+-- identifying `EventuallyConstTape` with `Filter.EventuallyConst` above.
+example (w : ℕ → Bool) : EventuallyConstTape w ↔ ∃ b, Tendsto w atTop (pure b) := by
+  rw [← Filter.eventuallyConst_iff_tendsto, Filter.eventuallyConst_atTop]
+  constructor
+  · rintro ⟨N, b, hb⟩; exact ⟨N, fun j hj => (hb j hj).trans (hb N le_rfl).symm⟩
+  · rintro ⟨N, hN⟩; exact ⟨N, w N, hN⟩
+
+/-- `Statement:` for `0 < p < 1`, `trials p hp`-almost every tape is not eventually constant
+(`mlRandom_ae` with `not_eventuallyConst_of_MLRandom`). -/
+theorem trials_ae_not_eventuallyConst (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (hp1 : p < 1) :
+    ∀ᵐ w ∂(trials p hp), ¬ EventuallyConstTape w := by
+  filter_upwards [mlRandom_ae (trials p hp)] with w hw
+  exact not_eventuallyConst_of_MLRandom p hp hp0 hp1 w hw
+
 -- Statement: CONTROL, the all-`false` and all-`true` tapes land on the endpoints 0 and 1.
 example : tapeReal (fun _ => false) = 0 ∧ tapeReal (fun _ => true) = 1 := by
   refine ⟨by simp [tapeReal, Real.ofDigits, Real.ofDigitsTerm, bitDigit], ?_⟩
@@ -1110,6 +1145,8 @@ open ZeroParadox
 #print axioms not_eventuallyConst_iff_not_dyadic
 #print axioms not_eventuallyConst_of_MLRandom
 #print axioms interior_of_MLRandom
+#print axioms not_eventuallyConstTape_iff_frequently
+#print axioms trials_ae_not_eventuallyConst
 
 #print axioms avoidSet
 #print axioms mem_avoidSet

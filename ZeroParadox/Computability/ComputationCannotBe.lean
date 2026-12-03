@@ -635,6 +635,11 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 --   (`trials_one_eq_dirac`), `Code.zero` is self-printing and not universal, and `gapDecode` is not
 --   a member.
 #check @ZeroParadox.gapDecode_p_one
+-- Statement: the three cases side by side, support of `trials p hp` and what `gapDecode` reads:
+--   `{⊥}` of `ℕ → Bool` and `none` with measure one at `p = 0`; all of `ℕ → Bool`, every code reached
+--   and decoding almost sure for `0 < p < 1`; `{⊤}` of `ℕ → Bool` and `Code.zero` with measure one at
+--   `p = 1`.
+#check @ZeroParadox.trials_support_gapDecode_trichotomy
 -- Reading: the offset reader, `readAt k w = gapDecode (shiftTape k w)`
 --   (`ZeroParadox/Computability/OffsetReader.lean`): the head is the offset, the rule one decoder and
 --   one stepper.

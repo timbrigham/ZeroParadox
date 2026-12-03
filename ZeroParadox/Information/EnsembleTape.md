@@ -40,7 +40,7 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   point mass at ⊥ of `ℕ → Bool`, is the single string of `n` falses (`depthSupport_trials_zero`); it
   also meets the bound both ways (the `example` after it), while the two supports have `2 ^ n` and `1`
   members (the next `example`), so it is the bound on the support's complexity that does not separate
-  the two laws. Their Martin-Löf random members do: every Martin-Löf random fair tape breaks
+  the two laws. The fair coin's Martin-Löf random members do: every Martin-Löf random fair tape breaks
   `K(w↾n) ≤ K(n) + c`, for every `c` at some `n` (`ensemble_vs_tape`, second conjunct), while ⊥ of `ℕ → Bool`, the
   one point of the support of `trials 0 hp` (`bot_support_three`, first conjunct), keeps it (third
   conjunct) and is not Martin-Löf random for the fair coin (fourth conjunct, `bot_not_MLRandom`).
@@ -73,7 +73,7 @@ success of `w↾t` keeps `Nat.size t + c`.
   same depth-`n` support and the same set bound (`depthSupport_trials_of_pos_of_lt_one`,
   `trials_depthSupport_plainSetComplexity`). The topological form is `trials_support_univ`, and the
   infinite-depth trichotomy is `bot_support_three` (`ZeroParadox/Information/PoleWithinEnsemble.lean`).
-  Across `trials`, the set readout sorts laws into three: the point mass at ⊥ of `ℕ → Bool`
+  Across `trials`, the set readout sorts laws into three at every depth `n ≥ 1`: the point mass at ⊥ of `ℕ → Bool`
   (`depthSupport_trials_zero`), full support, and the point mass at ⊤ of `ℕ → Bool` (the `example` at
   the end of § VI). It does not single out `fairTape` or maximal entropy.
 
@@ -101,16 +101,25 @@ success of `w↾t` keeps `Nat.size t + c`.
   shows that the readout of `trials 0 hp` is also within one constant of `K(n)` both ways, though it
   has `1` member against the cube's `2 ^ n`: it is the bound on the support's complexity that does
   not separate the two laws.
-  `Reading:` CARRIER, in the point chart this file does measure both faces in `K`: § II puts the
-  prefixes of ⊥ of `ℕ → Bool` within a constant of `K(n)`, and § III puts a random member's prefixes
-  above `K(n) + c` for every `c` at some `n`. Two yardsticks, not one: the support face, the plain set
-  complexity of `fairTape`'s depth-`n` support (the cube, § VI), is within an additive constant of
-  `K(n)`; the member face is maximal only as a rate, `K(w↾n)/n → 1`
-  (`brudno_fair_of_MLRandom`), and `n ≤ K(w↾n) + c` is not stated here. In this file the member face
-  is tied to the law only through the hypothesis that `w` is Martin-Löf random for `fairTape`
-  (§ III to § V), from which that rate is derived; in prefix complexity the constant-level bound,
-  `n ≤ KPPlain U (w↾n) + c` for some `c`, is equivalent to that hypothesis
-  (`MLRandom_fair_iff_le_KPPlain`, `ZeroParadox/Information/BrudnoBridge.lean`).
+  `Statement:` § II puts the prefixes of ⊥ of `ℕ → Bool` within a constant of `K(n)`, and § III puts
+  a random member's prefixes above `K(n) + c` for every `c` at some `n`. The plain set complexity of
+  `fairTape`'s depth-`n` support (the cube, § VI) is within an additive constant of `K(n)`
+  (`fairTape_depthSupport_plainSetComplexity`). In plain `K`, a random member's prefixes are maximal
+  only as a rate, `K(w↾n)/n → 1` (`brudno_fair_of_MLRandom`), and `n ≤ K(w↾n) + c` is not stated
+  here. Every theorem of this file about a random member takes as a hypothesis that `w` is
+  Martin-Löf random for `fairTape` (§ III to § V), and that rate is derived from it. In prefix
+  complexity, for an optimal prefix-free machine `V` (`IsOptimalPrefixConditional V`, a different
+  hypothesis from the `isOptimalConditional U` of every bound above), that hypothesis is equivalent
+  to `∃ c, ∀ n, n ≤ KPPlain V (w↾n) + c`: the Levin–Schnorr criterion in prefix form (Shen,
+  Uspensky and Vereshchagin, Theorem 94(d), p. 151, and Theorem 92, p. 148), in the corpus as
+  `MLRandom_fair_iff_le_KPPlain` (`ZeroParadox/Information/BrudnoBridge.lean`) and in the pinned
+  library as `isMartinLofRandom_uniform_iff_le_KPPlain_cantorPrefix`
+  (`MonotoneComplexity/LevinSchnorr/Criteria.lean`, on the library's own `IsMartinLofRandom
+  uniformMeasure`).
+  `Reading:` CARRIER: in the point chart this file measures both faces in `K`, on two yardsticks, not
+  one: the support face is the complexity of a finite set, the member face that of one tape's
+  prefixes, and plain and prefix complexity stay apart. In this file the member face is tied to the
+  law only through the Martin-Löf hypothesis above.
 
 ## Prior art (2026-12-01)
 
@@ -179,12 +188,18 @@ success of `w↾t` keeps `Nat.size t + c`.
   every `n`-bit prefix is `(O(log n), O(log n))`-stochastic. § 14.3, p. 432, Figure 52: for an `n`-bit
   `x` the set `P_x` of (complexity, log-size) pairs of its finite-set models contains `(0, n)`, for the
   set of all `n`-bit strings, "with logarithmic precision", and `(C(x), 0)`, for the singleton `{x}`.
-  So the cube and the singleton as the two extreme finite-set models, and the passage from a law to a
-  finite set through its support, are the field's framing. What § VI adds: (a) additive-constant
-  precision both ways, the plain set complexity of the cube within `K(n) ± c`, where the book states
-  the `(0, n)` corner with logarithmic precision; (b) the passage from the law to the finite set is a
-  theorem, through the support of the product measure on Cantor space read at depth `n`
-  (`depthSupport`), not a choice of hypothesis; (c) the `trials 0 hp` CONTROL is proved: the singleton
+  So the cube and the singleton as the two extreme finite-set models are the field's framing. The
+  book's passage from a distribution to a finite set is the superlevel set `{y : P(y) ≥ p}` (Problem
+  348, p. 427); the support appears as the finite representation of a distribution, the list of pairs
+  `(x, P(x))` over it (p. 428). What § VI adds: (a) additive-constant precision both ways, the plain
+  set complexity of the cube within `K(n) ± c`, where the book states the `(0, n)` corner with
+  logarithmic precision; the forward half at constant precision is in the library against prefix
+  complexity, `plainSetComplexity_fullCube_le_KPPlain_natCode` (`StrongModels/BudgetedCornerLengthScale.lean`,
+  plain set complexity of the cube at most the prefix complexity of `natCode n` plus a constant), and
+  the reverse half, not located in the library (Prior art above), makes the bound two-sided against
+  plain `K(n)`; (b) the finite set is an infinite product measure's exact depth-`n` support, with no
+  threshold and no loss: `depthSupport` is a definition, and the theorems compute its value
+  (`depthSupport_fairTape`, `depthSupport_trials_of_pos_of_lt_one`, `depthSupport_trials_zero`); (c) the `trials 0 hp` CONTROL is proved: the singleton
   support meets the same `K(n)` bound both ways while the two supports have `2 ^ n` and `1` members,
   the log-size coordinate of `P_x`.
 - Standard measure fact: the fair-coin product measure gives every cylinder of length `n` mass `2⁻ⁿ`,
