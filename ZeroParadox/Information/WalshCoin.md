@@ -306,7 +306,8 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   orthogonal to any later `W_m` (the page asserts orthogonality of `W_0, …, W_{2^j − 1}` only, at its
   depth `j`; applied at a `j` with `2^j > m` it covers `W_m`), so a
   later `W_m` constant on them would be orthogonal to itself, so 0 in `L²`, against the linear
-  independence of the `W_n` that the same proof asserts. Not located as of 2026-12-02, searched
+  independence of `W_0, …, W_{2^j − 1}`, a family containing `W_m`, that the same proof asserts at
+  that depth `j`. Not located as of 2026-12-02, searched
   as follows: a statement of the forward direction on ℤ_[2] or on the tape; theoremsearch, three
   phrasings (the iff; the coefficients vanishing; the polarity form, "takes both values"); GitHub code
   search, `extension:lean`, three queries varied by axis: `walsh constant cylinder iff
@@ -394,7 +395,7 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
 - § G, the marginal characterization (`walsh_orthonormal_iff_integral_comp_toZModPow_eq`). Corpus:
   `integral_comp_toZModPow` (`ZeroParadox/Valuation/PadicKozyrev.lean`, ℂ-valued), the `haarZp`
   side: the integral of a function of the residue is the uniform average over `ZMod (p ^ n)`. Lean,
-  both files read in full at the commit (2026-12-02), not elaborated (PARTLY VERIFIED):
+  both files read in full at the commit (2026-12-02), not elaborated:
   `x1xhlol/collatz-two-coordinate-obstruction@a7275d5`, `formal-sharp-haar/source/PadicHaarCylinder.lean`,
   `padicThreeHaar_projection_eq_uniform`: the push-forward of `padicThreeHaar` (defined in that file as
   `Measure.addHaarMeasure ⊤`) under `toZModPow k` is the uniform measure on `ZMod (3 ^ k)`, the Haar side at `p = 3`;
@@ -405,8 +406,8 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   regular measures on a locally compact abelian group with equal Fourier transforms are equal
   (Wojcik, arXiv:1307.5597, Theorem 4). Read from the filed page, not statement text: the
   Weyl-criterion form, a measurable function from a locally compact amenable group to a compact
-  metrizable abelian group is equidistributed iff every non-trivial character has mean zero along
-  it (Meyerovitch, arXiv:2210.01429, Lemma 3.4 (Weyl's equidistribution criterion), p. 5). Finite-cube neighbours, statement text only: on `{0,1}^k`, a
+  metrizable abelian group is equidistributed iff every non-trivial character of the target group
+  has mean zero along it (Meyerovitch, arXiv:2210.01429, Lemma 3.4 (Weyl's equidistribution criterion), p. 5). Finite-cube neighbours, statement text only: on `{0,1}^k`, a
   nonnegative `f` (and not identically 0) whose Fourier coefficients of order 1 to `r` vanish gives a measure whose moments of
   the coordinates up to order `r` equal the uniform measure's (Kolountzakis, Markakis and Mehta,
   arXiv:math/0504246, Theorem 3.9); Vazirani's XOR lemma, the distance of a distribution on the cube

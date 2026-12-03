@@ -481284,6 +481284,34 @@
           "run_id": "rc-ab385a4c-arcm1-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-02T23:33:12+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "ea0a092bf00e45cf1ae76eb737bc1f05ddaf5417",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "7fbfb1f6e089762ad97784240c946fb8a5d966bc",
+              "path": "ZeroParadox/Information/EnsembleTape.lean"
+            },
+            {
+              "git_blob_id": "3683d2b48b64637e4765ff3f09f50951719ccd8a",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-02T23:57:55+00:00",
+          "line_sha256": "7a8f456afbf4ce964d5d3d9fe680eb8ae82ad15ff5f9934bd83ff87f29d09d22",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "9b9e9023a8a43603d861cb9523539ecf38f72886",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/9b9e9023a8a43603d861cb9523539ecf38f72886.md"
+          },
+          "run_id": "rc-3bace1bd-arcm2-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-02T23:54:40+00:00"
         }
       ],
       "schema_version": "1"
@@ -481964,7 +481992,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5824,
+        "declarations": 5827,
         "files": 278
       },
       "entries": [
@@ -533520,6 +533548,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3ddffc44-28fe-4b2f-85f0-98055a4cb098",
+          "new": {
+            "file": "ZeroParadox/Information/TwoRequirements.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_eventuallyConstTape_iff_frequently",
+            "short": "not_eventuallyConstTape_iff_frequently"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TwoRequirements.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_eventuallyConstTape_iff_frequently",
+            "short": "not_eventuallyConstTape_iff_frequently",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc n (2026-12-02): TwoRequirements § IV, a tape is not eventually constant iff both values recur, and trials p-a.e. tape is not eventually constant for 0 < p < 1; GapDecoder, the support of trials p beside what gapDecode reads, at p = 0, 0 < p < 1, p = 1 (assembly of bot_support_three, gapDecode_p_zero, gapDecode_mem, gapDecode_p_one).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3de71328-ca1b-409c-b7b9-d2b3c01758ab",
           "new": {
             "file": "ZeroParadox/Order/DieBranches.lean",
@@ -537144,6 +537209,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "42b68f77-a524-4ce4-86ef-60e8db929c0c",
+          "new": {
+            "file": "ZeroParadox/Computability/GapDecoder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_support_gapDecode_trichotomy",
+            "short": "trials_support_gapDecode_trichotomy"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/GapDecoder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_support_gapDecode_trichotomy",
+            "short": "trials_support_gapDecode_trichotomy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc n (2026-12-02): TwoRequirements § IV, a tape is not eventually constant iff both values recur, and trials p-a.e. tape is not eventually constant for 0 < p < 1; GapDecoder, the support of trials p beside what gapDecode reads, at p = 0, 0 < p < 1, p = 1 (assembly of bot_support_three, gapDecode_p_zero, gapDecode_mem, gapDecode_p_one).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -666006,6 +666108,43 @@
             ]
           },
           "reason": "Succession-as-representation arc: the offset structure, the carrier split, the fiber, and the fiber-supported distribution",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "db559b3e-5b64-4436-80dd-29d9acf22d70",
+          "new": {
+            "file": "ZeroParadox/Information/TwoRequirements.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_ae_not_eventuallyConst",
+            "short": "trials_ae_not_eventuallyConst"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TwoRequirements.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.trials_ae_not_eventuallyConst",
+            "short": "trials_ae_not_eventuallyConst",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc n (2026-12-02): TwoRequirements § IV, a tape is not eventually constant iff both values recur, and trials p-a.e. tape is not eventually constant for 0 < p < 1; GapDecoder, the support of trials p beside what gapDecode reads, at p = 0, 0 < p < 1, p = 1 (assembly of bot_support_three, gapDecode_p_zero, gapDecode_mem, gapDecode_p_one).",
           "verify": {
             "axioms": null,
             "sorry_free": null
