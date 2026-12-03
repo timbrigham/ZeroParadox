@@ -151,6 +151,31 @@ theorem boundaryFloor_nil_floor : (boundaryFloor []).floor = botEnd := by
   simp only [localBotEnd, prependEnd, List.length_nil]
   rw [if_neg (Nat.not_lt_zero n), Nat.sub_zero]
 
+/-- `Statement:` `localCx v (prependEnd v y) = endVal y`: prepending `v`'s digits carries the global
+valuation `endVal` onto the local measure at node `v`. -/
+theorem localCx_prependEnd (v : List (Fin 2)) (y : End) : localCx v (prependEnd v y) = endVal y := by
+  rw [localCx, shiftEnd_prependEnd]
+
+/-- `Statement:` for every node `v`, `prependEnd v` is injective and carries the global floor
+`boundaryFloor []` onto `boundaryFloor v`: floor to floor, member `n` to member `n`, and
+`(boundaryFloor v).cx (prependEnd v y) = (boundaryFloor []).cx y` for every end `y`. -/
+theorem boundaryFloor_transport (v : List (Fin 2)) :
+    Function.Injective (prependEnd v) ∧
+    prependEnd v (boundaryFloor []).floor = (boundaryFloor v).floor ∧
+    (∀ n, prependEnd v ((boundaryFloor []).member n) = (boundaryFloor v).member n) ∧
+    ∀ y, (boundaryFloor v).cx (prependEnd v y) = (boundaryFloor []).cx y := by
+  have hnil : ∀ y : End, prependEnd [] y = y := fun y => by funext n; simp [prependEnd]
+  refine ⟨fun a b h => ?_, ?_, fun n => ?_, fun y => ?_⟩
+  · rw [← shiftEnd_prependEnd v a, h, shiftEnd_prependEnd]
+  · show prependEnd v (localBotEnd []) = localBotEnd v
+    rw [localBotEnd, hnil]; rfl
+  · show prependEnd v (localMember [] n) = localMember v n
+    rw [localMember, hnil]; rfl
+  · show localCx v (prependEnd v y) = localCx [] y
+    rw [localCx_prependEnd, localCx, List.length_nil]
+    congr 1
+    funext k; simp [shiftEnd]
+
 /-! ## § The discriminator is a nonzero digit — descending 0-ward is standing still
 
 The two theorems below make the prose claim above checkable: a child's local floor is NEW only when
@@ -201,6 +226,8 @@ open ZeroParadox
 #print axioms boundaryFloor
 #print axioms every_node_is_a_floor
 #print axioms boundaryFloor_nil_floor
+#print axioms localCx_prependEnd
+#print axioms boundaryFloor_transport
 #print axioms zero_branch_same
 #print axioms one_branch_new
 end PurityCheck

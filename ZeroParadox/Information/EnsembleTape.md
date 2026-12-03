@@ -43,7 +43,8 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   the two laws. The fair coin's Martin-Löf random members do: every Martin-Löf random fair tape breaks
   `K(w↾n) ≤ K(n) + c`, for every `c` at some `n` (`ensemble_vs_tape`, second conjunct), while ⊥ of `ℕ → Bool`, the
   one point of the support of `trials 0 hp` (`bot_support_three`, first conjunct), keeps it (third
-  conjunct) and is not Martin-Löf random for the fair coin (fourth conjunct, `bot_not_MLRandom`).
+  conjunct) and is not Martin-Löf random for the fair coin (fourth conjunct, `bot_not_MLRandom`); for
+  `trials 0 hp` it is Martin-Löf random (`bot_MLRandom_trials_zero`).
   Membership alone does not separate them: `n` falses, the prefix of ⊥ of `ℕ → Bool`, lies in the
   depth-`n` support of `fairTape` (an `example` at the end of § VI). The other controls there: the
   zero measure has empty depth-`n` support, and `trials 1 hp`, the point mass at ⊤ of `ℕ → Bool`, has

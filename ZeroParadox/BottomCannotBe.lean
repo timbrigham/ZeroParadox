@@ -982,9 +982,11 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- Reading: the law is minimal in description (one condition fixes it) and maximal in entropy; no
 -- description length is measured.
 #check @ZeroParadox.law_two_faces
-#check @ZeroParadox.ensemble_vs_tape -- Statement: for an optimal `U`, the full cube of length-`n` strings is within one constant of `K(n)` both ways, every Martin-Löf random fair tape's prefix map exceeds `K(n) + c` for every `c`, and ⊥ of `ℕ → Bool`'s prefix map is within one constant both ways (`ZeroParadox/Information/EnsembleTape.lean`)
+#check @ZeroParadox.ensemble_vs_tape -- Statement: for an optimal `U`, the full cube of length-`n` strings is within one constant of `K(n)` both ways, every Martin-Löf random fair tape's prefix map, for every `c`, exceeds `K(n) + c` at some `n`, and ⊥ of `ℕ → Bool`'s prefix map is within one constant both ways (`ZeroParadox/Information/EnsembleTape.lean`)
 #check @ZeroParadox.fairTape_depthSupport_plainSetComplexity -- Statement: for an optimal `U`, the depth-`n` support of `fairTape` (length-`n` strings of nonzero prefix-cylinder mass), which is the full cube (`depthSupport_fairTape`), has plain set complexity within one constant of `K(n)` both ways (`ZeroParadox/Information/EnsembleTape.lean` § VI)
 #check @ZeroParadox.trials_depthSupport_plainSetComplexity -- Statement: for an optimal `U` and `0 < p < 1`, the depth-`n` support of `trials p hp`, which is the full cube (`depthSupport_trials_of_pos_of_lt_one`), has plain set complexity within one constant of `K(n)` both ways (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.bot_support_three -- Statement: the support of `trials p hp` is `{⊥}` of `ℕ → Bool` at `p = 0`, all of `ℕ → Bool` for `0 < p < 1`, and `{⊤}` of `ℕ → Bool` at `p = 1` (`ZeroParadox/Information/PoleWithinEnsemble.lean`)
+#check @ZeroParadox.bot_MLRandom_trials_zero -- Statement: ⊥ of `ℕ → Bool` is Martin-Löf random for `trials 0 hp`, the point mass at it (`ZeroParadox/Information/EnsembleTape.lean` § VI)
 
 /-! ### The dial: the chance of changing state as the parameter `p` of `trials p hp` -/
 

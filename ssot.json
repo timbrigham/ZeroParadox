@@ -481992,8 +481992,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5827,
-        "files": 278
+        "declarations": 5830,
+        "files": 279
       },
       "entries": [
         {
@@ -485706,6 +485706,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "04d465c0-f8e7-4bca-b4e3-b54a3d766396",
+          "new": {
+            "file": "ZeroParadox/Valuation/LocalFloor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.localCx_prependEnd",
+            "short": "localCx_prependEnd"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/LocalFloor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.localCx_prependEnd",
+            "short": "localCx_prependEnd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc n (2026-12-02, D-1202-10): EnsembleTape.lean § VI, bottom of N -> Bool is Martin-Lof random for trials 0 hp (the point mass at it); LocalFloor.lean, prependEnd v carries the global floor boundaryFloor [] onto boundaryFloor v (injective; floor, members and the local measure localCx v transported).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -550646,6 +550683,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "520e3515-306e-4f37-a082-8415cf380e8a",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_MLRandom_trials_zero",
+            "short": "bot_MLRandom_trials_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_MLRandom_trials_zero",
+            "short": "bot_MLRandom_trials_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc n (2026-12-02, D-1202-10): EnsembleTape.lean § VI, bottom of N -> Bool is Martin-Lof random for trials 0 hp (the point mass at it); LocalFloor.lean, prependEnd v carries the global floor boundaryFloor [] onto boundaryFloor v (injective; floor, members and the local measure localCx v transported).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "521ff82a-4093-4569-8e5a-efe8a613301c",
           "new": {
             "file": "ZeroParadox/State/QubitDie.lean",
@@ -556019,6 +556095,45 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "58bc3427-8e53-4ef6-b020-74b35da20648",
+          "new": {
+            "file": "ZeroParadox/Valuation/LocalFloor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.boundaryFloor_transport",
+            "short": "boundaryFloor_transport"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/LocalFloor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.boundaryFloor_transport",
+            "short": "boundaryFloor_transport",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Arc n (2026-12-02, D-1202-10): EnsembleTape.lean § VI, bottom of N -> Bool is Martin-Lof random for trials 0 hp (the point mass at it); LocalFloor.lean, prependEnd v carries the global floor boundaryFloor [] onto boundaryFloor v (injective; floor, members and the local measure localCx v transported).",
           "verify": {
             "axioms": null,
             "sorry_free": null

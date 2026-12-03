@@ -744,8 +744,8 @@ theorem walsh_expansion_unique (n : ℕ) (f : ZMod (2 ^ n) → ℝ) (c : Cells n
   simp
 
 -- Statement: CONTROL `dirac 0` on ℤ_[2]: at `n = 1`, for `f = walshCellBasis 1 {0}` and `T = ∅`, the
--- coordinate differs from the `dirac 0` integral, so `haarZp` is load-bearing in
--- `walshCellBasis_repr_eq_integral`.
+-- coordinate differs from the `dirac 0` integral, so the orthonormality hypothesis of
+-- `walshCellBasis_repr_eq_integral_of_orthonormal` is load-bearing.
 example : ∃ (f : ZMod (2 ^ 1) → ℝ) (T : Cells 1), (walshCellBasis 1).repr f T ≠
     ∫ x, f (PadicInt.toZModPow 1 x) * walsh T.1 (padicTape x) ∂(Measure.dirac (0 : ℤ_[2])) := by
   classical

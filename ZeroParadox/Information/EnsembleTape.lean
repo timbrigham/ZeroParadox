@@ -25,8 +25,8 @@ defer to my AI assistant regarding the specifics of how the internals work.
 
 ## Formal Overview (AI-assisted)
 
-§ I the full cube `stringsOfLength n` against `K(n)`, both ways; § II constant tapes; § III one random
-tape; § IV an `InfinitudeFloor ℕ` carrying a tape; § V joint. Long form: `EnsembleTape.md`.
+§ I the full cube `stringsOfLength n` against `K(n)`, both ways; § II constant tapes; § III one random tape;
+§ IV an `InfinitudeFloor ℕ` carrying a tape; § V joint; § VI the cube as `fairTape`'s depth-`n` support. Long form: `EnsembleTape.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -345,9 +345,9 @@ example : InfinitudeFloor ℕ :=
 /-! ### § V. The joint statement -/
 
 /-- `Statement:` for an optimal `U`: the full cube's plain set complexity is within one constant of
-`K(n)` both ways; every Martin-Löf random fair tape's prefix map breaks `K(w↾n) ≤ K(n) + c` for every
-`c`; the prefix map of ⊥ of `ℕ → Bool` is within one constant of `K(n)` both ways; and ⊥ of
-`ℕ → Bool` is not Martin-Löf random for the fair coin. -/
+`K(n)` both ways; every Martin-Löf random fair tape's prefix map, for every `c`, breaks
+`K(w↾n) ≤ K(n) + c` at some `n`; the prefix map of ⊥ of `ℕ → Bool` is within one constant of
+`K(n)` both ways; and ⊥ of `ℕ → Bool` is not Martin-Löf random for the fair coin. -/
 theorem ensemble_vs_tape (U : Map) (hU : isOptimalConditional U) :
     (∃ c : ℕ, ∀ n : ℕ,
       plainSetComplexity U (stringsOfLength n) (codedStringsOfLength_nonempty n) ≤
@@ -471,6 +471,14 @@ example (U : Map) (hU : isOptimalConditional U) (hp : (0 : NNReal) ≤ 1) :
     simp only [List.headI_cons, List.length_replicate] at h
     exact h.trans (add_le_add le_rfl (by exact_mod_cast le_max_right c1 c2))
 
+/-- `Statement:` ⊥ of `ℕ → Bool` is Martin-Löf random for `trials 0 hp`, the point mass at it
+(`trials_zero_eq_dirac`). -/
+theorem bot_MLRandom_trials_zero (hp : (0 : NNReal) ≤ 1) : MLRandom (trials 0 hp) (⊥ : ℕ → Bool) := by
+  intro U hU hmem
+  have h1 := hU.1 1
+  rw [trials_zero_eq_dirac, Measure.dirac_apply, Set.indicator_of_mem (Set.mem_iInter.1 hmem 1)] at h1
+  norm_num at h1
+
 /-- `Statement:` CONTROL, the two depth-`n` supports have `2 ^ n` and `1` members. -/
 example (hp : (0 : NNReal) ≤ 1) (n : ℕ) :
     (depthSupport fairTape n).card = 2 ^ n ∧ (depthSupport (trials 0 hp) n).card = 1 := by
@@ -535,4 +543,5 @@ open ZeroParadox
 #print axioms depthSupport_trials_of_pos_of_lt_one
 #print axioms trials_depthSupport_plainSetComplexity
 #print axioms depthSupport_trials_zero
+#print axioms bot_MLRandom_trials_zero
 end PurityCheck
