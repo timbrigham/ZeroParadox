@@ -106,16 +106,19 @@ success of `w↾t` keeps `Nat.size t + c`.
   a random member's prefixes above `K(n) + c` for every `c` at some `n`. The plain set complexity of
   `fairTape`'s depth-`n` support (the cube, § VI) is within an additive constant of `K(n)`
   (`fairTape_depthSupport_plainSetComplexity`). In plain `K`, a random member's prefixes are maximal
-  only as a rate, `K(w↾n)/n → 1` (`brudno_fair_of_MLRandom`), and `n ≤ K(w↾n) + c` is not stated
-  here. Every theorem of this file about a random member takes as a hypothesis that `w` is
-  Martin-Löf random for `fairTape` (§ III to § V), and that rate is derived from it. In prefix
+  only as a rate, `K(w↾n)/n → 1` (`brudno_fair_of_MLRandom`); the constant-level form
+  `n ≤ K(w↾n) + c` fails in plain complexity for every infinite binary sequence, since one constant
+  `d` gives `K(w↾n) ≤ n − log n + d` at infinitely many `n` (Shen, Uspensky and Vereshchagin,
+  Problem 54, p. 44, there attributed to Martin-Löf; not formalized here). Every theorem of § III to
+  § V stated for a Martin-Löf random fair tape `w` takes that randomness as a hypothesis, and that
+  rate is derived from it. In prefix
   complexity, for an optimal prefix-free machine `V` (`IsOptimalPrefixConditional V`, a different
   hypothesis from the `isOptimalConditional U` of every bound above), that hypothesis is equivalent
   to `∃ c, ∀ n, n ≤ KPPlain V (w↾n) + c`: the Levin–Schnorr criterion in prefix form (Shen,
   Uspensky and Vereshchagin, Theorem 94(d), p. 151, and Theorem 92, p. 148), in the corpus as
   `MLRandom_fair_iff_le_KPPlain` (`ZeroParadox/Information/BrudnoBridge.lean`) and in the pinned
   library as `isMartinLofRandom_uniform_iff_le_KPPlain_cantorPrefix`
-  (`MonotoneComplexity/LevinSchnorr/Criteria.lean`, on the library's own `IsMartinLofRandom
+  (`KolmogorovMathlib/MonotoneComplexity/LevinSchnorr/Criteria.lean`, on the library's own `IsMartinLofRandom
   uniformMeasure`).
   `Reading:` CARRIER: in the point chart this file measures both faces in `K`, on two yardsticks, not
   one: the support face is the complexity of a finite set, the member face that of one tape's
@@ -194,12 +197,15 @@ success of `w↾t` keeps `Nat.size t + c`.
   348, p. 427); the support appears as the finite representation of a distribution, the list of pairs
   `(x, P(x))` over it (p. 428). What § VI adds: (a) additive-constant precision both ways, the plain
   set complexity of the cube within `K(n) ± c`, where the book states the `(0, n)` corner with
-  logarithmic precision; the forward half at constant precision is in the library against prefix
-  complexity, `plainSetComplexity_fullCube_le_KPPlain_natCode` (`StrongModels/BudgetedCornerLengthScale.lean`,
-  plain set complexity of the cube at most the prefix complexity of `natCode n` plus a constant), and
-  the reverse half, not located in the library (Prior art above), makes the bound two-sided against
-  plain `K(n)`; (b) the finite set is an infinite product measure's exact depth-`n` support, with no
-  threshold and no loss: `depthSupport` is a definition, and the theorems compute its value
+  logarithmic precision; the library has a forward half at constant precision on the prefix scale,
+  `plainSetComplexity_fullCube_le_KPPlain_natCode`
+  (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/BudgetedCornerLengthScale.lean`, plain set
+  complexity of the cube at most the prefix complexity `KPPlain` of `natCode n` plus a constant),
+  while the two-sided bound against plain `K(n)`, both halves, is the corpus's own (§ I; the reverse
+  half not located in the library, Prior art above), and no step here composes the library's
+  prefix-scale half with a plain half into one bound; (b) the finite set is an infinite product
+  measure's depth-`n` support, the exact set of strings of nonzero mass, rather than a rounded
+  superlevel set `{y : P(y) ≥ p}` as in Problem 348: `depthSupport` is a definition, and the theorems compute its value
   (`depthSupport_fairTape`, `depthSupport_trials_of_pos_of_lt_one`, `depthSupport_trials_zero`); (c) the `trials 0 hp` CONTROL is proved: the singleton
   support meets the same `K(n)` bound both ways while the two supports have `2 ^ n` and `1` members,
   the log-size coordinate of `P_x`.

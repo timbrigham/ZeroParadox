@@ -395,7 +395,7 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
 - § G, the marginal characterization (`walsh_orthonormal_iff_integral_comp_toZModPow_eq`). Corpus:
   `integral_comp_toZModPow` (`ZeroParadox/Valuation/PadicKozyrev.lean`, ℂ-valued), the `haarZp`
   side: the integral of a function of the residue is the uniform average over `ZMod (p ^ n)`. Lean,
-  both files read in full at the commit (2026-12-02), not elaborated:
+  both files read in full at the commit (2026-12-02), not elaborated (PARTLY VERIFIED):
   `x1xhlol/collatz-two-coordinate-obstruction@a7275d5`, `formal-sharp-haar/source/PadicHaarCylinder.lean`,
   `padicThreeHaar_projection_eq_uniform`: the push-forward of `padicThreeHaar` (defined in that file as
   `Measure.addHaarMeasure ⊤`) under `toZModPow k` is the uniform measure on `ZMod (3 ^ k)`, the Haar side at `p = 3`;
