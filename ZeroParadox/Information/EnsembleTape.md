@@ -106,7 +106,11 @@ success of `w↾t` keeps `Nat.size t + c`.
   above `K(n) + c` for every `c` at some `n`. Two yardsticks, not one: the support face, the plain set
   complexity of `fairTape`'s depth-`n` support (the cube, § VI), is within an additive constant of
   `K(n)`; the member face is maximal only as a rate, `K(w↾n)/n → 1`
-  (`brudno_fair_of_MLRandom`), and `n ≤ K(w↾n) + c` is not stated here.
+  (`brudno_fair_of_MLRandom`), and `n ≤ K(w↾n) + c` is not stated here. In this file the member face
+  is tied to the law only through the hypothesis that `w` is Martin-Löf random for `fairTape`
+  (§ III to § V), from which that rate is derived; in prefix complexity the constant-level bound,
+  `n ≤ KPPlain U (w↾n) + c` for some `c`, is equivalent to that hypothesis
+  (`MLRandom_fair_iff_le_KPPlain`, `ZeroParadox/Information/BrudnoBridge.lean`).
 
 ## Prior art (2026-12-01)
 
