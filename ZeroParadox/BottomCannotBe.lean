@@ -1002,8 +1002,8 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 #check @ZeroParadox.trials_depthSupport_plainSetComplexity -- Statement: for an optimal `U` and `0 < p < 1`, the depth-`n` support of `trials p hp`, which is the full cube (`depthSupport_trials_of_pos_of_lt_one`), has plain set complexity within one constant of `K(n)` both ways (`ZeroParadox/Information/EnsembleTape.lean` § VI)
 #check @ZeroParadox.bot_support_three -- Statement: the support of `trials p hp` is `{⊥}` of `ℕ → Bool` at `p = 0`, all of `ℕ → Bool` for `0 < p < 1`, and `{⊤}` of `ℕ → Bool` at `p = 1` (`ZeroParadox/Information/PoleWithinEnsemble.lean`)
 #check @ZeroParadox.bot_MLRandom_trials_zero -- Statement: ⊥ of `ℕ → Bool` is Martin-Löf random for `trials 0 hp`, the point mass at it (`ZeroParadox/Information/EnsembleTape.lean` § VI)
-#check @ZeroParadox.MLRandom_of_atom -- Statement: for every measure `μ` on `ℕ → Bool`, no hypothesis on `μ`, a point of positive `μ`-mass is Martin-Löf random for `μ`; `bot_MLRandom_trials_zero` is its case at ⊥ of `ℕ → Bool` under `trials 0 hp`; the converse fails (CONTROL `example`s, `ZeroParadox/Information/EnsembleTape.lean` § VI)
-#check @ZeroParadox.top_MLRandom_trials_one -- Statement: ⊤ of `ℕ → Bool` is Martin-Löf random for `trials 1 hp`, the point mass at it; the case of `MLRandom_of_atom` at the other pole (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.MLRandom_of_atom -- Statement: for every measure `μ` on `ℕ → Bool`, no hypothesis on `μ`, a point of positive `μ`-mass is Martin-Löf random for `μ` in the corpus's blind-test sense (the proof uses only each level's bound `μ (U m) ≤ 2⁻ᵐ`; the test enumeration does not consult `μ`, so for a non-computable `μ` this is not the notion of Shen, Uspensky and Vereshchagin); every tape is random for its own point mass (CONTROL `example`); `bot_MLRandom_trials_zero` is its case at ⊥ of `ℕ → Bool` under `trials 0 hp`; the converse fails (CONTROL `example`s, `ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.top_MLRandom_trials_one -- Statement: ⊤ of `ℕ → Bool` is Martin-Löf random for `trials 1 hp`, the point mass at it; the case of `MLRandom_of_atom` at the all-true tape, ⊤ of `ℕ → Bool` (`ZeroParadox/Information/EnsembleTape.lean` § VI)
 
 /-! ### The dial: the chance of changing state as the parameter `p` of `trials p hp` -/
 
@@ -1108,12 +1108,18 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- whole run through the agreement bit is the `slotKernel κ hκ` run (an `example`, through
 -- `lumps_iff_runLaw_map`) (`ZeroParadox/Information/VoterDial.lean`).
 #check @ZeroParadox.voter_map_agreeBit
--- Statement: from `(false, true)` the probability of ever agreeing is 0 if `κ = 0` and 1 otherwise; the
--- synchronous update fails this at `κ = 1`, where the pair swaps (CONTROL `example`s there).
+-- Statement: from `(false, true)`, and from `(true, false)` (`voter_reaches_agreement'`), the probability
+-- of ever agreeing is 0 if `κ = 0` and 1 otherwise; at `κ = 1` the synchronous update swaps the pair in
+-- one step from either disagreeing start (CONTROL `example`s there).
 #check @ZeroParadox.voter_reaches_agreement
--- Statement: from `(false, true)` the run stays through `k` transitions with the `trials κ hκ` mass of
--- the length-`k` cylinder of ⊥ of `ℕ → Bool`, `(1 - κ) ^ k` (`voter_stay_pow`).
+-- Statement: the same from `(true, false)`.
+#check @ZeroParadox.voter_reaches_agreement'
+-- Statement: from `(false, true)`, and from `(true, false)` (`voter_stay_eq_trials'`, `voter_stay_pow'`),
+-- the run stays through `k` transitions with the `trials κ hκ` mass of the length-`k` cylinder of ⊥ of
+-- `ℕ → Bool`, `(1 - κ) ^ k` (`voter_stay_pow`).
 #check @ZeroParadox.voter_stay_eq_trials
+-- Statement: the same from `(true, false)`.
+#check @ZeroParadox.voter_stay_eq_trials'
 -- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible
 -- w.r.t. the initial probability law, every measurable observer with measurable singletons on its target
 -- puts equal mass on `{(a, b, c)}` and `{(c, b, a)}` at times 0, 1, 2 (the full law at every window of

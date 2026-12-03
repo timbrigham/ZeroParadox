@@ -393,6 +393,7 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Information/TapeRace.lean` - The join of two tapes is the race of their runs
   - ride-along docs: `ZeroParadox/Information/TapeRace.md` - The join of two tapes is the race of their runs: prior art, directions and fences
 - `ZeroParadox/Information/VoterDial.lean` - The lazy two-site voter model against the dial
+  - ride-along docs: `ZeroParadox/Information/VoterDial.md` - The lazy two-site voter model against the dial: prior art and Reading
 - `ZeroParadox/Information/WalshCoin.lean` - Walsh products of the coin's digits
   - ride-along docs: `ZeroParadox/Information/WalshCoin.md` - Walsh products of the coin's digits: prior art, directions and fences
 

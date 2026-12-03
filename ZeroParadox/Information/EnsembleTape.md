@@ -44,10 +44,17 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   `K(w↾n) ≤ K(n) + c`, for every `c` at some `n` (`ensemble_vs_tape`, second conjunct), while ⊥ of `ℕ → Bool`, the
   one point of the support of `trials 0 hp` (`bot_support_three`, first conjunct), keeps it (third
   conjunct) and is not Martin-Löf random for the fair coin (fourth conjunct, `bot_not_MLRandom`); for
-  `trials 0 hp` it is Martin-Löf random (`bot_MLRandom_trials_zero`), the case at an atom of
-  `MLRandom_of_atom`: a point of positive mass is Martin-Löf random for any measure on `ℕ → Bool`
-  (Shen, Uspensky and Vereshchagin, § 5.9.1, p. 176, for a computable measure); the converse fails
-  (CONTROL `example`s after it).
+  `trials 0 hp` it is Martin-Löf random (`bot_MLRandom_trials_zero`), the case of `MLRandom_of_atom`
+  at an atom: for any measure on `ℕ → Bool`, a point of positive mass is Martin-Löf random in the
+  corpus's blind-test sense (`MLRandom`, `ZeroParadox/Information/TwoRequirements.lean` § II). The proof
+  uses only each level's bound `μ (U m) ≤ 2⁻ᵐ`; the test enumeration does not consult `μ`, so for a
+  non-computable `μ` this is the corpus's notion, not that of Shen, Uspensky and Vereshchagin, who state
+  the atom case for a computable measure (§ 5.9.1, p. 176; their further claim, that such a point is
+  a computable sequence, is not formalized here). Reimann and Slaman, "Measures and their
+  random reals", arXiv:0802.2705, p. 1 and § 3.1, p. 6, note it for arbitrary probability measures
+  ("every real x is trivially µ-random if it is a µ-atom"), with tests enumerable in a representation
+  of `µ`. Every tape is random for its own point mass (CONTROL `example`); the converse fails (CONTROL
+  `example`s after it).
   Membership alone does not separate them: `n` falses, the prefix of ⊥ of `ℕ → Bool`, lies in the
   depth-`n` support of `fairTape` (an `example` at the end of § VI). The other controls there: the
   zero measure has empty depth-`n` support, and `trials 1 hp`, the point mass at ⊤ of `ℕ → Bool`, has
@@ -112,11 +119,12 @@ success of `w↾t` keeps `Nat.size t + c`.
   only as a rate, `K(w↾n)/n → 1` (`brudno_fair_of_MLRandom`); the constant-level form
   `n ≤ K(w↾n) + c` fails in plain complexity for every infinite binary sequence, since one constant
   `d` gives `K(w↾n) ≤ n − log n + d` at infinitely many `n` (Shen, Uspensky and Vereshchagin,
-  Problem 54, p. 44, who credit Martin-Löf with the published form for conditional complexity and
-  cite earlier unpublished work for the unconditional form; in the pinned library as
-  `plainK_prefix_le_length_sub_logb_infinitely_often`,
-  `KolmogorovMathlib/MonotoneComplexity/PlainPrefixDips.lean`: for `isOptimalConditional V`, one real
-  `c` has, for every `w`, infinitely many `n` with `(plainK V (w↾n)).toNat ≤ n − logb 2 n + c`). Every theorem of § III to
+  Problem 54, p. 44: the result was published by Martin-Löf for conditional complexity, and a
+  reference to earlier unpublished work was given for the unconditional form). In the pinned library
+  it is `plainK_prefix_le_length_sub_logb_infinitely_often`
+  (`KolmogorovMathlib/MonotoneComplexity/PlainPrefixDips.lean`): for `isOptimalConditional V`, one
+  real `c` has, for every `w`, infinitely many `n` with `(plainK V (w↾n)).toNat ≤ n − logb 2 n + c`.
+  Every theorem of § III to
   § V stated for a Martin-Löf random fair tape `w` takes that randomness as a hypothesis, and that
   rate is derived from it. In prefix
   complexity, for an optimal prefix-free machine `V` (`IsOptimalPrefixConditional V`, a different
