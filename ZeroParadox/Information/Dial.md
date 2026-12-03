@@ -459,7 +459,9 @@ this file holds what was already in the corpus, the prior art, and the fences.
   `dial_fire_within`, `fireWithin_continuous`, `fireWithin_mono`, `dial_not_uniform_witness`, `dial_not_uniform`
   (`cylMass_eq`, `cylMass_continuous`, PoleWithinEnsemble); `dial_jump_into_L` (`never_fires_ae_zero`,
   `ae_firesOnce`, PoleWithinEnsemble, and `tape_never_fires_iff`); all of § V (`fadingTrials`, StartBit);
-  `law_two_faces` (`tape_totality_two_faces`, in `BottomTotality.lean`, which uses `ZeroParadox/Information/MaxEntropy.lean`). § VII:
+  `law_two_faces` (`tape_totality_two_faces`, in `BottomTotality.lean`, which uses `ZeroParadox/Information/MaxEntropy.lean`). § IV:
+  the `End` against `Bool` `example` after `zero_mass_two_causes` uses `end_botHasFirstStep` (CellsJoint) and
+  `instZPSemilatticeEnd` (PoleCompletion). § VII:
   `trials_cyl`, `wait_bot`, `never_fires_ae_zero` (PoleWithinEnsemble), `waitENat` and
   `natCast_le_waitENat_iff` (DepthIsWait). § VIII: the `example` after `unpack_apply` uses `tapeIso`
   (DepthIsWait) and `natDirsOrderIso` (Interleave); `natDirs_bot_iff` (TowerTape) is a pointer only. § IX:
