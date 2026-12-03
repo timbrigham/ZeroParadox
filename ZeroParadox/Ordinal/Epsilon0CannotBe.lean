@@ -248,6 +248,8 @@ example (m n : ℕ) (hm : 1 ≤ m) (hmn : m < n) :
 -- Statement: in the lines below ε₀ occurs only as a LANDING (the least fixed point a seed reaches)
 -- and as an ORDER TYPE (a width). None of them places ε₀ at the floor of any carrier; § I stands.
 #check @ZeroParadox.first_cell_eq_Iic          -- Statement: the seeds `α` with `nfp (ω^·) α = ε₀` are exactly `Set.Iic ε₀`
+#check @ZeroParadox.nfp_natOpow_eq_omega0      -- Statement: for a natural number `b > 1`, every seed `a ≤ ω` has `nfp (b ^ ·) a = ω`: at the seed 0, ⊥ of `Ordinal`, the step `2 ^ ·` reaches ω where `ω ^ ·` reaches ε₀, and every seed at or below ω lands on ω under `2 ^ ·`, as every seed at or below ε₀ lands on ε₀ under `ω ^ ·` (the step-axis table, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.nfp_le_nfp_of_le           -- Statement: for monotone `f` with `f x ≤ g x` at every `x`, `nfp f a ≤ nfp g a`; one way: `2 ^ ·` and `3 ^ ·` differ and both reach ω from 0, so the map from steps to destinations is not injective (CONTROL `example` there). No classification of the steps reaching ε₀ is stated
 #check @ZeroParadox.successor_cell_width       -- Statement: the seeds strictly between `ε_o` and `ε_(o+1)` have order type `ε_(o+1)`, lifted one universe. That the seeds strictly below ε₀ have order type ε₀ is Mathlib's `Ordinal.type_lt_Iio`, true of every ordinal
 -- Statement: control, the cell strictly between ε₀ and ε₁ has width ε₁, not ε₀.
 open Ordinal in

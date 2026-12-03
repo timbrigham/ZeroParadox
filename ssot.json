@@ -481312,6 +481312,62 @@
           "run_id": "rc-3bace1bd-arcm2-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-02T23:54:40+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "2089672d193b58a4c2ef444271ae463880f7b840",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "d63bd6130eff531b7e3b598aeff4efc69bfd93b6",
+              "path": "ZeroParadox/Information/TwoRequirements.lean"
+            },
+            {
+              "git_blob_id": "ab1063ce11d1e85886e10b61bad581a1213a6f3c",
+              "path": "ZeroParadox/Computability/GapDecoder.lean"
+            },
+            {
+              "git_blob_id": "e752c3ace04295d9c8386c31cbbfa089b69368bf",
+              "path": "ZeroParadox/Computability/ComputationCannotBe.lean"
+            },
+            {
+              "git_blob_id": "ca00fd662a84749df4d8917aeddfcf12f3c51626",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "7a2d6b38fe34e74c170ce25ee45e977054eb04b6",
+              "path": "ZeroParadox/Information/EnsembleTape.lean"
+            },
+            {
+              "git_blob_id": "e8655e281075743030956f2b9971bb48f429c8bb",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            },
+            {
+              "git_blob_id": "2d7161b0f8a32ac9ce172d960b35d62a309de4e2",
+              "path": "ZeroParadox/Valuation/LocalFloor.lean"
+            },
+            {
+              "git_blob_id": "dd05c3f18e35f64b858f5e2428a7c56198c09135",
+              "path": "ZeroParadox/Valuation/Interleave.lean"
+            },
+            {
+              "git_blob_id": "8753ee968759a4b74876621b9cbf01328818517e",
+              "path": "ZeroParadox/Information/Dial.lean"
+            }
+          ],
+          "finished_utc": "2026-12-03T02:41:49+00:00",
+          "line_sha256": "2de295c897bbaefe4b7ef6d2a8464f6d7d1b2e25e9104dd444914077fa83842a",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "ba50c3239ef39f460c8b442d013f5a371507a74c",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/ba50c3239ef39f460c8b442d013f5a371507a74c.md"
+          },
+          "run_id": "rc-89e4812e-arcn1-2026-12-02",
+          "skipped": [],
+          "started_utc": "2026-12-03T02:35:16+00:00"
         }
       ],
       "schema_version": "1"
@@ -481992,8 +482048,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5835,
-        "files": 279
+        "declarations": 5859,
+        "files": 280
       },
       "entries": [
         {
@@ -485632,6 +485688,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "04a89018-eac5-4fb4-9587-3cdd7da245ee",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_pow",
+            "short": "voter_stay_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_pow",
+            "short": "voter_stay_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -493695,6 +493788,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0d063326-8678-4dcb-9ed9-be4c0981f6f9",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_of_atom",
+            "short": "MLRandom_of_atom"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.MLRandom_of_atom",
+            "short": "MLRandom_of_atom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0d12deab-03e4-416f-8127-704971f04c31",
           "new": {
             "file": "ZeroParadox/Information/MaxEntropy.lean",
@@ -495783,6 +495913,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0f7083a3-5e6d-4425-800c-acf3745cfc96",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voterKernel_apply",
+            "short": "voterKernel_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voterKernel_apply",
+            "short": "voterKernel_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -498058,6 +498225,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "12182e51-5a31-496d-933d-e2e6530513a0",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_le_nfp_of_le",
+            "short": "nfp_le_nfp_of_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_le_nfp_of_le",
+            "short": "nfp_le_nfp_of_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -517991,6 +518195,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2ad84a13-9dd3-4622-8069-651a30de4a85",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.syncVoterMeasure",
+            "short": "syncVoterMeasure"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.syncVoterMeasure",
+            "short": "syncVoterMeasure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2aff96ab-65ca-4853-bc8f-3290d15790fa",
           "new": {
             "file": "ZeroParadox/Algebra/WheelFrac.lean",
@@ -519202,6 +519443,43 @@
             ]
           },
           "reason": "ignorance-seam-viii: the bend NInf.det on 2-adic digit tapes is the 2-adic valuation (IgnoranceSeam.lean § VIII)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2c8895c0-c1c5-4c61-aa08-9bb9b8c7c222",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_natOpow_eq_omega0",
+            "short": "nfp_natOpow_eq_omega0"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_natOpow_eq_omega0",
+            "short": "nfp_natOpow_eq_omega0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -523626,6 +523904,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "31764602-55b1-42a9-96d8-d8765ce2856c",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_weight",
+            "short": "voter_stay_weight"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_weight",
+            "short": "voter_stay_weight",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "31967f69-a780-4214-8b91-512845ff74bd",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -527203,6 +527518,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "362377ab-013a-4e26-a57e-cada8bb8cb62",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voterMotion",
+            "short": "voterMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voterMotion",
+            "short": "voterMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -552171,6 +552523,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "543695b5-e357-430f-9664-2f99bbed0749",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.xorBit",
+            "short": "xorBit"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.xorBit",
+            "short": "xorBit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5455af27-066a-4099-b9dd-ed70a62f137f",
           "new": {
             "file": "ZeroParadox/Computability/GroundZero.lean",
@@ -568148,6 +568537,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6742b254-458b-4ada-a01d-9212aed85c17",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.agreeBit",
+            "short": "agreeBit"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.agreeBit",
+            "short": "agreeBit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6751dc18-d968-49c0-a2fc-d24a0fd619d6",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -568319,6 +568745,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "678c6150-3025-4940-bc7e-92716d9f9c93",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_map_agreeBit",
+            "short": "voter_map_agreeBit"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_map_agreeBit",
+            "short": "voter_map_agreeBit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -601421,6 +601884,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "90bdfddc-9746-4102-bab0-5eccea7b1875",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_reaches_agreement",
+            "short": "voter_reaches_agreement"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_reaches_agreement",
+            "short": "voter_reaches_agreement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "90cb5da0-5066-4af4-bdca-9a4e35eabd79",
           "new": {
             "file": "ZeroParadox/Ordinal/OrdinalChoiceEssential.lean",
@@ -603145,6 +603645,43 @@
             ]
           },
           "reason": "ZP-I rewiring: TracksDepth separates the two loads IsDepthChain actually carries (strictness transport, base non-negativity), both weaker than the equality. Additive — every existing declaration untouched, old form carried in by isDepthChain_tracksDepth.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "928fbdd2-911a-43ec-a5fc-0fa4dad01b1a",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_leave_weight",
+            "short": "voter_leave_weight"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_leave_weight",
+            "short": "voter_leave_weight",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -625665,6 +626202,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "ad17f3a4-69fa-46d9-99cc-abdaf240e9df",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_subordinate",
+            "short": "voter_subordinate"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_subordinate",
+            "short": "voter_subordinate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "ad1a3d99-5130-42be-bdd6-beae6dcc42ed",
           "new": {
@@ -634805,6 +635379,43 @@
             "role": []
           },
           "reason": "die-joints-1106: ruling 147 (Tim, 2026-11-06), cut points / joints / dual joints of an order and their instances (ZeroParadox/Order/DieJoints.lean), indexed in DieCannotBe § I, § XXVII, § XXIX",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b743b8db-a823-42a3-8c8c-06397d4c41ca",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_leaves",
+            "short": "voter_leaves"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_leaves",
+            "short": "voter_leaves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -647282,6 +647893,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c6478eec-56eb-4f3e-8032-b1a4695bab89",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isMartinLofRandom_of_atom",
+            "short": "isMartinLofRandom_of_atom"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isMartinLofRandom_of_atom",
+            "short": "isMartinLofRandom_of_atom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c64d782b-086d-4f37-a762-5e67d3a1c1c4",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -654624,6 +655272,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ce9ed315-df90-4a2c-b487-e142417e6f08",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_diag_never_leaves",
+            "short": "voter_diag_never_leaves"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_diag_never_leaves",
+            "short": "voter_diag_never_leaves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -668735,6 +669420,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "de2cd6d5-79b3-4420-a568-8aed6ef58a71",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.top_MLRandom_trials_one",
+            "short": "top_MLRandom_trials_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.top_MLRandom_trials_one",
+            "short": "top_MLRandom_trials_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "de2f88dc-e277-4d40-9f7d-73d108b03adb",
           "new": {
@@ -675307,6 +676029,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e55f59e3-5473-4c18-912a-633ae9a59107",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_map_xorBit",
+            "short": "voter_map_xorBit"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_map_xorBit",
+            "short": "voter_map_xorBit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e55f6b26-fe25-415c-9120-0cf760c5482e",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -677001,6 +677760,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e754e384-871b-488f-9fd6-ef7a627fd6f4",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voterMeasure",
+            "short": "voterMeasure"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voterMeasure",
+            "short": "voterMeasure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e75d17dd-9b2f-4c46-b736-1cb1ca457cb3",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -678150,6 +678946,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8955f8b-4a89-40c5-a736-603b2046e99f",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_diag_leave",
+            "short": "voter_diag_leave"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_diag_leave",
+            "short": "voter_diag_leave",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -685135,6 +685968,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f0bd7f89-dd16-4641-9b17-2d6d92e72193",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voterKernel",
+            "short": "voterKernel"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voterKernel",
+            "short": "voterKernel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f0ea4c49-608f-477e-8ada-bd99aeb75c4c",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfBridge.lean",
@@ -689543,6 +690413,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f6178623-1afe-4fba-beee-f8a04b805805",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isMarkovKernel_voterKernel",
+            "short": "isMarkovKernel_voterKernel"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isMarkovKernel_voterKernel",
+            "short": "isMarkovKernel_voterKernel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -695810,6 +696717,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd3097af-db39-42bf-92af-6c4df4b7b523",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_eq_trials",
+            "short": "voter_stay_eq_trials"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_eq_trials",
+            "short": "voter_stay_eq_trials",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
           "verify": {
             "axioms": null,
             "sorry_free": null

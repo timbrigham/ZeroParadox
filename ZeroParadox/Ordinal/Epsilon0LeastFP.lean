@@ -392,6 +392,78 @@ theorem epsilon0_ne_bot : ε₀ ≠ (⊥ : Ordinal) := by
     Feferman–Schütte ordinal closing the two-argument Veblen hierarchy; the framework lives below Γ₀. -/
 theorem epsilon0_eq_veblen_one_zero : ε₀ = Ordinal.veblen 1 0 := rfl
 
+/-! ### The step axis: the seed fixed at 0, ⊥ of `Ordinal`, the iterated map varies
+`Statement:` the table below fixes the seed at 0 and varies the step `f` of `nfp f 0`. Contrast the seed
+axis, `first_cell_eq_Iic`: there the step `ω^·` is fixed and every seed at or below ε₀ lands on ε₀. No
+classification of the steps that reach ε₀ from 0 is stated. -/
+
+/-- `Statement:` for monotone `f` with `f x ≤ g x` at every `x`, `nfp f a ≤ nfp g a` at every seed `a`;
+one way. -/
+theorem nfp_le_nfp_of_le (f g : Ordinal.{u} → Ordinal.{u}) (hf : Monotone f)
+    (hfg : ∀ x, f x ≤ g x) (a : Ordinal.{u}) : Ordinal.nfp f a ≤ Ordinal.nfp g a :=
+  Ordinal.nfp_le fun n => (hf.iterate_le_of_le (fun x => hfg x) n a).trans (Ordinal.iterate_le_nfp g a n)
+
+/-- `Statement:` for a natural number `b > 1`, every seed `a ≤ ω` has `nfp (b ^ ·) a = ω`. -/
+theorem nfp_natOpow_eq_omega0 (b : ℕ) (hb : 1 < b) (a : Ordinal.{u}) (ha : a ≤ ω) :
+    Ordinal.nfp (fun x => (b : Ordinal.{u}) ^ x) a = ω := by
+  have hb' : (1 : Ordinal.{u}) < b := by exact_mod_cast hb
+  have hn := Ordinal.isNormal_opow hb'
+  refine le_antisymm (Ordinal.nfp_le_fp hn.strictMono.monotone ha
+    (Ordinal.opow_omega0 hb' (Ordinal.natCast_lt_omega0 b)).le) ?_
+  by_contra hlt
+  push Not at hlt
+  obtain ⟨n, hn'⟩ := Ordinal.lt_omega0.1 hlt
+  have hfp := Ordinal.nfp_fp hn a
+  rw [hn'] at hfp
+  rw [Ordinal.opow_natCast] at hfp
+  norm_cast at hfp
+  exact absurd hfp (Nat.lt_pow_self hb).ne'
+
+-- Statement: the step `2 ^ ·` from 0 reaches ω.
+example : Ordinal.nfp (fun x => (2 : Ordinal.{u}) ^ x) 0 = ω := by
+  exact_mod_cast nfp_natOpow_eq_omega0 2 (by norm_num) 0 (by simp)
+-- Statement: the step `ω ^ ·` from 0 reaches ε₀ (`nfp_seed_independent_below_epsilon0`).
+example : Ordinal.nfp (fun x => ω ^ x) (0 : Ordinal.{u}) = ε₀ :=
+  nfp_seed_independent_below_epsilon0 0 (by simp)
+-- Statement: Mathlib, the step `ω + ·` from 0 reaches `ω * ω` (`Ordinal.nfp_add_zero`).
+example : Ordinal.nfp (fun x => ω + x) (0 : Ordinal.{u}) = ω * ω := Ordinal.nfp_add_zero ω
+-- Statement: Mathlib, the step `ω * ·` fixes the seed 0 (`Ordinal.nfp_mul_zero`) and from the seed 1
+-- reaches `ω ^ ω` (`Ordinal.nfp_mul_one`).
+example : Ordinal.nfp (fun x => ω * x) (0 : Ordinal.{u}) = 0 ∧
+    Ordinal.nfp (fun x => ω * x) (1 : Ordinal.{u}) = ω ^ ω :=
+  ⟨Ordinal.nfp_mul_zero ω, Ordinal.nfp_mul_one Ordinal.omega0_pos⟩
+-- Statement: Mathlib, the identity step fixes every seed (`Ordinal.nfp_id`).
+example : Ordinal.nfp id (0 : Ordinal.{u}) = 0 := by rw [Ordinal.nfp_id]; rfl
+-- Statement: `2 ^ x ≤ ω ^ x` at every `x`, and the destinations from 0 are ω < ε₀.
+example : (∀ x : Ordinal.{0}, (2 : Ordinal.{0}) ^ x ≤ ω ^ x) ∧
+    Ordinal.nfp (fun x => (2 : Ordinal.{0}) ^ x) 0 < Ordinal.nfp (fun x => ω ^ x) 0 := by
+  refine ⟨fun x => Ordinal.opow_le_opow_left x (Ordinal.natCast_lt_omega0 2).le, ?_⟩
+  rw [show Ordinal.nfp (fun x => (2 : Ordinal.{0}) ^ x) 0 = ω by
+      exact_mod_cast nfp_natOpow_eq_omega0 2 (by norm_num) 0 (by simp),
+    nfp_seed_independent_below_epsilon0 0 (by simp)]
+  exact Ordinal.omega0_lt_epsilon 0
+-- Statement: CONTROL, the map from steps to destinations is not injective: `2 ^ ·` and `3 ^ ·` differ
+-- at 1, satisfy `2 ^ x ≤ 3 ^ x` at every `x`, and both reach ω from 0.
+example : (fun x => (2 : Ordinal.{0}) ^ x) ≠ (fun x => (3 : Ordinal.{0}) ^ x) ∧
+    (∀ x : Ordinal.{0}, (2 : Ordinal.{0}) ^ x ≤ 3 ^ x) ∧
+    Ordinal.nfp (fun x => (2 : Ordinal.{0}) ^ x) 0 = Ordinal.nfp (fun x => (3 : Ordinal.{0}) ^ x) 0 := by
+  refine ⟨fun h => ?_, fun x => Ordinal.opow_le_opow_left x (by norm_num), ?_⟩
+  · have := congrFun h 1
+    simp at this
+  · rw [show Ordinal.nfp (fun x => (2 : Ordinal.{0}) ^ x) 0 = ω by
+        exact_mod_cast nfp_natOpow_eq_omega0 2 (by norm_num) 0 (by simp),
+      show Ordinal.nfp (fun x => (3 : Ordinal.{0}) ^ x) 0 = ω by
+        exact_mod_cast nfp_natOpow_eq_omega0 3 (by norm_num) 0 (by simp)]
+-- Statement: CONTROL, the successor step is not normal: from 0 it reaches ω, which it does not fix.
+example : Ordinal.nfp (fun x : Ordinal.{u} => x + 1) 0 = ω ∧ ω + 1 ≠ (ω : Ordinal.{u}) := by
+  have hit : ∀ n : ℕ, (fun x : Ordinal.{u} => x + 1)^[n] 0 = n := fun n => by
+    induction n with
+    | zero => rfl
+    | succ k ih => rw [Function.iterate_succ_apply', ih]; push_cast; rfl
+  refine ⟨le_antisymm (Ordinal.nfp_le fun n => ?_) ?_, (lt_add_one ω).ne'⟩
+  · rw [hit]; exact (Ordinal.natCast_lt_omega0 n).le
+  · exact Ordinal.omega0_le.2 fun n => by rw [← hit]; exact Ordinal.iterate_le_nfp _ _ n
+
 /-! ### The tower as a motion — the ordinal face of the die's stage/closure shape
 
 UP is `nfp (ω^·)` and OVER is `a ↦ ω^a`, a `Motion` in the sense of `ZeroParadox/Die.lean`. The stages
@@ -517,6 +589,8 @@ open ZeroParadox
 #print axioms epsilon0_ne_zero
 #print axioms epsilon0_ne_bot
 #print axioms epsilon0_eq_veblen_one_zero
+#print axioms nfp_le_nfp_of_le
+#print axioms nfp_natOpow_eq_omega0
 #print axioms ordinalTowerMotion
 #print axioms ordinalTowerMotion_isLanding_iff
 #print axioms ordinalTowerMotion_upStepInvariant

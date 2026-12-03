@@ -378,12 +378,28 @@ theorem coversOf_least_infinite {α β : Type*} [PartialOrder α] [PartialOrder 
   rw [← orderIso_map_least φ b hb b' hb', ← coversOf_image]
   exact (Set.infinite_image_iff φ.injective.injOn).symm
 
-/-- `Statement:` ⊥ of `End` (Mathlib's `Pi` order) has infinitely many covers, the `unitEnd k`. -/
+/-- `Statement:` ⊥ of `End` (Mathlib's `Pi` order) has infinitely many covers, the `unitEnd k`. The
+same set under `endZcov` is `end_covers_infinite` (`ZeroParadox/Valuation/CellsJoint.lean` § III); the
+`example` below equates the two. -/
 theorem end_coversOf_infinite : (coversOf botEnd).Infinite := by
   have : coversOf botEnd = Set.range unitEnd := by
     ext x; simp only [coversOf, Set.mem_ofPred_eq, Set.mem_range]
     rw [covBy_botEnd_iff]; exact ⟨fun ⟨k, h⟩ => ⟨k, h.symm⟩, fun ⟨k, h⟩ => ⟨k, h.symm⟩⟩
   rw [this]; exact Set.infinite_range_of_injective unitEnd_injective
+
+-- Statement: the covers of ⊥ of `End` under `endZcov` (`covers_bot_iff`) and under Mathlib's `Pi`
+-- order (`covBy_botEnd_iff`) are one set.
+example : {x : End | endZcov botEnd x} = coversOf botEnd := by
+  ext x; simp only [Set.mem_ofPred_eq, coversOf]
+  rw [covers_bot_iff, covBy_botEnd_iff]
+
+-- Statement: Mathlib, at the least element of an `OrderBot` the covers are exactly the atoms
+-- (`bot_covBy_iff`), and an order isomorphism preserves atoms (`OrderIso.isAtom_iff`).
+example {α : Type*} [PartialOrder α] [OrderBot α] : coversOf (⊥ : α) = {a | IsAtom a} :=
+  Set.ext fun _ => bot_covBy_iff
+example {α β : Type*} [PartialOrder α] [OrderBot α] [PartialOrder β] [OrderBot β] (φ : α ≃o β)
+    (a : α) : φ a ∈ coversOf (⊥ : β) ↔ a ∈ coversOf (⊥ : α) := by
+  simp only [coversOf, Set.mem_ofPred_eq, bot_covBy_iff]; exact φ.isAtom_iff a
 
 -- Statement: the least element of `ℕ → End` has infinitely many covers, by transport along
 -- `natDirsOrderIso`, not recomputed.

@@ -196,7 +196,8 @@ theorem covers_bot_iff (x : End) : endZcov botEnd x ↔ ∃ k, x = unitEnd k := 
 /-- `Statement:` ⊥ of `End` has a first step. -/
 theorem end_botHasFirstStep : BotHasFirstStep End := ⟨unitEnd 0, unitEnd_covers 0⟩
 
-/-- `Statement:` ⊥ of `End` has infinitely many covers. -/
+/-- `Statement:` ⊥ of `End` has infinitely many covers. The same set under Mathlib's `Pi` order is
+`end_coversOf_infinite` (`ZeroParadox/Valuation/Interleave.lean` § III). -/
 theorem end_covers_infinite : {x : End | endZcov botEnd x}.Infinite :=
   Set.infinite_of_injective_forall_mem unitEnd_injective unitEnd_covers
 
