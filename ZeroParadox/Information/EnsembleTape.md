@@ -43,18 +43,33 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   the two laws. The fair coin's Martin-Löf random members do: every Martin-Löf random fair tape breaks
   `K(w↾n) ≤ K(n) + c`, for every `c` at some `n` (`ensemble_vs_tape`, second conjunct), while ⊥ of `ℕ → Bool`, the
   one point of the support of `trials 0 hp` (`bot_support_three`, first conjunct), keeps it (third
-  conjunct) and is not Martin-Löf random for the fair coin (fourth conjunct, `bot_not_MLRandom`); for
-  `trials 0 hp` it is Martin-Löf random (`bot_MLRandom_trials_zero`), the case of `MLRandom_of_atom`
-  at an atom: for any measure on `ℕ → Bool`, a point of positive mass is Martin-Löf random in the
-  corpus's blind-test sense (`MLRandom`, `ZeroParadox/Information/TwoRequirements.lean` § II). The proof
-  uses only each level's bound `μ (U m) ≤ 2⁻ᵐ`; the test enumeration does not consult `μ`, so for a
-  non-computable `μ` this is the corpus's notion, not that of Shen, Uspensky and Vereshchagin, who state
-  the atom case for a computable measure (§ 5.9.1, p. 176; their further claim, that such a point is
-  a computable sequence, is not formalized here). Reimann and Slaman, "Measures and their
-  random reals", arXiv:0802.2705, p. 1 and § 3.1, p. 6, note it for arbitrary probability measures
-  ("every real x is trivially µ-random if it is a µ-atom"), with tests enumerable in a representation
-  of `µ`. Every tape is random for its own point mass (CONTROL `example`); the converse fails (CONTROL
-  `example`s after it).
+  conjunct) and is not Martin-Löf random for the fair coin (fourth conjunct, `bot_not_MLRandom`). For
+  `trials 0 hp`, where ⊥ of `ℕ → Bool` carries mass 1, it is Martin-Löf random
+  (`bot_MLRandom_trials_zero`), through `MLRandom_of_atom`: for any measure on `ℕ → Bool`, a point of
+  positive mass is Martin-Löf random in the corpus's blind-test sense (`MLRandom`,
+  `ZeroParadox/Information/TwoRequirements.lean` § II). Its general form is `avoidsTests_of_atom`: for
+  any class of tests whose members satisfy the level bound `μ (U m) ≤ 2⁻ᵐ`, a point of positive mass
+  avoids every test in the class, and no other property of a test is used; `MLRandom_of_atom` is the
+  case `MLTest μ`, whose test enumeration does not consult `μ`. So for a non-computable `μ` this is the
+  corpus's notion, not that of Shen, Uspensky and Vereshchagin, who state the atom case for a
+  computable measure (§ 5.9.1, p. 176; their further claim, that such a point is a computable sequence,
+  is not formalized here; Reimann and Slaman credit it to Levin 1970, their Proposition 3.3, p. 7).
+  Reimann and Slaman, "Measures and their random reals", arXiv:0802.2705, p. 1 and § 3.1, p. 6, note
+  the atom case for arbitrary probability measures ("every real x is trivially μ-random if it is a
+  μ-atom"), with tests enumerable in a representation of `μ`; their Definition 3.1 bounds the
+  `μ`-mass of level `n` by `2⁻ⁿ`, which is the level bound of `avoidsTests_of_atom`, and their test
+  class itself is not formalized here. CONTROL for the level bound: the constant test at `{w}`, which
+  lacks it, catches `w` (the `example` after `avoidsTests_of_atom`). The converse of
+  `MLRandom_of_atom` fails: some tape is Martin-Löf random for `fairTape` and has `fairTape`-mass 0
+  (a CONTROL `example` in § VI). Every tape is random for its own point mass (an `example`, an
+  instance of `MLRandom_of_atom`: a reach witness, not a control).
+  The complement map `w ↦ fun n => !(w n)` pushes `trials p hp` forward to `trials (1 - p)`
+  (`map_complement_trials`): it sends the point mass at ⊥ of `ℕ → Bool` to the point mass at ⊤ of
+  `ℕ → Bool`, fixes `fairTape`, and for `p ≠ 1/2` does not preserve `trials p hp` (CONTROL
+  `example`). The same map is `xorOffset ⊤` (an `example` in `ZeroParadox/BottomCannotBe.lean`), so
+  its preservation of `trials p hp` iff `p = 1/2` is also `xorOffset_measurePreserving_iff`
+  (`ZeroParadox/Information/Dial.lean` § X). `Reading:` (ruling 49) a `not` on the readout, a ruler
+  flip; the statement is about the pushforward measure and says nothing about the object.
   Membership alone does not separate them: `n` falses, the prefix of ⊥ of `ℕ → Bool`, lies in the
   depth-`n` support of `fairTape` (an `example` at the end of § VI). The other controls there: the
   zero measure has empty depth-`n` support, and `trials 1 hp`, the point mass at ⊤ of `ℕ → Bool`, has
@@ -120,13 +135,13 @@ success of `w↾t` keeps `Nat.size t + c`.
   `n ≤ K(w↾n) + c` fails in plain complexity for every infinite binary sequence, since one constant
   `d` gives `K(w↾n) ≤ n − log n + d` at infinitely many `n` (Shen, Uspensky and Vereshchagin,
   Problem 54, p. 44: the result was published by Martin-Löf for conditional complexity, and a
-  reference to earlier unpublished work was given for the unconditional form). In the pinned library
-  it is `plainK_prefix_le_length_sub_logb_infinitely_often`
-  (`KolmogorovMathlib/MonotoneComplexity/PlainPrefixDips.lean`): for `isOptimalConditional V`, one
-  real `c` has, for every `w`, infinitely many `n` with `(plainK V (w↾n)).toNat ≤ n − logb 2 n + c`.
-  Every theorem of § III to
-  § V stated for a Martin-Löf random fair tape `w` takes that randomness as a hypothesis, and that
-  rate is derived from it. In prefix
+  reference to earlier unpublished work was given for the unconditional form; stated in the main text
+  as Theorem 99, § 5.6, p. 155). In the pinned library it is
+  `plainK_prefix_le_length_sub_logb_infinitely_often`
+  (`KolmogorovMathlib/MonotoneComplexity/PlainPrefixDips.lean`): for `isOptimalConditional U`, one
+  real `c` has, for every `w`, infinitely many `n` with `(plainK U (w↾n)).toNat ≤ n − logb 2 n + c`.
+  Every theorem of § III to § V stated for a Martin-Löf random fair tape `w` takes that randomness as
+  a hypothesis, and the rate `K(w↾n)/n → 1` (`brudno_fair_of_MLRandom`) is derived from it. In prefix
   complexity, for an optimal prefix-free machine `V` (`IsOptimalPrefixConditional V`, a different
   hypothesis from the `isOptimalConditional U` of every bound above), that hypothesis is equivalent
   to `∃ c, ∀ n, n ≤ KPPlain V (w↾n) + c`: the Levin–Schnorr criterion in prefix form (Shen,
@@ -146,7 +161,8 @@ success of `w↾t` keeps `Nat.size t + c`.
   `card_stringsOfLength` (`KolmogorovMathlib/Complexity/Incompressibility.lean`); `plainSetComplexity`
   (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/PlainProfile.lean`); `codedUniformOn`,
   `canonicalFinsetList`; `canonicalUniformCodeOfList_canonicalFinsetList`
-  (`TwoPart/CurveRealization.lean`); `dataPoints_codedUniformOn` (`TwoPart/DescriptionShift.lean`).
+  (`KolmogorovMathlib/AlgorithmicStatistics/TwoPart/CurveRealization.lean`); `dataPoints_codedUniformOn`
+  (`KolmogorovMathlib/AlgorithmicStatistics/TwoPart/DescriptionShift.lean`).
   The forward half of § I in other forms is in the library: `plainSetComplexity_fullCube_le_KPPlain_natCode`
   (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/BudgetedCornerLengthScale.lean`, plain set
   complexity against the prefix complexity of `natCode n`), `setComplexity_fullCube_le_KPPlain_natCode`
@@ -157,11 +173,14 @@ success of `w↾t` keeps `Nat.size t + c`.
   complexity: not located as of 2026-12-01, searched by grep over the library source for
   `natCode n`, `plainKNat _ n` or `Nat.bits n` followed by `≤` and a set complexity.
 - Library, computability of sequences by initial-segment complexity, source read, not used:
-  `computable_iff_condK_prefix_bounded` (`Complexity/InfiniteSequences/MonotoneComparison.lean`),
-  `computable_of_plainK_prefix_le_log` (`Complexity/InfiniteSequences/PrefixComplexity.lean`),
-  `computable_iff_KMOf_prefixes_bounded` (`MonotoneComplexity/MonotoneAPriori.lean`),
-  `computable_iff_KA_prefixes_bounded` (`MonotoneComplexity/APrioriComplexity.lean`), and
-  `cantorPrefix_const_false` (`MonotoneComplexity/PlainMonotoneSeparation.lean`), the `b = false` case of
+  `computable_iff_condK_prefix_bounded`
+  (`KolmogorovMathlib/Complexity/InfiniteSequences/MonotoneComparison.lean`),
+  `computable_of_plainK_prefix_le_log`
+  (`KolmogorovMathlib/Complexity/InfiniteSequences/PrefixComplexity.lean`),
+  `computable_iff_KMOf_prefixes_bounded` (`KolmogorovMathlib/MonotoneComplexity/MonotoneAPriori.lean`),
+  `computable_iff_KA_prefixes_bounded` (`KolmogorovMathlib/MonotoneComplexity/APrioriComplexity.lean`),
+  and `cantorPrefix_const_false`
+  (`KolmogorovMathlib/MonotoneComplexity/PlainMonotoneSeparation.lean`), the `b = false` case of
   `cantorPrefix_const`.
 - Literature, statement text through theoremsearch, PDFs not read. G. Davie, arXiv 2208.00423, Theorem
   3.2: a sequence is computable iff some `d` has `C(α↾n) ≤ C(n) + d` for all `n`; his Theorem 3.7,
@@ -236,11 +255,12 @@ success of `w↾t` keeps `Nat.size t + c`.
   `MeasureTheory.Measure.support_eq_univ`; a finite-depth support `Finset` not located as of 2026-12-02
   (grep of the pinned Mathlib and kolmogorov-complexity-lean for `cylinder` with `≠ 0`, positive-mass
   support definitions; `exact?` on `fairTape (prefixCyl s) ≠ 0`, no result). The library's
-  `codedUniformOn_support` (`AlgorithmicStatistics/CodedFiniteDistribution.lean`): the support of the
+  `codedUniformOn_support` (`KolmogorovMathlib/AlgorithmicStatistics/CodedFiniteDistribution.lean`): the support of the
   uniform model on a set is that set. The library's singleton-model bounds, source read at the pin,
   those modules not built here: `plainSetComplexity_singleton_le_plainK`
   (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/StrongProfile.lean`) and
-  `plainSetComplexity_singleton_le_plainK_add_const` (`StrongModels/BudgetedStochasticity.lean`), each:
+  `plainSetComplexity_singleton_le_plainK_add_const`
+  (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/BudgetedStochasticity.lean`), each:
   for optimal `V` some `c` has `plainSetComplexity V {x} ≤ plainK V x + c` for every `x`. The forward
   half of the `trials 0 hp` CONTROL also follows from that bound at `x` = `n` falses together with § II
   (`cantorPrefix_const`, `const_prefix_within_const`); the `example` proves it directly through
@@ -256,6 +276,37 @@ success of `w↾t` keeps `Nat.size t + c`.
   infinite product); LeanExplore, one phrasing. A third theoremsearch phrasing, the
   structure-function uniform model, returned no matching statement; that null is about the query
   only, and the Shen, Uspensky and Vereshchagin chapter above is the source.
+
+## Prior art for `avoidsTests_of_atom` and `map_complement_trials` (2026-12-03)
+
+- The atom case: Reimann and Slaman (on-disk PDF of arXiv:0802.2705v2, pp. 1, 6 and 7 read) and Shen,
+  Uspensky and Vereshchagin § 5.9.1 (cited above). Through theoremsearch, statement text only, PDFs not
+  read: C. P. Porter, "Trivial measures are not so trivial", arXiv 1503.06332, Theorem 4.1, which
+  compares the random sequences of a computable measure with its atoms. Standard name adopted: atom
+  (a point of positive mass).
+- The complement pushforward: `facebookresearch/atlas-lean` at
+  `da9b479e19b3604c25ac0b3c7ccda8a4cedc996f`,
+  `MathlibExt/Probability/Percolation/Universality/DualConfigLaw.lean`, read through the GitHub API, not
+  elaborated: `map_complement`, negating every coordinate pushes its Bernoulli product measure `ℙ_p` on
+  configurations indexed by edges of `ℤ²` to `ℙ_{1-p}`, through `Measure.infinitePi_map_pi`, with
+  `selfDual_density_iff` (`1 - p = p ↔ p = 1/2`). `map_complement_trials` is the same statement for
+  `trials p hp` on `ℕ → Bool`, built on `PMF.bernoulli`, and the name follows that file. Mathlib at the
+  pin: `ProbabilityTheory.map_bernoulliMeasure` (the pushforward of `bernoulliMeasure x y p` by `f` is
+  `bernoulliMeasure (f x) (f y) p`, one coordinate) and `Measure.infinitePi_map_pi`; no `PMF.bernoulli`
+  form not located as of 2026-12-03, searched by grep of the pinned Mathlib for theorem names joining
+  `bernoulli` with `not`, `neg`, `compl`, `swap`, `symm` or `one_sub`.
+- Searched, null or count evidence about the query only. Corpus grep of `ZeroParadox/` for
+  `of_atom`, `AvoidsTests`, `level bound`, `positive mass` with random or test, and for the complement
+  map (`fun w n => !`, `complement`, `map_not`, `xorOffset`): the corpus neighbours are
+  `xorOffset_measurePreserving_iff` (`ZeroParadox/Information/Dial.lean` § X) and `swap_not_separates`
+  (`ZeroParadox/DieCannotBe.lean`). `exact?` at the pin on the `avoidsTests_of_atom` and `map_complement_trials` statement
+  shapes and on the one-coordinate `PMF.bernoulli` form: no result. GitHub code search: Lean `MartinLof atom` (0), `MartinLofRandom atom
+  OR "positive mass" OR "measure_singleton" random test` (0), `infinitePi bernoulli map not` (167,
+  `incomplete_results: false`; the atlas-lean file above among them); Coq `"Martin-Lof" random atom
+  measure` (0); Isabelle `bernoulli product complement "1 - p"` (5, none a pushforward statement).
+  theoremsearch: three phrasings for the atom case (two informal, one formal: Mathlib measurable-atom
+  lemmas only) and three for the complement (two informal, one formal: Mathlib `setBernoulli`
+  neighbours only).
 
 ## Footprints (§§ I to VI, 2026-12-02, `#print axioms`)
 

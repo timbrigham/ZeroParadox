@@ -149,6 +149,44 @@ theorem voter_stay_eq_trials' (κ : NNReal) (hκ : κ ≤ 1) (k : ℕ) :
     rintro q hq rfl; rfl
   rw [runLaw_stay_eq_trials, key _ _ (by rw [voter_leave_weight' κ hκ]; simp)]
 
+/-- `Statement:` from `(false, true)`, the sum over `k` of the probability of staying there through `k`
+transitions is `κ⁻¹` in `ℝ≥0∞` (`voter_stay_pow` and the geometric series). That sum is the tail-sum
+expression for the mean number of transitions until the two sites agree; its identity with an
+expectation over runs is not stated here. -/
+theorem voter_tsum_stay (κ : NNReal) (hκ : κ ≤ 1) :
+    ∑' k, runLaw (voterKernel κ hκ) (false, true) {x | ∀ i ≤ k, x i = (false, true)} =
+      (κ : ENNReal)⁻¹ := by
+  simp_rw [voter_stay_pow]
+  rw [ENNReal.tsum_geometric, ← ENNReal.coe_one, ← ENNReal.coe_sub, tsub_tsub_cancel_of_le hκ]
+
+/-- `Statement:` the same from `(true, false)`. -/
+theorem voter_tsum_stay' (κ : NNReal) (hκ : κ ≤ 1) :
+    ∑' k, runLaw (voterKernel κ hκ) (true, false) {x | ∀ i ≤ k, x i = (true, false)} =
+      (κ : ENNReal)⁻¹ := by
+  simp_rw [voter_stay_pow']
+  rw [ENNReal.tsum_geometric, ← ENNReal.coe_one, ← ENNReal.coe_sub, tsub_tsub_cancel_of_le hκ]
+
+/-- `Statement:` the sum is the mean of `wait + 1` under `trials κ hκ` (`lintegral_wait_succ`,
+`ZeroParadox/Information/Dial.lean` § VII), read through `voter_stay_eq_trials`: the dial's mean wait
+(`lintegral_wait`, `κ⁻¹ - 1`) plus one. -/
+example (κ : NNReal) (hκ : κ ≤ 1) :
+    ∑' k, runLaw (voterKernel κ hκ) (false, true) {x | ∀ i ≤ k, x i = (false, true)} =
+      ∫⁻ w, (((waitENat (NInf.det w) : ℕ∞) : ENNReal) + 1) ∂(trials κ hκ) := by
+  simp_rw [voter_stay_eq_trials]
+  rw [lintegral_wait_succ, ← voter_tsum_stay κ hκ]
+  simp_rw [voter_stay_eq_trials]
+
+/-- `Statement:` at `κ = 0` the sum is ⊤ of `ℝ≥0∞` (there agreement has probability 0,
+`voter_reaches_agreement`). -/
+example (h : (0 : NNReal) ≤ 1) :
+    ∑' k, runLaw (voterKernel 0 h) (false, true) {x | ∀ i ≤ k, x i = (false, true)} = ⊤ := by
+  rw [voter_tsum_stay]; simp
+
+/-- `Statement:` at `κ = 1` the sum is 1. -/
+example :
+    ∑' k, runLaw (voterKernel 1 le_rfl) (false, true) {x | ∀ i ≤ k, x i = (false, true)} = 1 := by
+  rw [voter_tsum_stay]; simp
+
 /-- `Statement:` from `(false, true)`, the run leaves it with probability 0 if `κ = 0` and 1 otherwise. -/
 theorem voter_leaves (κ : NNReal) (hκ : κ ≤ 1) :
     runLaw (voterKernel κ hκ) (false, true) {x | ∃ i, x i ≠ (false, true)} =
@@ -338,6 +376,8 @@ open ZeroParadox
 #print axioms voter_stay_weight'
 #print axioms voter_stay_pow'
 #print axioms voter_stay_eq_trials'
+#print axioms voter_tsum_stay
+#print axioms voter_tsum_stay'
 #print axioms voter_leaves
 #print axioms voterMotion
 #print axioms voter_subordinate
