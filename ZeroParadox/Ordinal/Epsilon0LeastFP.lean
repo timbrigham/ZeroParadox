@@ -392,10 +392,13 @@ theorem epsilon0_ne_bot : ε₀ ≠ (⊥ : Ordinal) := by
     Feferman–Schütte ordinal closing the two-argument Veblen hierarchy; the framework lives below Γ₀. -/
 theorem epsilon0_eq_veblen_one_zero : ε₀ = Ordinal.veblen 1 0 := rfl
 
-/-! ### The step axis: the seed fixed at 0, ⊥ of `Ordinal`, the iterated map varies
-`Statement:` the table below fixes the seed at 0 and varies the step `f` of `nfp f 0`. Contrast the seed
-axis, `first_cell_eq_Iic`: there the step `ω^·` is fixed and every seed at or below ε₀ lands on ε₀. No
-classification of the steps that reach ε₀ from 0 is stated. -/
+/-! ### The step axis: the seed mostly fixed at 0, ⊥ of `Ordinal`, the iterated map varies
+`Statement:` the table below varies the step `f` of `nfp f a` at the seed 0, ⊥ of `Ordinal`, except the
+`ω * ·` row, which also uses the seed 1 (`Ordinal.nfp_mul_one`); `nfp_natOpow_eq_omega0` covers every
+seed `a ≤ ω`. Contrast the seed axis, `first_cell_eq_Iic`: there the step `ω^·` is fixed and every seed
+at or below ε₀ lands on ε₀. For exponential steps from 0: a natural base `b > 1` lands at ω
+(`nfp_natOpow_eq_omega0`), a base `b ≥ ω` at ε₀ or above (`epsilon0_le_nfp_opow_of_omega0_le`); whether
+the destination equals ε₀ for `ω ≤ b < ε₀` is not stated. -/
 
 /-- `Statement:` for monotone `f` with `f x ≤ g x` at every `x`, `nfp f a ≤ nfp g a` at every seed `a`;
 one way. -/
@@ -418,6 +421,26 @@ theorem nfp_natOpow_eq_omega0 (b : ℕ) (hb : 1 < b) (a : Ordinal.{u}) (ha : a �
   rw [Ordinal.opow_natCast] at hfp
   norm_cast at hfp
   exact absurd hfp (Nat.lt_pow_self hb).ne'
+
+/-- `Statement:` for every ordinal `b ≥ ω`, the step `b ^ ·` from 0, ⊥ of `Ordinal`, reaches ε₀ or
+above: `ε₀ ≤ nfp (b ^ ·) 0`, from `nfp_le_nfp_of_le` against `ω ^ ·` and
+`nfp_seed_independent_below_epsilon0`. A lower bound only; equality is not stated. -/
+theorem epsilon0_le_nfp_opow_of_omega0_le (b : Ordinal.{u}) (hb : ω ≤ b) :
+    ε₀ ≤ Ordinal.nfp (fun x => b ^ x) 0 := by
+  have h := nfp_le_nfp_of_le (fun x : Ordinal.{u} => ω ^ x) (fun x => b ^ x)
+    (Ordinal.isNormal_opow Ordinal.one_lt_omega0).strictMono.monotone
+    (fun x => Ordinal.opow_le_opow_left x hb) 0
+  rwa [nfp_seed_independent_below_epsilon0 0 (by simp)] at h
+
+-- Statement: CONTROL for `epsilon0_le_nfp_opow_of_omega0_le`, the base `b = 1`, below ω: the step
+-- `1 ^ ·` from 0 reaches 1.
+example : Ordinal.nfp (fun x : Ordinal.{u} => 1 ^ x) 0 = 1 := by
+  simp only [Ordinal.one_opow]
+  refine le_antisymm (Ordinal.nfp_le fun n => ?_) ?_
+  · cases n with
+    | zero => exact zero_le_one
+    | succ k => simp [Function.iterate_succ_apply']
+  · exact Ordinal.iterate_le_nfp (fun _ => (1 : Ordinal.{u})) 0 1
 
 -- Statement: the step `2 ^ ·` from 0 reaches ω.
 example : Ordinal.nfp (fun x => (2 : Ordinal.{u}) ^ x) 0 = ω := by
@@ -454,7 +477,8 @@ example : (fun x => (2 : Ordinal.{0}) ^ x) ≠ (fun x => (3 : Ordinal.{0}) ^ x) 
         exact_mod_cast nfp_natOpow_eq_omega0 2 (by norm_num) 0 (by simp),
       show Ordinal.nfp (fun x => (3 : Ordinal.{0}) ^ x) 0 = ω by
         exact_mod_cast nfp_natOpow_eq_omega0 3 (by norm_num) 0 (by simp)]
--- Statement: CONTROL, the successor step is not normal: from 0 it reaches ω, which it does not fix.
+-- Statement: CONTROL, the successor step from 0 reaches ω, and `ω + 1 ≠ ω`, so that limit is not a fixed
+-- point of the step; by `Ordinal.nfp_fp` (a normal step fixes its `nfp`), the successor step is not normal.
 example : Ordinal.nfp (fun x : Ordinal.{u} => x + 1) 0 = ω ∧ ω + 1 ≠ (ω : Ordinal.{u}) := by
   have hit : ∀ n : ℕ, (fun x : Ordinal.{u} => x + 1)^[n] 0 = n := fun n => by
     induction n with
@@ -591,6 +615,7 @@ open ZeroParadox
 #print axioms epsilon0_eq_veblen_one_zero
 #print axioms nfp_le_nfp_of_le
 #print axioms nfp_natOpow_eq_omega0
+#print axioms epsilon0_le_nfp_opow_of_omega0_le
 #print axioms ordinalTowerMotion
 #print axioms ordinalTowerMotion_isLanding_iff
 #print axioms ordinalTowerMotion_upStepInvariant

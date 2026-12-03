@@ -472,10 +472,10 @@ example (U : Map) (hU : isOptimalConditional U) (hp : (0 : NNReal) ≤ 1) :
     exact h.trans (add_le_add le_rfl (by exact_mod_cast le_max_right c1 c2))
 
 /-- `Statement:` for every measure `μ` on `ℕ → Bool`, no hypothesis on `μ`, a point of positive
-`μ`-mass is Martin-Löf random for `μ`: the tests never consult `μ`, and the level bounds `2⁻ᵐ` force the
-mass of any point in every level to 0. Shen, Uspensky and Vereshchagin, § 5.9.1, printed p. 176, state
-it for a computable `μ`; their further claim, that such a point is a computable sequence, is not
-formalized here. -/
+`μ`-mass is Martin-Löf random for `μ`, using only each level's bound `μ (U m) ≤ 2⁻ᵐ`. The tests'
+enumeration does not consult `μ` (`MLTest`), so for a non-computable `μ` this is the corpus's
+blind-test notion; sources (Shen, Uspensky and Vereshchagin § 5.9.1, p. 176, computable `μ`; Reimann
+and Slaman, arXiv:0802.2705, § 3.1) in `EnsembleTape.md`. -/
 theorem MLRandom_of_atom (μ : Measure (ℕ → Bool)) (w : ℕ → Bool) (hw : 0 < μ {w}) :
     MLRandom μ w := by
   intro U hU hmem
@@ -512,6 +512,11 @@ example (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) :
 example : ∃ w : ℕ → Bool, MLRandom fairTape w ∧ fairTape {w} = 0 := by
   obtain ⟨w, hw⟩ := exists_MLRandom (1/2) (by norm_num)
   exact ⟨w, hw, fairTape_singleton_null w⟩
+
+/-- `Statement:` CONTROL, every tape `w` is Martin-Löf random for its own point mass `Measure.dirac w`,
+computable or not. -/
+example (w : ℕ → Bool) : MLRandom (Measure.dirac w) w :=
+  MLRandom_of_atom _ _ (by rw [Measure.dirac_apply_of_mem (Set.mem_singleton _)]; exact one_pos)
 
 /-- `Statement:` CONTROL, under the zero measure no point is Martin-Löf random: the constant test
 `U m = univ` has measure 0 at every level. -/

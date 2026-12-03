@@ -481368,6 +481368,58 @@
           "run_id": "rc-89e4812e-arcn1-2026-12-02",
           "skipped": [],
           "started_utc": "2026-12-03T02:35:16+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "f5666cfc574fe78a003fd983b824129fdeb1d1c9",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "39beae0eaa5f468a32bdabf7b34df59828ff5032",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "86137348f04cd025eb12c6ff489dc5c6e9e2bca9",
+              "path": "ZeroParadox/Information/EnsembleTape.lean"
+            },
+            {
+              "git_blob_id": "06ceda188bcff7f1fc6b76089d9183eedb4ed6e7",
+              "path": "ZeroParadox/Information/VoterDial.lean"
+            },
+            {
+              "git_blob_id": "6e94e1d7c0dd73ac26b45df3b6cee7431a484439",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "9de2e9a9e3cd5974c1fdfbfae53ac607cfee010d",
+              "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean"
+            },
+            {
+              "git_blob_id": "a7c3f9b8bd4e0286fbba246397c23daf8da22619",
+              "path": "ZeroParadox/Valuation/CellsJoint.lean"
+            },
+            {
+              "git_blob_id": "74111cf8c8d2305e518791c9161fcc28ca89dce1",
+              "path": "ZeroParadox/Valuation/Interleave.lean"
+            },
+            {
+              "git_blob_id": "e4b065f430e025ddfebecb69b966bca4df8497dd",
+              "path": "ZeroParadox/Valuation/LocalFloor.lean"
+            }
+          ],
+          "finished_utc": "2026-12-03T13:02:31+00:00",
+          "line_sha256": "35176e7c70a8bc9aceb29dd11527e8c556f195a73dfca9ffa55f6dc09b7880e6",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "60deb2371fb6718ebcc61a22e200ee78445514b3",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/60deb2371fb6718ebcc61a22e200ee78445514b3.md"
+          },
+          "run_id": "rc-fac41c8a-arco1-2026-12-03",
+          "skipped": [],
+          "started_utc": "2026-12-03T12:57:13+00:00"
         }
       ],
       "schema_version": "1"
@@ -482048,7 +482100,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5859,
+        "declarations": 5865,
         "files": 280
       },
       "entries": [
@@ -484013,6 +484065,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "026608ed-20e5-418a-9ad0-cddb5877c30b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilon0_le_nfp_opow_of_omega0_le",
+            "short": "epsilon0_le_nfp_opow_of_omega0_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilon0_le_nfp_opow_of_omega0_le",
+            "short": "epsilon0_le_nfp_opow_of_omega0_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o round 1 fixes (2026-12-03, D-1203-3): the (true, false) disagreeing start of the lazy two-site voter model (VoterDial.lean); the lower bound epsilon-zero <= nfp (b ^ .) 0 for b >= omega (Epsilon0LeastFP.lean step axis).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -541751,6 +541840,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4740904c-79b6-4ec1-900d-d64f44b1cea8",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_pow'",
+            "short": "voter_stay_pow'"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_pow'",
+            "short": "voter_stay_pow'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o round 1 fixes (2026-12-03, D-1203-3): the (true, false) disagreeing start of the lazy two-site voter model (VoterDial.lean); the lower bound epsilon-zero <= nfp (b ^ .) 0 for b >= omega (Epsilon0LeastFP.lean step axis).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "474fd04c-4415-4bb5-959d-d6bd9da1a722",
           "new": {
             "file": "ZeroParadox/Information/WalshCoin.lean",
@@ -558634,6 +558760,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5b225ee9-8049-4956-a2ba-f3448cac2df6",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_reaches_agreement'",
+            "short": "voter_reaches_agreement'"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_reaches_agreement'",
+            "short": "voter_reaches_agreement'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o round 1 fixes (2026-12-03, D-1203-3): the (true, false) disagreeing start of the lazy two-site voter model (VoterDial.lean); the lower bound epsilon-zero <= nfp (b ^ .) 0 for b >= omega (Epsilon0LeastFP.lean step axis).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5b30c4cb-699b-4a1e-93c2-6c6ee6100940",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -563947,6 +564110,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6178fd3c-d09d-4eec-9300-04c73e05360e",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_weight'",
+            "short": "voter_stay_weight'"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_weight'",
+            "short": "voter_stay_weight'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o round 1 fixes (2026-12-03, D-1203-3): the (true, false) disagreeing start of the lazy two-site voter model (VoterDial.lean); the lower bound epsilon-zero <= nfp (b ^ .) 0 for b >= omega (Epsilon0LeastFP.lean step axis).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -619284,6 +619484,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a55d8a57-a138-48d9-924f-e915f50e24d3",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_leave_weight'",
+            "short": "voter_leave_weight'"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_leave_weight'",
+            "short": "voter_leave_weight'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o round 1 fixes (2026-12-03, D-1203-3): the (true, false) disagreeing start of the lazy two-site voter model (VoterDial.lean); the lower bound epsilon-zero <= nfp (b ^ .) 0 for b >= omega (Epsilon0LeastFP.lean step axis).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a5650d15-c136-40fa-b984-81c6025c7744",
           "new": {
             "file": "ZeroParadox/Valuation/PolePassage.lean",
@@ -659679,6 +659916,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d351fc74-d7fb-4ece-a908-628b4d7510da",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_eq_trials'",
+            "short": "voter_stay_eq_trials'"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_stay_eq_trials'",
+            "short": "voter_stay_eq_trials'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc o round 1 fixes (2026-12-03, D-1203-3): the (true, false) disagreeing start of the lazy two-site voter model (VoterDial.lean); the lower bound epsilon-zero <= nfp (b ^ .) 0 for b >= omega (Epsilon0LeastFP.lean step axis).",
           "verify": {
             "axioms": null,
             "sorry_free": null
