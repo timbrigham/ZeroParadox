@@ -7,7 +7,8 @@ description: Sweep the corpus, the notes and the memory for earlier work on the 
 **Invoke this when** Tim says something feels familiar, when anyone asks "have you seen X?", or
 before any scratch probe or `.lean` work on an idea you can state in one sentence. It is step (1) of
 `R-PRIORART` ("grep our own corpus"), run as a delegated sweep so the main thread keeps the
-conclusion and not the file dumps. Run it at the FIRST familiar-sounding turn, not after building on it; and again before promoting.
+conclusion and not the file dumps. Run it at the FIRST familiar-sounding turn, not after building
+on it; and again before promoting.
 
 **What an old ruling or "never say X" line is, when the sweep finds one.** A tripwire, not a ban
 (Tim, 2026-11-11: *"those old claims are a warning to do exactly that right research what we already
@@ -16,7 +17,8 @@ work is new, partly new, or already done, and which of the old lines are Tim's o
 
 **Caller's job before spawning:** write `$ARGUMENTS` as the topic in one or two plain sentences, plus
 the claims made in this session that you want checked, one per line. If `$ARGUMENTS` is empty, write
-that list yourself from the conversation; never spawn with an empty topic.
+that list yourself from the conversation; never spawn with an empty topic. To have files the index
+does not hold searched as well, add a line `FULL GREP:` followed by the paths to Grep.
 
 **Caller's job after:** relay the verdicts in plain language, name anything the session would
 DUPLICATE, and never write a second copy of an existing declaration; in prose, one line and a
@@ -40,9 +42,10 @@ list for `$ARGUMENTS`:
   (the Markdown files at the repository root plus `ZeroParadox/**/*.md`), `zp-lean`
   (`ZeroParadox/**/*.lean`, as text) and `zp-tooling` (`tools/**/*.md`, including the rule bodies
   under `tools/process/`; `.claude/**/*.md`, the published briefs; `scripts/*.py`, the Markdown
-  generators, which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`; `scripts/README.md`; and
-  `.zenodo.json`). `status()` lists each root's `include` and `exclude`. One call searches all five
-  and rescans changed files first.
+  generators, which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`, and the CI report scripts;
+  `scripts/README.md`; and `.zenodo.json`). `status()` lists each root's `include`, `exclude` and
+  `declared_out_of_scope`. One call searches all five and rescans changed files first: leave `fresh`
+  at its default.
 - Query syntax: bare words must all occur in one paragraph (a blank-line-bounded block of at most 40
   lines), so a multi-word query misses words that straddle a blank line: prefer single words, a
   quoted phrase or `NEAR`; `"exact phrase"`; `NEAR(a b, 10)`;
@@ -63,28 +66,34 @@ list for `$ARGUMENTS`:
   the glob selected) is greater than zero. `complete: true` says the index is fresh, not that the
   query could match: a multi-word query still misses words split across paragraphs, and a symbol
   inside a quoted phrase or joined to a word is dropped without a refusal, so that hit is not
-  evidence the symbol occurs (search it in substring mode). `coverage` speaks for the index only:
-  it says nothing about the files the index does not hold, so it never clears a Grep place below.
+  evidence the symbol occurs (search it in substring mode).
+- Every answer states its own scope. A successful search carries `searched`: `statement` (each
+  root's path, `include` and `exclude`, its file count and content-hash time, any `path_glob`, a
+  "Not searched:" clause and the types the configuration declares out of scope), `files_searched`,
+  `roots`, `path_glob`, `scope_digest` (a hash of the selection rules, not of the query) and
+  `content_digest` (a hash over the searched files' content). Every absence you report rests on
+  that block: a "not located", a verdict (d), or a zero that supports any verdict QUOTES the
+  `statement`, `files_searched`, `scope_digest` and `content_digest` of the searches it rests on,
+  and is worded "not located in the searched set", never "absent from the repository".
+- Files the index does not hold are NOT searched by default: the types listed under
+  `declared_out_of_scope` (for example `.diff`, `.html`, `.json`, the `autobiography/` session
+  transcripts and `ssot.json`) and anything outside a root's `include`. Say so by quoting the
+  block; do not Grep them unless the task below carries a `FULL GREP:` line.
 - If the tool fails to load, refuses, or a root is stale or missing, search that place with Grep
   instead and say so in the report. For the memory, that is the `memory/` folder under
   `~/.claude/projects/` whose project folder is named after this repository's path.
-- Grep is the fallback for what the index does not hold: `ssot.json`; the non-Markdown files under
-  `tools/` and `.claude/` (checker and hook source, settings); and, under `.claude-local/`, every
-  file whose type is outside `zp-private`'s `include`, and everything in
-  `outreach/citation_map_2026-11-19/`. Those include the `.jsonl` in `autobiography/` and
-  `outreach/`, probe data and scripts under `notes/` (`.json`, `.py`, `.csv`, `.html`, `.toml`), and
-  `.out`, `.patch` and `.html` files under `outreach/`. `.claude-local/` is gitignored and Grep
-  honours `.gitignore`, so pass each place as Grep's `path`, never its `glob`. Before reporting a
-  Grep absence, run a positive control in that `path` (a token known to be there). A Grep that reports
-  it stopped before finishing (a time limit, "results are incomplete") counts as NOT searched even
-  when its control hit, because a partial search passes the control: re-run it over a narrower
-  `path` until it completes. Grep's default `head_limit` truncates its output: re-run with
-  `head_limit: 0` (or a higher limit) before reporting a count or an absence. Search
-  `ZeroParadox/**/*.lean`, never `**/*.lean`: `.lake/` holds the whole of Mathlib. Windows: use the
-  Grep and Glob tools, never `find`. Direct `git` and `gh` are blocked and not needed.
+- Grep, whenever you run it (the fallback above, or each path a `FULL GREP:` line names):
+  `.claude-local/` is gitignored and Grep honours `.gitignore`, so pass each place as Grep's
+  `path`, never its `glob`. Before reporting a Grep absence, run a positive control in that `path`
+  (a token known to be there). A Grep that reports it stopped before finishing (a time limit,
+  "results are incomplete") counts as NOT searched even when its control hit, because a partial
+  search passes the control: re-run it over narrower paths until each completes. Grep's default
+  `head_limit` truncates its output: re-run with `head_limit: 0` before reporting a count or an
+  absence. Search `ZeroParadox/**/*.lean`, never `**/*.lean`: `.lake/` holds the whole of Mathlib.
+  Windows: use the Grep and Glob tools, never `find`. Direct `git` and `gh` are blocked and not
+  needed.
 - Read every hit before you report it. A search result you have not opened is not a finding.
-- An unfound topic is "not located as of <date>, searched as follows", with the searches listed. A
-  failed search is evidence about the search, never about the corpus.
+- A failed search is evidence about the search, never about the corpus.
 
 ## The task
 
@@ -94,19 +103,14 @@ repository at the current working directory:
 $ARGUMENTS
 
 If the topic above is empty or only a placeholder, do not search: report "SCOPE UNKNOWN — no topic
-given" and stop. Be exhaustive: every place below, every phrasing below.
+given" and stop. Be exhaustive: every root below, every phrasing below. If the topic carries a
+`FULL GREP:` line, also Grep each path it names, under the Grep rules above.
 
-Search all four places:
-1. the public corpus: roots `zp-corpus`, `zp-lean` and `zp-tooling`, plus by Grep, each as its own
-   `path`: `ssot.json`, `tools` and `.claude` (for their non-Markdown files);
-2. the private notes: `notes/**` (including `future-research/` and `archive/`), `queue/**`
-   (including `queue/wip/`), `DEFECTS.md`, `DEFECT_CLASSES.md`, `handoff.md`, `outreach/` and
-   `autobiography/`, all under `.claude-local/`. Root `zp-private` holds their indexed files; Grep
-   `.claude-local/notes`, `.claude-local/autobiography` and `.claude-local/outreach` as well, each as
-   its own `path`, for the rest. A Grep over the whole of `.claude-local` or of `outreach/` can time
-   out (`citation_map_2026-11-19/` is very large): list `outreach/`'s subfolders
-   with Glob and Grep each as its own `path`;
-3. Tim's rulings: root `zp-private` with `path_glob` `notes/tim_rulings_*.md`;
+Search all five roots, in four groups:
+1. the public corpus: roots `zp-corpus`, `zp-lean` and `zp-tooling`;
+2. the private notes: root `zp-private` (under `.claude-local/`: `notes/**`, `queue/**`,
+   `DEFECTS.md`, `DEFECT_CLASSES.md`, `handoff.md`, `outreach/` and the rest of its `include`);
+3. Tim's rulings: root `zp-private` again, with `path_glob` `notes/tim_rulings_*.md`;
 4. the memory files: root `zp-memory` (its index is `MEMORY.md`).
 
 Each search returns in about a second, so run many variations: at least three per claim on EACH
@@ -114,21 +118,27 @@ axis, not three in all. Vary by POLARITY (how the corpus would say it if it DISA
 SPEECH (the verb that builds it, not the noun), VOCABULARY (the standard mathematical term and the
 ZP shorthand both) and SPELLING (a symbol in substring mode, its spelled-out name, and the
 identifier form, for example ⊥, `bottom` and `bot`; and every spelling of a symbol, since word mode
-treats them as different words: search ε₀, ε0 and the identifier form `epsilon0` each). Search
-declaration NAMES as well as wording: word mode matches a name that contains underscores, and `name*` finds its siblings. Never conclude
-absence from truncated output.
+treats them as different words: search ε₀, ε0 and the identifier form `epsilon0` each). Word mode
+splits a name at its underscores but not where a spelling is glued to letters, so it misses `bot`
+inside `hbot` or `IsBot`, and ε₀ inside `hε₀`: run identifier forms and ε₀ in substring mode as
+well, or as `name*` for a leading match. Search declaration NAMES as well as wording: word mode
+matches a name that contains underscores, and `name*` finds its siblings. Never conclude absence
+from truncated output.
 
 ## Report
 
 For each claim: the earlier appearances that matter (file:line, the date if the file carries one,
-one line on what it says), the search log (each query with its mode, roots or Grep `path`,
-`path_glob`, and total), then ONE verdict. The log is owed for EVERY verdict, not only (d):
+one line on what it says), the search log, then ONE verdict. The log is owed for EVERY verdict,
+not only (d): each query with its mode, roots or Grep `path`, `path_glob`, `total`, `complete`,
+`glob_files`, and its `searched` block's `statement`, `files_searched`, `scope_digest` and
+`content_digest` (a block shared by several queries is quoted once and referred to):
 
 - **(a) ALREADY IN THE CORPUS** — name the declaration(s) the new work restates.
 - **(b) PARTIALLY** — say exactly what is new.
 - **(c) DISCUSSED IN NOTES ONLY** — the earlier conclusion, and whether the current work agrees with
   it or contradicts it.
-- **(d) NOT LOCATED** — name the set of places searched and the searches run.
+- **(d) NOT LOCATED IN THE SEARCHED SET** — quote the `searched` blocks it rests on and list the
+  searches run.
 
 Then two lists:
 - **Would duplicate:** existing declarations the current work would re-declare.
