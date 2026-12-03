@@ -38,7 +38,7 @@ list for `$ARGUMENTS`:
 - Search with `mcp__notesSearch__search` first. Load it with ToolSearch, query
   `select:mcp__notesSearch__search,mcp__notesSearch__status`. It is a full-text index over five
   roots: `zp-private` (under `.claude-local/`, every `.md`, `.lean`, `.txt` and `.log`, plus the
-  `.jsonl` under `notes/`), `zp-memory` (this project's Claude Code auto-memory folder), `zp-corpus`
+  `.jsonl` under `notes/`, except files matching its `exclude`, such as the citation map), `zp-memory` (this project's Claude Code auto-memory folder), `zp-corpus`
   (the Markdown files at the repository root plus `ZeroParadox/**/*.md`), `zp-lean`
   (`ZeroParadox/**/*.lean`, as text) and `zp-tooling` (`tools/**/*.md`, including the rule bodies
   under `tools/process/`; `.claude/**/*.md`, the published briefs; `scripts/*.py`, the Markdown
@@ -56,13 +56,15 @@ list for `$ARGUMENTS`:
 - Counts: `total` (paragraphs) and `total_files` are exact whatever `limit` is, and `truncated` says
   how many results were not returned. `limit: 0` returns counts only; `group_by_file: true` returns
   one row per file. Page with `offset` before you report a list as complete.
-- Coverage is the control for freshness, not for the query. Every response carries `complete` and
-  one `coverage` entry per root REQUESTED. A root you asked for that is missing from `coverage`, or
+- Coverage is the control for freshness, not for the query. Every successful response carries
+  `complete` and one `coverage` entry per root REQUESTED; a refusal carries only `ok`, `error_type`,
+  `error` and `satisfied_when`. A root you asked for that is missing from `coverage`, or
   `complete: false`, means that place was NOT fully searched: say so instead of reporting "not
   located". A refusal (`ok: false` with an `error_type`) is a failed search, never an empty result:
   a `path_glob` that selects no indexed file, a symbol such as ⊥ standing alone in word or stem
   mode, and an unquoted hyphenated word are all refused, and the refusal's `satisfied_when` says
-  how to fix the call. A zero under a `path_glob` is an absence only when `glob_files` (the files
+  how to fix the call: correct the call to meet it and re-run, and fall back to Grep only when no
+  correction can (see the fallback bullet below). A zero under a `path_glob` is an absence only when `glob_files` (the files
   the glob selected) is greater than zero. `complete: true` says the index is fresh, not that the
   query could match: a multi-word query still misses words split across paragraphs, and a symbol
   inside a quoted phrase or joined to a word is dropped without a refusal, so that hit is not
@@ -77,10 +79,12 @@ list for `$ARGUMENTS`:
   and is worded "not located in the searched set", never "absent from the repository".
 - Files the index does not hold are NOT searched by default: the types listed under
   `declared_out_of_scope` (for example `.diff`, `.html`, `.json`, the `autobiography/` session
-  transcripts and `ssot.json`) and anything outside a root's `include`. Say so by quoting the
+  transcripts and `ssot.json`), anything outside a root's `include`, and anything matching a root's
+  `exclude` (the citation map under `zp-private`, for example). Say so by quoting the
   block; do not Grep them unless the task below carries a `FULL GREP:` line.
-- If the tool fails to load, refuses, or a root is stale or missing, search that place with Grep
-  instead and say so in the report. For the memory, that is the `memory/` folder under
+- If the tool fails to load, a root is stale, missing or never indexed, or a refusal's
+  `satisfied_when` cannot be met by correcting the call, search that place with Grep instead and say
+  so in the report; a refusal that a corrected call satisfies is fixed and re-run, not replaced. For the memory, that is the `memory/` folder under
   `~/.claude/projects/` whose project folder is named after this repository's path.
 - Grep, whenever you run it (the fallback above, or each path a `FULL GREP:` line names):
   Grep honours `.gitignore` and silently skips every ignored file BENEATH the `path` it is given,
@@ -143,7 +147,8 @@ not only (d): each query with its mode, roots or Grep `path`, `path_glob`, `tota
 - **(c) DISCUSSED IN NOTES ONLY** — the earlier conclusion, and whether the current work agrees with
   it or contradicts it.
 - **(d) NOT LOCATED IN THE SEARCHED SET** — quote the `searched` blocks it rests on and list the
-  searches run.
+  searches run; a Grep-backed part has no `searched` block, so word it "not located in" the Grep
+  paths listed, with each `path` and its positive control (token and hit) in the log.
 
 Then two lists:
 - **Would duplicate:** existing declarations the current work would re-declare.
