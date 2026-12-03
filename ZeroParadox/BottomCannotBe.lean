@@ -1002,8 +1002,14 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 #check @ZeroParadox.trials_depthSupport_plainSetComplexity -- Statement: for an optimal `U` and `0 < p < 1`, the depth-`n` support of `trials p hp`, which is the full cube (`depthSupport_trials_of_pos_of_lt_one`), has plain set complexity within one constant of `K(n)` both ways (`ZeroParadox/Information/EnsembleTape.lean` § VI)
 #check @ZeroParadox.bot_support_three -- Statement: the support of `trials p hp` is `{⊥}` of `ℕ → Bool` at `p = 0`, all of `ℕ → Bool` for `0 < p < 1`, and `{⊤}` of `ℕ → Bool` at `p = 1` (`ZeroParadox/Information/PoleWithinEnsemble.lean`)
 #check @ZeroParadox.bot_MLRandom_trials_zero -- Statement: ⊥ of `ℕ → Bool` is Martin-Löf random for `trials 0 hp`, the point mass at it (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.avoidsTests_of_atom -- Statement: for every measure `μ` on `ℕ → Bool` and every test class whose members satisfy the level bound `μ (U m) ≤ 2⁻ᵐ`, a point of positive `μ`-mass avoids every test in it; one way; `MLRandom_of_atom` is its case at `MLTest μ` (CONTROL: the constant test at `{w}`, without the level bound, catches `w`, `ZeroParadox/Information/EnsembleTape.lean` § VI)
 #check @ZeroParadox.MLRandom_of_atom -- Statement: for every measure `μ` on `ℕ → Bool`, no hypothesis on `μ`, a point of positive `μ`-mass is Martin-Löf random for `μ` in the corpus's blind-test sense (the proof uses only each level's bound `μ (U m) ≤ 2⁻ᵐ`; the test enumeration does not consult `μ`, so for a non-computable `μ` this is not the notion of Shen, Uspensky and Vereshchagin); every tape is random for its own point mass (CONTROL `example`); `bot_MLRandom_trials_zero` is its case at ⊥ of `ℕ → Bool` under `trials 0 hp`; the converse fails (CONTROL `example`s, `ZeroParadox/Information/EnsembleTape.lean` § VI)
 #check @ZeroParadox.top_MLRandom_trials_one -- Statement: ⊤ of `ℕ → Bool` is Martin-Löf random for `trials 1 hp`, the point mass at it; the case of `MLRandom_of_atom` at the all-true tape, ⊤ of `ℕ → Bool` (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.map_complement_trials -- Statement: the complement map `w ↦ fun n => !(w n)` pushes `trials p hp` forward to `trials (1 - p)`, every `p ≤ 1`; it sends ⊥ of `ℕ → Bool` to ⊤ of `ℕ → Bool` and the point mass at the one to the point mass at the other, fixes `fairTape`, and for `p ≠ 1/2` does not preserve `trials p hp` (CONTROL `example`, `ZeroParadox/Information/EnsembleTape.lean` § VI). Reading: (ruling 49) a `not` on the readout, a ruler flip; nothing about the object
+-- Statement: the complement map is `xorOffset ⊤` (`ZeroParadox/Information/Dial.lean` § X), so its
+-- preservation of `trials p hp` iff `p = 1/2` is also `xorOffset_measurePreserving_iff` at `t = ⊤`.
+example : ⇑(ZeroParadox.xorOffset ⊤) = fun (w : ℕ → Bool) n => !(w n) := by
+  funext w n; rw [ZeroParadox.xorOffset_apply]; cases w n <;> rfl
 
 /-! ### The dial: the chance of changing state as the parameter `p` of `trials p hp` -/
 
@@ -1120,6 +1126,13 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 #check @ZeroParadox.voter_stay_eq_trials
 -- Statement: the same from `(true, false)`.
 #check @ZeroParadox.voter_stay_eq_trials'
+-- Statement: from `(false, true)`, and from `(true, false)` (`voter_tsum_stay'`), the sum over `k` of
+-- the probability of staying through `k` transitions is `κ⁻¹` in `ℝ≥0∞`, ⊤ of `ℝ≥0∞` at `κ = 0` and 1
+-- at `κ = 1` (the `example`s there); it is the mean of `wait + 1` under `trials κ hκ`
+-- (`lintegral_wait_succ`), read through `voter_stay_eq_trials` (`ZeroParadox/Information/VoterDial.lean`).
+#check @ZeroParadox.voter_tsum_stay
+-- Statement: the same from `(true, false)`.
+#check @ZeroParadox.voter_tsum_stay'
 -- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible
 -- w.r.t. the initial probability law, every measurable observer with measurable singletons on its target
 -- puts equal mass on `{(a, b, c)}` and `{(c, b, a)}` at times 0, 1, 2 (the full law at every window of

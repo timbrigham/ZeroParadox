@@ -481420,6 +481420,46 @@
           "run_id": "rc-fac41c8a-arco1-2026-12-03",
           "skipped": [],
           "started_utc": "2026-12-03T12:57:13+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "45e0cec806e691dbc7cb6d7b735df29c38e4cc2d",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "2f26acb05efb6c972dd34cbce0b037023f8112bb",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "759fae57324ffeaa58c8e9b7dc30c059c324b50f",
+              "path": "ZeroParadox/Information/EnsembleTape.lean"
+            },
+            {
+              "git_blob_id": "98df5355052f30fd9be4f909b3cd3fb39a662bcf",
+              "path": "ZeroParadox/Information/VoterDial.lean"
+            },
+            {
+              "git_blob_id": "4a96b61c1a4346b4051f0ff964dbe0f7be819944",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "89fd5e2bb1c63b7377ae04dcc7ae43ba18f1935a",
+              "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean"
+            }
+          ],
+          "finished_utc": "2026-12-03T14:27:11+00:00",
+          "line_sha256": "1887f71b42ad2ea4315ad4d51b1278da905c8e1955ded590e69600f5ac06321b",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "8d962cd8397e66c30e1baa781081dd3a139096d8",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/8d962cd8397e66c30e1baa781081dd3a139096d8.md"
+          },
+          "run_id": "rc-d6cbce2d-arco2-2026-12-03",
+          "skipped": [],
+          "started_utc": "2026-12-03T14:23:07+00:00"
         }
       ],
       "schema_version": "1"
@@ -482100,7 +482140,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5865,
+        "declarations": 5870,
         "files": 280
       },
       "entries": [
@@ -523922,6 +523962,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3158a06c-2a74-4bc2-9212-f09f8f311f56",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.map_complement_trials",
+            "short": "map_complement_trials"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.map_complement_trials",
+            "short": "map_complement_trials",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p (2026-12-03): atom randomness for any level-bounded test class; the complement pushforward of trials p to trials (1 - p); the lazy two-site voter's stay sum kappa^-1; every exponential base b > 1 lands at omega or at epsilon-zero or above.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3172fc0f-3a63-4ddc-aa0a-0e1d30344793",
           "new": {
             "file": "ZeroParadox/State/FermiStepDie.lean",
@@ -554683,6 +554760,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "56d00ee9-5d77-44f3-bc07-e4afeec544ad",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_tsum_stay",
+            "short": "voter_tsum_stay"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_tsum_stay",
+            "short": "voter_tsum_stay",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p (2026-12-03): atom randomness for any level-bounded test class; the complement pushforward of trials p to trials (1 - p); the lazy two-site voter's stay sum kappa^-1; every exponential base b > 1 lands at omega or at epsilon-zero or above.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -628454,6 +628568,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "af4da004-fc67-4437-b80b-d009f465173f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_omega0_or_epsilon0_le",
+            "short": "nfp_opow_eq_omega0_or_epsilon0_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_omega0_or_epsilon0_le",
+            "short": "nfp_opow_eq_omega0_or_epsilon0_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p (2026-12-03): atom randomness for any level-bounded test class; the complement pushforward of trials p to trials (1 - p); the lazy two-site voter's stay sum kappa^-1; every exponential base b > 1 lands at omega or at epsilon-zero or above.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "af5642a3-a572-493c-8990-9f37dcc38fba",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -685871,6 +686022,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "efcbebf2-f0b9-4784-a635-a62adce09173",
+          "new": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.avoidsTests_of_atom",
+            "short": "avoidsTests_of_atom"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/EnsembleTape.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.avoidsTests_of_atom",
+            "short": "avoidsTests_of_atom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p (2026-12-03): atom randomness for any level-bounded test class; the complement pushforward of trials p to trials (1 - p); the lazy two-site voter's stay sum kappa^-1; every exponential base b > 1 lands at omega or at epsilon-zero or above.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "efdc7fd1-6230-4920-81eb-a5f23bce006a",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -692669,6 +692857,43 @@
             ]
           },
           "reason": "New files Die.lean + DieCannotBe.lean — the die: order-free Motion, switches, existence premises (provisional)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f8093f61-821f-4325-8ac7-971b8d4605af",
+          "new": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_tsum_stay'",
+            "short": "voter_tsum_stay'"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/VoterDial.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.voter_tsum_stay'",
+            "short": "voter_tsum_stay'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p (2026-12-03): atom randomness for any level-bounded test class; the complement pushforward of trials p to trials (1 - p); the lazy two-site voter's stay sum kappa^-1; every exponential base b > 1 lands at omega or at epsilon-zero or above.",
           "verify": {
             "axioms": null,
             "sorry_free": null
