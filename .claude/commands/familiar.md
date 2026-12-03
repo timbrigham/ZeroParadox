@@ -83,9 +83,14 @@ list for `$ARGUMENTS`:
   instead and say so in the report. For the memory, that is the `memory/` folder under
   `~/.claude/projects/` whose project folder is named after this repository's path.
 - Grep, whenever you run it (the fallback above, or each path a `FULL GREP:` line names):
-  `.claude-local/` is gitignored and Grep honours `.gitignore`, so pass each place as Grep's
-  `path`, never its `glob`. Before reporting a Grep absence, run a positive control in that `path`
-  (a token known to be there). A Grep that reports it stopped before finishing (a time limit,
+  Grep honours `.gitignore` and silently skips every ignored file BENEATH the `path` it is given,
+  so a parent never stands for an ignored place: a Grep with the repository root (or `.`) as its
+  `path` does not search `.claude-local/` (measured 2026-12-03: a token in `.claude-local/notes/`
+  found 50 files with that folder as `path`, and 1 file, outside it, with `.` as `path`). Pass each
+  ignored place (`.claude-local/` or a folder inside it, and anything else the root `.gitignore`
+  lists) as its own Grep `path`, never as its `glob`. Before reporting a Grep absence, run a
+  positive control in each `path` with a token known to be in THAT place; a control that hits
+  elsewhere under the same parent says nothing about the ignored part. A Grep that reports it stopped before finishing (a time limit,
   "results are incomplete") counts as NOT searched even when its control hit, because a partial
   search passes the control: re-run it over narrower paths until each completes. Grep's default
   `head_limit` truncates its output: re-run with `head_limit: 0` before reporting a count or an
