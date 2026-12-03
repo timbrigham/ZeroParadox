@@ -70,6 +70,7 @@ import ZeroParadox.Information.EnsembleTape
 import ZeroParadox.Valuation.PadicKoopmanVladimirov
 import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
+import ZeroParadox.Information.VoterDial
 import ZeroParadox.Information.FinSuppHaar
 import ZeroParadox.Settheory.ForkSchema
 import ZeroParadox.Valuation.FullCopy
@@ -845,6 +846,15 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 #check @ZeroParadox.coversOf_least_card
 -- Statement: ⊥ of `End` has infinitely many covers, the `unitEnd k`.
 #check @ZeroParadox.end_coversOf_infinite
+-- Statement: along an order isomorphism, the least element of one side has infinitely many covers iff
+-- the least element of the other does; both directions.
+#check @ZeroParadox.coversOf_least_infinite
+-- Statement: for every node `v`, `prependEnd v` is injective and carries `boundaryFloor []` into
+-- `boundaryFloor v`, floor to floor, member `n` to member `n`, with `localCx v (prependEnd v y)` equal
+-- to `localCx [] y` (`ZeroParadox/Valuation/LocalFloor.lean`); not onto (CONTROL `example` there).
+#check @ZeroParadox.boundaryFloor_transport
+-- Statement: `localCx v (prependEnd v y) = endVal y`, the one-line core of `boundaryFloor_transport`.
+#check @ZeroParadox.localCx_prependEnd
 -- Statement: the `InfinitudeFloorInversion End`: floor `botEnd`, members `unitEnd k`, `cx := endVal`.
 -- Reading: CARRIER for `pole_inversion` (§ INVERSION) at ⊥ of `End`.
 #check @ZeroParadox.cellsFloorInversion
@@ -992,6 +1002,8 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 #check @ZeroParadox.trials_depthSupport_plainSetComplexity -- Statement: for an optimal `U` and `0 < p < 1`, the depth-`n` support of `trials p hp`, which is the full cube (`depthSupport_trials_of_pos_of_lt_one`), has plain set complexity within one constant of `K(n)` both ways (`ZeroParadox/Information/EnsembleTape.lean` § VI)
 #check @ZeroParadox.bot_support_three -- Statement: the support of `trials p hp` is `{⊥}` of `ℕ → Bool` at `p = 0`, all of `ℕ → Bool` for `0 < p < 1`, and `{⊤}` of `ℕ → Bool` at `p = 1` (`ZeroParadox/Information/PoleWithinEnsemble.lean`)
 #check @ZeroParadox.bot_MLRandom_trials_zero -- Statement: ⊥ of `ℕ → Bool` is Martin-Löf random for `trials 0 hp`, the point mass at it (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.MLRandom_of_atom -- Statement: for every measure `μ` on `ℕ → Bool`, no hypothesis on `μ`, a point of positive `μ`-mass is Martin-Löf random for `μ`; `bot_MLRandom_trials_zero` is its case at ⊥ of `ℕ → Bool` under `trials 0 hp`; the converse fails (CONTROL `example`s, `ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.top_MLRandom_trials_one -- Statement: ⊤ of `ℕ → Bool` is Martin-Löf random for `trials 1 hp`, the point mass at it; the case of `MLRandom_of_atom` at the other pole (`ZeroParadox/Information/EnsembleTape.lean` § VI)
 
 /-! ### The dial: the chance of changing state as the parameter `p` of `trials p hp` -/
 
@@ -1090,6 +1102,18 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- Statement: if `K` lumps to `L` along measurable `f`, from every initial probability law `μ` the
 -- observed run has the law of the `L`-chain from `μ.map f`; one way.
 #check @ZeroParadox.chainLaw_map_of_lumps
+-- Statement: one step of the lazy two-site voter model with coupling `κ`, read through the agreement
+-- bit, is `slotKernel κ hκ` (the dial at `p = κ`): disagreement in `false`, agreement in the absorbing
+-- `true`; through XOR it is that kernel with both states swapped by `not` (`voter_map_xorBit`); the
+-- whole run through the agreement bit is the `slotKernel κ hκ` run (an `example`, through
+-- `lumps_iff_runLaw_map`) (`ZeroParadox/Information/VoterDial.lean`).
+#check @ZeroParadox.voter_map_agreeBit
+-- Statement: from `(false, true)` the probability of ever agreeing is 0 if `κ = 0` and 1 otherwise; the
+-- synchronous update fails this at `κ = 1`, where the pair swaps (CONTROL `example`s there).
+#check @ZeroParadox.voter_reaches_agreement
+-- Statement: from `(false, true)` the run stays through `k` transitions with the `trials κ hκ` mass of
+-- the length-`k` cylinder of ⊥ of `ℕ → Bool`, `(1 - κ) ^ k` (`voter_stay_pow`).
+#check @ZeroParadox.voter_stay_eq_trials
 -- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible
 -- w.r.t. the initial probability law, every measurable observer with measurable singletons on its target
 -- puts equal mass on `{(a, b, c)}` and `{(c, b, a)}` at times 0, 1, 2 (the full law at every window of

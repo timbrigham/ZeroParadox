@@ -471,13 +471,56 @@ example (U : Map) (hU : isOptimalConditional U) (hp : (0 : NNReal) ≤ 1) :
     simp only [List.headI_cons, List.length_replicate] at h
     exact h.trans (add_le_add le_rfl (by exact_mod_cast le_max_right c1 c2))
 
-/-- `Statement:` ⊥ of `ℕ → Bool` is Martin-Löf random for `trials 0 hp`, the point mass at it
-(`trials_zero_eq_dirac`). -/
-theorem bot_MLRandom_trials_zero (hp : (0 : NNReal) ≤ 1) : MLRandom (trials 0 hp) (⊥ : ℕ → Bool) := by
+/-- `Statement:` for every measure `μ` on `ℕ → Bool`, no hypothesis on `μ`, a point of positive
+`μ`-mass is Martin-Löf random for `μ`: the tests never consult `μ`, and the level bounds `2⁻ᵐ` force the
+mass of any point in every level to 0. Shen, Uspensky and Vereshchagin, § 5.9.1, printed p. 176, state
+it for a computable `μ`; their further claim, that such a point is a computable sequence, is not
+formalized here. -/
+theorem MLRandom_of_atom (μ : Measure (ℕ → Bool)) (w : ℕ → Bool) (hw : 0 < μ {w}) :
+    MLRandom μ w := by
   intro U hU hmem
-  have h1 := hU.1 1
-  rw [trials_zero_eq_dirac, Measure.dirac_apply, Set.indicator_of_mem (Set.mem_iInter.1 hmem 1)] at h1
-  norm_num at h1
+  have hle : ∀ m : ℕ, μ {w} ≤ (2⁻¹ : ENNReal) ^ m := fun m =>
+    (measure_mono (Set.singleton_subset_iff.2 (Set.mem_iInter.1 hmem m))).trans (hU.1 m)
+  have ht : Tendsto (fun m : ℕ => (2⁻¹ : ENNReal) ^ m) atTop (nhds 0) :=
+    ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+  exact hw.ne' (le_antisymm (ge_of_tendsto' ht hle) zero_le)
+
+/-- `Statement:` the same for the library's `Kolmogorov.IsMartinLofRandom`, through
+`isMartinLofRandom_of_MLRandom`. -/
+theorem isMartinLofRandom_of_atom (μ : Measure (ℕ → Bool)) (w : ℕ → Bool) (hw : 0 < μ {w}) :
+    Kolmogorov.IsMartinLofRandom μ w :=
+  isMartinLofRandom_of_MLRandom (MLRandom_of_atom μ w hw)
+
+/-- `Statement:` ⊥ of `ℕ → Bool` is Martin-Löf random for `trials 0 hp`, the point mass at it
+(`trials_zero_eq_dirac`); the atom case of `MLRandom_of_atom`. -/
+theorem bot_MLRandom_trials_zero (hp : (0 : NNReal) ≤ 1) : MLRandom (trials 0 hp) (⊥ : ℕ → Bool) :=
+  MLRandom_of_atom _ _ (by rw [trials_zero_eq_dirac, Measure.dirac_apply_of_mem (Set.mem_singleton _)]; exact one_pos)
+
+/-- `Statement:` ⊤ of `ℕ → Bool` is Martin-Löf random for `trials 1 hp`, the point mass at it
+(`trials_one_eq_dirac`); the atom case of `MLRandom_of_atom`. -/
+theorem top_MLRandom_trials_one (hp : (1 : NNReal) ≤ 1) : MLRandom (trials 1 hp) (⊤ : ℕ → Bool) :=
+  MLRandom_of_atom _ _ (by rw [trials_one_eq_dirac, Measure.dirac_apply_of_mem (Set.mem_singleton _)]; exact one_pos)
+
+/-- `Statement:` CONTROL, for `0 < p`, ⊥ of `ℕ → Bool` has `trials p hp`-mass 0 (`trials_bot_null`) and
+is not Martin-Löf random for it (`bot_not_MLRandom`): the atom hypothesis is load-bearing there. -/
+example (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) :
+    trials p hp {(⊥ : ℕ → Bool)} = 0 ∧ ¬ MLRandom (trials p hp) (⊥ : ℕ → Bool) :=
+  ⟨trials_bot_null p hp hp0, bot_not_MLRandom p hp hp0⟩
+
+/-- `Statement:` CONTROL, the converse of `MLRandom_of_atom` fails: some tape is Martin-Löf random for
+`fairTape` and has `fairTape`-mass 0. -/
+example : ∃ w : ℕ → Bool, MLRandom fairTape w ∧ fairTape {w} = 0 := by
+  obtain ⟨w, hw⟩ := exists_MLRandom (1/2) (by norm_num)
+  exact ⟨w, hw, fairTape_singleton_null w⟩
+
+/-- `Statement:` CONTROL, under the zero measure no point is Martin-Löf random: the constant test
+`U m = univ` has measure 0 at every level. -/
+example (w : ℕ → Bool) : ¬ MLRandom (0 : Measure (ℕ → Bool)) w := by
+  intro h
+  refine h (fun _ => Set.univ) ⟨fun m => by simp, fun _ => some [], Computable.const _, fun m => ?_⟩
+    (by simp)
+  ext x
+  simp [prefixCyl]
 
 /-- `Statement:` CONTROL, the two depth-`n` supports have `2 ^ n` and `1` members. -/
 example (hp : (0 : NNReal) ≤ 1) (n : ℕ) :
@@ -543,5 +586,8 @@ open ZeroParadox
 #print axioms depthSupport_trials_of_pos_of_lt_one
 #print axioms trials_depthSupport_plainSetComplexity
 #print axioms depthSupport_trials_zero
+#print axioms MLRandom_of_atom
+#print axioms isMartinLofRandom_of_atom
 #print axioms bot_MLRandom_trials_zero
+#print axioms top_MLRandom_trials_one
 end PurityCheck

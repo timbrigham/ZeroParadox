@@ -44,7 +44,10 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   `K(w↾n) ≤ K(n) + c`, for every `c` at some `n` (`ensemble_vs_tape`, second conjunct), while ⊥ of `ℕ → Bool`, the
   one point of the support of `trials 0 hp` (`bot_support_three`, first conjunct), keeps it (third
   conjunct) and is not Martin-Löf random for the fair coin (fourth conjunct, `bot_not_MLRandom`); for
-  `trials 0 hp` it is Martin-Löf random (`bot_MLRandom_trials_zero`).
+  `trials 0 hp` it is Martin-Löf random (`bot_MLRandom_trials_zero`), the case at an atom of
+  `MLRandom_of_atom`: a point of positive mass is Martin-Löf random for any measure on `ℕ → Bool`
+  (Shen, Uspensky and Vereshchagin, § 5.9.1, p. 176, for a computable measure); the converse fails
+  (CONTROL `example`s after it).
   Membership alone does not separate them: `n` falses, the prefix of ⊥ of `ℕ → Bool`, lies in the
   depth-`n` support of `fairTape` (an `example` at the end of § VI). The other controls there: the
   zero measure has empty depth-`n` support, and `trials 1 hp`, the point mass at ⊤ of `ℕ → Bool`, has
@@ -109,7 +112,11 @@ success of `w↾t` keeps `Nat.size t + c`.
   only as a rate, `K(w↾n)/n → 1` (`brudno_fair_of_MLRandom`); the constant-level form
   `n ≤ K(w↾n) + c` fails in plain complexity for every infinite binary sequence, since one constant
   `d` gives `K(w↾n) ≤ n − log n + d` at infinitely many `n` (Shen, Uspensky and Vereshchagin,
-  Problem 54, p. 44, there attributed to Martin-Löf; not formalized here). Every theorem of § III to
+  Problem 54, p. 44, who credit Martin-Löf with the published form for conditional complexity and
+  cite earlier unpublished work for the unconditional form; in the pinned library as
+  `plainK_prefix_le_length_sub_logb_infinitely_often`,
+  `KolmogorovMathlib/MonotoneComplexity/PlainPrefixDips.lean`: for `isOptimalConditional V`, one real
+  `c` has, for every `w`, infinitely many `n` with `(plainK V (w↾n)).toNat ≤ n − logb 2 n + c`). Every theorem of § III to
   § V stated for a Martin-Löf random fair tape `w` takes that randomness as a hypothesis, and that
   rate is derived from it. In prefix
   complexity, for an optimal prefix-free machine `V` (`IsOptimalPrefixConditional V`, a different
@@ -123,7 +130,7 @@ success of `w↾t` keeps `Nat.size t + c`.
   `Reading:` CARRIER: in the point chart this file measures both faces in `K`, on two yardsticks, not
   one: the support face is the complexity of a finite set, the member face that of one tape's
   prefixes, and plain and prefix complexity stay apart. In this file the member face is tied to the
-  law only through the Martin-Löf hypothesis above.
+  fair-coin law only through the Martin-Löf hypothesis above.
 
 ## Prior art (2026-12-01)
 
@@ -133,9 +140,11 @@ success of `w↾t` keeps `Nat.size t + c`.
   `canonicalFinsetList`; `canonicalUniformCodeOfList_canonicalFinsetList`
   (`TwoPart/CurveRealization.lean`); `dataPoints_codedUniformOn` (`TwoPart/DescriptionShift.lean`).
   The forward half of § I in other forms is in the library: `plainSetComplexity_fullCube_le_KPPlain_natCode`
-  (`StrongModels/BudgetedCornerLengthScale.lean`, plain set complexity against the prefix complexity of
-  `natCode n`), `setComplexity_fullCube_le_KPPlain_natCode` (`StrongModels/LemmaUpwardCruxReduction.lean`,
-  prefix form) and `plainSetComplexity_fullCube_le_logSlack` (`StrongModels/FullCube.lean`); source read,
+  (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/BudgetedCornerLengthScale.lean`, plain set
+  complexity against the prefix complexity of `natCode n`), `setComplexity_fullCube_le_KPPlain_natCode`
+  (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/LemmaUpwardCruxReduction.lean`, prefix form) and
+  `plainSetComplexity_fullCube_le_logSlack`
+  (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/FullCube.lean`); source read,
   those three modules are not built here, so not elaborated. The reverse half of § I against a set
   complexity: not located as of 2026-12-01, searched by grep over the library source for
   `natCode n`, `plainKNat _ n` or `Nat.bits n` followed by `≤` and a set complexity.
@@ -201,8 +210,9 @@ success of `w↾t` keeps `Nat.size t + c`.
   `plainSetComplexity_fullCube_le_KPPlain_natCode`
   (`KolmogorovMathlib/AlgorithmicStatistics/StrongModels/BudgetedCornerLengthScale.lean`, plain set
   complexity of the cube at most the prefix complexity `KPPlain` of `natCode n` plus a constant),
-  while the two-sided bound against plain `K(n)`, both halves, is the corpus's own (§ I; the reverse
-  half not located in the library, Prior art above), and no step here composes the library's
+  while the two-sided bound against plain `K(n)`, both halves, is proved here (§ I:
+  `fullCube_plainSetComplexity_le` forward, `plainKNat_le_fullCube_plainSetComplexity` reverse; the
+  reverse half not located in the library, Prior art above), and no step here composes the library's
   prefix-scale half with a plain half into one bound; (b) the finite set is an infinite product
   measure's depth-`n` support, the exact set of strings of nonzero mass, rather than a rounded
   superlevel set `{y : P(y) ≥ p}` as in Problem 348: `depthSupport` is a definition, and the theorems compute its value
