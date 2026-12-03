@@ -403,10 +403,10 @@ coin is `trials p hp` on `ℕ → Bool`, `p ≤ 1`.
   Neither names an orthonormal family. The abstract fact is Fourier analysis on a compact abelian
   group; statement text only (theoremsearch, 2026-12-02, the pages not opened): Borel probability
   regular measures on a locally compact abelian group with equal Fourier transforms are equal
-  (Wojcik, arXiv:1307.5597, Theorem 4); the Weyl-criterion form, a continuous map from a locally
-  compact amenable group into a compact metrizable abelian group is well distributed with respect to
-  Haar measure iff every nontrivial character has mean zero along it (Meyerovitch,
-  arXiv:2210.01429, Lemma 5.3). Finite-cube neighbours, statement text only: on `{0,1}^k`, a
+  (Wojcik, arXiv:1307.5597, Theorem 4). Read from the filed page, not statement text: the
+  Weyl-criterion form, a measurable function from a locally compact amenable group to a compact
+  metrizable abelian group is equidistributed iff every non-trivial character has mean zero along
+  it (Meyerovitch, arXiv:2210.01429, Lemma 3.4 (Weyl's equidistribution criterion), p. 5). Finite-cube neighbours, statement text only: on `{0,1}^k`, a
   nonnegative `f` (and not identically 0) whose Fourier coefficients of order 1 to `r` vanish gives a measure whose moments of
   the coordinates up to order `r` equal the uniform measure's (Kolountzakis, Markakis and Mehta,
   arXiv:math/0504246, Theorem 3.9); Vazirani's XOR lemma, the distance of a distribution on the cube
