@@ -28,7 +28,11 @@ when a measurement contradicts it. A verdict (d) covers only the searched set: i
 place the index does not hold (outside every root's `include`, matching an `exclude`, or declared
 out of scope), searching it is a separate job for you, not part of this sweep; a verdict (d) on
 a claim that the project lacks a tool or checker is likewise a separate look at the tool's own
-source under `tools/verify/`, which the index does not hold, and is not settled by this sweep.
+source, and is not settled by this sweep: under `tools/` or `.claude/` for the checkers and hooks
+(any non-Markdown file there, `.py` and `.ps1` alike, which the index does not hold), and outside
+the repository for the MCP servers. Nor is any verdict, (a), (b) or (c), that a tool DOES
+something settled by this sweep, whatever it rests on (indexed `scripts/*.py` source included):
+only RUNNING the tool settles that.
 
 Spawn the general-purpose Agent (omit `subagent_type`) with this prompt, substituting the topic
 list for `$ARGUMENTS`:
