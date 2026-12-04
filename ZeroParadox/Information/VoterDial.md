@@ -15,10 +15,17 @@ start after `k` transitions is `(1 - κ) ^ k` (`voter_stay_pow`, `voter_stay_pow
 `voter_stay_eq_trials'`); agreement is reached with probability 1 iff `κ ≠ 0`
 (`voter_reaches_agreement`, `voter_reaches_agreement'`). The sum of those stay probabilities over `k`
 is `κ⁻¹` in `ℝ≥0∞` (`voter_tsum_stay`, `voter_tsum_stay'`), ⊤ of `ℝ≥0∞` at `κ = 0` and 1 at `κ = 1`
-(the `example`s after them). Both are the case at leave-weight `κ` of `runLaw_tsum_stay`: for every
-Markov kernel `K` on a carrier with measurable singletons and every start `x₀`, the stay sum is
-`(K x₀ {x₀}ᶜ)⁻¹`; from an agreeing start the leave-weight is 0 and the sum is ⊤ of `ℝ≥0∞` for every
-`κ` (CONTROL `example`). The identity of the sum with an expectation over voter runs is not stated.
+(the `example`s after them). Write leave-weight for the mass `K x₀ {x₀}ᶜ` a kernel `K` gives leaving
+its start `x₀`; from either disagreeing start the voter's is `κ` (`voter_leave_weight`,
+`voter_leave_weight'`). Both sums are the case at leave-weight `κ` of `runLaw_tsum_stay`: for every
+Markov kernel `K` on a carrier with measurable singletons and every start `x₀`, the stay sum is the
+reciprocal of the leave-weight, `(K x₀ {x₀}ᶜ)⁻¹`. Standard name: the expected holding (sojourn) time
+at a state, the reciprocal of its leave probability, written as the tail sum of a geometric holding
+time; no textbook statement was retrieved for this file, so none is cited. From an agreeing start
+the leave-weight is 0 and the sum is ⊤ of `ℝ≥0∞` for every `κ` (the `example` before
+`voter_tsum_stay`, which shows that the value `κ⁻¹` of `voter_tsum_stay` depends on its start). The
+identity of the sum with an expectation over voter runs (under `runLaw`) is not stated here; the
+expectation in the next section is under `trials κ hκ`.
 
 ## Relation to the dial
 
@@ -26,9 +33,10 @@ One voter step read through the agreement bit is the dial's two-state kernel `sl
 start's agreement bit (`voter_map_agreeBit`), and through the XOR bit its `not`-conjugate, the same
 kernel with both states swapped by `not` (`voter_map_xorBit`). The whole run read through the agreement
 bit is the `slotKernel κ` run from the start's agreement bit, by strong lumpability, adapted in
-`ZeroParadox/Information/Dial.lean` § XII as `lumps_iff_runLaw_map` (attributed there to Kemeny and
-Snell, not retrieved, and to Dynkin's criterion; sources in `ZeroParadox/Information/Dial.md`, Prior art
-for § XII); the `example` is in `VoterDial.lean` § III.
+`ZeroParadox/Information/Dial.lean` § XII as `lumps_iff_runLaw_map` (its characterisation attributed by
+Wolfer and Watanabe to Kemeny and Snell, and Dynkin's criterion; sources in
+`ZeroParadox/Information/Dial.md`, Prior art for § XII, where Kemeny and Snell are recorded as not
+retrieved); the `example` is in `VoterDial.lean` § III.
 
 What each 0-or-1 statement says: `runLaw_leaves` (`Dial.lean` § XI): for every Markov kernel on a
 carrier whose single points are measurable, the run leaves its start with probability 0 if the kernel
@@ -55,8 +63,10 @@ created.
 
 - Public Lean formalizations of the voter model, PARTLY VERIFIED (source read through the GitHub API
   at the commits named, not elaborated): `formal-dynamics/leanamics` at
-  `9e4a6d62da93356bdb5d77476338f0d835c78414`, `voter/Voter/Lazy.lean` (a lazy synchronous voter model
-  on graphs, laziness fixed at 1/2), `voter/Voter/Meeting.lean` (two tokens with an absorbing diagonal)
+  `9e4a6d62da93356bdb5d77476338f0d835c78414`, `voter/Voter/Lazy.lean` (its "lazy synchronous voter"
+  on graphs: in one step every vertex, independently of the others, keeps its own colour with
+  probability 1/2 and otherwise copies a vertex sampled from a kernel; so its "lazy" and "synchronous"
+  are not this file's lazy and synchronous rules above), `voter/Voter/Meeting.lean` (two tokens with an absorbing diagonal)
   and `voter/Voter/CoalescingDual.lean` (voter / coalescing random walk duality), on its own kernel type
   rather than Mathlib's; and `holgerdell/lean4-voter-model` at
   `0e71e88aa5a1e4c7a8a8dc247dd95e70b2181dc5`, `VoterProcess/Construction.lean` (a voter kernel as
@@ -100,7 +110,8 @@ coordinate flip on the ruler, not a property of the voter chain.
 
 `Reading:` Tim, 2026-12-03: "That loose coupling that only agree at kappa above zero..  that sounds a
 whole lot like the die having its dial above zero..."
-The stay probabilities of the voter are the `trials κ hκ` cylinder masses of the dial
-(`voter_stay_eq_trials`), and at `κ = 0` their sum is ⊤ of `ℝ≥0∞` (the `example` after
-`voter_tsum_stay`).
-`Reading (Claude):` the zero dial and the never-agreeing voter share one series.
+`Statement:` from a disagreeing start, the voter's stay probabilities are the masses `trials κ hκ`
+gives the length-`k` cylinders of ⊥ of `ℕ → Bool` (`voter_stay_eq_trials`, `voter_stay_eq_trials'`),
+at every `κ`; so at `κ = 0` the voter from a disagreeing start and the zero dial have one series of
+stay probabilities, each term 1 (`voter_stay_pow`), and its sum is ⊤ of `ℝ≥0∞` (the `example` at `κ = 0`
+in `VoterDial.lean` § II).
