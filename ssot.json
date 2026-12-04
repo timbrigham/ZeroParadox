@@ -481500,6 +481500,46 @@
           "run_id": "rc-f29e401e-arcp1-2026-12-03",
           "skipped": [],
           "started_utc": "2026-12-03T18:49:15+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "9b070cea04af3c0bbabdd609965488a45f6339ea",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "3ebc7886ab5f56260a12a417d9850b8bb8d9dba5",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "4118850ac93396581790ee66124213b35430e6fa",
+              "path": "ZeroParadox/Information/EnsembleTape.lean"
+            },
+            {
+              "git_blob_id": "7d571053d04d28cd63a05397e2e730de2febe164",
+              "path": "ZeroParadox/Information/VoterDial.lean"
+            },
+            {
+              "git_blob_id": "14d32af79a61bc9c0a86efd76fafb70b1968ef63",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "cc1601260587df6ba3dfbcdd665ff79f0b97ac97",
+              "path": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean"
+            }
+          ],
+          "finished_utc": "2026-12-03T19:28:56+00:00",
+          "line_sha256": "4a06b7826232819b42ed9743b60379f829ef1a106759bb5e9b548e39649e2b4c",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "130183ad3e8d41bafa4f9fbc0f95ee36cb51370d",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/130183ad3e8d41bafa4f9fbc0f95ee36cb51370d.md"
+          },
+          "run_id": "rc-91b26415-arcp2-2026-12-03",
+          "skipped": [],
+          "started_utc": "2026-12-03T19:24:14+00:00"
         }
       ],
       "schema_version": "1"
@@ -482180,7 +482220,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5875,
+        "declarations": 5878,
         "files": 280
       },
       "entries": [
@@ -496193,6 +496233,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0fa98901-c61c-4ba6-b352-c8529203304a",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_epsilon_opow_eq_epsilon_succ",
+            "short": "nfp_epsilon_opow_eq_epsilon_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_epsilon_opow_eq_epsilon_succ",
+            "short": "nfp_epsilon_opow_eq_epsilon_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p/g carried strengthenings (2026-12-04): every base b > 1 lands above b; omega <= b < epsilon-zero lands at epsilon-zero from every seed at or below it; base epsilon_o lands at epsilon_(o+1) (Bancerek 2009 pointer).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -625928,6 +626005,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ac41a578-9df2-43c3-9ac6-f345721551bb",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.lt_nfp_opow_of_one_lt",
+            "short": "lt_nfp_opow_of_one_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.lt_nfp_opow_of_one_lt",
+            "short": "lt_nfp_opow_of_one_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p/g carried strengthenings (2026-12-04): every base b > 1 lands above b; omega <= b < epsilon-zero lands at epsilon-zero from every seed at or below it; base epsilon_o lands at epsilon_(o+1) (Bancerek 2009 pointer).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ac59982c-fc5c-41ad-aa00-89449842a0a0",
           "new": {
             "file": "ZeroParadox/Information/Surprisal.lean",
@@ -646492,6 +646606,43 @@
             ]
           },
           "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c40f6aff-bd06-4fea-ab24-546f636daeb8",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_epsilon0_of_seed_le",
+            "short": "nfp_opow_eq_epsilon0_of_seed_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_epsilon0_of_seed_le",
+            "short": "nfp_opow_eq_epsilon0_of_seed_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Arc p/g carried strengthenings (2026-12-04): every base b > 1 lands above b; omega <= b < epsilon-zero lands at epsilon-zero from every seed at or below it; base epsilon_o lands at epsilon_(o+1) (Bancerek 2009 pointer).",
           "verify": {
             "axioms": null,
             "sorry_free": null

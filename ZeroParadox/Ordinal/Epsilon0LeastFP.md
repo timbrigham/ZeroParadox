@@ -139,6 +139,37 @@ with ⊥ of `Ordinal`**; a rung is ⊥ of its own up-set `Set.Ici rung`, which i
 (`ZeroParadox/Category/GlobalZero.lean`). (`ZeroParadox/Valuation/LocalFloor.lean` uses it for a third,
 subtree-local sense; that is that file's own usage and not what the iteration rule governs.)
 
+## The step axis: prior art (2026-12-04)
+
+Declarations: `nfp_natOpow_eq_omega0`, `epsilon0_le_nfp_opow_of_omega0_le`,
+`nfp_opow_eq_omega0_or_epsilon0_le`, `nfp_opow_eq_omega0_iff`, `nfp_opow_eq_epsilon0`,
+`epsilon0_lt_nfp_opow_of_epsilon0_le`, `lt_nfp_opow_of_one_lt`, `nfp_opow_eq_epsilon0_of_seed_le`,
+`nfp_epsilon_opow_eq_epsilon_succ`.
+
+* **Standard name.** `nfp (b ^ ·) 0`, the limit of `0, 1, b, b ^ b, …` from the seed 0, ⊥ of
+  `Ordinal`, is the tetration `b↑↑ω`.
+* **Bancerek.** G. Bancerek, "Epsilon Numbers and Cantor Normal Form", *Formalized Mathematics* 17(4)
+  (2009), 249–256, DOI 10.2478/v10037-009-0032-8, Mizar MML `ORDINAL5`; not retrieved for this file,
+  cited as a pointer from the 2026-12-03 prior-art review, which records it as stating that `e↑↑ω` is
+  the next epsilon number after an epsilon number `e`. `nfp_epsilon_opow_eq_epsilon_succ` is that
+  statement at `e = ε_o`, the next epsilon number being `ε_(o+1)`, carried to every seed at or below
+  `ε_(o+1)`; at `o = 0` the base ε₀ lands at ε₁ (the `example` after it).
+* **The range `ω ≤ b < ε₀`** landing exactly at ε₀ (`nfp_opow_eq_epsilon0`, and from every seed at or
+  below ε₀, `nfp_opow_eq_epsilon0_of_seed_le`): no classical statement retrieved. The 2026-12-03 review
+  records leads only: Wikipedia's "Epsilon number" page and Hessenberg 1906 (*Grundbegriffe der
+  Mengenlehre*, not retrieved).
+* **Mathlib at the pin.** The base-ω forms are `Ordinal.epsilon_zero_eq_nfp` and
+  `Ordinal.epsilon_add_one_eq_nfp`; a lemma `b ^ ε = ε` for a general base, or an `nfp` of a general
+  base `b ^ ·`: not located as of 2026-12-04, searched as follows: the 2026-12-03 review's grep of
+  `Mathlib/SetTheory/Ordinal/` and of the whole of Mathlib for `^ ε_` and `^ ε₀`; `exact?` at the pin
+  on `b < nfp (b ^ ·) 0` for `1 < b` and on `nfp (ε₀ ^ ·) 0 = ε_1`, both no result; GitHub code search
+  `nfp epsilon opow "epsilon_add_one_eq_nfp" language:Lean` (6 results, `incomplete_results: false`,
+  all copies of Mathlib's `Veblen.lean`) and `"opow_epsilon" "Order.succ" nfp language:Lean` outside
+  Mathlib (0).
+* `lt_nfp_opow_of_one_lt` is the third iterate `b ^ b` read off the tower, and the proof of
+  `nfp_opow_eq_epsilon0_of_seed_le` is the seed argument of `nfp_seed_independent_below_epsilon0`
+  at base `b`; neither is claimed as new mathematics.
+
 ## The first cell from the inside: additive principality, the tail, the edge
 
 Declarations: `eps0_isPrincipal_add`, `add_eps0`, `tailIso`, `tail_type`, `isPrincipal_add_edge`,

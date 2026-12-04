@@ -51,31 +51,35 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   any class of tests whose members satisfy the level bound `μ (U m) ≤ 2⁻ᵐ`, a point of positive mass
   avoids every test in the class. The level bound is used only to make each test's intersection
   `⋂ m, U m` `μ`-null, and `avoidsTests_of_atom_of_null` states the theorem for every class with null
-  intersections, from which `avoidsTests_of_atom` is derived; that class is strictly wider (CONTROL: under
-  `fairTape` the test `U m = univ` for `m ≤ 1`, `∅` after, has an empty intersection and breaks the
-  level bound at level 1, the `example` after `avoidsTests_of_atom_of_null`). `MLRandom_of_atom` is the
+  intersections, from which `avoidsTests_of_atom` is derived. Under `fairTape` that class is strictly
+  wider (a separation witness: the test `U m = univ` for `m ≤ 1`, `∅` after, has an empty intersection
+  and breaks the level bound at level 1, the `example` after `avoidsTests_of_atom_of_null`); under the
+  zero measure every test meets the level bound, so there the two classes coincide (the next
+  `example`). `MLRandom_of_atom` is the
   case `MLTest μ`, whose test enumeration does not consult `μ`. So for a non-computable `μ` this is the
   corpus's notion, not that of Shen, Uspensky and Vereshchagin, who state the atom case for a
   computable measure (§ 5.9.1, p. 176; their further claim, that such a point is a computable sequence,
   is not formalized here; Reimann and Slaman credit it to Levin 1970, their Proposition 3.3, p. 7).
-  Reimann and Slaman, "Measures and their random reals", arXiv:0802.2705v2, p. 1 and § 3.1, p. 6, note
-  the atom case for arbitrary probability measures ("every real x is trivially μ-random if it is a
-  μ-atom"), with tests enumerable in a representation of `μ`; their Definition 3.1 bounds the
-  sum of the `μ`-masses of the cylinders at level `n` by `2⁻ⁿ`, which implies the level bound of
+  Reimann and Slaman, "Measures and their random reals", arXiv:0802.2705v2, note the atom case for
+  arbitrary probability measures, on p. 1 in other words and in § 3.1, p. 6, as "every real x is
+  trivially μ-random if it is a μ-atom", with tests enumerable in a representation of `μ`; their
+  Definition 3.1 (p. 6) bounds, for each `n`, the sum of the `μ`-masses of the cylinders of the strings
+  in the test's `n`-th set, strings of any length, by `2⁻ⁿ`, which implies the level bound of
   `avoidsTests_of_atom` by subadditivity (one way), and their test class itself is not formalized here.
-  CONTROL for the level bound: the constant test at `{w}`, which lacks it whenever `μ {w} > 0`, catches
-  `w` (the `example` after `avoidsTests_of_atom`, at level 1 under `Measure.dirac w`). The converse of
+  CONTROL for the level bound: the constant test at `{w}` catches `w` and lacks the level bound under
+  every `μ` with `μ {w} > 0` (the two `example`s after `avoidsTests_of_atom`: at level 1 under
+  `Measure.dirac w`, and for every such `μ`). The converse of
   `MLRandom_of_atom` fails: some tape is Martin-Löf random for `fairTape` and has `fairTape`-mass 0
   (a CONTROL `example` in § VI). Every tape is random for its own point mass (an `example`, an
   instance of `MLRandom_of_atom`: a reach witness, not a control).
-  The complement map `w ↦ fun n => !(w n)` pushes `trials p hp` forward to `trials (1 - p)`
-  (`map_complement_trials`): it sends the point mass at ⊥ of `ℕ → Bool` to the point mass at ⊤ of
-  `ℕ → Bool`, fixes `fairTape`, and for `p ≠ 1/2` does not preserve `trials p hp` (CONTROL
-  `example`). The same map is `xorOffset ⊤` (an `example` in `ZeroParadox/BottomCannotBe.lean`), so
-  it is a free flip, preserving the law, only at `p = 1/2` (`xorOffset_measurePreserving_iff`,
-  `ZeroParadox/Information/Dial.lean` § X); for `p ≠ 1/2` it carries `trials p hp` to `trials (1 - p)`
-  and ⊥ of `ℕ → Bool` (all-false) to ⊤ of `ℕ → Bool` (all-true) (`map_complement_trials` and the
-  `example`s after it). `Reading:` (ruling 49) the `not` acts on the readout, a ruler flip.
+  The complement map `w ↦ fun n => !(w n)` pushes `trials p hp` forward to `trials (1 - p)` at every
+  `p ≤ 1` (`map_complement_trials`), a different law exactly when `p ≠ 1/2` (CONTROL `example`), and
+  sends ⊥ of `ℕ → Bool` (all-false) to ⊤ of `ℕ → Bool` (all-true) at every `p` (an `example`). At
+  `p = 0` it sends the point mass at ⊥ of `ℕ → Bool` to the point mass at ⊤ of `ℕ → Bool`; at
+  `p = 1/2` it fixes `fairTape` and still exchanges those two members. The same map is `xorOffset ⊤`
+  (an `example` in `ZeroParadox/BottomCannotBe.lean`), so it preserves the law only at `p = 1/2`
+  (`xorOffset_measurePreserving_iff`, `ZeroParadox/Information/Dial.lean` § X). `Reading:` (ruling 49)
+  the `not` acts on the readout, a ruler flip.
   Membership alone does not separate them: `n` falses, the prefix of ⊥ of `ℕ → Bool`, lies in the
   depth-`n` support of `fairTape` (an `example` at the end of § VI). The other controls there: the
   zero measure has empty depth-`n` support, and `trials 1 hp`, the point mass at ⊤ of `ℕ → Bool`, has
@@ -141,8 +145,9 @@ success of `w↾t` keeps `Nat.size t + c`.
   `n ≤ K(w↾n) + c` fails in plain complexity for every infinite binary sequence, since one constant
   `d` gives `K(w↾n) ≤ n − log n + d` at infinitely many `n` (Shen, Uspensky and Vereshchagin,
   Problem 54, p. 44: the result was published by Martin-Löf for conditional complexity, and a
-  reference to earlier unpublished work was given for the unconditional form; stated in the main text
-  as Theorem 99, § 5.6, p. 155). In the pinned library it is
+  reference to earlier unpublished work was given for the unconditional form; the Problem's hint
+  points to Theorems 95 and 99, and Theorem 99, § 5.6, p. 155, states and proves the unconditional
+  form). In the pinned library it is
   `plainK_prefix_le_length_sub_logb_infinitely_often`
   (`KolmogorovMathlib/MonotoneComplexity/PlainPrefixDips.lean`): for `isOptimalConditional U`, one
   real `c` has, for every `w`, infinitely many `n` with `(plainK U (w↾n)).toNat ≤ n − logb 2 n + c`.
@@ -287,13 +292,19 @@ success of `w↾t` keeps `Nat.size t + c`.
 
 - The atom case: Reimann and Slaman (on-disk PDF of arXiv:0802.2705v2, pp. 1, 6 and 7 read) and Shen,
   Uspensky and Vereshchagin § 5.9.1 (cited above). C. P. Porter, "Trivial measures are not so trivial",
-  arXiv 1503.06332 (on-disk PDF, p. 4 read): Proposition 2.8 (i)-(ii), for a computable measure `μ`
-  an atom of `μ` is computable and is `μ`-Martin-Löf random (his Definition 2.5, p. 3, is the level
-  bound `μ(U_i) ≤ 2⁻ⁱ`); the remark after it says part (ii) holds for every randomness notion he
-  considers, "since for each such definition, the non-random sequences are captured in some set of
-  μ-measure zero". That remark is the informal null-set form, for computable `μ`, of
-  `avoidsTests_of_atom_of_null`, which is stated for any measure and any class with null
-  intersections. Standard name adopted: atom (a point of positive mass).
+  arXiv 1503.06332 (on-disk PDF, pp. 3-5 read): Proposition 2.8 (i)-(ii), p. 4, for a computable
+  measure `μ` an atom of `μ` is computable and is `μ`-Martin-Löf random (his Definition 2.5, p. 3,
+  includes the level bound `μ(U_i) ≤ 2⁻ⁱ`, on a uniformly computable sequence of effectively open
+  classes); the remark after it says part (ii) holds for every randomness notion he considers, "since
+  for each such definition, the non-random sequences are captured in some set of μ-measure zero". That
+  remark is the informal null-set form, for computable `μ`, of `avoidsTests_of_atom_of_null`, which is
+  stated for any measure and any class with null intersections. Standard names adopted: atom (a point
+  of positive mass); and for the null-intersection class, the non-effective analogue of Porter's
+  generalized `μ`-Martin-Löf test (his Definition 2.13, p. 5: a uniformly computable sequence of
+  effectively open classes with `lim μ(U_i) = 0`, the tests of weak 2-randomness, which he credits to
+  Kurtz's dissertation, 1981, not retrieved). Porter notes there that each such test's intersection is
+  a `μ`-null `Π⁰₂` class; `avoidsTests_of_atom_of_null` asks only that the intersection be null, with
+  no effectivity and no limit condition.
 - The complement pushforward: `facebookresearch/atlas-lean` at
   `da9b479e19b3604c25ac0b3c7ccda8a4cedc996f`,
   `MathlibExt/Probability/Percolation/Universality/DualConfigLaw.lean`, read through the GitHub API, not
@@ -306,9 +317,14 @@ success of `w↾t` keeps `Nat.size t + c`.
   elaborated. `map_complement_trials` is the same statement for
   `trials p hp` on `ℕ → Bool`, built on `PMF.bernoulli`, and the name follows that file. Mathlib at the
   pin: `ProbabilityTheory.map_bernoulliMeasure` (the pushforward of `bernoulliMeasure x y p` by `f` is
-  `bernoulliMeasure (f x) (f y) p`, one coordinate) and `Measure.infinitePi_map_pi`; a `PMF.bernoulli`
-  form: not located as of 2026-12-03, searched by grep of the pinned Mathlib for theorem names joining
-  `bernoulli` with `not`, `neg`, `compl`, `swap`, `symm` or `one_sub`.
+  `bernoulliMeasure (f x) (f y) p`, one coordinate) and `Measure.infinitePi_map_pi`. `PMF.bernoulli`
+  is deprecated at the pin in favour of `ProbabilityTheory.bernoulliMeasure`. A pushforward of
+  `PMF.bernoulli` by `not`: not located as of 2026-12-04, searched as follows: grep of the pinned
+  Mathlib for theorem names joining `bernoulli` with `not`, `neg`, `compl`, `swap`, `symm` or `one_sub`
+  (2026-12-03); every `bernoulli` hit in `Mathlib/Probability/ProbabilityMassFunction/` read (the
+  definition, `bernoulli_apply`, `support_bernoulli`, `mem_support_bernoulli_iff`,
+  `bernoulli_expectation`, `binomial_one_eq_bernoulli`; none a pushforward by `not`); `exact?` on
+  `(PMF.bernoulli p hp).map (fun b => !b) = PMF.bernoulli (1 - p) _`, no result.
 - Searched, null or count evidence about the query only. Corpus grep of `ZeroParadox/` for
   `of_atom`, `AvoidsTests`, `level bound`, `positive mass` with random or test, and for the complement
   map (`fun w n => !`, `complement`, `map_not`, `xorOffset`): the corpus neighbours are

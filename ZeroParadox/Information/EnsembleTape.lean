@@ -492,6 +492,11 @@ example : fairTape (⋂ m : ℕ, if m ≤ 1 then (Set.univ : Set (ℕ → Bool))
     simp only [le_refl, ite_true, measure_univ] at h1
     norm_num at h1
 
+/-- `Statement:` under the zero measure every test meets the level bound, so there the null class and
+the level-bounded class coincide. -/
+example (U : ℕ → Set (ℕ → Bool)) (m : ℕ) :
+    (0 : Measure (ℕ → Bool)) (U m) ≤ (2⁻¹ : ENNReal) ^ m := by simp
+
 /-- `Statement:` for every measure `μ` on `ℕ → Bool` and every class `𝒯` of tests whose members
 satisfy the level bound `μ (U m) ≤ 2⁻ᵐ` at every level `m`, a point of positive `μ`-mass avoids every
 test in `𝒯`: the level bound makes each intersection `μ`-null (`avoidsTests_of_atom_of_null`). One
@@ -515,6 +520,15 @@ example (w : ℕ → Bool) :
   have := h _ rfl 1
   rw [Measure.dirac_apply_of_mem (Set.mem_singleton w)] at this
   norm_num at this
+
+/-- `Statement:` the constant test at `{w}` breaks the level bound under every measure `μ` with
+`μ {w} > 0`, not only under `Measure.dirac w`. -/
+example (μ : Measure (ℕ → Bool)) (w : ℕ → Bool) (hw : 0 < μ {w}) :
+    ¬ ∀ m : ℕ, μ ({w} : Set (ℕ → Bool)) ≤ (2⁻¹ : ENNReal) ^ m := by
+  intro h
+  have ht : Tendsto (fun m : ℕ => (2⁻¹ : ENNReal) ^ m) atTop (nhds 0) :=
+    ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+  exact hw.ne' (le_antisymm (ge_of_tendsto' ht h) zero_le)
 
 /-- `Statement:` for every measure `μ` on `ℕ → Bool`, a point of positive `μ`-mass is Martin-Löf random
 for `μ` in the corpus's blind-test sense (`MLTest` does not consult `μ`): the case `MLTest μ` of
