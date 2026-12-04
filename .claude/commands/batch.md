@@ -73,9 +73,9 @@ Stage **named paths** first with `mcp__gitRobot__stage(paths=[...])` — never `
 first because `batch.py precommit` reads the working tree but records its verdicts against the
 STAGED content, so the two agree only after staging, and only for the paths you staged: any other
 modified path is still read from disk by the checks and left out of the record. So stage
-everything the checks should vouch for, and leave nothing modified that the commit depends on
-but does not carry, or a green precommit can rest on an unstaged change the commit will not
-include.
+everything the checks should vouch for, and leave nothing modified or untracked that the commit
+depends on but does not carry, or a green precommit can rest on an unstaged change the commit
+will not include.
 
 Then `batch.py precommit` verifies: filters unmoved since start · build green · a `#print axioms`
 entry for every added declaration · every added declaration in `ssot.json` · all checkers at 0 new.
