@@ -20,12 +20,15 @@ plus the claims made in this session that you want checked, one per line. If `$A
 empty, write that list yourself from the conversation; never spawn with an empty topic.
 
 **Caller's job after:** relay the verdicts in plain language, keeping "in the searched set" and
-the searched file count on every not-located verdict you pass on; name anything the session would
-DUPLICATE, and never write a second copy of an existing declaration; in prose, one line and a
-pointer (`R-TOLEAN` step 1). Carry Tim's verbatim rulings to him; revise a Claude-authored line
+the `files_searched` of the search the verdict rests on (each search's own count when searches
+differ) on every not-located verdict you pass on; name anything the session would DUPLICATE, and
+never write a second copy of an existing declaration; in prose, one line and a pointer
+(`R-TOLEAN` step 1). Carry Tim's verbatim rulings to him; revise a Claude-authored line
 when a measurement contradicts it. A verdict (d) covers only the searched set: if you need any
 place the index does not hold (outside every root's `include`, matching an `exclude`, or declared
-out of scope), searching it is a separate job for you, not part of this sweep.
+out of scope), searching it is a separate job for you, not part of this sweep; a verdict (d) on
+a claim that the project lacks a tool or checker is likewise a separate look at the tool's own
+source under `tools/verify/`, which the index does not hold, and is not settled by this sweep.
 
 Spawn the general-purpose Agent (omit `subagent_type`) with this prompt, substituting the topic
 list for `$ARGUMENTS`:
@@ -44,11 +47,12 @@ list for `$ARGUMENTS`:
   `zp-memory` (this project's Claude Code auto-memory folder), `zp-corpus`
   (the Markdown files at the repository root plus `ZeroParadox/**/*.md`), `zp-lean`
   (`ZeroParadox/**/*.lean`, as text) and `zp-tooling` (`tools/**/*.md`, including the rule bodies
-  under `tools/process/`; `.claude/**/*.md`, the published briefs, except `.claude/worktrees/**`; `scripts/*.py`, the Markdown
-  generators, which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`, and the CI report scripts;
-  `scripts/README.md`; and `.zenodo.json`). `status()` lists each root's `include`, `exclude` and
-  `declared_out_of_scope`. One call searches all five and rescans changed files first: leave `fresh`
-  at its default.
+  under `tools/process/`; `.claude/**/*.md`, the published briefs, except `.claude/worktrees/**`;
+  `scripts/*.py`, the Markdown generators, which carry the prose of `BOTTOMELEMENT.md` and
+  `SNAP.md`, and the CI report scripts; `scripts/README.md`; and `.zenodo.json`). `status()` lists
+  each root's `include`, `exclude` and `declared_out_of_scope`. One call searches all five and
+  first re-hashes every file whose size or timestamp moved; an edit that keeps both is caught by
+  the next full hash pass or by `reindex()`. Leave `fresh` at its default.
 - Query syntax: bare words must all occur in one paragraph (a blank-line-bounded block of at most 40
   lines), so a multi-word query misses words that straddle a blank line: prefer single words, a
   quoted phrase or `NEAR`; `"exact phrase"`; `NEAR(a b, 10)`;
@@ -83,9 +87,10 @@ list for `$ARGUMENTS`:
   the `statement`, `files_searched`, `scope_digest` and `content_digest` of the searches it rests
   on, and `decode_replaced` when it is nonzero, and is worded "not located in the searched set", never "absent from the repository".
 - Files the index does not hold are NOT searched: the types listed under
-  `declared_out_of_scope` (for example `.diff`, `.html`, `.json`, the `autobiography/` session
-  transcripts and `ssot.json`), anything outside a root's `include`, and anything matching a root's
-  `exclude` (the citation map under `zp-private`, for example). Say so by quoting the block.
+  `declared_out_of_scope` (for example `.diff`, `.html`, `.json`, the `autobiography/*.jsonl`
+  session transcripts (the `autobiography/` `.md` dialogues are indexed) and `ssot.json`), anything
+  outside a root's `include`, and anything matching a root's `exclude` (the citation map under
+  `zp-private`, for example). Say so by quoting the block.
 - If the tool fails to load, a refusal cannot be satisfied by correcting the call (per its
   `satisfied_when`), or a root is stale, missing or never indexed, report that place as NOT
   SEARCHED and say why. Never substitute another search for it.
@@ -95,9 +100,9 @@ list for `$ARGUMENTS`:
 
 ## The task
 
-Find where the following topic, and each listed claim, already appears in the Zero Paradox
-repository the index's roots name (compare the path in the quoted `statement`; the index reads
-those paths whatever your working directory is):
+Find where the following topic, and each listed claim, already appears in the places the index's
+roots name, which include the auto-memory folder outside the repository (compare the path in the
+quoted `statement`; the index reads those paths whatever your working directory is):
 
 $ARGUMENTS
 
@@ -112,8 +117,8 @@ Search all five roots, in four groups:
    `notes/tim_rulings_*.md` (rulings cited elsewhere are searched by the other groups);
 4. the memory files: root `zp-memory` (its index is `MEMORY.md`).
 
-Each search returns in about a second, so run many variations: at least three per claim on EACH
-axis, not three in all. Vary by POLARITY (how the corpus would say it if it DISAGREED), PART OF
+Each search returns quickly, so run many variations: at least three per claim on EACH axis, not
+three in all. Vary by POLARITY (how the corpus would say it if it DISAGREED), PART OF
 SPEECH (the verb that builds it, not the noun), VOCABULARY (the standard mathematical term and the
 ZP shorthand both) and SPELLING (a symbol in substring mode, its spelled-out name, and the
 identifier form, for example ⊥, `bottom` and `bot`; and every spelling of a symbol, since word mode
