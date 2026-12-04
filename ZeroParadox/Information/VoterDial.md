@@ -23,10 +23,10 @@ reciprocal of the leave-weight, `(K x₀ {x₀}ᶜ)⁻¹`. Standard name: the ex
 at a state, the reciprocal of its leave probability, written as the tail sum of a geometric holding
 time; no textbook statement was retrieved for this file, so none is cited. From an agreeing start
 the leave-weight is 0 and the sum is ⊤ of `ℝ≥0∞` for every `κ` (the `example` before
-`voter_tsum_stay`, which shows that for `κ ≠ 0` the value `κ⁻¹` of `voter_tsum_stay` depends on its
-start; at `κ = 0` both starts give ⊤ of `ℝ≥0∞`). The
-identity of the sum with an expectation over voter runs (under `runLaw`) is not stated here; the
-expectation in the next section is under `trials κ hκ`.
+`voter_tsum_stay`). That `example` beside `voter_tsum_stay` shows the sum depends on the start for
+`κ ≠ 0`: ⊤ of `ℝ≥0∞` from an agreeing start, `κ⁻¹` from `(false, true)`; at `κ = 0` both starts give
+⊤ of `ℝ≥0∞`. The identity of the sum with an expectation over voter runs (under `runLaw`) is not
+stated here; the expectation in the next section is under `trials κ hκ`.
 
 ## Relation to the dial
 
@@ -64,12 +64,13 @@ created.
 
 - Public Lean formalizations of the voter model, PARTLY VERIFIED (source read through the GitHub API
   at the commits named, not elaborated): `formal-dynamics/leanamics` at
-  `9e4a6d62da93356bdb5d77476338f0d835c78414`, `voter/Voter/Lazy.lean` (its "lazy synchronous voter"
-  on graphs: in one step every vertex, independently of the others, keeps its own colour with
-  probability 1/2 and otherwise copies a vertex sampled from a kernel; its "lazy" is not this file's
-  lazy rule, and on two sites, with the kernel that picks the other site, its update is this file's
-  synchronous update `syncVoterMeasure` at `κ = 1/2`, by reading, not elaborated), `voter/Voter/Meeting.lean` (two tokens with an absorbing diagonal)
-  and `voter/Voter/CoalescingDual.lean` (voter / coalescing random walk duality), on its own kernel type
+  `9e4a6d62da93356bdb5d77476338f0d835c78414`, `voter/Voter/Lazy.lean` (read whole and filed on
+  2026-12-04; its "lazy synchronous voter" on graphs: in one step every vertex, independently of the
+  others, keeps its own colour with probability 1/2 and otherwise copies a vertex sampled from a
+  kernel; its "lazy" is not this file's lazy rule, and on two sites, with the kernel that picks the
+  other site, its update is this file's synchronous update `syncVoterMeasure` at `κ = 1/2`, by
+  reading, not elaborated), `voter/Voter/Meeting.lean` (two tokens with an absorbing diagonal) and
+  `voter/Voter/CoalescingDual.lean` (voter / coalescing random walk duality), on its own kernel type
   rather than Mathlib's; and `holgerdell/lean4-voter-model` at
   `0e71e88aa5a1e4c7a8a8dc247dd95e70b2181dc5`, `VoterProcess/Construction.lean` (a voter kernel as
   Mathlib's `Kernel.ofFunOfCountable` with an `IsMarkovKernel` instance). In the files read, the
@@ -115,5 +116,5 @@ whole lot like the die having its dial above zero..."
 `Statement:` from a disagreeing start, the voter's stay probabilities are the masses `trials κ hκ`
 gives the length-`k` cylinders of ⊥ of `ℕ → Bool` (`voter_stay_eq_trials`, `voter_stay_eq_trials'`),
 at every `κ`; so at `κ = 0` the voter from a disagreeing start and the zero dial have one series of
-stay probabilities, each term 1 (`voter_stay_pow`), and its sum is ⊤ of `ℝ≥0∞` (the `example` at `κ = 0`
-in `VoterDial.lean` § II).
+stay probabilities, each term 1 (`voter_stay_pow`, `voter_stay_pow'` at `κ = 0`), and from
+`(false, true)` its sum is ⊤ of `ℝ≥0∞` (the `example` at `κ = 0` in `VoterDial.lean` § II).

@@ -151,8 +151,12 @@ Declarations: `nfp_natOpow_eq_omega0`, `epsilon0_le_nfp_opow_of_omega0_le`,
 
 * **Standard name.** For `1 < b`, `nfp (b ^ ·) 0`, the limit of `0, 1, b, b ^ b, …` from the seed 0,
   ⊥ of `Ordinal`, is the tetration `b↑↑ω` (Bancerek, below, Def. 4, p. 251: the tower starts at 1, the
-  `nfp` iterates at 0, and the two have one supremum). The scope `1 < b` is needed: at base 0 the
-  tower alternates between 1 and 0 (Bancerek (20), p. 251), and at base 1 it stays at 1 (his (17)).
+  `nfp` iterates at 0, and the two have one supremum). At base 1 the two readings also agree:
+  `nfp (1 ^ ·) 0 = 1` (the CONTROL `example` for `epsilon0_le_nfp_opow_of_omega0_le`) and `1↑↑ω = 1`
+  (his (17), p. 251). Base 0 is where they part: the iterates from 0 alternate `0, 1, 0, 1, …`, and
+  their supremum, the `nfp`, is 1 (elaborated in a scratch probe on 2026-12-04, not a corpus
+  `example`), while Bancerek's tower alternates between 1 and 0 ((20), p. 251) and his ω-stage is
+  `lim` of that sequence (Def. 4 (v)), not its supremum.
 * **Bancerek.** G. Bancerek, "Epsilon Numbers and Cantor Normal Form", *Formalized Mathematics* 17(4)
   (2009), 249–256, DOI 10.2478/v10037-009-0032-8, Mizar MML `ORDINAL5`, read. (40), p. 253: for every
   epsilon number `e`, the first epsilon number greater than `e` is `e↑↑ω`. Def. 7, pp. 253–254, indexes
@@ -165,19 +169,38 @@ Declarations: `nfp_natOpow_eq_omega0`, `epsilon0_le_nfp_opow_of_omega0_le`,
   (`1 < a → a < ω → a ^ ω = ω`, `Mathlib/SetTheory/Ordinal/Principal.lean`). (26), p. 252: `1 < α`
   and `1 < β` give `α < α↑↑β`.
 * **Bournez and Guilmant.** O. Bournez and Q. Guilmant, "Surreal fields stable under exponential and
-  logarithmic functions", arXiv:2201.08199v1, read. Definition 1.7, p. 5, writes `ε_α` for a successor
-  `α` as the supremum of `ε_(α−1), ε_(α−1)^ε_(α−1), …`, the tower of `ε_(α−1)`, and `ε₀` as the
-  supremum of `ω, ω^ω, …`. That is the seed-0 case of `nfp_epsilon_opow_eq_epsilon_succ`, stated as a
-  definition.
+  logarithmic functions", arXiv:2201.08199v1, read. Definition 1.7, p. 5, defines the canonical
+  sequence of an epsilon number. Inside it the paper asserts, without proof ("we can write"), that
+  `ε_α` for a successor `α` is the supremum of `ε_(α−1), ε_(α−1)^ε_(α−1), …`, and `ε₀` the supremum
+  of `ω, ω^ω, …`, over an enumeration of the epsilon numbers it presupposes ("Recall that there is
+  some enumeration"). That sequence is the iterates of `ε_(α−1) ^ ·` from the seed 1, after the seed
+  itself, so the asserted identity is `nfp_epsilon_opow_eq_epsilon_succ` at the seed 1, inside its
+  seed range.
 * **The range `ω ≤ b < ε₀`** landing exactly at ε₀ (`nfp_opow_eq_epsilon0`, and from every seed at or
   below ε₀, `nfp_opow_eq_epsilon0_of_seed_le`): no classical statement retrieved. Leads, not
   retrieved: Wikipedia's "Epsilon number" page and Hessenberg 1906 (*Grundbegriffe der Mengenlehre*).
 * **Mathlib at the pin.** The base-ω forms are `Ordinal.epsilon_zero_eq_nfp` and
-  `Ordinal.epsilon_add_one_eq_nfp`; a lemma `b ^ ε = ε` for a general base, or an `nfp` of a general
-  base `b ^ ·`: not located as of 2026-12-04, searched as follows: grep of the whole pinned Mathlib
-  for `^ ε_`, `^ ε₀` and `^ epsilon` (one hit, `Ordinal.omega0_opow_epsilon`, base ω), and for `nfp`
-  in `Veblen.lean`, `Exponential.lean` and `Principal.lean` of `Mathlib/SetTheory/Ordinal/` (base-ω
-  and Veblen-family forms only); `exact?` at the pin on `b < nfp (b ^ ·) 0` for `1 < b` and on
+  `Ordinal.epsilon_add_one_eq_nfp`. The general-operation neighbours are in
+  `Mathlib/SetTheory/Ordinal/Principal.lean`, stated for an arbitrary operation `op`:
+  `Ordinal.nfp_le_of_isPrincipal` (`a < o → IsPrincipal op o → nfp (op a) a ≤ o`) and
+  `Ordinal.op_eq_self_of_isPrincipal` (`op a o = o` when `a < o`, `op a` is normal, and `o` is
+  `op`-principal and a successor limit). At `op = (· ^ ·)` the first gives an UPPER BOUND, `nfp (b ^ ·) b ≤ o`
+  for every exponentially principal `o` above `b`, and the second `b ^ o = o` when that `o` is also a
+  successor limit and `b ^ ·` is normal; with `Ordinal.isPrincipal_opow_omega0` that is
+  `nfp (b ^ ·) b ≤ ω` for `b < ω` (elaborated in a scratch probe, 2026-12-04). The premise is missing
+  at ε₀: the file's TODO, "Prove that the exponential principal ordinals are `0`, `1`, `2`, `ω`, or
+  `ε_ x`", is open at the pin. So the library gives an upper bound behind a premise it does not
+  supply, and the exact landing (`nfp_opow_eq_epsilon0`, `nfp_epsilon_opow_eq_epsilon_succ`) is the
+  corpus's theorem. Not located as of 2026-12-04: an `nfp` EQUALITY for a general base `b ^ ·`
+  (where the iteration lands), a lemma `b ^ ε = ε` for a general base, and a proof that an epsilon
+  number is exponentially principal; searched as follows: grep of the whole pinned Mathlib for `^ ε_`,
+  `^ ε₀` and `^ epsilon` (one hit, `Ordinal.omega0_opow_epsilon`, base ω); for `nfp` in
+  `Veblen.lean`, `Exponential.lean` and `Principal.lean` of `Mathlib/SetTheory/Ordinal/` (base-ω and
+  Veblen-family equalities, and the general-operation bound above); for `IsPrincipal (· ^ ·)` and
+  `IsPrincipal (fun` across the whole pinned Mathlib (hits: `Ordinal.isPrincipal_opow_omega0` at ω,
+  in `Principal.lean`; `Ordinal.isPrincipal_opow_omega` at `ω_ o`, `Ordinal.isPrincipal_opow_ord` and
+  `Ordinal.IsInitial.isPrincipal_opow`, in `Mathlib/SetTheory/Cardinal/Ordinal.lean`; none at an
+  epsilon number); `exact?` at the pin on `b < nfp (b ^ ·) 0` for `1 < b` and on
   `nfp (ε₀ ^ ·) 0 = ε_1`, both no result; GitHub code search
   `nfp epsilon opow "epsilon_add_one_eq_nfp" language:Lean` (6 results, `incomplete_results: false`,
   all copies of Mathlib's `Veblen.lean`) and `"opow_epsilon" "Order.succ" nfp language:Lean` outside

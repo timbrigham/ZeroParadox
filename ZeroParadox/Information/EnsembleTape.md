@@ -55,8 +55,8 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   wider (a separation witness: the test `U m = univ` for `m ≤ 1`, `∅` after, has an empty intersection
   and breaks the level bound at level 1, the `example` after `avoidsTests_of_atom_of_null`); under the
   zero measure every test meets the level bound and every test has a null intersection, so there the
-  two classes coincide (the next two `example`s). `MLRandom_of_atom` is the case `MLTest μ`, whose
-  test enumeration does not consult `μ`. So for a non-computable `μ` this is the
+  two classes coincide (the next two `example`s together). `MLRandom_of_atom` is the case
+  `MLTest μ`, whose test enumeration does not consult `μ`. So for a non-computable `μ` this is the
   corpus's notion, not that of Shen, Uspensky and Vereshchagin, who state the atom case for a
   computable measure (§ 5.9.1, p. 176; their further claim, that such a point is a computable sequence,
   is not formalized here; Reimann and Slaman credit it to Levin 1970, their Proposition 3.3, p. 7).
@@ -75,10 +75,10 @@ the uniform distribution on the set). Every complexity bound here takes an optim
   The complement map `w ↦ fun n => !(w n)` pushes `trials p hp` forward to `trials (1 - p)` at every
   `p ≤ 1` (`map_complement_trials`), a different law exactly when `p ≠ 1/2`: for `p ≠ 1/2` the CONTROL
   `example`, and at `p = 1/2` the `example` fixing `fairTape` (the case `t = ⊤` of
-  `xorOffset_measurePreserving_iff` gives both directions, below), and
-  sends ⊥ of `ℕ → Bool` (all-false) to ⊤ of `ℕ → Bool` (all-true) at every `p` (an `example`). At
-  `p = 0` it sends the point mass at ⊥ of `ℕ → Bool` to the point mass at ⊤ of `ℕ → Bool`; at
-  `p = 1/2` it fixes `fairTape` and still exchanges those two members. The same map is `xorOffset ⊤`
+  `xorOffset_measurePreserving_iff` gives both directions, below). It sends ⊥ of `ℕ → Bool`
+  (all-false) to ⊤ of `ℕ → Bool` (all-true) (an `example`, about the map on points). At `p = 0` it
+  sends the point mass at ⊥ of `ℕ → Bool` to the point mass at ⊤ of `ℕ → Bool`; at `p = 1/2` it
+  fixes `fairTape` and still exchanges the points ⊥ and ⊤ of `ℕ → Bool`. The same map is `xorOffset ⊤`
   (an `example` in `ZeroParadox/BottomCannotBe.lean`), so it preserves the law only at `p = 1/2`
   (`xorOffset_measurePreserving_iff`, `ZeroParadox/Information/Dial.lean` § X). `Reading:` (ruling 49)
   the `not` acts on the readout, a ruler flip.
@@ -300,13 +300,16 @@ success of `w↾t` keeps `Nat.size t + c`.
   classes); the remark after it says part (ii) holds for every randomness notion he considers, "since
   for each such definition, the non-random sequences are captured in some set of μ-measure zero". That
   remark is the informal null-set form, for computable `μ`, of `avoidsTests_of_atom_of_null`, which is
-  stated for any measure and any class with null intersections. Standard names adopted: atom (a point
-  of positive mass); and for the null-intersection class, the non-effective analogue of Porter's
-  generalized `μ`-Martin-Löf test (his Definition 2.13, p. 5: a uniformly computable sequence of
-  effectively open classes with `lim μ(U_i) = 0`, the tests of weak 2-randomness; Porter credits weak
-  2-randomness to Kurtz's 1981 dissertation, not retrieved). Porter notes there that each such test's intersection is
-  a `μ`-null `Π⁰₂` class; `avoidsTests_of_atom_of_null` asks only that the intersection be null, with
-  no effectivity and no limit condition.
+  stated for any measure and any class with null intersections. Standard name adopted: atom (a point
+  of positive mass). The null-intersection condition is a weakening of Porter's generalized
+  `μ`-Martin-Löf test (his Definition 2.13, p. 5: a uniformly computable sequence of effectively open
+  classes with `lim μ(U_i) = 0`, the tests of weak 2-randomness; Porter credits weak 2-randomness to
+  Kurtz's 1981 dissertation, not retrieved), with the effectivity dropped as well: `lim μ(U_i) = 0`
+  gives a `μ`-null intersection, since the intersection lies inside every `U_i`, and the converse is
+  not claimed here (the tests here are arbitrary sequences of sets, not required to decrease). Porter
+  notes there that each such test's intersection is a `μ`-null `Π⁰₂` class;
+  `avoidsTests_of_atom_of_null` asks only that the intersection be null, with no effectivity and no
+  limit condition.
 - The complement pushforward: `facebookresearch/atlas-lean` at
   `da9b479e19b3604c25ac0b3c7ccda8a4cedc996f`,
   `MathlibExt/Probability/Percolation/Universality/DualConfigLaw.lean`, read through the GitHub API, not
