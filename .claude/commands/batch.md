@@ -67,13 +67,18 @@ Prefer **deletion**: measured across one arc, deletions ran a zero error rate wh
 ran roughly one wrong in seven. A label must **name the class it is about** (`check_classes.py`
 requires it, and two notes failed that check on first write).
 
-## Stage 5 — `precommit`, then commit
+## Stage 5 — gitRobot `stage` named paths, `precommit`, then commit
 
-`batch.py precommit` verifies: filters unmoved since start · build green · a `#print axioms` entry
-for every added declaration · every added declaration in `ssot.json` · all checkers at 0 new.
+Stage **named paths** first with `mcp__gitRobot__stage(paths=[...])` — never `-A`. Staging comes
+first because `batch.py precommit` reads the working tree but records its verdicts against the
+STAGED content, so the two agree only after staging, and only for the paths you staged: any other
+modified path is still read from disk by the checks and left out of the record, so the commit
+should carry exactly what you staged.
 
-Then stage **named paths** with `mcp__gitRobot__stage(paths=[...])` — never `-A` — and commit with
-`mcp__gitRobot__commit(message_file=...)`.
+Then `batch.py precommit` verifies: filters unmoved since start · build green · a `#print axioms`
+entry for every added declaration · every added declaration in `ssot.json` · all checkers at 0 new.
+
+Then commit with `mcp__gitRobot__commit(message_file=...)`.
 
 ## Stage 6 — `prepush`, then the gates
 
