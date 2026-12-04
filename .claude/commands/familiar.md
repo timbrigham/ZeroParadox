@@ -28,7 +28,9 @@ when a measurement contradicts it. A verdict (d) covers only the searched set: i
 place the index does not hold (outside every root's `include`, matching an `exclude`, or declared
 out of scope), searching it is a separate job for you, not part of this sweep; a verdict (d) on
 a claim that the project lacks a tool or checker is likewise a separate look at the tool's own
-source under `tools/verify/`, which the index does not hold, and is not settled by this sweep.
+`.py` source, which the index does not hold, and is not settled by this sweep. Nor is a verdict
+(a) or (b) that a tool DOES something when it rests on indexed prose such as `tools/**/*.md` or
+a note: only RUNNING the tool settles that.
 
 Spawn the general-purpose Agent (omit `subagent_type`) with this prompt, substituting the topic
 list for `$ARGUMENTS`:
