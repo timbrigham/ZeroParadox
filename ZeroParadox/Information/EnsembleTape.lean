@@ -497,6 +497,13 @@ the level-bounded class coincide. -/
 example (U : ℕ → Set (ℕ → Bool)) (m : ℕ) :
     (0 : Measure (ℕ → Bool)) (U m) ≤ (2⁻¹ : ENNReal) ^ m := by simp
 
+/-- `Statement:` under the zero measure a test has a null intersection iff it meets the level bound,
+both sides holding for every test. -/
+example (U : ℕ → Set (ℕ → Bool)) :
+    (0 : Measure (ℕ → Bool)) (⋂ m, U m) = 0 ↔
+      ∀ m, (0 : Measure (ℕ → Bool)) (U m) ≤ (2⁻¹ : ENNReal) ^ m := by
+  simp
+
 /-- `Statement:` for every measure `μ` on `ℕ → Bool` and every class `𝒯` of tests whose members
 satisfy the level bound `μ (U m) ≤ 2⁻ᵐ` at every level `m`, a point of positive `μ`-mass avoids every
 test in `𝒯`: the level bound makes each intersection `μ`-null (`avoidsTests_of_atom_of_null`). One

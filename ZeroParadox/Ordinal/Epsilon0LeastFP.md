@@ -141,34 +141,51 @@ subtree-local sense; that is that file's own usage and not what the iteration ru
 
 ## The step axis: prior art (2026-12-04)
 
+The step axis varies the base `b` of the iterated map `b ^ ·` with the seed mostly held at 0, ⊥ of
+`Ordinal`; the seed axis (`first_cell_eq_Iic`) holds the map `ω ^ ·` fixed and varies the seed.
+
 Declarations: `nfp_natOpow_eq_omega0`, `epsilon0_le_nfp_opow_of_omega0_le`,
 `nfp_opow_eq_omega0_or_epsilon0_le`, `nfp_opow_eq_omega0_iff`, `nfp_opow_eq_epsilon0`,
 `epsilon0_lt_nfp_opow_of_epsilon0_le`, `lt_nfp_opow_of_one_lt`, `nfp_opow_eq_epsilon0_of_seed_le`,
 `nfp_epsilon_opow_eq_epsilon_succ`.
 
-* **Standard name.** `nfp (b ^ ·) 0`, the limit of `0, 1, b, b ^ b, …` from the seed 0, ⊥ of
-  `Ordinal`, is the tetration `b↑↑ω`.
+* **Standard name.** For `1 < b`, `nfp (b ^ ·) 0`, the limit of `0, 1, b, b ^ b, …` from the seed 0,
+  ⊥ of `Ordinal`, is the tetration `b↑↑ω` (Bancerek, below, Def. 4, p. 251: the tower starts at 1, the
+  `nfp` iterates at 0, and the two have one supremum). The scope `1 < b` is needed: at base 0 the
+  tower alternates between 1 and 0 (Bancerek (20), p. 251), and at base 1 it stays at 1 (his (17)).
 * **Bancerek.** G. Bancerek, "Epsilon Numbers and Cantor Normal Form", *Formalized Mathematics* 17(4)
-  (2009), 249–256, DOI 10.2478/v10037-009-0032-8, Mizar MML `ORDINAL5`; not retrieved for this file,
-  cited as a pointer from the 2026-12-03 prior-art review, which records it as stating that `e↑↑ω` is
-  the next epsilon number after an epsilon number `e`. `nfp_epsilon_opow_eq_epsilon_succ` is that
-  statement at `e = ε_o`, the next epsilon number being `ε_(o+1)`, carried to every seed at or below
-  `ε_(o+1)`; at `o = 0` the base ε₀ lands at ε₁ (the `example` after it).
+  (2009), 249–256, DOI 10.2478/v10037-009-0032-8, Mizar MML `ORDINAL5`, read. (40), p. 253: for every
+  epsilon number `e`, the first epsilon number greater than `e` is `e↑↑ω`. Def. 7, pp. 253–254, indexes
+  the epsilon numbers as Mathlib's `Ordinal.epsilon` does, and (42), p. 254, is `ε_(succ α) = ε_α↑↑ω`.
+  `nfp_epsilon_opow_eq_epsilon_succ` is (42) at the seed 0, carried to every seed at or below
+  `ε_(o+1)`; at `o = 0` the base ε₀ lands at ε₁ (the `example` after it), and from the seed
+  `succ ε_(o+1)` the base `ε_o` does not land at `ε_(o+1)` (CONTROL `example`). (29), p. 252: `n↑↑ω = ω` for
+  every natural `n > 1`, which is `nfp_natOpow_eq_omega0` at the seed 0, formal prior art in the Mizar
+  library; the in-library neighbour at the Mathlib pin is `Ordinal.opow_omega0`
+  (`1 < a → a < ω → a ^ ω = ω`, `Mathlib/SetTheory/Ordinal/Principal.lean`). (26), p. 252: `1 < α`
+  and `1 < β` give `α < α↑↑β`.
+* **Bournez and Guilmant.** O. Bournez and Q. Guilmant, "Surreal fields stable under exponential and
+  logarithmic functions", arXiv:2201.08199v1, read. Definition 1.7, p. 5, writes `ε_α` for a successor
+  `α` as the supremum of `ε_(α−1), ε_(α−1)^ε_(α−1), …`, the tower of `ε_(α−1)`, and `ε₀` as the
+  supremum of `ω, ω^ω, …`. That is the seed-0 case of `nfp_epsilon_opow_eq_epsilon_succ`, stated as a
+  definition.
 * **The range `ω ≤ b < ε₀`** landing exactly at ε₀ (`nfp_opow_eq_epsilon0`, and from every seed at or
-  below ε₀, `nfp_opow_eq_epsilon0_of_seed_le`): no classical statement retrieved. The 2026-12-03 review
-  records leads only: Wikipedia's "Epsilon number" page and Hessenberg 1906 (*Grundbegriffe der
-  Mengenlehre*, not retrieved).
+  below ε₀, `nfp_opow_eq_epsilon0_of_seed_le`): no classical statement retrieved. Leads, not
+  retrieved: Wikipedia's "Epsilon number" page and Hessenberg 1906 (*Grundbegriffe der Mengenlehre*).
 * **Mathlib at the pin.** The base-ω forms are `Ordinal.epsilon_zero_eq_nfp` and
   `Ordinal.epsilon_add_one_eq_nfp`; a lemma `b ^ ε = ε` for a general base, or an `nfp` of a general
-  base `b ^ ·`: not located as of 2026-12-04, searched as follows: the 2026-12-03 review's grep of
-  `Mathlib/SetTheory/Ordinal/` and of the whole of Mathlib for `^ ε_` and `^ ε₀`; `exact?` at the pin
-  on `b < nfp (b ^ ·) 0` for `1 < b` and on `nfp (ε₀ ^ ·) 0 = ε_1`, both no result; GitHub code search
+  base `b ^ ·`: not located as of 2026-12-04, searched as follows: grep of the whole pinned Mathlib
+  for `^ ε_`, `^ ε₀` and `^ epsilon` (one hit, `Ordinal.omega0_opow_epsilon`, base ω), and for `nfp`
+  in `Veblen.lean`, `Exponential.lean` and `Principal.lean` of `Mathlib/SetTheory/Ordinal/` (base-ω
+  and Veblen-family forms only); `exact?` at the pin on `b < nfp (b ^ ·) 0` for `1 < b` and on
+  `nfp (ε₀ ^ ·) 0 = ε_1`, both no result; GitHub code search
   `nfp epsilon opow "epsilon_add_one_eq_nfp" language:Lean` (6 results, `incomplete_results: false`,
   all copies of Mathlib's `Veblen.lean`) and `"opow_epsilon" "Order.succ" nfp language:Lean` outside
   Mathlib (0).
-* `lt_nfp_opow_of_one_lt` is the third iterate `b ^ b` read off the tower, and the proof of
-  `nfp_opow_eq_epsilon0_of_seed_le` is the seed argument of `nfp_seed_independent_below_epsilon0`
-  at base `b`; neither is claimed as new mathematics.
+* `lt_nfp_opow_of_one_lt`: for every base `1 < b` and every seed `a`, `b < nfp (b ^ ·) a`; at the seed
+  0 it is Bancerek's (26) at `β = ω`. The proof of `nfp_opow_eq_epsilon0_of_seed_le` is the seed
+  argument of `nfp_seed_independent_below_epsilon0` at base `b`. Neither is claimed as new
+  mathematics.
 
 ## The first cell from the inside: additive principality, the tail, the edge
 
@@ -188,9 +205,9 @@ fails at `a = 1`. ε₀ ≠ 0 and ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_zero`
   additive principality), `add_omega0_opow`, `isSuccLimit_of_isPrincipal_add`, `isPrincipal_add_omega0`.
   `Mathlib/SetTheory/Ordinal/FixedPoint.lean`: `apply_lt_nfp`, which with `epsilon_zero_eq_nfp`
   (`Veblen.lean`) is the exponential closure. `Order.covBy_succ` is the cover above. The named
-  declarations here are one-line specializations; the corpus previously re-derived additive principality
-  as local `have`s (ε₀'s in `repr_lt_epsilon0`, `ZeroParadox/Ordinal/PricedInterface.lean`; ε of
-  `succ o`'s in `epsilon_add_one_add_epsilon_succ` here), and ε₀'s limit status as anonymous `example`s
+  declarations here are one-line specializations. The corpus also carries additive principality as local
+  `have`s (ε₀'s in `repr_lt_epsilon0`, `ZeroParadox/Ordinal/PricedInterface.lean`; ε of `succ o`'s in
+  `epsilon_add_one_add_epsilon_succ` here), and ε₀'s limit status as anonymous `example`s
   (`ZeroParadox/Order/SnapCannotBe.lean`, `ZeroParadox/Information/Dial.lean`).
 * Rocq, `rocq-community/hydra-battles` at `ed8e6048018a61b4fe6d7d6f96daf0d63da2eba8`,
   `theories/ordinals/Schutte/AP.v` (read): `AP` is DEFINED by absorption, `zero < α ∧ ∀ β < α, β + α = α`;

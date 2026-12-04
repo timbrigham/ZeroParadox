@@ -23,7 +23,8 @@ reciprocal of the leave-weight, `(K x₀ {x₀}ᶜ)⁻¹`. Standard name: the ex
 at a state, the reciprocal of its leave probability, written as the tail sum of a geometric holding
 time; no textbook statement was retrieved for this file, so none is cited. From an agreeing start
 the leave-weight is 0 and the sum is ⊤ of `ℝ≥0∞` for every `κ` (the `example` before
-`voter_tsum_stay`, which shows that the value `κ⁻¹` of `voter_tsum_stay` depends on its start). The
+`voter_tsum_stay`, which shows that for `κ ≠ 0` the value `κ⁻¹` of `voter_tsum_stay` depends on its
+start; at `κ = 0` both starts give ⊤ of `ℝ≥0∞`). The
 identity of the sum with an expectation over voter runs (under `runLaw`) is not stated here; the
 expectation in the next section is under `trials κ hκ`.
 
@@ -33,10 +34,10 @@ One voter step read through the agreement bit is the dial's two-state kernel `sl
 start's agreement bit (`voter_map_agreeBit`), and through the XOR bit its `not`-conjugate, the same
 kernel with both states swapped by `not` (`voter_map_xorBit`). The whole run read through the agreement
 bit is the `slotKernel κ` run from the start's agreement bit, by strong lumpability, adapted in
-`ZeroParadox/Information/Dial.lean` § XII as `lumps_iff_runLaw_map` (its characterisation attributed by
-Wolfer and Watanabe to Kemeny and Snell, and Dynkin's criterion; sources in
-`ZeroParadox/Information/Dial.md`, Prior art for § XII, where Kemeny and Snell are recorded as not
-retrieved); the `example` is in `VoterDial.lean` § III.
+`ZeroParadox/Information/Dial.lean` § XII as `lumps_iff_runLaw_map`; the `example` is in
+`VoterDial.lean` § III. Sources for that lemma are in `ZeroParadox/Information/Dial.md`, Prior art for
+§ XII: there Wolfer and Watanabe attribute the lumping characterisation to Kemeny and Snell, and,
+separately, Dynkin's criterion is cited as Rogers and Pitman state it.
 
 What each 0-or-1 statement says: `runLaw_leaves` (`Dial.lean` § XI): for every Markov kernel on a
 carrier whose single points are measurable, the run leaves its start with probability 0 if the kernel
@@ -65,8 +66,9 @@ created.
   at the commits named, not elaborated): `formal-dynamics/leanamics` at
   `9e4a6d62da93356bdb5d77476338f0d835c78414`, `voter/Voter/Lazy.lean` (its "lazy synchronous voter"
   on graphs: in one step every vertex, independently of the others, keeps its own colour with
-  probability 1/2 and otherwise copies a vertex sampled from a kernel; so its "lazy" and "synchronous"
-  are not this file's lazy and synchronous rules above), `voter/Voter/Meeting.lean` (two tokens with an absorbing diagonal)
+  probability 1/2 and otherwise copies a vertex sampled from a kernel; its "lazy" is not this file's
+  lazy rule, and on two sites, with the kernel that picks the other site, its update is this file's
+  synchronous update `syncVoterMeasure` at `κ = 1/2`, by reading, not elaborated), `voter/Voter/Meeting.lean` (two tokens with an absorbing diagonal)
   and `voter/Voter/CoalescingDual.lean` (voter / coalescing random walk duality), on its own kernel type
   rather than Mathlib's; and `holgerdell/lean4-voter-model` at
   `0e71e88aa5a1e4c7a8a8dc247dd95e70b2181dc5`, `VoterProcess/Construction.lean` (a voter kernel as

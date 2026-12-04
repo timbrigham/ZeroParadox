@@ -587,6 +587,16 @@ example : Ordinal.nfp (fun x => ω ^ x) (0 : Ordinal.{u}) ≠ Ordinal.epsilon 1 
   rw [nfp_seed_independent_below_epsilon0 0 (zero_le (a := _))]
   exact (veblen_right_strictMono 1 zero_lt_one).ne
 
+-- Statement: CONTROL for `nfp_epsilon_opow_eq_epsilon_succ`, the seed `succ ε_(o+1)`, outside
+-- `a ≤ ε_(o+1)`: at every index `o` the step `ε_o ^ ·` from it does not land at `ε_(o+1)`.
+example (o : Ordinal.{u}) :
+    Ordinal.nfp (fun x => Ordinal.epsilon o ^ x) (Order.succ (Ordinal.epsilon (Order.succ o))) ≠
+      Ordinal.epsilon (Order.succ o) := fun h => by
+  have := Ordinal.le_nfp (fun x => Ordinal.epsilon o ^ x)
+    (Order.succ (Ordinal.epsilon (Order.succ o)))
+  rw [h] at this
+  exact (Order.lt_succ _).not_ge this
+
 -- Statement: the base `b = ω ^ ω`, strictly above ω, lands exactly at ε₀ (`nfp_opow_eq_epsilon0`).
 example : Ordinal.nfp (fun x => (ω ^ ω : Ordinal.{0}) ^ x) 0 = ε₀ :=
   nfp_opow_eq_epsilon0 _ (Ordinal.left_le_opow _ Ordinal.omega0_pos)
