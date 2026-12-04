@@ -19,12 +19,13 @@ work is new, partly new, or already done, and which of the old lines are Tim's o
 plus the claims made in this session that you want checked, one per line. If `$ARGUMENTS` is
 empty, write that list yourself from the conversation; never spawn with an empty topic.
 
-**Caller's job after:** relay the verdicts in plain language, name anything the session would
+**Caller's job after:** relay the verdicts in plain language, keeping "in the searched set" and
+the searched file count on every not-located verdict you pass on; name anything the session would
 DUPLICATE, and never write a second copy of an existing declaration; in prose, one line and a
 pointer (`R-TOLEAN` step 1). Carry Tim's verbatim rulings to him; revise a Claude-authored line
-when a measurement contradicts it. A verdict (d) covers only the searched set: if you need a file
-type the index declares out of scope, searching it is a separate job for you, not part of this
-sweep.
+when a measurement contradicts it. A verdict (d) covers only the searched set: if you need any
+place the index does not hold (outside every root's `include`, matching an `exclude`, or declared
+out of scope), searching it is a separate job for you, not part of this sweep.
 
 Spawn the general-purpose Agent (omit `subagent_type`) with this prompt, substituting the topic
 list for `$ARGUMENTS`:
@@ -36,14 +37,14 @@ list for `$ARGUMENTS`:
 - READ-ONLY. Do not create, modify or delete any file anywhere. No scratch files in the repository.
   (The index's own rescan writes its database outside the repository; that is the tool's write, not
   yours, and is permitted.)
-- Search with `mcp__notesSearch__search`, and with nothing else. Load it with ToolSearch, query
+- Search with `mcp__notesSearch__search` alone; open its hits with Read. Load it with ToolSearch, query
   `select:mcp__notesSearch__search,mcp__notesSearch__status`. It is a full-text index over five
   roots: `zp-private` (under `.claude-local/`, every `.md`, `.lean`, `.txt` and `.log`, plus the
   `.jsonl` under `notes/`, except files matching its `exclude`, such as the citation map),
   `zp-memory` (this project's Claude Code auto-memory folder), `zp-corpus`
   (the Markdown files at the repository root plus `ZeroParadox/**/*.md`), `zp-lean`
   (`ZeroParadox/**/*.lean`, as text) and `zp-tooling` (`tools/**/*.md`, including the rule bodies
-  under `tools/process/`; `.claude/**/*.md`, the published briefs; `scripts/*.py`, the Markdown
+  under `tools/process/`; `.claude/**/*.md`, the published briefs, except `.claude/worktrees/**`; `scripts/*.py`, the Markdown
   generators, which carry the prose of `BOTTOMELEMENT.md` and `SNAP.md`, and the CI report scripts;
   `scripts/README.md`; and `.zenodo.json`). `status()` lists each root's `include`, `exclude` and
   `declared_out_of_scope`. One call searches all five and rescans changed files first: leave `fresh`
@@ -57,7 +58,8 @@ list for `$ARGUMENTS`:
   `path_glob` (`notes/tim_rulings_*.md`; `**/` crosses folders).
 - Counts: `total` (paragraphs) and `total_files` are exact whatever `limit` is, and `truncated` says
   how many results were not returned. `limit: 0` returns counts only; `group_by_file: true` returns
-  one row per file. Page with `offset` before you report a list as complete.
+  one row per file, and there `total` still counts paragraphs while `truncated` counts files not
+  returned. Page with `offset` before you report a list as complete.
 - Coverage is the control for freshness, not for the query. Every successful response carries
   `complete` and one `coverage` entry per root REQUESTED; a refusal carries only `ok`, `error_type`,
   `error` and `satisfied_when`. A root you asked for that is missing from `coverage`, or
@@ -72,12 +74,14 @@ list for `$ARGUMENTS`:
   substring mode).
 - Every answer states its own scope. A successful search carries `searched`: `statement` (each
   root's path, `include` and `exclude`, its file count and content-hash time, any `path_glob`, a
-  "Not searched:" clause and the types the configuration declares out of scope), `files_searched`,
-  `roots`, `path_glob`, `scope_digest` (a hash of the selection rules, not of the query) and
-  `content_digest` (a hash over the searched files' content). Every absence you report rests on
-  that block: a "not located", a verdict (d), or a zero that supports any verdict QUOTES the
-  `statement`, `files_searched`, `scope_digest` and `content_digest` of the searches it rests on,
-  and is worded "not located in the searched set", never "absent from the repository".
+  "Not searched:" clause, the types the configuration declares out of scope, and a sentence naming
+  any searched file that was not valid UTF-8), `files_searched`, `roots`, `path_glob`,
+  `decode_replaced` and `decode_replaced_paths` (the count and paths of those files, whose
+  undecodable bytes a match can miss), `scope_digest` (a hash of the selection rules, not of the
+  query) and `content_digest` (a hash over the searched files' content). Every absence you report
+  rests on that block: a "not located", a verdict (d), or a zero that supports any verdict QUOTES
+  the `statement`, `files_searched`, `scope_digest` and `content_digest` of the searches it rests
+  on, and `decode_replaced` when it is nonzero, and is worded "not located in the searched set", never "absent from the repository".
 - Files the index does not hold are NOT searched: the types listed under
   `declared_out_of_scope` (for example `.diff`, `.html`, `.json`, the `autobiography/` session
   transcripts and `ssot.json`), anything outside a root's `include`, and anything matching a root's
@@ -125,8 +129,8 @@ from truncated output.
 For each claim: the earlier appearances that matter (file:line, the date if the file carries one,
 one line on what it says), the search log, then ONE verdict. The log is owed for EVERY verdict,
 not only (d): each query with its mode, roots, `path_glob`, `total`, `complete`, `glob_files`,
-and its `searched` block's `statement`, `files_searched`, `scope_digest` and `content_digest`
-(a block shared by several queries is quoted once and referred to). List every place reported
+and its `searched` block's `statement`, `files_searched`, `scope_digest`, `content_digest` and,
+when nonzero, `decode_replaced` (a block shared by several queries is quoted once and referred to). List every place reported
 NOT SEARCHED, with the reason.
 
 - **(a) ALREADY IN THE CORPUS** — name the declaration(s) the new work restates.
