@@ -482638,8 +482638,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6159,
-        "files": 289
+        "declarations": 6218,
+        "files": 290
       },
       "entries": [
         {
@@ -483764,6 +483764,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0161a168-8064-4af5-8bc7-e901ee7b3563",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_wordTape_levelFlip",
+            "short": "walsh_wordTape_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_wordTape_levelFlip",
+            "short": "walsh_wordTape_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "01699162-d47c-4268-a937-18b7e2ea4b93",
           "new": {
             "file": "ZeroParadox/Settheory/ForkDuality.lean",
@@ -484504,6 +484541,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0244976b-38a7-4aaa-8df1-fe650f6744de",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_iff_levelFlip_of_bijective",
+            "short": "actsFactorwise_iff_levelFlip_of_bijective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_iff_levelFlip_of_bijective",
+            "short": "actsFactorwise_iff_levelFlip_of_bijective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "024da992-35bd-409a-a97c-bae94fd915c0",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -484755,6 +484829,43 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "027b9b56-68b9-4c5d-b203-ef01fd17c7fe",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_bijective_iff",
+            "short": "isProductMap_bijective_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_bijective_iff",
+            "short": "isProductMap_bijective_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -486133,6 +486244,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "042d37e9-afab-4f75-80f2-14cd51131341",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ActsFactorwise",
+            "short": "ActsFactorwise"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ActsFactorwise",
+            "short": "ActsFactorwise",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -494451,6 +494599,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0c74d1db-9d9d-4d61-b039-ebda33106f9c",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixMono_fixes_nil",
+            "short": "prefixMono_fixes_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixMono_fixes_nil",
+            "short": "prefixMono_fixes_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0c77c1e7-9290-45dd-9116-9ff101cf3e0b",
           "new": {
             "file": "ZeroParadox/State/QubitSign.lean",
@@ -499717,6 +499902,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "124e1c03-a763-46c9-a8f9-2370477cba2e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_isTreeAut",
+            "short": "vertexFlipAt0_isTreeAut"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_isTreeAut",
+            "short": "vertexFlipAt0_isTreeAut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "126909b4-25a7-4cfd-b8a3-a9bb237da843",
           "new": {
             "file": "ZeroParadox/Ordinal/OrdinalChoiceEssential.lean",
@@ -501192,6 +501414,43 @@
             ]
           },
           "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "13d9ac7a-7353-4fac-bd91-30eb2fb6e023",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_insert",
+            "short": "levelFlip_insert"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_insert",
+            "short": "levelFlip_insert",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -506248,6 +506507,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "19bd3b5c-fe2c-47e6-8003-f788d53a2e91",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_adj_iff",
+            "short": "vFlip_adj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_adj_iff",
+            "short": "vFlip_adj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "19cc458b-33f5-4773-870a-4eb01ff2f357",
           "new": {
             "file": "ZeroParadox/Settheory/Tarski.lean",
@@ -506537,6 +506833,43 @@
             ]
           },
           "reason": "Land DepthIsWait: endVal on End is the first hitting time det of its digit tape, read in ENat (2026-11-10).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1a1375a0-3321-430c-b3b7-e1028540a6e6",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0",
+            "short": "vertexFlipAt0"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0",
+            "short": "vertexFlipAt0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -515553,6 +515886,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "256f3f16-03ec-4901-96ab-8ef31e752f4e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fin2_add_one_add_one",
+            "short": "fin2_add_one_add_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fin2_add_one_add_one",
+            "short": "fin2_add_one_add_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "258050cf-dd93-4986-befd-c3014536c968",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -519940,6 +520310,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2a2ac455-54bd-42dd-8d3a-c6e13de37f9b",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.card_levelFlips",
+            "short": "card_levelFlips"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.card_levelFlips",
+            "short": "card_levelFlips",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2a2f0aed-ece4-4907-b6e3-9302dbb43256",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -523894,6 +524301,43 @@
             ]
           },
           "reason": "Dial § XII every-window subsection: n-time reversal under detailed balance for any observer, and coarse_graining_trade.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2ec592cf-fee0-4ec6-b3d4-0844edb06332",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_pullback_eq_map",
+            "short": "levelFlip_pullback_eq_map"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_pullback_eq_map",
+            "short": "levelFlip_pullback_eq_map",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -538845,6 +539289,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4031ea4c-947a-40a7-9a17-1f64089d30fb",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_of_le_one",
+            "short": "isProductMap_of_le_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_of_le_one",
+            "short": "isProductMap_of_le_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4033fe02-0009-49d9-97f3-8a86f7356244",
           "new": {
             "file": "ZeroParadox/Category/DieNucleus.lean",
@@ -545090,6 +545571,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "47559715-7f44-4584-85c2-363be45e7cc5",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_mono",
+            "short": "vFlip_mono"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_mono",
+            "short": "vFlip_mono",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4756bf09-db5d-40e1-acb2-8c1eec5bb639",
           "new": {
@@ -546880,6 +547398,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "494f5fed-374c-4cbc-b3e1-4d28dd2c0139",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_of_bijections_is_levelFlip",
+            "short": "prod_of_bijections_is_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_of_bijections_is_levelFlip",
+            "short": "prod_of_bijections_is_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "495b8f6f-122a-441b-8423-b97b40699e30",
           "new": {
             "file": "ZeroParadox/Ordinal/NormalBand.lean",
@@ -547240,6 +547795,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "49cfddd4-8c70-41e0-bd2a-7ca8822844fe",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2",
+            "short": "haar2"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2",
+            "short": "haar2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -549818,6 +550410,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4cc68652-7dc6-4abf-880c-a99ab89a191f",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_apply_eq_iff",
+            "short": "levelFlip_apply_eq_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_apply_eq_iff",
+            "short": "levelFlip_apply_eq_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4ccaa25a-90ac-4b2b-8511-858f6cd5bc67",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -550392,6 +551021,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4d7cc70f-6858-4066-aa1d-8d6724772fac",
+          "new": {
+            "file": "ZeroParadox/Valuation/PadicTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.treeIso_fixes_root",
+            "short": "treeIso_fixes_root"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PadicTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.treeIso_fixes_root",
+            "short": "treeIso_fixes_root",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553623,6 +554289,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5109f557-2660-4440-99bc-53438a1b4386",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_ne_levelFlip",
+            "short": "vertexFlipAt0_ne_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_ne_levelFlip",
+            "short": "vertexFlipAt0_ne_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -559352,6 +560055,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "578869d2-35ff-4222-85b8-c6ebfdd5daf1",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_pullback_bell",
+            "short": "vertexFlipAt0_pullback_bell"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_pullback_bell",
+            "short": "vertexFlipAt0_pullback_bell",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5788fba5-5b41-4ec5-b9bf-0b4ea0c04843",
           "new": {
             "file": "ZeroParadox/Order/DieBranches.lean",
@@ -565041,6 +565781,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "5d5d9f1f-ddf2-42d8-a3e2-84b7ec4e44ff",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordTape_levelFlip",
+            "short": "wordTape_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordTape_levelFlip",
+            "short": "wordTape_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5d76cff6-e38f-488d-9727-f687d80c7849",
           "new": {
@@ -566594,6 +567371,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5f24db93-25ad-459e-8028-f85abfa77131",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_apply",
+            "short": "vertexFlipAt0_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_apply",
+            "short": "vertexFlipAt0_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5f25dc38-5449-4f7b-9323-cb9d45b0c6dd",
           "new": {
             "file": "ZeroParadox/Order/UpAndOver.lean",
@@ -567537,6 +568351,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "60171bf6-cf8f-489d-b3c2-7fd8029b237f",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip",
+            "short": "levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip",
+            "short": "levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -572873,6 +573724,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "66779ff8-e1f1-459c-bf54-faa9b9b615f4",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_isProductMap",
+            "short": "levelFlip_isProductMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_isProductMap",
+            "short": "levelFlip_isProductMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "667db41e-ec52-413f-b315-a0735209d2ee",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -575991,6 +576879,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6a23fac7-c1a0-46f2-96a5-6a024a9d9008",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_iff_isProductMap",
+            "short": "actsFactorwise_iff_isProductMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_iff_isProductMap",
+            "short": "actsFactorwise_iff_isProductMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6a27ba16-f29a-4e40-8b54-386012323190",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -576017,6 +576942,43 @@
             ]
           },
           "reason": "Dial.lean § XI (2026-11-26): the dial on the die. A Markov kernel subordinate to the step relation (a Markov chain whose directed graph lies in Motion.step, Levin-Peres-Wilmer Rem. 1.24); the chain law by Ionescu-Tulcea (Kernel.trajMeasure); geometric holding identified with trials p; almost every run leaves iff leaving has positive weight; controls: no kernel at a point with no step, absorbing points have leave-weight 0, ofFun forces Dirac.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6a35a9f9-6a5b-47b7-bd53-ab1dc22b17f5",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isTreeAut_of_actsFactorwise_bijective",
+            "short": "isTreeAut_of_actsFactorwise_bijective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isTreeAut_of_actsFactorwise_bijective",
+            "short": "isTreeAut_of_actsFactorwise_bijective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -579625,6 +580587,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6e2b2216-d535-4f12-8368-9bcdc7f9bb7d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_comm",
+            "short": "levelFlip_comm"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_comm",
+            "short": "levelFlip_comm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6e3696a3-6e7a-4522-8a9d-a042123cd654",
           "new": {
             "file": "ZeroParadox/Ordinal/NormalBand.lean",
@@ -581366,6 +582365,43 @@
             ]
           },
           "reason": "Typicality bridge (2026-11-01): CrossingTrials § IV-VII — almost surely gives some run; zero-block tests; typicality as an explicit hypothesis; the slot machine as a die motion.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7062e244-2bce-4696-a337-d9c478b5e3fa",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.swapLin",
+            "short": "swapLin"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.swapLin",
+            "short": "swapLin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -586378,6 +587414,43 @@
             ]
           },
           "reason": "Die extension: OVER selection (data/total), OVER trichotomy at a point, fan-in and reversal (Die.lean § VIII-X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "766aaaed-8a9f-4821-ba33-9bcd788d9766",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sum_two_pow_add_one",
+            "short": "sum_two_pow_add_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sum_two_pow_add_one",
+            "short": "sum_two_pow_add_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -594543,6 +595616,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "7f81d987-494c-4aca-bdad-4e452a6430c4",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_smul_walsh_of_levelFlip_eigen",
+            "short": "eq_smul_walsh_of_levelFlip_eigen"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_smul_walsh_of_levelFlip_eigen",
+            "short": "eq_smul_walsh_of_levelFlip_eigen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "7f83f785-6e1f-4c4d-b52b-eea46eab1fa1",
           "new": {
@@ -598788,6 +599898,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "843080b8-bfc9-4aa5-97e6-410ea8696ea3",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_eq_indicator_support",
+            "short": "prod_eq_indicator_support"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_eq_indicator_support",
+            "short": "prod_eq_indicator_support",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "8431249f-bdf6-45c5-8e91-f7c2ea53f65b",
           "new": {
@@ -599601,6 +600748,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "852e69a0-b3d2-43c2-ae3b-61d4351d7541",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_not_map",
+            "short": "vertexFlipAt0_not_map"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_not_map",
+            "short": "vertexFlipAt0_not_map",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -601457,6 +602641,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "877aa4a5-bba7-44b3-a02d-2a9cf7173c81",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_isTreeAut",
+            "short": "levelFlip_isTreeAut"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_isTreeAut",
+            "short": "levelFlip_isTreeAut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -607991,6 +609212,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "900fbc83-10a3-4d32-8c07-b256be1b8c23",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordResidue_flipAll",
+            "short": "wordResidue_flipAll"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordResidue_flipAll",
+            "short": "wordResidue_flipAll",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "90138548-0b9a-49fc-b5ec-768dea2547df",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -609874,6 +611132,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "91cb6188-cb1b-488d-9d2a-968b90bec627",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instDecidableIsTreeAut",
+            "short": "instDecidableIsTreeAut"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instDecidableIsTreeAut",
+            "short": "instDecidableIsTreeAut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -622066,6 +623361,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "9f0db800-8676-4bbb-a780-59dd46faac05",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_of_bijective_le_one",
+            "short": "levelFlip_of_bijective_le_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_of_bijective_le_one",
+            "short": "levelFlip_of_bijective_le_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "9f137136-d4b1-4633-8101-0f543e8aa755",
           "new": {
@@ -623409,6 +624741,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a05613c1-b3f9-41d6-8ddf-3cd52f0b4631",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixAut_bounded_fixes_nil",
+            "short": "prefixAut_bounded_fixes_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixAut_bounded_fixes_nil",
+            "short": "prefixAut_bounded_fixes_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a06d7035-34d8-42db-9a6c-b0b9da7df1c1",
           "new": {
             "file": "ZeroParadox/DieSameness.lean",
@@ -624550,6 +625919,43 @@
             ]
           },
           "reason": "AxiomLedger: axiom-profile ledger gate over KleeneChoiceFree (sqrt projections, 14 same-statement bridges, ledger data)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a1cb38ab-923f-437f-bc03-d88ab67ef192",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.card_treeAut_two",
+            "short": "card_treeAut_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.card_treeAut_two",
+            "short": "card_treeAut_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -626877,6 +628283,43 @@
             ]
           },
           "reason": "Ball line landed in BallLine.lean: closed balls about 0 of Q_2 indexed by Z, covers at vertices, none at the ends, radius chart",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a50e7b15-833b-4d21-bd54-7b095a24dbcb",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_of_isProductMap",
+            "short": "actsFactorwise_of_isProductMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_of_isProductMap",
+            "short": "actsFactorwise_of_isProductMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -632248,6 +633691,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ab29b80e-21e8-4432-9ded-616933501d59",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.root_vertexFlipAt0_not_comm",
+            "short": "root_vertexFlipAt0_not_comm"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.root_vertexFlipAt0_not_comm",
+            "short": "root_vertexFlipAt0_not_comm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ab327711-d4e5-4897-ab02-4f128af3455f",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -632936,6 +634416,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "abc2fea6-90ed-4927-94a9-604bd09326a0",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_of_actsFactorwise",
+            "short": "isProductMap_of_actsFactorwise"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_of_actsFactorwise",
+            "short": "isProductMap_of_actsFactorwise",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637224,6 +638741,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b031e075-14c0-478c-9ac8-6d5b88428a5c",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2_vertexFlipAt0",
+            "short": "haar2_vertexFlipAt0"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2_vertexFlipAt0",
+            "short": "haar2_vertexFlipAt0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b032721e-9326-487a-bf81-a08de4954dd9",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -638260,6 +639814,43 @@
             ]
           },
           "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b14e73ff-a816-4b11-863e-e497dc5f676d",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip",
+            "short": "vFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip",
+            "short": "vFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -640428,6 +642019,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b3877f16-ca57-4fd5-bae1-01c899aacbbe",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelSwap_not_actsFactorwise",
+            "short": "levelSwap_not_actsFactorwise"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelSwap_not_actsFactorwise",
+            "short": "levelSwap_not_actsFactorwise",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b38f8e95-258b-436f-b561-9283e9c56397",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -641878,6 +643506,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "b5497056-b7d7-4f3d-8c90-8d57500a0a5e",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_nil",
+            "short": "vFlip_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_nil",
+            "short": "vFlip_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "b54a2f6a-075f-4e8f-973d-9e190d6e0775",
           "new": {
@@ -642606,6 +644271,43 @@
             ]
           },
           "reason": "twin de-scar: <base>_<FileBasename> file-suffix rename",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b5dfb4ba-68ce-4b25-98d3-82cc142ea013",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_length",
+            "short": "vFlip_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_length",
+            "short": "vFlip_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -647915,6 +649617,43 @@
             ]
           },
           "reason": "Die v2 final batch: the four corners as die motions and the tower as a span of motions (experimental PoleCorners / PoleCornersBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bbfc1f85-9b78-4cbd-bc6d-719f3b186afd",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox.IsTreeAut",
+            "qualified": "ZeroParadox.IsTreeAut.actsFactorwise_iff",
+            "short": "actsFactorwise_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsTreeAut",
+            "qualified": "ZeroParadox.IsTreeAut.actsFactorwise_iff",
+            "short": "actsFactorwise_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654009,6 +655748,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c3188caa-7f32-4b21-a984-c1f33ed415b8",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.const_actsFactorwise_not_levelFlip",
+            "short": "const_actsFactorwise_not_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.const_actsFactorwise_not_levelFlip",
+            "short": "const_actsFactorwise_not_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c3276ea4-a4cc-4990-a0f4-fe457b83975e",
           "new": {
             "file": "ZeroParadox/Settheory/QuineHost.lean",
@@ -654221,6 +655997,43 @@
             ]
           },
           "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c34ce60f-0f71-4d62-aa57-6a013942a354",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haar_not_levelFlip0_eigen",
+            "short": "haar_not_levelFlip0_eigen"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haar_not_levelFlip0_eigen",
+            "short": "haar_not_levelFlip0_eigen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654970,6 +656783,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c42ef3e3-11cd-4c79-9f6b-eaffcf26424f",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2_vertexFlip_one",
+            "short": "haar2_vertexFlip_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2_vertexFlip_one",
+            "short": "haar2_vertexFlip_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c4305a4d-787a-4f68-a350-7d183027fa09",
           "new": {
             "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
@@ -655186,6 +657036,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c48b47e1-fc93-4e14-b853-0a56bcddda6d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlip",
+            "short": "vertexFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlip",
+            "short": "vertexFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -655773,6 +657660,43 @@
             ]
           },
           "reason": "AxiomLedger: axiom-profile ledger gate over KleeneChoiceFree (sqrt projections, 14 same-statement bridges, ledger data)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c535e11e-53e2-47c7-ac01-e2d7b619102e",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_involutive",
+            "short": "vFlip_involutive"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_involutive",
+            "short": "vFlip_involutive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -686226,6 +688150,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e548e011-b97e-4180-83ab-edaad8cd632b",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsTreeAut",
+            "short": "IsTreeAut"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsTreeAut",
+            "short": "IsTreeAut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e5524c4b-2cca-432d-bdef-a56c4f85aa8d",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -693114,6 +695075,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "ec417e65-f48b-42c3-a951-c80233a36823",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fin2_inj_cases",
+            "short": "fin2_inj_cases"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fin2_inj_cases",
+            "short": "fin2_inj_cases",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "ec4518b9-531f-4139-a374-dfea3432fc47",
           "new": {
@@ -695486,6 +697484,43 @@
             ]
           },
           "reason": "New files Die.lean + DieCannotBe.lean — the die: order-free Motion, switches, existence premises (provisional)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ee5450cc-854f-4d9f-a578-c144754902b3",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cons_zero_moves_nil",
+            "short": "cons_zero_moves_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cons_zero_moves_nil",
+            "short": "cons_zero_moves_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -700147,6 +702182,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f4337da2-6332-4f1d-9955-eba06fb128b5",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_injective",
+            "short": "levelFlip_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_injective",
+            "short": "levelFlip_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f4489946-4332-4a2f-8857-2a41cf1565bb",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -703093,6 +705165,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "f73060f3-6baf-4b4c-8493-1c813eb7738c",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_prefix_iff",
+            "short": "vFlip_prefix_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_prefix_iff",
+            "short": "vFlip_prefix_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "f7342319-cab2-4c9f-957e-445605cda328",
           "new": {
@@ -704364,6 +706473,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f8b780e0-6411-4853-8b41-552593455ca8",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsProductMap",
+            "short": "IsProductMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsProductMap",
+            "short": "IsProductMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -710693,6 +712839,43 @@
             ]
           },
           "reason": "Complexity half of the refuted K-ratio bridge for the scale chain 2^n: conditional complexity given the index bounded, plain complexity unbounded, with a control",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ffa9e6a3-125e-41ee-a066-67b66def82ca",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_involutive",
+            "short": "levelFlip_involutive"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_involutive",
+            "short": "levelFlip_involutive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null

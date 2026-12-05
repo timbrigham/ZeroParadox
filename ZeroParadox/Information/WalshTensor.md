@@ -41,6 +41,62 @@ pure tensors. Not every function is a pure tensor: `bellIndicator_not_pure` (the
 of `n` copies of `Fin 2 → ℝ` has dimension `2n` (`finrank_qubit_pi`), the tensor power and the
 functions on words `2 ^ n`.
 
+## Symmetries (§ E)
+
+Two kinds of flip act on depth-`n` words. A LEVEL FLIP (`levelFlip T`) adds `1` to the letters at a set
+`T` of levels, the same at every vertex of a level; in standard terms, the translations of the group
+`(ZMod 2) ^ n`, whose characters are the Walsh functions (standard, not formalized as such here). A VERTEX FLIP (`vertexFlip`, and `vFlip` on
+`Vtx` words in `ZeroParadox/Order/DieBranches.lean` § VII) swaps the two subtrees below one vertex of the
+binary tree and changes nothing elsewhere.
+
+- Walsh product ⇒ eigenvector of every level flip (`walsh_wordTape_levelFlip`, eigenvalue
+  `(-1) ^ |S ∩ T|`). The converse also holds: an eigenvector of every single-level flip is a scalar
+  multiple of a Walsh product (`eq_smul_walsh_of_levelFlip_eigen`). The control
+  `haar_not_levelFlip0_eigen`: the Haar-type function `haar2` is not an eigenvector of the level-`0`
+  flip, though it is a pure tensor (§ D).
+- Level flip ⇒ pure tensor of single-level maps (`levelFlip_pullback_eq_map`: `swapLin` at the flipped
+  levels, the identity elsewhere). Vertex flips need not be: `vertexFlipAt0_not_map`, a controlled flip,
+  since its pullback sends a pure tensor to `bellIndicator` (`vertexFlipAt0_pullback_bell`). `haar2` is an
+  eigenvector of the vertex flips at depth `1` (`haar2_vertexFlipAt0`, `haar2_vertexFlip_one`). Vertex flips
+  need not commute (`root_vertexFlipAt0_not_comm`); level flips always do (`levelFlip_comm`).
+- Vertex flips preserve and reflect the prefix order and adjacency in `tree` (`vFlip_prefix_iff`,
+  `vFlip_adj_iff`). The automorphism group of the rooted binary tree is the iterated wreath product of
+  `ZMod 2`; Mathlib has `IteratedWreathProduct` (`Mathlib/GroupTheory/RegularWreathProduct.lean`), and
+  the file checks only its order at depth `2`. No isomorphism between that group and the vertex flips is
+  stated here.
+- The root. Automorphism ⇒ fixes the root, in three forms: every graph automorphism of `tree`
+  (`treeIso_fixes_root`, `ZeroParadox/Valuation/PadicTree.lean`), every bijection of the words of length
+  at most `n` preserving and reflecting the prefix order (`prefixAut_bounded_fixes_nil`), and every
+  prefix-monotone map with `[]` in its range (`prefixMono_fixes_nil`). The converse fails: prepend-`0`
+  preserves and reflects the prefix order and moves `[]` (`cons_zero_moves_nil`). Moving
+  the root needs the unrooted `3`-regular Bruhat–Tits tree of `ℚ₂`, acted on by `PGL(2, ℚ₂)`; whether
+  `tree` embeds in it as a rooted subtree is the open `EmbedsAsRootedSubtree` in `PadicTree.lean`, and
+  nothing here settles it.
+- Flipping every letter sends the residue `r` to `-1 - r` in `ZMod (2 ^ n)` (`wordResidue_flipAll`); its
+  infinite-depth counterpart on ℤ_[2] is `padicTape_neg_one_sub` (`ZeroParadox/Order/DieBranches.lean`
+  § V). The control: the level-`0` flip alone is not `r ↦ -1 - r`.
+
+## Which bijections act factorwise (§ F)
+
+A map `σ` of depth-`n` words ACTS FACTORWISE (`ActsFactorwise`) when pulling back along it is
+`PiTensorProduct.map` of a family of linear maps on `Fin 2 → ℝ`.
+
+- Acts factorwise ⇔ product map (`actsFactorwise_iff_isProductMap`, `σ w i = τ i (w i)`), for every `σ`,
+  bijective or not. Bijective product map ⇔ level flip (`isProductMap_bijective_iff`).
+- The classification: for a bijection, acts factorwise ⇔ level flip
+  (`actsFactorwise_iff_levelFlip_of_bijective`). Its only hypothesis is bijectivity; the tree form,
+  for a tree automorphism `IsTreeAut` (`IsTreeAut.actsFactorwise_iff`), is a corollary, and a bijection
+  acting factorwise is a tree automorphism (`isTreeAut_of_actsFactorwise_bijective`).
+- Controls. Bijectivity is consumed: the constant map acts factorwise and is no level flip
+  (`const_actsFactorwise_not_levelFlip`). Being a bijection is not enough: exchanging the two letters at
+  depth `2` does not act factorwise (`levelSwap_not_actsFactorwise`). At depth at most `1` every bijection
+  is a level flip (`levelFlip_of_bijective_le_one`), so the first tree automorphism that is not one is at
+  depth `2`: `vertexFlipAt0` (`vertexFlipAt0_isTreeAut`, and `vertexFlipAt0_not_map`). Counts: `2 ^ n`
+  level flips (`card_levelFlips`); `8` tree automorphisms at depth `2` (`card_treeAut_two`).
+- `Reading:` in quantum-computing terms the level flips are the Pauli-X strings and the vertex flips
+  below the root are controlled flips; shared mathematics only. A literature lead, not retrieved, so no
+  claim about its content is made here: arXiv:2301.07747.
+
 ## Fences
 
 - This is a tensor PRODUCT over levels. Nothing is contracted along the edges of the tree, so it is
@@ -64,3 +120,9 @@ functions on words `2 ^ n`.
 - Located 2026-12-05 by GitHub code search, not read beyond the matched lines:
   google-deepmind/formal-papers, `Matrix.sylvesterZMod2` (`PaperLib/Combinatorics/HadamardMatrix/Basic.lean`);
   NLA-lib/NLAlib, `NLAlib.walshHadamard` (`NLAlib/Matrix/Structured/Walsh.lean`).
+- For § E, located 2026-12-05 by GitHub code search and directory listing, not read beyond the matched
+  lines: leanprover-community/physlib, `PhyslibAlpha/Mathematics/SpecialFunctions/Walsh.lean`;
+  google-deepmind/formal-quantum-computation, `walshChar` (`QuantumComputation/Primitives/Hadamard.lean`);
+  google-deepmind/formal-papers, `TreeAut` and `TreeAut.Fin2.odometer`
+  (`PaperLib/GroupTheory/GroupAction/RootedTree/SelfSimilar.lean`) and
+  `PaperLib/GroupTheory/GroupAction/TruncatedTree.lean`.
