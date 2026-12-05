@@ -907,6 +907,25 @@ example : ¬ ∀ b x : Ordinal.{u}, ω ^ x = x → b < x → b ^ x = x := by
   rw [Ordinal.one_opow] at this
   exact h1.ne this
 
+-- Statement: CONTROL for `opow_eq_self_of_omega0_opow_eq_self`, outside `b < x` with `1 < b` kept: at
+-- `b = ε₁`, `x = ε₀`, ε₀ is fixed by `ω ^ ·` and `1 < ε₁`, and `ε₁ ^ ε₀ ≥ ε₁ > ε₀`.
+example : ¬ ∀ b x : Ordinal.{u}, 1 < b → ω ^ x = x → b ^ x = x := by
+  intro h
+  have h1 : (1 : Ordinal.{u}) < Ordinal.epsilon 1 :=
+    Ordinal.one_lt_omega0.trans (Ordinal.omega0_lt_epsilon 1)
+  exact ((veblen_right_strictMono 1 zero_lt_one).trans_le
+    (Ordinal.left_le_opow _ (Ordinal.epsilon_pos 0))).ne'
+    (h _ ε₀ h1 (Ordinal.omega0_opow_epsilon 0))
+
+-- Statement: CONTROL for `opow_eq_self_of_omega0_opow_eq_self`, the base 1 at every fixed point `x` of
+-- `ω ^ ·`: `1 ^ x ≠ x`.
+example (x : Ordinal.{u}) (hx : ω ^ x = x) : (1 : Ordinal.{u}) ^ x ≠ x := by
+  intro h
+  rw [Ordinal.one_opow] at h
+  subst h
+  rw [Ordinal.opow_one] at hx
+  exact Ordinal.one_lt_omega0.ne' hx
+
 /-! ### The tower as a motion — the ordinal face of the die's stage/closure shape
 
 UP is `nfp (ω^·)` and OVER is `a ↦ ω^a`, a `Motion` in the sense of `ZeroParadox/Die.lean`. The stages
