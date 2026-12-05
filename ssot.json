@@ -482220,7 +482220,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5904,
+        "declarations": 5907,
         "files": 281
       },
       "entries": [
@@ -529760,6 +529760,43 @@
             ]
           },
           "reason": "Orbit family as die motions, with controls and obstructions (ZeroParadox/Multihomed/OrbitDie.lean; Tim: \"Land them\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3845a613-31eb-48db-950c-8527a3021776",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_eq_self_of_omega0_opow_eq_self",
+            "short": "opow_eq_self_of_omega0_opow_eq_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_eq_self_of_omega0_opow_eq_self",
+            "short": "opow_eq_self_of_omega0_opow_eq_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cantor 1897 Math. Ann. 49 section 20, Theorems G and H, for every base b >= omega: b ^ x = x iff omega ^ x = x and b < x (2026-12-04); Gaia ord_epsilon_p9 / ord_epsilon_p13 the earlier Rocq formalization.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -581725,6 +581762,43 @@
             ]
           },
           "reason": "entropy-williamson: depth-law surprisal n+1 bits and entropy 2 bits (Shannon 1948 Thm 2); Haar halving on Z_[2] gives haarZp {0} = 0 (Williamson 2007 eqs 4-7) (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7610c93f-34d0-422d-83d5-2ff229f742d3",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.omega0_opow_eq_self_and_lt_of_opow_eq_self",
+            "short": "omega0_opow_eq_self_and_lt_of_opow_eq_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.omega0_opow_eq_self_and_lt_of_opow_eq_self",
+            "short": "omega0_opow_eq_self_and_lt_of_opow_eq_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cantor 1897 Math. Ann. 49 section 20, Theorems G and H, for every base b >= omega: b ^ x = x iff omega ^ x = x and b < x (2026-12-04); Gaia ord_epsilon_p9 / ord_epsilon_p13 the earlier Rocq formalization.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -638629,6 +638703,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b959294d-5cf9-4c4a-9ef1-d651f97b7830",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_eq_self_iff_omega0_opow_eq_self_and_lt",
+            "short": "opow_eq_self_iff_omega0_opow_eq_self_and_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_eq_self_iff_omega0_opow_eq_self_and_lt",
+            "short": "opow_eq_self_iff_omega0_opow_eq_self_and_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Cantor 1897 Math. Ann. 49 section 20, Theorems G and H, for every base b >= omega: b ^ x = x iff omega ^ x = x and b < x (2026-12-04); Gaia ord_epsilon_p9 / ord_epsilon_p13 the earlier Rocq formalization.",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -367,6 +367,24 @@ Isabelle AFP `thys/Ordinal/OrdinalOmega.thy` and `OrdinalVeblen.thy` at mirror-a
 `f2b4e54831ba40d94977c6d2ca96442e738c7969` (base ω and the Veblen hierarchy, no general-base
 result).
 
+### Cantor's G and H as one biconditional
+
+Declarations: `omega0_opow_eq_self_and_lt_of_opow_eq_self` (H, for a base `b ≥ ω`),
+`opow_eq_self_of_omega0_opow_eq_self` (G's power clause, for a base `b > 1`) and
+`opow_eq_self_iff_omega0_opow_eq_self_and_lt` (the two together), with four CONTROL `example`s: the base 2
+against `ω ≤ b` (for the biconditional and for H), `b = x = ε₀` against the strict `b < x`, and the
+base 1 against `1 < b`. Their statements are the `#check` lines in `ZeroParadox/Ordinal/Epsilon0CannotBe.lean` § VII.
+Gaia states the two directions in Rocq as separate lemmas, `ord_epsilon_p9` (sset14.v line 320) and
+`ord_epsilon_p13` (line 413), read at the commit above; the biconditional is not located there as one
+statement. Not located as of 2026-12-04 in Mathlib, at the pin or on master at `07be4bec`: H, or the
+biconditional, for a general base; searched as follows: a grep of the pinned `Mathlib/SetTheory/` for
+`opow_eq_self` (no hit) and of `Mathlib/SetTheory/Ordinal/` for equations `_ ^ y = z` (no fixed-point
+equation of a general base `b ^ ·`); `exact?` at the pin on six goals, the biconditional, H and each of its
+two conjuncts, and G in its equality and inequality forms (all six: could not close the goal); and a
+read of `Principal.lean` and `Veblen.lean` at `07be4bec`, which carry
+`Ordinal.omega0_lt_and_isPrincipal_opow_iff` and `Ordinal.op_eq_self_of_isPrincipal`, together G for
+a base `b < ε` with `b ^ ·` normal, and no statement that a fixed point of `b ^ ·` is fixed by `ω ^ ·`.
+
 ## The first cell from the inside: additive principality, the tail, the edge
 
 Declarations: `eps0_isPrincipal_add`, `add_eps0`, `tailIso`, `tail_type`, `isPrincipal_add_edge`,

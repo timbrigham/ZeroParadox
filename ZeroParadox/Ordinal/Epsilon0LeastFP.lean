@@ -840,6 +840,73 @@ example : Ordinal.nfp (fun x : Ordinal.{u} => x + 1) 0 = ω ∧ ω + 1 ≠ (ω :
   have := Ordinal.nfp_fp hn 0
   rwa [hω] at this
 
+/-- `Statement:` for every ordinal base `b ≥ ω`, a fixed point `x` of `b ^ ·` is a fixed point of
+`ω ^ ·` strictly above `b`. Cantor 1897, § 20, Theorem H, for an infinite base; earlier formalized in
+Rocq as Gaia's `ord_epsilon_p13` (`ZeroParadox/Ordinal/Epsilon0LeastFP.md`). -/
+theorem omega0_opow_eq_self_and_lt_of_opow_eq_self {b x : Ordinal.{u}} (hb : ω ≤ b)
+    (hx : b ^ x = x) : ω ^ x = x ∧ b < x := by
+  have h1 : 1 < b := Ordinal.one_lt_omega0.trans_le hb
+  have hbx : b < x := by
+    by_contra h
+    push Not at h
+    rcases eq_or_ne x 0 with rfl | hx0
+    · simp at hx
+    · have hxb : x = b :=
+        le_antisymm h ((Ordinal.left_le_opow b (pos_iff_ne_zero.2 hx0)).trans hx.le)
+      rw [hxb] at hx
+      exact (Ordinal.left_lt_opow h1 h1).ne' hx
+  exact ⟨le_antisymm ((Ordinal.opow_le_opow_left x hb).trans hx.le)
+    (Ordinal.right_le_opow x Ordinal.one_lt_omega0), hbx⟩
+
+/-- `Statement:` for every ordinal base `b > 1`, a fixed point `x` of `ω ^ ·` strictly above `b` is a
+fixed point of `b ^ ·`. Cantor 1897, § 20, Theorem G, its power clause; earlier formalized in Rocq as
+Gaia's `ord_epsilon_p9` (`ZeroParadox/Ordinal/Epsilon0LeastFP.md`). -/
+theorem opow_eq_self_of_omega0_opow_eq_self {b x : Ordinal.{u}} (hb : 1 < b)
+    (hx : ω ^ x = x) (hbx : b < x) : b ^ x = x :=
+  le_antisymm (opow_le_of_omega0_opow_eq hx hbx) (Ordinal.right_le_opow x hb)
+
+/-- `Statement:` for every ordinal base `b ≥ ω`, `b ^ x = x ↔ ω ^ x = x ∧ b < x`: the fixed points of
+`b ^ ·` are exactly the epsilon numbers strictly above `b`. Cantor 1897, § 20, Theorems G and H; Gaia
+states the two directions as separate lemmas (`ZeroParadox/Ordinal/Epsilon0LeastFP.md`). -/
+theorem opow_eq_self_iff_omega0_opow_eq_self_and_lt {b x : Ordinal.{u}} (hb : ω ≤ b) :
+    b ^ x = x ↔ ω ^ x = x ∧ b < x :=
+  ⟨omega0_opow_eq_self_and_lt_of_opow_eq_self hb, fun ⟨hx, hbx⟩ =>
+    opow_eq_self_of_omega0_opow_eq_self (Ordinal.one_lt_omega0.trans_le hb) hx hbx⟩
+
+-- Statement: CONTROL for `opow_eq_self_iff_omega0_opow_eq_self_and_lt`, outside `ω ≤ b` with `1 < b`
+-- kept: at the base 2, `2 ^ ω = ω` and `ω ^ ω ≠ ω`, so the biconditional fails.
+example : ¬ ∀ b x : Ordinal.{u}, 1 < b → (b ^ x = x ↔ ω ^ x = x ∧ b < x) := by
+  intro h
+  have h2 : ((2 : ℕ) : Ordinal.{u}) ^ ω = ω := Ordinal.natCast_opow_omega0 (by norm_num)
+  have hω : (ω : Ordinal.{u}) ^ ω ≠ ω :=
+    (Ordinal.left_lt_opow Ordinal.one_lt_omega0 Ordinal.one_lt_omega0).ne'
+  exact hω ((h _ ω (by exact_mod_cast (by norm_num : 1 < 2))).1 h2).1
+
+-- Statement: CONTROL for `omega0_opow_eq_self_and_lt_of_opow_eq_self`, the same base 2: a fixed
+-- point of `b ^ ·` with `1 < b < ω` need not be fixed by `ω ^ ·`.
+example : ¬ ∀ b x : Ordinal.{u}, 1 < b → b ^ x = x → ω ^ x = x := by
+  intro h
+  exact (Ordinal.left_lt_opow Ordinal.one_lt_omega0 Ordinal.one_lt_omega0).ne'
+    (h ((2 : ℕ) : Ordinal.{u}) ω (by exact_mod_cast (by norm_num : 1 < 2))
+      (Ordinal.natCast_opow_omega0 (by norm_num)))
+
+-- Statement: CONTROL for `opow_eq_self_iff_omega0_opow_eq_self_and_lt`, the non-strict `b ≤ x`: at
+-- `b = x = ε₀`, ε₀ is fixed by `ω ^ ·` and `ε₀ ≤ ε₀`, and `ε₀ ^ ε₀ ≠ ε₀`.
+example : ¬ ∀ b x : Ordinal.{u}, ω ≤ b → (b ^ x = x ↔ ω ^ x = x ∧ b ≤ x) := by
+  intro h
+  have h1 : (1 : Ordinal.{u}) < ε₀ := Ordinal.one_lt_omega0.trans (Ordinal.omega0_lt_epsilon 0)
+  exact (Ordinal.left_lt_opow h1 h1).ne'
+    ((h ε₀ ε₀ (Ordinal.omega0_lt_epsilon 0).le).2 ⟨Ordinal.omega0_opow_epsilon 0, le_rfl⟩)
+
+-- Statement: CONTROL for `opow_eq_self_of_omega0_opow_eq_self`, the base 1, outside `1 < b`: ε₀ is
+-- fixed by `ω ^ ·` and above 1, and `1 ^ ε₀ = 1 ≠ ε₀`.
+example : ¬ ∀ b x : Ordinal.{u}, ω ^ x = x → b < x → b ^ x = x := by
+  intro h
+  have h1 : (1 : Ordinal.{u}) < ε₀ := Ordinal.one_lt_omega0.trans (Ordinal.omega0_lt_epsilon 0)
+  have := h 1 ε₀ (Ordinal.omega0_opow_epsilon 0) h1
+  rw [Ordinal.one_opow] at this
+  exact h1.ne this
+
 /-! ### The tower as a motion — the ordinal face of the die's stage/closure shape
 
 UP is `nfp (ω^·)` and OVER is `a ↦ ω^a`, a `Motion` in the sense of `ZeroParadox/Die.lean`. The stages
@@ -981,6 +1048,9 @@ open ZeroParadox
 #print axioms nfp_opow_zero_eq_nfp_omega0_opow_succ
 #print axioms nfp_opow_one_eq_nfp_omega0_opow_succ
 #print axioms isLeast_nfp_opow_zero
+#print axioms omega0_opow_eq_self_and_lt_of_opow_eq_self
+#print axioms opow_eq_self_of_omega0_opow_eq_self
+#print axioms opow_eq_self_iff_omega0_opow_eq_self_and_lt
 #print axioms ordinalTowerMotion
 #print axioms ordinalTowerMotion_isLanding_iff
 #print axioms ordinalTowerMotion_upStepInvariant
