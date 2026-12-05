@@ -482220,8 +482220,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5997,
-        "files": 284
+        "declarations": 6031,
+        "files": 285
       },
       "entries": [
         {
@@ -485799,6 +485799,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "043fe87a-b651-4b66-987c-e158fbf4cbeb",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.proj0R_coinStep_not_commute",
+            "short": "proj0R_coinStep_not_commute"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.proj0R_coinStep_not_commute",
+            "short": "proj0R_coinStep_not_commute",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "04403ab7-2cf3-4cc8-b6db-e32cf01b3760",
           "new": {
             "file": "ZeroParadox/Valuation/PoleCornersBridge.lean",
@@ -488675,6 +488712,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "07071947-bc23-4515-8882-5c3f1612962e",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orthogonal_idempotent_eq_one",
+            "short": "orthogonal_idempotent_eq_one"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orthogonal_idempotent_eq_one",
+            "short": "orthogonal_idempotent_eq_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -504717,6 +504791,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "1922bf8c-aa14-47e9-8db9-1f97a219f94d",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orthostochastic_mem_doublyStochastic",
+            "short": "orthostochastic_mem_doublyStochastic"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orthostochastic_mem_doublyStochastic",
+            "short": "orthostochastic_mem_doublyStochastic",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "19399e3c-0f59-4928-a3a2-f89db82ed2ac",
           "new": {
@@ -505342,6 +505453,43 @@
             ]
           },
           "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "19e4cfab-61ab-4065-b8ad-48a8a078ed74",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ket00R",
+            "short": "ket00R"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ket00R",
+            "short": "ket00R",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -510170,6 +510318,43 @@
             ]
           },
           "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1ffdcc7b-25b3-42e5-9fa0-3c8d811c2872",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_mulVec_ket0R",
+            "short": "hadamard_mulVec_ket0R"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_mulVec_ket0R",
+            "short": "hadamard_mulVec_ket0R",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -516758,6 +516943,43 @@
             ]
           },
           "reason": "Ruling 281 (batch Q6 D, 2026-11-15, plus Tim's same-day class addition): one tape-to-program decoder (gapDecode, the gap after the start bit read as a code number, ONE CHOICE among many) and the predicate ReachesEveryCode it witnesses; any member reaches the self-printing universal codes with positive probability; controls: constant decoder and gapDecode at p = 1 are non-members (GapDecoder.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "280a9d21-82aa-4bf0-a495-022d17d2be27",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM",
+            "short": "hadamardPM"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM",
+            "short": "hadamardPM",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -528936,6 +529158,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "366b4f8b-7d71-4608-99fd-ae693a204305",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_mem_orthogonalGroup",
+            "short": "hadamard_mem_orthogonalGroup"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_mem_orthogonalGroup",
+            "short": "hadamard_mem_orthogonalGroup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "3678f27d-c099-41ba-ae25-ed26630a6f19",
           "new": {
@@ -530852,6 +531111,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "38a9af9a-86d9-4dc2-8601-db94f9ecf92f",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_apply",
+            "short": "hadamard_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_apply",
+            "short": "hadamard_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "38b2cad2-a834-4303-96a7-430d166a6eb2",
           "new": {
             "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
@@ -530988,6 +531284,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "38db6f8c-4194-4d19-9151-36ef7f850961",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_kronecker_eq_walsh",
+            "short": "hadamardPM_kronecker_eq_walsh"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_kronecker_eq_walsh",
+            "short": "hadamardPM_kronecker_eq_walsh",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -546470,6 +546803,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "4b79afe4-e26d-4302-bc9f-bf6ea21aa893",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.proj0R",
+            "short": "proj0R"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.proj0R",
+            "short": "proj0R",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4b8623bb-3a19-4400-ae21-0ed4e5b02697",
           "new": {
@@ -550489,6 +550859,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4fb56246-f7dc-4983-936b-1021b7c3298a",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ketPlusR",
+            "short": "ketPlusR"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ketPlusR",
+            "short": "ketPlusR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4fb8620d-44e6-420b-b2f9-729444096084",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -554213,6 +554620,43 @@
             ]
           },
           "reason": "Dial.lean § XI (2026-11-26): the dial on the die. A Markov kernel subordinate to the step relation (a Markov chain whose directed graph lies in Motion.step, Levin-Peres-Wilmer Rem. 1.24); the chain law by Ionescu-Tulcea (Kernel.trajMeasure); geometric holding identified with trials p; almost every run leaves iff leaving has positive weight; controls: no kernel at a point with no step, absorbing points have leave-weight 0, ofFun forces Dirac.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "541d962a-be2b-44c7-aa72-aaac113f3e26",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStep",
+            "short": "coinStep"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStep",
+            "short": "coinStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -569645,6 +570089,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "65e3e95c-5bda-4a0f-bd00-4ddde72f73d0",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.born_weights_sum",
+            "short": "born_weights_sum"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.born_weights_sum",
+            "short": "born_weights_sum",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "65e425bb-a851-4e88-8f59-49f0c6eb870b",
           "new": {
             "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
@@ -570931,6 +571412,43 @@
             ]
           },
           "reason": "Die extension: OVER selection (data/total), OVER trichotomy at a point, fan-in and reversal (Die.lean § VIII-X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "673693a4-c2c8-4756-8daa-3d5a1fa67623",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStep_mul_self",
+            "short": "coinStep_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStep_mul_self",
+            "short": "coinStep_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -572633,6 +573151,43 @@
             ]
           },
           "reason": "Die: orthogonal projection as a motion; UpOrthogonal premise, landings determine UP with it, oblique control without it, StrictIso blind to the angle (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "695b8d14-6e51-4720-8389-6033c44ee230",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fullMix_transferMatrix_eq_coinStep",
+            "short": "fullMix_transferMatrix_eq_coinStep"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fullMix_transferMatrix_eq_coinStep",
+            "short": "fullMix_transferMatrix_eq_coinStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -577385,6 +577940,43 @@
             ]
           },
           "reason": "New files Die.lean + DieCannotBe.lean — the die: order-free Motion, switches, existence premises (provisional)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6effdbc1-b74e-4273-8aff-1598cca59ef7",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStep_mulVec_ket0R",
+            "short": "coinStep_mulVec_ket0R"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStep_mulVec_ket0R",
+            "short": "coinStep_mulVec_ket0R",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -588805,6 +589397,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7cb4b8d7-f642-4c72-9cb6-ca8faa41f8f0",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard",
+            "short": "hadamard"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard",
+            "short": "hadamard",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7cb7e747-59c5-4f77-b420-20668f38f770",
           "new": {
             "file": "ZeroParadox/Settheory/Coalgebra.lean",
@@ -591169,6 +591798,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7f783eef-9301-4cac-b38e-2878bdf11002",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_transpose",
+            "short": "hadamard_transpose"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_transpose",
+            "short": "hadamard_transpose",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7f792ec5-3f14-4a5a-8d86-2d8d88334163",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -592463,6 +593129,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "80e74a07-ef4c-451b-8785-29efc627224b",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStepMinus",
+            "short": "coinStepMinus"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStepMinus",
+            "short": "coinStepMinus",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -601307,6 +602010,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8bc37000-eb33-4e76-acbb-2ecc5e5c5809",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.proj1R",
+            "short": "proj1R"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.proj1R",
+            "short": "proj1R",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8bd60b09-fb15-4613-9cca-707269ee826b",
           "new": {
             "file": "ZeroParadox/Information/FairCoinLadder.lean",
@@ -604123,6 +604863,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8fece093-98a9-47a0-89d1-0f245c6aed6e",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshRowWord",
+            "short": "walshRowWord"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshRowWord",
+            "short": "walshRowWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -609827,6 +610604,43 @@
           "verify": {
             "axioms": "[propext, Classical.choice, Quot.sound]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9617bb3f-16d0-4b46-aa92-6c6d9b373dd6",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.route_decomposition",
+            "short": "route_decomposition"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.route_decomposition",
+            "short": "route_decomposition",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -616750,6 +617564,43 @@
             ]
           },
           "reason": "Overnight fixdraft 2026-11-28 (draft, pending Tim): choice-free Lambek lemma for explicit terminal coalgebras (ForkSchema § IV); not_accessShrinks_ordinal (PerspectiveReplication).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9df049c8-4c6b-4be1-8915-f7966fafc9b7",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.invSqrtTwo_mul_self",
+            "short": "invSqrtTwo_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.invSqrtTwo_mul_self",
+            "short": "invSqrtTwo_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -630058,6 +630909,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ad5fdf61-1a49-4dec-811b-7bab416ad8c0",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ket0R",
+            "short": "ket0R"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ket0R",
+            "short": "ket0R",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ad832c5d-2800-49d3-9db9-151afdd66c94",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -642394,6 +643282,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bad22c75-ca99-43ab-8a07-52042a8395d3",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_mul_self",
+            "short": "hadamard_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_mul_self",
+            "short": "hadamard_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bad45ae0-5e95-4bb7-ba3a-13237cd49625",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -653506,6 +654431,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c7ee44f0-ec7d-4c6a-bcfd-3a8be265920f",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.invSqrtTwo",
+            "short": "invSqrtTwo"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.invSqrtTwo",
+            "short": "invSqrtTwo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c7f19d1d-5bf1-4dd9-8646-9cdf2feee117",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -654976,6 +655938,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ca068d12-c19b-45b5-9b4c-f0bf17d41ff2",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.interference_separation",
+            "short": "interference_separation"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.interference_separation",
+            "short": "interference_separation",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -675166,6 +676165,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "df5dca47-bc2e-44a7-a36f-b2dfb400512c",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_entrywise_sq",
+            "short": "hadamard_entrywise_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_entrywise_sq",
+            "short": "hadamard_entrywise_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "df6290ed-be3d-4f2f-98d8-45e4288dfa25",
           "new": {
             "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
@@ -682544,6 +683580,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e793921c-a079-4974-b734-b5d7e99ec05c",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStep_is_plus_projector",
+            "short": "coinStep_is_plus_projector"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coinStep_is_plus_projector",
+            "short": "coinStep_is_plus_projector",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e7944d4d-c229-4987-ac80-6d2a6c3e9abb",
           "new": {
             "file": "ZeroParadox/Computability/OutputSeparates.lean",
@@ -682797,6 +683870,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e7c501b9-c5d0-4321-a862-8dc39a147d48",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_isHadamard",
+            "short": "hadamardPM_isHadamard"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_isHadamard",
+            "short": "hadamardPM_isHadamard",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -686252,6 +687362,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "eb313c40-860c-45c3-a7e7-8b0ac9bfa9c3",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_exchanges_lines",
+            "short": "hadamard_exchanges_lines"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_exchanges_lines",
+            "short": "hadamard_exchanges_lines",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "eb350b3a-3b9a-4bb1-a8f4-f07e25a725a7",
           "new": {
             "file": "ZeroParadox/Reals/ConnectedNoFirstStep.lean",
@@ -686801,6 +687948,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ebb5dfdd-4901-4ddb-bdbb-2b599432c8f6",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshColSet",
+            "short": "walshColSet"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshColSet",
+            "short": "walshColSet",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -690083,6 +691267,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ef7ce56a-fb21-411b-82c4-41ebe3ad2350",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bellVecR",
+            "short": "bellVecR"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bellVecR",
+            "short": "bellVecR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ef85ccc3-6825-4b08-907f-1d56024f3e1b",
           "new": {
             "file": "ZeroParadox/Order/DieBranches.lean",
@@ -691521,6 +692742,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f187dfd8-9414-430f-87cf-d2d60d65b5cf",
+          "new": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bellVecR_not_product",
+            "short": "bellVecR_not_product"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitInterference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bellVecR_not_product",
+            "short": "bellVecR_not_product",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null

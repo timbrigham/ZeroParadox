@@ -65,6 +65,7 @@ import ZeroParadox.Valuation.BranchingPerfect
 import ZeroParadox.Order.DieBranches
 import ZeroParadox.State.DieProjection
 import ZeroParadox.State.QubitDie
+import ZeroParadox.State.QubitInterference
 import ZeroParadox.State.FermiStepDie
 import ZeroParadox.Order.MotionFlips
 import ZeroParadox.Multihomed.TH3Die
@@ -3619,7 +3620,11 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.qubit_flip_fixes_plus        -- Statement: σ_x fixes `|0⟩ + |1⟩`
 #check @ZeroParadox.qubit_perp_moves_plus        -- Statement: `|0⟩ + |1⟩` is not in the orthocomplement of its own line
 #check @ZeroParadox.qubit_flip_perp_agree_at_poles -- Statement: on complex lines, σ_x-image equals orthocomplement at `|0⟩` and `|1⟩`; at `|0⟩ + |1⟩` σ_x fixes the line and the orthocomplement differs from it
-#check @ZeroParadox.signDie                      -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
+#check @ZeroParadox.interference_separation      -- Statement: real Hadamard against `coinStep`: same one-step Born weights from `ket0R`, two steps give `ket0R` against outcome-1 mass `1/2` (`ZeroParadox/State/QubitInterference.lean`)
+#check @ZeroParadox.fullMix_transferMatrix_eq_coinStep -- Statement: `coinStep` is the transfer matrix `P fullMix`
+#check @ZeroParadox.orthostochastic_mem_doublyStochastic -- Statement: the entrywise square of a real orthogonal matrix is doubly stochastic
+#check @ZeroParadox.hadamard_exchanges_lines     -- Statement: INVERSION: the involution `hadamard` exchanges the lines through `ket0R` and `ketPlusR`, and conjugates `proj0R` and `coinStep` into each other
+#check @ZeroParadox.signDie                     -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
 #check @ZeroParadox.isLanding_signDie_iff        -- Statement: its landings are exactly `-1`, `0`, `1`; both directions
 #check @ZeroParadox.sigmoid_cold_limit_is_sign   -- Statement: `Real.sigmoid (β * x) → (Real.sign x + 1) / 2` as `β → ∞`, at every `x`
 #check @ZeroParadox.signDieMirrorAuto            -- Statement: with OVER `≠`, negation is a strict self-isomorphism of `signDie`
