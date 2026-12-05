@@ -78,6 +78,7 @@ import ZeroParadox.Computability.GapDecoder
 import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
+import ZeroParadox.Order.AdjointTemplate
 
 set_option maxHeartbeats 400000
 
@@ -5293,6 +5294,7 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 -- of `true` in `r`, as `Nat.find` is in `firedRun` (`ZeroParadox/Information/CrossingTrials.lean`).
 #check @ZeroParadox.NInf.detHom                -- Statement: `det` as a `BoundedOrderHom` from `ℕ → Bool` into `NInfᵒᵈ`
 #check @ZeroParadox.NInf.no_lower_adjoint      -- Statement: no `g` has `g x ≤ r ↔ det r ≤ x`
+#check @ZeroParadox.template_descent           -- Statement: for an inflationary self-map with an upper adjoint on a `WellFoundedLT` partial order, the adjoint's iterates reach the greatest fixed point of the map below the seed in finitely many steps. Reading: the generic self-map template for the adjoint entries above, `ZeroParadox/Order/AdjointTemplate.lean`; `det` is not a self-map, so it is no instance
 #check @ZeroParadox.NInf.det_not_injective     -- Statement: `det` is not injective
 #check @ZeroParadox.NInf.det_exactS            -- Statement: `exactS` is a second section of `det`; `exactS (ofNat j)` fires exactly at `j`, `exactS infty` never (examples in `ZeroParadox/Die.lean` § XXV)
 #check @ZeroParadox.NInf.exactS_not_mono       -- Statement: and `exactS` is neither antitone nor monotone

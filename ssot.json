@@ -482220,8 +482220,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5907,
-        "files": 281
+        "declarations": 5920,
+        "files": 282
       },
       "entries": [
         {
@@ -494031,6 +494031,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0cc61cc7-8cc1-42b3-8f4e-d45d2980f535",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_upper_deflationary",
+            "short": "gc_upper_deflationary"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_upper_deflationary",
+            "short": "gc_upper_deflationary",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0cd162f7-7d2f-4659-be4e-dcd8e84ce61a",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -500407,6 +500444,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "14217041-af19-4559-b144-97aabb2ccee8",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_lower_adjoint_of_wellFoundedLT",
+            "short": "exists_lower_adjoint_of_wellFoundedLT"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_lower_adjoint_of_wellFoundedLT",
+            "short": "exists_lower_adjoint_of_wellFoundedLT",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1424f787-01e2-4553-bcd9-ae5a33e09812",
           "new": {
             "file": "ZeroParadox/Order/LeastFixedPoint.lean",
@@ -501681,6 +501755,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "15cdac92-64ef-4e54-94b7-35a3ebb2becc",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.descent_lands",
+            "short": "descent_lands"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.descent_lands",
+            "short": "descent_lands",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -509646,6 +509757,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1ffb98fa-222c-4348-bb25-3efcc1633531",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpR",
+            "short": "jumpR"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpR",
+            "short": "jumpR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -532624,6 +532772,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3b90b05a-32e5-47ac-8dad-f5fab47edc23",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.climb_lands_of_wfGT",
+            "short": "climb_lands_of_wfGT"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.climb_lands_of_wfGT",
+            "short": "climb_lands_of_wfGT",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3b9c59b4-99cd-4047-a1c0-d35485c22198",
           "new": {
             "file": "ZeroParadox/Information/RoundedNorm.lean",
@@ -542168,6 +542353,43 @@
             ]
           },
           "reason": "New files Die.lean + DieCannotBe.lean — the die: order-free Motion, switches, existence premises (provisional)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "46db2b29-1a84-4c16-8726-4430c68aeba9",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.no_upper_adjoint_of_moves_bot",
+            "short": "no_upper_adjoint_of_moves_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.no_upper_adjoint_of_moves_bot",
+            "short": "no_upper_adjoint_of_moves_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -556850,6 +557072,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "5846dea6-bbb1-4b18-a29d-3cc7252c2119",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpR_mono",
+            "short": "jumpR_mono"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpR_mono",
+            "short": "jumpR_mono",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "584b56b1-0ea1-4d49-bcee-e59eab00b42c",
           "new": {
@@ -559645,6 +559904,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5b68d1b7-907c-4b82-a4c9-731242509e86",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.no_lower_adjoint_of_moves_top",
+            "short": "no_lower_adjoint_of_moves_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.no_lower_adjoint_of_moves_top",
+            "short": "no_lower_adjoint_of_moves_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -583804,6 +584100,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "788218ab-ae3d-4b72-9cf4-aced2e96fdb0",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.climb_never_finite",
+            "short": "climb_never_finite"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.climb_never_finite",
+            "short": "climb_never_finite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -615528,6 +615861,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9ece9824-2bcf-4132-9ec2-0948b6992b82",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.template_descent",
+            "short": "template_descent"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.template_descent",
+            "short": "template_descent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "schema"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9eda7838-376b-466c-aa8b-2df531ef712e",
           "new": {
             "file": "ZeroParadox/Ordinal/SnapNucleusConstructive.lean",
@@ -640891,6 +641261,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bc2f321e-a989-4085-9108-f9b3be1b403c",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpR_no_lower_adjoint",
+            "short": "jumpR_no_lower_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpR_no_lower_adjoint",
+            "short": "jumpR_no_lower_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -669807,6 +670214,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dccc15ad-e035-41dc-9228-62d8fccd9ceb",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.round_gc",
+            "short": "round_gc"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.round_gc",
+            "short": "round_gc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dccf472a-1dc2-4f67-b3e5-a88735ddda76",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -695183,6 +695627,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f9735c79-7e43-42fe-ad22-6e2c31cade7b",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_upper_fixed_iff'",
+            "short": "gc_upper_fixed_iff'"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_upper_fixed_iff'",
+            "short": "gc_upper_fixed_iff'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
           "verify": {
             "axioms": null,
             "sorry_free": null
