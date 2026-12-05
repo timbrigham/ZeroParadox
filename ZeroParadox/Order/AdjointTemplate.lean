@@ -539,7 +539,7 @@ theorem cl_join_no_lower_adjoint :
   have : s.sup id + 1 ≤ s.sup id := Finset.le_sup (f := id) hms
   omega
 
-/-- `Statement:` CONTROL for the backward direction of `gc_sup_iff_unique_minimal`, kills
+/-- `Statement:` CONTROL for `exists_minimal_candidate`, kills
 `WellFoundedLT`: for `y := ↑(toDual ∅)`, ⊤ of `CL`, each candidate `↑(toDual s)` with `0 ∉ s` has a
 strictly smaller candidate, so the candidate set has no minimal element. -/
 theorem cl_no_minimal_candidate :
@@ -553,6 +553,38 @@ theorem cl_no_minimal_candidate :
     refine ⟨Finset.subset_insert _ _, fun h => ?_⟩
     have := Finset.le_sup (f := id) (h (Finset.mem_insert_self _ s))
     simp only [id] at this; omega
+
+-- Statement: at `CL` the premise of the backward direction of `gc_sup_iff_unique_minimal` fails: at
+-- ⊤ of `CL`, `y ≤ x ⊔ ↑(toDual {0})` has no unique minimal `x`, so that direction holds vacuously
+-- there.
+example : ¬ ∀ y : CL, ∃! m, Minimal
+    (fun x => y ≤ x ⊔ ((OrderDual.toDual ({0} : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL)) m := by
+  intro h
+  obtain ⟨m, hm, -⟩ := h ((OrderDual.toDual (∅ : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL)
+  induction m using WithBot.recBotCoe with
+  | bot =>
+    have h1 := hm.1
+    simp only [bot_sup_eq] at h1
+    rw [cl_coe_le] at h1
+    exact absurd (h1 (Finset.mem_singleton_self 0)) (Finset.notMem_empty 0)
+  | coe d =>
+    obtain ⟨s, rfl⟩ : ∃ s : Finset ℕ, OrderDual.toDual s = d := ⟨OrderDual.ofDual d, rfl⟩
+    have h1 := hm.1
+    simp only at h1
+    rw [cl_coe_sup, cl_coe_le] at h1
+    have h0 : (0 : ℕ) ∉ s := fun h => by
+      have : (0 : ℕ) ∈ s ∩ {0} := Finset.mem_inter.2 ⟨h, Finset.mem_singleton_self 0⟩
+      exact absurd (h1 this) (Finset.notMem_empty 0)
+    obtain ⟨t, ht0, hlt⟩ := cl_no_minimal_candidate s h0
+    have htc : ((OrderDual.toDual (∅ : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL) ≤
+        ((OrderDual.toDual t : (Finset ℕ)ᵒᵈ) : CL) ⊔
+          ((OrderDual.toDual ({0} : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL) := by
+      rw [cl_coe_sup, cl_coe_le]
+      intro x hx
+      rcases Finset.mem_inter.1 hx with ⟨hx1, hx2⟩
+      rw [Finset.mem_singleton] at hx2; subst hx2
+      exact absurd hx1 ht0
+    exact absurd (hm.2 htc hlt.le) (not_le_of_gt hlt)
 
 end ZeroParadox
 
