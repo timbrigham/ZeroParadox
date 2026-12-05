@@ -326,6 +326,29 @@ theorem cm_a_absorbs :
   refine ⟨⟨⟨none, rfl⟩, fun b ⟨z, hz⟩ => by rw [hz]; cases z <;> rfl⟩, fun x => ⟨none, ?_⟩⟩
   cases x <;> rfl
 
+-- Statement: one adjoined point, two shapes. On `Option ℚ` (`none` the adjoined point), the inversion
+-- exchanging `0` and `none` is an involution, and `cmInv` (`0 ↦ none`, `none ↦ none`) is not.
+example : (∀ x : Option ℚ,
+      (fun y : Option ℚ => match y with | none => some 0 | some q => if q = 0 then none else some q⁻¹)
+        ((fun y : Option ℚ => match y with | none => some 0 | some q => if q = 0 then none else some q⁻¹) x)
+        = x) ∧
+    ¬ ∀ x : Option ℚ, cmInv (cmInv x) = x :=
+  ⟨fun x => by
+    rcases x with _ | q
+    · simp
+    · by_cases hq : q = 0
+      · subst hq; simp
+      · simp [hq],
+   fun h => cm_not_involutive (h _)⟩
+
+-- Statement: no adjoined point, two shapes. On ℚ, Mathlib's `x⁻¹` (`0⁻¹ = 0`) is an involution, and
+-- `0⁻¹ = 1` (the one-based inverse) is not; the value `1` it gives `0` does not absorb addition,
+-- where `cmInv`'s `none` does (`cm_add_a`).
+example : Function.Involutive (fun q : ℚ => q⁻¹) ∧
+    ¬ Function.Involutive (fun q : ℚ => if q = 0 then (1 : ℚ) else q⁻¹) ∧
+    (1 : ℚ) + 1 ≠ 1 :=
+  ⟨inv_inv, fun h => by have := h 0; simp at this, by norm_num⟩
+
 end CommonMeadow
 
 /-! ## § Three distinct points in a non-trivial wheel

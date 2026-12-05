@@ -91,6 +91,38 @@ theorem head_not_arity_separates :
     (∀ x y : Cofix binPF.Obj, x = y) ∧ constStream false ≠ constStream true :=
   ⟨binCofix_subsingleton, output_separates⟩
 
+-- Statement: the arity does not decide, as a pair that varies only the head: at one recursive
+-- position each, `idPF_Coalgebra` (head `PUnit`) has one behaviour and `streamPF` (head `Bool`) two.
+example : (∀ x y : Cofix idPF_Coalgebra.Obj, x = y) ∧ constStream false ≠ constStream true := by
+  refine ⟨fun x y => ?_, output_separates⟩
+  refine Cofix.bisim (fun _ _ => True) ?_ x y trivial
+  intro a b _
+  rw [liftr_iff]
+  exact ⟨PUnit.unit, (Cofix.dest a).2, (Cofix.dest b).2, rfl, rfl, fun _ => trivial⟩
+
+-- Statement: the head decides, at every arity: for every polynomial functor `P`, `Cofix P.Obj` is a
+-- subsingleton iff the head type `P.A` is (Mathlib's `pfunctorQPF`). `binPF` and `idPF_Coalgebra`
+-- share the head `PUnit` at arities two and one.
+example (P : PFunctor.{0, 0}) : (∀ x y : Cofix P.Obj, x = y) ↔ Subsingleton P.A := by
+  constructor
+  · intro h
+    refine ⟨fun i j => ?_⟩
+    let c : P.A → Cofix P.Obj := fun i =>
+      Cofix.corec (fun _ : PUnit => (⟨i, fun _ => PUnit.unit⟩ : P.Obj PUnit)) PUnit.unit
+    have hc : ∀ i, (Cofix.dest (c i)).1 = i := fun i => by
+      simp only [c]; rw [Cofix.dest_corec]; rfl
+    rw [← hc i, ← hc j, h (c i) (c j)]
+  · intro h x y
+    refine Cofix.bisim (fun _ _ => True) ?_ x y trivial
+    intro a b _
+    rw [liftr_iff]
+    generalize Cofix.dest a = p
+    generalize Cofix.dest b = q
+    obtain ⟨i, f⟩ := p
+    obtain ⟨j, g⟩ := q
+    obtain rfl : j = i := Subsingleton.elim _ _
+    exact ⟨_, f, g, rfl, rfl, fun _ => trivial⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check
