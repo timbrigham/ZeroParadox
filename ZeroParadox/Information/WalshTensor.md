@@ -66,8 +66,8 @@ binary tree and changes nothing elsewhere.
   stated here.
 - The root. Automorphism ⇒ fixes the root, in two forms: every graph automorphism of `tree`
   (`treeIso_fixes_root`, `ZeroParadox/Valuation/PadicTree.lean`), and every bijection of the words of
-  length at most `n` preserving and reflecting the prefix order (`prefixAut_bounded_fixes_nil`). A
-  stronger form needs no bijection: every prefix-monotone map with `[]` in its range fixes `[]`
+  length at most `n` preserving and reflecting the prefix order (`prefixAut_bounded_fixes_nil`).
+  Without assuming a bijection: every prefix-monotone map with `[]` in its range fixes `[]`
   (`prefixMono_fixes_nil`). The range hypothesis cannot be dropped: prepend-`0` preserves and reflects
   the prefix order, is not onto, and moves `[]` (`cons_zero_moves_nil`). So an automorphism that moves
   the root acts on a graph other than `tree`. One is built: `tree` embeds in a `3`-regular tree
