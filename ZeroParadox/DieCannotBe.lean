@@ -69,6 +69,7 @@ import ZeroParadox.State.QubitInterference
 import ZeroParadox.State.QubitMotion
 import ZeroParadox.State.QubitSign
 import ZeroParadox.State.QubitCHSH
+import ZeroParadox.State.QubitLogic
 import ZeroParadox.State.FermiStepDie
 import ZeroParadox.Order.MotionFlips
 import ZeroParadox.Multihomed.TH3Die
@@ -4094,6 +4095,16 @@ example : ∀ a b, (ZeroParadox.Motion.ofFun (fun y : ℤ_[2] => 2 * y)).reverse
 example {α : Type} (M : ZeroParadox.Motion α) :
     ((⊥ : M.closedSublattice) : Set α) = ∅ ∧ ((⊤ : M.closedSublattice) : Set α) = Set.univ :=
   ⟨rfl, rfl⟩
+#check @ZeroParadox.Motion.closed_inf_sup        -- Statement: `closedSublattice M` is distributive, at every motion (`ZeroParadox/Die.lean` § XVII-a)
+#check @ZeroParadox.Motion.closed_inf_sSup       -- Statement: `a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b` there (the frame law)
+#check @ZeroParadox.Motion.isCompl_closed        -- Statement: if UP and OVER are symmetric, every closed set has a closed complement
+#check @ZeroParadox.Motion.oneWay_not_complemented -- Statement: CONTROL: under the one-way step `false → true`, `{true}` has no complement
+#check @ZeroParadox.Motion.oneWay_closed_iff     -- Statement: there the closed sets are exactly `∅`, `{true}`, `Set.univ`
+#check @ZeroParadox.subspace_not_distrib         -- Statement: the subspace lattice of `Fin 2 → ℝ` fails distributivity at three lines (`ZeroParadox/State/QubitLogic.lean`)
+#check @ZeroParadox.coordSub_distrib             -- Statement: coordinate subspaces satisfy the distributive law
+#check @ZeroParadox.hadamard_leaves_coord        -- Statement: `hadamard` carries `coordSub {0}` to no coordinate subspace
+#check @ZeroParadox.quarterTurn_stays_coord      -- Statement: CONTROL: `quarterTurn` carries `coordSub {0}` to `coordSub {1}`
+#check @ZeroParadox.perm_map_coord               -- Statement: CONTROL: relabelling coordinates by `σ` carries `coordSub S` onto `coordSub (S.map σ)`
 -- Statement: CONTROL: on `Bool`, identity UP and the single step `false → true`, `{false}` is
 -- UP-closed and not OVER-closed.
 example :

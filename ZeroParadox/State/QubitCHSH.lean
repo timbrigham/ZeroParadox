@@ -4,6 +4,7 @@ import Mathlib.Algebra.Star.CHSH
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.LinearAlgebra.PiTensorProduct.Basis
+import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Tactic
 
 /-!
@@ -78,6 +79,157 @@ theorem sgnCoord_chsh_integral (p : NNReal) (hp : p ≤ 1) (i j k l : ℕ) :
       - sgnCoord j w * sgnCoord l w) ∂(trials p hp)| ≤ 2 :=
   chsh_integral_abs_le_two _ _ _ _ _ (sgnCoord_sq i) (sgnCoord_sq j) (sgnCoord_sq k)
     (sgnCoord_sq l)
+
+/-! ### § I-b. One commuting side suffices; diagonal observables read through Born weights -/
+
+/-- `Statement:` in any star ring, the CHSH combination `S` of an `IsCHSHTuple` satisfies
+    `S * S = 4 - (A₀ A₁ - A₁ A₀) (B₀ B₁ - B₁ B₀)`. `Reading:` the CHSH squaring identity; prior
+    art: Axiomatic-AI/AxQMLib `CHSH_sq` (`ToMathlib/Algebra/Star/CHSH.lean`). -/
+theorem chsh_mul_self {R : Type*} [Ring R] [StarRing R] {A₀ A₁ B₀ B₁ : R}
+    (T : IsCHSHTuple A₀ A₁ B₀ B₁) :
+    (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁) * (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁) =
+      4 - (A₀ * A₁ - A₁ * A₀) * (B₀ * B₁ - B₁ * B₀) := by
+  have a0 : A₀ * A₀ = 1 := by rw [← sq]; exact T.A₀_inv
+  have a1 : A₁ * A₁ = 1 := by rw [← sq]; exact T.A₁_inv
+  have b0 : B₀ * B₀ = 1 := by rw [← sq]; exact T.B₀_inv
+  have b1 : B₁ * B₁ = 1 := by rw [← sq]; exact T.B₁_inv
+  have a0' : ∀ X, A₀ * (A₀ * X) = X := fun X => by rw [← mul_assoc, a0, one_mul]
+  have a1' : ∀ X, A₁ * (A₁ * X) = X := fun X => by rw [← mul_assoc, a1, one_mul]
+  have c00 : ∀ X, B₀ * (A₀ * X) = A₀ * (B₀ * X) := fun X => by
+    rw [← mul_assoc, ← T.A₀B₀_commutes, mul_assoc]
+  have c01 : ∀ X, B₁ * (A₀ * X) = A₀ * (B₁ * X) := fun X => by
+    rw [← mul_assoc, ← T.A₀B₁_commutes, mul_assoc]
+  have c10 : ∀ X, B₀ * (A₁ * X) = A₁ * (B₀ * X) := fun X => by
+    rw [← mul_assoc, ← T.A₁B₀_commutes, mul_assoc]
+  have c11 : ∀ X, B₁ * (A₁ * X) = A₁ * (B₁ * X) := fun X => by
+    rw [← mul_assoc, ← T.A₁B₁_commutes, mul_assoc]
+  simp only [add_mul, mul_add, sub_mul, mul_sub, mul_assoc, c00, c01, c10, c11, a0', a1', a0, a1,
+    b0, b1, mul_one]
+  rw [show (4 : R) = 4 • (1 : R) by norm_num]
+  abel
+
+/-- `Statement:` in a star-ordered `ℝ`-algebra, a self-adjoint `S` with `S * S = 4` has `S ≤ 2`. -/
+theorem le_two_of_mul_self_eq_four {R : Type*} [Ring R] [PartialOrder R] [StarRing R]
+    [StarOrderedRing R] [Algebra ℝ R] [IsOrderedModule ℝ R] {S : R} (hsa : star S = S)
+    (hS : S * S = 4) : S ≤ 2 := by
+  let P : R := 2 - S
+  have hc : S * 2 = 2 * S := ((Commute.ofNat_left 2 S).eq).symm
+  have idem : P * P = 4 * P := by
+    simp only [P, sub_mul, mul_sub, hc, hS]
+    rw [show (2 : R) * 2 = 4 by norm_num, show (4 : R) * 2 = 4 + 4 by norm_num,
+      show (4 : R) * S = 2 * S + 2 * S by rw [← add_mul]; norm_num]
+    abel
+  have idem' : P = (1 / 4 : ℝ) • (P * P) := by
+    have h : 4 * P = (4 : ℝ) • P := by simp [map_ofNat, Algebra.smul_def]
+    rw [idem, h, ← mul_smul]
+    simp
+  have sa : star P = P := by simp only [P, star_sub, star_ofNat, hsa]
+  have i₁ : 0 ≤ P := by
+    simpa only [← idem', sa]
+      using smul_nonneg (by simp : (0 : ℝ) ≤ 1 / 4) (star_mul_self_nonneg P)
+  exact sub_nonneg.1 i₁
+
+/-- `Statement:` the CHSH combination of an `IsCHSHTuple` is self-adjoint. -/
+theorem chsh_star {R : Type*} [Ring R] [StarRing R] {A₀ A₁ B₀ B₁ : R}
+    (T : IsCHSHTuple A₀ A₁ B₀ B₁) :
+    star (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁) = A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ := by
+  simp only [star_add, star_sub, star_mul, T.A₀_sa, T.A₁_sa, T.B₀_sa, T.B₁_sa,
+    ← T.A₀B₀_commutes, ← T.A₀B₁_commutes, ← T.A₁B₀_commutes, ← T.A₁B₁_commutes]
+
+/-- `Statement:` in a star-ordered `ℝ`-algebra (no commutativity of the ring), if `A₀ A₁ = A₁ A₀`
+    or `B₀ B₁ = B₁ B₀`, the CHSH combination is `≤ 2`. `Reading:` Mathlib's
+    `CHSH_inequality_of_comm` assumes the whole ring commutative; one commuting side suffices. -/
+theorem chsh_le_two_of_comm {R : Type*} [Ring R] [PartialOrder R] [StarRing R]
+    [StarOrderedRing R] [Algebra ℝ R] [IsOrderedModule ℝ R] {A₀ A₁ B₀ B₁ : R}
+    (T : IsCHSHTuple A₀ A₁ B₀ B₁) (h : A₀ * A₁ = A₁ * A₀ ∨ B₀ * B₁ = B₁ * B₀) :
+    A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ ≤ 2 := by
+  refine le_two_of_mul_self_eq_four (chsh_star T) ?_
+  rw [chsh_mul_self T]
+  rcases h with h | h <;> simp [h]
+
+/-- `Statement:` if the CHSH combination is not `≤ 2`, then `A₀ A₁ ≠ A₁ A₀` and `B₀ B₁ ≠ B₁ B₀`.
+    `Reading:` the converse direction (non-commuting implies some violation) is NOT proved here. -/
+theorem not_comm_of_chsh_not_le_two {R : Type*} [Ring R] [PartialOrder R] [StarRing R]
+    [StarOrderedRing R] [Algebra ℝ R] [IsOrderedModule ℝ R] {A₀ A₁ B₀ B₁ : R}
+    (T : IsCHSHTuple A₀ A₁ B₀ B₁) (hv : ¬ A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ ≤ 2) :
+    A₀ * A₁ ≠ A₁ * A₀ ∧ B₀ * B₁ ≠ B₁ * B₀ :=
+  ⟨fun h => hv (chsh_le_two_of_comm T (Or.inl h)), fun h => hv (chsh_le_two_of_comm T (Or.inr h))⟩
+
+/-- `Statement:` for diagonal matrices, `v ⬝ᵥ (S *ᵥ v) = ∑ w, v w ^ 2 * (a₀ w b₀ w + a₀ w b₁ w +
+    a₁ w b₀ w - a₁ w b₁ w)`, `S` the CHSH combination of `diagonal a₀, a₁, b₀, b₁`. -/
+theorem diagonal_chsh_quadratic {Ω : Type*} [Fintype Ω] [DecidableEq Ω] (a₀ a₁ b₀ b₁ v : Ω → ℝ) :
+    v ⬝ᵥ ((diagonal a₀ * diagonal b₀ + diagonal a₀ * diagonal b₁ + diagonal a₁ * diagonal b₀
+      - diagonal a₁ * diagonal b₁) *ᵥ v) =
+      ∑ w, v w ^ 2 * (a₀ w * b₀ w + a₀ w * b₁ w + a₁ w * b₀ w - a₁ w * b₁ w) := by
+  simp only [diagonal_mul_diagonal, diagonal_add, diagonal_sub, dotProduct, mulVec_diagonal]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  ring
+
+/-- `Statement:` for diagonal matrices with entries squaring to `1`, `v ⬝ᵥ (S *ᵥ v) ≤ 2 (v ⬝ᵥ v)`. -/
+theorem diagonal_chsh_le {Ω : Type*} [Fintype Ω] [DecidableEq Ω] {a₀ a₁ b₀ b₁ : Ω → ℝ}
+    (h₀ : ∀ w, a₀ w ^ 2 = 1) (h₁ : ∀ w, a₁ w ^ 2 = 1) (h₂ : ∀ w, b₀ w ^ 2 = 1)
+    (h₃ : ∀ w, b₁ w ^ 2 = 1) (v : Ω → ℝ) :
+    v ⬝ᵥ ((diagonal a₀ * diagonal b₀ + diagonal a₀ * diagonal b₁ + diagonal a₁ * diagonal b₀
+      - diagonal a₁ * diagonal b₁) *ᵥ v) ≤ 2 * (v ⬝ᵥ v) := by
+  rw [diagonal_chsh_quadratic, dotProduct, Finset.mul_sum]
+  refine Finset.sum_le_sum fun w _ => ?_
+  have := (abs_le.1 (chsh_abs_le_two_of_sq_eq_one (h₀ w) (h₁ w) (h₂ w) (h₃ w))).2
+  nlinarith [sq_nonneg (v w)]
+
+/-- the Born weights `v w ^ 2` of a unit vector `v`, as a `PMF`. -/
+noncomputable def bornPMF {Ω : Type*} [Fintype Ω] (v : Ω → ℝ) (hv : v ⬝ᵥ v = 1) : PMF Ω :=
+  PMF.ofFintype (fun w => ENNReal.ofReal (v w ^ 2)) (by
+    rw [← ENNReal.ofReal_sum_of_nonneg (fun w _ => sq_nonneg (v w))]
+    simp only [sq]
+    rw [show (∑ w, v w * v w) = v ⬝ᵥ v from rfl, hv, ENNReal.ofReal_one])
+
+/-- `Statement:` for `v ⬝ᵥ v = 1` and diagonal matrices, `v ⬝ᵥ (S *ᵥ v)` equals the integral of
+    `a₀ b₀ + a₀ b₁ + a₁ b₀ - a₁ b₁` against `(bornPMF v hv).toMeasure`. -/
+theorem diagonal_chsh_eq_integral {Ω : Type*} [Fintype Ω] [DecidableEq Ω] [MeasurableSpace Ω]
+    [MeasurableSingletonClass Ω] (a₀ a₁ b₀ b₁ v : Ω → ℝ) (hv : v ⬝ᵥ v = 1) :
+    v ⬝ᵥ ((diagonal a₀ * diagonal b₀ + diagonal a₀ * diagonal b₁ + diagonal a₁ * diagonal b₀
+      - diagonal a₁ * diagonal b₁) *ᵥ v) =
+      ∫ w, (a₀ w * b₀ w + a₀ w * b₁ w + a₁ w * b₀ w - a₁ w * b₁ w) ∂(bornPMF v hv).toMeasure := by
+  rw [PMF.integral_eq_sum, diagonal_chsh_quadratic]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  simp [bornPMF, PMF.ofFintype_apply, ENNReal.toReal_ofReal (sq_nonneg (v w))]
+
+/-- `Statement:` for a unit `v` and diagonal entries squaring to `1`, `|v ⬝ᵥ (S *ᵥ v)| ≤ 2`, via
+    `chsh_integral_abs_le_two`. -/
+theorem diagonal_chsh_abs_le_two {Ω : Type*} [Fintype Ω] [DecidableEq Ω] [MeasurableSpace Ω]
+    [MeasurableSingletonClass Ω] {a₀ a₁ b₀ b₁ : Ω → ℝ}
+    (h₀ : ∀ w, a₀ w ^ 2 = 1) (h₁ : ∀ w, a₁ w ^ 2 = 1) (h₂ : ∀ w, b₀ w ^ 2 = 1)
+    (h₃ : ∀ w, b₁ w ^ 2 = 1) (v : Ω → ℝ) (hv : v ⬝ᵥ v = 1) :
+    |v ⬝ᵥ ((diagonal a₀ * diagonal b₀ + diagonal a₀ * diagonal b₁ + diagonal a₁ * diagonal b₀
+      - diagonal a₁ * diagonal b₁) *ᵥ v)| ≤ 2 := by
+  rw [diagonal_chsh_eq_integral _ _ _ _ _ hv]
+  exact chsh_integral_abs_le_two _ _ _ _ _ h₀ h₁ h₂ h₃
+
+/-- `Statement:` `diagonal a ⊗ₖ 1 = diagonal fun p => a p.1` on `Fin 2 × Fin 2`. -/
+theorem diagonal_kronecker_one (a : Fin 2 → ℝ) :
+    diagonal a ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ) = diagonal fun p => a p.1 := by
+  rw [← diagonal_one, diagonal_kronecker_diagonal]; simp
+
+/-- `Statement:` `1 ⊗ₖ diagonal b = diagonal fun p => b p.2` on `Fin 2 × Fin 2`. -/
+theorem one_kronecker_diagonal (b : Fin 2 → ℝ) :
+    (1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ diagonal b = diagonal fun p => b p.2 := by
+  rw [← diagonal_one, diagonal_kronecker_diagonal]; simp
+
+/-- `Statement:` for `diagonal aᵢ ⊗ₖ 1` and `1 ⊗ₖ diagonal bⱼ` with entries squaring to `1`, the
+    CHSH quadratic form at `v` is `≤ 2 (v ⬝ᵥ v)`. -/
+theorem kronecker_diagonal_chsh_le {a₀ a₁ b₀ b₁ : Fin 2 → ℝ}
+    (h₀ : ∀ x, a₀ x ^ 2 = 1) (h₁ : ∀ x, a₁ x ^ 2 = 1) (h₂ : ∀ x, b₀ x ^ 2 = 1)
+    (h₃ : ∀ x, b₁ x ^ 2 = 1) (v : Fin 2 × Fin 2 → ℝ) :
+    v ⬝ᵥ (((diagonal a₀ ⊗ₖ 1) * (1 ⊗ₖ diagonal b₀) + (diagonal a₀ ⊗ₖ 1) * (1 ⊗ₖ diagonal b₁)
+      + (diagonal a₁ ⊗ₖ 1) * (1 ⊗ₖ diagonal b₀) - (diagonal a₁ ⊗ₖ 1) * (1 ⊗ₖ diagonal b₁)) *ᵥ v)
+      ≤ 2 * (v ⬝ᵥ v) := by
+  have := diagonal_chsh_le (a₀ := fun p : Fin 2 × Fin 2 => a₀ p.1)
+    (a₁ := fun p : Fin 2 × Fin 2 => a₁ p.1) (b₀ := fun p : Fin 2 × Fin 2 => b₀ p.2)
+    (b₁ := fun p : Fin 2 × Fin 2 => b₁ p.2) (fun p => h₀ p.1) (fun p => h₁ p.1) (fun p => h₂ p.2)
+    (fun p => h₃ p.2) v
+  rw [diagonal_kronecker_one a₀, diagonal_kronecker_one a₁, one_kronecker_diagonal b₀,
+    one_kronecker_diagonal b₁]
+  exact this
 
 /-! ### § II. Real 4 × 4 matrices: Tsirelson's bound, attained at the Bell vector -/
 
@@ -220,6 +372,18 @@ theorem chshOp_product_le (u v : Fin 2 → ℝ) :
   nlinarith [mul_nonneg h0 (sq_nonneg (u 0 * v 1 - u 1 * v 0)), sq_nonneg (u 0 * v 0),
     sq_nonneg (u 1 * v 1), sq_nonneg (u 0 * v 1), sq_nonneg (u 1 * v 0)]
 
+open scoped MatrixOrder in
+/-- `Statement:` `chshA₀ * chshA₁ ≠ chshA₁ * chshA₀ ∧ chshB₀ * chshB₁ ≠ chshB₁ * chshB₀`, from
+    `chshOp_not_le_two` through `not_comm_of_chsh_not_le_two`. -/
+theorem chsh_corpus_both_noncommuting :
+    chshA₀ * chshA₁ ≠ chshA₁ * chshA₀ ∧ chshB₀ * chshB₁ ≠ chshB₁ * chshB₀ :=
+  not_comm_of_chsh_not_le_two chsh_isCHSHTuple chshOp_not_le_two
+
+/-- `Statement:` `chshOp * chshOp = 4 - (chshA₀ chshA₁ - chshA₁ chshA₀) (chshB₀ chshB₁ - chshB₁ chshB₀)`. -/
+theorem chshOp_mul_self :
+    chshOp * chshOp = 4 - (chshA₀ * chshA₁ - chshA₁ * chshA₀) * (chshB₀ * chshB₁ - chshB₁ * chshB₀) :=
+  chsh_mul_self chsh_isCHSHTuple
+
 /-! ### § III. Tensor product against Cartesian product -/
 
 /-- `Statement:` the linear equivalence `(Fin 2 → ℝ) ⊗[ℝ] (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 × Fin 2 → ℝ)`,
@@ -312,6 +476,19 @@ open ZeroParadox
 #print axioms sgnCoord_sq
 #print axioms sgnCoord_chsh_le_two
 #print axioms sgnCoord_chsh_integral
+#print axioms chsh_mul_self
+#print axioms le_two_of_mul_self_eq_four
+#print axioms chsh_star
+#print axioms chsh_le_two_of_comm
+#print axioms not_comm_of_chsh_not_le_two
+#print axioms diagonal_chsh_quadratic
+#print axioms diagonal_chsh_le
+#print axioms bornPMF
+#print axioms diagonal_chsh_eq_integral
+#print axioms diagonal_chsh_abs_le_two
+#print axioms diagonal_kronecker_one
+#print axioms one_kronecker_diagonal
+#print axioms kronecker_diagonal_chsh_le
 #print axioms pauliXR
 #print axioms hadamardMinusR
 #print axioms hadamard_eq_smul_pauliZR_add_pauliXR
@@ -331,6 +508,8 @@ open ZeroParadox
 #print axioms chshOp_not_le_two
 #print axioms chshOp_ket00R
 #print axioms chshOp_product_le
+#print axioms chsh_corpus_both_noncommuting
+#print axioms chshOp_mul_self
 #print axioms qubitPairEquiv
 #print axioms qubitPairEquiv_tmul
 #print axioms qubitPairEquiv_map

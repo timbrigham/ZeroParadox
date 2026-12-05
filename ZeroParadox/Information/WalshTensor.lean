@@ -4,6 +4,7 @@ import ZeroParadox.State.QubitCHSH
 import ZeroParadox.Valuation.PadicTree
 import Mathlib.LinearAlgebra.PiTensorProduct.Finsupp
 import Mathlib.GroupTheory.RegularWreathProduct
+import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Tactic
 
 /-!
@@ -703,6 +704,291 @@ theorem card_treeAut_two :
     Fintype.card {σ : (Fin 2 → Fin 2) → (Fin 2 → Fin 2) // IsTreeAut σ} = 8 := by
   decide
 
+/-! ### § G. CHSH: the word basis against the Walsh basis -/
+
+open Matrix in
+/-- `Statement:` `pauliZR = diagonal levelSign`. -/
+theorem pauliZR_eq_diagonal : pauliZR = diagonal levelSign := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [pauliZR, levelSign, bitChar]
+
+open Matrix in
+/-- `Statement:` `bellVecR p ^ 2 / (bellVecR ⬝ᵥ bellVecR) = bellIndicator ![p.1, p.2] / 2` at every
+    `p`; every diagonal CHSH tuple with entries squaring to `1` scores `≤ 2 (bellVecR ⬝ᵥ bellVecR)`
+    at `bellVecR`; `chshOp` scores `2 √2 (bellVecR ⬝ᵥ bellVecR)`. -/
+theorem bellVecR_two_readings :
+    (∀ p : Fin 2 × Fin 2, bellVecR p ^ 2 / (bellVecR ⬝ᵥ bellVecR) = bellIndicator ![p.1, p.2] / 2) ∧
+    (∀ a₀ a₁ b₀ b₁ : Fin 2 × Fin 2 → ℝ, (∀ w, a₀ w ^ 2 = 1) → (∀ w, a₁ w ^ 2 = 1) →
+      (∀ w, b₀ w ^ 2 = 1) → (∀ w, b₁ w ^ 2 = 1) →
+      bellVecR ⬝ᵥ ((diagonal a₀ * diagonal b₀ + diagonal a₀ * diagonal b₁ + diagonal a₁ * diagonal b₀
+        - diagonal a₁ * diagonal b₁) *ᵥ bellVecR) ≤ 2 * (bellVecR ⬝ᵥ bellVecR)) ∧
+    bellVecR ⬝ᵥ (chshOp *ᵥ bellVecR) = 2 * √2 * (bellVecR ⬝ᵥ bellVecR) := by
+  refine ⟨fun p => ?_, fun a₀ a₁ b₀ b₁ h₀ h₁ h₂ h₃ => diagonal_chsh_le h₀ h₁ h₂ h₃ _,
+    chshOp_bellVecR.1⟩
+  rw [chshOp_bellVecR.2]
+  rcases p with ⟨i, j⟩
+  fin_cases i <;> fin_cases j <;> simp [bellVecR, bellIndicator]
+
+open Matrix in
+open scoped Kronecker in
+-- Statement: CONTROL: the diagonal cap `2` is attained at `bellVecR`, all four observables
+-- `levelSign` on their letter.
+example :
+    bellVecR ⬝ᵥ (((diagonal levelSign ⊗ₖ 1) * (1 ⊗ₖ diagonal levelSign)
+      + (diagonal levelSign ⊗ₖ 1) * (1 ⊗ₖ diagonal levelSign)
+      + (diagonal levelSign ⊗ₖ 1) * (1 ⊗ₖ diagonal levelSign)
+      - (diagonal levelSign ⊗ₖ 1) * (1 ⊗ₖ diagonal levelSign)) *ᵥ bellVecR)
+      = 2 * (bellVecR ⬝ᵥ bellVecR) := by
+  simp only [diagonal_kronecker_one, one_kronecker_diagonal]
+  rw [diagonal_chsh_quadratic]
+  simp [bellVecR, dotProduct, Fintype.sum_prod_type, levelSign, bitChar]
+  norm_num
+
+open Matrix in
+open scoped Kronecker in
+/-- `Statement:` `hadamard * pauliZR * hadamard = pauliXR`,
+    `(hadamard ⊗ₖ 1) * chshA₀ * (hadamard ⊗ₖ 1) = chshA₁`, and `pauliZR * pauliXR ≠ pauliXR * pauliZR`. -/
+theorem hadamard_conj_pauliZR :
+    hadamard * pauliZR * hadamard = pauliXR ∧
+    (hadamard ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) * chshA₀ * (hadamard ⊗ₖ 1) = chshA₁ ∧
+    pauliZR * pauliXR ≠ pauliXR * pauliZR := by
+  have hZX : hadamard * pauliZR * hadamard = pauliXR := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [hadamard_apply, hadamardPM, pauliZR, pauliXR, mul_apply, Fin.sum_univ_two] <;>
+      linear_combination 2 * invSqrtTwo_mul_self
+  refine ⟨hZX, ?_, ?_⟩
+  · rw [chshA₀, chshA₁, ← mul_kronecker_mul, ← mul_kronecker_mul, hZX]; simp
+  · intro h; have := congrFun (congrFun h 0) 1
+    simp [pauliZR, pauliXR, mul_apply, Fin.sum_univ_two] at this; norm_num at this
+
+open Matrix in
+open scoped Kronecker in
+/-- `Statement:` `pauliZR ⊗ₖ 1, pauliXR ⊗ₖ 1, 1 ⊗ₖ pauliZR, 1 ⊗ₖ pauliXR` form an `IsCHSHTuple`. -/
+theorem zx_isCHSHTuple :
+    IsCHSHTuple (pauliZR ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) (pauliXR ⊗ₖ 1)
+      ((1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ pauliZR) (1 ⊗ₖ pauliXR) := by
+  have hsymZ : pauliZRᵀ = pauliZR := by ext i j; fin_cases i <;> fin_cases j <;> simp [pauliZR]
+  have hsymX : pauliXRᵀ = pauliXR := by ext i j; fin_cases i <;> fin_cases j <;> simp [pauliXR]
+  have hc : ∀ M N : Matrix (Fin 2) (Fin 2) ℝ,
+      (M ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) * (1 ⊗ₖ N) = (1 ⊗ₖ N) * (M ⊗ₖ 1) := by
+    intro M N; rw [← mul_kronecker_mul, ← mul_kronecker_mul]; simp
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hc _ _, hc _ _, hc _ _, hc _ _⟩
+  · rw [sq, ← mul_kronecker_mul, pauliZR_mul_self, one_mul, one_kronecker_one]
+  · rw [sq, ← mul_kronecker_mul, pauliXR_mul_self, one_mul, one_kronecker_one]
+  · rw [sq, ← mul_kronecker_mul, pauliZR_mul_self, one_mul, one_kronecker_one]
+  · rw [sq, ← mul_kronecker_mul, pauliXR_mul_self, one_mul, one_kronecker_one]
+  all_goals rw [star_eq_conjTranspose, conjTranspose_kronecker, conjTranspose_one]
+  all_goals simp [conjTranspose_eq_transpose_of_trivial, hsymZ, hsymX]
+
+open scoped Kronecker in
+/-- the word/Walsh CHSH operator `Z ⊗ Z + Z ⊗ X + X ⊗ Z - X ⊗ X`, `Z = pauliZR`, `X = pauliXR`. -/
+noncomputable def zxOp : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=
+  pauliZR ⊗ₖ pauliZR + pauliZR ⊗ₖ pauliXR + pauliXR ⊗ₖ pauliZR - pauliXR ⊗ₖ pauliXR
+
+open Matrix in
+open scoped Kronecker in
+/-- `Statement:` `zxOp` is the CHSH combination of the tuple of `zx_isCHSHTuple`. -/
+theorem zxOp_eq :
+    zxOp = (pauliZR ⊗ₖ 1) * (1 ⊗ₖ pauliZR) + (pauliZR ⊗ₖ 1) * (1 ⊗ₖ pauliXR)
+      + (pauliXR ⊗ₖ 1) * (1 ⊗ₖ pauliZR) - (pauliXR ⊗ₖ 1) * (1 ⊗ₖ pauliXR) := by
+  simp only [← mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul, zxOp]
+
+/-- the vector `(1, √2 - 1, √2 - 1, -1)` on `Fin 2 × Fin 2`. -/
+noncomputable def zxVec : Fin 2 × Fin 2 → ℝ :=
+  fun p => if p.1 = p.2 then (if p.1 = 0 then 1 else -1) else √2 - 1
+
+open Matrix in
+set_option linter.flexible false in
+/-- `Statement:` `zxOp *ᵥ zxVec = (2 * √2) • zxVec`. -/
+theorem zxOp_mulVec_zxVec : zxOp *ᵥ zxVec = (2 * √2) • zxVec := by
+  have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  ext ⟨i, j⟩
+  fin_cases i <;> fin_cases j <;>
+    simp [zxOp, zxVec, pauliZR, pauliXR, mulVec, dotProduct, kroneckerMap_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two] <;>
+    first | ring1 | linear_combination (-2) * h2
+
+open Matrix in
+open scoped MatrixOrder in
+/-- `Statement:` in the Loewner order on real `4 × 4` matrices, `¬ zxOp ≤ 2`. -/
+theorem zxOp_not_le_two : ¬ zxOp ≤ 2 := by
+  intro h
+  have h1 := (Matrix.le_iff.1 h).dotProduct_mulVec_nonneg zxVec
+  have h2 : (2 - zxOp) *ᵥ zxVec = (2 : ℝ) • zxVec - zxOp *ᵥ zxVec := by
+    rw [sub_mulVec]; congr 1; ext p
+    simp [mulVec, dotProduct, Matrix.ofNat_apply]
+  rw [star_trivial, h2, zxOp_mulVec_zxVec, dotProduct_sub, dotProduct_smul, dotProduct_smul,
+    smul_eq_mul, smul_eq_mul] at h1
+  have hpos : 0 < zxVec ⬝ᵥ zxVec := by
+    simp [zxVec, dotProduct, Fintype.sum_prod_type]; nlinarith [sq_nonneg (√2 - 1)]
+  have : (1 : ℝ) < √2 := by rw [Real.lt_sqrt] <;> norm_num
+  nlinarith
+
+/-! ### § H. Complementarity: the word basis and the Walsh basis are mutually unbiased
+
+`Reading:` standard names: mutually unbiased bases (formal-papers `AreMutuallyUnbiased`,
+`PaperLib/LinearAlgebra/QuantumInformation/MutuallyUnbiasedBases.lean`) and the Donoho–Stark discrete
+uncertainty principle, here for the Walsh–Hadamard transform. A noncommutative form is in
+formal-papers-2024 `ModularUncertainty.lean`. Shared mathematics only; no claim about physical systems. -/
+
+section Complementarity
+
+open Matrix
+
+/-- the `n`-fold Kronecker power of `hadamardPM`, indexed by depth-`n` words. -/
+def hadN (n : ℕ) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℝ :=
+  Matrix.of fun w p => ∏ i, hadamardPM (w i) (p i)
+
+/-- `Statement:` `hadN n w p` is the `w` entry of `levelHadamard n` applied to the word indicator of `p`. -/
+theorem hadN_eq_levelHadamard (n : ℕ) (w p : Fin n → Fin 2) :
+    hadN n w p = levelEquiv n (levelHadamard n (⨂ₜ[ℝ] i, Pi.single (p i) (1 : ℝ))) w := by
+  rw [levelHadamard_matrix]; rfl
+
+/-- `Statement:` `hadamardPM a b ^ 2 = 1`. -/
+theorem hadamardPM_sq (a b : Fin 2) : hadamardPM a b ^ 2 = 1 := by
+  fin_cases a <;> fin_cases b <;> simp [hadamardPM]
+
+/-- `Statement:` `hadN n w p ^ 2 = 1`. -/
+theorem hadN_sq (n : ℕ) (w p : Fin n → Fin 2) : hadN n w p ^ 2 = 1 := by
+  simp only [hadN, Matrix.of_apply, ← Finset.prod_pow, hadamardPM_sq, Finset.prod_const_one]
+
+/-- `Statement:` `hadN n w p ≠ 0`. -/
+theorem hadN_ne_zero (n : ℕ) (w p : Fin n → Fin 2) : hadN n w p ≠ 0 := by
+  intro h; have := hadN_sq n w p; rw [h] at this; norm_num at this
+
+/-- `Statement:` `hadN n w p = hadN n p w`. -/
+theorem hadN_symm (n : ℕ) (w p : Fin n → Fin 2) : hadN n w p = hadN n p w := by
+  simp only [hadN, Matrix.of_apply]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  generalize w i = a; generalize p i = b
+  fin_cases a <;> fin_cases b <;> rfl
+
+/-- `Statement:` `∑ b, hadamardPM b x * hadamardPM b y = if x = y then 2 else 0`. -/
+theorem hadamardPM_col_orth (x y : Fin 2) :
+    ∑ b : Fin 2, hadamardPM b x * hadamardPM b y = if x = y then 2 else 0 := by
+  fin_cases x <;> fin_cases y <;> simp [hadamardPM, Fin.sum_univ_two] <;> norm_num
+
+/-- `Statement:` `(hadN n)ᵀ * hadN n = 2 ^ n • 1`. -/
+theorem hadN_transpose_mul (n : ℕ) : (hadN n)ᵀ * hadN n = (2 ^ n : ℝ) • (1 : Matrix _ _ ℝ) := by
+  ext p q
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, hadN, Matrix.of_apply, Matrix.smul_apply,
+    Matrix.one_apply, smul_eq_mul]
+  have : ∑ w : Fin n → Fin 2, (∏ i, hadamardPM (w i) (p i)) * ∏ i, hadamardPM (w i) (q i) =
+      ∏ i, ∑ b : Fin 2, hadamardPM b (p i) * hadamardPM b (q i) := by
+    rw [Finset.prod_univ_sum]
+    simp only [Fintype.piFinset_univ, ← Finset.prod_mul_distrib]
+  rw [this]
+  simp only [hadamardPM_col_orth]
+  by_cases h : p = q
+  · subst h; simp
+  · obtain ⟨i, hi⟩ := Function.ne_iff.1 h
+    rw [Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])]
+    simp [h]
+
+/-- `Statement:` a word indicator against a Walsh column: squared inner product `1`, column squared
+    norm `2 ^ n`, normalized ratio `1 / 2 ^ n`.
+    `Reading:` the word basis and the Walsh basis are mutually unbiased. -/
+theorem word_walsh_unbiased (n : ℕ) (w p : Fin n → Fin 2) :
+    (Pi.single w 1 ⬝ᵥ (fun v => hadN n v p)) ^ 2 = 1 ∧
+    (fun v => hadN n v p) ⬝ᵥ (fun v => hadN n v p) = 2 ^ n ∧
+    (Pi.single w 1 ⬝ᵥ (fun v => hadN n v p)) ^ 2 /
+      (((fun v => hadN n v p) ⬝ᵥ (fun v => hadN n v p)) * (Pi.single w (1:ℝ) ⬝ᵥ Pi.single w 1))
+      = 1 / 2 ^ n := by
+  have h1 : (Pi.single w (1:ℝ) ⬝ᵥ (fun v => hadN n v p)) ^ 2 = 1 := by
+    rw [single_dotProduct, one_mul, hadN_sq]
+  have h2 : (fun v => hadN n v p) ⬝ᵥ (fun v => hadN n v p) = 2 ^ n := by
+    have := congrFun (congrFun (hadN_transpose_mul n) p) p
+    simpa [Matrix.mul_apply, dotProduct] using this
+  refine ⟨h1, h2, ?_⟩
+  rw [h1, h2, single_dotProduct]; simp
+
+/-- `Statement:` `(hadN n *ᵥ f) ⬝ᵥ (hadN n *ᵥ f) = 2 ^ n * (f ⬝ᵥ f)` (Parseval). -/
+theorem hadN_parseval (n : ℕ) (f : (Fin n → Fin 2) → ℝ) :
+    (hadN n *ᵥ f) ⬝ᵥ (hadN n *ᵥ f) = 2 ^ n * (f ⬝ᵥ f) := by
+  rw [dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, hadN_transpose_mul, smul_mulVec,
+    one_mulVec, smul_dotProduct, smul_eq_mul]
+
+/-- the support `{i | f i ≠ 0}` of a real function on a finite type. -/
+noncomputable def wordSupport {ι : Type*} [Fintype ι] (f : ι → ℝ) : Finset ι :=
+  Finset.univ.filter fun i => f i ≠ 0
+
+/-- `Statement:` `∑ i, f i ^ 2 = ∑ i ∈ wordSupport f, f i ^ 2`. -/
+theorem sum_sq_eq_wordSupport {ι : Type*} [Fintype ι] (f : ι → ℝ) :
+    ∑ i, f i ^ 2 = ∑ i ∈ wordSupport f, f i ^ 2 := by
+  rw [wordSupport, Finset.sum_filter]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  by_cases h : f i = 0 <;> simp [h]
+
+/-- `Statement:` for `f ≠ 0`, `2 ^ n ≤ (wordSupport f).card * (wordSupport (hadN n *ᵥ f)).card`.
+    `Reading:` the Donoho–Stark discrete uncertainty principle for the Walsh–Hadamard transform. -/
+theorem walsh_uncertainty (n : ℕ) (f : (Fin n → Fin 2) → ℝ) (hf : f ≠ 0) :
+    (2 : ℝ) ^ n ≤ (wordSupport f).card * (wordSupport (hadN n *ᵥ f)).card := by
+  set F := hadN n *ᵥ f
+  have hE : 0 < ∑ w, f w ^ 2 := by
+    obtain ⟨w, hw⟩ := Function.ne_iff.1 hf
+    have hw' : f w ≠ 0 := hw
+    exact lt_of_lt_of_le (lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hw')))
+      (Finset.single_le_sum (fun i _ => sq_nonneg (f i)) (Finset.mem_univ w))
+  have hpt : ∀ p, F p ^ 2 ≤ (wordSupport f).card * ∑ w, f w ^ 2 := by
+    intro p
+    have hF : F p = ∑ w ∈ wordSupport f, hadN n p w * f w := by
+      simp only [F, mulVec, dotProduct, wordSupport, Finset.sum_filter]
+      refine Finset.sum_congr rfl fun w _ => ?_
+      by_cases h : f w = 0 <;> simp [h]
+    rw [hF, sum_sq_eq_wordSupport f]
+    refine (sq_sum_le_card_mul_sum_sq).trans (le_of_eq ?_)
+    congr 1
+    refine Finset.sum_congr rfl fun w _ => ?_
+    rw [mul_pow, hadN_sq, one_mul]
+  have hpars : ∑ p, F p ^ 2 = 2 ^ n * ∑ w, f w ^ 2 := by
+    have := hadN_parseval n f
+    simpa [dotProduct, sq] using this
+  have hsum : ∑ p, F p ^ 2 ≤ (wordSupport F).card * ((wordSupport f).card * ∑ w, f w ^ 2) := by
+    rw [sum_sq_eq_wordSupport F]
+    calc ∑ p ∈ wordSupport F, F p ^ 2 ≤ ∑ _p ∈ wordSupport F, ((wordSupport f).card * ∑ w, f w ^ 2) :=
+          Finset.sum_le_sum fun p _ => hpt p
+      _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
+  rw [hpars] at hsum
+  have : (2 : ℝ) ^ n * ∑ w, f w ^ 2 ≤
+      ((wordSupport f).card * (wordSupport F).card) * ∑ w, f w ^ 2 := by
+    nlinarith
+  exact le_of_mul_le_mul_right this hE
+
+/-- `Statement:` CONTROL: a word indicator has support `1` and transform support `2 ^ n`. -/
+theorem uncertainty_word_equality (n : ℕ) (w : Fin n → Fin 2) :
+    (wordSupport (Pi.single w (1 : ℝ))).card = 1 ∧
+    (wordSupport (hadN n *ᵥ Pi.single w (1 : ℝ))).card = 2 ^ n := by
+  constructor
+  · have : wordSupport (Pi.single w (1 : ℝ)) = {w} := by
+      ext v; by_cases h : v = w <;> simp [wordSupport, h]
+    rw [this]; rfl
+  · have : wordSupport (hadN n *ᵥ Pi.single w (1 : ℝ)) = Finset.univ := by
+      ext v; simp [wordSupport, mulVec_single, hadN_ne_zero]
+    rw [this, Finset.card_univ]; simp
+
+/-- `Statement:` CONTROL: a Walsh column has support `2 ^ n`, transform `Pi.single p (2 ^ n)`, and
+    transform support `1`. -/
+theorem uncertainty_walsh_equality (n : ℕ) (p : Fin n → Fin 2) :
+    (wordSupport (fun v => hadN n v p)).card = 2 ^ n ∧
+    hadN n *ᵥ (fun v => hadN n v p) = Pi.single p (2 ^ n) ∧
+    (wordSupport (hadN n *ᵥ (fun v => hadN n v p))).card = 1 := by
+  have hcol : hadN n *ᵥ (fun v => hadN n v p) = Pi.single p (2 ^ n) := by
+    ext q
+    have := congrFun (congrFun (hadN_transpose_mul n) q) p
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.smul_apply, Matrix.one_apply,
+      smul_eq_mul] at this
+    simp only [mulVec, dotProduct]
+    rw [Finset.sum_congr rfl fun v _ => by rw [hadN_symm n q v], this]
+    by_cases h : q = p <;> simp [h]
+  refine ⟨?_, hcol, ?_⟩
+  · have : wordSupport (fun v => hadN n v p) = Finset.univ := by
+      ext v; simp [wordSupport, hadN_ne_zero]
+    rw [this, Finset.card_univ]; simp
+  · have : wordSupport (hadN n *ᵥ (fun v => hadN n v p)) = {p} := by
+      rw [hcol]; ext v; by_cases h : v = p <;> simp [wordSupport, h, Pi.single_apply]
+    rw [this]; rfl
+
+end Complementarity
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -779,4 +1065,28 @@ open ZeroParadox
 #print axioms card_levelFlips
 #print axioms instDecidableIsTreeAut
 #print axioms card_treeAut_two
+#print axioms pauliZR_eq_diagonal
+#print axioms bellVecR_two_readings
+#print axioms hadamard_conj_pauliZR
+#print axioms zx_isCHSHTuple
+#print axioms zxOp
+#print axioms zxOp_eq
+#print axioms zxVec
+#print axioms zxOp_mulVec_zxVec
+#print axioms zxOp_not_le_two
+#print axioms hadN
+#print axioms hadN_eq_levelHadamard
+#print axioms hadamardPM_sq
+#print axioms hadN_sq
+#print axioms hadN_ne_zero
+#print axioms hadN_symm
+#print axioms hadamardPM_col_orth
+#print axioms hadN_transpose_mul
+#print axioms word_walsh_unbiased
+#print axioms hadN_parseval
+#print axioms wordSupport
+#print axioms sum_sq_eq_wordSupport
+#print axioms walsh_uncertainty
+#print axioms uncertainty_word_equality
+#print axioms uncertainty_walsh_equality
 end PurityCheck
