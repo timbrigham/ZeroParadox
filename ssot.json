@@ -482220,8 +482220,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5878,
-        "files": 280
+        "declarations": 5899,
+        "files": 281
       },
       "entries": [
         {
@@ -483814,6 +483814,43 @@
             ]
           },
           "reason": "Overnight fixdraft 2026-11-28 (draft, pending Tim): choice-free Lambek lemma for explicit terminal coalgebras (ForkSchema § IV); not_accessShrinks_ordinal (PerspectiveReplication).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "02050f3f-67cc-412a-9dfb-5fe06b3c7306",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_ne_add",
+            "short": "opow_ne_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_ne_add",
+            "short": "opow_ne_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -487292,6 +487329,43 @@
             ]
           },
           "reason": "Land PoleWithinEnsemble and TowerTape: ⊥ of ℕ → Bool null yet in the support of trials p hp (iff p < 1) and in the closure of random firing tapes; local floors as subtape poles; a local tower as one tape; limit and value forms (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0623c2df-882c-4046-be01-2c83a69ecc19",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isPrincipal_veblen_gamma",
+            "short": "isPrincipal_veblen_gamma"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isPrincipal_veblen_gamma",
+            "short": "isPrincipal_veblen_gamma",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -493770,6 +493844,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0cb3cf2f-cf7a-4283-99b3-7f5ef479c3bf",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_veblen_band",
+            "short": "nfp_veblen_band"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_veblen_band",
+            "short": "nfp_veblen_band",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0cb67bd5-e04c-4d79-b4a9-7959481c5531",
           "new": {
             "file": "ZeroParadox/Algebra/WheelFrac.lean",
@@ -494613,6 +494724,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0dd48a98-e979-49b6-aac9-b8dd1583ee0b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_ne_veblen",
+            "short": "diagonal_ne_veblen"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_ne_veblen",
+            "short": "diagonal_ne_veblen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -505974,6 +506122,43 @@
             ]
           },
           "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1b57253f-e657-478b-bfda-97ba9f557a81",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.band_add",
+            "short": "band_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.band_add",
+            "short": "band_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -525285,6 +525470,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "32af189c-efd1-4560-9d4b-7ee65b0f6163",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.band_opow",
+            "short": "band_opow"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.band_opow",
+            "short": "band_opow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "32b4c389-b733-4b0b-b790-6e9c6853af37",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -543970,6 +544192,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "495b8f6f-122a-441b-8423-b97b40699e30",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cell_zero_eq_Iic",
+            "short": "cell_zero_eq_Iic"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cell_zero_eq_Iic",
+            "short": "cell_zero_eq_Iic",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "496bbcec-ade8-47fa-9937-0de651b33ca1",
           "new": {
@@ -558916,6 +559175,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5ae39da3-72f9-4897-8909-0280a8f911a2",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.deriv_iterate_one_add",
+            "short": "deriv_iterate_one_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.deriv_iterate_one_add",
+            "short": "deriv_iterate_one_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5af7103c-e766-4967-8a5e-f724688baa5e",
           "new": {
             "file": "ZeroParadox/Information/BrudnoBridge.lean",
@@ -572127,6 +572423,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6b0d881b-3a0e-4c2c-9918-880d459700ea",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.seed_eq_of_nfp_eq_deriv_limit",
+            "short": "seed_eq_of_nfp_eq_deriv_limit"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.seed_eq_of_nfp_eq_deriv_limit",
+            "short": "seed_eq_of_nfp_eq_deriv_limit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6b317048-d161-46d4-8ba0-55d7d76670d1",
           "new": {
             "file": "ZeroParadox/Multihomed/Boundary.lean",
@@ -574865,6 +575198,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6e3696a3-6e7a-4522-8a9d-a042123cd654",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cell_add_one_eq_Ioc",
+            "short": "cell_add_one_eq_Ioc"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cell_add_one_eq_Ioc",
+            "short": "cell_add_one_eq_Ioc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6e49bc26-253a-4f4e-a3ea-1df1574e2433",
           "new": {
             "file": "ZeroParadox/Category/IgnoranceSeam.lean",
@@ -577420,6 +577790,43 @@
             ]
           },
           "reason": "Ruling 281 (batch Q6 A+B, 2026-11-15): start bit and end bit on N -> Bool; the eventually-false tapes as one set (shifted copies of bottom, silentFrom, the local floors through tapeIso), countable, trials-null for 0 < p, measure one at p = 0 (StartBit.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "71bbbda8-78cf-461a-9d3a-ea5945dcbfac",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.veblen_omega0_ne_deriv_iterate",
+            "short": "veblen_omega0_ne_deriv_iterate"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.veblen_omega0_ne_deriv_iterate",
+            "short": "veblen_omega0_ne_deriv_iterate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -592589,6 +592996,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "83ac0240-af87-49ea-b75f-4caa96249d27",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_ne_mul",
+            "short": "opow_ne_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_ne_mul",
+            "short": "opow_ne_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "83ac87ec-73dd-4450-b36f-386a47f50618",
           "new": {
@@ -598024,6 +598468,43 @@
             ]
           },
           "reason": "Die computability face (halting as arrival, clock machine), quotients of a motion (drawing vs set: hypersets, codes), carrier-changing steps (wrap, Option), PoleEnds with inhabitation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8ac8fdf6-cbdf-4cd4-8120-f5bc57a2fd06",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gamma_zero_le_of_isPrincipal_veblen",
+            "short": "gamma_zero_le_of_isPrincipal_veblen"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gamma_zero_le_of_isPrincipal_veblen",
+            "short": "gamma_zero_le_of_isPrincipal_veblen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -605070,6 +605551,43 @@
             ]
           },
           "reason": "Dipole (pointwise north-south dynamics on the UP leg) in LimitMotion § VI: lmSinkOf, lmDipole, the OnePoint Q2 doubling/halving instance, OVER-level and reverse-partner facts, R and identity controls (Tim ruling 33, 2026-11-22)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "93be0838-f005-4058-a0eb-4a58fe5f7e3c",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_unique_nfp_eq_deriv",
+            "short": "exists_unique_nfp_eq_deriv"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_unique_nfp_eq_deriv",
+            "short": "exists_unique_nfp_eq_deriv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -653823,6 +654341,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cc9fed73-87b6-49b8-85a7-66afb5ddebed",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.veblen_natCast_eq_deriv_iterate",
+            "short": "veblen_natCast_eq_deriv_iterate"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.veblen_natCast_eq_deriv_iterate",
+            "short": "veblen_natCast_eq_deriv_iterate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cca917f3-f6df-4798-b4e2-141e164f388b",
           "new": {
             "file": "ZeroParadox/Information/Disjunctive.lean",
@@ -659145,6 +659700,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d258e977-8827-4997-b4eb-72b5bcb3f5e6",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_eq_of_sandwich",
+            "short": "nfp_eq_of_sandwich"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_eq_of_sandwich",
+            "short": "nfp_eq_of_sandwich",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -664551,6 +665143,43 @@
             ]
           },
           "reason": "c123-digit-tape: Z_[2] digit tape is a homeomorphism to End conjugating x2 to boundaryDouble (DepthIsWait § V); depth law through padicTape (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d800fd63-f9d1-41bd-a36f-4c19cadc8cb7",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_eq_deriv_add_one_of_band",
+            "short": "nfp_eq_deriv_add_one_of_band"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_eq_deriv_add_one_of_band",
+            "short": "nfp_eq_deriv_add_one_of_band",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -686063,6 +686692,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ef73a74c-b987-4eee-8197-5e062e90d656",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cell_limit_eq_singleton",
+            "short": "cell_limit_eq_singleton"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cell_limit_eq_singleton",
+            "short": "cell_limit_eq_singleton",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ef85ccc3-6825-4b08-907f-1d56024f3e1b",
           "new": {
             "file": "ZeroParadox/Order/DieBranches.lean",
@@ -686461,6 +687127,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "efdfdce7-7327-4b6a-bed7-398edea5da48",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_eq_deriv_zero_of_le",
+            "short": "nfp_eq_deriv_zero_of_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_eq_deriv_zero_of_le",
+            "short": "nfp_eq_deriv_zero_of_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -693571,6 +694274,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f87de9ac-0991-4360-bd4a-1b02a39e2b7b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.band_mul",
+            "short": "band_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.band_mul",
+            "short": "band_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f886a9dd-bd05-4001-a541-ddde807c8286",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -695296,6 +696036,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fa9df913-bc5b-400b-8d9e-1bca788ccc26",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_op_band",
+            "short": "nfp_op_band"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_op_band",
+            "short": "nfp_op_band",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Complete-operator-set landing (2026-12-04, ruling D-1204-3): band theorem for any normal function (Veblen 1908 Cor. 1 to Thm 4), base-indexed sandwich band for +, x, ^, derivative keeps operation kind, finite derivative steps stop below veblen omega, Gamma ordinals principal under veblen, Gamma-zero least.",
           "verify": {
             "axioms": null,
             "sorry_free": null

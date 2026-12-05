@@ -258,6 +258,8 @@ example (m n : ℕ) (hm : 1 ≤ m) (hmn : m < n) :
 #check @ZeroParadox.lt_nfp_opow_of_one_lt      -- Statement: for every ordinal base `b > 1` and every seed, `b < nfp (b ^ ·) a`: the step lands strictly above its base (CONTROL `b = 1`, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
 #check @ZeroParadox.nfp_opow_eq_epsilon0_of_seed_le -- Statement: for `ω ≤ b < ε₀` and every seed `a ≤ ε₀`, `nfp (b ^ ·) a = ε₀` (CONTROL: the seed `succ ε₀` under `ω ^ ·`, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
 #check @ZeroParadox.nfp_epsilon_opow_eq_epsilon_succ -- Statement: for every `o` and every seed `a ≤ ε_(o+1)`, `nfp (ε_o ^ ·) a = ε_(o+1)`: from 0, ⊥ of `Ordinal`, the base ε₀ lands at ε₁ (`example`), the base ω at ε₀ (CONTROL, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.band_opow                  -- Statement: for `ε_o ≤ b < ε_(o+1)` and every seed `a ≤ ε_(o+1)`, `nfp (b ^ ·) a = ε_(o+1)` (CONTROL: the base `ε_(o+1)` lands above it, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.cell_add_one_eq_Ioc        -- Statement: for any normal `f`, the seeds with `nfp f a = deriv f (o + 1)` are `Set.Ioc (deriv f o) (deriv f (o + 1))`; at `f = ω ^ ·` this is `successor_cell_eq_Ioc` (`ZeroParadox/Ordinal/NormalBand.lean` § I)
 #check @ZeroParadox.successor_cell_width       -- Statement: the seeds strictly between `ε_o` and `ε_(o+1)` have order type `ε_(o+1)`, lifted one universe. That the seeds strictly below ε₀ have order type ε₀ is Mathlib's `Ordinal.type_lt_Iio`, true of every ordinal
 -- Statement: control, the cell strictly between ε₀ and ε₁ has width ε₁, not ε₀.
 open Ordinal in

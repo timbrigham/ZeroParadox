@@ -2,6 +2,7 @@ import ZeroParadox.Die
 import Mathlib.SetTheory.Ordinal.Veblen
 import Mathlib.SetTheory.Cardinal.Ordinal
 import ZeroParadox.Ordinal.ConstructiveOrdinals
+import ZeroParadox.Ordinal.NormalBand
 
 set_option maxHeartbeats 400000
 
@@ -138,6 +139,14 @@ theorem successor_cell_eq_Ioc (o : Ordinal) :
   have hfp := Ordinal.nfp_le_fp hmono (not_lt.mp hle) (le_of_eq (omega0_opow_epsilon o))
   rw [show Ordinal.nfp (fun a => ω ^ a) s = _ from h] at hfp
   exact absurd hfp (not_le.mpr (veblen_right_strictMono 1 (Order.lt_succ o)))
+
+-- `Statement:` the cells for any normal map are `ZeroParadox/Ordinal/NormalBand.lean` § I; at `ω ^ ·`,
+-- `cell_add_one_eq_Ioc` is `successor_cell_eq_Ioc` (`Ordinal.epsilon_eq_deriv`).
+example (o : Ordinal) :
+    {s : Ordinal | Ordinal.nfp (fun a => ω ^ a) s = Ordinal.epsilon (Order.succ o)} =
+      Set.Ioc (Ordinal.epsilon o) (Ordinal.epsilon (Order.succ o)) := by
+  simp only [Order.succ_eq_add_one, epsilon_eq_deriv]
+  exact cell_add_one_eq_Ioc (Ordinal.isNormal_opow Ordinal.one_lt_omega0) o
 
 -- `Statement:` control: the floor `ε_o` is not in the successor cell, so the lower end is open.
 example (o : Ordinal) : Ordinal.nfp (fun a => ω ^ a) (Ordinal.epsilon o) ≠
@@ -576,6 +585,42 @@ theorem nfp_epsilon_opow_eq_epsilon_succ (o a : Ordinal.{u})
           (fun x => Ordinal.opow_le_opow_left x (Ordinal.omega0_lt_epsilon o).le) _
     _ ≤ _ := Ordinal.nfp_le_fp hn.strictMono.monotone hs (le_of_eq (Ordinal.nfp_fp hn a))
 
+/-- `Statement:` for every base `b` with `ε_o ≤ b < ε_(o+1)` and every seed `a ≤ ε_(o+1)`, the step
+`b ^ ·` lands exactly at `ε_(o+1)`: `nfp_eq_of_sandwich` with floor `ε_o ^ ·`
+(`nfp_epsilon_opow_eq_epsilon_succ`) and `c ^ ε_(o+1) ≤ ε_(o+1)` for every `c < ε_(o+1)`. -/
+theorem band_opow (o b a : Ordinal.{u}) (h1 : Ordinal.epsilon o ≤ b)
+    (h2 : b < Ordinal.epsilon (Order.succ o)) (ha : a ≤ Ordinal.epsilon (Order.succ o)) :
+    Ordinal.nfp (fun x => b ^ x) a = Ordinal.epsilon (Order.succ o) := by
+  have hpos : ∀ c : Ordinal.{u}, 0 < c → Monotone (fun x : Ordinal.{u} => c ^ x) :=
+    fun c hc x y hxy => Ordinal.opow_le_opow_right hc hxy
+  have hb0 : 0 < b := (Ordinal.epsilon_pos o).trans_le h1
+  have habs : ∀ c < Ordinal.epsilon (Order.succ o),
+      c ^ Ordinal.epsilon (Order.succ o) ≤ Ordinal.epsilon (Order.succ o) := by
+    intro c hc
+    rcases eq_or_ne c 0 with rfl | hc0
+    · rw [Ordinal.zero_opow (Ordinal.epsilon_pos _).ne']; exact zero_le
+    have hc0' : 0 < c := pos_iff_ne_zero.2 hc0
+    have hmul : c * Ordinal.epsilon (Order.succ o) = Ordinal.epsilon (Order.succ o) := by
+      conv_lhs => rw [← Ordinal.omega0_opow_epsilon (Order.succ o),
+        ← Ordinal.omega0_opow_epsilon (Order.succ o)]
+      rw [Ordinal.mul_omega0_opow_opow hc0'
+          (by rwa [Ordinal.omega0_opow_epsilon, Ordinal.omega0_opow_epsilon]),
+        Ordinal.omega0_opow_epsilon, Ordinal.omega0_opow_epsilon]
+    calc c ^ Ordinal.epsilon (Order.succ o) ≤ (ω ^ c) ^ Ordinal.epsilon (Order.succ o) :=
+          Ordinal.opow_le_opow_left _ (Ordinal.right_le_opow c Ordinal.one_lt_omega0)
+      _ = ω ^ (c * Ordinal.epsilon (Order.succ o)) := (Ordinal.opow_mul _ _ _).symm
+      _ = _ := by rw [hmul, Ordinal.omega0_opow_epsilon]
+  exact nfp_eq_of_sandwich (hpos _ (Ordinal.epsilon_pos o)) (hpos _ hb0)
+    (fun x => Ordinal.opow_le_opow_left x h1) (nfp_epsilon_opow_eq_epsilon_succ o a ha).ge ha
+    (habs b h2)
+
+-- Statement: CONTROL for `band_opow`, the base `ε_(o+1)` at the top of the band, outside
+-- `b < ε_(o+1)`, lands strictly above it (`lt_nfp_opow_of_one_lt`).
+example (o : Ordinal.{u}) :
+    Ordinal.nfp (fun x => Ordinal.epsilon (Order.succ o) ^ x) 0 ≠ Ordinal.epsilon (Order.succ o) :=
+  (lt_nfp_opow_of_one_lt _ 0
+    (Ordinal.one_lt_omega0.trans (Ordinal.omega0_lt_epsilon _))).ne'
+
 -- Statement: at `o = 0`, the base ε₀ from 0, ⊥ of `Ordinal`, lands exactly at ε₁.
 example : Ordinal.nfp (fun x => (ε₀ : Ordinal.{u}) ^ x) 0 = Ordinal.epsilon 1 := by
   have := nfp_epsilon_opow_eq_epsilon_succ (0 : Ordinal.{u}) 0 (zero_le (a := _))
@@ -831,6 +876,7 @@ open ZeroParadox
 #print axioms lt_nfp_opow_of_one_lt
 #print axioms nfp_opow_eq_epsilon0_of_seed_le
 #print axioms nfp_epsilon_opow_eq_epsilon_succ
+#print axioms band_opow
 #print axioms ordinalTowerMotion
 #print axioms ordinalTowerMotion_isLanding_iff
 #print axioms ordinalTowerMotion_upStepInvariant
