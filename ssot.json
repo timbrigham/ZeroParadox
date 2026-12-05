@@ -482363,7 +482363,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6084,
+        "declarations": 6102,
         "files": 287
       },
       "entries": [
@@ -491484,6 +491484,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "09c413d9-974f-4dd2-a171-90d396716ab1",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.neg_covBy_neg_iff",
+            "short": "neg_covBy_neg_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.neg_covBy_neg_iff",
+            "short": "neg_covBy_neg_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -538015,6 +538052,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "401f8297-d4f1-491a-baaa-81bd64c752ba",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_preserves_axis_iff",
+            "short": "rotationMatrix_preserves_axis_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_preserves_axis_iff",
+            "short": "rotationMatrix_preserves_axis_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4033fe02-0009-49d9-97f3-8a86f7356244",
           "new": {
             "file": "ZeroParadox/Category/DieNucleus.lean",
@@ -541009,6 +541083,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "43aea6d4-051d-4f03-8838-bd6b6aa6f28a",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.axisEmbed",
+            "short": "axisEmbed"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.axisEmbed",
+            "short": "axisEmbed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553060,6 +553171,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5185a8ec-824e-4610-abba-f89f29682774",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.axisEmbed_neg_reflection",
+            "short": "axisEmbed_neg_reflection"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.axisEmbed_neg_reflection",
+            "short": "axisEmbed_neg_reflection",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5185b153-7ad7-452d-8218-7e91d9a66959",
           "new": {
             "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
@@ -554835,6 +554983,43 @@
             "role": []
           },
           "reason": "order_footprint_is_uninformative split into two theorems so the purity block prints the choice contrast (AR round-3 finding 1)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "53aa3344-f3aa-46b2-8531-7c62d748302e",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isTop_ofDual_map_bot",
+            "short": "isTop_ofDual_map_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isTop_ofDual_map_bot",
+            "short": "isTop_ofDual_map_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -559711,6 +559896,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "58f528c1-8c9c-4122-9f44-007615d2d2a4",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.axisReflection_eq_neg_pauliZR",
+            "short": "axisReflection_eq_neg_pauliZR"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.axisReflection_eq_neg_pauliZR",
+            "short": "axisReflection_eq_neg_pauliZR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "58f90822-98a5-432b-8d71-80f35285deef",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -562952,6 +563174,43 @@
             ]
           },
           "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5c829b89-b8f3-467e-94e3-a2076b233773",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_pi_mulVec",
+            "short": "rotationMatrix_pi_mulVec"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_pi_mulVec",
+            "short": "rotationMatrix_pi_mulVec",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -575341,6 +575600,43 @@
             ]
           },
           "reason": "Die mining landing (ruled 2026-10-21): trap data (emptiness, rank, monotone), no reversal under <, reverse of an injective step, RelHom maps of motions, wheel as a die face",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6b055671-ce23-4203-8654-188bc8710fbf",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_leaves_axis",
+            "short": "quarterTurn_leaves_axis"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_leaves_axis",
+            "short": "quarterTurn_leaves_axis",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -595357,6 +595653,43 @@
             ]
           },
           "reason": "New file Order/UpAndOver.lean — atlas core v1: the up-and-over shape (closure + cover), controls, ordinal instance",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "824b0a58-c3e3-461c-b23d-09f8228bfa0f",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nat_no_orderIso_dual",
+            "short": "nat_no_orderIso_dual"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nat_no_orderIso_dual",
+            "short": "nat_no_orderIso_dual",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -624764,6 +625097,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a4ec109e-1373-4965-85bc-c68d8152cfbf",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.int_neg_one_covBy_zero",
+            "short": "int_neg_one_covBy_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.int_neg_one_covBy_zero",
+            "short": "int_neg_one_covBy_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a4fb8336-281e-4b90-aff4-387d3fe71d79",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -648031,6 +648401,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "bebf0e21-f91a-4d47-ae61-63411bd2bc27",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.halfTurn_axisReflection_off_axis",
+            "short": "halfTurn_axisReflection_off_axis"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.halfTurn_axisReflection_off_axis",
+            "short": "halfTurn_axisReflection_off_axis",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "becc14f9-f6a5-42ae-9e5e-cfeb6b5dbbdd",
           "new": {
@@ -655268,6 +655675,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c70aa882-a5f2-4eb3-93b5-d590149a22aa",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zp_orderIso_dual_fixes_bot_iff",
+            "short": "zp_orderIso_dual_fixes_bot_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zp_orderIso_dual_fixes_bot_iff",
+            "short": "zp_orderIso_dual_fixes_bot_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c70c6050-024a-489a-b0ba-bd194ca3254c",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -661317,6 +661761,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cde7e493-a055-4d4f-a58f-35654ba0b22c",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.axisReflection",
+            "short": "axisReflection"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.axisReflection",
+            "short": "axisReflection",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -671080,6 +671561,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d8212dad-f3db-4381-acc9-080463ab57eb",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.axisEmbed_neg",
+            "short": "axisEmbed_neg"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.axisEmbed_neg",
+            "short": "axisEmbed_neg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -683995,6 +684513,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e5a9a12e-5ac8-4b3f-bc24-d394bdca8468",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orderIso_dual_fixes_bot_iff",
+            "short": "orderIso_dual_fixes_bot_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orderIso_dual_fixes_bot_iff",
+            "short": "orderIso_dual_fixes_bot_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e5c09082-f38d-4efa-919c-82c8b390396a",
           "new": {
@@ -687800,6 +688355,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e969c04b-e93b-4de9-9ae0-e2222a89e838",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.axisReflection_not_rotation",
+            "short": "axisReflection_not_rotation"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.axisReflection_not_rotation",
+            "short": "axisReflection_not_rotation",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e9725ba7-e311-44b8-9c59-988314f9f910",
           "new": {
             "file": "ZeroParadox/Valuation/PoleCorners.lean",
@@ -690791,6 +691383,43 @@
             ]
           },
           "reason": "ignorance-seam-viii: the bend NInf.det on 2-adic digit tapes is the 2-adic valuation (IgnoranceSeam.lean § VIII)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ed0133ed-fc69-44fb-b0ca-831de43a88ed",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zero_covBy_iff_neg_covBy_zero",
+            "short": "zero_covBy_iff_neg_covBy_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zero_covBy_iff_neg_covBy_zero",
+            "short": "zero_covBy_iff_neg_covBy_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -707754,6 +708383,43 @@
             ]
           },
           "reason": "c123-digit-tape: Z_[2] digit tape is a homeomorphism to End conjugating x2 to boundaryDouble (DepthIsWait § V); depth law through padicTape (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ffb82bde-e95a-41cb-9f66-38de192ce854",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hasFirstStep_zero_iff_exists_covBy_zero",
+            "short": "hasFirstStep_zero_iff_exists_covBy_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hasFirstStep_zero_iff_exists_covBy_zero",
+            "short": "hasFirstStep_zero_iff_exists_covBy_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null

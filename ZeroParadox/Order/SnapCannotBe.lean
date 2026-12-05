@@ -25,6 +25,7 @@ import ZeroParadox.Order.CoverGap
 import ZeroParadox.Valuation.DenseValueSet
 import ZeroParadox.Information.FairCoinLadder
 import ZeroParadox.Order.AdjointTemplate
+import ZeroParadox.State.QubitSign
 
 /-!
 # Machine-checked characterization index of the snap ⊥ → ε₀ — what the snap IS and IS NOT
@@ -353,6 +354,13 @@ owes no step. -/
 #check @ZeroParadox.preconnected_iff_no_firstStep     -- Statement: on a conditionally complete linear order with its order topology, `PreconnectedSpace α ↔ ∀ bot, ¬ HasFirstStep bot`; the completeness binder carries the backward direction (ℚ is dense and not preconnected)
 #check @ZeroParadox.cover_at_zero_iff_not_dense      -- Statement: at one point, in a linearly ordered additive commutative group: `HasFirstStep 0` iff the order is not dense; no Archimedean hypothesis (`ZeroParadox/Valuation/PolePassage.lean` § VI)
 #check @ZeroParadox.cover_at_zero_iff_int             -- Statement: with `[Archimedean G]` added, `HasFirstStep 0` iff `G ≃+o ℤ`
+#check @ZeroParadox.hasFirstStep_zero_iff_exists_covBy_zero -- Statement: in a partially ordered additive commutative group, `HasFirstStep 0` iff some `c ⋖ 0`; negation carries `0 ⋖ b` to `-b ⋖ 0` (`neg_covBy_neg_iff`, `ZeroParadox/State/QubitSign.lean` § IV)
+#check @ZeroParadox.int_neg_one_covBy_zero            -- Statement: in ℤ, `-1 ⋖ 0` and `0 ⋖ 1`, and `OrderIso.neg ℤ` sends `0` to `0` and `1` to `-1`
+#check @ZeroParadox.zp_orderIso_dual_fixes_bot_iff    -- Statement: CONTROL: on a `ZPSemilattice L` in the order `zpSemilatticeSup L` builds, an order isomorphism `L ≃o Lᵒᵈ` fixes ⊥ of `L` iff `Subsingleton L`. Reading: CARRIER — the snap's carrier with two or more points has no negation fixing its ⊥; ℤ, where `OrderIso.neg` fixes `0`, has no least element
+-- Statement: in a linearly ordered Archimedean additive commutative group `G`, `Nonempty (G ≃+o ℤ)` gives some `c ⋖ 0`.
+example {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] [Archimedean G]
+    (h : Nonempty (G ≃+o ℤ)) : ∃ c : G, c ⋖ 0 :=
+  ZeroParadox.hasFirstStep_zero_iff_exists_covBy_zero.1 (ZeroParadox.cover_at_zero_iff_int.2 h)
 #check @ZeroParadox.hahnArc_loop                      -- Statement: CONTROL, on `HahnSeries ℚ ℚ`, value group ℚ (no first step at 0), `addVal` of `hahnArc` is ⊤ at stage 0, finite after, and eventually above every rational. Reading: CARRIER — density refuses the value group a first step and does not refuse the valuation loop ⊤ → finite → ⊤
 #check @ZeroParadox.ballLine_covBy                    -- Statement: in `Set.range ballLine`, the closed balls of radius `2^(-n)` about 0 of `ℚ_[2]` under inclusion, `ballLine (n + 1) ⋖ ballLine n` (`ZeroParadox/Valuation/BallLine.lean`)
 #check @ZeroParadox.end_bot_no_first_step             -- Statement: in `WithBot (WithTop ℤ)`, that line with both ends adjoined, ⊥ has no first step. Reading: CARRIER — the first step lives at the vertices, not at the ends
