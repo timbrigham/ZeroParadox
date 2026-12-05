@@ -449364,6 +449364,105 @@
           "signature": "leavesAt_of_pos proves Subordinate M K -> 0 < K y {y}c -> M.LeavesAt y. The cited CONTROL (example@L993) states only: not (a.e. run of runLaw (slotKernel 0) false leaves false). No declaration in the module states slotMotion.LeavesAt false, which the converse counterexample needs (with slotKernel_subordinate 0 and slotKernel_leave 0 = 0)."
         },
         {
+          "decl": "cl_no_minimal_candidate",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4467d01a2d47e848dc52391b64ba798845d6f02fb9d6e87e577a2c1e42210f23",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "54f97c86c511ced4d398493920787e9e3fa947e7aff6a77ccea381bee22f37e4",
+              "reason": "carried to Tim as P52 in .claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md; the adversary graded the same defect BEDROCK (record adversary@af0ea011...#0 FAIL), which blocks the push independently.",
+              "utc": "2026-12-05T16:40:00+00:00"
+            }
+          ],
+          "git_blob_id": "1ee625cccc0ff63830fcf55f06651aa189d5603f",
+          "id": "rc-525fabfe-tensor-2026-12-05#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "CL fails the backward direction's premise (no minimal candidate at the top), so the implication holds vacuously there; it controls exists_minimal_candidate. Probe probe_cl_premise_fails elaborates; adversary B1 same defect, run-refuted.",
+          "line": 542,
+          "line_sha256": "4467d01a2d47e848dc52391b64ba798845d6f02fb9d6e87e577a2c1e42210f23",
+          "path": "ZeroParadox/Order/AdjointTemplate.lean",
+          "prose": "CONTROL for the backward direction of `gc_sup_iff_unique_minimal`, kills `WellFoundedLT`",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-525fabfe-tensor-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs"
+        },
+        {
+          "decl": "coinStep_is_plus_projector",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "388739dac22f1a831f7ffc7b6a89611eeca25e027fe45238e3d777a31fcadaad",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "f14013138f21b0ec58104570374befd3b65f562b673373a3f829e688ed3b6e89",
+              "reason": "ordinary, carried to Tim as P53 (O3) in the same queue file.",
+              "utc": "2026-12-05T16:40:00+00:00"
+            }
+          ],
+          "git_blob_id": "3319619d944f2679f137051785cb1908aa0202e2",
+          "id": "rc-525fabfe-tensor-2026-12-05#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "type states only symmetric, idempotent, norm 1/2; the range fact is hadamard_exchanges_lines (both readers; adversary O3).",
+          "line": 217,
+          "line_sha256": "388739dac22f1a831f7ffc7b6a89611eeca25e027fe45238e3d777a31fcadaad",
+          "path": "ZeroParadox/State/QubitInterference.lean",
+          "prose": "Statement: ... the orthogonal projection onto the line through `ketPlusR`",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-525fabfe-tensor-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs"
+        },
+        {
+          "decl": "walsh_image_powerset_range_succ (Reading)",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "fee54edfe89aab11c4c3f4db44983b0978f18f2b84a9c3c35a7e698af17873d4",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "7dd1d365bbdb51f974e714524b2de927b059297b4dafd3d3af9e14867ac78f32",
+              "reason": "ordinary, carried to Tim as P53 (O6) in the same queue file.",
+              "utc": "2026-12-05T16:40:00+00:00"
+            }
+          ],
+          "git_blob_id": "15122986fa4b7900d6edb28af577432316d47c51",
+          "id": "rc-525fabfe-tensor-2026-12-05#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "theorem gives a union of two images; the size needs walsh_linearIndependent; checkable, so an example is owed (both readers; adversary O6).",
+          "line": 948,
+          "line_sha256": "fee54edfe89aab11c4c3f4db44983b0978f18f2b84a9c3c35a7e698af17873d4",
+          "path": "ZeroParadox/Information/WalshCoin.lean",
+          "prose": "Reading: each added stage doubles the bank",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-525fabfe-tensor-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs"
+        },
+        {
           "decl": "module header",
           "diff_kind": "dropped_hypothesis",
           "dispositions": [
@@ -481540,6 +481639,50 @@
           "run_id": "rc-91b26415-arcp2-2026-12-03",
           "skipped": [],
           "started_utc": "2026-12-03T19:24:14+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "525fabfe4a5d77400f8ae3374f67464ad3efa442",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "346af23ee42e9c459e668e354a999b6b88d84db7",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "15122986fa4b7900d6edb28af577432316d47c51",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            },
+            {
+              "git_blob_id": "1ee625cccc0ff63830fcf55f06651aa189d5603f",
+              "path": "ZeroParadox/Order/AdjointTemplate.lean"
+            },
+            {
+              "git_blob_id": "cec9de0fbe69bf46051f5e390fa62a15648948ff",
+              "path": "ZeroParadox/Order/Snap.lean"
+            },
+            {
+              "git_blob_id": "7d2d3b13838d7f3629510868bba8a689bf029c1c",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            },
+            {
+              "git_blob_id": "3319619d944f2679f137051785cb1908aa0202e2",
+              "path": "ZeroParadox/State/QubitInterference.lean"
+            }
+          ],
+          "finished_utc": "2026-12-05T16:11:12+00:00",
+          "line_sha256": "97a9c28ec412a4a6d1bcbd887aec8cf4c17cfb0fb07698d300858bc5b2bf6821",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "8d2ac5022c64b9a8684df3fc38283e1b629d24f7",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/8d2ac5022c64b9a8684df3fc38283e1b629d24f7.md"
+          },
+          "run_id": "rc-525fabfe-tensor-2026-12-05",
+          "skipped": [],
+          "started_utc": "2026-12-05T15:58:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -482220,8 +482363,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6031,
-        "files": 285
+        "declarations": 6052,
+        "files": 286
       },
       "entries": [
         {
@@ -499211,6 +499354,43 @@
             ]
           },
           "reason": "Die computability face (halting as arrival, clock machine), quotients of a motion (drawing vs set: hypersets, codes), carrier-changing steps (wrap, Option), PoleEnds with inhabitation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "129f1850-0262-40fb-b39e-a6d4d334a758",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_corner_hadamardMotion",
+            "short": "not_corner_hadamardMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_corner_hadamardMotion",
+            "short": "not_corner_hadamardMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -516991,6 +517171,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "280e4b30-8c3a-4002-985e-06b7ffc2eb2b",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardMotion",
+            "short": "hadamardMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardMotion",
+            "short": "hadamardMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "28178d77-db97-4989-a9a5-2d3c017cbf68",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -527876,6 +528093,43 @@
             ]
           },
           "reason": "D-1201-19 (arc h, item h1): clock-vs-copy split landed (ConservationRandomInput.lean). Two-argument computable map bound C(F s x | x) <= C(s | x) + c; copy x ++ w|t within a constant of C(w|t); Martin-Lof random fair tape breaks K(t)+c under copy, all-false tape keeps it; clock coupling stays within bitlength t + c (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "34b7af7d-6608-4547-b8bf-8bab15b70bb7",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardMotion_reverse",
+            "short": "hadamardMotion_reverse"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardMotion_reverse",
+            "short": "hadamardMotion_reverse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -556603,6 +556857,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "56a45c68-bc91-4d10-8561-72d32c01f4d8",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_not_up",
+            "short": "hadamard_not_up"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_not_up",
+            "short": "hadamard_not_up",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "56a4a9ee-b3ce-477f-99b2-4ad3dd585f43",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -560403,6 +560694,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5a3af4d5-57e6-470f-b969-228ffc086b6c",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_detailedBalance_iff",
+            "short": "quarterTurn_detailedBalance_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_detailedBalance_iff",
+            "short": "quarterTurn_detailedBalance_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -564697,6 +565025,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5f2775b0-3039-45a3-ac8c-60fc58085b86",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_separates",
+            "short": "quarterTurn_separates"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_separates",
+            "short": "quarterTurn_separates",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5f318a6a-902f-4398-9164-811d59302a74",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -566945,6 +567310,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "61c8ac77-85de-4263-9f05-09072e0aa32c",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orthogonal_reversible_iff",
+            "short": "orthogonal_reversible_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orthogonal_reversible_iff",
+            "short": "orthogonal_reversible_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -585305,6 +585707,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "77f37ce1-b524-4853-85c6-2544e33a1278",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.born_at_corner",
+            "short": "born_at_corner"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.born_at_corner",
+            "short": "born_at_corner",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "77f9e3d7-389a-4eab-8d10-69bbe14fd010",
           "new": {
             "file": "ZeroParadox/Information/BrudnoBridge.lean",
@@ -588696,6 +589135,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7c260d30-9fb6-4151-a653-bac3ed8b0ee5",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.reverse_ofFun_eq_ofFun_iff",
+            "short": "reverse_ofFun_eq_ofFun_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.reverse_ofFun_eq_ofFun_iff",
+            "short": "reverse_ofFun_eq_ofFun_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7c354ae5-c040-405f-94ac-8ad309b23834",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -590272,6 +590748,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7dbc0754-a40d-4898-867a-bfc85dbc3e85",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.reverse_ofFun_mulVec_orthogonal",
+            "short": "reverse_ofFun_mulVec_orthogonal"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.reverse_ofFun_mulVec_orthogonal",
+            "short": "reverse_ofFun_mulVec_orthogonal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -592416,6 +592929,43 @@
             ]
           },
           "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "803bc587-cee3-4e64-9731-0d002a21be8a",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.up_orthogonal_eq_one",
+            "short": "up_orthogonal_eq_one"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.up_orthogonal_eq_one",
+            "short": "up_orthogonal_eq_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -600447,6 +600997,43 @@
             ]
           },
           "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "89d023dc-e4ec-408e-8fc4-872eb132f369",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orthogonal_and_idempotent_iff",
+            "short": "orthogonal_and_idempotent_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orthogonal_and_idempotent_iff",
+            "short": "orthogonal_and_idempotent_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -609975,6 +610562,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "956cc543-0da3-4736-9af2-cf76ad71cf00",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.proj1R_mul_self",
+            "short": "proj1R_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.proj1R_mul_self",
+            "short": "proj1R_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9570cb6d-96d4-4f54-b79d-91e6eb0a5cc6",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -614092,6 +614716,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "99d8b08f-0c43-4c3b-b514-8105f7f8b150",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.reverse_ofFun_eq_self_iff",
+            "short": "reverse_ofFun_eq_self_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.reverse_ofFun_eq_self_iff",
+            "short": "reverse_ofFun_eq_self_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644103,6 +644764,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bbbf683b-70d9-48f6-8ec4-69764b4f1ca0",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.proj0R_mul_self",
+            "short": "proj0R_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.proj0R_mul_self",
+            "short": "proj0R_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bbd9e4f2-b744-4b26-98c3-0c508952fc0d",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -657426,6 +658124,43 @@
             ]
           },
           "reason": "Die arc 3 2026-11-01: the seam role (exactly one SelfOnlyAt occupant) per chart: next-time chart of QPF coalgebras, lattice selfApp, module elements / zero object",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cba6459b-c33b-4216-93bf-c2659e370ecb",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.detailedBalance_one_iff_transpose",
+            "short": "detailedBalance_one_iff_transpose"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.detailedBalance_one_iff_transpose",
+            "short": "detailedBalance_one_iff_transpose",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -671879,6 +672614,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "da7ecf12-286b-41db-af72-939efe1427fb",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.proj0HadamardMotion",
+            "short": "proj0HadamardMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.proj0HadamardMotion",
+            "short": "proj0HadamardMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "da9d5bad-61be-4c59-b9bb-550b05ded127",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -673224,6 +673996,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dc2ca774-88aa-415d-a325-517c28c3e4a0",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_entrywise_sq",
+            "short": "quarterTurn_entrywise_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_entrywise_sq",
+            "short": "quarterTurn_entrywise_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -679615,6 +680424,43 @@
             ]
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e34eb06d-f387-4b0f-b35f-58acc3de6d4e",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_mem_orthogonalGroup",
+            "short": "quarterTurn_mem_orthogonalGroup"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_mem_orthogonalGroup",
+            "short": "quarterTurn_mem_orthogonalGroup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -686054,6 +686900,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e97906f2-a141-4846-b445-4c6aa2d053cb",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.corner_proj0HadamardMotion",
+            "short": "corner_proj0HadamardMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.corner_proj0HadamardMotion",
+            "short": "corner_proj0HadamardMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -693756,6 +694639,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f253962b-87ba-4f7b-97df-90518f7f3055",
+          "new": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn",
+            "short": "quarterTurn"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMotion.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn",
+            "short": "quarterTurn",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null

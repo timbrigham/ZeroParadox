@@ -66,6 +66,7 @@ import ZeroParadox.Order.DieBranches
 import ZeroParadox.State.DieProjection
 import ZeroParadox.State.QubitDie
 import ZeroParadox.State.QubitInterference
+import ZeroParadox.State.QubitMotion
 import ZeroParadox.State.FermiStepDie
 import ZeroParadox.Order.MotionFlips
 import ZeroParadox.Multihomed.TH3Die
@@ -3624,6 +3625,19 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.fullMix_transferMatrix_eq_coinStep -- Statement: `coinStep` is the transfer matrix `P fullMix`
 #check @ZeroParadox.orthostochastic_mem_doublyStochastic -- Statement: the entrywise square of a real orthogonal matrix is doubly stochastic
 #check @ZeroParadox.hadamard_exchanges_lines     -- Statement: INVERSION: the involution `hadamard` exchanges the lines through `ket0R` and `ketPlusR`, and conjugates `proj0R` and `coinStep` into each other
+#check @ZeroParadox.Motion.reverse_ofFun_eq_ofFun_iff -- Statement: the reverse of `ofFun g` is `ofFun h` iff `h` is a two-sided inverse of `g` (`ZeroParadox/State/QubitMotion.lean`)
+#check @ZeroParadox.Motion.reverse_ofFun_eq_self_iff -- Statement: `ofFun g` equals its reverse iff `g` is an involution
+#check @ZeroParadox.reverse_ofFun_mulVec_orthogonal -- Statement: for orthogonal `A`, the reverse of `ofFun (A *ᵥ ·)` is `ofFun (Aᵀ *ᵥ ·)`
+#check @ZeroParadox.orthogonal_reversible_iff    -- Statement: for orthogonal `A`: `DetailedBalance A` at weight `1` iff `Aᵀ = A` iff `A * A = 1` iff `ofFun (A *ᵥ ·)` equals its reverse
+#check @ZeroParadox.hadamardMotion_reverse       -- Statement: `ofFun (hadamard *ᵥ ·)` equals its reverse, and `DetailedBalance hadamard` holds at weight `1`
+#check @ZeroParadox.quarterTurn_separates        -- Statement: CONTROL: the quarter turn is orthogonal, its reverse motion is its transpose's motion, it is not symmetric, its motion differs from its reverse, no positive weight gives `DetailedBalance`
+#check @ZeroParadox.quarterTurn_detailedBalance_iff -- Statement: `DetailedBalance quarterTurn π` iff `π 1 = -π 0`
+#check @ZeroParadox.quarterTurn_entrywise_sq     -- Statement: the quarter turn and its transpose have the same entrywise square, the swap matrix, which meets `DetailedBalance` at weight `1`
+#check @ZeroParadox.up_orthogonal_eq_one         -- Statement: a motion whose total UP is `x ↦ A *ᵥ x` with `A` orthogonal has `A = 1`
+#check @ZeroParadox.hadamard_not_up              -- Statement: no motion has total UP `x ↦ hadamard *ᵥ x`
+#check @ZeroParadox.corner_proj0HadamardMotion   -- Statement: with UP `proj0R` and OVER `hadamard`, the corner fires from `ket0R`, landing at a point of squared norm `coinStep 0 0`
+#check @ZeroParadox.not_corner_hadamardMotion    -- Statement: CONTROL: with UP the identity and OVER `hadamard`, the corner does not fire
+#check @ZeroParadox.born_at_corner               -- Statement: UP by `proj0R` or `proj1R` after `A` from a basis vector has squared norm the matching entry of `A.map (· ^ 2)`
 #check @ZeroParadox.signDie                     -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
 #check @ZeroParadox.isLanding_signDie_iff        -- Statement: its landings are exactly `-1`, `0`, `1`; both directions
 #check @ZeroParadox.sigmoid_cold_limit_is_sign   -- Statement: `Real.sigmoid (β * x) → (Real.sign x + 1) / 2` as `β → ∞`, at every `x`
