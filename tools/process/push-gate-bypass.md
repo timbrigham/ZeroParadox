@@ -73,8 +73,19 @@ never match — **you cannot grep for advice you have not read yet.**
 **Why it exists rather than a fourth restatement:** R-TRUNC was keyed to *"a command that runs a
 GATE"*, a one-file `check_encoding` run did not feel like a gate, and `| Select-Object -Last 2` hid
 four warnings an hour after the rule had been quoted. A CATEGORY leaks; **a pipe after a path** binds.
-It tests INVOCATION, so grepping checker SOURCE stays free. **NOT a seal:** run-then-grep across two
-separate tool calls each presents a clean command string, and `--no-verify` is unhooked.
+It tests INVOCATION, so grepping checker SOURCE stays free.
+
+**Across calls since 2026-12-04 — the checker-log registry.** Tim: *"It shouldn't be possible for you
+to truncate the output... That right there is a sign that there is a hook that needs fixed."* Measured
+that day: a checker run into a scratch log in one call, then `Get-Content <log> -TotalCount 3` in the
+next, was allowed, and so was the Read tool with `limit=2` on the same log - no hook was registered
+for Read or Grep at all. Now the hook appends every file a checker's output lands in, in a call it
+allows, to a registry outside the repo (`tools/verify/claude_hooks/checker_log_registry.ps1` says
+where and how matching fails closed); any later Bash/PowerShell call naming a registered file must
+read it whole, and `block_checker_log_partial_read.ps1`, on the Read and Grep matchers, denies a Read
+with offset/limit or a Grep of one. Controls: `test_block_checker_truncation.ps1`, which prints its
+own total. **Still NOT a seal:** a wrapper script on disk that reads the log, output a checker writes
+to a file by itself (an `--out` flag), a Grep over a whole directory, and `--no-verify` are unhooked.
 
 📖 **THE MEASUREMENTS, AND WHERE THE DEFENCE ACTUALLY LIVES — `tools/process/push-gate-bypass.md`.**
 The immunity is in `tools/verify/hooks.py`, **not** a `trap '' PIPE` in `.git/hooks/pre-push` —
