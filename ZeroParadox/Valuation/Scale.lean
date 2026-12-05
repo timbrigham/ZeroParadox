@@ -44,6 +44,16 @@ class ValuationStructure (L : Type*) [ZPSemilattice L] where
   val_unique : ∀ x : L, val x = ⊤ → x = bot
   val_scale  : ∀ x : L, x ≠ bot → val (scale x) = val x + 1
 
+-- Statement: CONTROL, `val_scale` alone does not give fixed-point uniqueness: on `Bool` with `false`
+-- as the least element, `scale = id` and `val` constantly `⊤` meet `scale_bot`, `val_bot` and
+-- `val_scale`, `val_unique` fails, and `true` is a fixed point of `scale` other than `false`.
+example : let scale : Bool → Bool := id; let val : Bool → ℕ∞ := fun _ => ⊤
+    scale false = false ∧ val false = ⊤ ∧ (∀ x, x ≠ false → val (scale x) = val x + 1) ∧
+    ¬ (∀ x, val x = ⊤ → x = false) ∧ scale true = true ∧ true ≠ false := by
+  intro scale val
+  exact ⟨rfl, rfl, fun _ _ => by simp [val], fun h => absurd (h true rfl) (by decide), rfl,
+    by decide⟩
+
 /-! ### NO-GO gauge for this class — proved in the sibling file, and sharp here too
 
     What FAILS to be a `ValuationStructure`: every carrier with a point other than `bot` is forced
