@@ -1,4 +1,5 @@
 import Mathlib.SetTheory.Ordinal.Veblen
+import ZeroParadox.Order.AdjointTemplate
 
 /-!
 # The band theorem for any normal function, the base-indexed band, and where the Veblen ladder's closure from below stops
@@ -214,6 +215,35 @@ theorem band_mul (α b a : Ordinal.{u}) (h1 : ω ^ ω ^ α ≤ b) (h2 : b < ω ^
 example (α b : Ordinal.{u}) : nfp (fun x => b * x) 0 ≠ ω ^ ω ^ (α + 1) := by
   rw [nfp_mul_zero]; exact (opow_pos _ omega0_pos).ne
 
+/-! ### § III-b. Adjoints of `b + ·` and of doubling -/
+
+/-- `Statement:` for `b ≠ 0`, `b + ·` has no upper adjoint: it moves ⊥ of `Ordinal`
+(`no_upper_adjoint_of_moves_bot`). -/
+theorem add_no_upper_adjoint {b : Ordinal.{u}} (hb : b ≠ 0) :
+    ¬ ∃ g : Ordinal.{u} → Ordinal.{u}, GaloisConnection (fun x => b + x) g :=
+  no_upper_adjoint_of_moves_bot (by simpa using hb)
+
+-- `Statement:` Mathlib, `· - b` is the lower adjoint of `b + ·` (`Ordinal.sub_le`).
+example (b : Ordinal.{u}) : GaloisConnection (fun a => a - b) (fun x => b + x) :=
+  fun _ _ => Ordinal.sub_le
+
+-- `Statement:` Mathlib, `· / 2` is the upper adjoint of `2 * ·` (`Ordinal.mul_div_gc`).
+example : GaloisConnection (fun x : Ordinal.{u} => 2 * x) (· / 2) := Ordinal.mul_div_gc two_ne_zero
+
+/-- `Statement:` `2 * ·` has the lower adjoint `y ↦ sInf {x | y ≤ 2 * x}`
+(`exists_lower_adjoint_of_wellFoundedLT`). -/
+theorem two_mul_lower_gc :
+    GaloisConnection (fun y => sInf {x | y ≤ 2 * x}) (fun x : Ordinal.{u} => 2 * x) :=
+  exists_lower_adjoint_of_wellFoundedLT (fun _ _ h => by gcongr)
+    fun y => ⟨y, Ordinal.le_mul_right y (by norm_num)⟩
+
+/-- `Statement:` `· * 2` has the lower adjoint `y ↦ sInf {x | y ≤ x * 2}`
+(`exists_lower_adjoint_of_wellFoundedLT`). -/
+theorem mul_two_lower_gc :
+    GaloisConnection (fun y => sInf {x | y ≤ x * 2}) (fun x : Ordinal.{u} => x * 2) :=
+  exists_lower_adjoint_of_wellFoundedLT (fun _ _ h => by gcongr)
+    fun y => ⟨y, Ordinal.le_mul_left y (by norm_num)⟩
+
 /-! ### § IV. The derivative keeps the operation kind -/
 
 -- `Statement:` Mathlib, `deriv (c + ·) = (c * ω + ·)` (`Ordinal.deriv_add_eq_mul_omega0_add`).
@@ -347,6 +377,9 @@ open ZeroParadox
 #print axioms nfp_op_band
 #print axioms band_add
 #print axioms band_mul
+#print axioms add_no_upper_adjoint
+#print axioms two_mul_lower_gc
+#print axioms mul_two_lower_gc
 #print axioms deriv_iterate_one_add
 #print axioms opow_ne_add
 #print axioms opow_ne_mul

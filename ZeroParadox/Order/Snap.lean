@@ -4,6 +4,7 @@ import ZeroParadox.Information.Surprisal
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Order.Atoms
 import Mathlib.Tactic
+import ZeroParadox.Order.AdjointTemplate
 
 /-!
 # ZP-E: Bridge Document
@@ -305,6 +306,77 @@ example {L : Type*} [ZPSemilattice L] (f : L → L) (hf : ∀ x, le (f x) x) : f
 -- a deflationary map, such as scale in the ℕ∞ model, descends toward it and fixes it (whether it
 -- arrives there: the scale-iteration example in `ZeroParadox/Settheory/Model.lean`).
 
+-- Statement: for `a ≠ ⊥` of `α`, the join map `· ⊔ a` has no upper adjoint
+-- (`no_upper_adjoint_of_moves_bot`).
+example {α : Type*} [Lattice α] [OrderBot α] {a : α} (ha : a ≠ ⊥) :
+    ¬ ∃ g : α → α, GaloisConnection (fun x => x ⊔ a) g :=
+  no_upper_adjoint_of_moves_bot (by simpa using ha)
+
+/-- `Statement:` on a linear order with a least element, `y ↦ if y ≤ a then ⊥ else y` is the lower
+adjoint of the join map `· ⊔ a`. -/
+theorem sup_lower_gc_linear {α : Type*} [LinearOrder α] [OrderBot α] (a : α) :
+    GaloisConnection (fun y => if y ≤ a then ⊥ else y) (fun x => x ⊔ a) := by
+  intro y x
+  by_cases hy : y ≤ a
+  · simp only [hy, ↓reduceIte, _root_.bot_le, true_iff]; exact hy.trans le_sup_right
+  · simp only [hy, ↓reduceIte]
+    constructor
+    · intro h; exact h.trans le_sup_left
+    · intro h
+      rcases le_total x a with hxa | hxa
+      · rw [sup_eq_right.2 hxa] at h; exact absurd h hy
+      · rwa [sup_eq_left.2 hxa] at h
+
+-- Statement: Mathlib, on a co-Heyting algebra `· \ a` is the lower adjoint of `a ⊔ ·` (`sdiff_le_iff`).
+example {α : Type*} [GeneralizedCoheytingAlgebra α] (a : α) :
+    GaloisConnection (fun y => y \ a) (fun x => a ⊔ x) := fun _ _ => sdiff_le_iff
+
+/-- `Statement:` on `MachinePhase` in the order `zpSemilatticeSup` builds, the constant map to `c₀`
+is the lower adjoint of `x ↦ join x c₁`, and no `g` has `le (join x c₁) y ↔ le x (g y)`. -/
+theorem machinePhase_snap_adjoints :
+    letI := zpSemilatticeSup MachinePhase
+    GaloisConnection (fun _ : MachinePhase => c₀) (fun x => join x c₁) ∧
+    ¬ ∃ g : MachinePhase → MachinePhase, ∀ x y, le (join x c₁) y ↔ le x (g y) := by
+  refine ⟨?_, ?_⟩
+  · intro y x
+    show join c₀ x = x ↔ join y (join x c₁) = join x c₁
+    cases x <;> cases y <;> decide
+  · rintro ⟨g, hg⟩
+    have := (hg c₀ c₀).2 (show join c₀ (g c₀) = g c₀ by cases g c₀ <;> rfl)
+    exact absurd (show join (join c₀ c₁) c₀ = c₀ from this) (by decide)
+
+/-- `Statement:` the diamond: ⊥, three atoms `a1 a2 a3`, ⊤. -/
+inductive DiamondM3 | bot | a1 | a2 | a3 | top deriving DecidableEq
+
+/-- `Statement:` the join of `DiamondM3`. -/
+def DiamondM3.join : DiamondM3 → DiamondM3 → DiamondM3
+  | .bot, y => y
+  | x, .bot => x
+  | .a1, .a1 => .a1
+  | .a2, .a2 => .a2
+  | .a3, .a3 => .a3
+  | _, _ => .top
+
+/-- `Statement:` `DiamondM3` with `DiamondM3.join` and `DiamondM3.bot` is a `ZPSemilattice`. -/
+instance instZPSemilatticeDiamondM3 : ZPSemilattice DiamondM3 where
+  join := DiamondM3.join
+  bot := .bot
+  join_assoc := by intro x y z; cases x <;> cases y <;> cases z <;> rfl
+  join_comm := by intro x y; cases x <;> cases y <;> rfl
+  join_idem := by intro x; cases x <;> rfl
+  bot_join := by intro x; cases x <;> rfl
+
+/-- `Statement:` CONTROL for `sup_lower_gc_linear`: on `DiamondM3`, no `l` has
+`le (l y) x ↔ le y (join x a1)`. -/
+theorem m3_join_no_lower_adjoint :
+    ¬ ∃ l : DiamondM3 → DiamondM3, ∀ y x, le (l y) x ↔ le y (join x DiamondM3.a1) := by
+  rintro ⟨l, hl⟩
+  have h2 := (hl DiamondM3.top DiamondM3.a2).2 rfl
+  have h3 := (hl DiamondM3.top DiamondM3.a3).2 rfl
+  have hb := (hl DiamondM3.top DiamondM3.bot)
+  cases h : l DiamondM3.top <;> rw [h] at h2 h3 hb <;> revert h2 h3 hb <;>
+    unfold ZeroParadox.ZPSemilattice.le <;> decide
+
 /-! ## III. DA-2 — Instantiation Succession
 
 DA-2: A state S satisfies the structural ⊥ role for instantiation I_{n+1} iff
@@ -476,6 +548,12 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox
 #print axioms t_snap_given_cover
 #print axioms t_snap_derived_cover
 #print axioms t_snap_irreversible
+#print axioms sup_lower_gc_linear
+#print axioms machinePhase_snap_adjoints
+#print axioms DiamondM3
+#print axioms DiamondM3.join
+#print axioms instZPSemilatticeDiamondM3
+#print axioms m3_join_no_lower_adjoint
 #print axioms da2_bottom_characterization
 #print axioms c_da2_novelty
 #print axioms t_snap_accessible_proper_subset

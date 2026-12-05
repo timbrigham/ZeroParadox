@@ -285,6 +285,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 ### Order / lattice (ZP-A, ZP-E)
 
+- `ZeroParadox/Order/AdjointTemplate.lean` - Adjoints of a self-map: when they exist, and where their iteration lands
+  - ride-along docs: `ZeroParadox/Order/AdjointTemplate.md` - Adjoints of a self-map: prior art, controls and fences
 - `ZeroParadox/Order/CoverGap.lean` - Covers are gaps in the value set: the 2-adic norm order, the real absolute-value order, and ℝ with one adjoined point
   - ride-along docs: `ZeroParadox/Order/CoverGap.md` - Covers are gaps in the value set: prior art, pointers and fences
 - `ZeroParadox/Order/DieBranches.lean` - If f carries L as the prefix order on Bool words, the map from s to its branch n ↦ f (first n bits of s) is injective, each branch is L-increasing, branches are L-incomparable past the first difference, and every L-increasing length-indexed node sequence is exactly one branch; under tree_of_square's hypotheses such f exists

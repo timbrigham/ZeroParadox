@@ -181,6 +181,14 @@ noncomputable def negFloorCeilIso :
   left_inv x := neg_neg x
   right_inv x := neg_neg x
 
+/-- `Statement:` `ceilR` is the lower adjoint of `floorR`: `ceilR y ≤ x ↔ y ≤ floorR x` (Mathlib
+`Int.gc_ceil_coe` composed with `Int.gc_coe_floor`). -/
+theorem ceil_floor_gc : GaloisConnection ceilR floorR :=
+  Int.gc_ceil_coe.compose Int.gc_coe_floor
+
+-- Statement: `roundR`'s map is the upper adjoint of `y ↦ ⌈y⌉ - 1/2`: `round_gc`,
+-- `ZeroParadox/Order/AdjointTemplate.lean` § V.
+
 /-- `Statement:` CONTROL, `x ↦ ⌊x⌋ + 1` is not idempotent. -/
 theorem shiftFloor_not_idem : ¬ ∀ x : ℝ, floorR (floorR x + 1) + 1 = floorR x + 1 := by
   intro h
@@ -315,6 +323,7 @@ open ZeroParadox
 #print axioms round_not_nucleus
 #print axioms floor_round_same_landings_different_collapse
 #print axioms negFloorCeilIso
+#print axioms ceil_floor_gc
 #print axioms shiftFloor_not_idem
 #print axioms shiftFloor_not_up
 #print axioms nfMotion

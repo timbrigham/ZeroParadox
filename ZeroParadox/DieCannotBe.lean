@@ -78,6 +78,9 @@ import ZeroParadox.Computability.GapDecoder
 import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
+import ZeroParadox.Order.AdjointTemplate
+import ZeroParadox.Ordinal.CnfLogFibres
+import ZeroParadox.Category.RoundingDie
 
 set_option maxHeartbeats 400000
 
@@ -5315,6 +5318,12 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 #check @ZeroParadox.endVal_gi                    -- Statement: `toDual ∘ endVal` is the lower adjoint of a Galois insertion (Mathlib `GaloisInsertion`), transported from `det_gi`
 #check @ZeroParadox.endVal_no_lower_adjoint     -- Statement: no `g : ℕ∞ → End` has `g v ≤ x ↔ endVal x ≤ v`. Reading: a section on one side, no adjoint on the other, as for `det`
 #check @ZeroParadox.endVal_not_injective        -- Statement: `endVal` is not injective. Reading: depth forgets the tape after its first nonzero digit, as halting does (the last CONTROL in `ZeroParadox/Information/TapeHalting.lean`)
+#check @ZeroParadox.template_descent           -- Statement: on a `WellFoundedLT` partial order, if `f` is inflationary with upper adjoint `g`, iterating `g` from a seed reaches, in finitely many steps, the greatest fixed point of `f` at or below the seed, and stays there (`ZeroParadox/Order/AdjointTemplate.lean`). Reading: the self-map case of an adjoint descent; `det` and `endVal` map between two carriers
+#check @ZeroParadox.opow_no_upper_adjoint      -- Statement: `ω ^ ·` on `Ordinal` has no upper adjoint; `opow_lower_gc`: it has the lower adjoint `y ↦ sInf {x | y ≤ ω ^ x}` (`ZeroParadox/Ordinal/CnfLogFibres.lean`)
+#check @ZeroParadox.add_no_upper_adjoint       -- Statement: for `b ≠ 0`, `b + ·` on `Ordinal` has no upper adjoint; `two_mul_lower_gc`, `mul_two_lower_gc`: `2 * ·` and `· * 2` have lower adjoints (`ZeroParadox/Ordinal/NormalBand.lean` § III-b)
+#check @ZeroParadox.ceil_floor_gc              -- Statement: `ceilR` is the lower adjoint of `floorR` (`ZeroParadox/Category/RoundingDie.lean`)
+#check @ZeroParadox.firstRecPhi_no_upper_adjoint -- Statement: `firstRecPhi` has no upper adjoint on `ℕ → Part ℕ` (`ZeroParadox/Computability/Kleene.lean`)
+#check @ZeroParadox.enat_pred_gc               -- Statement: in `ℕ∞`'s own order, `y ↦ y - 1` is the lower adjoint of `· + 1`; `enat_succ_no_upper_adjoint`: `· + 1` has no upper adjoint; `enat_pred_descent`: from `n : ℕ`, `n` steps reach 0 of `ℕ∞`, and ⊤ of `ℕ∞` is fixed (`ZeroParadox/Settheory/Model.lean`)
 
 /-! ### § XXXI. Two copies of a motion: pairing, doubling, and the tree -/
 -- Reading: Tim's rulings (2026-11-11): the doubling premise uses the interleaving pairing; doubling, a
