@@ -77,6 +77,7 @@ import ZeroParadox.Valuation.FullCopy
 import ZeroParadox.Order.SnapMotion
 import ZeroParadox.Information.FairCoinLadder
 import ZeroParadox.Information.WalshCoin
+import ZeroParadox.Information.WalshTensor
 import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.Order.FixedPoints
 import Mathlib.SetTheory.Ordinal.FixedPoint
@@ -813,6 +814,18 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- `∫ f (toZModPow n x) ∂μ = ∫ f (toZModPow n x) ∂haarZp` for every `f : ZMod (2 ^ n) → ℝ`
 -- (same file, § G).
 #check @ZeroParadox.walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq
+-- Statement: for `S ⊆ range n`, `walsh S (wordTape w)` is `levelEquiv n` of the pure tensor with
+-- `levelSign` at the levels in `S`, `levelOne` elsewhere (`ZeroParadox/Information/WalshTensor.lean`).
+#check @ZeroParadox.walsh_eq_levelEquiv_tprod
+-- Statement: the `(w, p)` entry of `levelHadamard n`, read through `levelEquiv n`, is
+-- `∏ i, hadamardPM (w i) (p i)` (same file).
+#check @ZeroParadox.levelHadamard_matrix
+-- Statement: `walshCellBasis n S (wordResidue n w)` is `levelEquiv n` of the pure tensor with
+-- `levelSign` at the levels in `S`, `levelOne` elsewhere (same file).
+#check @ZeroParadox.walshCellBasis_wordResidue
+-- Statement: CONTROL: `bellIndicator`, the indicator of `{00, 11}` at depth `2`, is not `levelEquiv 2`
+-- of any pure tensor (same file).
+#check @ZeroParadox.bellIndicator_not_pure
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

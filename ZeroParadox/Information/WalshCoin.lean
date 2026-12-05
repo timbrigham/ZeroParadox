@@ -946,6 +946,7 @@ theorem walsh_image_powerset_range_succ (n : ℕ) :
     (Finset.mem_powerset.1 (Finset.mem_coe.1 hS) h)) w
 
 -- Reading: each added stage doubles the bank; the tensor-product (Kronecker) form is not stated here.
+-- Reading: that form is in `ZeroParadox/Information/WalshTensor.lean` (`walsh_eq_levelEquiv_tprod`).
 
 end ZeroParadox
 
