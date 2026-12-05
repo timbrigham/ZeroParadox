@@ -482638,8 +482638,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6218,
-        "files": 290
+        "declarations": 6297,
+        "files": 292
       },
       "entries": [
         {
@@ -495118,6 +495118,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0cc6a258-12a3-459a-b806-3d5bf20487b3",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.ofFun_involutive_symm",
+            "short": "ofFun_involutive_symm"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.ofFun_involutive_symm",
+            "short": "ofFun_involutive_symm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0cd162f7-7d2f-4659-be4e-dcd8e84ce61a",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -495221,6 +495258,43 @@
             ]
           },
           "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0d073843-63b9-4c0d-81da-575b206ad696",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.closed_inf_sup",
+            "short": "closed_inf_sup"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.closed_inf_sup",
+            "short": "closed_inf_sup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -498287,6 +498361,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1065e417-5cef-40ea-b91b-d578bcf6d469",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plus_ne_bot",
+            "short": "plus_ne_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plus_ne_bot",
+            "short": "plus_ne_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -503262,6 +503373,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "15dacbf1-f423-4632-b2be-f1ef29013753",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.span_ket0R_eq",
+            "short": "span_ket0R_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.span_ket0R_eq",
+            "short": "span_ket0R_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "15f08110-d852-4766-b121-13d9f9f51ff4",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -504792,6 +504940,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "17acbac4-8e1c-4ba0-a2ac-a282b4dd646f",
+          "new": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.withBot_orderIso_fixes_bot",
+            "short": "withBot_orderIso_fixes_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.withBot_orderIso_fixes_bot",
+            "short": "withBot_orderIso_fixes_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "die-adjoined-symmetry-1205: D-1205-3 standing permission (Tim, 2026-12-05); one adjoined point free or pinned (ZeroParadox/Order/DieAdjoinedSymmetry.lean), indexed in DieCannotBe § I",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "17add508-0274-44fa-9e94-063ec34d90e3",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -505380,6 +505563,43 @@
             ]
           },
           "reason": "Bridge-audit C5/C7 cited formalizations: GroundZero § V-b (Acc of stepRel = eval.Dom = wfPart, clock-machine wfPart r.e. not decidable, complement unfolds to natInfinity; Mathlib PFun.fix, AMM); GapDecoder ML-random tapes decode and halt (0 < p); BrudnoBridge MLRandom implies FreqBalanced at computable p (Milovanov, SUV Thm 34).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "188f609d-9b3e-4b64-9ca6-ff5c1f8bc420",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.chshOp_mul_self",
+            "short": "chshOp_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.chshOp_mul_self",
+            "short": "chshOp_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -506794,6 +507014,43 @@
             ]
           },
           "reason": "Land BranchingPerfect: a product of nonempty discrete levels is perfect iff infinitely many levels are nontrivial; crowded-and-cut on Cantor space and on Z_2 as separate theorems; lexicographic gaps (2026-11-20).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1a02f0f2-f220-4456-8dad-f94bee22d5f2",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.le_two_of_mul_self_eq_four",
+            "short": "le_two_of_mul_self_eq_four"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.le_two_of_mul_self_eq_four",
+            "short": "le_two_of_mul_self_eq_four",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -514130,6 +514387,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "233ce3b8-1b6f-4deb-9b94-e068f202a311",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSubHom_injective",
+            "short": "coordSubHom_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSubHom_injective",
+            "short": "coordSubHom_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "234b530f-3c1e-44d1-bc12-5ac9219f1d84",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -515654,6 +515948,43 @@
             ]
           },
           "reason": "Section VI: the scaling parameter as a valuation coordinate, the group identity, and the action packaged as a homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "253e1401-07b2-4c69-bcf3-b236879992f6",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.chsh_mul_self",
+            "short": "chsh_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.chsh_mul_self",
+            "short": "chsh_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -520491,6 +520822,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2a61b4dc-5dc3-45bc-9db0-2c84e030e871",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.oneWay",
+            "short": "oneWay"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.oneWay",
+            "short": "oneWay",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2a620e2f-58b8-4922-ad88-38b3817abbdf",
           "new": {
             "file": "ZeroParadox/Valuation/PoleRegistration.lean",
@@ -521228,6 +521596,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2b354e41-b0ac-45a1-9205-3eb6ff6ec1e4",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_inf",
+            "short": "coordSub_inf"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_inf",
+            "short": "coordSub_inf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -529823,6 +530228,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "35091f73-6207-475f-be41-244b2d8c99a8",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_chsh_eq_integral",
+            "short": "diagonal_chsh_eq_integral"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_chsh_eq_integral",
+            "short": "diagonal_chsh_eq_integral",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "3516d453-662c-4031-8275-a8ac48e5ece5",
           "new": {
@@ -530449,6 +530891,43 @@
             ]
           },
           "reason": "Up-and-over includes the loop (Tim 2026-10-22): corner = crossing of the joint, loop or climb; UpAndOver's die motion climbs and never loops",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "35f15a2f-69cc-4bb0-8923-ca730c4cf3d2",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zx_isCHSHTuple",
+            "short": "zx_isCHSHTuple"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zx_isCHSHTuple",
+            "short": "zx_isCHSHTuple",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -533192,6 +533671,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "393c9520-4eb9-4bde-915e-04077ee02448",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_chsh_quadratic",
+            "short": "diagonal_chsh_quadratic"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_chsh_quadratic",
+            "short": "diagonal_chsh_quadratic",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3944f560-ed99-4b1f-950f-6520c7e13033",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -534964,6 +535480,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3b2a6472-fd14-4639-9081-03e74cbcdc84",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_ne_zero",
+            "short": "hadN_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_ne_zero",
+            "short": "hadN_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -538212,6 +538765,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3ef3649f-0973-4b82-91a6-269f83640d96",
+          "new": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.adjoinedHub_sym_iff",
+            "short": "adjoinedHub_sym_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.adjoinedHub_sym_iff",
+            "short": "adjoinedHub_sym_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "die-adjoined-symmetry-1205: D-1205-3 standing permission (Tim, 2026-12-05); one adjoined point free or pinned (ZeroParadox/Order/DieAdjoinedSymmetry.lean), indexed in DieCannotBe § I",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3ef37dfa-6e68-4d56-8c8a-5b3f99de49e7",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -539616,6 +540204,43 @@
             ]
           },
           "reason": "Land ExecutionPoles: the execution chart's two poles under a step function (stay iff halted or looping in place; depart iff stepping onward), at MachinePhase with the step function free, and the dial-zero waiting computation never halting (2026-11-30).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "40afce0d-c2e9-439e-ac2c-44a871257a7a",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_chsh_le",
+            "short": "diagonal_chsh_le"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_chsh_le",
+            "short": "diagonal_chsh_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -541356,6 +541981,43 @@
             ]
           },
           "reason": "QHOST-SELFMEM-1 round 1 (2026-10-20): QuineAtomHost rebuilt to AFA's profile (standalone, reflexive uniqueness)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "42de8d72-c04e-4fa0-a2c4-01e96a3e3720",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_bot",
+            "short": "coordSub_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_bot",
+            "short": "coordSub_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -544499,6 +545161,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "460262d2-6358-45b6-888d-a98bae2a2471",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.word_walsh_unbiased",
+            "short": "word_walsh_unbiased"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.word_walsh_unbiased",
+            "short": "word_walsh_unbiased",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "46032566-85f6-4841-a61e-50051ef26bf6",
           "new": {
             "file": "ZeroParadox/Order/UpAndOver.lean",
@@ -545077,6 +545776,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "46b90a55-aa52-4853-8430-0b83c2b07992",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_top",
+            "short": "coordSub_top"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_top",
+            "short": "coordSub_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -545673,6 +546409,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "47678299-8554-4fe6-ab95-1a07dd53b389",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zxOp",
+            "short": "zxOp"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zxOp",
+            "short": "zxOp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -548511,6 +549284,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "4aeef63f-d42f-449b-b7b4-603b5661eb39",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bornPMF",
+            "short": "bornPMF"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bornPMF",
+            "short": "bornPMF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4af324b2-8411-4a41-8cc2-e93dcae077cf",
           "new": {
@@ -550225,6 +551035,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4ca5d4bb-1865-4e97-88c1-413ad54ee0b7",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_col_orth",
+            "short": "hadamardPM_col_orth"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_col_orth",
+            "short": "hadamardPM_col_orth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4ca67619-abd3-4b0b-a469-d5b2bfc90dc3",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleBridge.lean",
@@ -550660,6 +551507,43 @@
           "verify": {
             "axioms": "propext",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4d1c1ad2-d867-4c66-b7b0-fbf7ecf62271",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ket0_sup_ket1",
+            "short": "ket0_sup_ket1"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ket0_sup_ket1",
+            "short": "ket0_sup_ket1",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -556189,6 +557073,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "52f56a42-c0b6-4e8f-bfa0-a0b902fa6430",
+          "new": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.adjoinedSource_sym_iff",
+            "short": "adjoinedSource_sym_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.adjoinedSource_sym_iff",
+            "short": "adjoinedSource_sym_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "die-adjoined-symmetry-1205: D-1205-3 standing permission (Tim, 2026-12-05); one adjoined point free or pinned (ZeroParadox/Order/DieAdjoinedSymmetry.lean), indexed in DieCannotBe § I",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5313ce5c-b029-4fb6-b7cc-f968f3c33446",
           "new": {
@@ -556593,6 +557512,43 @@
             ]
           },
           "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "53843dbb-8904-47e8-b0ff-07f9c8e1d309",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.subspace_not_distribLattice",
+            "short": "subspace_not_distribLattice"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.subspace_not_distribLattice",
+            "short": "subspace_not_distribLattice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -560500,6 +561456,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "57e37189-e2ef-4d9f-878e-3c04074ea440",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_symm",
+            "short": "hadN_symm"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_symm",
+            "short": "hadN_symm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "57e9ef22-4421-40cb-bebd-a1cf1ed671e4",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -561378,6 +562371,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "58bb1725-b827-4709-874d-cf16558c8c2e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_sq",
+            "short": "hadamardPM_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_sq",
+            "short": "hadamardPM_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -563232,6 +564262,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "5aa4e9de-e435-4db4-9967-9475ad3299bb",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_distrib",
+            "short": "coordSub_distrib"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_distrib",
+            "short": "coordSub_distrib",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5aa7b49a-0b10-434c-822c-e9794688c804",
           "new": {
@@ -563813,6 +564880,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5b3276ca-03ce-4296-a557-354932ea07dd",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.chsh_corpus_both_noncommuting",
+            "short": "chsh_corpus_both_noncommuting"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.chsh_corpus_both_noncommuting",
+            "short": "chsh_corpus_both_noncommuting",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -565003,6 +566107,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5c860d58-eec3-4c2a-9ea2-cabc4ab9b9fd",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.uncertainty_word_equality",
+            "short": "uncertainty_word_equality"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.uncertainty_word_equality",
+            "short": "uncertainty_word_equality",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -567290,6 +568431,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5f115824-e1d2-4c28-94f0-cc2615f15ef1",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_map_coord_le",
+            "short": "diagonal_map_coord_le"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_map_coord_le",
+            "short": "diagonal_map_coord_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -570521,6 +571699,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "62ad42dd-7f16-4cb6-87ea-1b7cbad7f803",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.chsh_le_two_of_comm",
+            "short": "chsh_le_two_of_comm"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.chsh_le_two_of_comm",
+            "short": "chsh_le_two_of_comm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "62b11281-19f6-4279-8cad-38a9348097c0",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -571910,6 +573125,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "648034a9-ccdf-466f-9386-0a270dce1bb5",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ket1R",
+            "short": "ket1R"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ket1R",
+            "short": "ket1R",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "648e845f-8182-46e4-9e4f-0bf591047634",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -572005,6 +573257,43 @@
             ]
           },
           "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6495274a-0920-470a-af42-628cb14ac8a8",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.isCompl_closed",
+            "short": "isCompl_closed"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.isCompl_closed",
+            "short": "isCompl_closed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -579114,6 +580403,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6cabbe5e-3935-413a-8ba0-b1b79ce00eba",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_stays_coord",
+            "short": "quarterTurn_stays_coord"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_stays_coord",
+            "short": "quarterTurn_stays_coord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6cad97a1-f225-40a8-afad-3499a90cccaf",
           "new": {
             "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
@@ -581015,6 +582341,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6ebb1d6a-aad3-46e4-99b9-566d802c6d5c",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_sup",
+            "short": "coordSub_sup"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_sup",
+            "short": "coordSub_sup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -584794,6 +586157,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "73a176dd-b66f-43fb-bac2-a28455a1d9f3",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_eq_levelHadamard",
+            "short": "hadN_eq_levelHadamard"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_eq_levelHadamard",
+            "short": "hadN_eq_levelHadamard",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "73a6425f-76ea-449d-a81a-7555544ce1fc",
           "new": {
@@ -585599,6 +586999,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "747a7cee-4213-4a45-b1db-a0cace325d1d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_transpose_mul",
+            "short": "hadN_transpose_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_transpose_mul",
+            "short": "hadN_transpose_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -594952,6 +596389,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "7f2e9fd0-730e-4016-a50d-f6469ad6150b",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.closed_compl",
+            "short": "closed_compl"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.closed_compl",
+            "short": "closed_compl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "7f2fa63b-f925-40e1-89d6-f3651393487b",
           "new": {
@@ -597711,6 +599185,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "81ca12ae-3931-405c-a010-467679b7c077",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.kronecker_diagonal_chsh_le",
+            "short": "kronecker_diagonal_chsh_le"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.kronecker_diagonal_chsh_le",
+            "short": "kronecker_diagonal_chsh_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "81e4fb8c-bcd6-479c-b400-be2232b057f9",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -600112,6 +601623,43 @@
             ]
           },
           "reason": "Rung C: recursive coalgebras (AMM Def 3.2/3.5), General Recursion Theorem and converse for polynomial functors (WellFoundedCoalgebra § VII); the boundary model Phase as a coalgebra (BoundaryBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "847795ab-1335-47f4-8857-70a8782cbf00",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_chsh_abs_le_two",
+            "short": "diagonal_chsh_abs_le_two"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_chsh_abs_le_two",
+            "short": "diagonal_chsh_abs_le_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -602942,6 +604490,43 @@
             ]
           },
           "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "87d31226-76a3-40bc-85ca-ca771e2053f4",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zxOp_not_le_two",
+            "short": "zxOp_not_le_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zxOp_not_le_two",
+            "short": "zxOp_not_le_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -605868,6 +607453,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "8b72707b-1c9c-4dfa-850e-dbf117bcdb21",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.uncertainty_walsh_equality",
+            "short": "uncertainty_walsh_equality"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.uncertainty_walsh_equality",
+            "short": "uncertainty_walsh_equality",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "8b78df9e-ce9d-4490-a53b-1901eadf4c25",
           "new": {
@@ -606707,6 +608329,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8c45a65c-e3ae-4839-aa44-0ba9ffa54fc6",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.perm_map_coord",
+            "short": "perm_map_coord"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.perm_map_coord",
+            "short": "perm_map_coord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -607941,6 +609600,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8e653f67-fa64-4522-a436-dffcf7c3eb1d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_parseval",
+            "short": "hadN_parseval"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_parseval",
+            "short": "hadN_parseval",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611771,6 +613467,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "92756659-69b8-44d3-a3be-706b22a1e774",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSubHom",
+            "short": "coordSubHom"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSubHom",
+            "short": "coordSubHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9277bfa5-7be9-4b09-bb9b-a6b61bf489db",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -612579,6 +614312,43 @@
             ]
           },
           "reason": "New experimental probe MetaFork.lean — meta-level of the instance-vs-requirements fork (conjecture step c, iterations 1-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9334c665-f224-4c20-823c-62dae71f4775",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub",
+            "short": "coordSub"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub",
+            "short": "coordSub",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -615658,6 +617428,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "96c370c2-eed4-482c-bc8f-c5277007849d",
+          "new": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.perm_option_moves_none_iff",
+            "short": "perm_option_moves_none_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.perm_option_moves_none_iff",
+            "short": "perm_option_moves_none_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "die-adjoined-symmetry-1205: D-1205-3 standing permission (Tim, 2026-12-05); one adjoined point free or pinned (ZeroParadox/Order/DieAdjoinedSymmetry.lean), indexed in DieCannotBe § I",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "96ceed95-7d68-4432-899f-e6957871c468",
           "new": {
             "file": "ZeroParadox/Order/CoverGap.lean",
@@ -615946,6 +617751,43 @@
             ]
           },
           "reason": "die-sameness-1119: levels of the die isomorphism (StrictIso bare, HomeoIso, LipIso with continuity defaults), identities, the N/Q control, and lmIsoOfConj at the HomeoIso level. Tim ruling 2026-11-19 (three-structure chain)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "97421188-95c3-4d51-bd6a-51c8e6d7bf49",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_comm_of_chsh_not_le_two",
+            "short": "not_comm_of_chsh_not_le_two"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_comm_of_chsh_not_le_two",
+            "short": "not_comm_of_chsh_not_le_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -624146,6 +625988,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9fdd971d-b129-4b3a-a58a-762dafc73408",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.oneWay_closed_iff",
+            "short": "oneWay_closed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.oneWay_closed_iff",
+            "short": "oneWay_closed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9fe0ece1-9ae7-4f25-b961-ad2677cc38cc",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -625031,6 +626910,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a0a4f900-19bb-401c-89e9-52ba042fa9b6",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sum_sq_eq_wordSupport",
+            "short": "sum_sq_eq_wordSupport"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sum_sq_eq_wordSupport",
+            "short": "sum_sq_eq_wordSupport",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -628147,6 +630063,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a4c479a6-f1b8-461f-9132-1f92a15b6bdb",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_sq",
+            "short": "hadN_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN_sq",
+            "short": "hadN_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a4db48e6-cfe7-45bf-839b-8b3954bc9a4f",
           "new": {
             "file": "ZeroParadox/Multihomed/LimitMotion.lean",
@@ -630854,6 +632807,41 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a84aa7ad-5d77-4c79-b8ce-b5e19800046e",
+          "new": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.withTop_orderIso_fixes_top",
+            "short": "withTop_orderIso_fixes_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.withTop_orderIso_fixes_top",
+            "short": "withTop_orderIso_fixes_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "die-adjoined-symmetry-1205: D-1205-3 standing permission (Tim, 2026-12-05); one adjoined point free or pinned (ZeroParadox/Order/DieAdjoinedSymmetry.lean), indexed in DieCannotBe § I",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -638187,6 +640175,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "afa4ce5e-ad0b-4f87-933f-8b374cb5abaa",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordSupport",
+            "short": "wordSupport"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordSupport",
+            "short": "wordSupport",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "afafd7ba-4dda-45c8-bfa6-bcd5ebbba9e9",
           "new": {
             "file": "ZeroParadox/Category/IgnoranceSeam.lean",
@@ -640074,6 +642099,43 @@
             ]
           },
           "reason": "Lean 4.35 upgrade: new choice-free declarations (rulings 165, 168, 190)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b1b3576e-5f21-47a0-bda5-730cc8ead153",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.span_ket1R_eq",
+            "short": "span_ket1R_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.span_ket1R_eq",
+            "short": "span_ket1R_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -643835,6 +645897,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b57cb7d3-caf5-499b-9406-92909503989e",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.chsh_star",
+            "short": "chsh_star"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.chsh_star",
+            "short": "chsh_star",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b57db388-d5c5-4e6d-9671-82970d49427d",
           "new": {
             "file": "ZeroParadox/Information/CrossingTrials.lean",
@@ -645917,6 +648016,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "b7970d6a-c096-4ff0-a9db-8c332c7b1f8c",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_conj_pauliZR",
+            "short": "hadamard_conj_pauliZR"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_conj_pauliZR",
+            "short": "hadamard_conj_pauliZR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "b7ab1906-517f-4007-9d6f-1de8bb63d9c4",
           "new": {
@@ -647551,6 +649687,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b964975b-36b1-442b-ac39-6f205411ea46",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zxVec",
+            "short": "zxVec"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zxVec",
+            "short": "zxVec",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b9670af4-44e7-4ba0-8a12-5c968d109b80",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -647575,6 +649748,43 @@
             "role": []
           },
           "reason": "die-coalg-1028: motion as a Part x Set coalgebra (Die § XX) and observation as a parameter of a pair (Die § XXI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b96b8eda-5c15-488d-8911-2acc3c442251",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plus_not_coord",
+            "short": "plus_not_coord"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plus_not_coord",
+            "short": "plus_not_coord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -649479,6 +651689,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bbc5ea48-6bcc-4904-be5d-33e339abbaa9",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN",
+            "short": "hadN"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadN",
+            "short": "hadN",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bbd9e4f2-b744-4b26-98c3-0c508952fc0d",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -650170,6 +652417,43 @@
             "role": []
           },
           "reason": "LawvereTaboo: the general fixed-point-free-endomap principle implies weak excluded middle (choice-free), making Lawvere.lean's classical essential rather than accidental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bc9cfaa5-7bcd-4269-b874-3cb502e56bd3",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.oneWay_not_complemented",
+            "short": "oneWay_not_complemented"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.oneWay_not_complemented",
+            "short": "oneWay_not_complemented",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -655524,6 +657808,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c2b5dff6-d17c-48f7-8792-21b0f26a9317",
+          "new": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.perm_option_fixes_none_iff",
+            "short": "perm_option_fixes_none_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.perm_option_fixes_none_iff",
+            "short": "perm_option_fixes_none_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "die-adjoined-symmetry-1205: D-1205-3 standing permission (Tim, 2026-12-05); one adjoined point free or pinned (ZeroParadox/Order/DieAdjoinedSymmetry.lean), indexed in DieCannotBe § I",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c2c5f398-2b5c-44f9-8365-a309b7b3fdba",
           "new": {
             "file": "ZeroParadox/Valuation/LocalTowers.lean",
@@ -656219,6 +658538,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c382d115-5ffa-4630-ae1c-575d44abccf7",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_leaves_coord",
+            "short": "hadamard_leaves_coord"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_leaves_coord",
+            "short": "hadamard_leaves_coord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -657192,6 +659548,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "c49d48da-7a68-4760-a672-0fbb06b21cec",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zxOp_mulVec_zxVec",
+            "short": "zxOp_mulVec_zxVec"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zxOp_mulVec_zxVec",
+            "short": "zxOp_mulVec_zxVec",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "c49d57d5-644e-4ac2-86e3-fcebd6f39523",
           "new": {
@@ -657931,6 +660324,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c5765f7b-4627-4dbc-9cd4-ee509751d8b9",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zxOp_eq",
+            "short": "zxOp_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zxOp_eq",
+            "short": "zxOp_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c58b1370-ff9d-41eb-8126-70271d3d8782",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -658268,6 +660698,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c5d4cdab-82dd-47bd-a096-0aeb7c00ed3d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bellVecR_two_readings",
+            "short": "bellVecR_two_readings"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bellVecR_two_readings",
+            "short": "bellVecR_two_readings",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c5d90a51-6d59-4e1b-9102-c01cf9aa1711",
           "new": {
             "file": "ZeroParadox/Multihomed/LimitMotion.lean",
@@ -658443,6 +660910,43 @@
             ]
           },
           "reason": "2026-07-26 ZP-K occurrence arc: NO-GO gauges (SelfApp, Snap) + new Occurrence.lean (machine model, trap, trilemma, inversion, occurrence-is-halting). ComputationCannotBe.lean is #check-only, 0 decls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c6028a58-b739-486c-bd33-ad6416e85c6f",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pauliZR_eq_diagonal",
+            "short": "pauliZR_eq_diagonal"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pauliZR_eq_diagonal",
+            "short": "pauliZR_eq_diagonal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -662913,6 +665417,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cb647618-67c2-440e-8e37-ab99b86fd958",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_uncertainty",
+            "short": "walsh_uncertainty"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_uncertainty",
+            "short": "walsh_uncertainty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -667423,6 +669964,43 @@
             ]
           },
           "reason": "New file Multihomed/BoundaryOrder.lean — atlas slice 2: Phase ordered as WithBot Ordinal, the UpAndOver instance with corner at the floor",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cf894c1b-9746-40d8-8c4e-30d72b3dee1a",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_kronecker_one",
+            "short": "diagonal_kronecker_one"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_kronecker_one",
+            "short": "diagonal_kronecker_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -678031,6 +680609,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "da711249-5064-490b-8d13-6cd25ea92bd2",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_le_iff",
+            "short": "coordSub_le_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.coordSub_le_iff",
+            "short": "coordSub_le_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "da71c0e8-9579-4979-8a28-7379fb949270",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -679681,6 +682296,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dc51a7ee-22e1-491d-8611-2554c2e9859e",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.subspace_not_distrib",
+            "short": "subspace_not_distrib"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.subspace_not_distrib",
+            "short": "subspace_not_distrib",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dc5738cc-0e0e-4da9-9fcf-57b0d2b0fec5",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -681048,6 +683700,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ddd99df0-6bd0-4441-8223-91f6735b6442",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plus_inf_ket0",
+            "short": "plus_inf_ket0"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plus_inf_ket0",
+            "short": "plus_inf_ket0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -684364,6 +687053,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e148367d-4100-4155-a5e8-a954f2634b92",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mem_coordSub",
+            "short": "mem_coordSub"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mem_coordSub",
+            "short": "mem_coordSub",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -689663,6 +692389,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e70759fd-ead5-4c41-ad72-7518bfe9f648",
+          "new": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.one_kronecker_diagonal",
+            "short": "one_kronecker_diagonal"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitCHSH.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.one_kronecker_diagonal",
+            "short": "one_kronecker_diagonal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e70f7772-2115-4c0f-a8ad-628dae3083f5",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -692506,6 +695269,41 @@
             ]
           },
           "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e95cb754-95a8-4a4d-a2ae-42bdcf64ed0a",
+          "new": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.perm_option_zmod2_fixes_none_iff",
+            "short": "perm_option_zmod2_fixes_none_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.perm_option_zmod2_fixes_none_iff",
+            "short": "perm_option_zmod2_fixes_none_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "die-adjoined-symmetry-1205: D-1205-3 standing permission (Tim, 2026-12-05); one adjoined point free or pinned (ZeroParadox/Order/DieAdjoinedSymmetry.lean), indexed in DieCannotBe § I",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -700844,6 +703642,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f2749c55-4a84-4b5d-a8cd-65191f3c2488",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.closed_inf_sSup",
+            "short": "closed_inf_sSup"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.closed_inf_sSup",
+            "short": "closed_inf_sSup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f2779ab1-e2a3-4d77-a024-085c39edb814",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -701059,6 +703894,43 @@
             ]
           },
           "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f2b5f153-f8bc-4926-b1ce-548529e23670",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.oneWay_closed_true",
+            "short": "oneWay_closed_true"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.oneWay_closed_true",
+            "short": "oneWay_closed_true",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -712436,6 +715308,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ff2900c0-c1be-42a3-8f65-7e4a499f206c",
+          "new": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.plus_inf_ket1",
+            "short": "plus_inf_ket1"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitLogic.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.plus_inf_ket1",
+            "short": "plus_inf_ket1",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
           "verify": {
             "axioms": null,
             "sorry_free": null

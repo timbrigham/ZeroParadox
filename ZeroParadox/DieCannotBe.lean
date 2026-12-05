@@ -85,6 +85,7 @@ import ZeroParadox.Information.Dial
 import ZeroParadox.Order.AdjointTemplate
 import ZeroParadox.Ordinal.CnfLogFibres
 import ZeroParadox.Category.RoundingDie
+import ZeroParadox.Order.DieAdjoinedSymmetry
 
 set_option maxHeartbeats 400000
 
@@ -192,6 +193,27 @@ example : ¬ ∃ t : WithBot ℤ, IsTop t := by
   induction t using WithBot.recBotCoe with
   | bot => exact WithBot.not_coe_le_bot 0 (ht 0)
   | coe a => exact absurd (WithBot.coe_le_coe.1 (ht ((a + 1 : ℤ) : WithBot ℤ))) (by omega)
+-- One adjoined point, free or pinned (`ZeroParadox/Order/DieAdjoinedSymmetry.lean`):
+#check @ZeroParadox.perm_option_moves_none_iff   -- Statement: some permutation of `Option α` moves `none` iff `α` is inhabited
+#check @ZeroParadox.perm_option_fixes_none_iff   -- Statement: a permutation of `Option α` fixes `none` iff it is `Equiv.optionCongr e`, `e` a permutation of `α`
+#check @ZeroParadox.withBot_orderIso_fixes_bot   -- Statement: every order automorphism of `WithBot α` fixes ⊥ of `WithBot α`
+#check @ZeroParadox.withTop_orderIso_fixes_top   -- Statement: every order automorphism of `WithTop α` fixes ⊤ of `WithTop α`
+#check @ZeroParadox.adjoinedSource_sym_iff       -- Statement: when `none` steps to every other point and nothing else steps, the symmetries are the permutations fixing `none`
+#check @ZeroParadox.adjoinedHub_sym_iff          -- Statement: with two distinct points in `α`, the same for the undirected star at `none`; `Option Unit` is the CONTROL where it fails
+#check @ZeroParadox.perm_option_zmod2_fixes_none_iff -- Statement: on `Option (ZMod 2)`, the permutations fixing `none` are the translations `z ↦ z + d`
+#check @ZeroParadox.treeIso_fixes_root           -- Statement: every automorphism of the rooted 2-adic tree fixes its root
+-- Reading: CARRIER. How many points are adjoined and whether an adjoined point is pinned are two
+-- coordinates, not one. On `Option (Fin 2)`, one adjoined point throughout, the symmetry count is 6
+-- with no relation, 2 under a relation that pins `none`, 1 under the order of `WithBot (Fin 2)` (the
+-- counts in the home file § IV). A pinned adjoined point leaves exactly the symmetries of `Fin 2`
+-- (`perm_option_fixes_none_iff`), the count with none adjoined: a pinned point adds no symmetry and a
+-- free one adds four. On four points (`TriStep (Fin 2)`'s carrier) the undirected star at `none` has
+-- 6 symmetries, all permutations of the other three, and ⊥ with ⊤ adjoined over two incomparable
+-- points has 2. Read beside the rooted 2-adic tree, whose root every automorphism fixes
+-- (`treeIso_fixes_root`) and whose root has two neighbours (`root_adj_iff`,
+-- `ZeroParadox/Valuation/BoundaryGap.lean`): its symmetry at the root is the pinned case. That the
+-- unrooted tree's vertex is the free case on the same carrier, and that this one switch is what the
+-- corpus's other 2-versus-3 splits share, is not claimed here.
 -- Reading: CARRIER. An end approached from one side and not reached there is a cut point of this
 -- shape: a joint from below, a dual joint from above (`ZeroParadox/Order/DieJoints.lean`). If an end
 -- is adjoined as the limit of the finite stages, it is a joint with the stages as its lower side: ⊤ of `ℕ∞`
