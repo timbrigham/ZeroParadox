@@ -482220,8 +482220,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5945,
-        "files": 283
+        "declarations": 5997,
+        "files": 284
       },
       "entries": [
         {
@@ -485010,6 +485010,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "035f761a-a584-4cfd-a0b9-c8dc07e87a5d",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instFintypePentagonN5",
+            "short": "instFintypePentagonN5"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instFintypePentagonN5",
+            "short": "instFintypePentagonN5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "035f8372-2e75-43c6-8b3d-08fd1c4c1bbe",
           "new": {
             "file": "ZeroParadox/Valuation/DenseValueSet.lean",
@@ -485332,6 +485369,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "03b16f1f-ef68-4bdb-b95f-5d5bea260d40",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instBoundedOrderPentagonN5",
+            "short": "instBoundedOrderPentagonN5"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instBoundedOrderPentagonN5",
+            "short": "instBoundedOrderPentagonN5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -498962,6 +499036,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1285f70e-8b64-421f-8755-b7bf06f89caf",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_sup_iff_unique_minimal",
+            "short": "gc_sup_iff_unique_minimal"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_sup_iff_unique_minimal",
+            "short": "gc_sup_iff_unique_minimal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1288a795-be97-494b-9882-3cf5cbdbb0d5",
           "new": {
             "file": "ZeroParadox/Settheory/ForkDuality.lean",
@@ -500779,6 +500890,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "14782efc-b32c-475f-b1fc-c697891b3e0a",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PentagonN5.join",
+            "short": "PentagonN5.join"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PentagonN5.join",
+            "short": "PentagonN5.join",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "147bdc2f-f3a9-4c79-b0ad-0eb66305d3d2",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -501466,6 +501614,43 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "157c85f0-6ff3-4464-aab1-1539096904dc",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_zp_le_iff",
+            "short": "n5_zp_le_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_zp_le_iff",
+            "short": "n5_zp_le_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -504423,6 +504608,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "19145cce-c9fd-43f8-953d-93e8bccde222",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_route_least",
+            "short": "m3_route_least"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/TwoBitPlane.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_route_least",
+            "short": "m3_route_least",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Atoms-per-route and two-bit plane results relocated from the never-committed TwoBitPlane.lean into ZeroParadox/Order/Snap.lean beside DiamondM3.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "191cecdf-51e5-4432-8cbc-e7a7818e29d3",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -505728,6 +505950,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1a887c3a-529d-49d0-ba76-bafb15ad68f6",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instDecidableLEDiamondM3",
+            "short": "instDecidableLEDiamondM3"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instDecidableLEDiamondM3",
+            "short": "instDecidableLEDiamondM3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1a8dfadd-44b3-44ed-b706-85dae5e9a877",
           "new": {
             "file": "ZeroParadox/Multihomed/CollapseDie.lean",
@@ -506752,6 +507011,43 @@
             ]
           },
           "reason": "Orbit family as die motions, with controls and obstructions (ZeroParadox/Multihomed/OrbitDie.lean; Tim: \"Land them\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1bb29e08-e859-4905-871b-d67d724d35dd",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instLEPentagonN5",
+            "short": "instLEPentagonN5"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instLEPentagonN5",
+            "short": "instLEPentagonN5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -512332,6 +512628,43 @@
             ]
           },
           "reason": "Dial § IV: one carrier, Bool x N-inf order dual (product order), whose bottom has a first step (cover (true, bot)) and is the greatest lower bound and limit of a strictly decreasing run of covers; supBotZPS from any SemilatticeSup with OrderBot; controls N-inf dual alone and Bool alone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "23530111-a35b-43ba-a456-259bd81a5139",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.DiamondM3.leb",
+            "short": "DiamondM3.leb"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.DiamondM3.leb",
+            "short": "DiamondM3.leb",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -538876,6 +539209,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "42e9dd5d-95e3-4b7a-a6cf-2576b8a9b5bf",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_join_no_lower_adjoint",
+            "short": "cl_join_no_lower_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_join_no_lower_adjoint",
+            "short": "cl_join_no_lower_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "42fb6f71-fff5-4373-8d33-13075e2a3fd0",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleBridge.lean",
@@ -547700,6 +548070,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4cdc6138-8abd-41c5-a638-11ccb7ce7411",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_no_least_above_bot",
+            "short": "m3_no_least_above_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/TwoBitPlane.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_no_least_above_bot",
+            "short": "m3_no_least_above_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Atoms-per-route and two-bit plane results relocated from the never-committed TwoBitPlane.lean into ZeroParadox/Order/Snap.lean beside DiamondM3.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4ce27b9d-4fa5-4e16-aa55-7c8d895babdb",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -549307,6 +549714,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4ee4db15-7a1f-4faf-aa9d-8d875d03a1d4",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.CL",
+            "short": "CL"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.CL",
+            "short": "CL",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4eeb3b9e-9799-40c5-86f6-bb90fec73c9e",
           "new": {
             "file": "ZeroParadox/Computability/IterateComplexity.lean",
@@ -549923,6 +550367,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4f9e92ec-4596-4ca7-b03e-9f4d35dee0d9",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PentagonN5.leb",
+            "short": "PentagonN5.leb"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PentagonN5.leb",
+            "short": "PentagonN5.leb",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553595,6 +554076,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "53da6ba2-9d1a-41b1-9e0f-7b90acb44206",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instPartialOrderDiamondM3",
+            "short": "instPartialOrderDiamondM3"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instPartialOrderDiamondM3",
+            "short": "instPartialOrderDiamondM3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "53e4ad3e-9879-41ed-b0f3-7ff2643710f7",
           "new": {
             "file": "ZeroParadox/State/FermiStepDie.lean",
@@ -555814,6 +556332,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "56cc5f63-e7b9-459b-be3b-c7f3b1a31b8a",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_coe_le",
+            "short": "cl_coe_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_coe_le",
+            "short": "cl_coe_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -558429,6 +558984,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "592a1f85-d635-4263-86fe-a3e1f2268c5d",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_no_minimal_candidate",
+            "short": "cl_no_minimal_candidate"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_no_minimal_candidate",
+            "short": "cl_no_minimal_candidate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "592cbea8-76a5-476c-8d4d-9a11f61c8347",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -560213,6 +560805,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5b4380fe-5577-4180-873c-2d1586a39fbe",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.twoBitLine_surjective",
+            "short": "twoBitLine_surjective"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/TwoBitPlane.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.twoBitLine_surjective",
+            "short": "twoBitLine_surjective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Atoms-per-route and two-bit plane results relocated from the never-committed TwoBitPlane.lean into ZeroParadox/Order/Snap.lean beside DiamondM3.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -562686,6 +563315,43 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5e4048f0-6dc9-4594-aeac-0f0144c9f354",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instDecidableLEPentagonN5",
+            "short": "instDecidableLEPentagonN5"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instDecidableLEPentagonN5",
+            "short": "instDecidableLEPentagonN5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -568600,6 +569266,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "655f8846-24f0-4623-ad59-af3ca05e5114",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_coe_sup",
+            "short": "cl_coe_sup"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_coe_sup",
+            "short": "cl_coe_sup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "657cf8c3-d69c-4443-a834-267701ba3563",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleBridge.lean",
@@ -572715,6 +573418,43 @@
             ]
           },
           "reason": "c123-digit-tape: Z_[2] digit tape is a homeomorphism to End conjugating x2 to boundaryDouble (DepthIsWait § V); depth law through padicTape (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6a81e959-a148-41c7-b51e-006b644a88c4",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.distrib_of_forall_gc_sup",
+            "short": "distrib_of_forall_gc_sup"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.distrib_of_forall_gc_sup",
+            "short": "distrib_of_forall_gc_sup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -585237,6 +585977,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7962db41-d9e2-4e5d-9ba7-70d7ede2c22c",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PentagonN5.meet",
+            "short": "PentagonN5.meet"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PentagonN5.meet",
+            "short": "PentagonN5.meet",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "796552e3-873d-4162-9d7b-094573f46245",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -586716,6 +587493,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7b55c59a-52ae-4e46-832e-041b8db694b2",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_not_distrib",
+            "short": "n5_not_distrib"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_not_distrib",
+            "short": "n5_not_distrib",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -588565,6 +589379,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7d92e061-c3ab-41ce-892e-8c8ca090059c",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.twoBitLine_le_iff",
+            "short": "twoBitLine_le_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/TwoBitPlane.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.twoBitLine_le_iff",
+            "short": "twoBitLine_le_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Atoms-per-route and two-bit plane results relocated from the never-committed TwoBitPlane.lean into ZeroParadox/Order/Snap.lean beside DiamondM3.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -593825,6 +594676,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "835cde68-0141-4602-b15d-e7ea1e1c145d",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sup_distrib_of_gc",
+            "short": "sup_distrib_of_gc"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sup_distrib_of_gc",
+            "short": "sup_distrib_of_gc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "8370e61c-8183-4f43-9a67-6e7c3c553fbb",
           "new": {
@@ -595075,6 +595963,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "85092ad2-5096-4c4b-aca6-b0a3aaef7bf1",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_sup_iff_finite",
+            "short": "gc_sup_iff_finite"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_sup_iff_finite",
+            "short": "gc_sup_iff_finite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -604104,6 +605029,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "90cc64ee-91d7-4cc5-84e4-49a475f7e996",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_fork_shape",
+            "short": "m3_fork_shape"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_fork_shape",
+            "short": "m3_fork_shape",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "90d1941e-e830-4ede-a9c9-0399000c4056",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -604384,6 +605346,80 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "91049688-81e2-47e4-a6be-987b2ca50251",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.DiamondM3.meet",
+            "short": "DiamondM3.meet"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.DiamondM3.meet",
+            "short": "DiamondM3.meet",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9109385a-0171-4386-8f26-beaa0d5d5b63",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_zp_join_no_lower_adjoint",
+            "short": "n5_zp_join_no_lower_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_zp_join_no_lower_adjoint",
+            "short": "n5_zp_join_no_lower_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -610512,6 +611548,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "98395cf5-ae88-4612-9f39-82afb2db4bda",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.twoBitLineIso",
+            "short": "twoBitLineIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/TwoBitPlane.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.twoBitLineIso",
+            "short": "twoBitLineIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Atoms-per-route and two-bit plane results relocated from the never-committed TwoBitPlane.lean into ZeroParadox/Order/Snap.lean beside DiamondM3.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "984252a7-79c5-43cd-a2cd-9ca939316919",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -615688,6 +616761,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9dff8ece-ce00-4c49-a9eb-8a190579f0ce",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_gc_sup_iff_distrib_finite",
+            "short": "forall_gc_sup_iff_distrib_finite"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_gc_sup_iff_distrib_finite",
+            "short": "forall_gc_sup_iff_distrib_finite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9e05ae43-06f0-45c1-9aef-422363a7880d",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -616049,6 +617159,43 @@
             ]
           },
           "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9e61cb35-b43a-4a0f-acad-f216930c6782",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_gc_inf_iff",
+            "short": "m3_gc_inf_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_gc_inf_iff",
+            "short": "m3_gc_inf_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -617135,6 +618282,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9f6b64c6-b084-4ae9-8760-3493d05378df",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_minimal_candidate",
+            "short": "exists_minimal_candidate"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_minimal_candidate",
+            "short": "exists_minimal_candidate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9f734e7a-5d14-4264-91c4-2279b4437ffe",
           "new": {
             "file": "ZeroParadox/Computability/IterateComplexity.lean",
@@ -618107,6 +619291,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a054bc67-c8bd-4a90-991a-4ff040ce3238",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_minimal_above_bot_iff",
+            "short": "m3_minimal_above_bot_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/TwoBitPlane.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_minimal_above_bot_iff",
+            "short": "m3_minimal_above_bot_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Atoms-per-route and two-bit plane results relocated from the never-committed TwoBitPlane.lean into ZeroParadox/Order/Snap.lean beside DiamondM3.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a06d7035-34d8-42db-9a6c-b0b9da7df1c1",
           "new": {
             "file": "ZeroParadox/DieSameness.lean",
@@ -618519,6 +619740,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "a0c1816d-ab4f-4942-83d9-df8243f4b8af",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_gc_sup_iff",
+            "short": "n5_gc_sup_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_gc_sup_iff",
+            "short": "n5_gc_sup_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "a0c1e305-5ccd-42ff-ab9a-a740b4ce8179",
           "new": {
@@ -618655,6 +619913,43 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a0fa3b34-1b45-41a0-b2ef-d6d16e48ab85",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PentagonN5",
+            "short": "PentagonN5"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PentagonN5",
+            "short": "PentagonN5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -621426,6 +622721,43 @@
             ]
           },
           "reason": "Ruling 280 (a): motion probes landed (MotionFlips.lean). Up-then-over loop iff Motion.Loop (rotation); the 2-adic tower as a die Motion loops, no agreeing order, legs oppose under the valuation; time reversal is not a Loop invariant (2026-11-15).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a52f54f0-76bf-4f7c-9814-519a2b57db66",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instZPSemilatticePentagonN5",
+            "short": "instZPSemilatticePentagonN5"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instZPSemilatticePentagonN5",
+            "short": "instZPSemilatticePentagonN5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -632785,6 +634117,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b1c1a149-d3a1-4d1c-914b-676f43c6b1ca",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_insert",
+            "short": "walsh_insert"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_insert",
+            "short": "walsh_insert",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b1c236d5-c121-4b42-a016-7679da9d815f",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -633259,6 +634628,43 @@
             ]
           },
           "reason": "Die mining landing (ruled 2026-10-21): trap data (emptiness, rank, monotone), no reversal under <, reverse of an injective step, RelHom maps of motions, wheel as a die face",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b20ec944-5d99-4a7a-9dd6-f4077c7e8e4a",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instFintypeDiamondM3",
+            "short": "instFintypeDiamondM3"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instFintypeDiamondM3",
+            "short": "instFintypeDiamondM3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637209,6 +638615,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b6604a6c-00c0-4a89-a329-85670699210c",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_zp_le_iff",
+            "short": "m3_zp_le_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_zp_le_iff",
+            "short": "m3_zp_le_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b6697cca-4d52-46ab-b6aa-29ae6d0e93cc",
           "new": {
             "file": "ZeroParadox/Settheory/LawvereBridge.lean",
@@ -639090,6 +640533,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b8df3aae-747c-4951-88c4-292c9a1265bf",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.twoBitLine",
+            "short": "twoBitLine"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/TwoBitPlane.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.twoBitLine",
+            "short": "twoBitLine",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Atoms-per-route and two-bit plane results relocated from the never-committed TwoBitPlane.lean into ZeroParadox/Order/Snap.lean beside DiamondM3.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644187,6 +645667,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bee35773-f06d-4846-9a9d-7fccf04e40a0",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_not_distrib",
+            "short": "m3_not_distrib"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_not_distrib",
+            "short": "m3_not_distrib",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "beebd212-492b-4fa4-9d24-98dea48076b5",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTapeSnap.lean",
@@ -647180,6 +648697,43 @@
             ]
           },
           "reason": "New file ScaleRealization.lean: the realization map carrying an abstract scale step to 2-adic doubling (Function.Semiconj), with the valuation law derived rather than asserted, two refutation-grade falsifiers, and a non-vacuity witness.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c2765f2b-7b8c-4977-ba7e-15f6f910fb1d",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_gc_inf_iff",
+            "short": "n5_gc_inf_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_gc_inf_iff",
+            "short": "n5_gc_inf_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -656401,6 +657955,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ccff4345-4d24-4843-8357-494c826596fb",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instBoundedOrderDiamondM3",
+            "short": "instBoundedOrderDiamondM3"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instBoundedOrderDiamondM3",
+            "short": "instBoundedOrderDiamondM3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cd049b4f-5115-4fa3-8f96-3d0e6615150d",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -664456,6 +666047,43 @@
             ]
           },
           "reason": "New experimental files ZeroParadox/Information/BrudnoBridge.lean (trials and MLRandom bridged to Milovanov's kolmogorov-complexity-lean, citing his Brudno and Levin-Schnorr theorems) and ZeroParadox/Information/SnapEpsilonZero.lean (snap_of_firstStep_MLRandom instantiated on WithBot Ordinal and on EpsilonOrZero, with an order isomorphism between them).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d5838ea8-1007-4077-bc68-a55a812cd30f",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instLEDiamondM3",
+            "short": "instLEDiamondM3"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instLEDiamondM3",
+            "short": "instLEDiamondM3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -681928,6 +683556,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e8839aa0-ca38-4d18-a6db-3172929ae5ce",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instPartialOrderPentagonN5",
+            "short": "instPartialOrderPentagonN5"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instPartialOrderPentagonN5",
+            "short": "instPartialOrderPentagonN5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e8900ead-28b7-4614-8df4-e4f8bd77c932",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -682433,6 +684098,43 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8e8fff8-f25b-410f-b164-46b001b94772",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instLatticeDiamondM3",
+            "short": "instLatticeDiamondM3"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instLatticeDiamondM3",
+            "short": "instLatticeDiamondM3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -684734,6 +686436,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "eb50c155-9649-44f6-824f-b832edde304d",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instLatticePentagonN5",
+            "short": "instLatticePentagonN5"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instLatticePentagonN5",
+            "short": "instLatticePentagonN5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "eb56761f-6ea5-440e-9345-64d60f23c5ea",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -686806,6 +688545,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ed95608e-21a9-4462-b4a9-eb0fdadc1f95",
+          "new": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_image_powerset_range_succ",
+            "short": "walsh_image_powerset_range_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshCoin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_image_powerset_range_succ",
+            "short": "walsh_image_powerset_range_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -690056,6 +691832,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f1dcf57e-d09b-4e41-bca5-b7490acad618",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_fork_shape",
+            "short": "n5_fork_shape"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.n5_fork_shape",
+            "short": "n5_fork_shape",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f1dfe488-1ec4-4d36-b189-0dbbf69f38f3",
           "new": {
             "file": "ZeroParadox/Information/StartBit.lean",
@@ -692060,6 +693873,43 @@
             ]
           },
           "reason": "ScaleBridge.lean § VI — NO-GO gauge for ValBridge/ValuationStructure (failure-condition backfill)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f46047d4-5d0e-498a-9ffc-46415ae1792f",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_inf_iff_finite",
+            "short": "gc_inf_iff_finite"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gc_inf_iff_finite",
+            "short": "gc_inf_iff_finite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -698809,6 +700659,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "fb93b686-3813-4210-bdad-6a32607653a7",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_distrib",
+            "short": "cl_distrib"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cl_distrib",
+            "short": "cl_distrib",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "fb9a26b7-6f47-4f01-9deb-42b768c5fcf5",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -701320,6 +703207,43 @@
             ]
           },
           "reason": "Dial § XIV (Tim 2026-11-28): zooming out on the 2-adic tower ZMod (2^(n+1)) -> ZMod (2^n) is a coarse-graining observer; lumping, reversibility and the arrow erased only at the last zoom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fe72d7f8-e37f-4da7-9897-ed31e4fc3d3a",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_gc_sup_iff",
+            "short": "m3_gc_sup_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_gc_sup_iff",
+            "short": "m3_gc_sup_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
           "verify": {
             "axioms": null,
             "sorry_free": null

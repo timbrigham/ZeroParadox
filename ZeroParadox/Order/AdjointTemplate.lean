@@ -372,6 +372,188 @@ theorem round_gc :
 example : (round (0 : ℝ) : ℝ) = 0 ∧ ((⌈(0 : ℝ)⌉ : ℝ) - 1 / 2) ≠ 0 := by
   norm_num
 
+/-! ### § VI. The lower adjoint of a join map `· ⊔ a`: distributivity, and the fork
+A lower adjoint `l` of `· ⊔ a` sends `y` to the least `x` with `y ≤ x ⊔ a`, the least element of the
+candidate set `{x | y ≤ x ⊔ a}`. -/
+
+/-- `Statement:` on any lattice, if `· ⊔ a` has a lower adjoint then `a` distributes over binary meets,
+`(x ⊓ y) ⊔ a = (x ⊔ a) ⊓ (y ⊔ a)` (Mathlib `GaloisConnection.u_inf`). -/
+theorem sup_distrib_of_gc {α : Type*} [Lattice α] {a : α} {l : α → α}
+    (gc : GaloisConnection l (· ⊔ a)) (x y : α) : (x ⊓ y) ⊔ a = (x ⊔ a) ⊓ (y ⊔ a) :=
+  gc.u_inf
+
+/-- `Statement:` on any lattice, with no finiteness hypothesis, if every join map `· ⊔ a` has a lower
+adjoint then the lattice is distributive, in the form of the `le_sup_inf` field of `DistribLattice`. -/
+theorem distrib_of_forall_gc_sup {α : Type*} [Lattice α]
+    (h : ∀ a : α, ∃ l : α → α, GaloisConnection l (· ⊔ a)) :
+    ∀ x y z : α, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z := by
+  intro x y z
+  obtain ⟨l, gc⟩ := h x
+  have := sup_distrib_of_gc gc y z
+  calc (x ⊔ y) ⊓ (x ⊔ z) = (y ⊔ x) ⊓ (z ⊔ x) := by rw [sup_comm x y, sup_comm x z]
+    _ = y ⊓ z ⊔ x := this.symm
+    _ ≤ x ⊔ y ⊓ z := (sup_comm _ _).le
+
+/-- `Statement:` on a finite bounded lattice, `· ⊔ a` has a lower adjoint iff `a` distributes over
+binary meets; both directions. The adjoint built is `y ↦` the meet of `{x | y ≤ x ⊔ a}`. -/
+theorem gc_sup_iff_finite {α : Type*} [Lattice α] [BoundedOrder α] [Finite α] (a : α) :
+    (∃ l : α → α, GaloisConnection l (· ⊔ a)) ↔ ∀ x y : α, (x ⊓ y) ⊔ a = (x ⊔ a) ⊓ (y ⊔ a) := by
+  classical
+  have := Fintype.ofFinite α
+  constructor
+  · rintro ⟨l, gc⟩ x y; exact sup_distrib_of_gc gc x y
+  · intro h
+    have key : ∀ s : Finset α, s.inf id ⊔ a = s.inf (· ⊔ a) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty => simp
+      | insert b s hb ih => rw [Finset.inf_insert, Finset.inf_insert, ← ih]; exact h b _
+    refine ⟨fun y => (Finset.univ.filter (fun x => y ≤ x ⊔ a)).inf id, fun y x => ⟨?_, ?_⟩⟩
+    · intro hle
+      have hy : y ≤ (Finset.univ.filter (fun x => y ≤ x ⊔ a)).inf id ⊔ a := by
+        rw [key]; exact Finset.le_inf fun b hb => (Finset.mem_filter.1 hb).2
+      exact hy.trans (sup_le_sup_right hle a)
+    · intro hy
+      exact Finset.inf_le (f := id) (Finset.mem_filter.2 ⟨Finset.mem_univ _, hy⟩)
+
+/-- `Statement:` on a finite bounded lattice, every join map `· ⊔ a` has a lower adjoint iff the
+lattice is distributive; both directions. -/
+theorem forall_gc_sup_iff_distrib_finite {α : Type*} [Lattice α] [BoundedOrder α] [Finite α] :
+    (∀ a : α, ∃ l : α → α, GaloisConnection l (· ⊔ a)) ↔
+      ∀ x y z : α, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z := by
+  refine ⟨distrib_of_forall_gc_sup, fun hd a => (gc_sup_iff_finite a).2 fun x y => ?_⟩
+  refine le_antisymm (le_inf (sup_le_sup_right inf_le_left a) (sup_le_sup_right inf_le_right a)) ?_
+  calc (x ⊔ a) ⊓ (y ⊔ a) = (a ⊔ x) ⊓ (a ⊔ y) := by rw [sup_comm x a, sup_comm y a]
+    _ ≤ a ⊔ x ⊓ y := hd a x y
+    _ = x ⊓ y ⊔ a := sup_comm _ _
+
+/-- `Statement:` on a lattice with no infinite strictly descending chain (`WellFoundedLT`), `· ⊔ a`
+has a lower adjoint iff for every `y` the candidate set `{x | y ≤ x ⊔ a}` has exactly one minimal
+element; both directions. -/
+theorem gc_sup_iff_unique_minimal {α : Type*} [Lattice α] [WellFoundedLT α] (a : α) :
+    (∃ l : α → α, GaloisConnection l (· ⊔ a)) ↔
+      ∀ y : α, ∃! m, Minimal (fun x => y ≤ x ⊔ a) m := by
+  constructor
+  · rintro ⟨l, gc⟩ y
+    refine ⟨l y, ⟨gc.le_u_l y, fun c hc _ => (gc y c).2 hc⟩, fun m hm => ?_⟩
+    exact le_antisymm (hm.2 (gc.le_u_l y) ((gc y m).2 hm.1)) ((gc y m).2 hm.1)
+  · intro h
+    choose l hl huniq using h
+    refine ⟨l, fun y x => ⟨fun hle => (hl y).1.trans (sup_le_sup_right hle a), fun hx => ?_⟩⟩
+    obtain ⟨b, hbx, hb⟩ := exists_minimal_le_of_wellFoundedLT (fun x => y ≤ x ⊔ a) x hx
+    rw [← huniq y b hb]; exact hbx
+
+/-- `Statement:` on a `WellFoundedLT` lattice the candidate set `{x | y ≤ x ⊔ a}` has a minimal
+element, so where `gc_sup_iff_unique_minimal` fails some candidate set has two distinct minimal
+elements. -/
+theorem exists_minimal_candidate {α : Type*} [Lattice α] [WellFoundedLT α] (a y : α) :
+    ∃ m, Minimal (fun x => y ≤ x ⊔ a) m :=
+  exists_minimal_of_wellFoundedLT _ ⟨y, le_sup_left⟩
+
+/-- `Statement:` the order dual: on a finite bounded lattice, `· ⊓ a` has an upper adjoint iff `a`
+distributes over binary joins, `(x ⊔ y) ⊓ a = (x ⊓ a) ⊔ (y ⊓ a)`; both directions. -/
+theorem gc_inf_iff_finite {α : Type*} [Lattice α] [BoundedOrder α] [Finite α] (a : α) :
+    (∃ u : α → α, GaloisConnection (· ⊓ a) u) ↔ ∀ x y : α, (x ⊔ y) ⊓ a = (x ⊓ a) ⊔ (y ⊓ a) := by
+  classical
+  have := Fintype.ofFinite α
+  constructor
+  · rintro ⟨u, gc⟩ x y; exact gc.l_sup
+  · intro h
+    have key : ∀ s : Finset α, s.sup id ⊓ a = s.sup (· ⊓ a) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty => simp
+      | insert b s hb ih => rw [Finset.sup_insert, Finset.sup_insert, ← ih]; exact h b _
+    refine ⟨fun y => (Finset.univ.filter (fun x => x ⊓ a ≤ y)).sup id, fun x y => ⟨?_, ?_⟩⟩
+    · intro hx
+      exact Finset.le_sup (f := id) (Finset.mem_filter.2 ⟨Finset.mem_univ _, hx⟩)
+    · intro hle
+      have hy : (Finset.univ.filter (fun x => x ⊓ a ≤ y)).sup id ⊓ a ≤ y := by
+        rw [key]; exact Finset.sup_le fun b hb => (Finset.mem_filter.1 hb).2
+      exact (inf_le_inf_right a hle).trans hy
+
+-- Statement: Mathlib, on a co-Heyting algebra `· \ a` is the lower adjoint of `a ⊔ ·` (`gc_sdiff_sup`).
+example {α : Type*} [GeneralizedCoheytingAlgebra α] (a : α) : GaloisConnection (· \ a) (a ⊔ ·) :=
+  gc_sdiff_sup
+
+-- Statement: Mathlib, on a Heyting algebra `a ⇨ ·` is the upper adjoint of `a ⊓ ·` (`gc_inf_himp`).
+example {α : Type*} [GeneralizedHeytingAlgebra α] (a : α) : GaloisConnection (a ⊓ ·) (a ⇨ ·) :=
+  gc_inf_himp
+
+/-- `Statement:` `WithBot (Finset ℕ)ᵒᵈ`: finite sets of `ℕ` ordered by reverse inclusion, with a new
+least element below. -/
+abbrev CL := WithBot (Finset ℕ)ᵒᵈ
+
+-- Statement: `CL` is a distributive lattice, by Mathlib instances.
+example : DistribLattice CL := inferInstance
+
+/-- `Statement:` `CL` is distributive. -/
+theorem cl_distrib : ∀ x y z : CL, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z :=
+  fun _ _ _ => le_sup_inf
+
+/-- `Statement:` in `CL`, the join of `↑(toDual s)` and `↑(toDual t)` is `↑(toDual (s ∩ t))`. -/
+lemma cl_coe_sup (s t : Finset ℕ) :
+    ((OrderDual.toDual s : (Finset ℕ)ᵒᵈ) : CL) ⊔ ((OrderDual.toDual t : (Finset ℕ)ᵒᵈ) : CL) =
+      ((OrderDual.toDual (s ∩ t) : (Finset ℕ)ᵒᵈ) : CL) := by
+  rw [← WithBot.coe_sup]; rfl
+
+/-- `Statement:` in `CL`, `↑(toDual s) ≤ ↑(toDual t)` iff `t ⊆ s`. -/
+lemma cl_coe_le (s t : Finset ℕ) :
+    ((OrderDual.toDual s : (Finset ℕ)ᵒᵈ) : CL) ≤ ((OrderDual.toDual t : (Finset ℕ)ᵒᵈ) : CL) ↔
+      t ⊆ s := by
+  rw [WithBot.coe_le_coe, OrderDual.toDual_le_toDual]
+
+/-- `Statement:` CONTROL for the backward direction of `gc_sup_iff_finite` and
+`forall_gc_sup_iff_distrib_finite`, kills `Fintype`: `CL` is distributive (`cl_distrib`), and at
+`a := ↑(toDual {0})` the map `· ⊔ a` has no lower adjoint. First unjustified step without finiteness:
+taking the meet of the candidate set. -/
+theorem cl_join_no_lower_adjoint :
+    ¬ ∃ l : CL → CL,
+      GaloisConnection l (· ⊔ ((OrderDual.toDual ({0} : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL)) := by
+  rintro ⟨l, gc⟩
+  have hy := gc.le_u_l ((OrderDual.toDual (∅ : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL)
+  by_cases hb : l ((OrderDual.toDual (∅ : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL) = ⊥
+  · rw [hb, bot_sup_eq, cl_coe_le] at hy
+    exact absurd (hy (Finset.mem_singleton_self 0)) (Finset.notMem_empty 0)
+  obtain ⟨d, hly⟩ := WithBot.ne_bot_iff_exists.1 hb
+  obtain ⟨s, hs⟩ : ∃ s : Finset ℕ, OrderDual.toDual s = d := ⟨OrderDual.ofDual d, rfl⟩
+  subst hs
+  rw [← hly, cl_coe_sup, cl_coe_le] at hy
+  have h0 : (0 : ℕ) ∉ s := fun h => by
+    have : (0 : ℕ) ∈ s ∩ {0} := Finset.mem_inter.2 ⟨h, Finset.mem_singleton_self 0⟩
+    exact absurd (hy this) (Finset.notMem_empty 0)
+  have hm0 : s.sup id + 1 ≠ 0 := Nat.succ_ne_zero _
+  have hcand : ((OrderDual.toDual (∅ : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL) ≤
+      ((OrderDual.toDual (insert (s.sup id + 1) s) : (Finset ℕ)ᵒᵈ) : CL) ⊔
+      ((OrderDual.toDual ({0} : Finset ℕ) : (Finset ℕ)ᵒᵈ) : CL) := by
+    rw [cl_coe_sup, cl_coe_le]
+    intro x hx
+    rcases Finset.mem_inter.1 hx with ⟨hx1, hx2⟩
+    rw [Finset.mem_singleton] at hx2; subst hx2
+    rcases Finset.mem_insert.1 hx1 with h | h
+    · exact absurd h.symm hm0
+    · exact absurd h h0
+  have hle := (gc _ _).2 hcand
+  rw [← hly, cl_coe_le] at hle
+  have hms := hle (Finset.mem_insert_self (s.sup id + 1) s)
+  have : s.sup id + 1 ≤ s.sup id := Finset.le_sup (f := id) hms
+  omega
+
+/-- `Statement:` CONTROL for the backward direction of `gc_sup_iff_unique_minimal`, kills
+`WellFoundedLT`: for `y := ↑(toDual ∅)`, ⊤ of `CL`, each candidate `↑(toDual s)` with `0 ∉ s` has a
+strictly smaller candidate, so the candidate set has no minimal element. -/
+theorem cl_no_minimal_candidate :
+    ∀ s : Finset ℕ, (0 : ℕ) ∉ s →
+      ∃ t : Finset ℕ, (0 : ℕ) ∉ t ∧
+        ((OrderDual.toDual t : (Finset ℕ)ᵒᵈ) : CL) < ((OrderDual.toDual s : (Finset ℕ)ᵒᵈ) : CL) := by
+  intro s h0
+  refine ⟨insert (s.sup id + 1) s, ?_, ?_⟩
+  · rw [Finset.mem_insert]; push Not; exact ⟨by omega, h0⟩
+  · rw [lt_iff_le_not_ge, cl_coe_le, cl_coe_le]
+    refine ⟨Finset.subset_insert _ _, fun h => ?_⟩
+    have := Finset.le_sup (f := id) (h (Finset.mem_insert_self _ s))
+    simp only [id] at this; omega
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -394,4 +576,17 @@ open ZeroParadox
 #print axioms jumpNN_mono
 #print axioms jumpNN_cofinal
 #print axioms jumpNN_no_lower_adjoint
+#print axioms sup_distrib_of_gc
+#print axioms distrib_of_forall_gc_sup
+#print axioms gc_sup_iff_finite
+#print axioms forall_gc_sup_iff_distrib_finite
+#print axioms gc_sup_iff_unique_minimal
+#print axioms exists_minimal_candidate
+#print axioms gc_inf_iff_finite
+#print axioms CL
+#print axioms cl_distrib
+#print axioms cl_coe_sup
+#print axioms cl_coe_le
+#print axioms cl_join_no_lower_adjoint
+#print axioms cl_no_minimal_candidate
 end PurityCheck

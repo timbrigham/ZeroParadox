@@ -54,6 +54,21 @@ section SnapCannotBeIndex
 #check @ZeroParadox.sup_lower_gc_linear               -- Statement: on a linear order with a least element, `y ↦ if y ≤ a then ⊥ else y` is the lower adjoint of the join map `· ⊔ a` (`ZeroParadox/Order/Snap.lean`)
 #check @ZeroParadox.machinePhase_snap_adjoints        -- Statement: on `MachinePhase`, the constant map to `c₀` is the lower adjoint of `x ↦ join x c₁`, and no `g` has `le (join x c₁) y ↔ le x (g y)`
 #check @ZeroParadox.m3_join_no_lower_adjoint          -- Statement: CONTROL, on the `ZPSemilattice` `DiamondM3` no `l` has `le (l y) x ↔ le y (join x a1)`
+#check @ZeroParadox.gc_sup_iff_finite                 -- Statement: on a finite bounded lattice, `· ⊔ a` has a lower adjoint iff `(x ⊓ y) ⊔ a = (x ⊔ a) ⊓ (y ⊔ a)` for all `x y`; both directions (`ZeroParadox/Order/AdjointTemplate.lean` § VI)
+#check @ZeroParadox.forall_gc_sup_iff_distrib_finite  -- Statement: on a finite bounded lattice, every `· ⊔ a` has a lower adjoint iff the lattice is distributive; both directions
+#check @ZeroParadox.distrib_of_forall_gc_sup          -- Statement: on any lattice, if every `· ⊔ a` has a lower adjoint then the lattice is distributive; one way, no finiteness hypothesis
+#check @ZeroParadox.gc_sup_iff_unique_minimal         -- Statement: on a `WellFoundedLT` lattice, `· ⊔ a` has a lower adjoint iff for every `y` the set `{x | y ≤ x ⊔ a}` has exactly one minimal element; both directions
+#check @ZeroParadox.cl_join_no_lower_adjoint          -- Statement: CONTROL, on the infinite distributive lattice `CL` the map `· ⊔ ↑(toDual {0})` has no lower adjoint
+#check @ZeroParadox.m3_gc_sup_iff                     -- Statement: on `DiamondM3` (textbook name M3), `· ⊔ a` has a lower adjoint iff `a` is ⊥ or ⊤ of `DiamondM3` (`ZeroParadox/Order/Snap.lean`)
+#check @ZeroParadox.m3_fork_shape                     -- Statement: on `DiamondM3` at `a = a1`, for `y` in `{a2, a3, ⊤}` the minimal `x` with `y ≤ x ⊔ a1` are exactly `a2` and `a3`; for `y` in `{⊥, a1}` the only one is ⊥ of `DiamondM3`
+#check @ZeroParadox.n5_gc_sup_iff                     -- Statement: on `PentagonN5` (textbook name N5), `· ⊔ a` has a lower adjoint iff `a ≠ p`
+#check @ZeroParadox.n5_zp_join_no_lower_adjoint       -- Statement: CONTROL, on the `ZPSemilattice` `PentagonN5` no `l` has `le (l y) x ↔ le y (join x p)`
+#check @ZeroParadox.n5_fork_shape                     -- Statement: on `PentagonN5` at `a = p`, the minimal `x` with `q ≤ x ⊔ p` are exactly `q` and `r`; for every `y ≠ q` any two minimal `x` with `y ≤ x ⊔ p` are equal
+#check @ZeroParadox.m3_gc_inf_iff                     -- Statement: on `DiamondM3`, `· ⊓ a` has an upper adjoint iff `a` is ⊥ or ⊤ of `DiamondM3`
+#check @ZeroParadox.n5_gc_inf_iff                     -- Statement: on `PentagonN5`, `· ⊓ a` has an upper adjoint iff `a ≠ q`
+#check @ZeroParadox.m3_no_least_above_bot             -- Statement: in `DiamondM3` no point is least among the points strictly above ⊥ of `DiamondM3`; the minimal ones are `a1`, `a2`, `a3` (`m3_minimal_above_bot_iff`, `ZeroParadox/Order/Snap.lean`)
+#check @ZeroParadox.m3_route_least                    -- Statement: for an atom `a` of `DiamondM3`, `a` is the least point of `{⊥, a, ⊤}` strictly above ⊥ of `DiamondM3`
+#check @ZeroParadox.twoBitLineIso                      -- Statement: an order isomorphism from `DiamondM3` onto the lattice of subspaces of `ZMod 2 × ZMod 2`
 #check @ZeroParadox.dp2_execution_distinguishability  -- Statement: `preInstantiation` and `postInstantiation` share the output value and differ in machine state. Reading: the post-snap null and the pre-snap null are distinct instances in `TrackedOutput`; in the ℤ₂ chart the arc reapproaches the SAME 0 (`snap_arc_z2_loop`, § IV)
 #check @ZeroParadox.da1_minimal_path                  -- Statement: the two configurations are DISTINCT while sharing an output value, with states `c₀` before and `c₁` after. It does NOT carry that the step is taken, and irrecoverability is not in it — see the fence in its home docstring
 
