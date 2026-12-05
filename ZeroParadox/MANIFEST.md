@@ -226,7 +226,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/Ordinal/Kruskal.lean` - Kruskal's Tree Theorem (labeled) — finite rose trees are well-quasi-ordered
   - ride-along docs: `ZeroParadox/Ordinal/Kruskal.md` - Where the choice comes from, and which half of the axiom-free proof transfers
 - `ZeroParadox/Ordinal/NaturalOpsPow.lean` - Natural sum on powers of ω — the deferred CNF characterization (ported)
-- `ZeroParadox/Ordinal/NormalBand.lean` - The band theorem for any normal function, the base-indexed band, and where the Veblen ladder stops
+- `ZeroParadox/Ordinal/NormalBand.lean` - The band theorem for any normal function, the base-indexed band, and where the Veblen ladder's closure from below stops
   - ride-along docs: `ZeroParadox/Ordinal/NormalBand.md` - The band theorem for any normal function, and two readings of "a complete set of operators"
 - `ZeroParadox/Ordinal/OrdinalChoiceEssential.lean` - Comparability of well-orders is a constructive taboo
   - ride-along docs: `ZeroParadox/Ordinal/OrdinalChoiceEssential.md` - Comparability of well-orders is a constructive taboo: result, prior art and fences

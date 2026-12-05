@@ -5499,10 +5499,10 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.doubling_counter_two_ne_zero_not_isUnit -- Statement: one way: a counter on a nontrivial commutative ring forces `2 ≠ 0` and 2 not a unit; the converse fails at `ZMod 4` and `ℤ × ℚ`
 #check @ZeroParadox.q2_not_leavesByRun_zero    -- Statement: LIMIT — 0 of `ℚ_[2]` never leaves under doubling; `machine_leavesByRun` leaves `c₀`, ⊥ of `MachinePhase`
 
-/-! ### § XL. Operators on `Ordinal`: normal functions, their derivatives, and where the Veblen ladder stops -/
+/-! ### § XL. Operators on `Ordinal`: normal functions, their derivatives, and where the Veblen ladder's closure from below stops -/
 -- Reading: CARRIER — one carrier, `Ordinal`; UP for a normal map `f` is `nfp f`, its landings the values of
 -- `deriv f`; each result beside its control in `ZeroParadox/Ordinal/NormalBand.lean`. "Complete" has two
--- readings there, closure and generation, and the second fails at both stops below.
+-- readings there, closure and generation, and the second fails at ω for finitely many derivative steps, and at Γ₀ for closure from below.
 #check @ZeroParadox.nfp_eq_deriv_add_one_of_band -- Statement: for normal `f`, `deriv f o < a ≤ deriv f (o + 1)` gives `nfp f a = deriv f (o + 1)`; the successor map and a map discontinuous at ω are the controls
 #check @ZeroParadox.exists_unique_nfp_eq_deriv -- Statement: for normal `f`, every seed lands at `deriv f o` for exactly one `o`
 #check @ZeroParadox.nfp_veblen_band            -- Statement: the same band for every level `veblen β`, between consecutive values of `veblen (β + 1)`

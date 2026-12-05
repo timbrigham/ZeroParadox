@@ -1,7 +1,7 @@
 import Mathlib.SetTheory.Ordinal.Veblen
 
 /-!
-# The band theorem for any normal function, the base-indexed band, and where the Veblen ladder stops
+# The band theorem for any normal function, the base-indexed band, and where the Veblen ladder's closure from below stops
 
 ## Engineer's Take
 
@@ -255,7 +255,7 @@ theorem opow_ne_mul (c : Ordinal.{u}) : (fun x : Ordinal.{u} => ω ^ x) ≠ fun 
 example (b : Ordinal.{u}) : nfp (fun x => b + x) 0 = b * ω := nfp_add_zero b
 example {b : Ordinal.{u}} (hb : 0 < b) : nfp (fun x => b * x) 1 = b ^ ω := nfp_mul_one hb
 
-/-! ### § V. Closure is Mathlib's; finite derivative steps stop below level ω, the ladder at Γ₀ -/
+/-! ### § V. Closure is Mathlib's; finite derivative steps stop below level ω, closure from below stops at Γ₀ -/
 
 #check @Ordinal.isNormal_deriv        -- Statement: the derivative of any map is normal
 #check @Order.IsNormal.comp           -- Statement: normal maps compose
