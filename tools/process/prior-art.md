@@ -91,6 +91,7 @@ paragraph and widened past Lean, because that is where the misses below came fro
    | `LeanPool/lean-pool` | Lean | 2-adic digit map is measure-preserving, Haar on ℤ_[2] to the fair-coin product (`Collatz.TwoAdic.bits_measurePreserving`) | 2026-12-01 |
    | `rwst/lean-code` | Lean | Haar on ℤ_[2] to the i.i.d. product on `ℕ → ZMod 2` (`BL/ShiftBernoulli.lean`, private `map_dig`) | 2026-12-01 |
    | `Polarnova/FABL` | Lean | p-biased Fourier analysis of Boolean functions (O'Donnell ch. 8): biased ±1 coordinate products, orthonormal centred coordinates | 2026-12-02 |
+   | `rocq-community/gaia` | Rocq | ordinal arithmetic after Bourbaki, epsilon numbers, fixed points of `a ^ ·` and their enumeration (`theories/ordinals/sset14.v`: `least_critical_pow`, `ord_epsilon_p9`, `ord_epsilon_p13`) | 2026-12-04 |
    | `cslib-community/cslib-frontier` | Lean | Kolmogorov complexity of computable maps, universal machines (`exists_complexity_universal_comp_le`) | 2026-12-01 |
 
    **How the list grows:** every repository a `/prior-art-review` cites that the build-side search
