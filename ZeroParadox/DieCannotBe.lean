@@ -5448,6 +5448,11 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.padic_sqWord_branch_semiconj -- Statement: `x ↦ wordBranch (Motion.sqWord j r a) (tapeIso (padicEndHomeo x))` sends `2 * x` on ℤ_[2] to `sqLayer false` (`Function.Semiconj`)
 #check @ZeroParadox.sqLayer_false_along_iff    -- Statement: under `Motion.sqWord_le_iff`'s hypotheses, `L` runs from depth `n` of the branch of `s` to depth `n + 1` of its `sqLayer false` image iff `s` is `false` below `n`; both directions
 #check @ZeroParadox.swap_not_separates         -- Statement: a predicate on tapes invariant under `s ↦ fun n => !s n` holds at the all-false tape iff at the all-true tape; the swap is an order automorphism of the word tree (`map_not_prefix_automorphism`)
+#check @ZeroParadox.vFlip_prefix_iff           -- Statement: the vertex flip `vFlip p` on `List (Fin 2)` preserves and reflects the prefix order (`ZeroParadox/Order/DieBranches.lean` § VII)
+#check @ZeroParadox.vFlip_adj_iff              -- Statement: `vFlip p` preserves and reflects adjacency in `tree`
+#check @ZeroParadox.prefixAut_bounded_fixes_nil -- Statement: a bijection of the words of length at most `n` preserving and reflecting the prefix order fixes `[]`
+#check @ZeroParadox.prefixMono_fixes_nil       -- Statement: a prefix-monotone self-map of `List (Fin 2)` with `[]` in its range fixes `[]`
+#check @ZeroParadox.cons_zero_moves_nil        -- Statement: CONTROL — prepend-`0` preserves and reflects the prefix order and moves `[]`
 #check @ZeroParadox.no_tree_finite             -- Statement: CONTROL — on a finite carrier no `f : List Bool → α` carries any relation as the prefix order
 
 /-! ### § XXXII. T-H3's four conjuncts, each as a motion on its own carrier -/

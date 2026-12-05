@@ -482638,8 +482638,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6159,
-        "files": 289
+        "declarations": 6193,
+        "files": 290
       },
       "entries": [
         {
@@ -483753,6 +483753,43 @@
             ]
           },
           "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0161a168-8064-4af5-8bc7-e901ee7b3563",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_wordTape_levelFlip",
+            "short": "walsh_wordTape_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_wordTape_levelFlip",
+            "short": "walsh_wordTape_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -494451,6 +494488,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0c74d1db-9d9d-4d61-b039-ebda33106f9c",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixMono_fixes_nil",
+            "short": "prefixMono_fixes_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixMono_fixes_nil",
+            "short": "prefixMono_fixes_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0c77c1e7-9290-45dd-9116-9ff101cf3e0b",
           "new": {
             "file": "ZeroParadox/State/QubitSign.lean",
@@ -501203,6 +501277,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "13d9ac7a-7353-4fac-bd91-30eb2fb6e023",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_insert",
+            "short": "levelFlip_insert"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_insert",
+            "short": "levelFlip_insert",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "13da9110-746a-4ea4-b11c-1ba671bba9d5",
           "new": {
             "file": "ZeroParadox/Ordinal/SnapNucleusConstructive.lean",
@@ -506248,6 +506359,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "19bd3b5c-fe2c-47e6-8003-f788d53a2e91",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_adj_iff",
+            "short": "vFlip_adj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_adj_iff",
+            "short": "vFlip_adj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "19cc458b-33f5-4773-870a-4eb01ff2f357",
           "new": {
             "file": "ZeroParadox/Settheory/Tarski.lean",
@@ -506537,6 +506685,43 @@
             ]
           },
           "reason": "Land DepthIsWait: endVal on End is the first hitting time det of its digit tape, read in ENat (2026-11-10).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1a1375a0-3321-430c-b3b7-e1028540a6e6",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0",
+            "short": "vertexFlipAt0"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0",
+            "short": "vertexFlipAt0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -515553,6 +515738,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "256f3f16-03ec-4901-96ab-8ef31e752f4e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fin2_add_one_add_one",
+            "short": "fin2_add_one_add_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fin2_add_one_add_one",
+            "short": "fin2_add_one_add_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "258050cf-dd93-4986-befd-c3014536c968",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -523894,6 +524116,43 @@
             ]
           },
           "reason": "Dial § XII every-window subsection: n-time reversal under detailed balance for any observer, and coarse_graining_trade.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2ec592cf-fee0-4ec6-b3d4-0844edb06332",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_pullback_eq_map",
+            "short": "levelFlip_pullback_eq_map"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_pullback_eq_map",
+            "short": "levelFlip_pullback_eq_map",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -545090,6 +545349,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "47559715-7f44-4584-85c2-363be45e7cc5",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_mono",
+            "short": "vFlip_mono"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_mono",
+            "short": "vFlip_mono",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4756bf09-db5d-40e1-acb2-8c1eec5bb639",
           "new": {
@@ -547240,6 +547536,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "49cfddd4-8c70-41e0-bd2a-7ca8822844fe",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2",
+            "short": "haar2"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2",
+            "short": "haar2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -550392,6 +550725,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4d7cc70f-6858-4066-aa1d-8d6724772fac",
+          "new": {
+            "file": "ZeroParadox/Valuation/PadicTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.treeIso_fixes_root",
+            "short": "treeIso_fixes_root"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PadicTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.treeIso_fixes_root",
+            "short": "treeIso_fixes_root",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553623,6 +553993,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5109f557-2660-4440-99bc-53438a1b4386",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_ne_levelFlip",
+            "short": "vertexFlipAt0_ne_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_ne_levelFlip",
+            "short": "vertexFlipAt0_ne_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -559352,6 +559759,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "578869d2-35ff-4222-85b8-c6ebfdd5daf1",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_pullback_bell",
+            "short": "vertexFlipAt0_pullback_bell"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_pullback_bell",
+            "short": "vertexFlipAt0_pullback_bell",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5788fba5-5b41-4ec5-b9bf-0b4ea0c04843",
           "new": {
             "file": "ZeroParadox/Order/DieBranches.lean",
@@ -565041,6 +565485,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "5d5d9f1f-ddf2-42d8-a3e2-84b7ec4e44ff",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordTape_levelFlip",
+            "short": "wordTape_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordTape_levelFlip",
+            "short": "wordTape_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5d76cff6-e38f-488d-9727-f687d80c7849",
           "new": {
@@ -566594,6 +567075,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5f24db93-25ad-459e-8028-f85abfa77131",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_apply",
+            "short": "vertexFlipAt0_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_apply",
+            "short": "vertexFlipAt0_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5f25dc38-5449-4f7b-9323-cb9d45b0c6dd",
           "new": {
             "file": "ZeroParadox/Order/UpAndOver.lean",
@@ -567537,6 +568055,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "60171bf6-cf8f-489d-b3c2-7fd8029b237f",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip",
+            "short": "levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip",
+            "short": "levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -579625,6 +580180,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6e2b2216-d535-4f12-8368-9bcdc7f9bb7d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_comm",
+            "short": "levelFlip_comm"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_comm",
+            "short": "levelFlip_comm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6e3696a3-6e7a-4522-8a9d-a042123cd654",
           "new": {
             "file": "ZeroParadox/Ordinal/NormalBand.lean",
@@ -581366,6 +581958,43 @@
             ]
           },
           "reason": "Typicality bridge (2026-11-01): CrossingTrials § IV-VII — almost surely gives some run; zero-block tests; typicality as an explicit hypothesis; the slot machine as a die motion.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7062e244-2bce-4696-a337-d9c478b5e3fa",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.swapLin",
+            "short": "swapLin"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.swapLin",
+            "short": "swapLin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -586378,6 +587007,43 @@
             ]
           },
           "reason": "Die extension: OVER selection (data/total), OVER trichotomy at a point, fan-in and reversal (Die.lean § VIII-X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "766aaaed-8a9f-4821-ba33-9bcd788d9766",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sum_two_pow_add_one",
+            "short": "sum_two_pow_add_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sum_two_pow_add_one",
+            "short": "sum_two_pow_add_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -594543,6 +595209,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "7f81d987-494c-4aca-bdad-4e452a6430c4",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_smul_walsh_of_levelFlip_eigen",
+            "short": "eq_smul_walsh_of_levelFlip_eigen"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_smul_walsh_of_levelFlip_eigen",
+            "short": "eq_smul_walsh_of_levelFlip_eigen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "7f83f785-6e1f-4c4d-b52b-eea46eab1fa1",
           "new": {
@@ -599601,6 +600304,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "852e69a0-b3d2-43c2-ae3b-61d4351d7541",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_not_map",
+            "short": "vertexFlipAt0_not_map"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_not_map",
+            "short": "vertexFlipAt0_not_map",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -607980,6 +608720,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "900fbc83-10a3-4d32-8c07-b256be1b8c23",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordResidue_flipAll",
+            "short": "wordResidue_flipAll"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordResidue_flipAll",
+            "short": "wordResidue_flipAll",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -623409,6 +624186,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a05613c1-b3f9-41d6-8ddf-3cd52f0b4631",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixAut_bounded_fixes_nil",
+            "short": "prefixAut_bounded_fixes_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixAut_bounded_fixes_nil",
+            "short": "prefixAut_bounded_fixes_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a06d7035-34d8-42db-9a6c-b0b9da7df1c1",
           "new": {
             "file": "ZeroParadox/DieSameness.lean",
@@ -632248,6 +633062,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ab29b80e-21e8-4432-9ded-616933501d59",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.root_vertexFlipAt0_not_comm",
+            "short": "root_vertexFlipAt0_not_comm"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.root_vertexFlipAt0_not_comm",
+            "short": "root_vertexFlipAt0_not_comm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ab327711-d4e5-4897-ab02-4f128af3455f",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -637224,6 +638075,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b031e075-14c0-478c-9ac8-6d5b88428a5c",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2_vertexFlipAt0",
+            "short": "haar2_vertexFlipAt0"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2_vertexFlipAt0",
+            "short": "haar2_vertexFlipAt0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b032721e-9326-487a-bf81-a08de4954dd9",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -638260,6 +639148,43 @@
             ]
           },
           "reason": "D-1201-15 (arc g, item g3): ensemble-vs-one-tape landed (EnsembleTape.lean). Full cube of length-n strings within a constant of K(n) both ways; a Martin-Lof random fair tape's prefix map breaks K(n)+c; constant tapes keep it; an InfinitudeFloor N carrying a tape inherits the tape's side (2026-12-01).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b14e73ff-a816-4b11-863e-e497dc5f676d",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip",
+            "short": "vFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip",
+            "short": "vFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -641878,6 +642803,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "b5497056-b7d7-4f3d-8c90-8d57500a0a5e",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_nil",
+            "short": "vFlip_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_nil",
+            "short": "vFlip_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "b54a2f6a-075f-4e8f-973d-9e190d6e0775",
           "new": {
@@ -642606,6 +643568,43 @@
             ]
           },
           "reason": "twin de-scar: <base>_<FileBasename> file-suffix rename",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b5dfb4ba-68ce-4b25-98d3-82cc142ea013",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_length",
+            "short": "vFlip_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_length",
+            "short": "vFlip_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654232,6 +655231,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c34ce60f-0f71-4d62-aa57-6a013942a354",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haar_not_levelFlip0_eigen",
+            "short": "haar_not_levelFlip0_eigen"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haar_not_levelFlip0_eigen",
+            "short": "haar_not_levelFlip0_eigen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c34e3406-3f90-4fe2-86e4-e8e76410f9a6",
           "new": {
             "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
@@ -654970,6 +656006,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c42ef3e3-11cd-4c79-9f6b-eaffcf26424f",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2_vertexFlip_one",
+            "short": "haar2_vertexFlip_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.haar2_vertexFlip_one",
+            "short": "haar2_vertexFlip_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c4305a4d-787a-4f68-a350-7d183027fa09",
           "new": {
             "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
@@ -655186,6 +656259,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c48b47e1-fc93-4e14-b853-0a56bcddda6d",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlip",
+            "short": "vertexFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlip",
+            "short": "vertexFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -655773,6 +656883,43 @@
             ]
           },
           "reason": "AxiomLedger: axiom-profile ledger gate over KleeneChoiceFree (sqrt projections, 14 same-statement bridges, ledger data)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c535e11e-53e2-47c7-ac01-e2d7b619102e",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_involutive",
+            "short": "vFlip_involutive"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_involutive",
+            "short": "vFlip_involutive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -695497,6 +696644,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ee5450cc-854f-4d9f-a578-c144754902b3",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cons_zero_moves_nil",
+            "short": "cons_zero_moves_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cons_zero_moves_nil",
+            "short": "cons_zero_moves_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ee74cedd-b8f2-467d-adc3-5b2f8abecdc2",
           "new": {
             "file": "ZeroParadox/Computability/SelfCopyReference.lean",
@@ -703083,6 +704267,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f73060f3-6baf-4b4c-8493-1c813eb7738c",
+          "new": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_prefix_iff",
+            "short": "vFlip_prefix_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieBranches.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vFlip_prefix_iff",
+            "short": "vFlip_prefix_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -710693,6 +711914,43 @@
             ]
           },
           "reason": "Complexity half of the refuted K-ratio bridge for the scale chain 2^n: conditional complexity given the index bounded, plain complexity unbounded, with a control",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ffa9e6a3-125e-41ee-a066-67b66def82ca",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_involutive",
+            "short": "levelFlip_involutive"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_involutive",
+            "short": "levelFlip_involutive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -826,6 +826,21 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: CONTROL: `bellIndicator`, the indicator of `{00, 11}` at depth `2`, is not `levelEquiv 2`
 -- of any pure tensor (same file).
 #check @ZeroParadox.bellIndicator_not_pure
+-- Statement: `walsh S (wordTape (levelFlip T w)) = (-1) ^ |S ∩ T| * walsh S (wordTape w)` (same file, § E).
+#check @ZeroParadox.walsh_wordTape_levelFlip
+-- Statement: a real function on depth-`n` words that is an eigenvector of every single-level flip is a
+-- scalar multiple of a Walsh product (same file, § E).
+#check @ZeroParadox.eq_smul_walsh_of_levelFlip_eigen
+-- Statement: pulling back along `levelFlip T` is `PiTensorProduct.map` of `swapLin` at the levels in `T`
+-- and the identity elsewhere (same file, § E).
+#check @ZeroParadox.levelFlip_pullback_eq_map
+-- Statement: pulling back along the vertex flip `vertexFlipAt0` is not `PiTensorProduct.map` of any
+-- family of linear maps (same file, § E).
+#check @ZeroParadox.vertexFlipAt0_not_map
+-- Statement: flipping every letter sends `wordResidue n w` to `-1 - wordResidue n w` (same file, § E).
+#check @ZeroParadox.wordResidue_flipAll
+-- Statement: every graph automorphism of `tree` fixes `root` (`ZeroParadox/Valuation/PadicTree.lean`).
+#check @ZeroParadox.treeIso_fixes_root
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles
