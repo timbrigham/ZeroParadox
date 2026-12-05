@@ -247,8 +247,9 @@ closed-set lattice is distributive at every motion (`Motion.closed_inf_sup`, `Ze
 and the Hadamard carries a coordinate line off the distributive sublattice (`hadamard_leaves_coord`).
 Disagreeing: the quarter turn and every permutation are motions that stay Boolean
 (`quarterTurn_stays_coord`, `perm_map_coord`); the failing triple of `subspace_not_distrib` needs no
-motion at all; and the die side is intuitionistic, not Boolean, under a one-way step
-(`Motion.oneWay_not_complemented`). -/
+motion at all; and the die side is Boolean under symmetric moves (`Motion.isCompl_closed`), not
+Boolean under the one-way motion `Motion.oneWay` (`Motion.oneWay_not_complemented`), and Boolean
+under the one-way `3`-cycle example in `ZeroParadox/Die.lean` § XVII-a. -/
 
 end ZeroParadox
 

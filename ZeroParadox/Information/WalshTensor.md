@@ -64,14 +64,15 @@ binary tree and changes nothing elsewhere.
   `ZMod 2`; Mathlib has `IteratedWreathProduct` (`Mathlib/GroupTheory/RegularWreathProduct.lean`), and
   the file checks only its order at depth `2`. No isomorphism between that group and the vertex flips is
   stated here.
-- The root. Automorphism ⇒ fixes the root, in three forms: every graph automorphism of `tree`
-  (`treeIso_fixes_root`, `ZeroParadox/Valuation/PadicTree.lean`), every bijection of the words of length
-  at most `n` preserving and reflecting the prefix order (`prefixAut_bounded_fixes_nil`), and every
-  prefix-monotone map with `[]` in its range (`prefixMono_fixes_nil`). The converse fails: prepend-`0`
-  preserves and reflects the prefix order and moves `[]` (`cons_zero_moves_nil`). Moving
-  the root needs the unrooted `3`-regular Bruhat–Tits tree of `ℚ₂`, acted on by `PGL(2, ℚ₂)`; whether
-  `tree` embeds in a `3`-regular tree is proved: `BallTree.embedsInThreeRegularTree`
-  (`ZeroParadox/Valuation/BallTree.lean`).
+- The root. Automorphism ⇒ fixes the root, in two forms: every graph automorphism of `tree`
+  (`treeIso_fixes_root`, `ZeroParadox/Valuation/PadicTree.lean`), and every bijection of the words of
+  length at most `n` preserving and reflecting the prefix order (`prefixAut_bounded_fixes_nil`). A
+  stronger form needs no bijection: every prefix-monotone map with `[]` in its range fixes `[]`
+  (`prefixMono_fixes_nil`). The range hypothesis cannot be dropped: prepend-`0` preserves and reflects
+  the prefix order, is not onto, and moves `[]` (`cons_zero_moves_nil`). So an automorphism that moves
+  the root acts on a graph other than `tree`. One is built: `tree` embeds in a `3`-regular tree
+  (`BallTree.embedsInThreeRegularTree`, `ZeroParadox/Valuation/BallTree.lean`), on which the graph
+  automorphism `z ↦ 2 z` moves the image of the root (`BallTree.scale_moves_root`).
 - Flipping every letter sends the residue `r` to `-1 - r` in `ZMod (2 ^ n)` (`wordResidue_flipAll`); its
   infinite-depth counterpart on ℤ_[2] is `padicTape_neg_one_sub` (`ZeroParadox/Order/DieBranches.lean`
   § V). The control: the level-`0` flip alone is not `r ↦ -1 - r`.
@@ -87,8 +88,8 @@ A map `σ` of depth-`n` words ACTS FACTORWISE (`ActsFactorwise`) when pulling ba
   (`actsFactorwise_iff_levelFlip_of_bijective`). Its only hypothesis is bijectivity; the tree form,
   for a tree automorphism `IsTreeAut` (`IsTreeAut.actsFactorwise_iff`), is a corollary, and a bijection
   acting factorwise is a tree automorphism (`isTreeAut_of_actsFactorwise_bijective`).
-- Controls. Bijectivity is consumed: the constant map acts factorwise and is no level flip
-  (`const_actsFactorwise_not_levelFlip`). Being a bijection is not enough: exchanging the two letters at
+- Controls. Bijectivity is consumed: at every depth `n > 0` the constant map acts factorwise and is
+  no level flip (`const_actsFactorwise_not_levelFlip`). Being a bijection is not enough: exchanging the two letters at
   depth `2` does not act factorwise (`levelSwap_not_actsFactorwise`). At depth at most `1` every bijection
   is a level flip (`levelFlip_of_bijective_le_one`), so the first tree automorphism that is not one is at
   depth `2`: `vertexFlipAt0` (`vertexFlipAt0_isTreeAut`, and `vertexFlipAt0_not_map`). Counts: `2 ^ n`

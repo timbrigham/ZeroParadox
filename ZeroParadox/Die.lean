@@ -1923,8 +1923,10 @@ def closedSublattice : CompleteSublattice (Set α) :=
 /-! #### § XVII-a. The closed-set lattice: a frame at every motion, Boolean under symmetric moves
 
 `Reading:` standard terms: the closed sets are the open sets of an Alexandrov topology, a frame
-(complete Heyting algebra); Boolean when UP and OVER are symmetric; a one-way step leaves an element
-with no complement (intuitionistic). The motion side: `ZeroParadox/State/QubitLogic.lean`. -/
+(complete Heyting algebra); Boolean when UP and OVER are symmetric (`isCompl_closed`). A one-way step
+does not decide it: `oneWay` has a closed set with no complement (`oneWay_not_complemented`), and the
+`3`-cycle example after `oneWay_closed_iff` has only one-way steps and every closed set complemented.
+The motion side: `ZeroParadox/State/QubitLogic.lean`. -/
 
 variable (M) in
 /-- `Statement:` `a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c)` in `M.closedSublattice`, for every motion `M`. -/
@@ -1986,7 +1988,7 @@ theorem oneWay_closed_true : oneWay.Closed {true} :=
    fun x hx b hb => hb.2⟩
 
 /-- `Statement:` `{true}` has no complement in `oneWay.closedSublattice`.
-    `Reading:` CONTROL for `isCompl_closed`: drop symmetry and complements fail. -/
+    `Reading:` CONTROL for `isCompl_closed`: drop symmetry and complements can fail. -/
 theorem oneWay_not_complemented :
     ¬ ∃ c : oneWay.closedSublattice,
       IsCompl (⟨{true}, oneWay_closed_true⟩ : oneWay.closedSublattice) c := by
@@ -2016,6 +2018,33 @@ theorem oneWay_closed_iff (S : Set Bool) :
     · exact ⟨fun _ h => h.elim, fun _ h => h.elim⟩
     · exact oneWay_closed_true
     · exact ⟨fun _ _ _ _ => trivial, fun _ _ _ _ => trivial⟩
+
+-- Statement: CONTROL: on `Fin 3` with trivial UP and the step `b = a + 1`, no step has a reverse
+-- step, and every element of `closedSublattice` has a complement.
+example :
+    let M : Motion (Fin 3) := ofTotal id (fun _ => rfl) (fun a b => b = a + 1)
+    (∀ a b, M.step a b → ¬ M.step b a) ∧
+      ∀ a : M.closedSublattice, ∃ c : M.closedSublattice, IsCompl a c := by
+  intro M
+  have back : ∀ x : Fin 3, x ≠ x + 1 + 1 := by decide
+  have key : ∀ x : Fin 3, x + 1 + 1 + 1 = x := by decide
+  refine ⟨fun a b hab hba => ?_, fun a => ?_⟩
+  · have h1 : b = a + 1 := hab
+    have h2 : a = b + 1 := hba
+    exact back a (h1 ▸ h2)
+  have hc : M.Closed (a : Set (Fin 3))ᶜ := by
+    refine ⟨fun x hx y hy hyS => hx ?_, fun x hx b hb hbS => hx ?_⟩
+    · have hyx : y = x := Part.mem_some_iff.1 hy
+      exact hyx ▸ hyS
+    · have hb' : b = x + 1 := hb
+      have h1 := a.2.2 b hbS (b + 1) rfl
+      have h2 := a.2.2 (b + 1) h1 (b + 1 + 1) rfl
+      rwa [hb', key] at h2
+  refine ⟨⟨_, hc⟩, ?_, ?_⟩
+  · rw [disjoint_iff]; apply Subtype.ext
+    exact Set.inter_compl_self (a : Set (Fin 3))
+  · rw [codisjoint_iff]; apply Subtype.ext
+    exact Set.union_compl_self (a : Set (Fin 3))
 
 section
 -- [ZP port] Lean 4.35: `subset_rfl`/`Subset.trans` on `Set` now go through
