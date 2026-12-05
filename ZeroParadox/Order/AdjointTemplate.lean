@@ -169,7 +169,8 @@ example {α : Type*} [ConditionallyCompleteLinearOrderBot α] [WellFoundedLT α]
 /-! ### § V. Controls -/
 
 -- Statement: CONTROL for `descent_lands`, kills `WellFoundedLT`: predecessor on `ℤ` is monotone and
--- deflationary, and no iterate is fixed. First unjustified step without it: the well-founded induction.
+-- deflationary (the next `example`), and no iterate is fixed. First unjustified step without it: the
+-- well-founded induction.
 example (a : ℤ) (n : ℕ) :
     (fun x : ℤ => x - 1) ((fun x : ℤ => x - 1)^[n] a) ≠ (fun x : ℤ => x - 1)^[n] a :=
   fun h => by simp at h
@@ -179,13 +180,16 @@ example : Monotone (fun x : ℤ => x - 1) ∧ ∀ x : ℤ, x - 1 ≤ x :=
   ⟨fun _ _ h => by simpa using h, fun _ => by omega⟩
 
 -- Statement: CONTROL for `climb_never_finite`, injectivity is load-bearing, not the carrier: on `ℕ`
--- the non-injective `min (x + 1) 5` moves 0 and reaches the fixed point 5 at step 5. First
--- unjustified step without injectivity: cancelling one `f`.
-example : (fun x : ℕ => min (x + 1) 5)^[5] 0 = 5 ∧ (fun x : ℕ => min (x + 1) 5) 5 = 5 := by
+-- the capped successor `min (x + 1) 5` is not injective (4 and 5 both go to 5), moves 0, and reaches
+-- the fixed point 5 at step 5. First unjustified step without injectivity: cancelling one `f`.
+example : (fun x : ℕ => min (x + 1) 5) 4 = (fun x : ℕ => min (x + 1) 5) 5 ∧ (4 : ℕ) ≠ 5 ∧
+    (fun x : ℕ => min (x + 1) 5) 0 ≠ 0 ∧
+    (fun x : ℕ => min (x + 1) 5)^[5] 0 = 5 ∧ (fun x : ℕ => min (x + 1) 5) 5 = 5 := by
   decide
 
 -- Statement: CONTROL for `climb_lands_of_wfGT`, kills `WellFoundedGT`: successor on `ℕ` is monotone
--- and inflationary, and no iterate from 0 is fixed. First unjustified step: the well-founded induction.
+-- and inflationary (the next `example`), and no iterate from 0 is fixed. First unjustified step: the
+-- well-founded induction.
 example (n : ℕ) :
     (fun x : ℕ => x + 1) ((fun x : ℕ => x + 1)^[n] 0) ≠ (fun x : ℕ => x + 1)^[n] 0 := by
   simp
@@ -193,6 +197,22 @@ example (n : ℕ) :
 -- Statement: the successor control meets the remaining hypotheses: monotone and inflationary.
 example : Monotone (fun x : ℕ => x + 1) ∧ ∀ x : ℕ, x ≤ x + 1 :=
   ⟨fun _ _ h => by simpa using h, fun _ => by omega⟩
+
+-- Statement: `WellFoundedGT` is sufficient for `climb_lands_of_wfGT`'s conclusion, not necessary:
+-- `ℕ` is not `WellFoundedGT`, and `max x 5` is monotone and inflationary on it and, from every seed
+-- `a`, reaches at step 1 the least fixed point at or above `a`, and stays there.
+example (a : ℕ) : ¬ WellFoundedGT ℕ ∧ Monotone (fun x : ℕ => max x 5) ∧ (∀ x : ℕ, x ≤ max x 5) ∧
+    IsLeast {p : ℕ | max p 5 = p ∧ a ≤ p} ((fun x : ℕ => max x 5)^[1] a) ∧
+    ∀ k, (fun x : ℕ => max x 5)^[1 + k] a = (fun x : ℕ => max x 5)^[1] a := by
+  have hfix : max (max a 5) 5 = max a 5 := by omega
+  refine ⟨fun h => ?_, fun _ _ h => max_le_max h le_rfl, fun x => le_max_left x 5,
+    ⟨⟨hfix, le_max_left a 5⟩, fun p ⟨hp, hap⟩ => ?_⟩, fun k => ?_⟩
+  · obtain ⟨m, _, hmin⟩ := h.has_min Set.univ ⟨0, trivial⟩
+    exact hmin (m + 1) trivial (Nat.lt_succ_self m)
+  · show max a 5 ≤ p
+    omega
+  · rw [add_comm, Function.iterate_add_apply]
+    exact Function.iterate_fixed hfix k
 
 /-- `Statement:` the map on `ℝ` that is the identity on `x ≤ 0` and `x + 1` on `x > 0`. -/
 noncomputable def jumpR (x : ℝ) : ℝ := if x ≤ 0 then x else x + 1
@@ -203,9 +223,10 @@ theorem jumpR_mono : Monotone jumpR := by
   unfold jumpR
   split_ifs with h1 h2 h2 <;> linarith
 
-/-- `Statement:` CONTROL for `exists_lower_adjoint_of_wellFoundedLT`, kills `WellFoundedLT`: `jumpR`
-is monotone and cofinal on `ℝ` and has no lower adjoint. First unjustified step without it:
-`csInf_mem`, since `{x | 1/2 ≤ jumpR x}` is `(0, ∞)`, with no least element. -/
+/-- `Statement:` CONTROL for `exists_lower_adjoint_of_wellFoundedLT`: `jumpR` is monotone and cofinal
+on `ℝ` and has no lower adjoint. `ℝ` fails `WellFoundedLT` and also has no least element (both
+`example`s below); `jumpNN` isolates `WellFoundedLT`. First unjustified step: `csInf_mem`, since
+`{x | 1/2 ≤ jumpR x}` is `(0, ∞)`, with no least element. -/
 theorem jumpR_no_lower_adjoint : ¬ ∃ l : ℝ → ℝ, GaloisConnection l jumpR := by
   rintro ⟨l, gc⟩
   have hpos : ∀ x : ℝ, 0 < x → l (1 / 2) ≤ x := fun x hx =>
@@ -222,6 +243,11 @@ example : ∀ y : ℝ, ∃ x, y ≤ jumpR x := by
   refine ⟨|y| + 1, ?_⟩
   unfold jumpR
   split_ifs with h <;> linarith [abs_nonneg y, le_abs_self y]
+
+-- Statement: `ℝ` is not `WellFoundedLT`.
+example : ¬ WellFoundedLT ℝ := fun h => by
+  obtain ⟨m, _, hmin⟩ := h.has_min Set.univ ⟨0, trivial⟩
+  exact hmin (m - 1) trivial (by linarith)
 
 -- Statement: `ℝ` has no least element, so `jumpR` also drops the least element the theorem assumes.
 example : ¬ ∃ b : ℝ, ∀ x, b ≤ x := fun ⟨b, hb⟩ => by linarith [hb (b - 1)]
@@ -264,14 +290,17 @@ theorem jumpNN_no_lower_adjoint : ¬ ∃ l : NNReal → NNReal, GaloisConnection
   have : (2 : NNReal) ≤ 1 := h2.trans h1
   norm_num at this
 
--- Statement: `ℝ≥0` is not `WellFoundedLT`, and that is the only hypothesis missing: given it, the
--- theorem applies to `jumpNN`.
+-- Statement: `ℝ≥0` is not `WellFoundedLT`.
 example : ¬ WellFoundedLT NNReal := by
   intro h
   obtain ⟨m, hm, hmin⟩ := h.has_min {x : NNReal | 0 < x} ⟨1, show (0 : NNReal) < 1 from one_pos⟩
   have hm' : (0 : NNReal) < m := hm
   exact hmin (m / 2) (show (0 : NNReal) < m / 2 from half_pos hm') (half_lt_self hm')
 
+-- Statement: every other hypothesis of `exists_lower_adjoint_of_wellFoundedLT` is discharged for
+-- `jumpNN`: the `ConditionallyCompleteLinearOrderBot ℝ≥0` instance, `jumpNN_mono` and `jumpNN_cofinal`,
+-- so `WellFoundedLT` is the only missing one. The hypothesis is refuted just above, so the conclusion
+-- here is vacuous; what the `example` records is that the application elaborates with nothing else.
 example (_ : WellFoundedLT NNReal) : ∃ l, GaloisConnection l jumpNN :=
   ⟨_, exists_lower_adjoint_of_wellFoundedLT jumpNN_mono jumpNN_cofinal⟩
 
@@ -285,11 +314,23 @@ example : Monotone (fun _ : ℕ => (0 : ℕ)) ∧ ¬ (∀ y : ℕ, ∃ x, y ≤ 
   have := (hl 1 (l 1)).1 le_rfl
   simp at this
 
--- Statement: landing does not imply having an adjoint: the same constant-0 map is monotone and
--- deflationary, so it lands (here at step 1), with no lower adjoint by the control above.
-example (a : ℕ) : (∀ x : ℕ, (fun _ : ℕ => (0 : ℕ)) x ≤ x) ∧ (fun _ : ℕ => (0 : ℕ))^[1] a = 0 ∧
-    (fun _ : ℕ => (0 : ℕ)) 0 = 0 :=
-  ⟨fun _ => Nat.zero_le _, rfl, rfl⟩
+-- Statement: the carrier instances the `ℕ` controls use: `WellFoundedLT ℕ` and
+-- `ConditionallyCompleteLinearOrderBot ℕ`.
+example : WellFoundedLT ℕ ∧ Nonempty (ConditionallyCompleteLinearOrderBot ℕ) :=
+  ⟨inferInstance, ⟨inferInstance⟩⟩
+
+-- Statement: landing does not imply being an upper adjoint: the same constant-0 map is deflationary
+-- and, from every seed `a`, reaches at step 1 the greatest fixed point at or below `a` and stays there
+-- (the conclusion of `descent_lands` at `n = 1`), with no lower adjoint by the control above.
+example (a : ℕ) : (∀ x : ℕ, (fun _ : ℕ => (0 : ℕ)) x ≤ x) ∧
+    IsGreatest {p : ℕ | (fun _ : ℕ => (0 : ℕ)) p = p ∧ p ≤ a} ((fun _ : ℕ => (0 : ℕ))^[1] a) ∧
+    ∀ k, (fun _ : ℕ => (0 : ℕ))^[1 + k] a = (fun _ : ℕ => (0 : ℕ))^[1] a := by
+  refine ⟨fun _ => Nat.zero_le _, ⟨⟨rfl, Nat.zero_le a⟩, fun p ⟨hp, _⟩ => ?_⟩, fun k => ?_⟩
+  · have hp0 : p = 0 := hp.symm
+    subst hp0
+    exact Nat.zero_le _
+  · rw [add_comm, Function.iterate_add_apply]
+    exact Function.iterate_fixed rfl k
 
 -- Statement: CONTROL for `template_descent`, kills `x ≤ f x`: truncated predecessor and successor on
 -- `ℕ` form a Galois connection, the predecessor is not inflationary, and iterating the successor from

@@ -5294,7 +5294,6 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 -- of `true` in `r`, as `Nat.find` is in `firedRun` (`ZeroParadox/Information/CrossingTrials.lean`).
 #check @ZeroParadox.NInf.detHom                -- Statement: `det` as a `BoundedOrderHom` from `ℕ → Bool` into `NInfᵒᵈ`
 #check @ZeroParadox.NInf.no_lower_adjoint      -- Statement: no `g` has `g x ≤ r ↔ det r ≤ x`
-#check @ZeroParadox.template_descent           -- Statement: for an inflationary self-map with an upper adjoint on a `WellFoundedLT` partial order, the adjoint's iterates reach the greatest fixed point of the map below the seed in finitely many steps. Reading: the generic self-map template for the adjoint entries above, `ZeroParadox/Order/AdjointTemplate.lean`; `det` is not a self-map, so it is no instance
 #check @ZeroParadox.NInf.det_not_injective     -- Statement: `det` is not injective
 #check @ZeroParadox.NInf.det_exactS            -- Statement: `exactS` is a second section of `det`; `exactS (ofNat j)` fires exactly at `j`, `exactS infty` never (examples in `ZeroParadox/Die.lean` § XXV)
 #check @ZeroParadox.NInf.exactS_not_mono       -- Statement: and `exactS` is neither antitone nor monotone
@@ -5317,6 +5316,7 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 #check @ZeroParadox.endVal_gi                    -- Statement: `toDual ∘ endVal` is the lower adjoint of a Galois insertion (Mathlib `GaloisInsertion`), transported from `det_gi`
 #check @ZeroParadox.endVal_no_lower_adjoint     -- Statement: no `g : ℕ∞ → End` has `g v ≤ x ↔ endVal x ≤ v`. Reading: a section on one side, no adjoint on the other, as for `det`
 #check @ZeroParadox.endVal_not_injective        -- Statement: `endVal` is not injective. Reading: depth forgets the tape after its first nonzero digit, as halting does (the last CONTROL in `ZeroParadox/Information/TapeHalting.lean`)
+#check @ZeroParadox.template_descent           -- Statement: on a `WellFoundedLT` partial order, if `f` is inflationary with upper adjoint `g`, iterating `g` from a seed reaches, in finitely many steps, the greatest fixed point of `f` at or below the seed, and stays there (`ZeroParadox/Order/AdjointTemplate.lean`). Reading: the self-map case of an adjoint descent; `det` and `endVal` map between two carriers
 
 /-! ### § XXXI. Two copies of a motion: pairing, doubling, and the tree -/
 -- Reading: Tim's rulings (2026-11-11): the doubling premise uses the interleaving pairing; doubling, a

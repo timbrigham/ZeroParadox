@@ -17,8 +17,9 @@ adjoint and `u` the upper adjoint. An engineer's reading: `u` is the best "undo"
   (`no_upper_adjoint_of_moves_bot`). The order dual is `no_lower_adjoint_of_moves_top`, from
   `GaloisConnection.u_top`. The implication runs one way: keeping ⊥ of `α` fixed is necessary for an
   upper adjoint, not sufficient. The `example` on `Bool × Bool` in § V is a monotone map that fixes
-  ⊥ of `Bool × Bool` and still has no upper adjoint. What the theorem rules out is precisely an upper
-  adjoint (the map is not a lower adjoint); it does not say the map cannot be undone. Successor on
+  ⊥ of `Bool × Bool` and still has no upper adjoint. The theorem gives a sufficient condition for the
+  non-existence of an upper adjoint (the map is not a lower adjoint); it does not say the map cannot
+  be undone. Successor on
   `ℕ` moves 0, and its lower adjoint, truncated predecessor, undoes it: `(n + 1) - 1 = n` (the
   `example` after `no_lower_adjoint_of_moves_top`).
 - **Same fixed points** (§ II). If `f` never lowers (`x ≤ f x`) and has an upper adjoint `g`, then `g`
@@ -33,8 +34,9 @@ adjoint and `u` the upper adjoint. An engineer's reading: `u` is the best "undo"
   seed (`template_descent`). The order dual is `climb_lands_of_wfGT`: on a carrier with no infinite
   strictly ascending chain the climb lands instead. So a finite arrival in a direction is guaranteed by
   the carrier being well-founded in that direction, not by climbing versus descending. The condition is
-  sufficient, not necessary: the capped successor `min (x + 1) 5` climbs and lands on `ℕ`, which has
-  infinite ascending chains.
+  sufficient, not necessary: `ℕ` is not well-founded upward, and on it `max x 5` is monotone and
+  inflationary and reaches from every seed, at step 1, the least fixed point at or above the seed, and
+  stays (the `example` after the successor control in § V).
 - **The climb that never lands** (§ III). An injective map that moves the seed never reaches a fixed
   point at a finite step (`climb_never_finite`). Think of it as a loop whose step function is
   one-to-one: it cannot settle, because settling would require two different states to map to the same
@@ -51,8 +53,12 @@ adjoint and `u` the upper adjoint. An engineer's reading: `u` is the best "undo"
 
 Each control fails the conclusion; its comment names the first step of the proof that is not justified
 without the missing hypothesis. Every row except `jumpR` satisfies all the remaining hypotheses, and
-the file proves them (the monotone, deflationary, inflationary and cofinal facts are `example`s beside
-each control).
+the file proves each of them: monotone and deflationary or inflationary by the `example` beside each
+iteration control; non-injectivity and `f a ≠ a` for the capped successor in its own `example`;
+`jumpNN_mono`, `jumpNN_cofinal` and the `ConditionallyCompleteLinearOrderBot ℝ≥0` instance for
+`jumpNN`; monotonicity of constant 0 inside its control; the Galois connections by the
+truncated-predecessor `example` and `round_gc`; and the `ℕ` instances (`WellFoundedLT`,
+`ConditionallyCompleteLinearOrderBot`) by an `example` of their own.
 
 | Theorem | Hypothesis killed | Control |
 | --- | --- | --- |
@@ -66,8 +72,11 @@ each control).
 | `gc_upper_fixed_iff'` | `x ≤ f x` | `round` on `ℝ` (`round_gc`): adjoint fixed points differ |
 
 `ℝ≥0` has a least element and is not `WellFoundedLT`, and an `example` shows the theorem applies to
-`jumpNN` once `WellFoundedLT` is supplied, so that row isolates the well-ordering. `ℝ` has no least
-element, so `jumpR` drops two hypotheses at once.
+`jumpNN` once `WellFoundedLT` is supplied (vacuously, since the hypothesis is refuted, so what it
+shows is that nothing else is missing); that row isolates the well-ordering. `ℝ` fails `WellFoundedLT`
+and also has no least element (an `example` each). The two are not independent there: on a nonempty
+linear order `WellFoundedLT` already gives a least element. So `jumpR` isolates neither, and `jumpNN`
+is the isolating control.
 
 The capped successor shows that in `climb_never_finite` the injectivity hypothesis carries the weight:
 `ℕ` is not well-founded upward, and a non-injective map on it still lands.
@@ -78,8 +87,9 @@ The capped successor shows that in `climb_never_finite` the injectivity hypothes
   which hypothesis; each such reading is a separate theorem in the operator's own file.
 - `template_descent` assumes both the Galois connection and the inflationary hypothesis; the control
   table shows that dropping `x ≤ f x` breaks the conclusion. An operator can land in finitely many
-  steps without being an adjoint, so "lands" does not imply "has an adjoint": the constant-0 map on
-  `ℕ` is monotone and deflationary, lands at step 1, and has no lower adjoint (the `example`s in § V).
+  steps without being an adjoint, so "lands" does not imply "is an upper adjoint" (has a lower
+  adjoint): the constant-0 map on `ℕ` is monotone and deflationary, reaches at step 1 the greatest
+  fixed point at or below every seed and stays there, and has no lower adjoint (the `example`s in § V).
 - Footprints: `descent_lands`, `climb_lands_of_wfGT`, `template_descent` and
   `exists_lower_adjoint_of_wellFoundedLT` carry `Classical.choice`; the § I and § II theorems and
   `climb_never_finite` do not. The named controls (`jumpR`, `jumpNN`, `round_gc` and their lemmas) carry
@@ -152,7 +162,8 @@ The capped successor shows that in `climb_never_finite` the injectivity hypothes
    rather than a landing step.
    Reservoir package index (2,032 packages, loaded 2026-11-22), searched by name and description
    only, no package source read: `galois` 6 hits, all Galois theory or unrelated; `adjoint` 0;
-   `fixpoint` 0; `lattice` 17, none an order-theory fixed-point library except
+   `fixpoint` 0; `fixed point` 0; `fixed-point` 2, harfe/fixed-point-theorems and vltanh/FixedPoint,
+   both topological (Brouwer, Kakutani, Schauder), not order-theoretic; `lattice` 17, none an order-theory fixed-point library except
    pauldavidrowe/orderTheory, a textbook-exercise repository not opened for this file.
    Not located as of 2026-12-05, searched exactly as in this item and no further: a formal statement
    of `descent_lands`, `template_descent` or `exists_lower_adjoint_of_wellFoundedLT`.
@@ -168,7 +179,7 @@ The capped successor shows that in `climb_never_finite` the injectivity hypothes
    `d : T → S` with `[g, d]` Galois and, for every `t`, `d . t is_minimum_of g " (uparrow t)`, the
    preimage under `g` of the upper set of `t`. It is the same statement as the ProofWiki page.
 5. Literature, retrieved: J. Müller, *On the enumeration of Tarski fixed points*, arXiv:2308.07923v2,
-   Lemma 2 (the search lead gave it as Lemma 3; in v2 it is Lemma 2): for a decreasing isotone map on a
+   Lemma 2: for a decreasing isotone map on a
    finite lattice, iterating it `h(L)` times from `x`, where `h(L)` is the lattice height, gives the
    greatest fixed point preceding `x`. That is `descent_lands` on a finite lattice, with an explicit
    step bound; `descent_lands` assumes only `WellFoundedLT` and gives no bound.
