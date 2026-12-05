@@ -222,6 +222,154 @@ theorem halfTurn_entrywise_sq : (quarterTurn * quarterTurn).map (· ^ 2) = 1 := 
   rw [quarterTurn_separates.2.2.2.1]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
+/-! ### § IV. Minus one as a mirror of an order and as a half turn of the plane -/
+
+/-- `Statement:` in a partially ordered additive commutative group `G`, `-b ⋖ -a ↔ a ⋖ b`, by
+    Mathlib's `apply_covBy_apply_iff` at `OrderIso.neg G : G ≃o Gᵒᵈ` and `toDual_covBy_toDual_iff`. -/
+theorem neg_covBy_neg_iff {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
+    {a b : G} : -b ⋖ -a ↔ a ⋖ b := by
+  rw [← toDual_covBy_toDual_iff (a := a), ← apply_covBy_apply_iff (OrderIso.neg G)]
+  simp
+
+/-- `Statement:` in such a `G`, `0 ⋖ b ↔ -b ⋖ 0` for every `b`. -/
+theorem zero_covBy_iff_neg_covBy_zero {G : Type*} [AddCommGroup G] [PartialOrder G]
+    [IsOrderedAddMonoid G] {b : G} : (0 : G) ⋖ b ↔ -b ⋖ 0 := by
+  rw [← neg_covBy_neg_iff, neg_zero]
+
+/-- `Statement:` in such a `G`, `HasFirstStep (0 : G) ↔ ∃ c, c ⋖ 0`.
+    `Reading:` CARRIER: in a group chart a first step above `0` and a last step below `0` come
+    together; with `[Archimedean G]` and a linear order, `cover_at_zero_iff_int`
+    (`ZeroParadox/Valuation/PolePassage.lean` § VI) makes `G` order-isomorphic to `ℤ`. -/
+theorem hasFirstStep_zero_iff_exists_covBy_zero {G : Type*} [AddCommGroup G] [PartialOrder G]
+    [IsOrderedAddMonoid G] : HasFirstStep (0 : G) ↔ ∃ c : G, c ⋖ 0 :=
+  ⟨fun ⟨b, hb⟩ => ⟨-b, zero_covBy_iff_neg_covBy_zero.1 hb⟩,
+    fun ⟨c, hc⟩ => ⟨-c, zero_covBy_iff_neg_covBy_zero.2 (by rwa [neg_neg])⟩⟩
+
+/-- `Statement:` in `ℤ`, `-1 ⋖ 0` and `0 ⋖ 1`, and `OrderIso.neg ℤ` sends `0` to `0` and `1` to
+    `-1`. -/
+theorem int_neg_one_covBy_zero :
+    (-1 : ℤ) ⋖ 0 ∧ (0 : ℤ) ⋖ 1 ∧ OrderDual.ofDual (OrderIso.neg ℤ 0) = 0 ∧
+      OrderDual.ofDual (OrderIso.neg ℤ 1) = -1 :=
+  ⟨⟨by norm_num, fun _ _ _ => by omega⟩, ⟨by norm_num, fun _ _ _ => by omega⟩, by simp, by simp⟩
+
+/-- `Statement:` for a partial order `α` with a least element and an order isomorphism
+    `e : α ≃o αᵒᵈ`, `ofDual (e ⊥)` is a greatest element of `α`. `Reading:` the form of Mathlib's
+    `OrderIso.map_bot` with no `OrderTop α` instance; `isBot_of_isTop_involutive`
+    (`ZeroParadox/Order/WellFoundedObstruct.lean`) is the other direction. -/
+theorem isTop_ofDual_map_bot {α : Type*} [PartialOrder α] [OrderBot α] (e : α ≃o αᵒᵈ) :
+    IsTop (OrderDual.ofDual (e ⊥)) := fun y => by
+  have : e ⊥ ≤ e (e.symm (OrderDual.toDual y)) := e.monotone bot_le
+  simp only [OrderIso.apply_symm_apply] at this
+  exact this
+
+/-- `Statement:` CONTROL: for such `α` and `e`, `ofDual (e ⊥) = ⊥ ↔ Subsingleton α`. -/
+theorem orderIso_dual_fixes_bot_iff {α : Type*} [PartialOrder α] [OrderBot α] (e : α ≃o αᵒᵈ) :
+    OrderDual.ofDual (e ⊥) = ⊥ ↔ Subsingleton α := by
+  constructor
+  · intro h
+    refine ⟨fun x y => ?_⟩
+    have ht := isTop_ofDual_map_bot e
+    rw [h] at ht
+    exact (le_antisymm (ht x) bot_le).trans (le_antisymm (ht y) bot_le).symm
+  · intro _; exact Subsingleton.elim _ _
+
+/-- `Statement:` CONTROL: for a `ZPSemilattice L`, in the order `zpSemilatticeSup L` builds, an order
+    isomorphism `e : L ≃o Lᵒᵈ` has `ofDual (e bot) = bot` iff `Subsingleton L`.
+    `Reading:` CARRIER: on the snap's carrier with two or more points, no order-reversing bijection
+    fixes ⊥ of `L`; `ℤ` has one fixing `0` (`int_neg_one_covBy_zero`) and has no least element. -/
+theorem zp_orderIso_dual_fixes_bot_iff {L : Type*} [ZPSemilattice L] :
+    letI := zpSemilatticeSup L
+    ∀ e : L ≃o Lᵒᵈ, OrderDual.ofDual (e (ZPSemilattice.bot : L)) = ZPSemilattice.bot ↔
+      Subsingleton L := by
+  let _ := zpSemilatticeSup L; let _ := zpOrderBot L
+  intro e
+  exact orderIso_dual_fixes_bot_iff e
+
+/-- `Statement:` CONTROL: there is no order isomorphism `ℕ ≃o ℕᵒᵈ`. -/
+theorem nat_no_orderIso_dual : IsEmpty (ℕ ≃o ℕᵒᵈ) :=
+  ⟨fun e => not_isMax _ (isTop_ofDual_map_bot e).isMax⟩
+
+/-- `Statement:` `rotationMatrix π *ᵥ v = -v` for every `v`. -/
+theorem rotationMatrix_pi_mulVec (v : Fin 2 → ℝ) : rotationMatrix Real.pi *ᵥ v = -v := by
+  rw [rotationMatrix_pi, neg_mulVec, one_mulVec]
+
+/-- `Statement:` the map `ℤ → (Fin 2 → ℝ)` sending `n` to `(n, 0)`. -/
+def axisEmbed (n : ℤ) : Fin 2 → ℝ := ![(n : ℝ), 0]
+
+/-- `Statement:` `axisEmbed (-n) = rotationMatrix π *ᵥ axisEmbed n` for every `n`. -/
+theorem axisEmbed_neg (n : ℤ) : axisEmbed (-n) = rotationMatrix Real.pi *ᵥ axisEmbed n := by
+  rw [rotationMatrix_pi_mulVec]; ext i; fin_cases i <;> simp [axisEmbed]
+
+/-- `Statement:` the reflection `[[-1, 0], [0, 1]]`. -/
+def axisReflection : Matrix (Fin 2) (Fin 2) ℝ := !![-1, 0; 0, 1]
+
+/-- `Statement:` `axisReflection = -pauliZR`. -/
+theorem axisReflection_eq_neg_pauliZR : axisReflection = -pauliZR := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [axisReflection, pauliZR]
+
+/-- `Statement:` `axisEmbed (-n) = axisReflection *ᵥ axisEmbed n` for every `n`. -/
+theorem axisEmbed_neg_reflection (n : ℤ) : axisEmbed (-n) = axisReflection *ᵥ axisEmbed n := by
+  ext i; fin_cases i <;> simp [axisEmbed, axisReflection, mulVec, dotProduct, Fin.sum_univ_two]
+
+/-- `Statement:` CONTROL: the determinant of `axisReflection` is `-1`, and
+    `axisReflection ≠ rotationMatrix θ` for every `θ`. -/
+theorem axisReflection_not_rotation :
+    axisReflection.det = -1 ∧ ∀ θ : ℝ, axisReflection ≠ rotationMatrix θ := by
+  have hd : axisReflection.det = -1 := by simp [axisReflection, det_fin_two]
+  refine ⟨hd, fun θ h => ?_⟩
+  have h1 := det_rotationMatrix θ
+  rw [← h, hd] at h1; norm_num at h1
+
+/-- `Statement:` CONTROL: `rotationMatrix π *ᵥ (0, 1) = (0, -1)` and `axisReflection *ᵥ (0, 1) = (0, 1)`.
+    `Reading:` the half turn and the reflection agree on the first axis (`axisEmbed_neg`,
+    `axisEmbed_neg_reflection`) and differ off it; the axis alone does not tell them apart. -/
+theorem halfTurn_axisReflection_off_axis :
+    rotationMatrix Real.pi *ᵥ ![0, 1] = ![0, -1] ∧ axisReflection *ᵥ ![0, 1] = ![0, 1] := by
+  constructor
+  · rw [rotationMatrix_pi_mulVec]; ext i; fin_cases i <;> simp
+  · ext i; fin_cases i <;> simp [axisReflection, mulVec, dotProduct, Fin.sum_univ_two]
+
+/-- `Statement:` CONTROL: `quarterTurn *ᵥ axisEmbed 1 = (0, 1)`, and `axisEmbed n ≠ quarterTurn *ᵥ
+    axisEmbed 1` for every `n`. -/
+theorem quarterTurn_leaves_axis : quarterTurn *ᵥ axisEmbed 1 = ![0, 1] ∧
+    ∀ n : ℤ, axisEmbed n ≠ quarterTurn *ᵥ axisEmbed 1 := by
+  have h : quarterTurn *ᵥ axisEmbed 1 = ![0, 1] := by
+    ext i; fin_cases i <;> simp [quarterTurn, axisEmbed, mulVec, dotProduct, Fin.sum_univ_two]
+  refine ⟨h, fun n hn => ?_⟩
+  rw [h] at hn
+  have := congrFun hn 1
+  simp [axisEmbed] at this
+
+/-- `Statement:` `(∃ c, rotationMatrix θ *ᵥ (1, 0) = (c, 0)) ↔ rotationMatrix θ = 1 ∨
+    rotationMatrix θ = -1`, for every `θ`. -/
+theorem rotationMatrix_preserves_axis_iff (θ : ℝ) :
+    (∃ c : ℝ, rotationMatrix θ *ᵥ ![1, 0] = ![c, 0]) ↔
+      rotationMatrix θ = 1 ∨ rotationMatrix θ = -1 := by
+  constructor
+  · rintro ⟨c, hc⟩
+    have hs : Real.sin θ = 0 := by
+      have := congrFun hc 1
+      simpa [rotationMatrix, mulVec, dotProduct, Fin.sum_univ_two] using this
+    have hc2 : (Real.cos θ - 1) * (Real.cos θ + 1) = 0 := by
+      nlinarith [Real.cos_sq_add_sin_sq θ]
+    rcases mul_eq_zero.1 hc2 with h | h
+    · left
+      have h' : Real.cos θ = 1 := by linarith
+      ext i j; fin_cases i <;> fin_cases j <;> simp [rotationMatrix, hs, h']
+    · right
+      have h' : Real.cos θ = -1 := by linarith
+      ext i j; fin_cases i <;> fin_cases j <;> simp [rotationMatrix, hs, h']
+  · rintro (h | h)
+    · exact ⟨1, by rw [h, one_mulVec]⟩
+    · exact ⟨-1, by rw [h, neg_mulVec, one_mulVec]; ext i; fin_cases i <;> simp⟩
+
+-- Reading: CARRIER. The snap's carrier, a `ZPSemilattice`, has no subtraction (`t_snap_irreversible`,
+-- `ZeroParadox/Order/Snap.lean`) and no order-reversing bijection fixing its ⊥ once it has two points
+-- (`zp_orderIso_dual_fixes_bot_iff`). Negation appears once a group chart is laid down; there a first
+-- step above `0` comes with its mirror below (`hasFirstStep_zero_iff_exists_covBy_zero`), and on the
+-- first axis of the plane the mirror is the half turn (`axisEmbed_neg`) and also the reflection
+-- `axisReflection` (`axisEmbed_neg_reflection`). In this reading the sign is a datum of the group chart.
+
 end ZeroParadox
 
 section PurityCheck
@@ -259,5 +407,23 @@ open ZeroParadox
 #print axioms boolSwapChart
 #print axioms boolSwapChart_intertwines
 #print axioms halfTurn_entrywise_sq
+#print axioms neg_covBy_neg_iff
+#print axioms zero_covBy_iff_neg_covBy_zero
+#print axioms hasFirstStep_zero_iff_exists_covBy_zero
+#print axioms int_neg_one_covBy_zero
+#print axioms isTop_ofDual_map_bot
+#print axioms orderIso_dual_fixes_bot_iff
+#print axioms zp_orderIso_dual_fixes_bot_iff
+#print axioms nat_no_orderIso_dual
+#print axioms rotationMatrix_pi_mulVec
+#print axioms axisEmbed
+#print axioms axisEmbed_neg
+#print axioms axisReflection
+#print axioms axisReflection_eq_neg_pauliZR
+#print axioms axisEmbed_neg_reflection
+#print axioms axisReflection_not_rotation
+#print axioms halfTurn_axisReflection_off_axis
+#print axioms quarterTurn_leaves_axis
+#print axioms rotationMatrix_preserves_axis_iff
 
 end PurityCheck

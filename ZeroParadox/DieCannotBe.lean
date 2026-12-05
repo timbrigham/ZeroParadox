@@ -3653,6 +3653,13 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.rot4_parityChart             -- Statement: CONTROL: through `rot4ParityChart`, `rot4` is the swap matrix and two steps return the same vector
 #check @ZeroParadox.boolSwap_chart_eq_zero_of_mul_self_eq_neg_one -- Statement: CONTROL: a map intertwining the swap of `Bool` with a matrix squaring to `-1` is `0`
 #check @ZeroParadox.halfTurn_entrywise_sq        -- Statement: CONTROL: the entrywise square of `quarterTurn * quarterTurn` is `1`
+#check @ZeroParadox.rotationMatrix_pi_mulVec     -- Statement: `rotationMatrix π *ᵥ v = -v` for every `v` (`ZeroParadox/State/QubitSign.lean` § IV)
+#check @ZeroParadox.axisEmbed_neg                -- Statement: `axisEmbed (-n) = rotationMatrix π *ᵥ axisEmbed n`, where `axisEmbed n = (n, 0)`
+#check @ZeroParadox.axisEmbed_neg_reflection     -- Statement: `axisEmbed (-n) = axisReflection *ᵥ axisEmbed n`, where `axisReflection = [[-1, 0], [0, 1]] = -pauliZR`
+#check @ZeroParadox.axisReflection_not_rotation  -- Statement: CONTROL: `axisReflection` has determinant `-1` and equals no `rotationMatrix θ`
+#check @ZeroParadox.halfTurn_axisReflection_off_axis -- Statement: CONTROL: on `(0, 1)` the half turn gives `(0, -1)` and `axisReflection` gives `(0, 1)`
+#check @ZeroParadox.quarterTurn_leaves_axis      -- Statement: CONTROL: `quarterTurn *ᵥ axisEmbed 1 = (0, 1)`, which no `axisEmbed n` equals
+#check @ZeroParadox.rotationMatrix_preserves_axis_iff -- Statement: `rotationMatrix θ` sends `(1, 0)` into the first axis iff it is `1` or `-1`; both directions
 #check @ZeroParadox.signDie                     -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
 #check @ZeroParadox.isLanding_signDie_iff        -- Statement: its landings are exactly `-1`, `0`, `1`; both directions
 #check @ZeroParadox.sigmoid_cold_limit_is_sign   -- Statement: `Real.sigmoid (β * x) → (Real.sign x + 1) / 2` as `β → ∞`, at every `x`
