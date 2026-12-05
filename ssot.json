@@ -449758,6 +449758,237 @@
           "signature": "⊥ ≤ w ∧ ((¬∃ k, w k = true) ↔ w = fun _ => false) ∧ waitENat (det ⊥) = ⊤ -- the third conjunct says ⊥ HAS wait ⊤, not that it is the only tape with wait ⊤"
         },
         {
+          "decl": "quarterTurn_separates / header",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4b53ddc1cd8043993dcf7ef718e2dbc3359b9d3ffd9e2658ce1db1a12c1881e3",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "0ee9b04ec22ca8dc37255c74de1249017855b8653dea627f74dd35a0ddddadf0",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, round-2 section).",
+              "utc": "2026-12-05T19:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "acef858223d5f0d713865a46954f8ad67ed37f0c",
+          "id": "rc-5bb8c39c-qubit-2026-12-05#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "quarterTurn_separates fails only at both-positive weights; quarterTurn_detailedBalance_iff holds at pi 1 = -pi 0 (e.g. (1,-1), 0). Both readers; adversary AQ2-1; editorial; copy-editor CE-F1.",
+          "line": 7,
+          "line_sha256": "4b53ddc1cd8043993dcf7ef718e2dbc3359b9d3ffd9e2658ce1db1a12c1881e3",
+          "path": "ZeroParadox/State/QubitMotion.lean",
+          "prose": "a quarter turn is invertible and not detailed-balance reversible",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-5bb8c39c-qubit-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs_r2"
+        },
+        {
+          "decl": "born_at_corner / header",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "7b22357f291969c23f463b59733a42d91d4989c5b0f0ed9ae52e6ff71ea91945",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "81daf7de9c8d1b1b83e253a1c34b0c40ecb63981c756338f686626a59523b9d1",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, round-2 section).",
+              "utc": "2026-12-05T19:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "acef858223d5f0d713865a46954f8ad67ed37f0c",
+          "id": "rc-5bb8c39c-qubit-2026-12-05#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "born_at_corner has no Motion or Corner in its type and holds for every real 2x2 matrix; only corner_proj0HadamardMotion ties a corner to a Born weight. SHADOW; adversary AQ2-2; editorial; CE-F3.",
+          "line": 7,
+          "line_sha256": "7b22357f291969c23f463b59733a42d91d4989c5b0f0ed9ae52e6ff71ea91945",
+          "path": "ZeroParadox/State/QubitMotion.lean",
+          "prose": "the Born weight is read at the corner",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-5bb8c39c-qubit-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs_r2"
+        },
+        {
+          "decl": "corner_proj0HadamardMotion",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "440ad0a020a60f2532d792c2806213b0b4051203c2adb55f5e2ac695f9016023",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "9af47afe8d95deae63629798631b70fe9b836ab77bc2ccf8b5612ec483d06681",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, round-2 section).",
+              "utc": "2026-12-05T19:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "acef858223d5f0d713865a46954f8ad67ed37f0c",
+          "id": "rc-5bb8c39c-qubit-2026-12-05#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "type quantifies the corner existentially; the ket0R witness lives in the proof only. SHADOW.",
+          "line": 200,
+          "line_sha256": "440ad0a020a60f2532d792c2806213b0b4051203c2adb55f5e2ac695f9016023",
+          "path": "ZeroParadox/State/QubitMotion.lean",
+          "prose": "the corner fires from ket0R (DieCannotBe L3640 gloss)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-5bb8c39c-qubit-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs_r2"
+        },
+        {
+          "decl": "hasFirstStep_zero_iff_exists_covBy_zero (Reading)",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "2bcc43eb653cfa2bbfa9aa0115bcbeade444e3cfb8b4f855463b1f8fb50c78ef",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "d277217dd17d56eec2a06edd5c99ed8b91378dbfc1b201d66fad1782abc57f6f",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, round-2 section).",
+              "utc": "2026-12-05T19:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "a9bf3e153734118d4b44fccc846e323d8b832560",
+          "id": "rc-5bb8c39c-qubit-2026-12-05#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "cover_at_zero_iff_int is HasFirstStep 0 <-> Nonempty (G =+o Z); the first-step premise is dropped (control: R). Both readers; adversary AQ2-5.",
+          "line": 240,
+          "line_sha256": "2bcc43eb653cfa2bbfa9aa0115bcbeade444e3cfb8b4f855463b1f8fb50c78ef",
+          "path": "ZeroParadox/State/QubitSign.lean",
+          "prose": "with [Archimedean G] and a linear order, cover_at_zero_iff_int makes G order-isomorphic to Z",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-5bb8c39c-qubit-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs_r2"
+        },
+        {
+          "decl": "zpExample_L560 (comment)",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "37153e839afa12b5be20651bd113899e566fc0f9848a9b8e2bbb3767197c638d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "3c0c068cb4469723f81ec2d53a7ba7b90ef6eadde060a0173654d3771110cc84",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, round-2 section).",
+              "utc": "2026-12-05T19:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "c57d16a77a2ac61f7699bd6fe36c684d689e7182",
+          "id": "rc-5bb8c39c-qubit-2026-12-05#5",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "the example's type is only 'not for every y'; the top-element witness is in the proof, not the statement. Both readers (shadow on the L542 docstring similarly); adversary shadow AQ2-11 on 'vacuously'.",
+          "line": 557,
+          "line_sha256": "37153e839afa12b5be20651bd113899e566fc0f9848a9b8e2bbb3767197c638d",
+          "path": "ZeroParadox/Order/AdjointTemplate.lean",
+          "prose": "at top of CL, y <= x sup toDual {0} has no unique minimal x",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-5bb8c39c-qubit-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs_r2"
+        },
+        {
+          "decl": "boolSwap_chart_eq_zero_of_mul_self_eq_neg_one (gloss)",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e3b05381626db075224a71f1df7215c9e4d97893c7b0062a16b6fa1b4a2ccec5",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "3b7f7c62b944588884255e2672b5067b79a20c944c11018fe78887cc989f551b",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, round-2 section).",
+              "utc": "2026-12-05T19:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "31478657999bd75127781d8f01332cf1f96fb904",
+          "id": "rc-5bb8c39c-qubit-2026-12-05#6",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "the type is real 2x2; at the width stated the claim fails in characteristic 2 (probe over ZMod 2). PRIMARY.",
+          "line": 3655,
+          "line_sha256": "e3b05381626db075224a71f1df7215c9e4d97893c7b0062a16b6fa1b4a2ccec5",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "a matrix squaring to -1",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-5bb8c39c-qubit-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs_r2"
+        },
+        {
+          "decl": "zp_orderIso_dual_fixes_bot_iff (Reading)",
+          "diff_kind": "unbacked",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "901f444c44082a94e07762c2e726d1023ecfb7943f92ec3cfb0acd034e159bca",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "feba97e061d7c233adaeab410d4b45e9d2a410fb49b3ed720ec1389192a71a60",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, round-2 section).",
+              "utc": "2026-12-05T19:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "3c5363404d517115925396ca7cfa32b00ab6625d",
+          "id": "rc-5bb8c39c-qubit-2026-12-05#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "no declaration in the sample backs 'Z has no least element' at this site (true, unmeasured here). SHADOW; adversary AQ2-4 on 'negation' wording at the same line.",
+          "line": 359,
+          "line_sha256": "901f444c44082a94e07762c2e726d1023ecfb7943f92ec3cfb0acd034e159bca",
+          "path": "ZeroParadox/Order/SnapCannotBe.lean",
+          "prose": "Z ... has no least element",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-5bb8c39c-qubit-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs_r2"
+        },
+        {
           "decl": "module header",
           "diff_kind": "other",
           "dispositions": [
@@ -481683,6 +481914,50 @@
           "run_id": "rc-525fabfe-tensor-2026-12-05",
           "skipped": [],
           "started_utc": "2026-12-05T15:58:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "5bb8c39c1777251c925f223f836fceda994f0b35",
+          "diff1_count": 7,
+          "examined": [
+            {
+              "git_blob_id": "31478657999bd75127781d8f01332cf1f96fb904",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "c57d16a77a2ac61f7699bd6fe36c684d689e7182",
+              "path": "ZeroParadox/Order/AdjointTemplate.lean"
+            },
+            {
+              "git_blob_id": "3c5363404d517115925396ca7cfa32b00ab6625d",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            },
+            {
+              "git_blob_id": "65ea9a2a30d05fc7afc57682cedd04d4ba05b40f",
+              "path": "ZeroParadox/State/QubitCHSH.lean"
+            },
+            {
+              "git_blob_id": "acef858223d5f0d713865a46954f8ad67ed37f0c",
+              "path": "ZeroParadox/State/QubitMotion.lean"
+            },
+            {
+              "git_blob_id": "a9bf3e153734118d4b44fccc846e323d8b832560",
+              "path": "ZeroParadox/State/QubitSign.lean"
+            }
+          ],
+          "finished_utc": "2026-12-05T19:13:00+00:00",
+          "line_sha256": "e3800fe2c55f79c2183009cb12a22490464c5bab6b27b1edf8bb5fa327914796",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "616a4f28680c1686b9a0cad4a0c9e071243c0f48",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/616a4f28680c1686b9a0cad4a0c9e071243c0f48.md"
+          },
+          "run_id": "rc-5bb8c39c-qubit-2026-12-05",
+          "skipped": [],
+          "started_utc": "2026-12-05T19:05:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -482363,8 +482638,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6136,
-        "files": 288
+        "declarations": 6159,
+        "files": 289
       },
       "entries": [
         {
@@ -500709,6 +500984,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "13820604-0e90-46e8-8d25-a470ea43ab59",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv_tprod_single",
+            "short": "levelEquiv_tprod_single"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv_tprod_single",
+            "short": "levelEquiv_tprod_single",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "138cc2d3-7d90-4a9a-963f-d0f81d130be0",
           "new": {
             "file": "ZeroParadox/Valuation/PricedPadicInterface.lean",
@@ -512808,6 +513120,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2243dc75-3fb8-435e-9caa-cf0cacdcbc6e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv",
+            "short": "levelEquiv"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv",
+            "short": "levelEquiv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -528993,6 +529342,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "34fa1a0e-31aa-405d-be1f-7498a7e6e9ce",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordResidue",
+            "short": "wordResidue"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordResidue",
+            "short": "wordResidue",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "3516d453-662c-4031-8275-a8ac48e5ece5",
           "new": {
@@ -536044,6 +536430,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3d35facf-df7b-428a-af59-2729ae2e3ed4",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelHadamard_matrix",
+            "short": "levelHadamard_matrix"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelHadamard_matrix",
+            "short": "levelHadamard_matrix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3d57a658-3077-4491-96c7-075f017a2ffa",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -539999,6 +540422,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "425ac434-6868-4caa-b41d-fac4370c68c6",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell_wordResidue",
+            "short": "walshCell_wordResidue"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCell_wordResidue",
+            "short": "walshCell_wordResidue",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -554700,6 +555160,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "52879aa4-66f1-4ae9-933c-e0f1e82643c1",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bellIndicator",
+            "short": "bellIndicator"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bellIndicator",
+            "short": "bellIndicator",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "withdrawn",
           "id": "52887614-7041-401e-8b21-fab5daedd32d",
           "new": {
@@ -560366,6 +560863,43 @@
             ]
           },
           "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "58f59bea-c01d-46f4-a587-39f3c941ea67",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv_tprod",
+            "short": "levelEquiv_tprod"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv_tprod",
+            "short": "levelEquiv_tprod",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -575235,6 +575769,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "69ecc059-3283-4327-82af-cab551c3c659",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordResidue_bijective",
+            "short": "wordResidue_bijective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordResidue_bijective",
+            "short": "wordResidue_bijective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "69f40e7e-480c-498a-8f7c-b75463bdb892",
           "new": {
             "file": "ZeroParadox/Valuation/OneWayFlow.lean",
@@ -586217,6 +586788,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "771a3ff0-75dc-49f4-a2c5-baa9d87fde11",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padicTape_natCast",
+            "short": "padicTape_natCast"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padicTape_natCast",
+            "short": "padicTape_natCast",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -602709,6 +603317,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "89e4d0b7-9b7a-404b-b7dc-ea353d1d6dca",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_mulVec_single",
+            "short": "hadamardPM_mulVec_single"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamardPM_mulVec_single",
+            "short": "hadamardPM_mulVec_single",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "89eced14-c200-486c-afa5-e7e5f0585893",
           "new": {
@@ -609944,6 +610589,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9280cc40-2aad-490e-af44-357867ab1152",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordTape",
+            "short": "wordTape"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordTape",
+            "short": "wordTape",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "928fbdd2-911a-43ec-a5fc-0fa4dad01b1a",
           "new": {
             "file": "ZeroParadox/Information/VoterDial.lean",
@@ -611549,6 +612231,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "946f9620-bc9b-4c89-803c-51c8f83d30b8",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_wordResidue",
+            "short": "walshCellBasis_wordResidue"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshCellBasis_wordResidue",
+            "short": "walshCellBasis_wordResidue",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -613261,6 +613980,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9664939f-6c1d-40c3-8213-e37673f07374",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bellIndicator_not_pure",
+            "short": "bellIndicator_not_pure"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bellIndicator_not_pure",
+            "short": "bellIndicator_not_pure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -638742,6 +639498,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b277a141-d658-4d23-85f6-2ac716dc7a2a",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.addLevel",
+            "short": "addLevel"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.addLevel",
+            "short": "addLevel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b280007b-f968-4c71-9ce2-8ef7b5d01146",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleRealization.lean",
@@ -653106,6 +653899,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c2f0b287-5552-4b00-9388-9bf0a1ae4685",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelSign",
+            "short": "levelSign"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelSign",
+            "short": "levelSign",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c313c29f-eb9f-4c23-98aa-7daa7d6e7d5b",
           "new": {
             "file": "ZeroParadox/Information/CrossingTrials.lean",
@@ -665057,6 +665887,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d010943f-d0eb-43f0-bbea-d6d34223e9fb",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelOne",
+            "short": "levelOne"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelOne",
+            "short": "levelOne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d01ad512-b216-4330-810c-cd610d10e7b2",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -666785,6 +667652,43 @@
             ]
           },
           "reason": "Dial § XIV (Tim 2026-11-28): zooming out on the 2-adic tower ZMod (2^(n+1)) -> ZMod (2^n) is a coarse-graining observer; lumping, reversibility and the arrow erased only at the last zoom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d206e0eb-a989-4663-aa73-e61c70ac8aea",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.depthLevelEquiv",
+            "short": "depthLevelEquiv"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.depthLevelEquiv",
+            "short": "depthLevelEquiv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -671864,6 +672768,43 @@
             ]
           },
           "reason": "Sideways and up on the 2-adic numbers: unit multiplication and doubling; reachability is valuation order, classes are the shells, inversion reverses the ladder",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d746ecc3-2ade-4f84-867a-16aee3e41def",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelHadamard",
+            "short": "levelHadamard"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelHadamard",
+            "short": "levelHadamard",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -678786,6 +679727,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "de596909-9366-4488-a322-6c6a7f3ec423",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelHadamard_single_eq_walsh",
+            "short": "levelHadamard_single_eq_walsh"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelHadamard_single_eq_walsh",
+            "short": "levelHadamard_single_eq_walsh",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "de5b247f-ecb6-4a25-92f4-70226a8ad691",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -685350,6 +686328,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e5605ba5-000f-4d4f-adfa-a21dcc4cc978",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_eq_levelEquiv_tprod",
+            "short": "walsh_eq_levelEquiv_tprod"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_eq_levelEquiv_tprod",
+            "short": "walsh_eq_levelEquiv_tprod",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -693840,6 +694855,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "eddb3334-5a66-4632-9057-9f435aa26f7b",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv_tprod_succ",
+            "short": "levelEquiv_tprod_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv_tprod_succ",
+            "short": "levelEquiv_tprod_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "edeb42cd-ba57-4b01-86d0-2f8de25c1b14",
           "new": {
             "file": "ZeroParadox/State/QubitDie.lean",
@@ -695807,6 +696859,43 @@
             ]
           },
           "reason": "Dial § IV: one carrier, Bool x N-inf order dual (product order), whose bottom has a first step (cover (true, bot)) and is the greatest lower bound and limit of a strictly decreasing run of covers; supBotZPS from any SemilatticeSup with OrderBot; controls N-inf dual alone and Bool alone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f09404bc-1d6c-4771-b143-859d05051b52",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquivB",
+            "short": "levelEquivB"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquivB",
+            "short": "levelEquivB",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -709310,6 +710399,43 @@
             ]
           },
           "reason": "KleeneChoiceFree: code-form Kleene second recursion theorem with choice-free proofs, clean re-proofs of Mathlib pairing/sqrt/eval lemmas, statement controls",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ff502ea1-ddbe-4f75-97a6-c7b23e3066c3",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv_eq_levelEquivB",
+            "short": "levelEquiv_eq_levelEquivB"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelEquiv_eq_levelEquivB",
+            "short": "levelEquiv_eq_levelEquivB",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
           "verify": {
             "axioms": null,
             "sorry_free": null
