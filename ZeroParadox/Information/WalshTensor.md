@@ -76,6 +76,27 @@ binary tree and changes nothing elsewhere.
   infinite-depth counterpart on ℤ_[2] is `padicTape_neg_one_sub` (`ZeroParadox/Order/DieBranches.lean`
   § V). The control: the level-`0` flip alone is not `r ↦ -1 - r`.
 
+## Which bijections act factorwise (§ F)
+
+A map `σ` of depth-`n` words ACTS FACTORWISE (`ActsFactorwise`) when pulling back along it is
+`PiTensorProduct.map` of a family of linear maps on `Fin 2 → ℝ`.
+
+- Acts factorwise ⇔ product map (`actsFactorwise_iff_isProductMap`, `σ w i = τ i (w i)`), for every `σ`,
+  bijective or not. Bijective product map ⇔ level flip (`isProductMap_bijective_iff`).
+- The classification: for a bijection, acts factorwise ⇔ level flip
+  (`actsFactorwise_iff_levelFlip_of_bijective`). Its only hypothesis is bijectivity; the tree form,
+  for a tree automorphism `IsTreeAut` (`IsTreeAut.actsFactorwise_iff`), is a corollary, and a bijection
+  acting factorwise is a tree automorphism (`isTreeAut_of_actsFactorwise_bijective`).
+- Controls. Bijectivity is consumed: the constant map acts factorwise and is no level flip
+  (`const_actsFactorwise_not_levelFlip`). Being a bijection is not enough: exchanging the two letters at
+  depth `2` does not act factorwise (`levelSwap_not_actsFactorwise`). At depth at most `1` every bijection
+  is a level flip (`levelFlip_of_bijective_le_one`), so the first tree automorphism that is not one is at
+  depth `2`: `vertexFlipAt0` (`vertexFlipAt0_isTreeAut`, and `vertexFlipAt0_not_map`). Counts: `2 ^ n`
+  level flips (`card_levelFlips`); `8` tree automorphisms at depth `2` (`card_treeAut_two`).
+- `Reading:` in quantum-computing terms the level flips are the Pauli-X strings and the vertex flips
+  below the root are controlled flips; shared mathematics only. A literature lead, not retrieved, so no
+  claim about its content is made here: arXiv:2301.07747.
+
 ## Fences
 
 - This is a tensor PRODUCT over levels. Nothing is contracted along the edges of the tree, so it is

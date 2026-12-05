@@ -482638,7 +482638,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6193,
+        "declarations": 6218,
         "files": 290
       },
       "entries": [
@@ -484541,6 +484541,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0244976b-38a7-4aaa-8df1-fe650f6744de",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_iff_levelFlip_of_bijective",
+            "short": "actsFactorwise_iff_levelFlip_of_bijective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_iff_levelFlip_of_bijective",
+            "short": "actsFactorwise_iff_levelFlip_of_bijective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "024da992-35bd-409a-a97c-bae94fd915c0",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -484792,6 +484829,43 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "027b9b56-68b9-4c5d-b203-ef01fd17c7fe",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_bijective_iff",
+            "short": "isProductMap_bijective_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_bijective_iff",
+            "short": "isProductMap_bijective_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -486170,6 +486244,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "042d37e9-afab-4f75-80f2-14cd51131341",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ActsFactorwise",
+            "short": "ActsFactorwise"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ActsFactorwise",
+            "short": "ActsFactorwise",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -499780,6 +499891,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "124e1c03-a763-46c9-a8f9-2370477cba2e",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_isTreeAut",
+            "short": "vertexFlipAt0_isTreeAut"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.vertexFlipAt0_isTreeAut",
+            "short": "vertexFlipAt0_isTreeAut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -520162,6 +520310,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2a2ac455-54bd-42dd-8d3a-c6e13de37f9b",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.card_levelFlips",
+            "short": "card_levelFlips"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.card_levelFlips",
+            "short": "card_levelFlips",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2a2f0aed-ece4-4907-b6e3-9302dbb43256",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -539104,6 +539289,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4031ea4c-947a-40a7-9a17-1f64089d30fb",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_of_le_one",
+            "short": "isProductMap_of_le_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_of_le_one",
+            "short": "isProductMap_of_le_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4033fe02-0009-49d9-97f3-8a86f7356244",
           "new": {
             "file": "ZeroParadox/Category/DieNucleus.lean",
@@ -547176,6 +547398,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "494f5fed-374c-4cbc-b3e1-4d28dd2c0139",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_of_bijections_is_levelFlip",
+            "short": "prod_of_bijections_is_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_of_bijections_is_levelFlip",
+            "short": "prod_of_bijections_is_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "495b8f6f-122a-441b-8423-b97b40699e30",
           "new": {
             "file": "ZeroParadox/Ordinal/NormalBand.lean",
@@ -550140,6 +550399,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4cc68652-7dc6-4abf-880c-a99ab89a191f",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_apply_eq_iff",
+            "short": "levelFlip_apply_eq_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_apply_eq_iff",
+            "short": "levelFlip_apply_eq_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -573428,6 +573724,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "66779ff8-e1f1-459c-bf54-faa9b9b615f4",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_isProductMap",
+            "short": "levelFlip_isProductMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_isProductMap",
+            "short": "levelFlip_isProductMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "667db41e-ec52-413f-b315-a0735209d2ee",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -576546,6 +576879,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6a23fac7-c1a0-46f2-96a5-6a024a9d9008",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_iff_isProductMap",
+            "short": "actsFactorwise_iff_isProductMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_iff_isProductMap",
+            "short": "actsFactorwise_iff_isProductMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6a27ba16-f29a-4e40-8b54-386012323190",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -576572,6 +576942,43 @@
             ]
           },
           "reason": "Dial.lean § XI (2026-11-26): the dial on the die. A Markov kernel subordinate to the step relation (a Markov chain whose directed graph lies in Motion.step, Levin-Peres-Wilmer Rem. 1.24); the chain law by Ionescu-Tulcea (Kernel.trajMeasure); geometric holding identified with trials p; almost every run leaves iff leaving has positive weight; controls: no kernel at a point with no step, absorbing points have leave-weight 0, ofFun forces Dirac.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6a35a9f9-6a5b-47b7-bd53-ab1dc22b17f5",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isTreeAut_of_actsFactorwise_bijective",
+            "short": "isTreeAut_of_actsFactorwise_bijective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isTreeAut_of_actsFactorwise_bijective",
+            "short": "isTreeAut_of_actsFactorwise_bijective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -599491,6 +599898,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "843080b8-bfc9-4aa5-97e6-410ea8696ea3",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_eq_indicator_support",
+            "short": "prod_eq_indicator_support"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prod_eq_indicator_support",
+            "short": "prod_eq_indicator_support",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "8431249f-bdf6-45c5-8e91-f7c2ea53f65b",
           "new": {
@@ -602197,6 +602641,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "877aa4a5-bba7-44b3-a02d-2a9cf7173c81",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_isTreeAut",
+            "short": "levelFlip_isTreeAut"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_isTreeAut",
+            "short": "levelFlip_isTreeAut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -610651,6 +611132,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "91cb6188-cb1b-488d-9d2a-968b90bec627",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instDecidableIsTreeAut",
+            "short": "instDecidableIsTreeAut"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instDecidableIsTreeAut",
+            "short": "instDecidableIsTreeAut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -622843,6 +623361,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "9f0db800-8676-4bbb-a780-59dd46faac05",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_of_bijective_le_one",
+            "short": "levelFlip_of_bijective_le_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_of_bijective_le_one",
+            "short": "levelFlip_of_bijective_le_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "9f137136-d4b1-4633-8101-0f543e8aa755",
           "new": {
@@ -625375,6 +625930,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a1cb38ab-923f-437f-bc03-d88ab67ef192",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.card_treeAut_two",
+            "short": "card_treeAut_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.card_treeAut_two",
+            "short": "card_treeAut_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a1dc9bd0-b136-4311-89cf-db3508e19c99",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -627691,6 +628283,43 @@
             ]
           },
           "reason": "Ball line landed in BallLine.lean: closed balls about 0 of Q_2 indexed by Z, covers at vertices, none at the ends, radius chart",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a50e7b15-833b-4d21-bd54-7b095a24dbcb",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_of_isProductMap",
+            "short": "actsFactorwise_of_isProductMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.actsFactorwise_of_isProductMap",
+            "short": "actsFactorwise_of_isProductMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -633787,6 +634416,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "abc2fea6-90ed-4927-94a9-604bd09326a0",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_of_actsFactorwise",
+            "short": "isProductMap_of_actsFactorwise"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isProductMap_of_actsFactorwise",
+            "short": "isProductMap_of_actsFactorwise",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -641342,6 +642008,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b3877f16-ca57-4fd5-bae1-01c899aacbbe",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelSwap_not_actsFactorwise",
+            "short": "levelSwap_not_actsFactorwise"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelSwap_not_actsFactorwise",
+            "short": "levelSwap_not_actsFactorwise",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -648925,6 +649628,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bbfc1f85-9b78-4cbd-bc6d-719f3b186afd",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox.IsTreeAut",
+            "qualified": "ZeroParadox.IsTreeAut.actsFactorwise_iff",
+            "short": "actsFactorwise_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IsTreeAut",
+            "qualified": "ZeroParadox.IsTreeAut.actsFactorwise_iff",
+            "short": "actsFactorwise_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bc0da939-5017-4cf4-9645-7c296c1a9d22",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -654997,6 +655737,43 @@
             ]
           },
           "reason": "New file: the Bernoulli trial space assembled from Mathlib's infinitePi, iIndepFun_infinitePi and second Borel-Cantelli. A consistency result — if the crossing carries a constant positive probability with independent trials, it fires almost surely. Explicitly NOT a necessity result and not an instance-of claim about the framework's bottom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c3188caa-7f32-4b21-a984-c1f33ed415b8",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.const_actsFactorwise_not_levelFlip",
+            "short": "const_actsFactorwise_not_levelFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.const_actsFactorwise_not_levelFlip",
+            "short": "const_actsFactorwise_not_levelFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -687373,6 +688150,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e548e011-b97e-4180-83ab-edaad8cd632b",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsTreeAut",
+            "short": "IsTreeAut"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsTreeAut",
+            "short": "IsTreeAut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e5524c4b-2cca-432d-bdef-a56c4f85aa8d",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -694251,6 +695065,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ec417e65-f48b-42c3-a951-c80233a36823",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fin2_inj_cases",
+            "short": "fin2_inj_cases"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fin2_inj_cases",
+            "short": "fin2_inj_cases",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -701331,6 +702182,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f4337da2-6332-4f1d-9955-eba06fb128b5",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_injective",
+            "short": "levelFlip_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_injective",
+            "short": "levelFlip_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f4489946-4332-4a2f-8857-2a41cf1565bb",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -705585,6 +706473,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f8b780e0-6411-4853-8b41-552593455ca8",
+          "new": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.IsProductMap",
+            "short": "IsProductMap"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/WalshTensor.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.IsProductMap",
+            "short": "IsProductMap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
           "verify": {
             "axioms": null,
             "sorry_free": null

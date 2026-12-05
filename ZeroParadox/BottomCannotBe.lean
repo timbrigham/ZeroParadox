@@ -839,6 +839,12 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 #check @ZeroParadox.vertexFlipAt0_not_map
 -- Statement: flipping every letter sends `wordResidue n w` to `-1 - wordResidue n w` (same file, § E).
 #check @ZeroParadox.wordResidue_flipAll
+-- Statement: a bijection of depth-`n` words acts factorwise (its pullback is `PiTensorProduct.map` of
+-- a family of linear maps) iff it is a level flip (same file, § F).
+#check @ZeroParadox.actsFactorwise_iff_levelFlip_of_bijective
+-- Statement: a tree automorphism of the depth-`n` words acts factorwise iff it is a level flip (same
+-- file, § F).
+#check @ZeroParadox.IsTreeAut.actsFactorwise_iff
 -- Statement: every graph automorphism of `tree` fixes `root` (`ZeroParadox/Valuation/PadicTree.lean`).
 #check @ZeroParadox.treeIso_fixes_root
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.

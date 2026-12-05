@@ -490,6 +490,219 @@ theorem wordResidue_flipAll (n : ℕ) (w : Fin n → Fin 2) :
 -- Statement: CONTROL: the level-`0` flip alone is not `r ↦ -1 - r` at depth `2` (the word `00`).
 example : wordResidue 2 (levelFlip {0} ![0, 0]) ≠ -1 - wordResidue 2 ![0, 0] := by decide
 
+/-! ### § F. Which bijections act factorwise -/
+
+/-- a bijection of depth-`n` words preserving and reflecting agreement on the first `k` letters, every
+`k ≤ n`: an automorphism of the depth-`n` binary tree, read on its leaves. -/
+def IsTreeAut {n : ℕ} (σ : (Fin n → Fin 2) → (Fin n → Fin 2)) : Prop :=
+  Function.Bijective σ ∧ ∀ k : Fin (n + 1), ∀ w w' : Fin n → Fin 2,
+    (∀ i : Fin n, i.val < k.val → σ w i = σ w' i) ↔ (∀ i : Fin n, i.val < k.val → w i = w' i)
+
+/-- `σ` acts letter by letter: `(σ w) i = τ i (w i)`. -/
+def IsProductMap {n : ℕ} (σ : (Fin n → Fin 2) → (Fin n → Fin 2)) : Prop :=
+  ∃ τ : Fin n → Fin 2 → Fin 2, ∀ w i, σ w i = τ i (w i)
+
+/-- pulling back along `σ` is `PiTensorProduct.map g` for some family `g`, through `levelEquiv n`. -/
+def ActsFactorwise {n : ℕ} (σ : (Fin n → Fin 2) → (Fin n → Fin 2)) : Prop :=
+  ∃ g : Fin n → (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ),
+    ∀ t, levelEquiv n (PiTensorProduct.map g t) = fun w => levelEquiv n t (σ w)
+
+/-- `Statement:` `levelFlip T` is a product map. -/
+theorem levelFlip_isProductMap {n : ℕ} (T : Finset (Fin n)) : IsProductMap (levelFlip T) :=
+  ⟨fun i b => if i ∈ T then b + 1 else b, fun _ _ => rfl⟩
+
+/-- `Statement:` `levelFlip T w i = levelFlip T w' i ↔ w i = w' i`. -/
+theorem levelFlip_apply_eq_iff {n : ℕ} (T : Finset (Fin n)) (w w' : Fin n → Fin 2) (i : Fin n) :
+    levelFlip T w i = levelFlip T w' i ↔ w i = w' i := by
+  unfold levelFlip
+  by_cases h : i ∈ T <;> simp [h]
+
+/-- `Statement:` every level flip is a tree automorphism. -/
+theorem levelFlip_isTreeAut {n : ℕ} (T : Finset (Fin n)) : IsTreeAut (levelFlip T) :=
+  ⟨(levelFlip_involutive T).bijective, fun _ w w' =>
+    forall_congr' fun i => imp_congr_right fun _ => levelFlip_apply_eq_iff T w w' i⟩
+
+/-- `Statement:` a map `f : Fin 2 → Fin 2` with `f 0 ≠ f 1` is `b ↦ b + 1` if `f 0 = 1`, else the
+identity. -/
+theorem fin2_inj_cases :
+    ∀ f : Fin 2 → Fin 2, f 0 ≠ f 1 → ∀ b, f b = if f 0 = 1 then b + 1 else b := by
+  decide
+
+/-- `Statement:` a map of depth-`n` words is a bijective product map iff it is a level flip. -/
+theorem isProductMap_bijective_iff {n : ℕ} (σ : (Fin n → Fin 2) → (Fin n → Fin 2)) :
+    IsProductMap σ ∧ Function.Bijective σ ↔ ∃ T : Finset (Fin n), σ = levelFlip T := by
+  constructor
+  · rintro ⟨⟨τ, hτ⟩, hσ⟩
+    have hne : ∀ i, τ i 0 ≠ τ i 1 := by
+      intro i h
+      have e : σ (fun _ => 0) = σ (Function.update (fun _ => 0) i 1) := by
+        funext j
+        rw [hτ, hτ]
+        by_cases hj : j = i
+        · subst hj; simp [h]
+        · simp [Function.update_of_ne hj]
+      have := congrFun (hσ.1 e) i
+      simp at this
+    refine ⟨Finset.univ.filter fun i => τ i 0 = 1, ?_⟩
+    funext w i
+    rw [hτ, fin2_inj_cases (τ i) (hne i)]
+    simp [levelFlip]
+  · rintro ⟨T, rfl⟩
+    exact ⟨levelFlip_isProductMap T, (levelFlip_involutive T).bijective⟩
+
+/-- `Statement:` a product of letterwise bijections is a level flip. -/
+theorem prod_of_bijections_is_levelFlip {n : ℕ} (τ : Fin n → Fin 2 → Fin 2)
+    (hτ : ∀ i, Function.Bijective (τ i)) :
+    ∃ T : Finset (Fin n), (fun w i => τ i (w i)) = levelFlip T :=
+  (isProductMap_bijective_iff _).1 ⟨⟨τ, fun _ _ => rfl⟩,
+    (Equiv.piCongrRight fun i => Equiv.ofBijective _ (hτ i)).bijective⟩
+
+/-- `Statement:` a product map acts factorwise. -/
+theorem actsFactorwise_of_isProductMap {n : ℕ} {σ : (Fin n → Fin 2) → (Fin n → Fin 2)}
+    (h : IsProductMap σ) : ActsFactorwise σ := by
+  obtain ⟨τ, hτ⟩ := h
+  refine ⟨fun i => LinearMap.funLeft ℝ ℝ (τ i), ?_⟩
+  have H : (levelEquiv n).toLinearMap ∘ₗ
+      PiTensorProduct.map (fun i => LinearMap.funLeft ℝ ℝ (τ i)) =
+      LinearMap.funLeft ℝ ℝ σ ∘ₗ (levelEquiv n).toLinearMap := by
+    apply PiTensorProduct.ext
+    refine MultilinearMap.ext fun f => ?_
+    funext w
+    simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      PiTensorProduct.map_tprod, levelEquiv_tprod, LinearMap.funLeft_apply]
+    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [hτ]
+  intro t
+  exact LinearMap.congr_fun H t
+
+/-- `Statement:` if `∏ i, A i (v i)` is the indicator of the word `c`, then `A i b ≠ 0 ↔ b = c i`. -/
+theorem prod_eq_indicator_support {n : ℕ} (A : Fin n → Fin 2 → ℝ) (c : Fin n → Fin 2)
+    (h : ∀ v, ∏ i, A i (v i) = if v = c then 1 else 0) : ∀ i b, A i b ≠ 0 ↔ b = c i := by
+  have hc : ∏ i, A i (c i) = 1 := by rw [h]; simp
+  have hnz : ∀ j, A j (c j) ≠ 0 := fun j hj => by
+    rw [Finset.prod_eq_zero (Finset.mem_univ j) hj] at hc; exact zero_ne_one hc
+  intro i b
+  constructor
+  · intro hb
+    by_contra hbc
+    have e := h (Function.update c i b)
+    have hneq : Function.update c i b ≠ c := fun e' => hbc (by
+      have := congrFun e' i; simpa using this)
+    simp only [hneq, ↓reduceIte] at e
+    obtain ⟨j, -, hj⟩ := Finset.prod_eq_zero_iff.1 e
+    by_cases hji : j = i
+    · subst hji; rw [Function.update_self] at hj; exact hb hj
+    · rw [Function.update_of_ne hji] at hj; exact hnz j hj
+  · rintro rfl; exact hnz i
+
+/-- `Statement:` a map acting factorwise is a product map. -/
+theorem isProductMap_of_actsFactorwise {n : ℕ} {σ : (Fin n → Fin 2) → (Fin n → Fin 2)}
+    (h : ActsFactorwise σ) : IsProductMap σ := by
+  obtain ⟨g, hg⟩ := h
+  have key : ∀ u : Fin n → Fin 2, ∀ i b, g i (Pi.single b 1) (u i) ≠ 0 ↔ b = σ u i := by
+    intro u
+    refine prod_eq_indicator_support (fun i b => g i (Pi.single b 1) (u i)) (σ u) fun v => ?_
+    have e := congrFun (hg (⨂ₜ[ℝ] i, Pi.single (v i) (1 : ℝ))) u
+    rw [PiTensorProduct.map_tprod, levelEquiv_tprod, levelEquiv_tprod_single] at e
+    rw [e, Pi.single_apply]
+    simp only [eq_comm]
+  refine ⟨fun i b => σ (fun _ => b) i, fun u i => ?_⟩
+  have h1 := (key u i (σ u i)).2 rfl
+  have h2 := key (fun _ => u i) i (σ u i)
+  exact h2.1 h1
+
+/-- `Statement:` for any map `σ` of depth-`n` words, `ActsFactorwise σ ↔ IsProductMap σ`. -/
+theorem actsFactorwise_iff_isProductMap {n : ℕ} (σ : (Fin n → Fin 2) → (Fin n → Fin 2)) :
+    ActsFactorwise σ ↔ IsProductMap σ :=
+  ⟨isProductMap_of_actsFactorwise, actsFactorwise_of_isProductMap⟩
+
+/-- `Statement:` a bijection of depth-`n` words acts factorwise iff it is a level flip.
+`Reading:` level flips are the Pauli-X strings; vertex flips below the root are controlled flips. -/
+theorem actsFactorwise_iff_levelFlip_of_bijective {n : ℕ} {σ : (Fin n → Fin 2) → (Fin n → Fin 2)}
+    (hσ : Function.Bijective σ) : ActsFactorwise σ ↔ ∃ T : Finset (Fin n), σ = levelFlip T := by
+  rw [actsFactorwise_iff_isProductMap, ← isProductMap_bijective_iff]
+  exact ⟨fun h => ⟨h, hσ⟩, And.left⟩
+
+/-- `Statement:` a tree automorphism acts factorwise iff it is a level flip. -/
+theorem IsTreeAut.actsFactorwise_iff {n : ℕ} {σ : (Fin n → Fin 2) → (Fin n → Fin 2)}
+    (hσ : IsTreeAut σ) : ActsFactorwise σ ↔ ∃ T : Finset (Fin n), σ = levelFlip T :=
+  actsFactorwise_iff_levelFlip_of_bijective hσ.1
+
+/-- `Statement:` a bijection acting factorwise is a tree automorphism. -/
+theorem isTreeAut_of_actsFactorwise_bijective {n : ℕ} {σ : (Fin n → Fin 2) → (Fin n → Fin 2)}
+    (h : ActsFactorwise σ) (hσ : Function.Bijective σ) : IsTreeAut σ := by
+  obtain ⟨T, rfl⟩ := (actsFactorwise_iff_levelFlip_of_bijective hσ).1 h
+  exact levelFlip_isTreeAut T
+
+/-- `Statement:` CONTROL: at depth `n ≤ 1` every map of words is a product map. -/
+theorem isProductMap_of_le_one {n : ℕ} (hn : n ≤ 1) (σ : (Fin n → Fin 2) → (Fin n → Fin 2)) :
+    IsProductMap σ := by
+  have : Subsingleton (Fin n) := Fin.subsingleton_iff_le_one.2 hn
+  refine ⟨fun i b => σ (fun _ => b) i, fun w i => ?_⟩
+  have : w = fun _ => w i := funext fun j => congrArg w (Subsingleton.elim j i)
+  conv_lhs => rw [this]
+
+/-- `Statement:` CONTROL: at depth `n ≤ 1` every bijection of words is a level flip. -/
+theorem levelFlip_of_bijective_le_one {n : ℕ} (hn : n ≤ 1) {σ : (Fin n → Fin 2) → (Fin n → Fin 2)}
+    (hσ : Function.Bijective σ) : ∃ T : Finset (Fin n), σ = levelFlip T :=
+  (isProductMap_bijective_iff σ).1 ⟨isProductMap_of_le_one hn σ, hσ⟩
+
+/-- `Statement:` CONTROL: `vertexFlipAt0` is a tree automorphism. -/
+theorem vertexFlipAt0_isTreeAut : IsTreeAut vertexFlipAt0 := by
+  unfold IsTreeAut vertexFlipAt0 vertexFlip
+  decide
+
+-- Statement: CONTROL: `vertexFlipAt0` does not act factorwise; this is `vertexFlipAt0_not_map`.
+example : ¬ ActsFactorwise vertexFlipAt0 := vertexFlipAt0_not_map
+
+/-- `Statement:` CONTROL: for `0 < n`, the constant map to the all-`0` word acts factorwise and is no
+level flip. -/
+theorem const_actsFactorwise_not_levelFlip {n : ℕ} (hn : 0 < n) :
+    ActsFactorwise (fun _ : Fin n → Fin 2 => fun _ : Fin n => (0 : Fin 2)) ∧
+      ∀ T : Finset (Fin n), (fun _ : Fin n → Fin 2 => fun _ : Fin n => (0 : Fin 2)) ≠ levelFlip T := by
+  refine ⟨actsFactorwise_of_isProductMap ⟨fun _ _ => 0, fun _ _ => rfl⟩, fun T hT => ?_⟩
+  have hinj := (levelFlip_involutive T).injective
+  rw [← hT] at hinj
+  have := congrFun (@hinj (fun _ => 0) (fun _ => 1) rfl) ⟨0, hn⟩
+  simp at this
+
+/-- `Statement:` CONTROL: exchanging the two letters at depth `2` is a bijection that does not act
+factorwise. -/
+theorem levelSwap_not_actsFactorwise :
+    Function.Bijective (fun w : Fin 2 → Fin 2 => ![w 1, w 0]) ∧
+      ¬ ActsFactorwise (fun w : Fin 2 → Fin 2 => ![w 1, w 0]) := by
+  refine ⟨by decide, fun h => ?_⟩
+  obtain ⟨τ, hτ⟩ := isProductMap_of_actsFactorwise h
+  have h1 := hτ ![0, 0] 0
+  have h2 := hτ ![0, 1] 0
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h1 h2
+  exact absurd (h1.trans h2.symm) (by decide)
+
+/-- `Statement:` `T ↦ levelFlip T` is injective. -/
+theorem levelFlip_injective {n : ℕ} : Function.Injective (levelFlip (n := n)) := by
+  intro T U h
+  ext i
+  have := congrFun (congrFun h (fun _ => 0)) i
+  unfold levelFlip at this
+  by_cases hT : i ∈ T <;> by_cases hU : i ∈ U <;> simp [hT, hU] at this ⊢
+
+/-- `Statement:` there are `2 ^ n` level flips at depth `n`. -/
+theorem card_levelFlips (n : ℕ) : Nat.card (Set.range (levelFlip (n := n))) = 2 ^ n := by
+  rw [Nat.card_range_of_injective levelFlip_injective]
+  simp
+
+/-- `IsTreeAut` is decidable. -/
+instance instDecidableIsTreeAut {n : ℕ} (σ : (Fin n → Fin 2) → (Fin n → Fin 2)) :
+    Decidable (IsTreeAut σ) := by
+  unfold IsTreeAut; infer_instance
+
+set_option maxHeartbeats 4000000 in
+-- the kernel `decide` below enumerates all `256` self-maps of the four depth-`2` words
+/-- `Statement:` there are `8` tree automorphisms at depth `2`. -/
+theorem card_treeAut_two :
+    Fintype.card {σ : (Fin 2 → Fin 2) → (Fin 2 → Fin 2) // IsTreeAut σ} = 8 := by
+  decide
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -541,4 +754,29 @@ open ZeroParadox
 #print axioms root_vertexFlipAt0_not_comm
 #print axioms sum_two_pow_add_one
 #print axioms wordResidue_flipAll
+#print axioms IsTreeAut
+#print axioms IsProductMap
+#print axioms ActsFactorwise
+#print axioms levelFlip_isProductMap
+#print axioms levelFlip_apply_eq_iff
+#print axioms levelFlip_isTreeAut
+#print axioms fin2_inj_cases
+#print axioms isProductMap_bijective_iff
+#print axioms prod_of_bijections_is_levelFlip
+#print axioms actsFactorwise_of_isProductMap
+#print axioms prod_eq_indicator_support
+#print axioms isProductMap_of_actsFactorwise
+#print axioms actsFactorwise_iff_isProductMap
+#print axioms actsFactorwise_iff_levelFlip_of_bijective
+#print axioms IsTreeAut.actsFactorwise_iff
+#print axioms isTreeAut_of_actsFactorwise_bijective
+#print axioms isProductMap_of_le_one
+#print axioms levelFlip_of_bijective_le_one
+#print axioms vertexFlipAt0_isTreeAut
+#print axioms const_actsFactorwise_not_levelFlip
+#print axioms levelSwap_not_actsFactorwise
+#print axioms levelFlip_injective
+#print axioms card_levelFlips
+#print axioms instDecidableIsTreeAut
+#print axioms card_treeAut_two
 end PurityCheck
