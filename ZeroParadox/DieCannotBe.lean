@@ -68,6 +68,7 @@ import ZeroParadox.State.QubitDie
 import ZeroParadox.State.QubitInterference
 import ZeroParadox.State.QubitMotion
 import ZeroParadox.State.QubitSign
+import ZeroParadox.State.QubitCHSH
 import ZeroParadox.State.FermiStepDie
 import ZeroParadox.Order.MotionFlips
 import ZeroParadox.Multihomed.TH3Die
@@ -3660,6 +3661,19 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.halfTurn_axisReflection_off_axis -- Statement: CONTROL: on `(0, 1)` the half turn gives `(0, -1)` and `axisReflection` gives `(0, 1)`
 #check @ZeroParadox.quarterTurn_leaves_axis      -- Statement: CONTROL: `quarterTurn *ᵥ axisEmbed 1 = (0, 1)`, which no `axisEmbed n` equals
 #check @ZeroParadox.rotationMatrix_preserves_axis_iff -- Statement: `rotationMatrix θ` sends `(1, 0)` into the first axis iff it is `1` or `-1`; both directions
+#check @ZeroParadox.chsh_abs_le_two_of_sq_eq_one -- Statement: for reals squaring to `1`, the CHSH combination has absolute value at most `2` (Mathlib `CHSH_inequality_of_comm`; `ZeroParadox/State/QubitCHSH.lean`)
+#check @ZeroParadox.chsh_integral_abs_le_two     -- Statement: under a probability measure, the integral of the CHSH combination of four `±1`-valued functions has absolute value at most `2`
+#check @ZeroParadox.sgnCoord_chsh_integral       -- Statement: under `trials p hp`, the integral of the CHSH combination of four `sgnCoord`s has absolute value at most `2`
+#check @ZeroParadox.chsh_isCHSHTuple             -- Statement: `pauliZR ⊗ₖ 1`, `pauliXR ⊗ₖ 1`, `1 ⊗ₖ hadamard`, `1 ⊗ₖ hadamardMinusR` form an `IsCHSHTuple` in real `4 × 4` matrices
+#check @ZeroParadox.chsh_tsirelson               -- Statement: in the Loewner order, `chshOp ≤ √2 ^ 3 • 1` (Mathlib `tsirelson_inequality`)
+#check @ZeroParadox.chshOp_mulVec_bellVecR       -- Statement: `chshOp *ᵥ bellVecR = (2 * √2) • bellVecR`
+#check @ZeroParadox.chshOp_not_le_two            -- Statement: in the Loewner order, `¬ chshOp ≤ 2`
+#check @ZeroParadox.chshOp_ket00R                -- Statement: CONTROL: `ket00R ⬝ᵥ (chshOp *ᵥ ket00R) = √2` with `ket00R ⬝ᵥ ket00R = 1`
+#check @ZeroParadox.chshOp_product_le            -- Statement: CONTROL: at every `x = fun p => u p.1 * v p.2`, `x ⬝ᵥ (chshOp *ᵥ x) ≤ √2 * (x ⬝ᵥ x)`
+#check @ZeroParadox.qubitPairEquiv_tmul          -- Statement: `qubitPairEquiv (u ⊗ₜ v) = fun p => u p.1 * v p.2`
+#check @ZeroParadox.bellVecR_not_pure_tensor     -- Statement: no `u ⊗ₜ v` is sent to `bellVecR` by `qubitPairEquiv`; `ket0R ⊗ₜ ket0R` is sent to `ket00R`
+#check @ZeroParadox.finrank_qubit_three          -- Statement: three copies of `Fin 2 → ℝ`: Cartesian product `finrank` `6`, tensor product `8`
+#check @ZeroParadox.finrank_qubit_pi_lt_piTensor -- Statement: for `3 ≤ n`, `finrank ℝ (Fin n → Fin 2 → ℝ)` is below the `finrank` of the `PiTensorProduct` of `n` copies (values `2 * n`, `2 ^ n`: `finrank_qubit_pi`, `finrank_qubit_piTensor`)
 #check @ZeroParadox.signDie                     -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
 #check @ZeroParadox.isLanding_signDie_iff        -- Statement: its landings are exactly `-1`, `0`, `1`; both directions
 #check @ZeroParadox.sigmoid_cold_limit_is_sign   -- Statement: `Real.sigmoid (β * x) → (Real.sign x + 1) / 2` as `β → ∞`, at every `x`
