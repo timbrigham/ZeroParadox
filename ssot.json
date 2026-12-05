@@ -482220,7 +482220,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5920,
+        "declarations": 5924,
         "files": 282
       },
       "entries": [
@@ -549516,6 +549516,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4f6b1136-2ace-4092-a340-444dd9fd0887",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpNN_mono",
+            "short": "jumpNN_mono"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpNN_mono",
+            "short": "jumpNN_mono",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "AdjointTemplate round 2: isolating control jumpNN on NNReal for exists_lower_adjoint_of_wellFoundedLT (least element present, only WellFoundedLT fails)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4f6db282-e17d-4325-a841-2892cd3da007",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -565986,6 +566023,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6260d9c1-1ae5-4054-9811-21fa1c61d448",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpNN_no_lower_adjoint",
+            "short": "jumpNN_no_lower_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpNN_no_lower_adjoint",
+            "short": "jumpNN_no_lower_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "AdjointTemplate round 2: isolating control jumpNN on NNReal for exists_lower_adjoint_of_wellFoundedLT (least element present, only WellFoundedLT fails)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6270fea4-9954-4b08-8920-37280bc6b4a6",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -574678,6 +574752,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6d4d226e-85e5-421f-ba42-9e638fc2cd57",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpNN_cofinal",
+            "short": "jumpNN_cofinal"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpNN_cofinal",
+            "short": "jumpNN_cofinal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "AdjointTemplate round 2: isolating control jumpNN on NNReal for exists_lower_adjoint_of_wellFoundedLT (least element present, only WellFoundedLT fails)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -593979,6 +594090,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "84363fca-fbc6-4534-9b4b-51d2cdfa6b93",
+          "new": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpNN",
+            "short": "jumpNN"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/AdjointTemplate.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.jumpNN",
+            "short": "jumpNN",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "AdjointTemplate round 2: isolating control jumpNN on NNReal for exists_lower_adjoint_of_wellFoundedLT (least element present, only WellFoundedLT fails)",
           "verify": {
             "axioms": null,
             "sorry_free": null

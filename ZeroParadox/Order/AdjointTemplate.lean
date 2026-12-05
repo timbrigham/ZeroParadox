@@ -44,6 +44,12 @@ theorem no_lower_adjoint_of_moves_top {α : Type*} [PartialOrder α] [OrderTop �
     (h : f ⊤ ≠ ⊤) : ¬ ∃ l : α → α, GaloisConnection l f :=
   fun ⟨_, gc⟩ => h gc.u_top
 
+-- Statement: moving ⊥ of `α` rules out an upper adjoint, not an undo from below: successor on `ℕ`
+-- moves 0, is the upper adjoint of truncated predecessor, and predecessor undoes it.
+example : GaloisConnection (fun n : ℕ => n - 1) (fun n : ℕ => n + 1) ∧ (0 : ℕ) + 1 ≠ 0 ∧
+    ∀ n : ℕ, (n + 1) - 1 = n :=
+  ⟨fun a b => by show a - 1 ≤ b ↔ a ≤ b + 1; omega, by omega, fun n => by omega⟩
+
 /-! ### § II. An inflationary map and its upper adjoint -/
 
 /-- `Statement:` the upper adjoint `g` of an inflationary `f` (`x ≤ f x`) is deflationary. -/
@@ -147,6 +153,19 @@ theorem exists_lower_adjoint_of_wellFoundedLT {α : Type*} [ConditionallyComplet
   · intro h
     exact csInf_le' h
 
+-- Statement: the converse, on any preorders: an upper adjoint is monotone and cofinal, and `l y` is
+-- the least element of `{x | y ≤ u x}` (Mathlib `GaloisConnection.isLeast_l`).
+example {α β : Type*} [Preorder α] [Preorder β] {l : β → α} {u : α → β}
+    (gc : GaloisConnection l u) :
+    Monotone u ∧ (∀ y, ∃ x, y ≤ u x) ∧ ∀ y, IsLeast {x | y ≤ u x} (l y) :=
+  ⟨gc.monotone_u, fun y => ⟨l y, gc.le_u_l y⟩, fun _ => gc.isLeast_l⟩
+
+-- Statement: so on this carrier class, monotone and cofinal is exactly having a lower adjoint.
+example {α : Type*} [ConditionallyCompleteLinearOrderBot α] [WellFoundedLT α] (u : α → α) :
+    (∃ l, GaloisConnection l u) ↔ (Monotone u ∧ ∀ y, ∃ x, y ≤ u x) :=
+  ⟨fun ⟨l, gc⟩ => ⟨gc.monotone_u, fun y => ⟨l y, gc.le_u_l y⟩⟩,
+    fun ⟨hm, hc⟩ => ⟨_, exists_lower_adjoint_of_wellFoundedLT hm hc⟩⟩
+
 /-! ### § V. Controls -/
 
 -- Statement: CONTROL for `descent_lands`, kills `WellFoundedLT`: predecessor on `ℤ` is monotone and
@@ -154,6 +173,10 @@ theorem exists_lower_adjoint_of_wellFoundedLT {α : Type*} [ConditionallyComplet
 example (a : ℤ) (n : ℕ) :
     (fun x : ℤ => x - 1) ((fun x : ℤ => x - 1)^[n] a) ≠ (fun x : ℤ => x - 1)^[n] a :=
   fun h => by simp at h
+
+-- Statement: the predecessor control meets the remaining hypotheses: monotone and deflationary.
+example : Monotone (fun x : ℤ => x - 1) ∧ ∀ x : ℤ, x - 1 ≤ x :=
+  ⟨fun _ _ h => by simpa using h, fun _ => by omega⟩
 
 -- Statement: CONTROL for `climb_never_finite`, injectivity is load-bearing, not the carrier: on `ℕ`
 -- the non-injective `min (x + 1) 5` moves 0 and reaches the fixed point 5 at step 5. First
@@ -166,6 +189,10 @@ example : (fun x : ℕ => min (x + 1) 5)^[5] 0 = 5 ∧ (fun x : ℕ => min (x + 
 example (n : ℕ) :
     (fun x : ℕ => x + 1) ((fun x : ℕ => x + 1)^[n] 0) ≠ (fun x : ℕ => x + 1)^[n] 0 := by
   simp
+
+-- Statement: the successor control meets the remaining hypotheses: monotone and inflationary.
+example : Monotone (fun x : ℕ => x + 1) ∧ ∀ x : ℕ, x ≤ x + 1 :=
+  ⟨fun _ _ h => by simpa using h, fun _ => by omega⟩
 
 /-- `Statement:` the map on `ℝ` that is the identity on `x ≤ 0` and `x + 1` on `x > 0`. -/
 noncomputable def jumpR (x : ℝ) : ℝ := if x ≤ 0 then x else x + 1
@@ -188,6 +215,108 @@ theorem jumpR_no_lower_adjoint : ¬ ∃ l : ℝ → ℝ, GaloisConnection l jump
     have := hpos (e / 2) (by linarith); linarith
   have := (gc _ _).1 h0
   unfold jumpR at this; rw [ite_eq_left_of_eq_true _ _ (eq_true le_rfl)] at this; norm_num at this
+
+-- Statement: `jumpR` is cofinal.
+example : ∀ y : ℝ, ∃ x, y ≤ jumpR x := by
+  intro y
+  refine ⟨|y| + 1, ?_⟩
+  unfold jumpR
+  split_ifs with h <;> linarith [abs_nonneg y, le_abs_self y]
+
+-- Statement: `ℝ` has no least element, so `jumpR` also drops the least element the theorem assumes.
+example : ¬ ∃ b : ℝ, ∀ x, b ≤ x := fun ⟨b, hb⟩ => by linarith [hb (b - 1)]
+
+/-- `Statement:` the map on `ℝ≥0` that is the identity on `x ≤ 1` and `x + 1` on `x > 1`. -/
+noncomputable def jumpNN (x : NNReal) : NNReal := if x ≤ 1 then x else x + 1
+
+/-- `Statement:` `jumpNN` is monotone. -/
+theorem jumpNN_mono : Monotone jumpNN := by
+  intro x y h
+  unfold jumpNN
+  split_ifs with h1 h2 h2
+  · exact h
+  · exact h.trans le_self_add
+  · exact absurd (h.trans h2) h1
+  · exact add_le_add_left h 1
+
+/-- `Statement:` `jumpNN` is cofinal. -/
+theorem jumpNN_cofinal : ∀ y : NNReal, ∃ x, y ≤ jumpNN x := by
+  intro y
+  refine ⟨y + 1, ?_⟩
+  unfold jumpNN
+  split_ifs with h
+  · exact le_self_add
+  · exact le_self_add.trans le_self_add
+
+/-- `Statement:` CONTROL for `exists_lower_adjoint_of_wellFoundedLT` isolating `WellFoundedLT`: `ℝ≥0`
+has a least element and `jumpNN` is monotone and cofinal, yet has no lower adjoint. First unjustified
+step without it: `csInf_mem`, since `{x | 2 ≤ jumpNN x}` is `(1, ∞)`, with no least element. -/
+theorem jumpNN_no_lower_adjoint : ¬ ∃ l : NNReal → NNReal, GaloisConnection l jumpNN := by
+  rintro ⟨l, gc⟩
+  have hgt : ∀ x : NNReal, 1 < x → l 2 ≤ x := fun x hx => (gc _ _).2 (by
+    unfold jumpNN; rw [ite_eq_right_iff.mpr (fun h => absurd h (not_le.2 hx))]
+    calc (2 : NNReal) = 1 + 1 := by norm_num
+      _ ≤ x + 1 := add_le_add_left hx.le 1)
+  have h1 : l 2 ≤ 1 := le_of_forall_gt_imp_ge_of_dense hgt
+  have h2 := (gc 2 (l 2)).1 le_rfl
+  unfold jumpNN at h2
+  simp only [h1, ↓reduceIte] at h2
+  have : (2 : NNReal) ≤ 1 := h2.trans h1
+  norm_num at this
+
+-- Statement: `ℝ≥0` is not `WellFoundedLT`, and that is the only hypothesis missing: given it, the
+-- theorem applies to `jumpNN`.
+example : ¬ WellFoundedLT NNReal := by
+  intro h
+  obtain ⟨m, hm, hmin⟩ := h.has_min {x : NNReal | 0 < x} ⟨1, show (0 : NNReal) < 1 from one_pos⟩
+  have hm' : (0 : NNReal) < m := hm
+  exact hmin (m / 2) (show (0 : NNReal) < m / 2 from half_pos hm') (half_lt_self hm')
+
+example (_ : WellFoundedLT NNReal) : ∃ l, GaloisConnection l jumpNN :=
+  ⟨_, exists_lower_adjoint_of_wellFoundedLT jumpNN_mono jumpNN_cofinal⟩
+
+-- Statement: CONTROL for `exists_lower_adjoint_of_wellFoundedLT`, kills cofinality: the constant-0
+-- map on `ℕ` is monotone, not cofinal, and has no lower adjoint. First unjustified step without it:
+-- `csInf_mem` on the empty set `{x | 1 ≤ 0}`.
+example : Monotone (fun _ : ℕ => (0 : ℕ)) ∧ ¬ (∀ y : ℕ, ∃ x, y ≤ (fun _ : ℕ => (0 : ℕ)) x) ∧
+    ¬ ∃ l : ℕ → ℕ, GaloisConnection l (fun _ : ℕ => (0 : ℕ)) := by
+  refine ⟨fun _ _ _ => le_rfl, fun h => by obtain ⟨_, hx⟩ := h 1; simp at hx, ?_⟩
+  rintro ⟨l, hl⟩
+  have := (hl 1 (l 1)).1 le_rfl
+  simp at this
+
+-- Statement: landing does not imply having an adjoint: the same constant-0 map is monotone and
+-- deflationary, so it lands (here at step 1), with no lower adjoint by the control above.
+example (a : ℕ) : (∀ x : ℕ, (fun _ : ℕ => (0 : ℕ)) x ≤ x) ∧ (fun _ : ℕ => (0 : ℕ))^[1] a = 0 ∧
+    (fun _ : ℕ => (0 : ℕ)) 0 = 0 :=
+  ⟨fun _ => Nat.zero_le _, rfl, rfl⟩
+
+-- Statement: CONTROL for `template_descent`, kills `x ≤ f x`: truncated predecessor and successor on
+-- `ℕ` form a Galois connection, the predecessor is not inflationary, and iterating the successor from
+-- 1 never reaches the greatest fixed point of `f` at or below 1. First unjustified step without it:
+-- `gc_upper_deflationary`.
+example : GaloisConnection (fun x : ℕ => x - 1) (fun y : ℕ => y + 1) ∧ ¬ (∀ x : ℕ, x ≤ x - 1) ∧
+    ¬ ∃ n, IsGreatest {p : ℕ | p - 1 = p ∧ p ≤ 1} ((fun y : ℕ => y + 1)^[n] 1) := by
+  refine ⟨fun x y => by show x - 1 ≤ y ↔ x ≤ y + 1; omega, fun h => by have := h 1; omega, ?_⟩
+  have it : ∀ n, (fun y : ℕ => y + 1)^[n] 1 = n + 1 := by
+    intro n; induction n with
+    | zero => rfl
+    | succ n ih => rw [Function.iterate_succ_apply', ih]
+  rintro ⟨n, hmem, _⟩
+  obtain ⟨h1, _⟩ := hmem
+  rw [it] at h1
+  omega
+
+-- Statement: CONTROL for the converse of `no_upper_adjoint_of_moves_bot`: fixing ⊥ of `Bool × Bool`
+-- is not sufficient. This monotone map fixes ⊥ and has no upper adjoint. First unjustified step:
+-- `GaloisConnection.l_sup`, since `f ((true, false) ⊔ (false, true)) = (true, true)`.
+example : ∃ f : Bool × Bool → Bool × Bool, Monotone f ∧ f ⊥ = ⊥ ∧ ¬ ∃ g, GaloisConnection f g := by
+  refine ⟨fun p => if p = (true, true) then (true, true) else if p = (false, false) then (false, false)
+    else (true, false), by decide, by decide, ?_⟩
+  rintro ⟨g, gc⟩
+  have := gc.l_sup (a₁ := ((true, false) : Bool × Bool)) (a₂ := ((false, true) : Bool × Bool))
+  revert this
+  decide
 
 /-- `Statement:` `round` on `ℝ` is the upper adjoint of `y ↦ ⌈y⌉ - 1/2`. -/
 theorem round_gc :
@@ -220,4 +349,8 @@ open ZeroParadox
 #print axioms jumpR_mono
 #print axioms jumpR_no_lower_adjoint
 #print axioms round_gc
+#print axioms jumpNN
+#print axioms jumpNN_mono
+#print axioms jumpNN_cofinal
+#print axioms jumpNN_no_lower_adjoint
 end PurityCheck
