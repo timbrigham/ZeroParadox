@@ -920,6 +920,33 @@ example : ¬ ∀ (f : ZMod (2 ^ 2) → ℝ) (T : Cells 2), (walshCellBasis 2).re
   rw [hI] at h2
   simp [walsh_padicTape_zero, c, e] at h2
 
+/-! ### § H. The Walsh products, one stage at a time -/
+
+/-- `Statement:` for `n ∉ S`, `walsh (insert n S) w = walsh S w * walsh {n} w`. -/
+theorem walsh_insert {n : ℕ} {S : Finset ℕ} (h : n ∉ S) (w : ℕ → Bool) :
+    walsh (insert n S) w = walsh S w * walsh {n} w := by
+  rw [walsh, walsh, walsh, Finset.prod_insert h, Finset.prod_singleton, mul_comm]
+
+-- Statement: the product on two stages is the product of the one-stage readouts.
+example (w : ℕ → Bool) : walsh {0, 1} w = walsh {0} w * walsh {1} w := by
+  rw [walsh_insert (by simp), mul_comm]
+
+/-- `Statement:` the Walsh products on the subsets of `range (n + 1)` are those on the subsets of
+`range n` together with each of those times `walsh {n}`. -/
+theorem walsh_image_powerset_range_succ (n : ℕ) :
+    walsh '' ((Finset.range (n + 1)).powerset : Set (Finset ℕ)) =
+      walsh '' ((Finset.range n).powerset : Set (Finset ℕ)) ∪
+        (fun S w => walsh S w * walsh {n} w) '' ((Finset.range n).powerset : Set (Finset ℕ)) := by
+  rw [Finset.range_add_one, Finset.powerset_insert, Finset.coe_union, Set.image_union,
+    Finset.coe_image, Set.image_image]
+  congr 1
+  refine Set.image_congr fun S hS => ?_
+  funext w
+  exact walsh_insert (fun h => Finset.notMem_range_self
+    (Finset.mem_powerset.1 (Finset.mem_coe.1 hS) h)) w
+
+-- Reading: each added stage doubles the bank; the tensor-product (Kronecker) form is not stated here.
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -986,4 +1013,6 @@ open ZeroParadox
 #print axioms walshCellBasis_repr_eq_integral_iff_orthonormal
 #print axioms walsh_orthonormal_iff_integral_comp_toZModPow_eq
 #print axioms walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq
+#print axioms walsh_insert
+#print axioms walsh_image_powerset_range_succ
 end PurityCheck
