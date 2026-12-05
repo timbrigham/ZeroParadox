@@ -5499,4 +5499,17 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.doubling_counter_two_ne_zero_not_isUnit -- Statement: one way: a counter on a nontrivial commutative ring forces `2 ≠ 0` and 2 not a unit; the converse fails at `ZMod 4` and `ℤ × ℚ`
 #check @ZeroParadox.q2_not_leavesByRun_zero    -- Statement: LIMIT — 0 of `ℚ_[2]` never leaves under doubling; `machine_leavesByRun` leaves `c₀`, ⊥ of `MachinePhase`
 
+/-! ### § XL. Operators on `Ordinal`: normal functions, their derivatives, and where the Veblen ladder's closure from below stops -/
+-- Reading: CARRIER — one carrier, `Ordinal`; UP for a normal map `f` is `nfp f`, its landings the values of
+-- `deriv f`; each result beside its control in `ZeroParadox/Ordinal/NormalBand.lean`. "Complete" has two
+-- readings there, closure and generation, and the second fails at ω for finitely many derivative steps, and at Γ₀ for closure from below.
+#check @ZeroParadox.nfp_eq_deriv_add_one_of_band -- Statement: for normal `f`, `deriv f o < a ≤ deriv f (o + 1)` gives `nfp f a = deriv f (o + 1)`; the successor map and a map discontinuous at ω are the controls
+#check @ZeroParadox.exists_unique_nfp_eq_deriv -- Statement: for normal `f`, every seed lands at `deriv f o` for exactly one `o`
+#check @ZeroParadox.nfp_veblen_band            -- Statement: the same band for every level `veblen β`, between consecutive values of `veblen (β + 1)`
+#check @ZeroParadox.nfp_op_band                -- Statement: for `op` monotone in each argument, a floor base climbing to `q` and `q` absorbing every base below it, every base in `[p, q)` lands at `q`; `band_add`, `band_mul`, `band_opow` are addition, multiplication and exponentiation
+#check @ZeroParadox.deriv_iterate_one_add      -- Statement: `n` derivative steps from `1 + ·` give `ω ^ n + ·`; `ω ^ ·` is no translation (`opow_ne_add`)
+#check @ZeroParadox.veblen_omega0_ne_deriv_iterate -- Statement: `veblen ω` is no finite derivative iterate of `ω ^ ·`, while `veblen n` is the `n`-th (`veblen_natCast_eq_deriv_iterate`)
+#check @ZeroParadox.diagonal_ne_veblen         -- Statement: the normal diagonal `x ↦ veblen x 0` is no level `veblen o`
+#check @ZeroParadox.isPrincipal_veblen_gamma   -- Statement: every `Γ_ o` is principal under `veblen`; Γ₀ is the least positive one (`gamma_zero_le_of_isPrincipal_veblen`); CONTROL ε₀ is not
+
 end DieCannotBeIndex
