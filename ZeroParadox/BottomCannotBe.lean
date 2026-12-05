@@ -78,6 +78,7 @@ import ZeroParadox.Order.SnapMotion
 import ZeroParadox.Information.FairCoinLadder
 import ZeroParadox.Information.WalshCoin
 import ZeroParadox.Information.WalshTensor
+import ZeroParadox.Valuation.BallTree
 import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.Order.FixedPoints
 import Mathlib.SetTheory.Ordinal.FixedPoint
@@ -845,8 +846,46 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: a tree automorphism of the depth-`n` words acts factorwise iff it is a level flip (same
 -- file, § F).
 #check @ZeroParadox.IsTreeAut.actsFactorwise_iff
+-- Statement: in a star-ordered `ℝ`-algebra, a CHSH tuple whose `A` pair or `B` pair commutes has CHSH
+-- combination `≤ 2` (`ZeroParadox/State/QubitCHSH.lean`, § I-b).
+#check @ZeroParadox.chsh_le_two_of_comm
+-- Statement: a CHSH combination not `≤ 2` forces both pairs to fail to commute (same file, § I-b).
+#check @ZeroParadox.not_comm_of_chsh_not_le_two
+-- Statement: for a unit `v` and diagonal `±1` observables, the CHSH quadratic form at `v` is the integral
+-- of the pointwise CHSH combination under the Born weights `bornPMF v` (same file, § I-b).
+#check @ZeroParadox.diagonal_chsh_eq_integral
+-- Statement: `zxOp`, the CHSH combination of `pauliZR` and `pauliXR = hadamard pauliZR hadamard` on each
+-- letter, is not `≤ 2` (`ZeroParadox/Information/WalshTensor.lean`, § G).
+#check @ZeroParadox.zxOp_not_le_two
+-- Statement: each word indicator against each column of `hadN n` has squared inner product `1` against
+-- column squared norm `2 ^ n` (mutually unbiased bases; same file, § H).
+#check @ZeroParadox.word_walsh_unbiased
+-- Statement: for `f ≠ 0`, `2 ^ n ≤` the support size of `f` times that of `hadN n *ᵥ f` (Donoho–Stark;
+-- same file, § H).
+#check @ZeroParadox.walsh_uncertainty
 -- Statement: every graph automorphism of `tree` fixes `root` (`ZeroParadox/Valuation/PadicTree.lean`).
 #check @ZeroParadox.treeIso_fixes_root
+-- Statement: `tree` embeds in a tree in which every vertex has exactly three neighbours, the tree of
+-- closed balls of `ℚ_[2]` (`ZeroParadox/Valuation/BallTree.lean`, § IV; `EmbedsInThreeRegularTree`).
+#check @ZeroParadox.BallTree.embedsInThreeRegularTree
+-- Statement: `z ↦ 2 z` sends `ball 0 0`, the image of `root`, to `ball 1 0 ≠ ball 0 0` (same file, § VI).
+#check @ZeroParadox.BallTree.scale_moves_root
+-- Statement: `z ↦ -1 - z` fixes `ball 0 0` and exchanges `ball 1 0` and `ball 1 1` (same file, § VII).
+#check @ZeroParadox.BallTree.comp_fixes_root_swaps
+-- Statement: every vertex of `BTgraph` has neighbour set in bijection with the projective line over
+-- the field with two elements (same file, § X).
+#check @ZeroParadox.BallTree.neighborSet_equiv_projLine
+-- Statement: CONTROL: in the rooted `tree`, `root` has two neighbours (same file, § X).
+#check @ZeroParadox.BallTree.tree_root_nbrs_equiv
+-- Statement: automorphisms fixing `ball 0 0` realize all six permutations of its three neighbours
+-- (same file, § XII).
+#check @ZeroParadox.BallTree.stabiliser_acts_fully
+-- Statement: CONTROL: every automorphism of `tree` is an involution on `root`'s neighbours (§ XII).
+#check @ZeroParadox.BallTree.tree_root_nbr_involutive
+-- Statement: each vertex of `BTgraph` has exactly one neighbour containing it (same file, § XV).
+#check @ZeroParadox.BallTree.parent_unique
+-- Statement: inversion does not commute with that parent map at `ball 0 0` (same file, § XV).
+#check @ZeroParadox.BallTree.invIso_breaks_parent
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

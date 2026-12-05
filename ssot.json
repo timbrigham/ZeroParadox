@@ -482638,8 +482638,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6297,
-        "files": 292
+        "declarations": 6426,
+        "files": 293
       },
       "entries": [
         {
@@ -484010,6 +484010,43 @@
           "verify": {
             "axioms": [],
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "01924ee1-b28f-48cc-8551-06cf66193691",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso_breaks_parent",
+            "short": "invIso_breaks_parent"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso_breaks_parent",
+            "short": "invIso_breaks_parent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -487139,6 +487176,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "05002317-d7a3-4b1f-adb5-06a78ca05b9c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.Realizes",
+            "short": "Realizes"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.Realizes",
+            "short": "Realizes",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "05055468-6d58-4bfe-bed2-b69c3b99db43",
           "new": {
             "file": "ZeroParadox/Information/Surprisal.lean",
@@ -488652,6 +488726,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "069778ea-4b48-4767-a70b-494956820e67",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_append",
+            "short": "val_append"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_append",
+            "short": "val_append",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -493706,6 +493817,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0baa6448-3f8e-41df-ba6d-31778bfa22ea",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.Ch",
+            "short": "Ch"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.Ch",
+            "short": "Ch",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0bc4b1b2-ab8b-4ef0-bb77-5d1ac0f7539e",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -497179,6 +497327,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0f0ae148-f112-4bec-bb42-96795499e522",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff_ball",
+            "short": "aff_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff_ball",
+            "short": "aff_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree simp lemmas",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0f0f3a5d-6808-4d8f-b8a0-5b0b240fd41d",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -498074,6 +498259,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "1023dd24-e02e-4344-b240-87aeffa2524f",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.BTgraph",
+            "short": "BTgraph"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.BTgraph",
+            "short": "BTgraph",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "10345751-67f1-4244-ad3a-34786a4f4319",
           "new": {
@@ -498137,6 +498359,43 @@
             ]
           },
           "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "104283bb-910d-48de-aa93-b5d3bb55720d",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_neg_one'",
+            "short": "norm_neg_one'"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_neg_one'",
+            "short": "norm_neg_one'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -499182,6 +499441,43 @@
             ]
           },
           "reason": "new HEAD declarations (APG decoration existence, choice-free; fan control)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "111db419-a3da-4659-860e-1a4b4e4b97f1",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_mul",
+            "short": "N_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_mul",
+            "short": "N_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -501119,6 +501415,43 @@
             ]
           },
           "reason": "die-negswap-1111: negation on the double-negation layer as the pole swap (PoleCorners § VI); the corner's DNE reduction to excluded middle (Die § III); Escardó searchability against Bool-valued OVER (Die § XXIII); Tim 'Land it' 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1358b29d-d5f2-4b59-a68a-54f3fe8825ab",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_parent_moves",
+            "short": "scale_parent_moves"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_parent_moves",
+            "short": "scale_parent_moves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -504415,6 +504748,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "171d93d5-fade-44a1-92c2-f1d7af588b82",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_nat_sub_iff",
+            "short": "N_nat_sub_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_nat_sub_iff",
+            "short": "N_nat_sub_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1721e5f0-5e01-4abe-b33e-9b3f9d01c1cc",
           "new": {
             "file": "ZeroParadox/Category/DiagonalWitness.lean",
@@ -505123,6 +505493,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "17e1b043-85a3-4f4c-91f7-02b26ac2594f",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.neg_half_not_int",
+            "short": "neg_half_not_int"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.neg_half_not_int",
+            "short": "neg_half_not_int",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "17ea22b3-a950-41b5-9eb3-a9759e61c351",
           "new": {
             "file": "ZeroParadox/Valuation/PadicBallWave.lean",
@@ -505715,6 +506122,43 @@
             ]
           },
           "reason": "Kolmogorov complexity against an InfinitudeFloor valuation on N: bound from object to computable cx holds, reverse fails on an infinite fibre, both along 2^k (D-1201-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "18b1d22b-12f4-48b5-98da-64f67f7e8bf7",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ch_congr",
+            "short": "ch_congr"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ch_congr",
+            "short": "ch_congr",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -509556,6 +510000,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1cdebef2-a663-4b07-a41e-a296408abf16",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso",
+            "short": "invIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso",
+            "short": "invIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1cdf7a06-2ad2-4f5e-bb5e-5e45d00de3a7",
           "new": {
             "file": "ZeroParadox/Information/FairCoinLadder.lean",
@@ -510516,6 +510997,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1e07aa66-baf6-4da1-8985-91d49af3e799",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso_fixes_root_moves_cut",
+            "short": "invIso_fixes_root_moves_cut"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso_fixes_root_moves_cut",
+            "short": "invIso_fixes_root_moves_cut",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1e122885-7106-479e-b278-e7481f45b00f",
           "new": {
             "file": "ZeroParadox/State/QubitSign.lean",
@@ -510695,6 +511213,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/Disjunctive.lean: disjunctive (rich) sequences; all-false control; choice-free primitive recursive Champernowne-style witness; fair-coin tape disjunctive a.s. (infinite monkey, 2nd Borel-Cantelli); hypothesis-form presence of every Code's word. PRESENCE only, no execution.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1e52c389-11af-4fdd-9b99-ceaba14b2696",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_phi_cons",
+            "short": "scale_phi_cons"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_phi_cons",
+            "short": "scale_phi_cons",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -511209,6 +511764,43 @@
             ]
           },
           "reason": "Clock and dial (Tim ruling 14): carry as the die's interleaving pairing of a frozen dial with the successor clock, and Chalmers 1996 section 4 Claim as a strict Hom onto ofFun g, onto iff the dial values cover the states; Bool dial vs three self-loops as the control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1f2d829b-0631-4969-8294-f978a7d95b3b",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff",
+            "short": "aff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff",
+            "short": "aff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -512535,6 +513127,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "20d5471b-24d1-47e0-8833-4b528b2e23a2",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_moves_root",
+            "short": "scale_moves_root"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_moves_root",
+            "short": "scale_moves_root",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "20d91945-7042-48c9-9279-6d00e37081d5",
           "new": {
             "file": "ZeroParadox/Multihomed/LimitMotion.lean",
@@ -513098,6 +513727,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "214d548d-65fe-40fb-8ac5-4d19de79a336",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV",
+            "short": "invV"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV",
+            "short": "invV",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "215962a2-6dcc-4b2b-9d6c-f546fbd16ca3",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -513563,6 +514229,43 @@
             ]
           },
           "reason": "DieBranches § IV-V: branch-map shift square, closed embedding, PiNat metric (x1/2), Z_2 composite, not-relabelling, complement x -> -1 - x (2026-11-21).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "221130f7-62e0-4dc7-baf3-ffe7472f9dce",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.hnorm",
+            "short": "hnorm"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.hnorm",
+            "short": "hnorm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -514127,6 +514830,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "22c6d0fa-502b-4e1a-9ca0-7e5a8377b535",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_rev",
+            "short": "val_rev"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_rev",
+            "short": "val_rev",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "22ef381f-f4cc-42b5-b873-bb277f4db370",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -514636,6 +515376,43 @@
             ]
           },
           "reason": "Section V of GroundZero: the well-founded coalgebra predicate applied to step functions = halting",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "238918d2-8879-40be-947d-5e203f7fe165",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_sub",
+            "short": "N_sub"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_sub",
+            "short": "N_sub",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -515288,6 +516065,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2457a60f-0838-4651-8d8a-cdbbd83e0870",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_succ_of_lt",
+            "short": "N_succ_of_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_succ_of_lt",
+            "short": "N_succ_of_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "245a789d-4203-4ce7-a50a-31c1f1c30815",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -515353,6 +516167,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2466725e-9dad-48d9-a9ec-8613757e1f85",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.two_mul_image_ballLine",
+            "short": "two_mul_image_ballLine"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.two_mul_image_ballLine",
+            "short": "two_mul_image_ballLine",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -516021,6 +516872,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "254e979e-067b-4e6c-b3ad-b8ff89095c7c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_inv_mul_inv",
+            "short": "norm_inv_mul_inv"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_inv_mul_inv",
+            "short": "norm_inv_mul_inv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -517214,6 +518102,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "26c571c9-eae9-447b-81e5-4f72584012cc",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.cyc3",
+            "short": "cyc3"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.cyc3",
+            "short": "cyc3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "26c86050-4bb5-4cdc-b951-d1be2123c6c4",
           "new": {
             "file": "ZeroParadox/Information/FairCoinLadder.lean",
@@ -517722,6 +518647,43 @@
             ]
           },
           "reason": "UpAndOver corner field (Tim ruling 2026-10-02): moves and open_landing derived from corner as theorems",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "272af103-7d53-4f6e-9443-5d9bc1da08d6",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_ball",
+            "short": "scale_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_ball",
+            "short": "scale_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -518409,6 +519371,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "27d038c8-55e4-42b0-a51f-5e4e9649cf83",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_ball_of_N",
+            "short": "invV_ball_of_N"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_ball_of_N",
+            "short": "invV_ball_of_N",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "27d4d1f3-7a91-460f-90f7-4a0023f391f0",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -518617,6 +519616,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2802e8f0-9773-4178-ab2f-45060e198348",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_inv_sub",
+            "short": "N_inv_sub"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_inv_sub",
+            "short": "N_inv_sub",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -524205,6 +525241,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2e03fa29-09c0-4f79-9adf-eaeff3918180",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.bt_acyclic",
+            "short": "bt_acyclic"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.bt_acyclic",
+            "short": "bt_acyclic",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2e114849-df18-4aa1-9297-a9ac0ac02cdf",
           "new": {
             "file": "ZeroParadox/Order/OrbitDichotomy.lean",
@@ -524573,6 +525646,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2e9ebdd9-9c00-4707-bd3a-1b0c9fa334c1",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_inv",
+            "short": "realizes_inv"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_inv",
+            "short": "realizes_inv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2ea09a13-b4dd-45a5-ba3d-7e8be606c71b",
           "new": {
             "file": "ZeroParadox/Valuation/PadicVladimirov.lean",
@@ -524865,6 +525975,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2efd3f05-6008-4133-85d2-125892d5ca16",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_fixes_root_swaps",
+            "short": "comp_fixes_root_swaps"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_fixes_root_swaps",
+            "short": "comp_fixes_root_swaps",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2f02bbe5-dbae-418a-9f39-1dfc5b6332a8",
           "new": {
             "file": "ZeroParadox/Category/LawvereTaboo.lean",
@@ -525112,6 +526259,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2f327387-cc6b-47ac-bcc0-7df16837bfff",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ne_zero_of",
+            "short": "ne_zero_of"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ne_zero_of",
+            "short": "ne_zero_of",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -525520,6 +526704,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2fb5d96a-4f46-47f9-bc9b-497510d4d98f",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.tree_root_nbrs_equiv",
+            "short": "tree_root_nbrs_equiv"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.tree_root_nbrs_equiv",
+            "short": "tree_root_nbrs_equiv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -526340,6 +527561,43 @@
             ]
           },
           "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "308b3344-361c-4db4-a20b-79dade593ba8",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_half_root",
+            "short": "scale_half_root"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_half_root",
+            "short": "scale_half_root",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -529260,6 +530518,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "33e33b44-3b7b-4e8e-a9c5-4eef6715e724",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.bt_isTree",
+            "short": "bt_isTree"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.bt_isTree",
+            "short": "bt_isTree",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "33ebf9ea-c149-45b5-8272-c0cf5532b078",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -529511,6 +530806,43 @@
             "role": []
           },
           "reason": "ninf-retraction-1030: the round trip through ofOption: a left inverse is a right inverse (Escardó's density lemma), hence LPO; LPO data gives NInf ≃ Option ℕ; ofOption onto iff LPO; the round trip as a motion on Option ℕ ⊕ NInf (Die § XXIII); Tim ruling 2026-10-30",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "34440a3b-8817-4bc9-b669-e86a7c24c006",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_two",
+            "short": "norm_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_two",
+            "short": "norm_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -530629,6 +531961,43 @@
             ]
           },
           "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "35958284-5c97-4bc2-a2c9-c161e7212548",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_ball_of_not",
+            "short": "invV_ball_of_not"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_ball_of_not",
+            "short": "invV_ball_of_not",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -533852,6 +535221,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3963d15c-014e-42ea-b9d7-b8d4e6983ad9",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_no_fixed",
+            "short": "scale_no_fixed"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_no_fixed",
+            "short": "scale_no_fixed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3967f1ee-9a5a-41e0-b8c0-001927a60d27",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -536500,6 +537906,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3c3ca677-06f5-4660-b92d-17e26352d48c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ball",
+            "short": "ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ball",
+            "short": "ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3c47bce4-d9de-4cee-b3cf-da969c700e54",
           "new": {
             "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
@@ -536601,6 +538044,43 @@
             ]
           },
           "reason": "die-sameness-1119: levels of the die isomorphism (StrictIso bare, HomeoIso, LipIso with continuity defaults), identities, the N/Q control, and lmIsoOfConj at the HomeoIso level. Tim ruling 2026-11-19 (three-structure chain)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3c78bb42-1db9-4666-b3e2-858d4472088f",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.reach_up",
+            "short": "reach_up"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.reach_up",
+            "short": "reach_up",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -538015,6 +539495,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3e1bd4dc-975e-4b45-b06e-97acf36c6bb6",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.exists_N",
+            "short": "exists_N"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.exists_N",
+            "short": "exists_N",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3e2d1a16-73c1-47c2-9041-5f722406b330",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -538754,6 +540271,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3eede45c-3436-408c-8f4c-137a8e13218a",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.rFlip_fixed_iff",
+            "short": "rFlip_fixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.rFlip_fixed_iff",
+            "short": "rFlip_fixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -540315,6 +541869,43 @@
             "role": []
           },
           "reason": "die-double-1111: Motion.StrictIso is equivalent to an iso in Mathlib's Endofunctor.Coalgebra (StrictIso.equivCoalgIso, choice-free, Die § XXVI); R-PRIORART adoption of the standard framing",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "40c1f079-076f-42b9-a88c-c2c6dd9029b5",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nb_injective",
+            "short": "nb_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nb_injective",
+            "short": "nb_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -543743,6 +545334,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "444a3551-fc65-49d2-9505-c04abed8f282",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.threeRegular",
+            "short": "threeRegular"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.threeRegular",
+            "short": "threeRegular",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "44586693-46dd-4676-aab9-e1d1a185a576",
           "new": {
             "file": "ZeroParadox/Order/PerspectiveReplication.lean",
@@ -544030,6 +545658,43 @@
             ]
           },
           "reason": "Round 22: emit the printer's own type-walk (two rfl theorems differing only in binder type) and the load-bearing addition premise that was asserted in one file and consumed in another.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "44d2932b-e81f-4ec4-aabc-c312e61f888e",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_two'",
+            "short": "norm_two'"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_two'",
+            "short": "norm_two'",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -547949,6 +549614,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "49278988-1686-46bb-8f7c-1c5492ffa79a",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.exists_ball",
+            "short": "exists_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.exists_ball",
+            "short": "exists_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "492b2048-6f9f-467a-8a7f-1f9a2d3c91b1",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTapeSnap.lean",
@@ -548384,6 +550086,43 @@
             ]
           },
           "reason": "D-22: promote the involutive-fork witnesses from private/physics-bridge into a tracked file so Wall.lean's NO-GO table row is citable",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "498f3005-7a72-4251-90f7-d83427194c02",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_eq_of_close",
+            "short": "val_eq_of_close"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_eq_of_close",
+            "short": "val_eq_of_close",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553533,6 +555272,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4f2e8f6c-9eb6-4131-8c5f-122d4ce72025",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_iff_val",
+            "short": "N_iff_val"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_iff_val",
+            "short": "N_iff_val",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4f43008c-34bf-4e16-80e9-de1cbf02ee0a",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -555550,6 +557326,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "517eae3b-2c21-4f31-9ee1-9a60cfd894ea",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ne_zero_of_not_N",
+            "short": "ne_zero_of_not_N"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ne_zero_of_not_N",
+            "short": "ne_zero_of_not_N",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5181e63c-b073-4527-8e19-60e45e2e8dca",
           "new": {
@@ -556210,6 +558023,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "51fbed0b-8766-4a35-94f1-18651f2afa95",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.adj_ball",
+            "short": "adj_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.adj_ball",
+            "short": "adj_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -566775,6 +568625,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5d44dfa2-28e3-4cf3-a195-74f75a6e1bb0",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_iff_mem_ballLine",
+            "short": "N_iff_mem_ballLine"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_iff_mem_ballLine",
+            "short": "N_iff_mem_ballLine",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5d45288d-2721-4df6-8c91-5af29a8c6107",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -569456,6 +571343,43 @@
             ]
           },
           "reason": "WalshCoin.lean § G: converse of the depth-n cell lemma (walsh_padicTape_cell_iff) and the Walsh coefficient formula on Z_[2] (basis coordinate = Haar integral; uniqueness of the expansion).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "600b54ab-b498-42a9-b2b1-5019fd007d01",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_inv_of",
+            "short": "norm_inv_of"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_inv_of",
+            "short": "norm_inv_of",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -572646,6 +574570,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "63fecb40-590f-4cb8-8ce3-919bf000ab1d",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ball_eq_iff",
+            "short": "ball_eq_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ball_eq_iff",
+            "short": "ball_eq_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6409acb6-bc0d-4cbb-9130-1d9c15a2fc47",
           "new": {
             "file": "ZeroParadox/Computability/SelfCopyReference.lean",
@@ -574373,6 +576334,43 @@
             "role": []
           },
           "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "65f4f27c-e6cb-44b1-a454-d499a8b3d12b",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.lower_unique",
+            "short": "lower_unique"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.lower_unique",
+            "short": "lower_unique",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -579957,6 +581955,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6bff94fd-ad74-432b-a008-1f486d354b43",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ch_phi_iff",
+            "short": "ch_phi_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ch_phi_iff",
+            "short": "ch_phi_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "withdrawn",
           "id": "6c03f486-a36e-47ef-b8d7-8bd058624dfa",
           "new": {
@@ -583253,6 +585288,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6fb3dc30-2199-4136-ab76-61f7b6d4a08b",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.affRep",
+            "short": "affRep"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.affRep",
+            "short": "affRep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6fbafa81-314a-4b74-9b21-f8894c2fc753",
           "new": {
@@ -583395,6 +585467,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6fe192e0-4bdd-4d8f-8767-0df114214f90",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff_adj",
+            "short": "aff_adj"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff_adj",
+            "short": "aff_adj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -583654,6 +585763,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "703cb1e4-c6cf-46e8-b53c-cef1db3a4bee",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val",
+            "short": "val"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val",
+            "short": "val",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -584366,6 +586512,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7110e0b5-078e-4f43-874b-d0a67b069549",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nb_range",
+            "short": "nb_range"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nb_range",
+            "short": "nb_range",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "71476d9e-a416-4762-9210-6c1706c2d84e",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -584614,6 +586797,43 @@
             ]
           },
           "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "71aed45a-efc1-4a4c-996e-7234bcff9100",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_nb00",
+            "short": "comp_nb00"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_nb00",
+            "short": "comp_nb00",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -587932,6 +590152,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "75697aee-9fd1-465f-875a-23a1ffa33a08",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_invol",
+            "short": "invV_invol"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_invol",
+            "short": "invV_invol",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "756d9b04-fe8a-44d4-ac42-9a07a5e3036a",
           "new": {
             "file": "ZeroParadox/State/QubitCHSH.lean",
@@ -589816,6 +592073,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7796c132-6d3e-4a6f-a41f-c66361e1d155",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_phi",
+            "short": "comp_phi"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_phi",
+            "short": "comp_phi",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -592501,6 +594795,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7a9af5e7-6994-47d0-b98f-beab80617c83",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_one",
+            "short": "realizes_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_one",
+            "short": "realizes_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7ab401de-4c48-4f28-b978-4c8cf21d6bfa",
           "new": {
             "file": "ZeroParadox/Order/OrbitDichotomy.lean",
@@ -593242,6 +595573,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7bb72b85-a322-4c7e-a98a-152630e99be7",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp",
+            "short": "comp"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp",
+            "short": "comp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7bc35905-924f-4e17-be8c-b09d259a593a",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -593909,6 +596277,43 @@
             "role": []
           },
           "reason": "ninf-retraction-1030: the round trip through ofOption: a left inverse is a right inverse (Escardó's density lemma), hence LPO; LPO data gives NInf ≃ Option ℕ; ofOption onto iff LPO; the round trip as a motion on Option ℕ ⊕ NInf (Die § XXIII); Tim ruling 2026-10-30",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7c5a0bba-b259-4553-b834-d24152f9702c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_swapN1",
+            "short": "realizes_swapN1"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_swapN1",
+            "short": "realizes_swapN1",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -597043,6 +599448,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7f7a5d67-d3d5-4c06-a265-ce6c59c441b0",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_fixes_ray",
+            "short": "comp_fixes_ray"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_fixes_ray",
+            "short": "comp_fixes_ray",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -602084,6 +604526,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "84f009b9-1ad8-48e3-bc6f-10ef91487f16",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.tree_no_three_cycle",
+            "short": "tree_no_three_cycle"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.tree_no_three_cycle",
+            "short": "tree_no_three_cycle",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "85092ad2-5096-4c4b-aca6-b0a3aaef7bf1",
           "new": {
             "file": "ZeroParadox/Order/AdjointTemplate.lean",
@@ -603671,6 +606150,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Valuation/PricedPadicInterface.lean — p-adic Group A priced carrier (29 decls)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "86a355c3-0f9a-4bf1-bce7-461cb778b12c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_phi",
+            "short": "scale_phi"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_phi",
+            "short": "scale_phi",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -607713,6 +610229,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8bb3e85b-4245-430d-acf0-042784ae6e33",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.exists_max_level",
+            "short": "exists_max_level"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.exists_max_level",
+            "short": "exists_max_level",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8bc37000-eb33-4e76-acbb-2ecc5e5c5809",
           "new": {
             "file": "ZeroParadox/State/QubitInterference.lean",
@@ -609090,6 +611643,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8df9ba74-8ab4-40ba-a211-f0081385eeba",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_symm_root",
+            "short": "scale_symm_root"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_symm_root",
+            "short": "scale_symm_root",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8dfea600-4af0-4ac1-8b8e-3297c6475190",
           "new": {
             "file": "ZeroParadox/Order/Snap.lean",
@@ -609537,6 +612127,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8e5abb8a-4d94-4223-b6b6-e96b0b5b6840",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_mono",
+            "short": "N_mono"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_mono",
+            "short": "N_mono",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8e5d89b6-9622-4c34-bc55-25b9908b8597",
           "new": {
             "file": "ZeroParadox/Settheory/GraphBisim.lean",
@@ -609711,6 +612338,43 @@
             ]
           },
           "reason": "Orbit family as die motions, with controls and obstructions (ZeroParadox/Multihomed/OrbitDie.lean; Tim: \"Land them\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8e98423a-2651-47f2-a1ae-4ec98967b92c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.neighborSet_equiv_projLine",
+            "short": "neighborSet_equiv_projLine"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.neighborSet_equiv_projLine",
+            "short": "neighborSet_equiv_projLine",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611381,6 +614045,43 @@
             "role": []
           },
           "reason": "SnapNucleusConstructive: machine-checked IMPOSSIBILITY - no idempotent endomap of ONote has epsilon-number closed points; obstruction is expressive reach (the carrier cannot name the closure), NOT choice",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "907db143-c2cd-4077-8d91-ae71e5d3c5b8",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.rScale_fixed_iff",
+            "short": "rScale_fixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.rScale_fixed_iff",
+            "short": "rScale_fixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -614323,6 +617024,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "932d16cf-7947-43d9-b5e7-bf5ed2928fc4",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_neg",
+            "short": "N_neg"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_neg",
+            "short": "N_neg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9334c665-f224-4c20-823c-62dae71f4775",
           "new": {
             "file": "ZeroParadox/State/QubitLogic.lean",
@@ -614600,6 +617338,43 @@
             ]
           },
           "reason": "Dipole (pointwise north-south dynamics on the UP leg) in LimitMotion § VI: lmSinkOf, lmDipole, the OnePoint Q2 doubling/halving instance, OVER-level and reverse-partner facts, R and identity controls (Tim ruling 33, 2026-11-22)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9388bff1-60d8-4b46-9caf-1d533836ac7a",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso_involutive",
+            "short": "invIso_involutive"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso_involutive",
+            "short": "invIso_involutive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -617883,6 +620658,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "97631ff4-d856-4c35-90bd-f6bb09b28618",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.three_cycle_at_root",
+            "short": "three_cycle_at_root"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.three_cycle_at_root",
+            "short": "three_cycle_at_root",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "976bc7c2-3be2-4484-8a27-9b15ce62683e",
           "new": {
             "file": "ZeroParadox/Category/RecursiveWellFoundedControl.lean",
@@ -619655,6 +622467,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "990484ce-6652-4aaf-8da6-fe1600231e41",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.mem_ball",
+            "short": "mem_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.mem_ball",
+            "short": "mem_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9906c180-603c-44ad-ab2c-a5ba87615225",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -620837,6 +623686,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9a599d5e-f764-452c-996e-623293004982",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.phi",
+            "short": "phi"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.phi",
+            "short": "phi",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9a6305c9-3e9b-41f2-8f85-17a5134c1d87",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -621650,6 +624536,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9b111b06-b7ec-49bc-a73e-b00c7f07bd2c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.rFlip",
+            "short": "rFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.rFlip",
+            "short": "rFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9b171e4b-bff5-47d1-816e-22dfb6a18322",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -621752,6 +624675,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9b38aa9c-0631-41aa-85c1-4b340352c053",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.adj_iff",
+            "short": "adj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.adj_iff",
+            "short": "adj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -622533,6 +625493,43 @@
             ]
           },
           "reason": "Occurrence.lean completed to Miniature's shape: pole swap (flipPoles involution), the fan-out finding (determinism is what blocks the snap), uniqueness limit, and the capstone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9c79ffdb-59a1-4a2e-9da1-f23ab74c73c9",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ch_resp",
+            "short": "ch_resp"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ch_resp",
+            "short": "ch_resp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -626170,6 +629167,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a008b4a2-ac8d-4dd3-a73f-253804aec5fd",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_zero_one",
+            "short": "N_zero_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_zero_one",
+            "short": "N_zero_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a010351d-a699-4343-bcdc-7d1ec283ab8e",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -627096,6 +630130,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a0c05f72-6863-41e8-8fc6-be4cac9b428c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_zero",
+            "short": "N_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_zero",
+            "short": "N_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -629915,6 +632986,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a49691e1-7044-49ee-9f82-af5eb921f224",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_anti",
+            "short": "N_anti"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_anti",
+            "short": "N_anti",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a49aaa02-fcc8-464a-bc58-be44f5e214f5",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -630644,6 +633752,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a5dd8f46-ca68-46de-924d-bc003c579986",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_scale",
+            "short": "level_scale"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_scale",
+            "short": "level_scale",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -634001,6 +637146,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a9275b7f-3118-4518-937e-162fe6e0f475",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.parent",
+            "short": "parent"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.parent",
+            "short": "parent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a92ba137-8fbd-4d81-af2a-83359c27053d",
           "new": {
             "file": "ZeroParadox/Valuation/PolePassage.lean",
@@ -634362,6 +637544,43 @@
             ]
           },
           "reason": "Die mining landing (ruled 2026-10-21): trap data (emptiness, rank, monotone), no reversal under <, reverse of an injective step, RelHom maps of motions, wheel as a die face",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a9b853bb-2c9e-4cf3-b2f9-31a21d4a4309",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invRep",
+            "short": "invRep"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invRep",
+            "short": "invRep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -635705,6 +638924,43 @@
             ]
           },
           "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ab317f4b-f0e3-4b17-a180-09a6e023df41",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_adj",
+            "short": "invV_adj"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_adj",
+            "short": "invV_adj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637779,6 +641035,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ad4039dd-bcd8-4bc9-a91b-9b54267aa42b",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_lt",
+            "short": "val_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_lt",
+            "short": "val_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -640138,6 +643431,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "af8e7da8-95bb-4157-84bc-b64ec86843b1",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invRep_resp",
+            "short": "invRep_resp"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invRep_resp",
+            "short": "invRep_resp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "af9ecb45-25fd-4aa8-9103-23e8f55a713b",
           "new": {
             "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
@@ -641435,6 +644765,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b0ec2895-3b3d-47b9-aa26-71dea5f8287c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_split",
+            "short": "N_split"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_split",
+            "short": "N_split",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -643227,6 +646594,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b283c28f-4c47-4ac4-b608-2efa0bc18d49",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso_apply",
+            "short": "invIso_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invIso_apply",
+            "short": "invIso_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b2845391-e93c-4876-aa3c-5438979bce1b",
           "new": {
             "file": "ZeroParadox/Category/DiagonalWitness.lean",
@@ -644146,6 +647550,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b398b725-a0b3-4e14-a6ab-e317ae179f04",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level",
+            "short": "level"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level",
+            "short": "level",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -646644,6 +650085,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b623cc5e-6770-4de4-afe0-22b030672a39",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.parent_unique",
+            "short": "parent_unique"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.parent_unique",
+            "short": "parent_unique",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b62c0fde-87e1-46a9-a639-8d76c1dbe940",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -648600,6 +652078,43 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b86b9a0b-93c2-452d-b33c-de3b0b286001",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.adj_level",
+            "short": "adj_level"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.adj_level",
+            "short": "adj_level",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -650721,6 +654236,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ba8c4bab-eb9f-44cb-852a-4f66335572e5",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.stabiliser_acts_fully",
+            "short": "stabiliser_acts_fully"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.stabiliser_acts_fully",
+            "short": "stabiliser_acts_fully",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "baacd1a0-a7a9-400c-a249-f2428ce4127c",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -651726,6 +655278,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bbd5d916-346e-4c07-b2cb-534928dc73d9",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.BT",
+            "short": "BT"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.BT",
+            "short": "BT",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bbd9e4f2-b744-4b26-98c3-0c508952fc0d",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -652271,6 +655860,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/Disjunctive.lean: disjunctive (rich) sequences; all-false control; choice-free primitive recursive Champernowne-style witness; fair-coin tape disjunctive a.s. (infinite monkey, 2nd Borel-Cantelli); hypothesis-form presence of every Code's word. PRESENCE only, no execution.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bc74185a-f254-4d3e-a3da-f548e570b7bc",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.neighborSet_equiv_option",
+            "short": "neighborSet_equiv_option"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.neighborSet_equiv_option",
+            "short": "neighborSet_equiv_option",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -653229,6 +656855,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bd9143b9-dcb5-42ae-a77b-1aef1427b5e6",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_ball",
+            "short": "level_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_ball",
+            "short": "level_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree simp lemmas",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -656876,6 +660539,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c1ee30f2-01fc-4652-87ee-b0cdb7b6aeaa",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.rel",
+            "short": "rel"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.rel",
+            "short": "rel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c1f0a74d-7661-4d8b-93d8-20ba937ba563",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -657085,6 +660785,43 @@
             "role": []
           },
           "reason": "die-bend-1104: Tim's \"bend\" (ruling 38): first-occurrence time det as a Galois insertion of tapes onto NInf, order reversed (Die.lean § XXV)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c22b4e3c-e706-470c-bdae-bd477e7fb108",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.mem",
+            "short": "mem"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.mem",
+            "short": "mem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -659057,6 +662794,43 @@
             ]
           },
           "reason": "Arc p/g carried strengthenings (2026-12-04): every base b > 1 lands above b; omega <= b < epsilon-zero lands at epsilon-zero from every seed at or below it; base epsilon_o lands at epsilon_(o+1) (Bancerek 2009 pointer).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c41d4801-84b9-482c-93c4-efd3d61f14c9",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_add",
+            "short": "N_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N_add",
+            "short": "N_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -661246,6 +665020,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c6340172-39f6-4b97-b55d-79c7ab4bb940",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_swap01",
+            "short": "realizes_swap01"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_swap01",
+            "short": "realizes_swap01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -663743,6 +667554,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c93c371f-ce3f-46eb-8d00-69029073c545",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_swapN0",
+            "short": "realizes_swapN0"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_swapN0",
+            "short": "realizes_swapN0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -668948,6 +672796,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ce7688b8-4dbe-4ed3-a8dc-8e7b62fa172e",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_mul",
+            "short": "realizes_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.realizes_mul",
+            "short": "realizes_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ce811025-1022-46bb-9a59-3619a77230b1",
           "new": {
             "file": "ZeroParadox/Category/LawvereDecidable.lean",
@@ -671832,6 +675717,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d19e46ec-7078-47cf-8c45-d7f86aa9db74",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.adjRel",
+            "short": "adjRel"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.adjRel",
+            "short": "adjRel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d1a0d3e0-a910-4f6d-b492-9b1003331054",
           "new": {
             "file": "ZeroParadox/Settheory/ForkDuality.lean",
@@ -672154,6 +676076,43 @@
             ]
           },
           "reason": "Dial § XIV (Tim 2026-11-28): zooming out on the 2-adic tower ZMod (2^(n+1)) -> ZMod (2^n) is a coarse-graining observer; lumping, reversibility and the arrow erased only at the last zoom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d1fe084e-653a-4ed8-be38-4e33ef39790d",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.parent_ball",
+            "short": "parent_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.parent_ball",
+            "short": "parent_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -672933,6 +676892,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d2adee9f-2aba-4331-9608-3e31fcf223b4",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.embedsInThreeRegularTree",
+            "short": "embedsInThreeRegularTree"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.embedsInThreeRegularTree",
+            "short": "embedsInThreeRegularTree",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -675751,6 +679747,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d581a604-fd75-4165-8eec-aacf819902a4",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.third_nbr_not_in_range",
+            "short": "third_nbr_not_in_range"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.third_nbr_not_in_range",
+            "short": "third_nbr_not_in_range",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d5838ea8-1007-4077-bc68-a55a812cd30f",
           "new": {
             "file": "ZeroParadox/Order/Snap.lean",
@@ -676642,6 +680675,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d6722a6b-f05b-4689-868b-3df06f673b7b",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_two_zpow",
+            "short": "norm_two_zpow"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.norm_two_zpow",
+            "short": "norm_two_zpow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d6842f8b-6008-4cbd-87bd-2b55f8ab660c",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -677491,6 +681561,43 @@
             ]
           },
           "reason": "Succession-as-representation arc: the offset structure, the carrier split, the fiber, and the fiber-supported distribution",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d774e42b-f325-40da-a9b5-dbb763a60e11",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.phi_injective",
+            "short": "phi_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.phi_injective",
+            "short": "phi_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -679975,6 +684082,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "da17eee4-7413-4749-9e7d-383a53277d75",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.reach_le",
+            "short": "reach_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.reach_le",
+            "short": "reach_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -682879,6 +687023,80 @@
           "verify": {
             "axioms": "propext",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dcfbe22c-8d8f-450a-aab2-884d51d57400",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N",
+            "short": "N"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.N",
+            "short": "N",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dd09289f-b96f-43b3-903d-0a4f34814571",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_ball",
+            "short": "comp_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_ball",
+            "short": "comp_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -686766,6 +690984,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e11cc64f-20bd-4253-9a2f-9ee612fdf90c",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_adj_child",
+            "short": "invV_adj_child"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.invV_adj_child",
+            "short": "invV_adj_child",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e1228466-e7c2-4542-83b3-16cebf148949",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -686941,6 +691196,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e1375139-d86d-4500-8a75-75986fcf05c4",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_axis",
+            "short": "scale_axis"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale_axis",
+            "short": "scale_axis",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -689688,6 +693980,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e417d459-54cd-4201-9d42-8284ff562c45",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.not_N_succ_two_pow",
+            "short": "not_N_succ_two_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.not_N_succ_two_pow",
+            "short": "not_N_succ_two_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e4185420-ebdc-4638-9fde-3faa79f5b0ba",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -691473,6 +695802,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e5b5c18b-0fdc-489d-a17b-1f625fe77858",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nbrs_distinct",
+            "short": "nbrs_distinct"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nbrs_distinct",
+            "short": "nbrs_distinct",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e5c09082-f38d-4efa-919c-82c8b390396a",
           "new": {
@@ -692709,6 +697075,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e73aa79b-202c-41a5-8bfe-de7320a026ea",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_inj",
+            "short": "val_inj"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.val_inj",
+            "short": "val_inj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -694137,6 +698540,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e89f1862-b672-4407-bf64-cc627f4fe4e4",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale",
+            "short": "scale"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.scale",
+            "short": "scale",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e8b4e2bf-f59c-4aae-b5a6-0163bfac969c",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -694752,6 +699192,43 @@
             ]
           },
           "reason": "Die computability face (halting as arrival, clock machine), quotients of a motion (drawing vs set: hypersets, codes), carrier-changing steps (wrap, Option), PoleEnds with inhabitation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8fc614d-08d1-4a93-945c-b3aaccfe7659",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.emb",
+            "short": "emb"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.emb",
+            "short": "emb",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -695672,6 +700149,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e9a1d97d-4737-4287-a954-25b185e782c8",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nb",
+            "short": "nb"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nb",
+            "short": "nb",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -699579,6 +704093,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "edd39dba-bd1d-4e0d-ad8f-eca07ffb218a",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.affIso_parent",
+            "short": "affIso_parent"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.affIso_parent",
+            "short": "affIso_parent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "edd4082f-ef9f-439a-9f86-c3a6b4c35273",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -700330,6 +704881,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ee64fa8e-ae3f-4cc5-9f12-fa40c121dc2e",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.tree_root_nbr_involutive",
+            "short": "tree_root_nbr_involutive"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.tree_root_nbr_involutive",
+            "short": "tree_root_nbr_involutive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ee74cedd-b8f2-467d-adc3-5b2f8abecdc2",
           "new": {
             "file": "ZeroParadox/Computability/SelfCopyReference.lean",
@@ -700466,6 +705054,80 @@
             ]
           },
           "reason": "Ruling 281 (batch Q6 D, 2026-11-15, plus Tim's same-day class addition): one tape-to-program decoder (gapDecode, the gap after the start bit read as a code number, ONE CHOICE among many) and the predicate ReachesEveryCode it witnesses; any member reaches the self-printing universal codes with positive probability; controls: constant decoder and gapDecode at p = 1 are non-members (GapDecoder.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ee9c5963-4942-41d1-8165-8a4fb1839cc7",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nb00",
+            "short": "nb00"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.nb00",
+            "short": "nb00",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "eea12631-df7b-4963-a228-685d422a40a2",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.affIso",
+            "short": "affIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.affIso",
+            "short": "affIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -709027,6 +713689,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f8513821-c44a-41f9-ba8d-06b9c00a3254",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_fixed_iff",
+            "short": "comp_fixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.comp_fixed_iff",
+            "short": "comp_fixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f85bbdff-9b42-43ca-9f8d-defdb33f24d9",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -709419,6 +714118,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f8bc6381-e76a-40b3-90e6-2cbb975a20dc",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ballSetoid",
+            "short": "ballSetoid"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.ballSetoid",
+            "short": "ballSetoid",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -712116,6 +716852,43 @@
             ]
           },
           "reason": "New experimental probe RequirementsGap.lean — instance-vs-requirements gap as a fork instance (object-level of Tim's conjecture)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fba9e222-f1e0-439f-bdaa-a26cd90d1dd8",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.eq_of_dvd",
+            "short": "eq_of_dvd"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.eq_of_dvd",
+            "short": "eq_of_dvd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "land_three part 3: BallTree",
           "verify": {
             "axioms": null,
             "sorry_free": null

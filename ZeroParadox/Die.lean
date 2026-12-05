@@ -1920,6 +1920,103 @@ def closedSublattice : CompleteSublattice (Set α) :=
     (fun _ hs => ⟨fun x hx y hy t ht => (hs ht).1 x (hx t ht) y hy,
                   fun x hx b hb t ht => (hs ht).2 x (hx t ht) b hb⟩)
 
+/-! #### § XVII-a. The closed-set lattice: a frame at every motion, Boolean under symmetric moves
+
+`Reading:` standard terms: the closed sets are the open sets of an Alexandrov topology, a frame
+(complete Heyting algebra); Boolean when UP and OVER are symmetric; a one-way step leaves an element
+with no complement (intuitionistic). The motion side: `ZeroParadox/State/QubitLogic.lean`. -/
+
+variable (M) in
+/-- `Statement:` `a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c)` in `M.closedSublattice`, for every motion `M`. -/
+theorem closed_inf_sup (a b c : M.closedSublattice) :
+    a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c) := by
+  apply Subtype.ext
+  exact Set.inter_union_distrib_left (a : Set α) b c
+
+variable (M) in
+/-- `Statement:` `a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b` in `M.closedSublattice` (the frame law). -/
+theorem closed_inf_sSup (a : M.closedSublattice) (s : Set M.closedSublattice) :
+    a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b := by
+  intro x hx
+  have hx' : x ∈ (a : Set α) ∧ x ∈ (↑(sSup s) : Set α) := hx
+  rw [CompleteSublattice.coe_sSup] at hx'
+  obtain ⟨hxa, hxs⟩ := hx'
+  obtain ⟨_, ⟨b, hb, rfl⟩, hxb⟩ := hxs
+  have : a ⊓ b ≤ ⨆ b ∈ s, a ⊓ b := le_iSup₂_of_le b hb le_rfl
+  exact this ⟨hxa, hxb⟩
+
+variable (M) in
+/-- `Statement:` if UP and OVER are symmetric, the complement of a closed set is closed. -/
+theorem closed_compl (hup : ∀ x y, y ∈ M.up x → x ∈ M.up y)
+    (hst : ∀ a b, M.step a b → M.step b a) {S : Set α} (hS : M.Closed S) : M.Closed Sᶜ := by
+  refine ⟨fun x hx y hy hyS => hx ?_, fun x hx b hb hbS => hx ?_⟩
+  · exact hS.1 y hyS x (hup x y hy)
+  · exact hS.2 b hbS x (hst x b hb)
+
+variable (M) in
+/-- `Statement:` if UP and OVER are symmetric, every `a : M.closedSublattice` has a complement. -/
+theorem isCompl_closed (hup : ∀ x y, y ∈ M.up x → x ∈ M.up y)
+    (hst : ∀ a b, M.step a b → M.step b a) (a : M.closedSublattice) :
+    ∃ c : M.closedSublattice, IsCompl a c := by
+  refine ⟨⟨(a : Set α)ᶜ, closed_compl M hup hst a.2⟩, ⟨?_, ?_⟩⟩
+  · rw [disjoint_iff]; apply Subtype.ext
+    exact Set.inter_compl_self (a : Set α)
+  · rw [codisjoint_iff]; apply Subtype.ext
+    exact Set.union_compl_self (a : Set α)
+
+/-- `Statement:` for an involution `g`, `ofFun g` has symmetric UP and symmetric OVER. -/
+theorem ofFun_involutive_symm (g : α → α) (hg : Function.Involutive g) :
+    (∀ x y, y ∈ (ofFun g).up x → x ∈ (ofFun g).up y) ∧
+    (∀ a b, (ofFun g).step a b → (ofFun g).step b a) := by
+  refine ⟨fun x y h => ?_, fun a b h => ?_⟩
+  · have h' : y = x := Part.mem_some_iff.1 h
+    subst h'; exact Part.mem_some _
+  · show a = g b
+    have h' : b = g a := h
+    rw [h', hg]
+
+/-- the motion on `Bool` with trivial UP and the single one-way step `false → true`. -/
+def oneWay : Motion Bool := ofTotal id (fun _ => rfl) (fun a b => a = false ∧ b = true)
+
+/-- `Statement:` `oneWay.Closed {true}`. -/
+theorem oneWay_closed_true : oneWay.Closed {true} :=
+  ⟨fun x hx y hy => by
+    have : y = x := Part.mem_some_iff.1 hy
+    rw [this]; exact hx,
+   fun x hx b hb => hb.2⟩
+
+/-- `Statement:` `{true}` has no complement in `oneWay.closedSublattice`.
+    `Reading:` CONTROL for `isCompl_closed`: drop symmetry and complements fail. -/
+theorem oneWay_not_complemented :
+    ¬ ∃ c : oneWay.closedSublattice,
+      IsCompl (⟨{true}, oneWay_closed_true⟩ : oneWay.closedSublattice) c := by
+  rintro ⟨c, hd, hc⟩
+  have hd' : ({true} ∩ (c : Set Bool)) = ∅ := congrArg Subtype.val (disjoint_iff.1 hd)
+  have hc' : ({true} ∪ (c : Set Bool)) = Set.univ := congrArg Subtype.val (codisjoint_iff.1 hc)
+  have hf : false ∈ (c : Set Bool) := by
+    have : false ∈ ({true} ∪ (c : Set Bool)) := by rw [hc']; trivial
+    simpa using this
+  have ht : true ∈ (c : Set Bool) := c.2.2 false hf true ⟨rfl, rfl⟩
+  have : true ∈ ({true} ∩ (c : Set Bool)) := ⟨rfl, ht⟩
+  rw [hd'] at this; exact this
+
+/-- `Statement:` `oneWay.Closed S ↔ S = ∅ ∨ S = {true} ∨ S = Set.univ`.
+    `Reading:` the three-element chain, a Heyting algebra that is not Boolean. -/
+theorem oneWay_closed_iff (S : Set Bool) :
+    oneWay.Closed S ↔ S = ∅ ∨ S = {true} ∨ S = Set.univ := by
+  constructor
+  · rintro ⟨-, hs⟩
+    by_cases hf : false ∈ S
+    · have ht : true ∈ S := hs false hf true ⟨rfl, rfl⟩
+      right; right; ext b; cases b <;> simp [hf, ht]
+    · by_cases ht : true ∈ S
+      · right; left; ext b; cases b <;> simp [hf, ht]
+      · left; ext b; cases b <;> simp [hf, ht]
+  · rintro (rfl | rfl | rfl)
+    · exact ⟨fun _ h => h.elim, fun _ h => h.elim⟩
+    · exact oneWay_closed_true
+    · exact ⟨fun _ _ _ _ => trivial, fun _ _ _ _ => trivial⟩
+
 section
 -- [ZP port] Lean 4.35: `subset_rfl`/`Subset.trans` on `Set` now go through
 -- `Set.instCompleteAtomicBooleanAlgebra`, which carries `Classical.choice`; erasing the two
@@ -5725,6 +5822,10 @@ def prod (M : Motion α) (N : Motion β) : Motion (α × β) where
     exact ⟨M.up_idem _ _ h.1, N.up_idem _ _ h.2⟩
   step p q := M.step p.1 q.1 ∧ N.step p.2 q.2
 
+-- Statement: the lockstep pairing's closed sets are distributive (`closed_inf_sup` at `M.prod N`).
+example {γ δ : Type} (M : Motion γ) (N : Motion δ) (a b c : (M.prod N).closedSublattice) :
+    a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c) := closed_inf_sup (M.prod N) a b c
+
 /-- `Statement:` the INTERLEAVING pairing: UP componentwise, a step moves one coordinate and fixes
     the other (Mathlib `Prod.GameAdd`). -/
 def aprod (M : Motion α) (N : Motion β) : Motion (α × β) where
@@ -6397,6 +6498,15 @@ open ZeroParadox
 #print axioms ends_ne_iff_nontrivial
 #print axioms Motion.Closed
 #print axioms Motion.closedSublattice
+#print axioms Motion.closed_inf_sup
+#print axioms Motion.closed_inf_sSup
+#print axioms Motion.closed_compl
+#print axioms Motion.isCompl_closed
+#print axioms Motion.ofFun_involutive_symm
+#print axioms Motion.oneWay
+#print axioms Motion.oneWay_closed_true
+#print axioms Motion.oneWay_not_complemented
+#print axioms Motion.oneWay_closed_iff
 #print axioms Motion.restrictInclusion_refl
 #print axioms Motion.restrictInclusion_trans
 #print axioms Motion.instLE

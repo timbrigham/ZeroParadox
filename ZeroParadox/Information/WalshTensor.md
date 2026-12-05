@@ -70,8 +70,8 @@ binary tree and changes nothing elsewhere.
   prefix-monotone map with `[]` in its range (`prefixMono_fixes_nil`). The converse fails: prepend-`0`
   preserves and reflects the prefix order and moves `[]` (`cons_zero_moves_nil`). Moving
   the root needs the unrooted `3`-regular Bruhat–Tits tree of `ℚ₂`, acted on by `PGL(2, ℚ₂)`; whether
-  `tree` embeds in it as a rooted subtree is the open `EmbedsAsRootedSubtree` in `PadicTree.lean`, and
-  nothing here settles it.
+  `tree` embeds in a `3`-regular tree is proved: `BallTree.embedsInThreeRegularTree`
+  (`ZeroParadox/Valuation/BallTree.lean`).
 - Flipping every letter sends the residue `r` to `-1 - r` in `ZMod (2 ^ n)` (`wordResidue_flipAll`); its
   infinite-depth counterpart on ℤ_[2] is `padicTape_neg_one_sub` (`ZeroParadox/Order/DieBranches.lean`
   § V). The control: the level-`0` flip alone is not `r ↦ -1 - r`.

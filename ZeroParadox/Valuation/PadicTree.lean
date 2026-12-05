@@ -25,7 +25,7 @@ Contents:
 2. The boundary. Ends = infinite binary paths `ℕ → Fin 2` ≅ ℤ₂. The all-zeros end `botEnd`
    corresponds to `0 ∈ ℤ₂`, where the 2-adic valuation is ∞ (= ⊤); `endVal` is the combinatorial
    2-adic valuation under ℤ₂ ≅ (ℕ → Fin 2).
-3. An open question. `EmbedsAsRootedSubtree`: this tree embeds as the rooted subtree, at a chosen
+3. The embedding question (sharp form proved in `ZeroParadox/Valuation/BallTree.lean`). `EmbedsAsRootedSubtree`: this tree embeds as the rooted subtree, at a chosen
    end, of a 3-regular tree, the (p+1 = 3)-regular Bruhat-Tits tree of ℚ₂. Stated abstractly
    because the BT-tree type is not a dependency here.
 
@@ -315,9 +315,9 @@ theorem botEnd_val_top : endVal botEnd = ⊤ := by
   unfold endVal
   rw [h, Set.image_empty, sInf_empty]
 
-/-! ## § IV. The embedding question (open) -/
+/-! ## § IV. The embedding question (sharp form proved in `ZeroParadox/Valuation/BallTree.lean`) -/
 
-/-- **Open question (stated, not proved).** This `tree` embeds as the rooted subtree, at a chosen
+/-- **Embedding question (stated here; sharp form proved: `BallTree.embedsInThreeRegularTree`).** This `tree` embeds as the rooted subtree, at a chosen
     end, of a 3-regular tree. The intended witness is the Bruhat-Tits tree of ℚ₂ (which is
     `(p+1) = 3`-regular for `p = 2`), with `root` mapping to a vertex adjacent to the chosen
     boundary end. Stated abstractly because the BT-tree type (arXiv:2505.12933 /
@@ -330,7 +330,7 @@ def EmbedsAsRootedSubtree : Prop :=
 The acyclicity proof used the self-similar structure; here it is as a theorem. The prefix map
 `x ↦ v ++ x` carries the whole tree faithfully onto the subtree `below(v)`: it preserves *and*
 reflects adjacency. So beneath every vertex sits an exact copy of the whole tree. This is the
-in-house analogue of the open question above (does this tree sit as a rooted subtree inside the
+in-house analogue of the embedding question above (does this tree sit as a rooted subtree inside the
 Bruhat-Tits tree?), answered here for the tree inside *itself*. -/
 
 /-- **Self-similarity.** Prefixing by `v` reflects and preserves adjacency, so the subtree below
