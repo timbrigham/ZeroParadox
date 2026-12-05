@@ -1,6 +1,7 @@
 -- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the fibres of B6's log-depth `cnfLogDepth` below ε₀ are the half-open tower intervals; it is P8's tower rank minus one, so `cnf_log_encode` is half of `cnf_encode`, is not injective, and has no left inverse; § IV relativizes the descent to every ordinal floor; § V: one `log ω` step is infinite-to-one, and each of its fixed points absorbs exactly its cell. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Ordinal.B6_CanonicalCNF
 import Mathlib.Tactic
+import ZeroParadox.Order.AdjointTemplate
 
 /-!
 # The fibres of the ordinal log-depth encoding
@@ -556,6 +557,23 @@ example (e : Ordinal.{u}) : Function.IsFixedPt (fun a => log ω a) e ↔ e = 0 �
 example {e : Ordinal.{u}} (he : ω ^ e = e) : Function.IsFixedPt (fun a => log ω a) e :=
   Function.IsFixedPt.to_leftInverse (f := fun a => ω ^ a) he (fun a => log_opow one_lt_omega0 a)
 
+/-- `Statement:` `ω ^ ·` has no upper adjoint: `ω ^ 0 = 1` moves ⊥ of `Ordinal`
+(`no_upper_adjoint_of_moves_bot`). -/
+theorem opow_no_upper_adjoint :
+    ¬ ∃ g : Ordinal.{u} → Ordinal.{u}, GaloisConnection (fun a => ω ^ a) g :=
+  no_upper_adjoint_of_moves_bot (by simp)
+
+/-- `Statement:` so `log ω` is not an upper adjoint of `ω ^ ·`. -/
+example : ¬ GaloisConnection (fun a : Ordinal.{u} => ω ^ a) (fun a => log ω a) :=
+  fun h => opow_no_upper_adjoint ⟨_, h⟩
+
+/-- `Statement:` `ω ^ ·` has the lower adjoint `y ↦ sInf {x | y ≤ ω ^ x}`
+(`exists_lower_adjoint_of_wellFoundedLT`). -/
+theorem opow_lower_gc :
+    GaloisConnection (fun y => sInf {x | y ≤ ω ^ x}) (fun a : Ordinal.{u} => ω ^ a) :=
+  exists_lower_adjoint_of_wellFoundedLT (isNormal_opow one_lt_omega0).monotone
+    fun y => ⟨y, (isNormal_opow one_lt_omega0).strictMono.le_apply⟩
+
 /-- `Statement:` at a fixed point `e` of `log ω`, every iterate from `α ≥ e` stays `≥ e`. -/
 theorem le_iterate_log_of_log_fixed {e : Ordinal.{u}} (he : log ω e = e) (m : ℕ)
     (α : Ordinal.{u}) (h : e ≤ α) : e ≤ (fun a => log ω a)^[m] α := by
@@ -854,6 +872,8 @@ open ZeroParadox
 #print axioms exists_prestep_above
 #print axioms backward_chain
 #print axioms log_fixed_iff
+#print axioms opow_no_upper_adjoint
+#print axioms opow_lower_gc
 #print axioms le_iterate_log_of_log_fixed
 #print axioms exists_iterate_log_eq
 #print axioms iterate_log_stays

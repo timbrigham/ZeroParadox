@@ -482220,8 +482220,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5924,
-        "files": 282
+        "declarations": 5945,
+        "files": 283
       },
       "entries": [
         {
@@ -485332,6 +485332,46 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "03c635d1-df98-4e7d-a76d-5870a5a47d96",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_no_upper_adjoint",
+            "short": "opow_no_upper_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_no_upper_adjoint",
+            "short": "opow_no_upper_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -508581,6 +508621,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1e3bc02a-e3ef-4959-98d1-d655c39df02f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.add_no_upper_adjoint",
+            "short": "add_no_upper_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.add_no_upper_adjoint",
+            "short": "add_no_upper_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1e3f24a9-1aa2-4359-9770-d5116c02ee80",
           "new": {
             "file": "ZeroParadox/Information/Disjunctive.lean",
@@ -513424,6 +513504,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "24f3e6a4-a37c-4ce9-8dff-c797232bbfa2",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mul_two_lower_gc",
+            "short": "mul_two_lower_gc"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mul_two_lower_gc",
+            "short": "mul_two_lower_gc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "251a483a-be4e-4673-9405-f8a2059431ad",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -516383,6 +516501,45 @@
             ]
           },
           "reason": "Dial.lean § X (ruling 129, 2026-11-28): on the Cantor group N -> Bool, a probability measure preserved by every xor translation is a Haar measure and equals fairTape (uniqueness of the Haar probability measure); fairTape is a Haar measure; iff form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "282600cc-0d1f-4853-ac28-c910dffed3eb",
+          "new": {
+            "file": "ZeroParadox/Computability/Kleene.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.firstRecPhi_no_upper_adjoint",
+            "short": "firstRecPhi_no_upper_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/Kleene.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.firstRecPhi_no_upper_adjoint",
+            "short": "firstRecPhi_no_upper_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -530728,6 +530885,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "393b3b22-16ae-4ca5-9a7d-508cb91732f0",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.machinePhase_snap_adjoints",
+            "short": "machinePhase_snap_adjoints"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.machinePhase_snap_adjoints",
+            "short": "machinePhase_snap_adjoints",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3944f560-ed99-4b1f-950f-6520c7e13033",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -533435,6 +533631,44 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3c47bce4-d9de-4cee-b3cf-da969c700e54",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.snapLower",
+            "short": "snapLower"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.snapLower",
+            "short": "snapLower",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -552950,6 +553184,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "53795acd-0bda-48af-80b6-72c4303b074d",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.DiamondM3.join",
+            "short": "join"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.DiamondM3.join",
+            "short": "join",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "537a8b54-2e3f-40ea-80de-b3adfc33b3aa",
           "new": {
             "file": "ZeroParadox/Valuation/BallLine.lean",
@@ -555999,6 +556270,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "57471a5a-0458-4297-95ef-6b7d9aa3012e",
+          "new": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_floor_gc",
+            "short": "ceil_floor_gc"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/RoundingDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceil_floor_gc",
+            "short": "ceil_floor_gc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "57537d63-2c26-499d-aa96-8a1234cbd993",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -557924,6 +558232,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "591cf34c-e396-42b4-8dec-96d2258955b3",
+          "new": {
+            "file": "ZeroParadox/Settheory/Model.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.enat_pred_gc",
+            "short": "enat_pred_gc"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/Model.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.enat_pred_gc",
+            "short": "enat_pred_gc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -569399,6 +569744,44 @@
             ]
           },
           "reason": "New 2026-09-16. THE COMMITMENT, named: that self-application at c is undefined. Can be false — a carrier could floor at a defined value — so it is a hypothesis, never a class field (R-COMMIT).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "669ccbc3-cad0-4dc6-bf51-3f5174e5f732",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.two_mul_lower_gc",
+            "short": "two_mul_lower_gc"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.two_mul_lower_gc",
+            "short": "two_mul_lower_gc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -593990,6 +594373,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8419eafe-c66a-4685-adf9-0683a1ee61cd",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.snapLower_epsilon0_add_one",
+            "short": "snapLower_epsilon0_add_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.snapLower_epsilon0_add_one",
+            "short": "snapLower_epsilon0_add_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "841edb45-c912-4350-8df7-cad9a4e91524",
           "new": {
             "file": "ZeroParadox/Information/CrossingTrials.lean",
@@ -595657,6 +596078,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "862c6904-6458-4b0e-8da8-d3f44aa839ae",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.sup_lower_gc_linear",
+            "short": "sup_lower_gc_linear"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.sup_lower_gc_linear",
+            "short": "sup_lower_gc_linear",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -601177,6 +601637,43 @@
             ]
           },
           "reason": "New files Die.lean + DieCannotBe.lean — the die: order-free Motion, switches, existence premises (provisional)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8dfea600-4af0-4ac1-8b8e-3297c6475190",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.DiamondM3",
+            "short": "DiamondM3"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.DiamondM3",
+            "short": "DiamondM3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -606987,6 +607484,46 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9480ee4e-7266-4f9f-81be-4089f76ad9d1",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.snapNucleus_no_upper_adjoint",
+            "short": "snapNucleus_no_upper_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.snapNucleus_no_upper_adjoint",
+            "short": "snapNucleus_no_upper_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -636486,6 +637023,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b63e8404-76cb-4b0e-b047-777b10bd43f1",
+          "new": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_lower_gc",
+            "short": "opow_lower_gc"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_lower_gc",
+            "short": "opow_lower_gc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b64ecf31-b362-4cf6-946d-6130f60ffec0",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -663222,6 +663797,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d4d9813d-49c1-4799-8634-37f77dfa2e17",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.instZPSemilatticeDiamondM3",
+            "short": "instZPSemilatticeDiamondM3"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.instZPSemilatticeDiamondM3",
+            "short": "instZPSemilatticeDiamondM3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d4e62dab-357c-4ec4-95f7-3602af346ef3",
           "new": {
             "file": "ZeroParadox/Ordinal/Incompleteness.lean",
@@ -667790,6 +668402,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "d9ff0393-0c60-4fdc-9b19-f9fc6ce2f127",
+          "new": {
+            "file": "ZeroParadox/Settheory/Model.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.enat_succ_no_upper_adjoint",
+            "short": "enat_succ_no_upper_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/Model.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.enat_succ_no_upper_adjoint",
+            "short": "enat_succ_no_upper_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "da0bdc44-5ac1-4160-ad29-4b42e04d515b",
           "new": {
@@ -669153,6 +669804,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "db31589d-2a31-4575-a46d-72b2ef8e1b65",
+          "new": {
+            "file": "ZeroParadox/Settheory/Model.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.enat_pred_descent",
+            "short": "enat_pred_descent"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/Model.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.enat_pred_descent",
+            "short": "enat_pred_descent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -688878,6 +689568,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f15968ea-9728-4a4e-a337-bcd804f06d3d",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.snapLower_gc",
+            "short": "snapLower_gc"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.snapLower_gc",
+            "short": "snapLower_gc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f15d5440-ae69-43c0-ac83-95a11c8631c5",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -691618,6 +692346,46 @@
             ]
           },
           "reason": "Land four probes: UltrametricView (isosceles from a centre, doubling on Z_2, homogeneity), PadicBallWave (ball integrals of p-adic characters), DieBranches (branches of the tree_of_square word tree), PadicWavelet (character times ball indicator: mean zero, orthogonality, D^alpha eigenfunction) (2026-11-20).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f4da472e-6a60-4e99-8603-32c1b5707b2d",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.snapLower_epsilon0",
+            "short": "snapLower_epsilon0"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SnapNucleus.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.snapLower_epsilon0",
+            "short": "snapLower_epsilon0",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal",
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -695225,6 +695993,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f88af584-c369-4cbe-9400-98b66dfa74c8",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_join_no_lower_adjoint",
+            "short": "m3_join_no_lower_adjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.m3_join_no_lower_adjoint",
+            "short": "m3_join_no_lower_adjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
           "verify": {
             "axioms": null,
             "sorry_free": null

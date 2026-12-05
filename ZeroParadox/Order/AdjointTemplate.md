@@ -95,6 +95,23 @@ The capped successor shows that in `climb_never_finite` the injectivity hypothes
   `climb_never_finite` do not. The named controls (`jumpR`, `jumpNN`, `round_gc` and their lemmas) carry
   it too. The purity block at the end of the `.lean` file is the record.
 
+## Instances in the corpus
+
+Pointers only; each declaration's own docstring carries its statement.
+
+- `ZeroParadox/Ordinal/SnapNucleus.lean`: `snapNucleus_no_upper_adjoint`, `snapLower`, `snapLower_gc`,
+  `snapLower_epsilon0`, `snapLower_epsilon0_add_one`, and the not-a-left-inverse control after them.
+- `ZeroParadox/Ordinal/CnfLogFibres.lean`: `opow_no_upper_adjoint`, `opow_lower_gc`.
+- `ZeroParadox/Ordinal/NormalBand.lean` § III-b: `add_no_upper_adjoint`, `two_mul_lower_gc`,
+  `mul_two_lower_gc`, and the `example`s on Mathlib's `Ordinal.sub_le` and `Ordinal.mul_div_gc`.
+- `ZeroParadox/Order/Snap.lean`: `sup_lower_gc_linear`, `machinePhase_snap_adjoints`,
+  `m3_join_no_lower_adjoint`.
+- `ZeroParadox/Category/RoundingDie.lean`: `ceil_floor_gc`.
+- `ZeroParadox/Computability/Kleene.lean`: `firstRecPhi_no_upper_adjoint`.
+- `ZeroParadox/Settheory/Model.lean`: `enat_succ_no_upper_adjoint`, `enat_pred_gc`, `enat_pred_descent`.
+
+The order theory stays textbook; these lines record which corpus operator fills which cell.
+
 ## Prior-art search (2026-12-05)
 
 1. Corpus: `ZeroParadox/**/*.lean` grepped for every declaration name above and for `nextFixed` and
