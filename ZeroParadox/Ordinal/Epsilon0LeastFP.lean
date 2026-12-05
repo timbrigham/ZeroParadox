@@ -642,6 +642,105 @@ example (o : Ordinal.{u}) :
   rw [h] at this
   exact (Order.lt_succ _).not_ge this
 
+/-- `Statement:` for every fixed point `e` of `α ↦ ω^α` and every `c < e`, `c ^ e ≤ e`. -/
+theorem opow_le_of_omega0_opow_eq {c e : Ordinal.{u}} (he : ω ^ e = e) (hc : c < e) :
+    c ^ e ≤ e := by
+  rcases eq_or_ne c 0 with rfl | hc0
+  · have : e ≠ 0 := by rintro rfl; simp at he
+    rw [Ordinal.zero_opow this]; exact zero_le
+  have hc0' : 0 < c := pos_iff_ne_zero.2 hc0
+  have hmul : c * e = e := by
+    conv_lhs => rw [← he, ← he]
+    rw [Ordinal.mul_omega0_opow_opow hc0' (by rwa [he, he]), he, he]
+  calc c ^ e ≤ (ω ^ c) ^ e :=
+        Ordinal.opow_le_opow_left _ (Ordinal.right_le_opow c Ordinal.one_lt_omega0)
+    _ = ω ^ (c * e) := (Ordinal.opow_mul _ _ _).symm
+    _ = e := by rw [hmul, he]
+
+/-- `Statement:` for every ordinal base `b ≥ ω` and every seed `a ≤ nfp (ω ^ ·) (succ b)`,
+`nfp (b ^ ·) a = nfp (ω ^ ·) (succ b)`. `≤` by `opow_le_of_omega0_opow_eq` at that fixed point; `≥`
+because `nfp (b ^ ·) a` is above `b` (`lt_nfp_opow_of_one_lt`) and fixed by `b ^ ·`, hence by `ω ^ ·`
+from above. -/
+theorem nfp_opow_eq_nfp_omega0_opow_succ (b a : Ordinal.{u}) (hb : ω ≤ b)
+    (ha : a ≤ Ordinal.nfp (fun x => ω ^ x) (Order.succ b)) :
+    Ordinal.nfp (fun x => b ^ x) a = Ordinal.nfp (fun x => ω ^ x) (Order.succ b) := by
+  have h1 : 1 < b := Ordinal.one_lt_omega0.trans_le hb
+  have hnb := Ordinal.isNormal_opow h1
+  have hnω := Ordinal.isNormal_opow Ordinal.one_lt_omega0
+  have hfe : ω ^ Ordinal.nfp (fun x => ω ^ x) (Order.succ b) =
+      Ordinal.nfp (fun x => ω ^ x) (Order.succ b) := Ordinal.nfp_fp hnω _
+  have hbe : b < Ordinal.nfp (fun x => ω ^ x) (Order.succ b) :=
+    (Order.lt_succ b).trans_le (Ordinal.le_nfp _ _)
+  refine le_antisymm
+    (Ordinal.nfp_le_fp hnb.strictMono.monotone ha (opow_le_of_omega0_opow_eq hfe hbe)) ?_
+  have hfs := Ordinal.nfp_fp hnb a
+  exact Ordinal.nfp_le_fp hnω.strictMono.monotone
+    (Order.succ_le_of_lt (lt_nfp_opow_of_one_lt b a h1))
+    ((Ordinal.opow_le_opow_left _ hb).trans hfs.le)
+
+/-- `Statement:` for every ordinal base `b ≥ ω`, from the seed 0, ⊥ of `Ordinal`,
+`nfp (b ^ ·) 0 = nfp (ω ^ ·) (succ b)`. -/
+theorem nfp_opow_zero_eq_nfp_omega0_opow_succ (b : Ordinal.{u}) (hb : ω ≤ b) :
+    Ordinal.nfp (fun x => b ^ x) 0 = Ordinal.nfp (fun x => ω ^ x) (Order.succ b) :=
+  nfp_opow_eq_nfp_omega0_opow_succ b 0 hb zero_le
+
+/-- `Statement:` for every ordinal base `b ≥ ω`, from the seed 1,
+`nfp (b ^ ·) 1 = nfp (ω ^ ·) (succ b)`. -/
+theorem nfp_opow_one_eq_nfp_omega0_opow_succ (b : Ordinal.{u}) (hb : ω ≤ b) :
+    Ordinal.nfp (fun x => b ^ x) 1 = Ordinal.nfp (fun x => ω ^ x) (Order.succ b) :=
+  nfp_opow_eq_nfp_omega0_opow_succ b 1 hb
+    ((Order.one_le_iff_pos.2 (lt_of_le_of_lt zero_le (Order.lt_succ b))).trans (Ordinal.le_nfp _ _))
+
+/-- `Statement:` for every ordinal base `b ≥ ω`,
+`IsLeast {e | ω ^ e = e ∧ b < e} (nfp (b ^ ·) 0)`. -/
+theorem isLeast_nfp_opow_zero (b : Ordinal.{u}) (hb : ω ≤ b) :
+    IsLeast {e : Ordinal.{u} | ω ^ e = e ∧ b < e} (Ordinal.nfp (fun x => b ^ x) 0) := by
+  rw [nfp_opow_zero_eq_nfp_omega0_opow_succ b hb]
+  have hnω := Ordinal.isNormal_opow Ordinal.one_lt_omega0
+  refine ⟨⟨Ordinal.nfp_fp hnω _, (Order.lt_succ b).trans_le (Ordinal.le_nfp _ _)⟩, ?_⟩
+  rintro e ⟨hfe, hbe⟩
+  exact Ordinal.nfp_le_fp hnω.strictMono.monotone (Order.succ_le_of_lt hbe) hfe.le
+
+-- Statement: at the base ω the target `nfp (ω ^ ·) (succ ω)` is ε₀.
+example : Ordinal.nfp (fun x => ω ^ x) (Order.succ (ω : Ordinal.{u})) = ε₀ := by
+  rw [← nfp_opow_zero_eq_nfp_omega0_opow_succ _ le_rfl]
+  exact nfp_seed_independent_below_epsilon0 0 zero_le
+
+-- Statement: at the base ε₀, itself an epsilon number, the target `nfp (ω ^ ·) (succ ε₀)` is ε₁.
+example : Ordinal.nfp (fun x => ω ^ x) (Order.succ (ε₀ : Ordinal.{u})) = Ordinal.epsilon 1 := by
+  rw [← nfp_opow_zero_eq_nfp_omega0_opow_succ _ (Ordinal.omega0_lt_epsilon 0).le]
+  have := nfp_epsilon_opow_eq_epsilon_succ (0 : Ordinal.{u}) 0 (zero_le (a := _))
+  rwa [Order.succ_eq_add_one, zero_add] at this
+
+-- Statement: for `ε_o ≤ b < ε_(o+1)`, `nfp (ω ^ ·) (succ b) = ε_(o+1)`: `band_opow` at the seed 0
+-- with `nfp_opow_zero_eq_nfp_omega0_opow_succ`.
+example (o b : Ordinal.{u}) (h1 : Ordinal.epsilon o ≤ b)
+    (h2 : b < Ordinal.epsilon (Order.succ o)) :
+    Ordinal.nfp (fun x => ω ^ x) (Order.succ b) = Ordinal.epsilon (Order.succ o) := by
+  rw [← nfp_opow_zero_eq_nfp_omega0_opow_succ b ((Ordinal.omega0_lt_epsilon o).le.trans h1)]
+  exact band_opow o b 0 h1 h2 zero_le
+
+-- Statement: CONTROL for `isLeast_nfp_opow_zero`, the non-strict reading at the base ε₀: the least
+-- fixed point of `ω ^ ·` at or above ε₀ is ε₀, and it differs from `nfp (ε₀ ^ ·) 0`.
+example : Ordinal.nfp (fun x => ω ^ x) (ε₀ : Ordinal.{u}) ≠
+    Ordinal.nfp (fun x => (ε₀ : Ordinal.{u}) ^ x) 0 := by
+  rw [Ordinal.nfp_eq_self (Ordinal.omega0_opow_epsilon 0)]
+  exact (epsilon0_lt_nfp_opow_of_epsilon0_le _ le_rfl).ne
+
+-- Statement: CONTROL for `nfp_opow_zero_eq_nfp_omega0_opow_succ`, the base 2, outside `ω ≤ b`:
+-- `nfp (2 ^ ·) 0` is ω, which `ω ^ ·` does not fix, so it is not `nfp (ω ^ ·) (succ 2)`.
+example : Ordinal.nfp (fun x => (2 : Ordinal.{u}) ^ x) 0 ≠
+    Ordinal.nfp (fun x => ω ^ x) (Order.succ 2) := by
+  rw [show Ordinal.nfp (fun x => (2 : Ordinal.{u}) ^ x) 0 = ω by
+    exact_mod_cast nfp_natOpow_eq_omega0 2 (by norm_num) 0 (by simp)]
+  intro h
+  have hfix := Ordinal.nfp_fp (Ordinal.isNormal_opow Ordinal.one_lt_omega0)
+    (Order.succ (2 : Ordinal.{u}))
+  rw [← h] at hfix
+  have hlt : (ω : Ordinal.{u}) < ω ^ ω := by
+    simpa using (Ordinal.opow_lt_opow_iff_right Ordinal.one_lt_omega0).2 Ordinal.one_lt_omega0
+  exact hlt.ne' hfix
+
 -- Statement: the base `b = ω ^ ω`, strictly above ω, lands exactly at ε₀ (`nfp_opow_eq_epsilon0`).
 example : Ordinal.nfp (fun x => (ω ^ ω : Ordinal.{0}) ^ x) 0 = ε₀ :=
   nfp_opow_eq_epsilon0 _ (Ordinal.left_le_opow _ Ordinal.omega0_pos)
@@ -877,6 +976,11 @@ open ZeroParadox
 #print axioms nfp_opow_eq_epsilon0_of_seed_le
 #print axioms nfp_epsilon_opow_eq_epsilon_succ
 #print axioms band_opow
+#print axioms opow_le_of_omega0_opow_eq
+#print axioms nfp_opow_eq_nfp_omega0_opow_succ
+#print axioms nfp_opow_zero_eq_nfp_omega0_opow_succ
+#print axioms nfp_opow_one_eq_nfp_omega0_opow_succ
+#print axioms isLeast_nfp_opow_zero
 #print axioms ordinalTowerMotion
 #print axioms ordinalTowerMotion_isLanding_iff
 #print axioms ordinalTowerMotion_upStepInvariant

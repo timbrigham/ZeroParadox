@@ -482220,7 +482220,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 5899,
+        "declarations": 5904,
         "files": 281
       },
       "entries": [
@@ -509309,6 +509309,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1f7d6151-fbcc-4506-bcc7-85627083c849",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_le_of_omega0_opow_eq",
+            "short": "opow_le_of_omega0_opow_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.opow_le_of_omega0_opow_eq",
+            "short": "opow_le_of_omega0_opow_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Closed form for the tower of every base b >= omega (2026-12-04, ruling D-1204-3): nfp (b^.) a = nfp (omega^.) (succ b), the least epsilon number above b; Veblen 1908 Cor. 5 to Thm 4 at x = 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -556924,6 +556961,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "586bd1da-135d-408e-b8c1-4140bbcb3d4b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_one_eq_nfp_omega0_opow_succ",
+            "short": "nfp_opow_one_eq_nfp_omega0_opow_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_one_eq_nfp_omega0_opow_succ",
+            "short": "nfp_opow_one_eq_nfp_omega0_opow_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Closed form for the tower of every base b >= omega (2026-12-04, ruling D-1204-3): nfp (b^.) a = nfp (omega^.) (succ b), the least epsilon number above b; Veblen 1908 Cor. 5 to Thm 4 at x = 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "58732850-e532-4439-aba5-d7eaf15aa6d2",
           "new": {
             "file": "ZeroParadox/State/DieProjection.lean",
@@ -562456,6 +562530,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5ee9b89e-4065-46fe-8704-a12d08563604",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.isLeast_nfp_opow_zero",
+            "short": "isLeast_nfp_opow_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.isLeast_nfp_opow_zero",
+            "short": "isLeast_nfp_opow_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Closed form for the tower of every base b >= omega (2026-12-04, ruling D-1204-3): nfp (b^.) a = nfp (omega^.) (succ b), the least epsilon number above b; Veblen 1908 Cor. 5 to Thm 4 at x = 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -617017,6 +617128,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a08da328-7e46-421c-b8da-adb961ed023c",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_nfp_omega0_opow_succ",
+            "short": "nfp_opow_eq_nfp_omega0_opow_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_eq_nfp_omega0_opow_succ",
+            "short": "nfp_opow_eq_nfp_omega0_opow_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Closed form for the tower of every base b >= omega (2026-12-04, ruling D-1204-3): nfp (b^.) a = nfp (omega^.) (succ b), the least epsilon number above b; Veblen 1908 Cor. 5 to Thm 4 at x = 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a091913d-e553-488b-b000-a516e41d0b0f",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -634550,6 +634698,43 @@
             ]
           },
           "reason": "Succession-as-representation arc: the offset structure, the carrier split, the fiber, and the fiber-supported distribution",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b4fb140c-37b3-4af3-9b8d-2a1ec580d416",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_zero_eq_nfp_omega0_opow_succ",
+            "short": "nfp_opow_zero_eq_nfp_omega0_opow_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nfp_opow_zero_eq_nfp_omega0_opow_succ",
+            "short": "nfp_opow_zero_eq_nfp_omega0_opow_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Closed form for the tower of every base b >= omega (2026-12-04, ruling D-1204-3): nfp (b^.) a = nfp (omega^.) (succ b), the least epsilon number above b; Veblen 1908 Cor. 5 to Thm 4 at x = 1.",
           "verify": {
             "axioms": null,
             "sorry_free": null

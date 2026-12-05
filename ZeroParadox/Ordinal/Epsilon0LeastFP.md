@@ -210,6 +210,43 @@ Declarations: `nfp_natOpow_eq_omega0`, `epsilon0_le_nfp_opow_of_omega0_le`,
   argument of `nfp_seed_independent_below_epsilon0` at base `b`. Neither is claimed as new
   mathematics.
 
+## The closed form for every base `b ≥ ω` (2026-12-04)
+
+Declarations: `opow_le_of_omega0_opow_eq`, `nfp_opow_eq_nfp_omega0_opow_succ`,
+`nfp_opow_zero_eq_nfp_omega0_opow_succ`, `nfp_opow_one_eq_nfp_omega0_opow_succ`,
+`isLeast_nfp_opow_zero`, with anonymous `example`s for the bases ω and ε₀, the agreement with
+`band_opow`, and two CONTROLs.
+
+For every ordinal base `b ≥ ω`, the step `b ^ ·` lands at `nfp (ω ^ ·) (succ b)` from every seed at
+or below that target; from the seed 0, ⊥ of `Ordinal`, that landing is the least epsilon number
+strictly above `b` (`isLeast_nfp_opow_zero`). No band index is needed: at `ω ≤ b < ε₀` the target is
+ε₀ (`nfp_seed_independent_below_epsilon0` at `succ b`), which is `nfp_opow_eq_epsilon0`; at
+`ε_o ≤ b < ε_(o+1)` it is `ε_(o+1)` (the `example` built from `band_opow`); at an epsilon-number base
+`b = ε_o` it is `ε_(o+1)` by Mathlib's `Ordinal.epsilon_add_one_eq_nfp`, which is
+`nfp_epsilon_opow_eq_epsilon_succ`. The CONTROLs: the non-strict form fails at the base ε₀, where the
+least fixed point of `ω ^ ·` at or above ε₀ is ε₀ itself and the step `ε₀ ^ ·` overshoots it; and
+`ω ≤ b` is needed, since the base 2 lands at ω (`nfp_natOpow_eq_omega0`), which `ω ^ ·` does not fix.
+
+**Prior art.** Veblen 1908 (cited above), Corollary 5 to Theorem 4, p. 284, read on the page image of
+the filed PDF: *"The first derived function of α^x (α > ω) is the function f, where f(x) stands for
+the ε-number ε_{β+(x−1)} if ε_β is the first ε-number larger than α."* It is stated without proof.
+Veblen indexes from 1, so `f(1) = ε_β` is the first fixed point of `α^x`, and his Corollary 1,
+clause (A), read at the function `α^x`, makes that fixed point the least upper bound of
+`α^1, α^(α^1), ⋯`, the climb from the seed 1. So
+`nfp_opow_one_eq_nfp_omega0_opow_succ` is Corollary 5 at `x = 1`, with ε_β written as
+`nfp (ω ^ ·) (succ b)`. The corpus adds the base `b = ω` (Veblen's hypothesis is strict; that base is
+his Corollary 4) and every seed up to the target, the seed 0 included. Corollary 5's values at
+`x > 1` are not stated in this file. Mathlib's base-ω forms at the pin are `Ordinal.epsilon_zero_eq_nfp`
+and `Ordinal.epsilon_add_one_eq_nfp`; the closed form puts every base `b ≥ ω` on the right side of
+the latter. Not located as of 2026-12-04, an `nfp` equality for a general base `b ^ ·` in a Lean
+library, searched as follows: LeanExplore, one natural-language query (hits: Mathlib's
+`Ordinal.epsilon_succ_eq_nfp`, `Ordinal.nfp_mul_eq_opow_omega0` and base-ω neighbours); theoremsearch,
+one phrasing with `formality: "both"` (all six hits Mathlib base-ω lemmas); GitHub code search
+`nfp opow epsilon language:Lean` (32 results, `incomplete_results: false`; the 20 on the first page
+are copies of Mathlib's or Lean 3 mathlib's `Veblen.lean` and `Principal.lean`) and
+`nfp opow "Order.succ" epsilon language:Lean` (0). The step-axis search above covers the same gap
+at the pin. Not claimed as new mathematics.
+
 ## The first cell from the inside: additive principality, the tail, the edge
 
 Declarations: `eps0_isPrincipal_add`, `add_eps0`, `tailIso`, `tail_type`, `isPrincipal_add_edge`,
