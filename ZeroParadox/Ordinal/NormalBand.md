@@ -110,11 +110,14 @@ is formalized here.
   finite completeness statement:** level ω needs an infinitary step, the common fixed points of all lower
   levels (`Ordinal.veblen_of_ne_zero`, the `example` in § V).
 * Finite basis, transfinitely many steps: every `veblen o` is generated, because that is Mathlib's
-  definition of `veblen`; true and tautological. It then STOPS at Γ₀, which Mathlib's docstring names the
-  Feferman–Schütte ordinal: every `Γ_ o` is principal under `veblen` (`isPrincipal_veblen_gamma`), and Γ₀ is
-  at or below every positive ordinal so principal (`gamma_zero_le_of_isPrincipal_veblen`; CONTROL: ε₀ is
-  not principal, `veblen 1 0 = ε₀`). Passing Γ₀ needs a new operator, the diagonal, which by
-  `diagonal_ne_veblen` is not one already generated.
+  definition of `veblen`; true and tautological, and the ladder runs through every ordinal index, Γ₀
+  included, so on this reading nothing stops.
+* Closure from below, where a level may be indexed only by an ordinal already reached: this stops at Γ₀,
+  which Mathlib's docstring names the Feferman–Schütte ordinal. Every `Γ_ o` is principal under `veblen`,
+  so levels and arguments below it give values below it (`isPrincipal_veblen_gamma`), and Γ₀ is at or
+  below every positive ordinal so principal (`gamma_zero_le_of_isPrincipal_veblen`; CONTROL: ε₀ is not
+  principal, `veblen 1 0 = ε₀`). Γ₀ is the least fixed point of the diagonal `x ↦ veblen x 0`
+  (`Ordinal.gamma_zero_eq_nfp`), and the diagonal is no level `veblen o` (`diagonal_ne_veblen`).
 * Mathlib's `Veblen.lean` TODO, *"Prove that the ordinals principal under `veblen` are the gamma ordinals
   (and 0)"*: `isPrincipal_veblen_gamma` is the direction "every gamma ordinal is principal"; the converse is
   not attempted here. Formal prior art for the Γ₀ closure located by code search: `VF_Γ₀` in
@@ -122,11 +125,14 @@ is formalized here.
   fragment level only. Rathjen (arXiv:2010.12453, Definition 2.5) and Arai (arXiv:2211.08619, Definition
   2.1) are leads, not retrieved.
 
-`Reading:` both poles hold at once. The class of normal functions is closed, and no basis enumerated by
-derivative steps reaches a closed set: each stopping point is a named ordinal, ω for finite steps from
-`ω ^ ·` and Γ₀ for the transfinite ladder, and each is passed only by adding an operator from outside. In
-an engineer's register: the instruction set is closed under "take fixed points", and no finite program over
-it lists all of it.
+`Reading:` both poles hold at once. The class of normal functions is closed under taking fixed points, and
+so is the Veblen ladder under the derivative; what the ladder is not closed under is the diagonal. The two
+stops are different kinds of stop. At ω an OPERATOR is out of reach: `veblen ω` is no finite derivative
+iterate of `ω ^ ·`, and it is the common-fixed-point enumeration of all lower levels. At Γ₀ a VALUE is out
+of reach: starting from 0, with levels indexed only by ordinals already reached, values stay below Γ₀, and
+Γ₀ is the least fixed point of the diagonal. In an engineer's register: the instruction set is closed under
+"take fixed points", and a program that may name only the instructions it has already built never gets
+past Γ₀.
 
 ## Fences
 
