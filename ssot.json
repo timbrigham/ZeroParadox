@@ -482363,8 +482363,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6052,
-        "files": 286
+        "declarations": 6084,
+        "files": 287
       },
       "entries": [
         {
@@ -486313,6 +486313,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "04c70c51-e6d2-485a-a14b-75a71cfce4a0",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_add_pi_div_two",
+            "short": "rotationMatrix_add_pi_div_two"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_add_pi_div_two",
+            "short": "rotationMatrix_add_pi_div_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "04cfa571-99b6-4513-87ba-dea842df3c05",
           "new": {
@@ -486923,6 +486960,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0549c3ed-09a1-4e7d-852b-8650a27893ad",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4PlaneChart",
+            "short": "rot4PlaneChart"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4PlaneChart",
+            "short": "rot4PlaneChart",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -493954,6 +494028,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0c77c1e7-9290-45dd-9116-9ff101cf3e0b",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.boolSwapChart_intertwines",
+            "short": "boolSwapChart_intertwines"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.boolSwapChart_intertwines",
+            "short": "boolSwapChart_intertwines",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0c856a60-dd44-4ad7-b320-c49be34898ef",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -499841,6 +499952,43 @@
             ]
           },
           "reason": "Limit retraction (Abate-Bedford) as the UP leg of a die motion: orbit convergence is finite arrival at a landing or a stage closure, with controls, healed/torn conjugacy and Q2/R instances (ZeroParadox/Multihomed/LimitMotion.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "12e90ff5-a2cb-4bf8-a547-650f8323c852",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_eq_planeConformalMatrix",
+            "short": "rotationMatrix_eq_planeConformalMatrix"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_eq_planeConformalMatrix",
+            "short": "rotationMatrix_eq_planeConformalMatrix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -507202,6 +507350,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1b9ce329-17dc-47f3-8f12-2036affd7752",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.boolSwap_chart_eq_zero_of_mul_self_eq_neg_one",
+            "short": "boolSwap_chart_eq_zero_of_mul_self_eq_neg_one"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.boolSwap_chart_eq_zero_of_mul_self_eq_neg_one",
+            "short": "boolSwap_chart_eq_zero_of_mul_self_eq_neg_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1b9e0ed6-13fb-47c0-a941-8bd279793710",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -509159,6 +509344,43 @@
             ]
           },
           "reason": "Clock and dial (Tim ruling 14): carry as the die's interleaving pairing of a frozen dial with the successor clock, and Chalmers 1996 section 4 Claim as a strict Hom onto ofFun g, onto iff the dial values cover the states; Bool dial vs three self-loops as the control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1e122885-7106-479e-b278-e7481f45b00f",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_mulVec_mulVec",
+            "short": "quarterTurn_mulVec_mulVec"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_mulVec_mulVec",
+            "short": "quarterTurn_mulVec_mulVec",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -536003,6 +536225,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3df44e88-5e0a-4785-9156-693edaecc09c",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.invSqrtTwo_eq_sqrt_two_div_two",
+            "short": "invSqrtTwo_eq_sqrt_two_div_two"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.invSqrtTwo_eq_sqrt_two_div_two",
+            "short": "invSqrtTwo_eq_sqrt_two_div_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3e2d1a16-73c1-47c2-9041-5f722406b330",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -548874,6 +549133,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "4d2412ae-a389-4d02-87a0-4db66a51df28",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.toMatrix_rotation_circleExp",
+            "short": "toMatrix_rotation_circleExp"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.toMatrix_rotation_circleExp",
+            "short": "toMatrix_rotation_circleExp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4d29a4d9-3608-4490-8a3f-76ec8d647590",
           "new": {
@@ -558217,6 +558513,43 @@
             "role": []
           },
           "reason": "PricedInterface: the constructive/classical boundary with its cost measured - carrier choice-free, crossing carries Classical.choice at every declaration. The carrier has the shape of Casteran's ON_plus with a one-point right summand and is not an instance of it (its order is not well-founded); the map has two of ON_correct's three fields (into, onto) and not the comparator field. Cited; the measurement is the delta.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "57d12346-700e-421f-8c96-88fd9d80c693",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4PlaneChart_eq_pow",
+            "short": "rot4PlaneChart_eq_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4PlaneChart_eq_pow",
+            "short": "rot4PlaneChart_eq_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -571070,6 +571403,43 @@
             ]
           },
           "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "666b93f8-d5f6-47ff-acfc-a9e0a97ad1b0",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_eq_rotationMatrix_mul_pauliZR",
+            "short": "hadamard_eq_rotationMatrix_mul_pauliZR"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_eq_rotationMatrix_mul_pauliZR",
+            "short": "hadamard_eq_rotationMatrix_mul_pauliZR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -590570,6 +590940,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "7d9d6c25-e6a5-426c-b2e9-40acdce17052",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4_two_steps_neg_of_intertwines",
+            "short": "rot4_two_steps_neg_of_intertwines"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4_two_steps_neg_of_intertwines",
+            "short": "rot4_two_steps_neg_of_intertwines",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "7d9f1dbe-26f6-48cc-8a34-999007c7b2a9",
           "new": {
@@ -595298,6 +595705,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "82a16775-5d39-47a2-88e0-e08bf9f6d876",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_mem_orthogonalGroup",
+            "short": "rotationMatrix_mem_orthogonalGroup"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_mem_orthogonalGroup",
+            "short": "rotationMatrix_mem_orthogonalGroup",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "82a81d64-b0eb-4b86-8186-b1584d089330",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -599567,6 +600011,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "87e1365e-1972-4fdc-938a-6e5bfacda25a",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4_parityChart",
+            "short": "rot4_parityChart"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4_parityChart",
+            "short": "rot4_parityChart",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "87f2d097-4224-436f-b8fc-8550472f2ee1",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -603376,6 +603857,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8cb86f7c-1d29-4a1c-9f62-af0f20d8a520",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4ZeroChart",
+            "short": "rot4ZeroChart"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4ZeroChart",
+            "short": "rot4ZeroChart",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8cb8c208-9132-4981-83a4-090639428747",
           "new": {
             "file": "ZeroParadox/Valuation/PricedPadicInterface.lean",
@@ -604709,6 +605227,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8f05cd1e-8e6b-480e-b5da-b5f95d422af1",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4PlaneChart_two_steps",
+            "short": "rot4PlaneChart_two_steps"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4PlaneChart_two_steps",
+            "short": "rot4PlaneChart_two_steps",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -616986,6 +617541,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9c850279-eb60-4422-ad3e-b91eb5d043b9",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4ParityChart",
+            "short": "rot4ParityChart"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4ParityChart",
+            "short": "rot4ParityChart",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9c86d861-48bb-47e7-b5a4-cd3f37907a98",
           "new": {
             "file": "ZeroParadox/Reals/ConnectedNoFirstStep.lean",
@@ -622917,6 +623509,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a32bace5-e7d1-4928-9534-dbd0ee0b43fe",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_mul_quarterTurn_comm",
+            "short": "rotationMatrix_mul_quarterTurn_comm"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_mul_quarterTurn_comm",
+            "short": "rotationMatrix_mul_quarterTurn_comm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a33f4cde-6a95-45f6-8188-362862d4e194",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -623684,6 +624313,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a449db61-185c-42b8-ac5e-68f030e3e145",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_ne_rotationMatrix",
+            "short": "hadamard_ne_rotationMatrix"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.hadamard_ne_rotationMatrix",
+            "short": "hadamard_ne_rotationMatrix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627584,6 +628250,43 @@
             ]
           },
           "reason": "Occurrence.lean completed to Miniature's shape: pole swap (flipPoles involution), the fan-out finding (determinism is what blocks the snap), uniqueness limit, and the capstone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a91251ef-52e1-424b-a0ba-25837aeef23a",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.det_rotationMatrix",
+            "short": "det_rotationMatrix"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.det_rotationMatrix",
+            "short": "det_rotationMatrix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -634275,6 +634978,43 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b0008970-fa12-4751-8261-f654ee8ec1e7",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4PlaneChart_rot4",
+            "short": "rot4PlaneChart_rot4"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4PlaneChart_rot4",
+            "short": "rot4PlaneChart_rot4",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -641871,6 +642611,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b881a562-96d5-4241-b67c-d4eecf6f3e99",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4ZeroChart_no_intertwiner",
+            "short": "rot4ZeroChart_no_intertwiner"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rot4ZeroChart_no_intertwiner",
+            "short": "rot4ZeroChart_no_intertwiner",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b88bc8be-2912-4d47-b395-ad40587509cb",
           "new": {
             "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
@@ -642676,6 +643453,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b93fd494-508c-442a-80a9-e5a6dd261f72",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_zero",
+            "short": "rotationMatrix_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_zero",
+            "short": "rotationMatrix_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -658172,6 +658986,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cba8340a-34b2-4244-abcf-0464dcb4a207",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_eq_modularGroup_S",
+            "short": "quarterTurn_eq_modularGroup_S"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.quarterTurn_eq_modularGroup_S",
+            "short": "quarterTurn_eq_modularGroup_S",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cbb8109c-cdd1-48dc-99e9-d725dcf012b0",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -663129,6 +663980,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d0ac6a44-9046-466c-aa22-fc33c0fc7f28",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_nat_mul_pi_div_two",
+            "short": "rotationMatrix_nat_mul_pi_div_two"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_nat_mul_pi_div_two",
+            "short": "rotationMatrix_nat_mul_pi_div_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d0b2df89-8fb0-42d3-bdc3-155baed54e65",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -668075,6 +668963,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d5d1398a-28b5-4845-a6dc-a1eae7b03c1f",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_pi",
+            "short": "rotationMatrix_pi"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_pi",
+            "short": "rotationMatrix_pi",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -679399,6 +680324,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e264feb1-a40a-465f-b99a-e4037a61db21",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.boolSwapChart",
+            "short": "boolSwapChart"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.boolSwapChart",
+            "short": "boolSwapChart",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e27065e1-b805-4757-90ec-4b2a541e095a",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -679427,6 +680389,43 @@
             ]
           },
           "reason": "Die CannotBe mining batch: trap sets (order and function causes), keep-above kernel and a two-node UpAndOver on HSet 2, SelfCopyRef in die form",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e279e04a-209e-40e6-b3f3-91196812efeb",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.halfTurn_entrywise_sq",
+            "short": "halfTurn_entrywise_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.halfTurn_entrywise_sq",
+            "short": "halfTurn_entrywise_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -689914,6 +690913,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ed134062-f223-4459-b208-073a2651fb18",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_pi_div_two",
+            "short": "rotationMatrix_pi_div_two"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_pi_div_two",
+            "short": "rotationMatrix_pi_div_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ed2479cb-9099-4185-a0c9-55d4bfb774f1",
           "new": {
             "file": "ZeroParadox/Order/LeastFixedPoint.lean",
@@ -693004,6 +694040,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f0d575ed-6c12-4a00-b30a-901e3193c452",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix",
+            "short": "rotationMatrix"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix",
+            "short": "rotationMatrix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f0ea4c49-608f-477e-8ada-bd99aeb75c4c",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfBridge.lean",
@@ -693512,6 +694585,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f1652f2f-04f0-458c-bdc2-ddf23883394c",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pauliZR",
+            "short": "pauliZR"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pauliZR",
+            "short": "pauliZR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -694911,6 +696021,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "f2ac7a5b-4d4c-475d-a371-a5f3695e4e75",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_add_pi",
+            "short": "rotationMatrix_add_pi"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_add_pi",
+            "short": "rotationMatrix_add_pi",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "f2b687fa-ee46-4a57-9a5d-eb53653ace86",
           "new": {
@@ -695718,6 +696865,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f3d44be2-415b-4b33-a5e0-d575cad6c53a",
+          "new": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_add",
+            "short": "rotationMatrix_add"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitSign.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rotationMatrix_add",
+            "short": "rotationMatrix_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -67,6 +67,7 @@ import ZeroParadox.State.DieProjection
 import ZeroParadox.State.QubitDie
 import ZeroParadox.State.QubitInterference
 import ZeroParadox.State.QubitMotion
+import ZeroParadox.State.QubitSign
 import ZeroParadox.State.FermiStepDie
 import ZeroParadox.Order.MotionFlips
 import ZeroParadox.Multihomed.TH3Die
@@ -3638,6 +3639,20 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.corner_proj0HadamardMotion   -- Statement: with UP `proj0R` and OVER `hadamard`, the corner fires from `ket0R`, landing at a point of squared norm `coinStep 0 0`
 #check @ZeroParadox.not_corner_hadamardMotion    -- Statement: CONTROL: with UP the identity and OVER `hadamard`, the corner does not fire
 #check @ZeroParadox.born_at_corner               -- Statement: UP by `proj0R` or `proj1R` after `A` from a basis vector has squared norm the matching entry of `A.map (· ^ 2)`
+#check @ZeroParadox.rotationMatrix_eq_planeConformalMatrix -- Statement: `rotationMatrix θ` is the matrix of Mathlib's `planeConformalMatrix (cos θ) (sin θ)` (`ZeroParadox/State/QubitSign.lean`)
+#check @ZeroParadox.toMatrix_rotation_circleExp  -- Statement: `rotationMatrix θ` is the matrix of Mathlib's `rotation (Circle.exp θ)` in `Complex.basisOneI`
+#check @ZeroParadox.rotationMatrix_add           -- Statement: `rotationMatrix (θ + φ) = rotationMatrix θ * rotationMatrix φ`
+#check @ZeroParadox.rotationMatrix_pi            -- Statement: `rotationMatrix π = -1`
+#check @ZeroParadox.rotationMatrix_add_pi_div_two -- Statement: `rotationMatrix (θ + π / 2) = rotationMatrix θ * quarterTurn`
+#check @ZeroParadox.rotationMatrix_nat_mul_pi_div_two -- Statement: `rotationMatrix (n * (π / 2)) = quarterTurn ^ n`
+#check @ZeroParadox.hadamard_eq_rotationMatrix_mul_pauliZR -- Statement: `hadamard = rotationMatrix (π / 4) * pauliZR = pauliZR * rotationMatrix (-(π / 4))`
+#check @ZeroParadox.hadamard_ne_rotationMatrix   -- Statement: `hadamard` has determinant `-1` and equals no `rotationMatrix θ`
+#check @ZeroParadox.rot4_two_steps_neg_of_intertwines -- Statement: a map `c` with `c (rot4 x) = quarterTurn *ᵥ c x` has `c (rot4 (rot4 x)) = -c x`
+#check @ZeroParadox.rot4PlaneChart_two_steps     -- Statement: `rot4PlaneChart (rot4 (rot4 x)) = -rot4PlaneChart x`
+#check @ZeroParadox.rot4ZeroChart_no_intertwiner -- Statement: CONTROL: no matrix intertwines `rot4` through `rot4ZeroChart`
+#check @ZeroParadox.rot4_parityChart             -- Statement: CONTROL: through `rot4ParityChart`, `rot4` is the swap matrix and two steps return the same vector
+#check @ZeroParadox.boolSwap_chart_eq_zero_of_mul_self_eq_neg_one -- Statement: CONTROL: a map intertwining the swap of `Bool` with a matrix squaring to `-1` is `0`
+#check @ZeroParadox.halfTurn_entrywise_sq        -- Statement: CONTROL: the entrywise square of `quarterTurn * quarterTurn` is `1`
 #check @ZeroParadox.signDie                     -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
 #check @ZeroParadox.isLanding_signDie_iff        -- Statement: its landings are exactly `-1`, `0`, `1`; both directions
 #check @ZeroParadox.sigmoid_cold_limit_is_sign   -- Statement: `Real.sigmoid (β * x) → (Real.sign x + 1) / 2` as `β → ∞`, at every `x`
