@@ -54,7 +54,8 @@ successor band, the first band and `∃ o, nfp f a = deriv f o` (no result); Git
 `veblen deriv nfp language:Lean NOT path:Mathlib` (8 results, `incomplete_results: false`, copies of Mathlib's
 `Veblen.lean` and one corpus file), and in the `extension:lean` form, `"nfp_le_fp" "deriv_add_one"
 extension:lean` excluding Mathlib and this repository (22 results, `incomplete_results: false`: Mathlib
-copies, and instances for one specific function in koteitan/googology-lean). The nearest formal neighbours
+copies, and instances for several specific functions in koteitan/googology-lean, among them `eps`, `epsV`,
+`Xi` and `GG`). The nearest formal neighbours
 located are in the Rocq repository `robdockins/ordinals` at commit f2bc5edd (source read, not elaborated):
 `enum_fixpoints_zero` and `enum_fixpoints_succ` (`Ordinal/Fixpoints.v`), the analogues of Mathlib's
 `Ordinal.deriv_zero_right` and `Ordinal.deriv_add_one`.
@@ -101,7 +102,8 @@ function of `a·x` is `a^ω·x`"*; p. 285, Corollary 2 to Theorem 6 (read): for 
 `f(x, α) = γ·ω^α + (x − 1)`, his α-th derived function, with his 1-based arguments. `deriv_iterate_one_add`
 is the finite-α case at `γ = 1`. Its transfinite form is formalized in the Isabelle AFP entry *Ordinal*
 (isabelle-prover/mirror-afp-devel at 0a585a11, `thys/Ordinal/OrdinalVeblen.thy`, source read, not run):
-`oVeblen_1_plus`, `oVeblen ((+) 1) x = ((+) (ω ** x))` for every ordinal x. The step between kinds is `nfp`,
+`oVeblen_1_plus`, `oVeblen ((+) 1) x = ((+) (ω ** x))` for every x of that entry's countable ordinals
+(`thys/Ordinal/OrdinalDef.thy`, "Countable Ordinals"). The step between kinds is `nfp`,
 not `deriv`: Mathlib's `Ordinal.nfp_add_zero` and `Ordinal.nfp_mul_one` (the `example`s in § IV).
 
 `Reading:` so the derivative climbs within a kind and `nfp` of the iterated operation climbs between kinds,
@@ -113,7 +115,8 @@ is formalized here.
 **Reading 1, CLOSURE: taking fixed points of an operator in the set gives an operator in the set.**
 * For the class of ALL normal functions this holds, and it is Mathlib's: the derivative of any map is normal
   (`Ordinal.isNormal_deriv`), so is the common-fixed-point enumeration of a small family
-  (`Ordinal.isNormal_derivFamily`), and normal maps compose (`Order.IsNormal.comp`). Pointers in § V.
+  (`Ordinal.isNormal_derivFamily`), and normal maps compose (`Order.IsNormal.comp`). Pointers: the `#check` lines in § V of
+  `ZeroParadox/Ordinal/NormalBand.lean`.
 * The Veblen ladder `{veblen o}` is closed under the derivative (`Ordinal.veblen_add_one`, and from any normal
   start `Ordinal.veblenWith_add_one`) and § I re-applies on every rung (§ II).
 * Where it FAILS: the ladder is not closed under diagonalization. `x ↦ veblen x 0` is normal and is no level
@@ -125,15 +128,16 @@ is formalized here.
   finite completeness statement:** level ω needs an infinitary step, the common fixed points of all lower
   levels (`Ordinal.veblen_of_ne_zero`, the `example` in § V). Veblen 1908, p. 285, Theorem 6 (read) builds
   this hierarchy: `f(x, α)` enumerates the common solutions of `f(x, β) = x` for every `β < α`, and its
-  Corollary 4 takes `f(x) = ω^x`. The two theorems above are its finite-α case for `ω ^ ·`, and
-  `Ordinal.veblen_of_ne_zero` is its clause at `α = ω`.
+  Corollary 4 takes `f(x) = ω^x`. `veblen_natCast_eq_deriv_iterate` is its finite-α case for `ω ^ ·`,
+  `veblen_omega0_ne_deriv_iterate` is the negative fact beside it, and `Ordinal.veblen_of_ne_zero` is its
+  clause at `α = ω`.
 * Finite basis, transfinitely many steps: every `veblen o` is generated, because that is Mathlib's
   definition of `veblen`; true and tautological, and the ladder runs through every ordinal index, Γ₀
   included, so on this reading nothing stops.
-* Closure from below, where a level may be indexed only by an ordinal already reached: this stops at Γ₀,
+* Closure from below, where levels and arguments may only be ordinals already reached: this stops at Γ₀,
   which Mathlib's docstring names the Feferman–Schütte ordinal. Every `Γ_ o` is principal under `veblen`
   (positive and principal is the standard *strongly critical*, below), so levels and arguments below it give
-  values below it (`isPrincipal_veblen_gamma`), and Γ₀ is at or below every positive ordinal so principal
+  values below it (`isPrincipal_veblen_gamma`), and Γ₀ is at or below every positive ordinal principal under `veblen`
   (`gamma_zero_le_of_isPrincipal_veblen`; CONTROL: ε₀ is not principal, `veblen 1 0 = ε₀`). The nearest
   Mathlib statements are `Ordinal.gamma_zero_le_of_veblen_le` (`veblen o 0 ≤ o → Γ₀ ≤ o`) and
   `Ordinal.mem_range_gamma` (`o ∈ range Γ_ ↔ veblen o 0 = o`). Γ₀ is the least fixed point of the diagonal
@@ -159,18 +163,26 @@ is formalized here.
   `StronglyCriticalOrdinal` and proves `strongly_critical_fixpoint` (strongly critical iff `veblen f β 0 ≈ β`)
   and `Γ_enumerates` (under excluded middle, Γ enumerates the strongly critical ordinals);
   `VF_veblen_closed` and `VF_Γ₀` (`lean/ConstructiveOrdinals/Notation/VW.lean`) are the notation-system
-  closure and its order type. Arai (arXiv:2211.08619, Definition 2.1, read from the filed copy) gives the
+  closure and its order type. rocq-community/hydra-battles at commit ed8e6048
+  (`theories/ordinals/Schutte/Critical.v`, source read, not elaborated), over Schütte's axiomatic ordinals:
+  `strongly_critical` in fixed-point form and `Gamma0` as the least strongly critical ordinal; the file has no
+  closure characterization. paulklemstine/Lean at commit 97c0b276
+  (`Catalog_backup_dedup/Pythagorean/ProofTheoreticOrdinalsEpsilon.lean`, source read, not elaborated):
+  `gamma0_isLeast_veblenClosed`, Γ₀ as the least limit whose initial segment is closed under the
+  one-argument diagonal `veblen · 0`, a diagonal closure only, adjacent to Reading 1. Arai (arXiv:2211.08619, Definition 2.1, read from the filed copy) gives the
   standard name: α > 0 is *strongly critical* if `φ_b(ξ) < α` for all `b, ξ < α`, and `Γ_a` is the a-th
-  strongly critical number. Rathjen (arXiv:2010.12453, Definition 2.5) is a lead, not retrieved.
+  strongly critical number. Rathjen (arXiv:2010.12453) is a lead, not retrieved.
 
-`Reading:` both poles hold at once. The class of normal functions is closed under taking fixed points, and
+`Reading:` COINCIDENCE, both poles hold at once. The class of normal functions is closed under taking fixed points, and
 so is the Veblen ladder under the derivative; what the ladder is not closed under is the diagonal. The two
 stops are different kinds of stop. At ω an OPERATOR is out of reach: `veblen ω` is no finite derivative
-iterate of `ω ^ ·`, and it is the common-fixed-point enumeration of all lower levels. At Γ₀ a VALUE is out
-of reach: starting from 0, with levels indexed only by ordinals already reached, values stay below Γ₀, and
-Γ₀ is the least fixed point of the diagonal. In an engineer's register: the class of normal functions is
-closed under "take fixed points", and a program that starts from 0 and applies `veblen` only at levels and
-arguments it has already computed never gets past Γ₀ (`isPrincipal_veblen_gamma` at `o = 0`).
+iterate of `ω ^ ·`, and it is the common-fixed-point enumeration of all lower levels. At Γ₀ a VALUE is
+never reached by application: starting from 0, an application of `veblen` to levels and arguments already
+reached never reaches Γ₀ (`isPrincipal_veblen_gamma` at `o = 0`), while Γ₀ is the supremum of the diagonal
+iterates among those applications, the least fixed point of the diagonal (`Ordinal.gamma_zero_eq_nfp`). In an
+engineer's register: the class of normal functions is closed under "take fixed points", and a program that
+starts from 0 and applies `veblen` only at levels and arguments it has already computed outputs only values
+below Γ₀, and Γ₀ is the limit of its outputs, reached by a supremum step and by no application.
 
 ## Fences
 
