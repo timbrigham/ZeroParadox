@@ -7,8 +7,10 @@ beside `nfp_epsilon_opow_eq_epsilon_succ`.
 ## Terms
 
 * A **normal function** is a map on the ordinals that is strictly increasing and continuous at limits,
-  Mathlib's `Order.IsNormal`. `α ↦ ω ^ α` is one (`Ordinal.isNormal_opow`); the successor map
-  `x ↦ x + 1` is not (the CONTROL `example` in § I of the Lean file).
+  Mathlib's `Order.IsNormal`. `α ↦ ω ^ α` is one (`Ordinal.isNormal_opow`). The successor map
+  `x ↦ x + 1` is strictly increasing, fixes no ordinal, and its `nfp` from 0 is not fixed by it (the first
+  CONTROL `example` in § I of the Lean file); so it is not normal, since for normal `f` the `nfp` is a fixed
+  point (`Ordinal.nfp_fp`).
 * `nfp f a` is the supremum of the iterates `f^[n] a` (Mathlib `Ordinal.nfp`). For normal `f` it is the
   least fixed point of `f` at or above the seed `a` (`Ordinal.nfp_fp` takes normality; without continuity
   the supremum need not be fixed, the second CONTROL in § I). At `f = ω ^ ·` it is the climb of the
@@ -61,8 +63,9 @@ located are in the Rocq repository `robdockins/ordinals` at commit f2bc5edd (sou
 `Ordinal.deriv_zero_right` and `Ordinal.deriv_add_one`.
 
 ⚠ **Continuity at limits is load-bearing.** Both CONTROLs are strictly increasing and drop only continuity:
-the successor map has no fixed point at all; `x ↦ if x < ω then x else x + 1` is not continuous at ω, and its
-`nfp` from ω is not a fixed point (both CONTROL `example`s in § I). The first step that fails without
+the successor map has no fixed point at all; `x ↦ if x < ω then x else x + 1` is not normal, and its
+`nfp` from ω is not a fixed point (both CONTROL `example`s in § I). Continuity fails at ω: its value there
+is ω + 1, while the supremum of its values below ω is ω. The first step that fails without
 continuity is `Ordinal.nfp_fp`, that the supremum of the climb is a fixed point. No control here drops
 strict monotonicity.
 
@@ -77,9 +80,9 @@ the diagonal `x ↦ veblen x 0` (normal, `Ordinal.isNormal_veblen_zero`) between
 ## § III. A family of maps indexed by a base
 
 `nfp_eq_of_sandwich` and `nfp_op_band` are about a map that VARIES inside a family `op b`, with the seed
-range fixed. That is a different statement from § I and does not follow from normality alone: it needs the
-floor base `p` to climb to `q` and `q` to absorb every base below it (CONTROL: `g = ω ^ ·`, `h = ε₀ ^ ·`,
-`q = ε₀`, which drops only `h q ≤ q`). Instances: `band_add` (consecutive powers of ω), `band_mul`
+range fixed. That is a different statement from § I and does not follow from normality alone: it uses the
+floor base `p` climbing to `q`, and needs `q` to absorb every base below it (CONTROL: `g = ω ^ ·`,
+`h = ε₀ ^ ·`, `q = ε₀`, which drops only `h q ≤ q`). Instances: `band_add` (consecutive powers of ω), `band_mul`
 (consecutive `ω ^ ω ^ α`), `band_opow` (consecutive ε-numbers). In each the band's ends are consecutive
 principal ordinals of the operation; Mathlib's `Ordinal.IsPrincipal`, `Ordinal.add_omega0_opow` and
 `Ordinal.mul_omega0_opow_opow` supply the absorption for the first two. At the floor base the seed-ranged
@@ -93,7 +96,7 @@ for multiplication it is a fixed point of every `b * ·` and lies outside it (`O
 CONTROL `example` after `band_mul`), so `band_mul` asks `0 < a`. And the base at the top of a band escapes it
 for addition and for exponentiation (the CONTROL `example`s after `band_add` and `band_opow`).
 
-## § IV. The derivative keeps the operation kind
+## § IV. The derivative keeps the operation kind for addition and multiplication
 
 `deriv_iterate_one_add`, `opow_ne_add`, `opow_ne_mul`, with Mathlib's `Ordinal.deriv_add_eq_mul_omega0_add`
 and `Ordinal.deriv_mul_eq_opow_omega0_mul` as `example`s. Veblen 1908, p. 284, Corollaries 2 and 3 to
@@ -106,8 +109,12 @@ is the finite-α case at `γ = 1`. Its transfinite form is formalized in the Isa
 (`thys/Ordinal/OrdinalDef.thy`, "Countable Ordinals"). The step between kinds is `nfp`,
 not `deriv`: Mathlib's `Ordinal.nfp_add_zero` and `Ordinal.nfp_mul_one` (the `example`s in § IV).
 
-`Reading:` so the derivative climbs within a kind and `nfp` of the iterated operation climbs between kinds,
-addition to multiplication to exponentiation; no statement that `ω ^ ·` is generated from addition by `nfp`
+For `ω ^ ·` the derivative leaves the kind: it is the epsilon function (`Ordinal.epsilon_eq_deriv`,
+`ε_ o = deriv (ω ^ ·) o`), whose value at 0 is ε₀, above ω (`Ordinal.omega0_lt_epsilon`), while every
+`c ^ ·` takes 0 to 1 (`Ordinal.opow_zero`).
+
+`Reading:` so for addition and multiplication the derivative climbs within a kind, and `nfp` of the iterated
+operation climbs between kinds, addition to multiplication to exponentiation; no statement that `ω ^ ·` is generated from addition by `nfp`
 is formalized here.
 
 ## § V. The two readings of "complete", and what was measured
@@ -124,9 +131,11 @@ is formalized here.
 
 **Reading 2, GENERATION: a finite basis generates every operator, the way NAND is functionally complete.**
 * Finite basis, finitely many derivative steps: from `ω ^ ·` this gives exactly the finite levels
-  (`veblen_natCast_eq_deriv_iterate`) and never `veblen ω` (`veblen_omega0_ne_deriv_iterate`). **FALSE as a
-  finite completeness statement:** level ω needs an infinitary step, the common fixed points of all lower
-  levels (`Ordinal.veblen_of_ne_zero`, the `example` in § V). Veblen 1908, p. 285, Theorem 6 (read) builds
+  (`veblen_natCast_eq_deriv_iterate`) and never `veblen ω` (`veblen_omega0_ne_deriv_iterate`). **FALSE for
+  the basis `{ω ^ ·}` with the derivative as the only step:** level ω needs an infinitary step, the common
+  fixed points of all lower levels (`Ordinal.veblen_of_ne_zero`, the `example` in § V). Whether every finite
+  basis with finitely many steps misses some level is not measured here; a counting argument is a
+  candidate, not a result. Veblen 1908, p. 285, Theorem 6 (read) builds
   this hierarchy: `f(x, α)` enumerates the common solutions of `f(x, β) = x` for every `β < α`, and its
   Corollary 4 takes `f(x) = ω^x`. `veblen_natCast_eq_deriv_iterate` is its finite-α case for `ω ^ ·`,
   `veblen_omega0_ne_deriv_iterate` is the negative fact beside it, and `Ordinal.veblen_of_ne_zero` is its
@@ -137,8 +146,9 @@ is formalized here.
 * Closure from below, where levels and arguments may only be ordinals already reached: this stops at Γ₀,
   which Mathlib's docstring names the Feferman–Schütte ordinal. Every `Γ_ o` is principal under `veblen`
   (positive and principal is the standard *strongly critical*, below), so levels and arguments below it give
-  values below it (`isPrincipal_veblen_gamma`), and Γ₀ is at or below every positive ordinal principal under `veblen`
-  (`gamma_zero_le_of_isPrincipal_veblen`; CONTROL: ε₀ is not principal, `veblen 1 0 = ε₀`). The nearest
+  values below it (`isPrincipal_veblen_gamma`; CONTROL: a fixed point of a single level is not enough, ε₀ is
+  not principal, `veblen 1 0 = ε₀`), and Γ₀ is at or below every positive ordinal principal under `veblen`
+  (`gamma_zero_le_of_isPrincipal_veblen`; CONTROL: `0 < c` is needed, 0 is vacuously principal). The nearest
   Mathlib statements are `Ordinal.gamma_zero_le_of_veblen_le` (`veblen o 0 ≤ o → Γ₀ ≤ o`) and
   `Ordinal.mem_range_gamma` (`o ∈ range Γ_ ↔ veblen o 0 = o`). Γ₀ is the least fixed point of the diagonal
   `x ↦ veblen x 0` (`Ordinal.gamma_zero_eq_nfp`), and the diagonal is no level `veblen o`
@@ -166,14 +176,16 @@ is formalized here.
   closure and its order type. rocq-community/hydra-battles at commit ed8e6048
   (`theories/ordinals/Schutte/Critical.v`, source read, not elaborated), over Schütte's axiomatic ordinals:
   `strongly_critical` in fixed-point form and `Gamma0` as the least strongly critical ordinal; the file has no
-  closure characterization. paulklemstine/Lean at commit 97c0b276
+  characterization of Γ₀ by closure under the Veblen function. paulklemstine/Lean at commit 97c0b276
   (`Catalog_backup_dedup/Pythagorean/ProofTheoreticOrdinalsEpsilon.lean`, source read, not elaborated):
   `gamma0_isLeast_veblenClosed`, Γ₀ as the least limit whose initial segment is closed under the
-  one-argument diagonal `veblen · 0`, a diagonal closure only, adjacent to Reading 1. Arai (arXiv:2211.08619, Definition 2.1, read from the filed copy) gives the
+  one-argument diagonal `veblen · 0`, a diagonal closure only, weaker than the two-argument closure from
+  below in Reading 2. Arai (arXiv:2211.08619, Definition 2.1, read from the filed copy) gives the
   standard name: α > 0 is *strongly critical* if `φ_b(ξ) < α` for all `b, ξ < α`, and `Γ_a` is the a-th
   strongly critical number. Rathjen (arXiv:2010.12453) is a lead, not retrieved.
 
-`Reading:` COINCIDENCE, both poles hold at once. The class of normal functions is closed under taking fixed points, and
+`Reading:` COINCIDENCE at Γ₀: never the value of an application to levels and arguments already reached,
+and the supremum of those values. The class of normal functions is closed under taking fixed points, and
 so is the Veblen ladder under the derivative; what the ladder is not closed under is the diagonal. The two
 stops are different kinds of stop. At ω an OPERATOR is out of reach: `veblen ω` is no finite derivative
 iterate of `ω ^ ·`, and it is the common-fixed-point enumeration of all lower levels. At Γ₀ a VALUE is
@@ -190,5 +202,6 @@ below Γ₀, and Γ₀ is the limit of its outputs, reached by a supremum step a
   `Ordinal`; for `f = ω ^ ·` the first value of the derivative is ε₀, a landing, never that ⊥.
 * "Complete" is Tim's word. Neither reading is a completeness theorem; what is measured is listed above.
 * Nothing here is claimed as new mathematics: § I is Veblen's corollary in Lean for a general normal `f`,
+  plus the endpoint, the first-cell seed range and the limit cell, which are not in the corollary;
   § III's instances are classical arithmetic, and the Γ₀ facts are Feferman–Schütte closure in Mathlib's
   vocabulary, already formalized over Mathlib's `veblen` in koteitan/googology-lean (§ V).
