@@ -57,9 +57,9 @@ Veblen, *Continuous increasing functions of finite and transfinite ordinals*, Tr
 * **Corollary 1 to Theorem 4** (p. 284) has **two** clauses, labelled **(A)** and **(B)** here (the
   labels are editorial; Veblen's text has none): *"If `f'` is the first derived function of `f`, `f'(1)`
   is the least upper bound of `f(1), f[f(1)], ⋯`, and if `f'(x) < a < f'(x+1)`, then `f'(x+1)` is the
-  least upper bound of `f(a), f[f(a)], ⋯`."* (A) is the first clause, (B) the second. **Veblen indexes
-  from 1** (Corollary 4 to Theorem 4: *"ε(x) stands for the ε-number ε_{x-1}"*), so `1` is his least
-  ordinal and `f'(1)` the first fixed point. At `f = ωˣ`,
+  least upper bound of `f(a), f[f(a)], ⋯`."* (A) is the first clause, (B) the second. **Veblen's
+  indexing in Corollaries 1, 2, 4 and 5 to Theorem 4 starts at 1** (p. 284; Corollary 4: *"ε(x) stands
+  for the ε-number ε_{x-1}"*), so `f'(1)` is the first fixed point. At `f = ωˣ`,
   **clause (A) is `nfp (ω^·) 1 = ε₀`** — which is `nfp_seed_independent_below_epsilon0` at `1`.
   Clause (B) is the between-consecutive-rungs case.
 * **Corollary 4 to Theorem 4**: *"The first derived function of ωˣ is the function ε"* — what licenses reading (A) at
@@ -73,10 +73,16 @@ Veblen, *Continuous increasing functions of finite and transfinite ordinals*, Tr
 starts at `1`, so `a = 0` is outside his range — Mathlib's `epsilon_zero_eq_nfp` is its home — and the
 interior is routine monotone filling between (A) and (B). The seed 0 is stated formally in Rocq: Gaia
 (formal neighbours below) has `epsilon_fam_pr2'` (`sset14.v` line 135), the first epsilon number as
-`epsilon_fct` of the seed 0. The interior is stated formally only in part. Gaia states it at the single
-seed `succ ω`, `epsilon_fam_pr2''` (line 140); its `epsilon_fam_pr2` (line 129) is the seed 1, Veblen's
+`epsilon_fct` of the seed 0. As a direct statement in Rocq, Gaia gives the interior at the single seed
+`succ ω`, `epsilon_fam_pr2''` (line 140); its `epsilon_fam_pr2` (line 129) is the seed 1, Veblen's
 own clause (A), and its `epsilon_fam_pr3` (line 152), every seed in `(ε_o, ε_(o+1)]` landing at
-`ε_(o+1)`, covers the cells above ε₀, not the interior. The whole interior is in Mizar, Bancerek (cited
+`ε_(o+1)`, covers the cells above ε₀, not the interior. The whole interior follows in Gaia, in the
+landing form, from two lemmas (composed by reading, not elaborated): `epsilon_fct_pr0` (lines 85 to 87),
+that `epsilon_fct x` is the least fixed point of `ω ^ ·` at or above `x`, bounds `epsilon_fct x` above
+by `epsilon_fct 1` for every seed `x` at or below `epsilon_fct 1`, and `epsilon_fct_pr3` (line 106),
+that `epsilon_fct 1` is an epsilon number at or below every epsilon number, bounds it below, since
+`epsilon_fct x` is itself an epsilon number by the first. In Mizar
+the whole interior is stated directly, Bancerek (cited
 below), p. 253: (35) at α = 0, with (36) naming the first ε greater than 0 as ω↑↑ω, says that the first
 ε greater than β is the first ε greater than 0 for every β with 0 < β < the first ε greater than 0;
 (34) says the first ε greater than α is monotone in α. That is the leastness form, "the first ε greater
@@ -216,10 +222,10 @@ Declarations: `nfp_natOpow_eq_omega0`, `epsilon0_le_nfp_opow_of_omega0_le`,
   among other declarations, `Ordinal.omega0_lt_and_isPrincipal_opow_iff` (`ω < o ∧ IsPrincipal (· ^ ·) o ↔ ω ^ o = o`) and
   `Ordinal.isPrincipal_opow_iff_zero_or_two_or_omega0_or_omega0_opow_eq` in `Principal.lean`, and
   `Ordinal.isPrincipal_opow_epsilon` and `Ordinal.isPrincipal_opow_iff_zero_or_two_or_omega0_or_epsilon`
-  in `Veblen.lean`; the PR notes that the TODO's `1` was wrong. On current Mathlib these give G's power
-  clause, `b ^ ε = ε` for every epsilon number ε and base `1 < b < ε`, by the composition stated at the
-  end of the subsection on Cantor's G and H below (composed by reading, not elaborated, since current
-  Mathlib is past the pin).
+  in `Veblen.lean`; the PR notes that the TODO's `1` was wrong. On current Mathlib, G's power clause,
+  `b ^ ε = ε` for every epsilon number ε and base `1 < b < ε`, follows by the composition stated at the
+  end of the subsection on Cantor's G and H below, which uses three other declarations added by the same
+  PR (composed by reading, not elaborated, since current Mathlib is past the pin).
   Not located at the Mathlib pin as of 2026-12-04: an `nfp` EQUALITY for a general
   base `b ^ ·` (where the iteration lands), a lemma `b ^ ε = ε` for a general base, and a proof that
   a general epsilon number is exponentially principal; searched as follows: grep of the whole pinned Mathlib for `^ ε_`,
@@ -277,10 +283,11 @@ than the ε-numbers greater than α). G's third equation is `opow_le_of_omega0_o
 as the inequality `c ^ e ≤ e` for every `c < e`: the equation fails at `c = 0` and `c = 1`, the
 inequality holds there too, and it is the form the `≤` half consumes. H is the content of the
 `≥` half: the landing point `x` of `b ^ ·` lies above `b` and has `ω ^ x ≤ b ^ x = x`, so it lies at
-or above the least epsilon number above `b`. For `ω ≤ b`, G and H together are
-`opow_eq_self_iff_omega0_opow_eq_self_and_lt` (subsection below; G's power clause alone needs only
-`1 < b`); with the `nfp` landing at the least
-fixed point at or above its seed, they give the closed form.
+or above the least epsilon number above `b`. `opow_eq_self_iff_omega0_opow_eq_self_and_lt`
+(subsection below) is G and H together for every ordinal base `b` with `ω ≤ b`, extending Cantor's
+statement for bases of his second number class to every such base, countable or not (G's power clause
+alone needs only `1 < b`); with the `nfp` landing at the least
+fixed point at or above its seed, G and H give the closed form.
 
 **Prior art: Veblen.** Veblen 1908 (cited above), Corollary 5 to Theorem 4, p. 284, read on the page
 image of the filed PDF: *"The first derived function of α^x (α > ω) is the function f, where f(x)
@@ -299,14 +306,17 @@ constant) with the same clause of Corollary 1, gives
 `nfp (n ^ ·) 1 = ω`, which is `nfp_natOpow_eq_omega0` at the seed 1 and the classical side of the
 CONTROL above that the base 2 lands at ω.
 
-**What the corpus adds** is the Lean statement over Mathlib's `nfp`, one theorem for every base
-`b ≥ ω`, and its links to the band theorems of this file (`nfp_opow_eq_epsilon0`, the `example` built
-from `band_opow`, `nfp_epsilon_opow_eq_epsilon_succ`); nothing else. Its other parts are in Gaia
-(formal neighbours below): the target as the least fixed point of `a ^ ·` at or above the seed 0, ⊥ of
-`Ordinal`, in `least_critical_pow`; the landing of the iteration from every seed up to the target, the
-seed 0 included, by `normal_ofs_fix` (`sset12.v` line 882) at `a ^ ·` with that leastness (composed by
-reading, not elaborated); and the `IsLeast` form, over the fixed points of `ω ^ ·` at or above
-`succ a`, in `epsilon_fct_pr0` (`sset14.v` lines 85 to 87). Cantor states G and H within his first and second number classes, the countable ordinals; the Lean
+**What the corpus adds** is the landing from every seed up to the target stated as one Lean theorem
+over Mathlib's `nfp`, for every base `b ≥ ω` (`nfp_opow_eq_nfp_omega0_opow_succ`), and its links to
+the band theorems of this file (`nfp_opow_eq_epsilon0`, the `example` built from `band_opow`,
+`nfp_epsilon_opow_eq_epsilon_succ`); nothing else. Its other parts are in Gaia (formal neighbours
+below). Gaia states the seed 0, ⊥ of `Ordinal`: the target as the least fixed point of `a ^ ·` at or
+above 0, in `least_critical_pow`. The landing of the iteration from every seed up to the target, the
+seed 0 included, follows in Gaia by composing `least_critical_pow` with `normal_ofs_fix` (`sset12.v`
+line 882) at `a ^ ·` (composed by reading, not elaborated). The `IsLeast` form, over the fixed points
+of `ω ^ ·` at or above `succ a`, is `epsilon_fct_pr0` (`sset14.v` lines 85 to 87) at the seed
+`succ a`; it reaches the landing of `a ^ ·` only through `least_critical_pow` and `inverse_epsilon_pr`
+(composed by reading, not elaborated). Cantor states G and H within his first and second number classes, the countable ordinals; the Lean
 statement, like Gaia's, covers every ordinal base `b ≥ ω`, countable or not, by the same argument.
 That reach comes from `b` ranging over all ordinals, not from the universe level: `Ordinal.{0}`
 already contains uncountable ordinals. Credit runs from the corpus to Cantor, Veblen and Gaia: the
@@ -404,9 +414,10 @@ Gaia states the two directions in Rocq as separate lemmas, `ord_epsilon_p9` (sse
 `ord_epsilon_p13` (line 413), read at the commit above. The biconditional was not located as one
 statement in `sset14.v`, the Gaia file of the epsilon numbers, as of 2026-12-04, searched as follows:
 a grep of it at that commit for `<->`, run 2026-12-04, which matches 23 lines, in lemmas that include `expilon_prop` (line 71), `countable_epsilon` (line 200) and
-`critical_productP` (line 245), none with `^o` on the matched line. It follows from
-`pow_fix_enumeration2` (cited above), Gaia's enumeration of the fixed points of `a ^ ·` for `ω ≤ a`,
-with `inverse_epsilon_pr` and the index arithmetic in `b +o x` (composed by reading, not elaborated).
+`critical_productP` (line 245), none with `^o` on the matched line. It follows from those two lemmas
+for `ω ≤ a`: `ord_epsilon_p13` gives that `a ^ x = x` makes `x` an epsilon number with `a < x`, and
+`ord_epsilon_p9` the converse, its power clause needing `2 ≤ a`, which `ω ≤ a` supplies (composed by
+reading, not elaborated).
 Not located as of 2026-12-04 in Mathlib, at the pin or on master at `07be4bec`: H, or the
 biconditional, for a general base; searched as follows: a grep of the pinned `Mathlib/SetTheory/` for
 `opow_eq_self` (no hit) and of `Mathlib/SetTheory/Ordinal/` for fixed-point equations `_ ^ y = y`
@@ -417,11 +428,11 @@ conjuncts, G in its inequality form, and G in its equality form
 `ω ^ e = e → c < e → 1 < c → c ^ e = e`, rerun 2026-12-04 (all six: could not close the goal); and a read of
 `Principal.lean` and `Veblen.lean` at `07be4bec`, which carry `Ordinal.omega0_lt_and_isPrincipal_opow_iff`
 and `Ordinal.op_eq_self_of_isPrincipal`, and no statement that a fixed point of `b ^ ·` is fixed by
-`ω ^ ·`. On master, G for every base `b > 1` follows by composing `op_eq_self_of_isPrincipal` with
-`Ordinal.isNormal_opow`, `Ordinal.omega0_lt_of_omega0_opow_eq_self`,
+`ω ^ ·`. On master, G for every epsilon number ε and base `1 < b < ε` follows by composing
+`op_eq_self_of_isPrincipal` with `Ordinal.isNormal_opow`, `Ordinal.omega0_lt_of_omega0_opow_eq_self`,
 `Ordinal.isPrincipal_opow_iff_omega0_opow_eq_self` and `Ordinal.isSuccLimit_of_isPrincipal_opow`,
-the last added by PR #43633, whose hypothesis `2 < o` follows from `ω < ε` (composed by reading, not
-elaborated).
+the last three added by PR #43633; the hypothesis `2 < o` of the last follows from `ω < ε` (composed by
+reading, not elaborated).
 
 ## The first cell from the inside: additive principality, the tail, the edge
 
