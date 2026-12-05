@@ -538,13 +538,13 @@ COST     BOTH bypasses succeed SILENTLY and the push looks green: the identical 
          "a command that runs a GATE", a one-file `check_encoding` run did not feel like one, and
          `| Select-Object -Last 2` hid four warnings an hour after this rule was quoted. A CATEGORY
          leaks; A PIPE AFTER A PATH binds. A fail-closed `PreToolUse` hook keyed to INVOCATION
-         (`tools/verify/claude_hooks/block_checker_truncation.ps1`, 104 controls) is an ALLOW-LIST
-         OF SINKS (`RLY40-1`): after a checker run every pipe stage must be a file write or a
-         pass-through, so a consumer nobody listed is denied on arrival, and a file the call
-         redirected into must be read WHOLE in that same call. It tests INVOCATION, not mention,
-         so reading checker SOURCE and writing ABOUT truncation stay free. ⚠⚠ IT IS NOT A SEAL, SO
-         THE TRIGGER LIST ABOVE IS STILL LOAD-BEARING MEMORY: run-then-grep across two calls looks
-         clean, so does a narrowed Read of a saved log, and `--no-verify` has no hook of its own.
+         (`tools/verify/claude_hooks/block_checker_truncation.ps1`) is an ALLOW-LIST OF SINKS
+         (`RLY40-1`): after a checker run every pipe stage must be a file write or a pass-through,
+         and every file it fills is REGISTERED (`checker_log_registry.ps1`), so a LATER call, a Read
+         with offset/limit or a Grep that cuts it is denied as well — read it WHOLE. It tests
+         INVOCATION, so checker SOURCE stays free. ⚠⚠ STILL NOT A SEAL, SO THE TRIGGER LIST STAYS
+         LOAD-BEARING: a wrapper script on disk reading the log, a checker's own `--out` file, a
+         Grep over a whole directory, and `--no-verify` have no hook of their own.
 READ     tools/process/push-gate-bypass.md
 
 ## R-STAGE  Stage NAMED PATHS. Never `-A` on the main repo.

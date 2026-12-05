@@ -46,11 +46,24 @@
 # build.log is not a redirect target of a checker in the same call, so a limited read of it is an
 # unrelated read and passes - unless the call itself redirected a checker INTO build.log.
 #
-# WHAT THIS DOES *NOT* CATCH, stated so nobody mistakes it for a seal:
-#   - TWO SEPARATE TOOL CALLS. Run the checker in one call, narrowly read its log in the next, and
-#     each command string is clean. Only reading the file whole fixes that one.
-#   - a wrapper script on disk, a python -c that reads the log, a copy of the log under another name,
-#     or the Read tool with offset/limit against a saved log.
+# ** ACROSS CALLS: THE CHECKER-LOG REGISTRY (checker_log_registry.ps1). ** Run the checker into a
+# log in one call and read the log's first lines in the NEXT, and each command string is clean -
+# measured 2026-12-04, both calls allowed. So every file a checker's output is redirected or piped
+# into, in a call this hook ALLOWS, is appended to a registry outside the repo; and every later
+# Bash/PowerShell call that names a registered file must read it WHOLE, exactly as a same-call read
+# must. That covers -Tail/-TotalCount, Select-Object, Select-String -Path, grep/head/tail on the
+# file, an indexed `(Get-Content log)[...]`, an interpreter (`python -c`) whose text names it, a
+# Copy-Item/Move-Item of it (a copy would escape under a new name), and a variable assigned from
+# text naming it. A whole read piped into a file sink REGISTERS that file too. The Read tool with
+# offset/limit and the Grep tool on a registered file are denied by block_checker_log_partial_read.ps1.
+# A command naming the registry file itself is denied: deleting it would reopen both routes.
+#
+# WHAT THIS STILL DOES *NOT* CATCH, stated so nobody mistakes it for a seal:
+#   - a wrapper script ON DISK that reads the log (its text is not in the command string);
+#   - output a checker writes to a file BY ITSELF (an `--out` flag) rather than through a redirect
+#     or sink this hook can see - nothing registers it;
+#   - a Grep-tool search over a DIRECTORY that happens to contain a log (only a file path is denied:
+#     denying every directory search that might reach a log would deny ordinary repo searches).
 # The threat model is DRIFT, not malice: an agent reaching for `| head` out of habit.
 #
 # IT FAILS CLOSED: empty, unparseable or command-less input is DENIED.
@@ -108,12 +121,46 @@ if (-not ($cmd -is [string]) -or [string]::IsNullOrWhiteSpace($cmd)) {
 }
 $KIND = if ("$($data.tool_name)" -eq 'Bash') { 'bash' } else { 'ps' }
 
+# --- the checker-log registry (cross-call state) -------------------------------------------------
+try {
+    . (Join-Path $PSScriptRoot 'checker_log_registry.ps1')
+    $REG = Read-CheckerLogRegistry
+} catch {
+    Deny "BLOCKED (fail-closed): the hook could not load the checker-log registry ($($_.Exception.Message)), so it cannot tell whether this command cuts a checker's saved output.`n`n$GUIDANCE"
+}
+$script:regBroken = -not $REG.Ok
+$script:regEntries = @($REG.Entries)
+$script:cwd = "$($data.cwd)"
+if ([string]::IsNullOrWhiteSpace($script:cwd)) { $script:cwd = (Get-Location).Path }
+$script:cwdStable = $cmd -notmatch '(?i)(^|[;&|\s(])(cd|set-location|sl|pushd|push-location|chdir)(\s|$)'
+$script:vars = @{}
+$script:regVars = New-Object System.Collections.Generic.List[string]
+$script:newLogs = New-Object System.Collections.Generic.List[object]
+$script:denyKind = 'run'
+$script:savedHit = $false
+$script:unregistrable = $null
+
+# Deleting or rewriting the registry would reopen every cross-call route it closes.
+if ($cmd -match '(?i)checker_logs\.jsonl|ZP_CHECKER_LOG_REGISTRY') {
+    Deny "BLOCKED: this command names the checker-log registry (checker_logs.jsonl / ZP_CHECKER_LOG_REGISTRY). The registry is how the truncation hooks know which files hold checker output across tool calls; editing or deleting it reopens that route. If an entry is wrong, say so to Tim.`n`n$GUIDANCE"
+}
+
 # The pre-tokeniser invocation pattern: an interpreter token GOVERNING a tools/verify path. The
 # lookbehind keeps the `py` of a `.py` extension from reading as the launcher.
 $RUN_PY = '(?i)(?<![\w.])(?:python3?|py)\b(?:\s+-\S+)*\s+["'']?[^"''|;]*tools[\\/]verify[\\/]\S+\.py'
 $RUN_PS = '(?i)(?:&|powershell(?:\s+-\S+)*\s+-File|pwsh(?:\s+-\S+)*\s+-File)\s+["'']?[^"''|;]*tools[\\/]verify[\\/]\S+\.ps1'
-# Cheap exit: a command that never mentions tools/verify cannot run a checker from there.
-if ($cmd -notmatch '(?i)tools[\\/.]verify') { exit 0 }
+# Cheap exit: a command that never mentions tools/verify cannot run a checker from there - and it
+# can READ a checker's saved output only by naming a registered log (its leaf appears in the text),
+# by a wildcard, or by anything at all when the registry is unreadable.
+$READER_RX = '(?i)(^|[\s;|&(])(get-content|gc|cat|type|head|tail|select-string|sls|grep|rg|sed|awk|more|less|findstr|copy-item|cp|copy|move-item|mv|move)(\s|$)'
+$needsAnalysis = $cmd -match '(?i)tools[\\/.]verify'
+if (-not $needsAnalysis) {
+    $lc = $cmd.ToLowerInvariant()
+    foreach ($e in $script:regEntries) { if ($lc.Contains($e.Leaf)) { $needsAnalysis = $true; break } }
+}
+if (-not $needsAnalysis -and $script:regEntries.Count -gt 0 -and $cmd -match '[*?]' -and $cmd -match $READER_RX) { $needsAnalysis = $true }
+if (-not $needsAnalysis -and $script:regBroken -and $cmd -match $READER_RX) { $needsAnalysis = $true }
+if (-not $needsAnalysis) { exit 0 }
 
 $SINKS   = @('out-file', 'set-content', 'add-content', 'tee-object', 'tee', 'out-string', 'out-host',
              'out-default', 'write-output', 'write-host')
@@ -449,14 +496,53 @@ function Test-Mentions($stage) {
         foreach ($vn in $script:taintVars) { if ($v -match ('(?i)\$\{?' + [regex]::Escape($vn) + '\b')) { return $true } }
     }
     if ($script:taintUnknown -and $stage.Words.Count -gt 0 -and (Get-Leaf $stage.Words[0].V) -in $READERS) { return $true }
+    if (Test-RegistryMentions $stage) { $script:savedHit = $true; return $true }
     return $false
+}
+
+$INTERPRETERS = @('python', 'python3', 'py', 'pythonw', 'node', 'perl', 'ruby', 'powershell', 'pwsh', 'bash', 'sh',
+                  'cmd', 'iex', 'invoke-expression')
+# Does this stage name a file a checker wrote in an EARLIER call (the registry)? A stage that is
+# itself a checker invocation is not a reader of the log - a checker consuming a log is tracked as a
+# checker. An interpreter is matched by SUBSTRING, because its program text (`python -c "...
+# open('out.log') ..."`) is one word.
+function Test-RegistryMentions($stage) {
+    $w = @($stage.Words)
+    if ($w.Count -eq 0) { return $false }
+    foreach ($t in $w) { if (Test-CheckerPath "$($t.V)" -or "$($t.V)" -match '(?i)^tools\.verify\.') { return $false } }
+    $leaf0 = Get-Leaf $w[0].V
+    if ($script:regBroken -and $leaf0 -in $READERS) { return $true }
+    if ($script:regEntries.Count -eq 0) { return $false }
+    foreach ($t in $w) {
+        $v = "$($t.V)"
+        foreach ($vn in $script:regVars) { if ($v -match ('(?i)\$\{?' + [regex]::Escape($vn) + '\b')) { return $true } }
+        if ($v -notmatch '[.\\/*?]') { continue }
+        $sp = $v; if ($sp -match '^-[A-Za-z]+:(.+)$') { $sp = $Matches[1] }
+        if ($sp.StartsWith('-')) { continue }
+        if (Test-CheckerLogHit $sp $script:regEntries $script:cwd $script:vars $script:cwdStable) { return $true }
+    }
+    if ($leaf0 -in $INTERPRETERS) {
+        $text = (($w | ForEach-Object { "$($_.V)" }) -join ' ').ToLowerInvariant()
+        foreach ($e in $script:regEntries) { if ($text.Contains($e.Leaf)) { return $true } }
+    }
+    return $false
+}
+
+# Record a file that now holds checker output, to be REGISTERED if this call is allowed.
+function Add-NewLog([string]$spelling) {
+    if ([string]::IsNullOrWhiteSpace($spelling) -or $spelling -match $NULL_TARGET) { return }
+    $full = Resolve-SpelledPath $spelling $script:cwd $script:vars $script:cwdStable
+    $leaf = if ($null -ne $full) { Get-PathLeaf $full } else { Get-PathLeaf $spelling }
+    if ($leaf -match '[$()`]' -or $leaf -eq '') { $script:unregistrable = $spelling; return }
+    $script:newLogs.Add(@{ Full = $(if ($null -ne $full) { $full } else { '' }); Leaf = $leaf; Spelling = $spelling })
 }
 
 function Test-WholeRead($stage) {
     $w = @($stage.Words)
     if ($w.Count -eq 0) { return $false }
     $leaf = Get-Leaf $w[0].V
-    if ($leaf -in @('test-path', 'remove-item', 'rm', 'del')) { return $true }
+    if ($leaf -in @('test-path', 'remove-item', 'rm', 'del', 'get-childitem', 'gci', 'ls', 'dir', 'get-item', 'gi',
+                    'resolve-path', 'rvpa')) { return $true }
     if ($w.Count -le 2 -and $leaf -in @('write-output', 'write-host', 'echo') -or ($w.Count -eq 1 -and $w[0].V -match '^\$')) {
         foreach ($vn in $script:taintVars) { if ($w[-1].V -match ('(?i)^\$\{?' + [regex]::Escape($vn) + '\}?$')) { return $true } }
     }
@@ -470,7 +556,9 @@ function Test-WholeRead($stage) {
     return $true
 }
 
-function Set-Deny([string]$label) { if ($null -eq $script:denyLabel) { $script:denyLabel = $label } }
+function Set-Deny([string]$label, [bool]$saved = $false) {
+    if ($null -eq $script:denyLabel) { $script:denyLabel = $label; if ($saved) { $script:denyKind = 'saved' } }
+}
 
 # Does a piece of command text name tracked output - a tracked file as a word, a tracked variable
 # anywhere, or (when a sink's target was unknown) any reader at all?
@@ -482,6 +570,9 @@ function Test-TextMentions([string]$text, [string]$kind) {
         foreach ($f in $script:taintFiles) { if ($nv -eq $f) { return $true } }
         if ($script:taintUnknown -and (Get-Leaf $t.V) -in $READERS) { return $true }
     }
+    # ... or a file a checker wrote in an EARLIER call (the registry).
+    $words = @((Get-Tokens $text $kind) | Where-Object { $_.T -eq 'W' })
+    if ($words.Count -gt 0 -and (Test-RegistryMentions @{ Words = $words })) { $script:savedHit = $true; return $true }
     return $false
 }
 
@@ -534,6 +625,7 @@ function Invoke-Analysis([string]$text, [string]$kind, [int]$depth) {
 
     foreach ($pl in $pipelines) {
         $outFlows = $false   # checker output is flowing down this pipeline
+        $pendingTaint = New-Object System.Collections.Generic.List[string]
         for ($si = 0; $si -lt $pl.Count; $si++) {
             $st = $pl[$si]
             $items = $st.Items.ToArray()
@@ -550,7 +642,8 @@ function Invoke-Analysis([string]$text, [string]$kind, [int]$depth) {
                     if ($it.Adj) {
                         # B2: an index or member access on a group that READS tracked output is the
                         # same cut - `(Get-Content o.log)[-5..-1]`, `($o)[-1]`, `(...).Substring(0,200)`.
-                        if (Test-TextMentions $it.V $kind) { Set-Deny "an index or member access on the checker's captured output" }
+                        $script:savedHit = $false
+                        if (Test-TextMentions $it.V $kind) { Set-Deny "an index or member access on the checker's captured output" $script:savedHit }
                         $inner = @((Get-Tokens $it.V $kind) | Where-Object { $_.T -eq 'W' })
                         if ($inner.Count -gt 0 -and (Get-Leaf $inner[0].V) -in $LIMIT_READERS) {
                             $script:limitedReads.Add(@{ Path = (Get-ReadPath $inner); Label = "($($inner[0].V) ...)[index]" })
@@ -568,15 +661,49 @@ function Invoke-Analysis([string]$text, [string]$kind, [int]$depth) {
                 $assignVar = $Matches[1]; $cmdItems = @(); if ($items.Count -gt 1) { $cmdItems = @($items[1..($items.Count - 1)]) }
             } elseif ($items.Count -ge 1 -and $items[0].T -eq 'W' -and $items[0].V -match '^([A-Za-z_]\w*)=$' -and $kind -eq 'bash') {
                 $assignVar = $Matches[1]
+            } elseif ($items.Count -eq 1 -and $items[0].T -eq 'W' -and $items[0].V -match '^([A-Za-z_]\w*)=(.+)$' -and $kind -eq 'bash') {
+                $assignVar = $Matches[1]; $cmdItems = @()
+                $r = Resolve-SpelledPath $Matches[2] $script:cwd $script:vars $script:cwdStable
+                if ($null -ne $r) { $script:vars[$assignVar.ToLowerInvariant()] = $r }
+            }
+            if ($null -ne $assignVar -and $cmdItems.Count -eq 1 -and $cmdItems[0].T -eq 'W') {
+                # `$sp = 'C:\...'` - remembered so a later `"$sp\out.log"` resolves to a full path.
+                $r = Resolve-SpelledPath "$($cmdItems[0].V)" $script:cwd $script:vars $script:cwdStable
+                if ($null -ne $r) { $script:vars[$assignVar.ToLowerInvariant()] = $r }
+            }
+            if ($null -ne $assignVar -and $script:regEntries.Count -gt 0) {
+                # A variable assigned from text naming a registered log carries that log onward.
+                $atext = (($cmdItems | ForEach-Object { "$($_.V)" }) -join ' ').ToLowerInvariant()
+                foreach ($e in $script:regEntries) { if ($atext.Contains($e.Leaf)) { $script:regVars.Add($assignVar); break } }
             }
 
-            # 3. this stage against output already tracked (a later read of the checker's file/var)
+            # 3. this stage against output already tracked (a later read of the checker's file/var,
+            # in this call or - through the registry - in an earlier one)
+            $script:savedHit = $false
             if (-not $outFlows -and (Test-Mentions $st)) {
-                if (-not (Test-WholeRead $st)) { Set-Deny ("a partial read of the checker's captured output (" + $(if ($words.Count) { $words[0].V } else { '?' }) + ')') }
+                $saved = $script:savedHit
+                $whole = Test-WholeRead $st
+                if (-not $whole) { Set-Deny ("a partial read of the checker's captured output (" + $(if ($words.Count) { $words[0].V } else { '?' }) + ')') $saved }
+                $sinksOnly = $true
                 for ($sj = $si + 1; $sj -lt $pl.Count; $sj++) {
                     $nx = @($pl[$sj].Items.ToArray() | Where-Object { $_.T -eq 'W' })
                     if ($nx.Count -eq 0 -or (Get-Leaf $nx[0].V) -notin $SINKS) {
-                        Set-Deny ("| " + $(if ($nx.Count) { $nx[0].V } else { '?' }) + " after reading the checker's captured output"); break
+                        $sinksOnly = $false
+                        Set-Deny ("| " + $(if ($nx.Count) { $nx[0].V } else { '?' }) + " after reading the checker's captured output") $saved; break
+                    }
+                }
+                if ($whole -and $sinksOnly) {
+                    # A whole copy of checker output is checker output: register where it lands. The
+                    # call-local taint is applied after this pipeline, so the sink writing the copy
+                    # is not itself read as a reader of it.
+                    foreach ($rd in $st.Redirs) {
+                        if ($rd.Merge -or $null -eq $rd.Target) { continue }
+                        if ($rd.Op -match '^(\d|\*|&)?>>?$' -or $rd.Op -match '^&>>?$') { $pendingTaint.Add((Get-Norm $rd.Target.V)); Add-NewLog "$($rd.Target.V)" }
+                    }
+                    for ($sj = $si + 1; $sj -lt $pl.Count; $sj++) {
+                        $nxs = @{ Words = @($pl[$sj].Items.ToArray() | Where-Object { $_.T -eq 'W' }) }
+                        $tg = Get-SinkTarget $nxs
+                        if ($tg.Kind -eq 'file') { $pendingTaint.Add((Get-Norm $tg.V)); Add-NewLog "$($tg.V)" }
                     }
                 }
             }
@@ -609,7 +736,7 @@ function Invoke-Analysis([string]$text, [string]$kind, [int]$depth) {
                         'var'     { $script:taintVars.Add($tg.V) }
                         'file'    {
                             if ($tg.V -match $NULL_TARGET) { Set-Deny 'a sink that DISCARDS the checker output' }
-                            $script:taintFiles.Add((Get-Norm $tg.V))
+                            $script:taintFiles.Add((Get-Norm $tg.V)); Add-NewLog "$($tg.V)"
                         }
                     }
                 }
@@ -623,12 +750,13 @@ function Invoke-Analysis([string]$text, [string]$kind, [int]$depth) {
                     if ($rd.Op -match '^(\d|\*|&)?>>?$' -or $rd.Op -match '^&>>?$') {
                         if ($null -eq $rd.Target) { $script:taintUnknown = $true; continue }
                         if ($rd.Target.V -match $NULL_TARGET) { Set-Deny 'a redirect that DISCARDS the checker output' }
-                        $script:taintFiles.Add((Get-Norm $rd.Target.V))
+                        $script:taintFiles.Add((Get-Norm $rd.Target.V)); Add-NewLog "$($rd.Target.V)"
                     }
                 }
                 $outFlows = $true
             }
         }
+        foreach ($pt in $pendingTaint) { $script:taintFiles.Add($pt) }
         if ($outFlows) { $produces = $true }
     }
     return $produces
@@ -680,10 +808,45 @@ if ($script:unparsed -and ($cmd -match $RUN_PY -or $cmd -match $RUN_PS)) {
     Set-Deny 'an unbalanced quote or bracket in a command that names a checker - the hook cannot tell where its output goes'
 }
 
-if ($null -eq $script:denyLabel) { exit 0 }
+if ($script:unparsed -and $null -eq $script:denyLabel) {
+    $lc = $cmd.ToLowerInvariant()
+    foreach ($e in $script:regEntries) {
+        if ($lc.Contains($e.Leaf)) { Set-Deny "an unbalanced quote or bracket in a command that names a checker's saved log ($($e.Leaf))" $true; break }
+    }
+}
+if ($null -eq $script:denyLabel -and $null -ne $script:unregistrable) {
+    # The compliant shape, but its target cannot be named, so a later call could cut it unseen.
+    Set-Deny "a redirect target the hook cannot resolve to a file name ($($script:unregistrable)) - spell the log path literally, or assign it in this same command as `$sp = '...'"
+}
+
+if ($null -eq $script:denyLabel) {
+    # ALLOWED. Every file this call fills with checker output is registered BEFORE the command runs,
+    # so the next call already knows it. A registry that cannot be written fails closed.
+    if ($script:newLogs.Count -gt 0) {
+        try { Add-CheckerLogRegistryEntries $script:newLogs.ToArray() $script:regEntries "$($data.session_id)" }
+        catch { Deny "BLOCKED (fail-closed): this command writes checker output to a file, and the hook could not record that file in the checker-log registry ($($_.Exception.Message)). Without the record a later call could cut the file unseen.`n`n$GUIDANCE" }
+    }
+    exit 0
+}
 
 $snippet = $cmd.Trim()
 if ($snippet.Length -gt 240) { $snippet = $snippet.Substring(0, 240) + ' ...' }
+if ($script:denyKind -eq 'saved') {
+    Deny @"
+BLOCKED: this command reads a checker's SAVED output without keeping it whole ($($script:denyLabel)).
+
+  $snippet
+
+The file was written by a checker run in an earlier tool call (it is in the checker-log registry,
+$($REG.Path)). Splitting the run and the cut across two calls is the same cut. Read it WHOLE:
+Get-Content <file> with no -Tail/-TotalCount and no filter after it, or the Read tool with no
+offset/limit. If it is genuinely too large to read whole, say so - that is a finding about the
+checker's reporting, not a licence to sample it. If this file is NOT checker output (a reused
+name), write your new output under a distinct file name.
+
+$GUIDANCE
+"@
+}
 Deny @"
 BLOCKED: this command runs a checker under tools/verify and does not keep its output whole ($($script:denyLabel)).
 

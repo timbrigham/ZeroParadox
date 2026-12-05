@@ -165,6 +165,28 @@
             "statusMessage": "Checking absence claims in the question carry a search record..."
           }
         ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "& \"$env:CLAUDE_PROJECT_DIR\\tools\\verify\\claude_hooks\\block_checker_log_partial_read.ps1\"",
+            "shell": "powershell",
+            "statusMessage": "Checking for a partial read of checker output..."
+          }
+        ]
+      },
+      {
+        "matcher": "Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "& \"$env:CLAUDE_PROJECT_DIR\\tools\\verify\\claude_hooks\\block_checker_log_partial_read.ps1\"",
+            "shell": "powershell",
+            "statusMessage": "Checking for a filtered read of checker output..."
+          }
+        ]
       }
     ]
   }
