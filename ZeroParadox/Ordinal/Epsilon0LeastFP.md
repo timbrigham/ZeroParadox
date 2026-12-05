@@ -306,17 +306,19 @@ constant) with the same clause of Corollary 1, gives
 `nfp (n ^ ·) 1 = ω`, which is `nfp_natOpow_eq_omega0` at the seed 1 and the classical side of the
 CONTROL above that the base 2 lands at ω.
 
-**What the corpus adds** is the landing from every seed up to the target stated as one Lean theorem
-over Mathlib's `nfp`, for every base `b ≥ ω` (`nfp_opow_eq_nfp_omega0_opow_succ`), and its links to
-the band theorems of this file (`nfp_opow_eq_epsilon0`, the `example` built from `band_opow`,
-`nfp_epsilon_opow_eq_epsilon_succ`); nothing else. Its other parts are in Gaia (formal neighbours
+**What the corpus adds** is two Lean theorems over Mathlib's `nfp`, for every base `b ≥ ω`:
+`nfp_opow_eq_nfp_omega0_opow_succ`, the landing from every seed up to the target, which states
+`nfp (b ^ ·) a = nfp (ω ^ ·) (succ b)` for every seed `a ≤ nfp (ω ^ ·) (succ b)`; and
+`isLeast_nfp_opow_zero`, the `IsLeast` form, which states that `nfp (b ^ ·) 0` is the least `e` with
+`ω ^ e = e` and `b < e`; plus their links to the band theorems of this file (`nfp_opow_eq_epsilon0`,
+the `example` built from `band_opow`, `nfp_epsilon_opow_eq_epsilon_succ`). Its other parts are in Gaia (formal neighbours
 below). Gaia states the seed 0, ⊥ of `Ordinal`: the target as the least fixed point of `a ^ ·` at or
 above 0, in `least_critical_pow`. The landing of the iteration from every seed up to the target, the
 seed 0 included, follows in Gaia by composing `least_critical_pow` with `normal_ofs_fix` (`sset12.v`
 line 882) at `a ^ ·` (composed by reading, not elaborated). The `IsLeast` form, over the fixed points
 of `ω ^ ·` at or above `succ a`, is `epsilon_fct_pr0` (`sset14.v` lines 85 to 87) at the seed
-`succ a`; it reaches the landing of `a ^ ·` only through `least_critical_pow` and `inverse_epsilon_pr`
-(composed by reading, not elaborated). Cantor states G and H within his first and second number classes, the countable ordinals; the Lean
+`succ a`; it reaches the landing of `a ^ ·` by composition with `least_critical_pow`,
+`inverse_epsilon_pr` and `normal_ofs_fix` (composed by reading, not elaborated). Cantor states G and H within his first and second number classes, the countable ordinals; the Lean
 statement, like Gaia's, covers every ordinal base `b ≥ ω`, countable or not, by the same argument.
 That reach comes from `b` ranging over all ordinals, not from the universe level: `Ordinal.{0}`
 already contains uncountable ordinals. Credit runs from the corpus to Cantor, Veblen and Gaia: the
