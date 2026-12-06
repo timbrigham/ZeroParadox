@@ -6,7 +6,7 @@
 
 For a dictionary and map of ⊥ - the object the whole framework is built on - see [The Bottom Element](BOTTOMELEMENT.md). For the formal framework, Lean verification, and complete question register, see the [Formal Index](README.md).
 
-> **Start here - [The Minimal Core](MINIMAL_CORE.md).** The whole shape the framework is built on - engine, wall, floor, the snap in both directions, and the fan-out - in one self-contained Lean file, on the smallest objects that can carry it. Written to be read either way: plain-language idea first, checkable file behind it. The shortest path to what the project is about.
+> **Start here - [The Minimal Core](MINIMAL_CORE.md).** The shape the framework is built on - engine, wall, floor, the snap in both directions, and the fan-out - in one self-contained Lean file, on the smallest objects that can carry it. Written to be read either way: plain-language idea first, checkable file behind it. The shortest path to what the project is about.
 
 ---
 
@@ -14,16 +14,16 @@ For a dictionary and map of ⊥ - the object the whole framework is built on - s
 
 This project is a set of machine-checked proofs, written in the Lean 4 proof assistant on top of its mathematics library Mathlib, about one recurring structure: the starting point of an ordered system, and what it takes to leave it.
 
-Picture a system whose states are ordered, with one state below all the others. Order theory calls that state the least element, or bottom element, and writes it ⊥ (read "bottom"). Because many systems have one, this project always names whose bottom it means. The plainest example is `MachinePhase`, a machine with two states: c₀, the machine exists and has fetched no instruction, and c₁, execution has begun. Its bottom, ⊥ of `MachinePhase`, is c₀.
+Picture a system whose states are ordered, with one state below all the others. Order theory calls that state the least element, or bottom element, and writes it ⊥ (read "bottom"). Because many systems have one, this project aims to say whose bottom it means each time. The plainest example is `MachinePhase`, a machine with two states: c₀, the machine exists and has fetched no instruction, and c₁, execution has begun. Under the order the project uses for it (`machinePhaseZPS`), its bottom, ⊥ of `MachinePhase`, is c₀; the same two states also carry an order whose bottom is c₁, so the order, not the list of states, fixes which state is the bottom.
 
 The central result reads like a function contract: given the preconditions, the outcome follows.
 
 - **The structure.** A join-semilattice with a least element: any two states have a least state above both of them (their join), and ⊥ sits below everything. In the Lean this is the class `ZPSemilattice`.
-- **The chart.** We evaluate in the discrete chart, where every state with anything above it has a next state, with nothing strictly between. This precondition is AX-B1, and it is a choice of representation, not an axiom. The continuous chart stands beside it and is not denied: there, as in the real numbers, no state has a next one.
+- **The chart.** We evaluate in the discrete chart, where a state with anything above it has a next state, with nothing strictly between. This precondition is AX-B1, and it is a choice of representation, not an axiom. The theorem uses it at one place only: ⊥ has a next state above it (in the Lean, the hypothesis `BotHasFirstStep`), which needs something to lie above ⊥. The continuous chart stands beside it and is not denied: there, as in the real numbers, no state has a next one.
 - **The dial.** A chance of changing state: the bias `p` of a coin flipped once per stage, set above zero.
-- **The outcome.** For almost every sequence of coin flips, some forward map from the flips into the semilattice, chosen per sequence, gives a run that leaves ⊥ for a next state above it (`snap_ae_of_firstStep`). That step is a join, and no join from a state above ⊥ leads back down to it (`t_snap_given`, `t_snap_irreversible`, which depend on no axioms at all). The project calls this step the Binary Snap, and its shape is Theorem T-SNAP.
+- **The outcome.** For almost every sequence of coin flips, some forward map from the flips into the semilattice, chosen per sequence, gives a run that leaves ⊥ for a next state above it (`snap_ae_of_firstStep`, which uses `Classical.choice`). That step is a join, and no join from a state above ⊥ leads back down to it (`t_snap_given`, `t_snap_irreversible`, which depend on no axioms at all). The project calls this step the Binary Snap, and its shape is Theorem T-SNAP.
 
-Run it backwards to see what each precondition does. With the dial at zero, almost every run stays at ⊥ (`dial_jump_into_L`). On the non-negative reals under `max`, a densely ordered carrier with least element 0, there is no next state, and leaving 0 has probability zero at every dial setting (`two_charts_snap`). For a general join-semilattice the next state is a hypothesis (`t_snap_given_cover`); in the two-state carrier `MachinePhase` it is checked (`t_snap_derived_cover`).
+Run it backwards to see what each precondition does. With the dial at zero, almost every run stays at ⊥ (`dial_jump_into_L`). On the non-negative reals under `max`, a densely ordered carrier with least element 0, there is no next state, and leaving 0 has probability zero at every dial setting (`two_charts_snap`). On a one-point carrier nothing lies above ⊥, so there is no next state and nothing leaves ⊥ at any dial setting (`stepOff_mass`). For a general join-semilattice the next state is a hypothesis (`t_snap_given_cover`); in the two-state carrier `MachinePhase` it is checked (`t_snap_derived_cover`).
 
 No snap-specific axioms appear anywhere in the framework. The theorem fixes the step's shape and does not say the step happens: it stays true in a model where nothing ever moves (`tsnap_holds_but_nothing_moves`). Whether the step occurs is stated once, in the [DA-1 row of the Claims Ledger](CLAIMS.md#da-1-instantiation-alignment). The full statement, with every hedge, is [The Result in Full](RESULT.md).
 
@@ -46,9 +46,9 @@ Each layer of the proof is internally closed before any cross-framework claim is
 
 Three ways in, the same three the formal index opens with:
 
-- **See it run.** [The Minimal Core](MINIMAL_CORE.md) puts the whole shape in one Lean file you can check with one command. A proof assistant either accepts every step or rejects the file, so a green check means Lean's kernel accepted every step; the axioms each result rests on are listed, not hidden.
-- **See what is proved.** The [Claims Ledger](CLAIMS.md) gives every claim its status - proved, proved under a stated condition, argued, chosen, or open - with the Lean behind it and the axioms it uses. The short version is the status table in the [formal index](README.md#whats-proved).
-- **See how it is kept honest.** Lean checks the proofs; `#print axioms` reports what each one depends on; deterministic checkers gate the writing; and AI-agent review steps, each run in a separate context from the one that wrote the text, record their verdicts in a ledger. Those reviews are not human refereeing. The formal index has the [details](README.md#how-its-kept-honest).
+- **See it run.** [The Minimal Core](MINIMAL_CORE.md) puts the shape in one Lean file you can check with one command. Lean checks every step, and accepts a step left unproved (`sorry`, a placeholder) only with a warning; the Minimal Core check fails on that warning too, so a green check means every step was proved and accepted by Lean's kernel. The axioms each result rests on are listed, not hidden.
+- **See what is proved.** The [Claims Ledger](CLAIMS.md) gives every claim its status, with the Lean behind it and the axioms it uses. The short version is the status table in the [formal index](README.md#whats-proved), which groups the claims as proved, proved under a stated condition, argued, chosen, or open.
+- **See how it is kept honest.** Lean checks the proofs; `#print axioms` reports what each one depends on; deterministic checkers gate commits and pushes once their git hooks are installed; and AI-agent review steps, each run in a separate context from the one that wrote the text, record their verdicts in a ledger kept outside this repository, so a clone does not contain those verdicts. Those reviews are not human refereeing. The formal index has the [details](README.md#how-its-kept-honest).
 
 **Ask questions about the framework.** This repository is connected to a Copilot Space - a GitHub AI chat with the repository's pages and Lean source indexed. It has been given project-specific context, so it can help orient you to the layer structure and terminology. [Open Copilot Space](https://github.com/copilot/spaces/timbrigham/1) - GitHub account required.
 
@@ -56,7 +56,7 @@ Three ways in, the same three the formal index opens with:
 
 | File | Description |
 |------|-------------|
-| [The Minimal Core](MINIMAL_CORE.md) | The whole shape in one self-contained Lean file, plain-language idea first. Start here. |
+| [The Minimal Core](MINIMAL_CORE.md) | The shape in one self-contained Lean file, plain-language idea first. Start here. |
 | [The Bottom Element (⊥)](BOTTOMELEMENT.md) and [The Binary Snap (⊥ → ε₀)](SNAP.md) | Dictionaries and maps of ⊥ and of the transition off it, with what is proved versus open. |
 | [The Result in Full](RESULT.md) | The central result with every hedge, the derivation chain, and the scope of the claim. |
 | [Claims Ledger](CLAIMS.md) | Every claim's status, with its Lean witness. |
@@ -71,7 +71,7 @@ The layer documents (ZP-A through ZP-R), the Foreword and the illustrated compan
 
 **General reader:** [The Minimal Core](MINIMAL_CORE.md) → [The Bottom Element (⊥)](BOTTOMELEMENT.md) → [The Binary Snap (⊥ → ε₀)](SNAP.md) → [The Result in Full](RESULT.md) → [Forced but Not Proved](fmc_guide.md) (what the confidence labels mean)
 
-**Mathematician:** the formal layers are best read by field, not in one linear sequence. See the [Reading Order (by Specialty)](README.md#reading-order-by-specialty) in the formal index, which routes each specialty (number theory, proof theory, computability, set theory, category theory, order and analysis) through its own layers, the bridge that connects it, and the shared role, filled in each field by ⊥ of that field's own carrier (in computability by Kleene codes up to equal output, not by a least element).
+**Mathematician:** the formal layers are best read by field, not in one linear sequence. See the [Reading Order (by Specialty)](README.md#reading-order-by-specialty) in the formal index, which routes each specialty (number theory, proof theory, computability, set theory, category theory, and order, lattice and state) through its own layers, the bridge that connects it, and the shared role, filled in each field by ⊥ of that field's own carrier (in computability by Kleene codes up to equal output, not by a least element).
 
 **Category theory extension:** ZP-G ([Category.lean](ZeroParadox/Category/Category.lean)) → ZP-H ([CategoricalBridge.lean](ZeroParadox/Multihomed/CategoricalBridge.lean)) → the native categories ([MC1Bridge.lean](ZeroParadox/Multihomed/MC1Bridge.lean)) (self-contained after ZP-E)
 
