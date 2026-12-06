@@ -121,18 +121,18 @@ CHECKERS = GATING_CHECKERS + ["check_poles.py", "vendored.py", "vendored_files.t
                               # the ONLY visibility that exists — a blocking check outside it is
                               # unreviewable by construction. The rule: if it can stop a push, it is
                               # in here.
-                              "check_paths.py", "check_invariants.py", "check_hashes.py",
-                              "scan_pdfs.py", "selfheal.py",
+                              # (`check_hashes.py` and `scripts/scan_pdfs.py` left this list at v7.0
+                              # with the PDFs they checked; neither runs at any gate any more.)
+                              "check_paths.py", "check_invariants.py", "selfheal.py",
                               # ⚠ AND THE REMAINING DATA SWITCHES. Adding the four `*_baseline.txt`
                               # closed four routes and left two open, which is this property's whole
                               # history in one line. `decl_baseline.txt` is the FIFTH: `batch.py
                               # decls --baseline` — the command the hook itself prints as the remedy
                               # — absorbed a live purity+SSOT obligation, exit 1 -> exit 0, with
-                              # `checker_hashes()` BYTE-IDENTICAL. `ar_status.json` is the SIXTH:
-                              # editing it alone took `check_hashes.py` from exit 1 to exit 0 for
-                              # `build_tools.py`, which builds a SHIPPED PDF and has no register.md
-                              # row to anchor it. Both measured, /rely pass 7.
-                              "decl_baseline.txt", "ar_status.json",
+                              # `checker_hashes()` BYTE-IDENTICAL. (The SIXTH, the private
+                              # `ar_status.json`, switched only `check_hashes`, and left with it at
+                              # v7.0.) Measured, /rely pass 7.
+                              "decl_baseline.txt",
                               # ⚠ THE 2026-08-15 ADDITIONS, and the rule above ("if it can stop a
                               # push, it is in here") is what pulled them in. `check_moved.py` is a
                               # BLOCK step in the pre-push plan — it was built, given controls, and
@@ -187,17 +187,8 @@ CHECKERS = GATING_CHECKERS + ["check_poles.py", "vendored.py", "vendored_files.t
                               # 30 of 34 advertised patterns could be removed with every control
                               # green. Both pins are data switches and both belong in this list.
                               "pattern_baseline.txt",
-                              # ⚠ AND THE SHARED-BUILD PIN (RLY3-2 / RLY4-4). `shared_build_baseline.txt`
-                              # fingerprints `zp_utils.py`, which all 43 build scripts import and which
-                              # renders the meta line of EVERY document — a surface the per-document
-                              # tokens in `register.md` structurally cannot see, because a script's
-                              # bytes do not change when its import does. Editing this baseline
-                              # re-blesses whatever the shared layer currently says, so it is a data
-                              # switch of exactly the kind the four suppression baselines are, and it
-                              # blocks a push. It arrived ROUTED-BUT-UNHASHED, which `batch.py`'s own
-                              # `_unhashed` leg caught and named on its first run — the enumerator
-                              # working, one round after being written.
-                              "shared_build_baseline.txt",
+                              # (The shared-build pin `shared_build_baseline.txt` fingerprinted
+                              # `zp_utils.py` for `check_hashes`; both left at v7.0 with the PDFs.)
                               # ⚠⚠ AND THE RELEASE GATE. The rule above reads "if it can stop a PUSH,
                               # it is in here" — and `check_release_ready.py` cannot, so it sat
                               # outside this list while being the gate whose output is a permanent
@@ -302,7 +293,7 @@ _VERDICT = {}
 # absence-of-evidence is exactly what this project keeps mistaking for success — so it is an error.
 #
 # ⚠⚠ `B4`, 2026-09-05 — THIS TUPLE HELD ONE NAME WHILE SIX LEGS GATED THE PUSH, AND THAT GAP WAS
-# THE WHOLE DEFECT. `routing` recorded itself here; `purity`, `ssot`, `pdf_coupling`,
+# THE WHOLE DEFECT. `routing` recorded itself here; `purity`, `ssot`, `pdf_coupling` (now `no_pdf`),
 # `prior_art_attrib` and the review-signal legs all accumulated into a LOCAL `bad` in `cmd_prepush`
 # which was then handed to `enforce_prepush_verdict`. One integer, six independent properties — so
 # `enforce_prepush_verdict(bad * 0)` switched off all six at once, and only `routing` survived.
@@ -313,7 +304,7 @@ _VERDICT = {}
 # it and drives `enforce_prepush_verdict` behaviourally.
 # ⚠ `routing` IS NOT IN THIS TUPLE: there is no `/rely` push leg. `/rely`'s obligation is the
 # ledger's, at TAG — `coverage_gap(step='rely', action='tag')`.
-_EXPECTED = ("purity", "ssot", "pdf_coupling", "prior_art_attrib")
+_EXPECTED = ("purity", "ssot", "no_pdf", "prior_art_attrib")
 
 
 # ⚠⚠ THE SECOND MEASUREMENT — `RLYB4-1`. What each leg DISPLAYED, tallied separately from what it
@@ -630,10 +621,6 @@ def _checker_path(name):
     outside the verification bundle."""
     if "/" in name:
         return os.path.join(REPO, *name.split("/"))     # explicit, collision-proof
-    if name == "scan_pdfs.py":
-        return os.path.join(REPO, "scripts", name)      # build-side tool
-    if name == "ar_status.json":
-        return os.path.join(PRIV, name)                 # private legacy tracker
     return os.path.join(BASE, name)                     # the verification bundle
 
 
@@ -1102,338 +1089,59 @@ def check_filters_frozen(state):
                               "moving target; re-run the worklist or start a new batch" % drift)
 
 
-# ⚠⚠ THE PUSH-DIFF PROPERTY GETS ITS OWN STEP NAME, AND THE SPLIT IS THE FIX RATHER THAN A TIDY-UP.
-# Two questions were sharing one name, and the WEAK one was the one recorded:
-#   `pdf_coupling`  (the ledger step, produced by `record_pdf_coupling` below) asks a TREE question --
-#                   does any `scripts/build_*.py` ON DISK name this PDF literally. Every PDF has a
-#                   builder, so it is 40 of 40 PASS and near-vacuous as a gate. Measured 2026-09-21:
-#                   `coverage_gap(step='pdf_coupling', ref='HEAD')` returns `missing: 0, nothing owed`.
-#   `check_pdf_coupling` below asks a PUSH-DIFF question -- does a build script CHANGED IN THIS PUSH
-#                   name this changed PDF. That is the one with teeth, and the one `P7-3` tightened.
-#                   Same tree, same bytes, same moment: 33 of 40 FAIL.
+# ⚠⚠ v7.0 CARRIES NO PDFs (rulings 57-62, 133-136, 137a). The root PDFs, their build scripts and
+# `register.md` leave the tree; the v6.0 release and its Zenodo DOI are the archive of record. The
+# old `pdf coupling` leg asked "does a changed PDF arrive with the build script naming it" -- a
+# question whose input set becomes EMPTY for ever once the PDFs go, so it would have reported
+# "no PDF in scope" -> True on every future push: a gate that can never fire, printed beside PASS.
+# That is retired, with its ledger step `pdf_coupling`, its human-accept route `pdf_coupling_in_push`
+# and the `register.md` fingerprints in `check_hashes` (registry entries kept, `actions: []`).
 #
-# ⭐ THE IMPLICATION RUNS ONE WAY ONLY, AND THAT IS WHY THE NAIVE CONSULT IS FATAL. A script arriving
-# in the push necessarily names the PDF on disk, so push-diff implies tree; a script merely SITTING on
-# disk says nothing about what arrived, so tree does NOT imply push-diff. A consult that honoured the
-# tree step's PASS would replace the strong check with the weak one on every future push -- and it
-# would look SIGNED while doing it, which is worse than loosening the check openly. That is exactly
-# the hole `P7-3` closed.
+# ⭐ THE PROPERTY THAT SURVIVES IS THE INVERSE, AND IT STAYS LIVE: a PDF is an unreviewable binary that
+# a DOI freezes permanently, so none may ENTER the tree. `check_no_pdf` asks that of every push and
+# `record_no_pdf` records it to the ledger as step `no_pdf` (admitted at push and tag, ruling 137a).
+# Deletions are exempt, exactly as before: removing a PDF is the v7.0 change itself.
 #
-# ⛔⛔ AND UNDER `sign()` ONE NAME FOR BOTH IS UNSOUND, NOT MERELY CONFUSING. Measured by `mcpdev` in
-# `core/ledger.py`, 2026-09-21: an accept is stored as `verdict: "PASS"` -- the literal string, in
-# `_decided`. So a signature clearing the push-diff leg would ALSO satisfy the tree-scope property at
-# that basis: ONE SIGNATURE DISCHARGING 40 SUBJECTS FOR A QUESTION NOBODY EXAMINED, on a step pinned
-# at `min_coverage: 1.0`. Hence a second registered step rather than a cleverer consult.
-#
-# ⚠ REGISTERED, DELIBERATELY NOT ADMITTED. `sign()` validates against the REGISTRY
-# (`required.v2.json`), never against gitRobot's `admission.v1.json`, and `find`/`get` do not consult
-# admission at all -- so this name is signable and consultable HERE and gates nothing at the ledger.
-# Fixture case H (`tools/verify/LEDGER_GATE_FIXTURE.md`): registering does not gate, promoting does.
-#
-# ⚠⚠ NO PRODUCER, BY DESIGN -- and saying so matters, because a registered step with no producer is
-# how `pdf_coupling` ITSELF sat unsatisfiable (the `<ABSENT>` floor, invisible behind a dead `when`
-# glob). The ONLY writer of this step is `sign()` / `override()`, by hand, by a person. Nothing in
-# this pipeline records it, for two measured reasons: `sign()` emits DE NOVO, so a recorded FAIL is
-# not needed to have something to accept; and a producer here would owe an `approved_modules` repin on
-# every future `batch.py` edit -- a third one, beside `decls` and `pdf_coupling` -- for no property
-# gained. The debt is made visible by the leg PRINTING it on every run instead.
-PDF_COUPLING_PUSH_STEP = "pdf_coupling_in_push"
+# ⚠ R-ZERONULL, ANSWERED RATHER THAN ASSUMED. The leg has no "checked and clean" state: ANY live PDF
+# in a push fails it. So the True it returns always means "no PDF arrived", and its message says
+# which of the two ways that happened (no PDF path at all, or deletions only). Nothing here can read
+# an unexamined set as a clean one; a git error is a False with its own reason.
+NO_PDF_STEP = "no_pdf"
 
 
-def pdf_coupling_accepts(subjects):
-    """The `{path}` of `subjects` carrying a HUMAN ACCEPT at THOSE EXACT BYTES, or None if unaskable.
-
-    ⚠⚠ `None` IS NOT AN EMPTY SET (`R-ZERONULL`). "I could not ask the ledger" and "nobody has
-    accepted anything" are different facts with different remedies, and the caller treats None as
-    fail-CLOSED. An empty set means the question WAS answered and the answer was "none". An accept
-    path that fails open when the ledger is down is a bypass with better manners.
-
-    ⚠⚠ THE DISCRIMINATOR IS `decided.how`, AND NOTHING ELSE CAN SERVE. A signed accept is stored with
-    `verdict: "PASS"` hardcoded, so BY VERDICT ALONE a human accept and a mechanical pass are
-    indistinguishable -- a consult keyed on the verdict field cannot tell them apart and would clear
-    this leg for ever off the tree-scope record. `tier` cannot separate them either: `override()` also
-    defaults to `H`.
-
-    ⚠ ONLY `signature` CLEARS, AND `override` DELIBERATELY DOES NOT. They are opposite signals: an
-    accept says the finding STANDS and we ship anyway (corpus debt), an override says the STEP is
-    defective. An override here would assert `check_pdf_coupling` erred -- a different decision with a
-    different remedy -- so it is refused rather than quietly honoured. Widening to `override` is a
-    one-word change and wants its own ruling, not an inference from this one.
-
-    ⚠ THE PAIR IS THE KEY, NEVER THE BLOB ALONE. `find(subject_sha=...)` matches any record naming
-    that blob ANYWHERE, so two byte-identical PDFs at different paths would clear each other. The
-    `(path, git_blob_id)` pair is what `R-GATED` requires, and it is re-checked inside the record.
-    """
-    accepted = set()
-    for s in subjects:
-        path = (s.get("path") or "").replace("\\", "/")
-        blob = s.get("git_blob_id") or ""
-        # A subject that cannot be keyed to bytes is one no accept could bind to. Fail closed rather
-        # than skip it: a silently unkeyable offender is an exemption with no expiry.
-        if not path or not blob:
-            return None
-        try:
-            out = record._call("find", {"step": PDF_COUPLING_PUSH_STEP,
-                                        "subject_sha": blob, "limit": 500})
-        except Exception:                          # noqa: BLE001 — cannot ask == None
-            return None
-        if not out or not out.get("ok") or not isinstance(out.get("records"), list):
-            return None
-        for rec in out["records"]:
-            decided = rec.get("decided") or {}
-            if decided.get("how") != "signature" or not decided.get("who"):
-                continue
-            if any((sub.get("path") or "").replace("\\", "/") == path
-                   and sub.get("git_blob_id") == blob
-                   for sub in (rec.get("subjects") or [])):
-                accepted.add(path)
-                break
-    return accepted
+def _is_pdf(path):
+    """ONE definition of "is a PDF": the extension, case-folded. `ZZ.PDF` is a PDF (/rely pass 7)."""
+    return path.replace("\\", "/").lower().endswith(".pdf")
 
 
-def _script_at_push(path, ranges):
-    """The text of build script `path` as the PUSH carries it, or None if it cannot be read there.
+def check_no_pdf(ranges=None):
+    """No PDF may be ADDED or MODIFIED. Returns (ok, why); deletions are exempt.
 
-    ⚠ `REL8-5`: the pairing read the script from the WORKING TREE, so a commit adding a PDF while
-    renaming the output literal in its script passed — the disk copy still named the PDF. With
-    `ranges` the bytes are read AT EACH PUSHED TIP (`git show <tip>:<path>`, stdout only) and a pairing
-    holds if any tip's copy names the PDF; a script absent or unreadable at every tip returns None and
-    pairs nothing (fails closed). A manual run (`ranges is None`) judges the working tree, so it reads
-    the disk, matching `changed_files(None)`."""
-    if ranges is None:
-        try:
-            return io.open(os.path.join(REPO, path), encoding="utf-8", errors="replace").read()
-        except OSError:
-            return None
-    texts = []
-    for tip in _range_tips(ranges):
-        rc, out, _err = sh_split("git", "show", "%s:%s" % (tip, path))
-        if rc == 0:
-            texts.append(out)
-    return "\n".join(texts) if texts else None
-
-
-def shared_layer_note(changed):
-    """A sentence naming the SHARED build layer when it is in `changed`; '' otherwise.
-
-    ⚠ `COUPLE-SHARED-1`: a `zp_utils.py` change moves EVERY rendered PDF, and this leg reported it as
-    N PDFs "with no build script in this push" — the shared producer present and unnamed. The note
-    names it. ⛔ IT CHANGES NO DECISION: the leg still requires a per-document pairing or a human
-    accept, because a shared-layer change moves more deposited artifacts, not fewer. The list is
-    `check_hashes.SHARED_BUILD`, the one definition of the shared layer; unreadable -> no claim."""
-    try:
-        import check_hashes as _ch
-        shared = ["scripts/%s" % n for n in _ch.SHARED_BUILD]
-    except Exception:                                         # noqa: BLE001 — no claim on failure
-        return ""
-    hit = sorted(set(shared) & {f.replace("\\", "/") for f in changed})
-    if not hit:
-        return ""
-    return ("  ⚠ THE SHARED BUILD LAYER IS IN THIS PUSH (%s): it moves every rendered PDF, so these "
-            "were likely produced by it rather than by nothing. That still does not pair them — "
-            "rebuild each with its own script in the push, or accept them at these bytes "
-            "(`%s`); `check_hashes.py --seed-shared` re-seeds the shared fingerprint."
-            % (", ".join(hit), PDF_COUPLING_PUSH_STEP))
-
-
-def check_pdf_coupling(ranges=None):
-    """A changed PDF must arrive with the build script that produced it.
-
-    ⚠ Measured by /rely pass 6: a PDF-only commit cleared EVERYTHING — `scope: 0 reviewable
-    file(s)`, `prepush PASS`, `check_hashes` 0, `ship.py post` PASS — because PDFs are classified as
-    data and data cannot stale a review (correctly: that was the fix for the old HEAD-equality
-    scheme). But a PDF is the artifact a Zenodo DOI freezes PERMANENTLY, and the only thing tying it
-    to reviewed prose was the manual `scripts/` mirror convention with no mechanical backstop.
-
-    This does not review the PDF — nothing can. It enforces the coupling CLAUDE.md already states:
-    *"whenever a build script produces a newly committed PDF, copy the script to `scripts/` as part
-    of the same commit."* With the script in the push, its prose IS reviewable and the existing
-    gates apply. A PDF arriving alone means either a hand-edited artifact or a script change that
-    skipped the mirror — both worth stopping before they become permanent."""
+    ⚠ NO PATHSPEC on the deletion filter: git matches `-- "*.pdf"` case-SENSITIVELY, so an upper-case
+    `.PDF` would be selected above and then filtered back out as "deleted" (/rely pass 7, the same
+    route the retired coupling leg closed). Every surviving path is listed and filtered in Python."""
     changed = changed_files(ranges)
-    pdfs = [f for f in changed if f.lower().endswith(".pdf")]
-    # Cheap exit FIRST. Almost every push carries no PDF at all, and the deletion filter below
-    # spawns a `git diff` per range; running it to discover there was nothing to filter is a
-    # subprocess bought for no information. (The early return was here, and the deletion narrowing
-    # displaced it — measured when Tim asked whether this fires every iteration. It did.)
+    pdfs = sorted(f for f in changed if _is_pdf(f))
     if not pdfs:
-        return True, "no PDF in scope"
-    # ⚠ DELETIONS ARE EXEMPT — there is no artifact left to review, and a bulk cleanup is the
-    # commonest PDF-only commit there is. Unnarrowed, this fired on `f09ed5c`, the `historical/`
-    # retirement (179 removals), which is precisely the cry-wolf shape CLAUDE.md says to narrow
-    # rather than tolerate. A gate that fires on correct work gets muted, and then it protects
-    # nothing.
+        return True, ("not applicable — no PDF path in this push (%d changed path(s) examined)"
+                      % len(changed))
     if ranges is not None:
         alive = set()
         for r in ranges:
-            # ⚠ NO PATHSPEC. It used to pass `-- "*.pdf"`, which git matches CASE-SENSITIVELY while
-            # the selection above lowercases — so a hand-crafted `ZZ_Handcrafted.PDF` was selected
-            # and then filtered straight back out as "deleted", and a push containing nothing else
-            # reported `prepush PASS`, exit 0, `0 reviewable file(s)`. That is pass 6's BLOCKING-3
-            # reopened through the FILENAME, one line from where it was fixed (/rely pass 7).
-            # Listing every surviving path and filtering in Python keeps ONE definition of "is a
-            # PDF" — the `.lower()` above — instead of two that disagree.
             rc, out, _err = sh_split("git", "diff", "--name-only", "--diff-filter=d", r)
             if rc != 0:
-                return False, ("git could not resolve range %r for the PDF check — refusing to "
+                return False, ("git could not resolve range %r for the no-PDF check — refusing to "
                                "report a scope it could not read" % r)
             alive.update(l.strip() for l in out.splitlines() if l.strip())
-        pdfs = [f for f in pdfs if f in alive]
+        live = [f for f in pdfs if f in alive]
     else:
-        pdfs = [f for f in pdfs if os.path.exists(os.path.join(REPO, f))]
-    if not pdfs:
-        return True, "no added or modified PDF in scope"
-    # ⚠ `scripts/build_*.py` ONLY. Any `scripts/*.py` was too wide: `scripts/scan_pdfs.py` NAMES 25
-    # of the 40 root PDFs (measured) and BUILDS none, so one touch to it certified four hand-tampered
-    # PDFs as "each paired with the script naming it". A scanner mentions every artifact by design;
-    # only a builder is evidence that an artifact was rebuilt. Consequence measured before applying:
-    # 0 of 40 root PDFs lose their pairing, and `scan_pdfs.py` is the only multi-namer
-    # (/rely pass 9, REL9-1).
-    scripts = [f for f in changed if f.lower().startswith("scripts/build_")
-               and f.lower().endswith(".py")]
-    # ⚠ PAIR EACH PDF WITH THE SCRIPT THAT BUILDS IT. Accepting ANY `scripts/*.py` is what the code
-    # did while the docstring promised the producing script, so one unrelated new script satisfied a
-    # range carrying five changed PDFs (/rely pass 7). 41 of 43 build scripts name their own output
-    # filename as a literal, so the mapping is exact and needs no table to go stale.
-    unpaired = []
-    _texts = {s: _script_at_push(s, ranges) for s in scripts}
-    for pdf in pdfs:
-        base = os.path.basename(pdf)
-        hit = False
-        for s in scripts:
-            src = _texts[s]
-            if src is None:
-                continue                      # unreadable at the pushed tip pairs nothing
-            # ⚠ ANCHORED. An unanchored `base in src` pairs by SUBSTRING: 40 bytes of junk named
-            # `Companion.pdf` was certified "paired with the script naming it", because every
-            # companion script contains `ZP-A_Illustrated_Companion.pdf`. A filename is a token, not
-            # a substring (/rely pass 8, REL8-1).
-            # The lookbehind excludes `.` but the lookahead did not, so `X.pdf` matched inside
-            # `X.pdf.bak` — an asymmetry, not a decision (/rely pass 9, REL9-4). No such token exists
-            # in the corpus today; symmetric is still what was meant.
-            if re.search(r"(?<![\w.\-])" + re.escape(base) + r"(?![\w.])", src):
-                hit = True
-                break
-        if not hit:
-            # ⚠ THE REPO-RELATIVE PATH, NOT THE BASENAME. It used to collect `base`, which reads
-            # identically for the 40 root-level PDFs and is NOT a key: an accept binds to
-            # `(step, path, git_blob_id)` and `common.ledger_subjects` resolves a repo-relative
-            # path. A basename would resolve nothing, or -- worse -- the wrong file of that name
-            # under `historical/`. The message below still PRINTS basenames; only the key changed.
-            unpaired.append(pdf)
-    if not unpaired:
-        return True, "%d PDF(s), each paired with the script naming it (%s)" % (
-            len(pdfs), ", ".join(scripts[:3]))
-    unpaired = sorted(unpaired)
-    _why = ("%d of %d changed PDF(s) have no build script IN THIS PUSH that names them "
-            "(%s) — a DOI freezes the PDF permanently, and the build script is the only "
-            "reviewable surface it has. Mirror the producing script per CLAUDE.md. "
-            "Two build scripts do not name their output literal; if this is one, say so."
-            % (len(unpaired), len(pdfs),
-               ", ".join(os.path.basename(u) for u in unpaired[:3])))
-    _why += shared_layer_note(changed)
-
-    # ⭐⭐ THE RATCHET: CONSULT THE LEDGER BEFORE BLOCKING (Tim, 2026-09-21, "update the behavior so
-    # the ratchet works"; the requirement it comes from is "you just have to be able to sign off on
-    # them as a human accepting the fact that they are not all fully remediated yet").
-    #
-    # ⛔ THIS IS NOT A LOOSENING OF THE PAIRING TEST, AND IT MUST NEVER BECOME ONE. `P7-3` tightened
-    # the pairing from *any* `scripts/*.py` to *a script that NAMES the PDF*, and the shared-layer
-    # rebuild that motivated this change would have sailed straight through the hole `P7-3` closed.
-    # The finding above is computed identically and still FAILS; what follows asks only whether a
-    # PERSON has already looked at this exact finding, at these exact bytes, and accepted it as debt.
-    #
-    # ⚠⚠ AND THE CONSULT IS THE DANGEROUS HALF OF THIS FILE. `LEDGER_GATE_FIXTURE.md`: "Cases C and K
-    # are the dangerous ones to get wrong. Everything else fails closed; those two are the paths that
-    # let a push through." Every branch below therefore names why it blocks, and only the last one
-    # returns True.
-    try:
-        subjects, skipped = common.ledger_subjects(unpaired, ref="HEAD")
-    except common.BasisUnresolved as e:
-        # ⚠ NO VERIFIED SUBJECTS IS NOT "NO SUBJECTS" (`R-ZERONULL`). Without keys no accept can be
-        # looked up, so the leg returns False with its own reason — never the empty-subjects path,
-        # which would ask the ledger about nothing and read the silence as owed or as accepted.
-        return False, (_why + "  ⚠ AND THE OFFENDING PATHS COULD NOT BE KEYED (%s: %s), so no "
-                       "accept could be looked up. UNDECIDED, fails CLOSED — fix the basis or "
-                       "gitRobot's reachability and re-push." % (type(e).__name__, e))
-    if skipped:
-        # ⚠ AN OFFENDER WE CANNOT KEY TO COMMITTED BYTES CANNOT BE ACCEPTED, so no accept is even
-        # looked for. An exemption that cannot say WHICH BYTES either never expires or expires by
-        # someone noticing -- which is the `DEFECTS.md` accept route this design exists to replace.
-        return False, (_why + "  ⚠ AND %d OFFENDING PATH(S) CANNOT BE KEYED TO COMMITTED BYTES (%s), "
-                       "so no signature could bind to them and none was sought. Fails CLOSED."
-                       % (len(skipped), "; ".join("%s: %s" % (p, r) for p, r in skipped[:2])))
-    accepted = pdf_coupling_accepts(subjects)
-    if accepted is None:
-        # ⚠⚠ THE FORCED ANSWER, settled before this was built: LEDGER UNREACHABLE => BLOCK. An accept
-        # path that fails OPEN when the ledger is down is a bypass with better manners, and the exact
-        # inversion of `R-GATED`'s fail-closed requirement.
-        return False, (_why + "  ⚠ AND THE LEDGER COULD NOT BE ASKED whether these bytes carry a "
-                       "human accept, so this is UNDECIDED rather than owed. Fails CLOSED — fix the "
-                       "reachability and re-push; do not read an outage as a finding about the PDFs.")
-    owed = [u for u in unpaired if u not in accepted]
-    if owed:
-        _hint = _write_pdf_coupling_owed(subjects, owed)
-        return False, (_why + "  ⚠ %d of the %d carry a human accept at these bytes and %d do NOT: "
-                       "%s. Accept those too, or pair them with the script that builds them.%s"
-                       % (len(unpaired) - len(owed), len(unpaired), len(owed),
-                          ", ".join(os.path.basename(o) for o in owed[:3]), _hint))
-
-    # ⚠⚠ ACCEPTED AS CARRIED DEBT — THE ONE PATH HERE THAT LETS A PUSH THROUGH WITH A RED FINDING.
-    # Fixture case K: "the allow line must make that visible rather than rendering identically to a
-    # clean pass." So it prints its own block, on every run, and the leg's one-line summary leads
-    # with the words rather than with a count.
-    print("")
-    print("  ⚠⚠ pdf coupling: ACCEPTED AS CARRIED DEBT — NOT a clean pass.")
-    print("     %d unpaired PDF(s) are shipping with the finding STANDING, on a human signature"
-          % len(unpaired))
-    print("     over these exact bytes (`%s`, decided.how=signature)." % PDF_COUPLING_PUSH_STEP)
-    for u in unpaired[:10]:
-        print("       debt  %s" % u)
-    if len(unpaired) > 10:
-        print("       debt  ... and %d more" % (len(unpaired) - 10))
-    print("     The accept binds to (step, path, git_blob_id), so it EXPIRES BY CONSTRUCTION the")
-    print("     instant any of these files changes — there is no expiry logic and nothing to")
-    print("     remember. Each discharges when its document is next rebuilt with its own script.")
-    return True, ("ACCEPTED AS CARRIED DEBT — %d of %d changed PDF(s) are unpaired and every one "
-                  "carries a `%s` signature at these bytes; the FAIL stands as debt"
-                  % (len(unpaired), len(pdfs), PDF_COUPLING_PUSH_STEP))
-
-
-def _write_pdf_coupling_owed(subjects, owed):
-    """Dump the owed `(path, git_blob_id)` set so the printed `sign()` route is actually followable.
-
-    ⚠ THE POINT IS THAT A ROUTE NOBODY CAN WALK IS THE DEFECT THIS WHOLE CHANGE FIXES. The six hook
-    lines pointed at `.claude-local/DEFECTS.md`, which nothing reads; telling an operator to `sign()`
-    33 subjects while making them hand-derive 33 blob ids would be the same failure in a new costume.
-    Returns a sentence to append to the leg's message, or "" if the dump could not be written -- a
-    failure here must never change the VERDICT, only the helpfulness of the refusal."""
-    try:
-        _basis = common.ledger_basis("HEAD")
-    except common.BasisUnresolved:
-        return ""
-    payload = {
-        "step": PDF_COUPLING_PUSH_STEP,
-        # ⚠ `common.ledger_basis`, NOT `record.read_ref`. The first draft used `read_ref("HEAD")`,
-        # which resolves the INDEX sentinel and returns every other ref UNCHANGED -- so the dump
-        # said `basis: {"value": "HEAD"}` and an accept written from it would have bound to a MOVING
-        # LABEL rather than to a commit, quietly re-applying itself at whatever HEAD became. This is
-        # the one function that resolves a basis the way the WRITE path does, and it also supplies
-        # `resolved_from`, which V1 requires and a hand-built block forgets.
-        "basis": _basis,
-        "why": ("Each subject is a PDF this push changes with no build script in the push naming "
-                "it. Signing accepts the finding as carried debt at THESE bytes only."),
-        "subjects": [s for s in subjects if s.get("path") in set(owed)],
-    }
-    try:
-        p = os.path.join(PRIV, "pdf_coupling_owed.json")
-        with io.open(p, "w", encoding="utf-8") as fh:
-            fh.write(json.dumps(payload, indent=2, sort_keys=True))
-    except OSError:
-        return ""
-    return ("  The exact subject set is written to %s — pass it to "
-            "`verdictLedger sign(step='%s', subjects=..., who=..., reason=...)`."
-            % (os.path.join(PRIV, "pdf_coupling_owed.json"), PDF_COUPLING_PUSH_STEP))
+        live = [f for f in pdfs if os.path.exists(os.path.join(REPO, f))]
+    if not live:
+        return True, ("not applicable — %d PDF deletion(s), 0 added or modified" % len(pdfs))
+    return False, ("%d PDF(s) added or modified (%s): v7.0 carries no PDFs. A PDF is a binary no "
+                   "gate can review and a DOI freezes it permanently; the v6.0 release is the "
+                   "archive of record. Remove the file, or take it to Tim as a ruling."
+                   % (len(live), ", ".join(os.path.basename(p) for p in live[:3])))
 
 
 # ⚠⚠ THE PATHSPEC AND `prior_art`'s REGISTRY `scope` MUST AGREE, AND NEITHER ALONE DOES ANYTHING.
@@ -1620,6 +1328,9 @@ def check_trigger5(ranges=None):
 # `.lock`, and matched `claude.md` at ANY depth rather than only the root. All four were
 # regressions found by `/rely` on 2026-08-10. **Widening an exclusion list is how coverage dies
 # quietly: nothing fails, a file simply stops being looked at.**
+# ⚠ v7.0: `.pdf` STAYS here — a PDF carries no reviewable prose — and that is only safe because the
+#   `no pdf` push leg (`check_no_pdf`) now blocks any PDF from entering the tree at all. Without that
+#   leg this line would be an open route: a PDF classed as data reaches a push with no gate reading it.
 DATA_EXT = (".pdf", ".png", ".jpg", ".jpeg", ".ico", ".olean",
             # ⚠ FONTS ADDED 2026-08-15, and this is the one direction the warning above does NOT
             # cover. That warning is about WIDENING an exclusion so text quietly stops being
@@ -2285,60 +1996,47 @@ def cmd_decls(regen, block, prune=False):
     sys.exit(0 if (p_ok and s_ok) or not block else 1)
 
 
-def record_pdf_coupling():
-    """Record `pdf_coupling` over EVERY tracked PDF, not merely the changed ones.
+def record_no_pdf(listing=None, emit=None):
+    """Record ledger step `no_pdf` over every tracked PDF in the index. Returns an exit code.
 
-    ⚠⚠ THIS TYPE HAD NO PRODUCER AT ALL. `check_pdf_coupling` computes a verdict and PRINTS it;
-    nothing anywhere emitted a record, so the key was MISSING and unsatisfiable by construction —
-    the same shape as the routing gate's `<ABSENT>` floor. It was invisible until 2026-08-25
-    because the `when` glob was `**/*.pdf`, which under fnmatch requires at least one `/` and
-    therefore matched NONE of the 40 root-level PDFs. The row read `NOT_APPLICABLE — no path
-    matched`, which is a true sentence and a benign-looking one. **Fixing the dead pattern is what
-    exposed the missing producer**; two defects stacked, the outer one masking the inner.
+    THREE OUTCOMES, AND THE VALUE CARRIES WHICH (R-ZERONULL):
+      * `git ls-files` exits non-zero -> prints UNREADABLE, records nothing, returns 1 (fails closed:
+        "could not look" must never read as "looked, found none");
+      * no tracked PDF               -> prints NOT APPLICABLE, records nothing, returns 0. The step's
+        registry scope is `*.pdf`, so with no PDF in the tree nothing is owed and no record is
+        needed -- printing it is what keeps that from looking like a silent skip;
+      * one or more tracked PDFs     -> records FAIL naming EVERY one, returns the recorder's code.
+        Before the deletion lands this is the expected state; it gates only a push or tag that
+        CHANGES one of those PDFs, because the ledger owes a step over `scope ∩ changed`.
 
-    ⚠ FULL SCOPE, NOT THE PUSH DIFF, AND THAT IS THE HONEST CHOICE. `check_pdf_coupling` asks its
-    question of the PDFs in a push, because that is what it gates. The REGISTRY scopes this type to
-    every `*.pdf` (40 of them), and a record covering only the changed few would leave the rest
-    permanently unexamined while the key read SATISFIED. The pairing property — does some
-    `scripts/build_*.py` name this file literally — is cheap to evaluate for all of them, so the
-    record says exactly what was checked and checks everything it claims.
-
-    ⚠ The pairing test is the anchored one from `check_pdf_coupling`, deliberately reused rather
-    than re-derived: an unanchored `base in src` certified 40 bytes of junk named `Companion.pdf`
-    as paired, because every companion script contains that substring. A filename is a token."""
-    rc, out, _err = sh_split("git", "ls-files", "--", "*.pdf")
+    `listing` and `emit` are seams for the controls: `listing()` returns `(rc, text)` like
+    `git ls-files`, `emit(step, scanned, bad, reason)` stands in for the recorder."""
+    if listing is None:
+        def listing():
+            rc, out, _err = sh_split("git", "ls-files")
+            return rc, out
+    if emit is None:
+        def emit(step, scanned, bad, reason):
+            # `argv=["--record"]` is explicit because this call site IS the recorder: it runs
+            # in-process from `cmd_precommit`, whose real argv carries no `--record`.
+            return common.record_if_asked(step, scanned, bad, reason, argv=["--record"],
+                                          module="tools/verify/batch.py")
+    rc, out = listing()
     if rc != 0:
-        return None
-    pdfs = [p.strip().replace("\\", "/") for p in out.splitlines() if p.strip()]
+        print("  %-16s UNREADABLE — `git ls-files` exited %s; nothing recorded, failing closed"
+              % (NO_PDF_STEP, rc))
+        return 1
+    pdfs = sorted(p.strip().replace("\\", "/") for p in out.splitlines()
+                  if p.strip() and _is_pdf(p.strip()))
     if not pdfs:
-        return None
-    sdir = os.path.join(REPO, "scripts")
-    srcs = []
-    for name in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
-        if not (name.startswith("build_") and name.endswith(".py")):
-            continue
-        try:
-            srcs.append(io.open(os.path.join(sdir, name), encoding="utf-8",
-                                errors="replace").read())
-        except OSError:
-            continue
-    unpaired = []
-    for pdf in pdfs:
-        base = os.path.basename(pdf)
-        pat = r"(?<![\w.\-])" + re.escape(base) + r"(?![\w.])"
-        if not any(re.search(pat, src) for src in srcs):
-            unpaired.append(pdf)
-    # ⚠ `argv=["--record"]` IS EXPLICIT BECAUSE THIS CALL SITE **IS** THE RECORDER. `record_if_asked`
-    # gates on `--record` appearing in `sys.argv`, which is right for a checker invoked as its own
-    # process by the hook — and wrong here, where the call is IN-PROCESS from `cmd_precommit` and
-    # the real argv is `['batch.py', 'precommit']`. Left implicit, this returned 0 and recorded
-    # NOTHING while precommit printed PASS: a producer that silently does not produce, which is the
-    # exact defect this function was written to close, reintroduced one layer up.
-    return common.record_if_asked(
-        "pdf_coupling", pdfs, unpaired,
-        "a committed PDF has no scripts/build_*.py naming it literally — a DOI freezes the PDF "
-        "permanently and the build script is the only reviewable surface it has",
-        argv=["--record"], module="tools/verify/batch.py")
+        print("  %-16s not applicable — 0 tracked PDF(s); nothing owed, nothing recorded"
+              % NO_PDF_STEP)
+        return 0
+    print("  %-16s %d tracked PDF(s) recorded FAIL — v7.0 carries none; a push or tag that "
+          "changes one is blocked" % (NO_PDF_STEP, len(pdfs)))
+    return emit(NO_PDF_STEP, pdfs, pdfs,
+                "a PDF is tracked; v7.0 carries no PDFs (v6.0 DOI is the archive) and a PDF is a "
+                "binary no gate can review")
 
 
 def cmd_precommit():
@@ -2422,7 +2120,7 @@ def cmd_precommit():
     # "INSTEAD: python tools/verify/batch.py precommit". A remedy that does not discharge the
     # thing it names is `LED-2` — an operator following the instruction and watching nothing
     # change learns to distrust the whole layer.
-    _rcp = record_pdf_coupling()
+    _rcp = record_no_pdf()
     if _rcp:
         sys.exit(_rcp)
     run_field_discipline()
@@ -2543,7 +2241,7 @@ def cmd_prepush(ranges=None):
         ("trigger 5", "report", "a new .lean file or >=50 inserted .lean lines requires prior-art"),
         ("purity", "BLOCK", "every new declaration has a #print axioms entry"),
         ("ssot", "BLOCK", "every new declaration has an ssot.json row"),
-        ("pdf coupling", "BLOCK", "a changed PDF arrives with its scripts/ build script"),
+        ("no pdf", "BLOCK", "no PDF is added or modified (v7.0 carries none; deletions exempt)"),
         # ⚠ THE OBLIGATION TRIGGER 5 REPORTS, ACTUALLY ENFORCED — and per FILE, not per corpus.
         # Trigger 5 has always been a `report` row: it announces that prior art is owed and blocks
         # nothing, which is why 927 inserted .lean lines shipped 2026-08-31 with the step resolving
@@ -2609,7 +2307,7 @@ def cmd_prepush(ranges=None):
     # REGISTRY KEY, stable and identifier-shaped, distinct from the display name beside it.
     for key, name, ok, why in [("purity", "purity") + check_purity(decls),
                                ("ssot", "ssot") + check_ssot(decls),
-                               ("pdf_coupling", "pdf coupling") + check_pdf_coupling(ranges),
+                               ("no_pdf", "no pdf") + check_no_pdf(ranges),
                                # ⚠ BLOCKS, and it is satisfiable one file at a time by construction
                                #   — see check_prior_art_attribution. Placed with purity and ssot
                                #   because it is the same shape: a per-declaration obligation the
@@ -3055,9 +2753,84 @@ def _basis_controls():
     return b, len(rows)
 
 
+def _no_pdf_control_rows(check=None, rec=None):
+    """Controls for `check_no_pdf` and `record_no_pdf`, as (label, ok) rows. BOTH directions:
+    every MUST-FIRE row needs the violation to be caught, every MUST-NOT row needs clean work to
+    pass, so a leg stubbed to `(True, ...)` fails the first kind and one stubbed to `(False, ...)`
+    fails the second. `check` / `rec` default to the real functions; passing a mutant is how the
+    rows are themselves tested (each row must go red on the mutant that removes what it guards)."""
+    check = check or check_no_pdf
+    rec = rec or record_no_pdf
+    rows = []
+
+    def _leg(changed, alive, rc=0, ranges=("o/m..T",)):
+        g = globals()
+        saved = (g["changed_files"], g["sh_split"])
+        try:
+            g["changed_files"] = lambda ranges=None: list(changed)
+            g["sh_split"] = lambda *a, **k: ((rc, "\n".join(alive) + "\n", "")
+                                             if a[1] == "diff" else (128, "", "ctl"))
+            return check(list(ranges) if ranges is not None else None)
+        except Exception as e:                                # noqa: BLE001 — a raise IS a failure
+            return "raised", repr(e)
+        finally:
+            g["changed_files"], g["sh_split"] = saved
+
+    ok, why = _leg(["ZZ_Handcrafted.PDF", "a.lean"], ["ZZ_Handcrafted.PDF", "a.lean"])
+    rows.append(("no_pdf FIRES: an added upper-case .PDF", ok is False and "added or modified" in str(why)))
+    ok, why = _leg(["ZP-A_Lattice_Algebra.pdf"], ["ZP-A_Lattice_Algebra.pdf"])
+    rows.append(("no_pdf FIRES: a modified PDF", ok is False and "ZP-A_Lattice_Algebra.pdf" in str(why)))
+    ok, why = _leg(["sub/dir/x.pdf", "a.md"], ["a.md", "sub/dir/x.pdf"])
+    rows.append(("no_pdf FIRES: a PDF below the root", ok is False))
+    ok, why = _leg(["ZP-A_Lattice_Algebra.pdf", "a.md"], ["a.md"])
+    rows.append(("no_pdf PASSES: a pure deletion, says so", ok is True and "deletion" in str(why)))
+    ok, why = _leg(["a.md", "b.lean"], ["a.md", "b.lean"])
+    rows.append(("no_pdf PASSES: no PDF, says not applicable",
+                 ok is True and "not applicable" in str(why)))
+    ok, why = _leg(["x.pdf"], [], rc=128)
+    rows.append(("no_pdf FAILS CLOSED: unreadable range", ok is False and "could not resolve" in str(why)))
+    # The manual form (no ranges) judges the working tree by existence on disk.
+    _orig = os.path.exists
+    try:
+        os.path.exists = lambda p: True if str(p).endswith("ctl_disk.pdf") else _orig(p)
+        ok, why = _leg(["ctl_disk.pdf"], [], ranges=None)
+    finally:
+        os.path.exists = _orig
+    rows.append(("no_pdf FIRES: manual run, PDF on disk", ok is False))
+
+    # The ledger producer: three outcomes, three distinct return values (R-ZERONULL).
+    _emitted = []
+
+    def _emit(step, scanned, bad, reason):
+        _emitted.append((step, list(scanned), sorted(bad)))
+        return 0
+    _buf, _so = io.StringIO(), sys.stdout
+    try:
+        sys.stdout = _buf
+        r_err = rec(listing=lambda: (128, ""), emit=_emit)
+        n_err = len(_emitted)
+        r_none = rec(listing=lambda: (0, "a.lean\nb.md\n"), emit=_emit)
+        n_none = len(_emitted)
+        r_some = rec(listing=lambda: (0, "a.lean\nZP-A.pdf\nY.PDF\n"), emit=_emit)
+    except Exception as e:                                    # noqa: BLE001
+        r_err = r_none = r_some = "raised %r" % (e,)
+        n_err = n_none = -1
+    finally:
+        sys.stdout = _so
+    _txt = _buf.getvalue()
+    rows.append(("record_no_pdf: unreadable index -> 1, nothing recorded",
+                 r_err == 1 and n_err == 0 and "UNREADABLE" in _txt))
+    rows.append(("record_no_pdf: no PDF -> 0, nothing recorded, says n/a",
+                 r_none == 0 and n_none == 0 and "not applicable" in _txt))
+    rows.append(("record_no_pdf: PDFs -> one FAIL naming every one",
+                 r_some == 0 and len(_emitted) == 1 and _emitted[-1][0] == NO_PDF_STEP
+                 and _emitted[-1][2] == ["Y.PDF", "ZP-A.pdf"]
+                 and sorted(_emitted[-1][1]) == ["Y.PDF", "ZP-A.pdf"]))
+    return rows
+
 def _g1_controls():
-    """Controls for LED-8, RLY29-2, P5-4, REL8-5, COUPLE-SHARED-1, RLY54-2 and the unverified-subjects
-    branch of the pdf coupling leg. Each row pins BOTH directions: the defect state must give the
+    """Controls for LED-8, RLY29-2, P5-4, the no-PDF leg and its producer, RLY54-2 and the R2-B1
+    seam. Each row pins BOTH directions: the defect state must give the
     fixed answer, and a clean state must keep the old one. Returns (bad, total)."""
     bad = total = 0
     rows = []
@@ -3109,73 +2882,8 @@ def _g1_controls():
              ("P5-4: git unreadable narrows, never widens",
               print_axioms_on_disk(_files, None)[0] == set())]
 
-    # REL8-5: the pairing reads the script AT THE PUSHED TIP, not from disk.
-    _real_split = globals()["sh_split"]
-    try:
-        globals()["sh_split"] = lambda *a, **k: ((0, "OUT = 'ZP-Q_Renamed.pdf'\n", "")
-                                                 if a[1] == "show" and a[2].startswith("T:")
-                                                 else (128, "", "fatal: no such path"))
-        _at = _script_at_push("scripts/build_q.py", ["o/m..T"])
-        _none = _script_at_push("scripts/build_q.py", ["o/m..U"])
-    finally:
-        globals()["sh_split"] = _real_split
-    rows += [("REL8-5: script text comes from the pushed tip", _at is not None and "Renamed" in _at),
-             ("REL8-5: absent at every tip pairs nothing (None)", _none is None)]
-
-    # REL8-5 at the CALL SITE (`G1-3`): `check_pdf_coupling` itself pairs from the tip's bytes. The
-    # script does not exist on disk, so a disk read pairs nothing and the leg would fall through to
-    # the (stubbed, raising) ledger and return False.
-    def _raise(*_a, **_k):
-        raise common.BasisUnresolved("ctl: gitRobot unreachable")
-
-    def _coupling(tip_text):
-        def _split(*a, **k):
-            if a[1] == "diff":
-                return 0, "ZP-Q_Tip.pdf\nscripts/build_g1_ctl_only_at_tip.py\n", ""
-            if a[1] == "show" and a[2] == "T:scripts/build_g1_ctl_only_at_tip.py":
-                return 0, tip_text, ""
-            return 128, "", "fatal: ctl"
-        saved = (globals()["sh_split"], globals()["changed_files"], common.ledger_subjects)
-        try:
-            globals()["sh_split"] = _split
-            globals()["changed_files"] = lambda ranges=None: [
-                "ZP-Q_Tip.pdf", "scripts/build_g1_ctl_only_at_tip.py"]
-            common.ledger_subjects = _raise
-            return check_pdf_coupling(["o/m..T"])
-        except Exception as _e:                              # noqa: BLE001
-            return "raised", repr(_e)
-        finally:
-            globals()["sh_split"], globals()["changed_files"], common.ledger_subjects = saved
-    _p_ok, _p_why = _coupling("OUT = 'ZP-Q_Tip.pdf'\n")
-    _n_ok, _n_why = _coupling("OUT = 'ZP-Q_Renamed.pdf'\n")
-    rows += [("REL8-5 call site: tip copy naming the PDF pairs it",
-              _p_ok is True and "paired with the script" in str(_p_why)),
-             ("REL8-5 call site: tip copy NOT naming it does not",
-              _n_ok is False and "no build script IN THIS PUSH" in str(_n_why))]
-
-    # COUPLE-SHARED-1: the shared layer is NAMED when in the push, silent otherwise.
-    rows += [("COUPLE-SHARED-1: shared layer named when pushed",
-              "SHARED BUILD LAYER" in shared_layer_note(["scripts/zp_utils.py", "ZP-A.pdf"])),
-             ("COUPLE-SHARED-1: no note without it", shared_layer_note(["ZP-A.pdf"]) == "")]
-
-    # Unverified subjects (common.BasisUnresolved) fail the coupling leg CLOSED, with its own reason.
-    _saved = (globals()["changed_files"], common.ledger_subjects, globals()["_script_at_push"])
-    try:
-        globals()["changed_files"] = lambda ranges=None: ["ZP-Z_Orphan.pdf"]
-        globals()["_script_at_push"] = lambda p, r: None
-        common.ledger_subjects = _raise
-        _orig_exists = os.path.exists
-        os.path.exists = lambda p: True if p.endswith("ZP-Z_Orphan.pdf") else _orig_exists(p)
-        try:
-            _ok_u, _why_u = check_pdf_coupling(None)
-        finally:
-            os.path.exists = _orig_exists
-    except Exception as _e:                                  # noqa: BLE001 — a raise IS the defect
-        _ok_u, _why_u = "raised", repr(_e)
-    finally:
-        globals()["changed_files"], common.ledger_subjects, globals()["_script_at_push"] = _saved
-    rows.append(("unverified subjects -> False, named, no raise",
-                 _ok_u is False and "COULD NOT BE KEYED" in (_why_u or "")))
+    # The no-PDF leg and its ledger producer (v7.0; replaces the REL8-5 / COUPLE-SHARED-1 rows).
+    rows += _no_pdf_control_rows()
 
     # RLY54-2: REFUSED with stray case/whitespace still takes the REFUSED branch.
     _real_ss, _real_rc = record.step_status, globals()["reviewable_changed"]
@@ -3208,7 +2916,7 @@ def _g1_controls():
                  "added_decls": lambda *a, **k: [],
                  "check_purity": lambda d: (purity_ok, "stub"),
                  "check_ssot": lambda d: (True, "stub"),
-                 "check_pdf_coupling": lambda *a, **k: (True, "stub"),
+                 "check_no_pdf": lambda *a, **k: (True, "stub"),
                  "check_prior_art_attribution": lambda *a, **k: (True, "stub"),
                  "prose_shrank_unpaired": lambda *a, **k: [],
                  "reviewable_changed": lambda *a, **k: [],
@@ -3258,7 +2966,7 @@ def _g1_controls():
              ("R2-B1 seam: forced review signal FAILs it, exits 1",
               c3 == 1 and v3.get("signal:%s" % REVIEW_STEPS[0]) == 1 and sum(v3.values()) == 1)]
 
-    print("G1 fixes: LED-8 / RLY29-2 / P5-4 / REL8-5 / COUPLE-SHARED-1 / RLY54-2 / R2-B1 seam")
+    print("G1 fixes: LED-8 / RLY29-2 / P5-4 / no_pdf / RLY54-2 / R2-B1 seam")
     for label, ok in rows:
         print("  %-46s %s" % (label, "ok" if ok else "*** WRONG ***"))
         bad += 0 if ok else 1
@@ -3442,96 +3150,6 @@ def selftest():
         print("  %-46s %s" % (label, "ok" if ok else "*** got %d row(s) ***" % rows))
         bad += 0 if ok else 1
         total += 1
-
-    # ⭐⭐ THE ACCEPT CONSULT — EVERY ROW OF THE RATCHET CONTROL TABLE, EXECUTED.
-    # This is the half of `check_pdf_coupling` that can let a push through with a RED finding, and
-    # `LEDGER_GATE_FIXTURE.md` names that as one of the two dangerous cases: "everything else fails
-    # closed; those two are the paths that let a push through, so they are where a fail-open would
-    # actually cost something."
-    #
-    # ⚠⚠ THE ROWS PIN BOTH DIRECTIONS, WHICH IS WHY THERE IS A POSITIVE ONE. Row 1 requires the
-    # consult to ACCEPT and rows 2-8 require it to REFUSE, so a stub returning an empty set fails
-    # row 1 and a stub returning every path fails the other seven. A one-directional suite over an
-    # accept path is how a control layer stays green over a switched-off gate (`B5`).
-    #
-    # ⚠ THE FAKE HONOURS THE SERVER'S OWN FILTERS — both `step` and `subject_sha` — so a row cannot
-    # pass merely because the double is more permissive than `find` is. It also refuses any tool but
-    # `find`, so a consult that started asking a different question would go red here rather than
-    # silently reading something else.
-    print("pdf coupling: the accept consult (the ratchet)")
-    _real_call = record._call
-    _P, _B = "ZP-A_Illustrated_Companion.pdf", "a" * 40
-    _SUBJ = [{"path": _P, "git_blob_id": _B}]
-    _asked = []
-
-    def _mkrec(step=PDF_COUPLING_PUSH_STEP, path=_P, blob=_B, how="signature", who="Tim"):
-        # ⚠ `verdict` is "PASS" on EVERY row, including the ones that must be refused. That is not
-        # laziness: a signed accept really is stored as "PASS" (mcpdev, from `_decided`), so if the
-        # consult ever keyed on the verdict field instead of `decided.how`, all eight rows would
-        # look identical to it and seven would go red. The fixture bakes in the thing that bites.
-        return {"step": step, "verdict": "PASS",
-                "decided": {"how": how, "who": who},
-                "subjects": [{"path": path, "git_blob_id": blob}]}
-
-    def _mkfake(records, answers=True):
-        def _call(tool, args):
-            if tool != "find":
-                raise AssertionError("the consult asked %r, expected 'find'" % tool)
-            _asked.append(args.get("step"))
-            if not answers:
-                return None                     # the ledger did not answer
-            return {"ok": True, "records": [
-                r for r in records
-                if r["step"] == args.get("step")
-                and any(s["git_blob_id"] == args.get("subject_sha") for s in r["subjects"])]}
-        return _call
-
-    def _raises(_tool, _args):
-        raise RuntimeError("transport down")
-
-    _accept_cases = [
-        ("accepted FAIL at THESE bytes clears", _mkfake([_mkrec()]), _SUBJ, {_P}),
-        ("accepted at DIFFERENT bytes does not", _mkfake([_mkrec(blob="b" * 40)]), _SUBJ, set()),
-        ("no accept at all does not", _mkfake([]), _SUBJ, set()),
-        ("accept for a DIFFERENT STEP does not", _mkfake([_mkrec(step="pdf_coupling")]), _SUBJ,
-         set()),
-        ("accept for a DIFFERENT PATH does not", _mkfake([_mkrec(path="ZP-B_Other.pdf")]), _SUBJ,
-         set()),
-        ("a MECHANICAL PASS does not clear", _mkfake([_mkrec(how="mechanical", who=None)]), _SUBJ,
-         set()),
-        ("an OVERRIDE does not clear (opposite signal)", _mkfake([_mkrec(how="override")]), _SUBJ,
-         set()),
-        ("a signature with no WHO does not clear", _mkfake([_mkrec(who=None)]), _SUBJ, set()),
-        # ⚠⚠ None, NEVER set() — `R-ZERONULL`. "I could not ask" and "nobody accepted" must differ
-        # in the VALUE, because the caller blocks on one and computes an owed list from the other.
-        ("ledger unreachable is None, not empty", _mkfake([], answers=False), _SUBJ, None),
-        ("a raising transport is None too", _raises, _SUBJ, None),
-        ("an unkeyable subject is None too", _mkfake([_mkrec()]),
-         [{"path": _P, "git_blob_id": ""}], None),
-    ]
-    for label, caller, subj, want in _accept_cases:
-        try:
-            record._call = caller
-            got = pdf_coupling_accepts(subj)
-        except Exception as e:                            # noqa: BLE001 — a raise IS a failure here
-            got = "raised %r" % (e,)
-        finally:
-            record._call = _real_call
-        ok = got == want
-        print("  %-46s %s" % (label, "ok" if ok else "*** got %r, want %r ***" % (got, want)))
-        bad += 0 if ok else 1
-        total += 1
-
-    # ⚠ AND IT MUST ASK ABOUT THE PUSH-DIFF STEP, NOT THE TREE ONE. The whole design turns on the
-    # split, so a consult that quietly asked `pdf_coupling` would read the near-vacuous 40-of-40
-    # PASS and clear this leg for ever — green on every row above, because those fakes answer
-    # whatever step they are handed. The step name is the one thing the rows cannot pin themselves.
-    _wrong = sorted({s for s in _asked if s != PDF_COUPLING_PUSH_STEP})
-    _ok_step = bool(_asked) and not _wrong
-    print("  %-46s %s" % ("the consult asks the PUSH-DIFF step",
-                          "ok" if _ok_step else "*** asked %r ***" % (_wrong or "nothing",)))
-    bad += 0 if _ok_step else 1
-    total += 1
 
     # ⚠ THE REVIEW REPORT IS DERIVED FROM THE ADMISSION SET, AND THESE ROWS ARE WHAT HOLDS IT THERE.
     # The family is passed explicitly so a registry edit cannot move the fixture; the SET row uses a

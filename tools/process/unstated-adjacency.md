@@ -40,8 +40,11 @@ lands on, not five sections away.
 **Two corollaries worth their own line.** (1) **Generality is why the results are weak, and also why they
 are free** — a theorem over `σ → Option σ` is elementary *because* it covers everything, and covering
 everything is the payoff; state both halves. (2) **Adjacency is not identity.** "Turing machines are
-witnesses" is licensed; "the bottom is a Turing machine" is a cross-carrier identity and the same type
-boundary as everywhere else. The `QuineHost` precedent is the model: "here are the requirements, and AFA
+witnesses" is licensed; "the bottom is a Turing machine" is ill-typed only ACROSS carriers; inside the
+code chart it is false for every single code and occupied by a class of codes up to equal `eval`, for computable `eval`-respecting
+maps (ruling 130;
+the three levels with their theorems: `ZeroParadox/Computability/Occurrence.md` § Consequence 1). Name the
+level before stating the fence. The `QuineHost` precedent is the model: "here are the requirements, and AFA
 is a witness meeting them" states the adjacency, and that adopting AFA is CC-2's commitment (Tim,
 2026-11-03) is stated beside it as a commitment, never as "the bottom is the AFA set".
 
@@ -69,10 +72,9 @@ stopping point"*, and four retraction commits were written against it as their a
 rewrite of the docstring **falsified four of them immediately**. Ledger: `BLAST-1`, `OCC-2`.
 
 ⚠ **A canonical statement can have a copy that can NEVER be updated, and that must be recorded rather
-than discovered.** `scripts/build_zpc.py` restates this docstring's closing paragraph (the string beginning
+than discovered.** The ZP-C build script (removed with the PDFs at v7.0) restated this docstring's closing paragraph (the string beginning
 *"Note: L-INF supplies unbounded surprisal"*), rendered
-into **ZP-C v1.21 — already deposited with a Zenodo DOI.** The build script can be converted so future
-rebuilds point rather than copy; **the deposited PDF is frozen and always will be.** That is correct
+into **ZP-C v1.21 — already deposited with a Zenodo DOI.** No further rebuild will happen; **the deposited PDF is frozen and always will be.** That is correct
 behaviour for a snapshot, and it means *"one canonical definition everywhere"* has permanent
 exceptions. Name them at the canonical site.
 

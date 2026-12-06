@@ -593,6 +593,113 @@ example {α : Type*} (L : α → α → Prop) (hrefl : ∀ x, L x x) (j : α × 
 -- (`Motion.sqCell_le_iff`), so this indistinguishability is a fact about the die's order on its word
 -- tree, not every chart.
 
+/-! ### § VII. Vertex flips of the binary tree, and its root -/
+
+/-- the vertex flip on `Vtx` words (`ZeroParadox/Valuation/PadicTree.lean`): flip the letter right after
+the prefix `p`. -/
+def vFlip : List (Fin 2) → List (Fin 2) → List (Fin 2)
+  | [], [] => []
+  | [], x :: l => (x + 1) :: l
+  | _ :: _, [] => []
+  | a :: p, x :: l => if x = a then x :: vFlip p l else x :: l
+
+/-- `Statement:` `vFlip p [] = []`. -/
+theorem vFlip_nil (p : List (Fin 2)) : vFlip p [] = [] := by cases p <;> rfl
+
+/-- `Statement:` `vFlip p` is an involution. -/
+theorem vFlip_involutive : ∀ (p : List (Fin 2)), Function.Involutive (vFlip p)
+  | [], [] => rfl
+  | [], x :: l => by
+    show (x + 1 + 1) :: l = x :: l
+    rw [(by decide : ∀ y : Fin 2, y + 1 + 1 = y) x]
+  | _ :: _, [] => rfl
+  | a :: p, x :: l => by
+    by_cases hx : x = a
+    · simp only [vFlip, hx, ite_true]; rw [vFlip_involutive p l]
+    · simp only [vFlip, hx, ite_false]
+
+/-- `Statement:` `vFlip p` preserves length. -/
+theorem vFlip_length : ∀ (p l : List (Fin 2)), (vFlip p l).length = l.length
+  | [], [] => rfl
+  | [], _ :: _ => rfl
+  | _ :: _, [] => rfl
+  | a :: p, x :: l => by
+    by_cases hx : x = a
+    · simp only [vFlip, hx, ite_true, List.length_cons, vFlip_length p l]
+    · simp only [vFlip, hx, ite_false]
+
+/-- `Statement:` `vFlip p` preserves the prefix order. -/
+theorem vFlip_mono :
+    ∀ (p : List (Fin 2)) {l l' : List (Fin 2)}, l <+: l' → vFlip p l <+: vFlip p l'
+  | [], [], _, _ => by rw [vFlip_nil]; exact List.nil_prefix
+  | [], x :: t, l', h => by
+    obtain ⟨u, rfl⟩ := h
+    exact ⟨u, by simp [vFlip]⟩
+  | _ :: _, [], _, _ => by rw [vFlip_nil]; exact List.nil_prefix
+  | a :: p, x :: t, l', h => by
+    obtain ⟨u, rfl⟩ := h
+    by_cases hx : x = a
+    · simp only [List.cons_append, vFlip, hx, ite_true]
+      exact List.cons_prefix_cons.2 ⟨rfl, vFlip_mono p (List.prefix_append t u)⟩
+    · simp only [List.cons_append, vFlip, hx, ite_false]
+      exact ⟨u, rfl⟩
+
+/-- `Statement:` `vFlip p` preserves and reflects the prefix order. -/
+theorem vFlip_prefix_iff (p l l' : List (Fin 2)) : vFlip p l <+: vFlip p l' ↔ l <+: l' :=
+  ⟨fun h => by
+    have h' := vFlip_mono p h
+    rwa [vFlip_involutive p l, vFlip_involutive p l'] at h', vFlip_mono p⟩
+
+/-- `Statement:` `vFlip p` preserves and reflects adjacency in `tree`. -/
+theorem vFlip_adj_iff (p v w : List (Fin 2)) :
+    tree.Adj (vFlip p v) (vFlip p w) ↔ tree.Adj v w := by
+  have key : ∀ v w : List (Fin 2),
+      (∃ d : Fin 2, w = v ++ [d]) ↔ (v <+: w ∧ w.length = v.length + 1) := by
+    intro v w
+    constructor
+    · rintro ⟨d, rfl⟩
+      exact ⟨List.prefix_append _ _, by rw [List.length_append, List.length_singleton]⟩
+    · rintro ⟨⟨u, rfl⟩, hl⟩
+      rw [List.length_append] at hl
+      rcases u with _ | ⟨d, _ | ⟨e, u⟩⟩
+      · rw [List.length_nil] at hl; omega
+      · exact ⟨d, rfl⟩
+      · rw [List.length_cons, List.length_cons] at hl; omega
+  change ((∃ d : Fin 2, _ = _ ++ [d]) ∨ (∃ d : Fin 2, _ = _ ++ [d])) ↔
+    ((∃ d : Fin 2, _ = _ ++ [d]) ∨ (∃ d : Fin 2, _ = _ ++ [d]))
+  rw [key, key, key, key, vFlip_prefix_iff, vFlip_prefix_iff, vFlip_length, vFlip_length]
+
+-- Statement: the vertex flips at `[0]` and at `[1]` commute.
+example (l : List (Fin 2)) : vFlip [0] (vFlip [1] l) = vFlip [1] (vFlip [0] l) := by
+  match l with
+  | [] => rfl
+  | [x] => fin_cases x <;> rfl
+  | x :: _ :: _ => fin_cases x <;> rfl
+
+/-- `Statement:` a prefix-monotone self-map of `List (Fin 2)` whose range contains `[]` fixes `[]`. -/
+theorem prefixMono_fixes_nil (φ : List (Fin 2) → List (Fin 2))
+    (hmono : ∀ l l', l <+: l' → φ l <+: φ l') (hnil : [] ∈ Set.range φ) : φ [] = [] := by
+  obtain ⟨l, hl⟩ := hnil
+  have := hmono [] l List.nil_prefix
+  rw [hl] at this
+  exact List.prefix_nil.1 this
+
+/-- `Statement:` a bijection of the words of length at most `n` preserving and reflecting the prefix
+order fixes the empty word. -/
+theorem prefixAut_bounded_fixes_nil (n : ℕ)
+    (φ : {l : List (Fin 2) // l.length ≤ n} ≃ {l : List (Fin 2) // l.length ≤ n})
+    (hφ : ∀ l l', (φ l).1 <+: (φ l').1 ↔ l.1 <+: l'.1) :
+    φ ⟨[], Nat.zero_le _⟩ = ⟨[], Nat.zero_le _⟩ := by
+  obtain ⟨l, hl⟩ := φ.surjective ⟨[], Nat.zero_le _⟩
+  have := (hφ ⟨[], Nat.zero_le _⟩ l).2 List.nil_prefix
+  rw [hl] at this
+  exact Subtype.ext (List.prefix_nil.1 this)
+
+/-- `Statement:` CONTROL: prepend-`0` preserves and reflects the prefix order and moves `[]`. -/
+theorem cons_zero_moves_nil :
+    (∀ l l' : List (Fin 2), (0 :: l) <+: (0 :: l') ↔ l <+: l') ∧ (0 :: ([] : List (Fin 2))) ≠ [] :=
+  ⟨fun l l' => by rw [List.cons_prefix_cons]; simp, List.cons_ne_nil _ _⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -637,4 +744,14 @@ open ZeroParadox
 #print axioms map_not_prefix_automorphism
 #print axioms sqWord_map_not_iff
 #print axioms swap_not_separates
+#print axioms vFlip
+#print axioms vFlip_nil
+#print axioms vFlip_involutive
+#print axioms vFlip_length
+#print axioms vFlip_mono
+#print axioms vFlip_prefix_iff
+#print axioms vFlip_adj_iff
+#print axioms prefixMono_fixes_nil
+#print axioms prefixAut_bounded_fixes_nil
+#print axioms cons_zero_moves_nil
 end PurityCheck

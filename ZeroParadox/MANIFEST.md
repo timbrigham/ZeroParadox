@@ -99,7 +99,14 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/State/FermiStepDie.lean` - The cold logistic step as a die: the zero-temperature limit of the sigmoid is the sign map followed by y ↦ (y + 1)/2, the sign map is the UP of a three-landing die, and negation, which that relabelling carries to the sigmoid's point symmetry σ(−x) = 1 − σ(x), is a strict self-isomorphism of the die when OVER is ≠ and a strict isomorphism onto the reversed die when OVER is <
 - `ZeroParadox/State/HilbFunctor.lean` - ZP-H Hilbert Functor: F_D into the real category `ModuleCat ℂ` (MC-1 remediation)
 - `ZeroParadox/State/MeanErgodic.lean` - Mean ergodic convergence for doubly-stochastic kernels (STRETCH)
+- `ZeroParadox/State/QubitCHSH.lean` - The CHSH combination: at most 2 for commuting ±1 values, attained 2√2 on real 4 × 4 matrices at the Bell vector; and the Cartesian product of qubit planes has dimension 2n where the tensor product has 2^n
 - `ZeroParadox/State/QubitDie.lean` - The qubit as a die: projection onto a basis line is an orthogonal-projection motion, the bit flip is an inner-product-preserving strict isomorphism between the projections onto the two basis lines, and on lines the bit flip and the orthocomplement agree at the basis lines and differ at |0⟩ + |1⟩
+- `ZeroParadox/State/QubitInterference.lean` - Real Hadamard matrix against the fair-coin step: same one-step Born weights, opposite two-step outcome; orthostochastic matrices are doubly stochastic; the Hadamard exchanges the line through |0⟩ with the line through |0⟩ + |1⟩
+- `ZeroParadox/State/QubitLogic.lean` - The subspace lattice of the real qubit plane is not distributive; the coordinate subspaces form a distributive sublattice that the Hadamard leaves
+- `ZeroParadox/State/QubitMerminSquare.lean` - The Weyl commutation relation on functions of binary words, and the Peres–Mermin square in real 4 × 4 matrices with no product-respecting assignment of values
+  - ride-along docs: `ZeroParadox/State/QubitMerminSquare.md` - The Weyl commutation relation and the Peres–Mermin square: sources and prior art
+- `ZeroParadox/State/QubitMotion.lean` - Orthogonal matrices as the OVER leg of a die, projections as its UP leg: running an orthogonal map's motion backwards is the transpose's motion, a quarter turn is invertible and not detailed-balance reversible, the only orthogonal UP is the identity, and the Born weight is read at the corner
+- `ZeroParadox/State/QubitSign.lean` - The plane rotation matrix from cosine and sine: the half turn is `-1`, a quarter-turn offset is `quarterTurn`, the Hadamard is a rotation times a reflection; and in a plane chart of the 4-cycle `rot4`, two steps land on the antipode
 - `ZeroParadox/State/ReversibleSpectrum.lean` - Reversible chains have real spectrum (genuine Hilbert / self-adjoint content)
 - `ZeroParadox/State/StateSpace.lean` - ZP-D: State Layer (Hilbert Space)
 
@@ -155,15 +162,20 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/Multihomed/SeparatedSuccession.lean` - The type bridge: a separated succession as an interface, with two known implementations
 - `ZeroParadox/Multihomed/TopNumEdge.lean` - Web edge: topology ↔ number theory (the valuation generates the ball topology)
 - `ZeroParadox/Multihomed/TreeObstructions.lean` - ZP-H: The bottom-diagram tree — machine-checked obstruction core (E4 + SPLIT, rebuilt)
+- `ZeroParadox/Multihomed/WeylTwist.lean` - Twisted commutation from an eigenfunction of a pullback: a common shape of the Walsh, 2-adic and logarithmic-spiral twist identities
+  - ride-along docs: `ZeroParadox/Multihomed/WeylTwist.md` - Twisted commutation from an eigenfunction of a pullback: sources and search record
 
 ### Set theory / AFA (ZP-J)
 
 - `ZeroParadox/Settheory/APG.lean` - ZPJ — Accessible Pointed Graphs and AFA Decoration Uniqueness
+  - ride-along docs: `ZeroParadox/Settheory/APG.md` - Decoration existence over carriers: prior art and the search behind its "not located"
 - `ZeroParadox/Settheory/AczelConn.lean` - ZPJ — Aczel Fixed Point Connection
 - `ZeroParadox/Settheory/Coalgebra.lean` - ZP-P instance: the categorical parent (initial algebra vs final coalgebra)
 - `ZeroParadox/Settheory/Curry.lean` - Curry's paradox — the diagonal family's EXPLOSION face (probe)
   - ride-along docs: `ZeroParadox/Settheory/Curry.md` - Why unrestricted comprehension yields every conclusion, and its floor dual
 - `ZeroParadox/Settheory/FixedPointFork.lean` - ZP-P: The Fixed-Point Fork
+- `ZeroParadox/Settheory/ForkSchema.lean` - ZP-P: the fork schema, initial algebra against terminal coalgebra
+  - ride-along docs: `ZeroParadox/Settheory/ForkSchema.md` - The fork schema: sources and prior art
 - `ZeroParadox/Settheory/GraphBisim.lean` - Membership graphs up to bisimulation: what is well defined on sets
 - `ZeroParadox/Settheory/HypersetOrder.lean` - Hypersets ordered by subset: pruning as a kernel operator, and the wrap-once step
 - `ZeroParadox/Settheory/Loeb.lean` - Löb's theorem — the diagonal family's PROVABILITY-modal face (probe, from scratch)
@@ -206,6 +218,8 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
   - ride-along docs: `ZeroParadox/Ordinal/CnfBridge.md` - CnfBridge — the CNF/ℤ₂ value bridge, at the construction level
 - `ZeroParadox/Ordinal/ConstructiveOrdinals.lean` - ZP-N: the ε₀ snap, constructively, on ordinal notations (choice-free)
   - ride-along docs: `ZeroParadox/Ordinal/ConstructiveOrdinals.md` - ZP-N, the ε₀ snap on ordinal notations: the probe, the result and its fences
+- `ZeroParadox/Ordinal/DyadicCollapse.lean` - The ω-tower's 2-adic collapse as eventual divisibility on ℕ (the ℕ restatement is choice-free; the `ℤ_[2]` bridges are not)
+  - ride-along docs: `ZeroParadox/Ordinal/DyadicCollapse.md` - Prior art and citations for `ZeroParadox/Ordinal/DyadicCollapse.lean`
 - `ZeroParadox/Ordinal/Epsilon0CannotBe.lean` - Machine-checked characterization index of ε₀ — what ε₀ IS and what it IS NOT
   - ride-along docs: `ZeroParadox/Ordinal/Epsilon0CannotBe.md` - What ε₀ is and is not: the long form of the ε₀ index
 - `ZeroParadox/Ordinal/Epsilon0LeastFP.lean` - Batch 2 / G1 (pipeline, T6): ε₀ is the LEAST fixed point of α ↦ ωᵅ — the snap sits at minimal closure
@@ -221,6 +235,8 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/Ordinal/Kruskal.lean` - Kruskal's Tree Theorem (labeled) — finite rose trees are well-quasi-ordered
   - ride-along docs: `ZeroParadox/Ordinal/Kruskal.md` - Where the choice comes from, and which half of the axiom-free proof transfers
 - `ZeroParadox/Ordinal/NaturalOpsPow.lean` - Natural sum on powers of ω — the deferred CNF characterization (ported)
+- `ZeroParadox/Ordinal/NormalBand.lean` - The band theorem for any normal function, the base-indexed band, and where the Veblen ladder's closure from below stops
+  - ride-along docs: `ZeroParadox/Ordinal/NormalBand.md` - The band theorem for any normal function, and two readings of "a complete set of operators"
 - `ZeroParadox/Ordinal/OrdinalChoiceEssential.lean` - Comparability of well-orders is a constructive taboo
   - ride-along docs: `ZeroParadox/Ordinal/OrdinalChoiceEssential.md` - Comparability of well-orders is a constructive taboo: result, prior art and fences
 - `ZeroParadox/Ordinal/P8.lean` - P8 re-attempt: the ω-tower's encodings → 0 in ℤ₂ via a tower-rank 2-adic encoding
@@ -278,14 +294,23 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 ### Order / lattice (ZP-A, ZP-E)
 
+- `ZeroParadox/Order/AdjointTemplate.lean` - Adjoints of a self-map: when they exist, and where their iteration lands
+  - ride-along docs: `ZeroParadox/Order/AdjointTemplate.md` - Adjoints of a self-map: prior art, controls and fences
+- `ZeroParadox/Order/CoverGap.lean` - Covers are gaps in the value set: the 2-adic norm order, the real absolute-value order, and ℝ with one adjoined point
+  - ride-along docs: `ZeroParadox/Order/CoverGap.md` - Covers are gaps in the value set: prior art, pointers and fences
+- `ZeroParadox/Order/DieAdjoinedSymmetry.lean` - One adjoined point: free or pinned
 - `ZeroParadox/Order/DieBranches.lean` - If f carries L as the prefix order on Bool words, the map from s to its branch n ↦ f (first n bits of s) is injective, each branch is L-increasing, branches are L-incomparable past the first difference, and every L-increasing length-indexed node sequence is exactly one branch; under tree_of_square's hypotheses such f exists
 - `ZeroParadox/Order/DieJoints.lean` - Joints and dual joints: cut points approached from one side and not reached there
 - `ZeroParadox/Order/MarkovContractionDual.lean` - The dual contraction dichotomy on the Markov ν-side (#2)
 - `ZeroParadox/Order/MarkovPlacement.lean` - The unplaced node: does the Markov attractor (#2) admit ANY order-extremal or categorical placement?
 - `ZeroParadox/Order/MotionFlips.lean` - Which leg first, which way the legs point, which way time runs
 - `ZeroParadox/Order/OrbitDichotomy.lean` - The orbit dichotomy — "one or infinitely many", no finite middle (probe)
+- `ZeroParadox/Order/PerspectiveReplication.lean` - Position replication: when an up-set holds an order-copy of the whole carrier (DA-3-C1)
+  - ride-along docs: `ZeroParadox/Order/PerspectiveReplication.md` - Position replication: prior art, carriers and controls
 - `ZeroParadox/Order/ProofFloorHomset.lean` - Axis III over the proof-theory floor #1 (the hom-set carrier convention)
 - `ZeroParadox/Order/SeamSchema.lean` - A shared "seam schema" for the QPF root-seam and the lattice selfApp seam; this file exhibits no map between the two settings
+- `ZeroParadox/Order/SnapMotion.lean` - The join map: a position read as a motion, and back
+  - ride-along docs: `ZeroParadox/Order/SnapMotion.md` - The join map as a position and as a motion: prior art, directions and fences
 - `ZeroParadox/Order/WellFoundedObstruct.lean` - Well-foundedness obstructs the attractor character of the μ floor
   - ride-along docs: `ZeroParadox/Order/WellFoundedObstruct.md` - The NO-GO gauge on the attractor reading, and what the capstone does not claim
 
@@ -293,25 +318,34 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 - `ZeroParadox/Valuation/AxisSweepProbe.lean` - Experimental probes: the fork is trivially satisfiable, and the pole vs chain / branching pairs
 - `ZeroParadox/Valuation/BallLine.lean` - The line of closed balls about 0 of `ℚ_[2]`: a cover at every vertex, none at either end
+- `ZeroParadox/Valuation/BallTree.lean` - The tree of closed balls of `ℚ_[2]`: 3-regular, a tree, and the corpus `tree` embeds in it
 - `ZeroParadox/Valuation/BottomInvariant.lean` - A first universal: the bottom carries an invariant probability measure
   - ride-along docs: `ZeroParadox/Valuation/BottomInvariant.md` - Evidence for a universal at the existence level, and where it stops
 - `ZeroParadox/Valuation/BoundaryGap.lean` - The boundary embedding: the exact gap to the Bruhat-Tits tree
 - `ZeroParadox/Valuation/BranchingPerfect.lean` - Nonempty discrete levels: the branch space is perfect iff infinitely many levels branch
 - `ZeroParadox/Valuation/BranchingRequirement.lean` - A further requirement — the branching axis: branches are incomparable (the tower does not stack)
 - `ZeroParadox/Valuation/BranchingSnapChain.lean` - The single chain: branching → disconnectedness → the forbidden return
-- `ZeroParadox/Valuation/CantorPropertiesProbe.lean` - Completeness-critic, final pass: a shared node profile and ultrametric agreement; compactness assigned to the arity commitment
+- `ZeroParadox/Valuation/CantorPropertiesProbe.lean` - Completeness-critic, final pass: a shared node profile and ultrametric agreement; compactness assigned to MP-1
 - `ZeroParadox/Valuation/CellsJoint.lean` - Cells and covers at ⊥ of `End`: depth and starting location carried by one index
 - `ZeroParadox/Valuation/CompletenessCriticProbe.lean` - Completeness-critic probe: what property of the generic object do the four axes NOT capture?
 - `ZeroParadox/Valuation/ComplexityLadder.lean` - The complexity ladder: the arity is the variable-count, and it climbs without bound
 - `ZeroParadox/Valuation/ContractionRate.lean` - The contraction-rate dichotomy at the p-adic floor #3
+- `ZeroParadox/Valuation/DenseValueSet.lean` - A dense value set: total disconnectedness does not give a first step
+  - ride-along docs: `ZeroParadox/Valuation/DenseValueSet.md` - A densely ordered value set: prior art, directions and fences
 - `ZeroParadox/Valuation/DepthIsWait.lean` - Depth on `End` is the waiting time of its digit tape
 - `ZeroParadox/Valuation/DoublingAndTree.lean` - Doubling and the binary tree: one-point self-reference does not force it, the square embedded in the carrier and a point other than ⊥ of the carrier do, one way (sufficient, not necessary)
 - `ZeroParadox/Valuation/ForkPoleProbe.lean` - Experimental probe: is the μ/ν fork independent of the pole?
+- `ZeroParadox/Valuation/FullCopy.lean` - Full copies at 0 of `ℚ_[2]`, carried by inversion to ∞ of the 2-adic sphere
+  - ride-along docs: `ZeroParadox/Valuation/FullCopy.md` - Prior art and citations for `ZeroParadox/Valuation/FullCopy.lean`
 - `ZeroParadox/Valuation/IndependenceProbe.lean` - Experimental probe: are the chain axis and the branching axis independent?
 - `ZeroParadox/Valuation/InfinitudeFloor.lean` - The floor's infinite complexity AS an infinitude of zeros (research spike)
   - ride-along docs: `ZeroParadox/Valuation/InfinitudeFloor.md` - What the requirements class pins down, and why non-degeneracy must be an inequation
 - `ZeroParadox/Valuation/Interleave.lean` - Directions inside ⊥ of `End`: interleaving, and seeds as the invariant
 - `ZeroParadox/Valuation/IrreversibilityProbe.lean` - Experimental probe: is irreversibility (the snap direction) a fifth independent requirement?
+- `ZeroParadox/Valuation/KolmogorovComputableBounds.lean` - Computable maps and Kolmogorov complexity: uses of the invariance bound
+  - ride-along docs: `ZeroParadox/Valuation/KolmogorovComputableBounds.md` - Computable maps and Kolmogorov complexity: uses of the invariance bound
+- `ZeroParadox/Valuation/KolmogorovValuation.lean` - Kolmogorov complexity against the complexity-floor valuation
+  - ride-along docs: `ZeroParadox/Valuation/KolmogorovValuation.md` - Which way the bound runs: Kolmogorov complexity against an `InfinitudeFloor` valuation
 - `ZeroParadox/Valuation/LocalFloor.lean` - Every node is a floor, literally: a genuine InfinitudeFloor at each node of the generic tree
   - ride-along docs: `ZeroParadox/Valuation/LocalFloor.md` - Why the 0-spine is standing still, and whose result this already is
 - `ZeroParadox/Valuation/LocalTowers.lean` - Local towers: the local push at every node, and which nodes give distinct towers
@@ -340,6 +374,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Valuation/PolePassage.lean` - The snap arc on the 2-adic sphere: no passage through `∞`, a return in the valuation
 - `ZeroParadox/Valuation/RateTransport.lean` - within-Axis-I positive rate-transport via the shared geometric rate `2^(-n)`
 - `ZeroParadox/Valuation/RootAsymmetry.lean` - Root-asymmetry test: #1 (μ order-floor) vs #3 (ν p-adic limit)
+- `ZeroParadox/Valuation/ScaleChainComplexity.lean` - The scale chain `2 ^ n`: bounded complexity given its index, unbounded without it
+  - ride-along docs: `ZeroParadox/Valuation/ScaleChainComplexity.md` - Prior art and citations for `ZeroParadox/Valuation/ScaleChainComplexity.lean`
 - `ZeroParadox/Valuation/ScaleDepthWitness.lean` - A concrete family satisfying ZP-I's `IsDepthChain`, and the gauge pricing what that satisfaction is worth
   - ride-along docs: `ZeroParadox/Valuation/ScaleDepthWitness.md` - What satisfying the depth-chain seam is worth, and what it is not
 - `ZeroParadox/Valuation/ScaleRealization.lean` - Realizing an abstract scale step as 2-adic doubling: the ZP-I commitment as equivariance, with the valuation law derived and both valuations bridged
@@ -355,11 +391,28 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 ### Information (ZP-C)
 
 - `ZeroParadox/Information/BrudnoBridge.lean` - Brudno bridge: `trials` and `MLRandom` against `kolmogorov-complexity-lean`
+- `ZeroParadox/Information/ConservationRandomInput.lean` - Conservation of information under computable maps with random input
+  - ride-along docs: `ZeroParadox/Information/ConservationRandomInput.md` - Conservation of information under computable maps with random input: directions, controls and prior art
+- `ZeroParadox/Information/EnsembleTape.lean` - The ensemble at depth `n` against one tape's prefix
+  - ride-along docs: `ZeroParadox/Information/EnsembleTape.md` - The ensemble at depth `n` against one tape's prefix: directions, controls and prior art
+- `ZeroParadox/Information/FairCoinLadder.lean` - The fair coin's ladder: timing against a reference tape versus the coin's behaviour
+  - ride-along docs: `ZeroParadox/Information/FairCoinLadder.md` - The fair coin's ladder: prior art, directions and fences
+- `ZeroParadox/Information/FinSuppHaar.lean` - Finitely supported translations force the fair coin
 - `ZeroParadox/Information/MaxEntropy.lean` - Maximum entropy: the fair coin, missing information, and incompressible tapes
 - `ZeroParadox/Information/PoleWithinEnsemble.lean` - The never-firing tape inside the firing ensemble
+- `ZeroParadox/Information/RoundedNorm.lean` - The rounded 2-adic norm is minus the valuation
+  - ride-along docs: `ZeroParadox/Information/RoundedNorm.md` - The rounded 2-adic norm is minus the valuation: prior art, directions and fences
 - `ZeroParadox/Information/SnapEpsilonZero.lean` - The snap and ε₀ on two carriers: on `WithBot Ordinal` the first step lands at ↑0 and `up` carries it to ↑ε₀ (the corner); on `EpsilonOrZero` the first step is ε₀ (the cover)
 - `ZeroParadox/Information/StartBit.lean` - The start bit, the end bit, and the tapes whose tail from some position on is ⊥ of `ℕ → Bool`
 - `ZeroParadox/Information/TapeHalting.lean` - A tape's first hitting time, run as a computation
+- `ZeroParadox/Information/TapeRace.lean` - The join of two tapes is the race of their runs
+  - ride-along docs: `ZeroParadox/Information/TapeRace.md` - The join of two tapes is the race of their runs: prior art, directions and fences
+- `ZeroParadox/Information/VoterDial.lean` - The lazy two-site voter model against the dial
+  - ride-along docs: `ZeroParadox/Information/VoterDial.md` - The lazy two-site voter model against the dial: prior art and Reading
+- `ZeroParadox/Information/WalshCoin.lean` - Walsh products of the coin's digits
+  - ride-along docs: `ZeroParadox/Information/WalshCoin.md` - Walsh products of the coin's digits: prior art, directions and fences
+- `ZeroParadox/Information/WalshTensor.lean` - Functions on depth-`n` binary words as an `n`-fold tensor power; Walsh products as pure tensors
+  - ride-along docs: `ZeroParadox/Information/WalshTensor.md` - Functions on depth-`n` binary words as a tensor power: prior art, directions and fences
 
 ### State / Hilbert (ZP-D)
 
@@ -390,8 +443,14 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
   - ride-along docs: `ZeroParadox/Category/Node4Generation.md` - Generation by iteration: the successor chain from the empty floor `Fin 0` to its colimit `ℕ`
 - `ZeroParadox/Category/Obstruction.lean` - Two Finsupp facts (one ℂ-linearization stand-in pair, one opposite-category initiality)
 - `ZeroParadox/Category/PointednessSharp.lean` - The pointedness dichotomy SHARPENED (the gap `ZeroParadox/Category/CardinalitySplit.lean` left open)
+- `ZeroParadox/Category/RecursiveWellFoundedCat.lean` - Recursive implies well-founded, categorically (Taylor; Adámek–Milius–Moss Thm 8.6)
+  - ride-along docs: `ZeroParadox/Category/RecursiveWellFoundedCat.md` - Recursive implies well-founded in a category with a subobject classifier: sources and scope
+- `ZeroParadox/Category/RecursiveWellFoundedControl.lean` - The inverse-image hypothesis of recursive ⇒ well-founded is load-bearing (AMM Ex 8.8)
+  - ride-along docs: `ZeroParadox/Category/RecursiveWellFoundedControl.md` - The control for recursive implies well-founded: sources, the corrected functor, prior formalization
 - `ZeroParadox/Category/RootCutBinary.lean` - The root cut is binary in arity, not graded
 - `ZeroParadox/Category/RootCutDegeneracy.lean` - The root-cut degeneracy dichotomy
+- `ZeroParadox/Category/RoundingDie.lean` - Rounding and word reduction as die UP legs
+  - ride-along docs: `ZeroParadox/Category/RoundingDie.md` - Rounding and word reduction as die UP legs: prior art, directions and fences
 - `ZeroParadox/Category/SeamArrowLevel.lean` - Does the seam keystone hold AT THE ARROW LEVEL (μ-arrow = ν-arrow)?
 - `ZeroParadox/Category/SeamArrowSignature.lean` - The seam's arrow-level signature (zero object vs bare-initial)
 - `ZeroParadox/Category/SeamBiproductUnit.lean` - The seam #5 is the additive UNIT of the biproduct on `ModuleCat ℂ`
@@ -406,6 +465,7 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
   - ride-along docs: `ZeroParadox/Category/SeamUniqueness.md` - Which named bottom is a zero object: the per-bottom obstructions and the fence
 - `ZeroParadox/Category/TopNoGo.lean` - In TopCat the empty space is not isomorphic to the one-point space
 - `ZeroParadox/Category/WellFoundedCoalgebra.lean` - The next time operator: μ/ν as an INTRINSIC property, not a construction
+  - ride-along docs: `ZeroParadox/Category/WellFoundedCoalgebra.md` - Well-founded and recursive coalgebras: prior statements and prior formalizations
 
 ### Multi-homed bridges (ZP-H)
 
@@ -438,6 +498,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 ### Set theory / AFA (ZP-J)
 
+- `ZeroParadox/Settheory/ForkDuality.lean` - The fork under duality: initial and terminal swap, the comparison is kept
+  - ride-along docs: `ZeroParadox/Settheory/ForkDuality.md` - The fork under duality: sources and prior mechanizations
 - `ZeroParadox/Settheory/ForkFrameChange.lean` - The order-theoretic universal frame-change: duality swaps the fork's ends
   - ride-along docs: `ZeroParadox/Settheory/ForkFrameChange.md` - The fork's two closures under order-duality, and the fences on the shared shape
 - `ZeroParadox/Settheory/LawvereBridge.lean` - The Lawvere dereference — what the general engine gives selfApp, and what it does not (probe)
@@ -452,9 +514,15 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Computability/CodeDataFrameChange.lean` - The frame-change in the computability frame: the code↔data involution, whose fixed locus holds every code's self-application
 - `ZeroParadox/Computability/ComputableCrossing.lean` - The Lawvere bridge, crossed in the computability face (probe)
   - ride-along docs: `ZeroParadox/Computability/ComputableCrossing.md` - Where the obstruction is absent: the universal machine as a reflexive object
+- `ZeroParadox/Computability/ExecutionPoles.lean` - Staying and departing: the execution chart, and the halting chart at dial zero
 - `ZeroParadox/Computability/GapDecoder.lean` - Reading a program off a tape: one decoder, and the class it witnesses under a coin `0 < p < 1`
+- `ZeroParadox/Computability/IterateComplexity.lean` - Iterates add at most the information of their step count; the pole corners on bit strings
+  - ride-along docs: `ZeroParadox/Computability/IterateComplexity.md` - Iterates and the pole corners: which way the Kolmogorov bound runs
+- `ZeroParadox/Computability/LogStepPoles.lean` - One `log ω` step in the execution chart
+  - ride-along docs: `ZeroParadox/Computability/LogStepPoles.md` - One `log ω` step in the execution chart: directions, prior art and fences
 - `ZeroParadox/Computability/MarkovNuUniversal.lean` - Does the Markov node (#2) get a ν (terminal/unique-fixed-point) universal property?
 - `ZeroParadox/Computability/NatListRegime.lean` - The third root-cut regime: the nat/list functor (leaf + recursive position)
+- `ZeroParadox/Computability/OffsetReader.lean` - The offset reader: a program read off a tape at an offset, and the history order on its runs
 - `ZeroParadox/Computability/OutputSeparates.lean` - The head decides, the arity does not: two instances of Rutten's final-system formula
   - ride-along docs: `ZeroParadox/Computability/OutputSeparates.md` - Which Rutten example governs which family, and a discriminator that fails
 - `ZeroParadox/Computability/RootCutTrichotomy.lean` - The root cut is a TRICHOTOMY (leaf × recursive position)
@@ -462,9 +530,11 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 ### Ordinals / proof theory (ZP-L, ZP-M, ZP-N)
 
+- `ZeroParadox/Ordinal/CnfLogFibres.lean` - The fibres of the ordinal log-depth encoding
+  - ride-along docs: `ZeroParadox/Ordinal/CnfLogFibres.md` - The fibres of the ordinal log-depth encoding: prior art, directions and fences
 - `ZeroParadox/Ordinal/ProofFloorCanonical.lean` - Is the proof-theory bottom canonical across the depth campaign?
 - `ZeroParadox/Ordinal/UniverseZoom.lean` - One universe of ordinals seen from the next
 
 ---
 
-*Generated by `build_manifest.py` from the Lean tree + each file's `-- EXPERIMENTAL` header. Rerun after adding, moving, or renaming a file. (147 core, 135 experimental.)*
+*Generated by `build_manifest.py` from the Lean tree + each file's `-- EXPERIMENTAL` header. Rerun after adding, moving, or renaming a file. (157 core, 164 experimental.)*

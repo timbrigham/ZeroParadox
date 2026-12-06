@@ -65,7 +65,7 @@ Working directory: use the current project root. Private working files are in `.
 
 - If ARGUMENTS_VALUE is empty or absent: **STOP AND ERROR. Do not proceed, and do not fall back to Full Scan.** Report `SCOPE UNKNOWN — refusing to review` and record nothing. ⚠ **This is `MIG-3`, and it is a live fail-open.** Direct `git` is denied to agents, so self-discovering the staged set returns a refusal rather than a file list; the brief then read the empty result as *"nothing staged"* and fell through to Full Scan — certifying a scope nobody asked for, and recording a verdict over it. **An empty scope is not an empty diff.** The caller must pass the paths explicitly; `mcp__gitRobot__read(op='diff', args=['--staged','--name-only'])` is the only sanctioned way to obtain them, and it is the CALLER's job, not yours.
 - If ARGUMENTS_VALUE contains file paths (tokens ending in `.py`, `.md`, `.lean`): **Targeted mode** — review only those files.
-- If ARGUMENTS_VALUE is `full`: **Full Scan** — review all public-facing documents and build scripts.
+- If ARGUMENTS_VALUE is `full`: **Full Scan** — review all public-facing documents: the root `.md` files, the `.md` pages beside the Lean, and the Lean docstrings.
 
 ---
 
@@ -96,10 +96,11 @@ Name every such path in your report.
 
 Read these files first. They define the standards you are enforcing:
 
-1. `CLAUDE.md` — versioning conventions, companion sync rules, prose standards, vocabulary rules
+1. `CLAUDE.md` — prose standards, vocabulary rules
 2. `.claude-local\vocabulary_reference.md` — terms to avoid, terms requiring a gloss, ZP-internal vocabulary
-3. `scripts/PDF_Rendering_Standards.md` — build script standards
-4. `register.md` — canonical version registry (source of truth for all version numbers)
+3. `tools/process/document-workflow.md` — the README/GUIDE conventions and the five prose-precision categories
+
+The layer PDFs, their build scripts and `register.md` left the tree at v7.0; nothing in scope is a build script.
 
 Do not rely on memory of what these files say. Read them.
 
@@ -109,38 +110,39 @@ Do not rely on memory of what these files say. Read them.
 
 Run these checks on every in-scope file.
 
-⛔⛔ **THEY ARE PATTERN-BASED, SO THEY PRODUCE BOTH FALSE NEGATIVES AND FALSE POSITIVES. THIS LINE
-CLAIMED "zero false negatives" UNTIL 2026-09-07 AND THAT WAS MEASURABLY FALSE.** Constructed control,
-five lines of fake companion script carrying two rendered violations: the patterns found the one
-written as a single literal, **missed the one assembled as `'New in ' + 'v' + VERSION` entirely**, and
-**fired on a Python comment that renders nothing.** One false negative and one false positive, in five
-lines.
+⛔⛔ **THEY ARE PATTERN-BASED, SO THEY PRODUCE BOTH FALSE NEGATIVES AND FALSE POSITIVES.** Measured
+2026-09-07 on a constructed control, five lines of Python that generated published text and carried
+two violations: the patterns found the one written as a single literal, **missed the one assembled
+from pieces (`'New in ' + 'v' + VERSION`) entirely**, and **fired on a Python comment that reaches no
+reader.** One false negative and one false positive, in five lines. The PDF build scripts that control
+imitated left the tree at v7.0; the generators under `scripts/` that write `SNAP.md` and
+`BOTTOMELEMENT.md` assemble text the same way, so the lesson stands.
 
 ⚠⚠ **AND `CLAUDE.md` `R-DEFECTCLASS` ALREADY RECORDS THE MEASURED VERSION:** *"FOR PROSE THAT SHIPS,
-THE DETECTOR RUNS ON THE RENDERED TEXT, NEVER THE SOURCE — a claim can span two adjacent string
-literals, sit inside a `Drawing` where no prose checker reaches it, or survive at sites the source grep
-never listed. Measured 2026-08-27: a gate named four sites and counting the rendered text found six."*
+THE DETECTOR SWEEPS EVERY SURFACE A READER MEETS, NEVER A HAND-PICKED SITE LIST: a claim survives at
+sites the source grep never listed. Measured 2026-08-27: a gate named four sites and counting the
+rendered text found six."*
 **The project measured the mechanism missing a third of its sites while the brief governing it promised
 the opposite.**
 
 ⭐ **SO TREAT STAGE 1 AS A READING LIST, NEVER A VERDICT** (`CLAUDE.md` rung 5). A clean pattern run is
-evidence about the patterns, not about the file. **Where the claim ships as rendered prose, extract the
-rendered text and search THAT** — the source is the wrong object, and a `1a. PASS` written off a source
-grep is coverage that was never earned.
+evidence about the patterns, not about the file. **Where the text a reader meets is GENERATED (`SNAP.md`
+and `BOTTOMELEMENT.md` from their `scripts/` generators), search the generated page, not only the
+generator source** — the source is the wrong object, and a `1a. PASS` written off a source grep is
+coverage that was never earned.
 
-### 1a. Version numbers in companion body prose
+### 1a. Self-changelogs in published prose
 
-For each companion build script (`build_*companion*.py`) in scope:
+For each in-scope `.md` file and Lean docstring:
 
-- Find the `VERSION = '...'` line — that version number is allowed in exactly one place: the tagline/meta line in the document header banner (typically `'ZP Companion | Version ' + VERSION + ' | ...'` or similar).
-- Search the rest of the script for any other occurrence of the version string, or any pattern matching `v\d+\.\d+`, `"version \d"`, `"New in v"`, `"In v"`, `"as of v"`, or `"updated in v"` in string literals that will be rendered as PDF content.
-- Flag every violation with the line number and the offending string literal.
+- Search for a page narrating its own history: `"New in v"`, `"In v"`, `"as of v"`, `"updated in v"`, `[new in v...]`, `"Supersedes v"`, "this line used to say". Cross-document version citations (*"T-SNAP derived in ZP-E v2.0"*) are exempt.
+- Flag every violation with the line number and the offending text.
 
 ### 1b. Vocabulary violations
 
 Read `.claude-local\vocabulary_reference.md`. For each term listed in Section 1 (terms to avoid or replace):
 
-- Search every in-scope build script and markdown file for that term in rendered prose (string literals in `.py` files; body text in `.md` files).
+- Search every in-scope markdown file and Lean docstring for that term in prose.
 - Flag every occurrence with file, line number, and the flagged term.
 
 ### 1c. README and GUIDE formatting violations
@@ -148,29 +150,23 @@ Read `.claude-local\vocabulary_reference.md`. For each term listed in Section 1 
 For `README.md` and `GUIDE.md` (if in scope, or always for Full Scan):
 
 - Em-dashes (`—`, U+2014) in body text — flag each occurrence with line number
-- File extensions in display text of links (e.g., `[ZP-A Lattice Algebra.pdf](...)`) — flag each
-- Version numbers in display text of links (e.g., `[ZP-A v1.14](...)`) — flag each
-- Any link whose target file does not exist in the repo root — flag each
-
-### 1d. register.md consistency
-
-Read `register.md`. For each row:
-
-- Find the corresponding build script in `scripts/` (e.g., `build_zpa.py` for ZP-A). They moved out of the private folder on 2026-08-15 and `scripts/` is now their only home.
-- Read the `VERSION = '...'` line from that script.
-- Compare to the Formal Version column in register.md.
-- Flag any mismatch with the register value, the script value, and the file name.
-- Do the same for Companion Version vs. companion build script VERSION.
+- File extensions in display text of links (e.g., `[Padic.md](...)`) — flag each. Exempt: the `.lean`
+  extension in the display text of a link whose target is a Lean file (`[Lattice.lean](ZeroParadox/Order/Lattice.lean)`),
+  and a full repository path in code form (`` [`ZeroParadox/MANIFEST.md`](...) ``), which is a file reference, not a name
+- Version numbers in display text of links (e.g., `[ZP-A v1.14](...)`) — flag each. Exempt: the one fixed
+  archive reference `v6.0`, the release that archives the PDFs (`[v6.0 release](...)`)
+- Any relative link whose target does not exist in the repo — flag each
+- Any relative link to a `.pdf` (no PDF is tracked since v7.0; the archived PDFs are linked through the v6.0 release or its DOI) — flag each
 
 ---
 
 ## Stage 2 — Content Checks
 
-Run these checks on every in-scope formal document build script and companion build script. They require reading and judgment.
+Run these checks on every in-scope file. They require reading and judgment.
 
 ### 2a. Status label accuracy
 
-For each result labeled in a build script as Theorem, Proposition, Lemma, Corollary, Conditional Claim (CC), Design Principle (DP), or Remark:
+For each result labeled in prose as Theorem, Proposition, Lemma, Corollary, Conditional Claim (CC), Design Principle (DP), or Remark:
 
 Apply the hierarchy from CLAUDE.md:
 - **Theorem**: primary result of a section, drives the dependency chain
@@ -192,7 +188,7 @@ For every result labeled CC (Conditional Claim) or described as "conditional on,
 
 ### 2c. Precision vocabulary in prose
 
-For every in-scope build script, scan string literals that will be rendered as prose (not theorem statements):
+For every in-scope file, scan the prose (not theorem statements):
 
 - "proved" or "derived" — is the result actually proved/derived, or is it asserted or assumed? Flag overclaims.
 - "structural consequence" — is the structure named? Flag if the structure is not identified.
@@ -201,20 +197,20 @@ For every in-scope build script, scan string literals that will be rendered as p
 
 ### 2d. Cross-reference accuracy
 
-For every in-scope build script, find string literals that reference another document, section, theorem, or result by name (e.g., "as proved in ZP-B," "see T-SNAP," "ZPJ_ScaleBridge establishes"):
+For every in-scope file, find prose that references another document, section, theorem, or result by name (e.g., "as proved in ZP-B," "see T-SNAP," "ZPJ_ScaleBridge establishes"):
 
-- Verify the named document exists in the repo root.
-- Verify the named theorem or result label appears in the corresponding build script.
+- Verify the named file exists in the repo, or, for a layer document, that the reference says it is in the v6.0 archive.
+- Verify the named theorem or declaration exists in the Lean.
 - Flag any reference where the named item cannot be located.
 
 ### 2e. Lean consistency (if .lean files are in scope or Full Scan)
 
-For any theorem or result described in a PDF build script as "machine-verified," "Lean-verified," "sorry-free," or "proved in Lean":
+For any theorem or result described in prose as "machine-verified," "Lean-verified," "sorry-free," or "proved in Lean":
 
 - Find the corresponding `.lean` file in `ZeroParadox/`.
 - Confirm the theorem name cited in the prose matches an actual theorem name in the Lean file.
 - Confirm the file does not contain `sorry` on that theorem.
-- Flag any mismatch between the PDF prose claim and the Lean source state.
+- Flag any mismatch between the prose claim and the Lean source state.
 
 ---
 
@@ -231,7 +227,7 @@ After running both stages, produce a structured report:
 
 ## Stage 1 — Mechanical
 
-### 1a. Version in companion prose
+### 1a. Self-changelogs
 [PASS | violations listed with file:line and offending string]
 
 ### 1b. Vocabulary violations
@@ -239,9 +235,6 @@ After running both stages, produce a structured report:
 
 ### 1c. README/GUIDE formatting
 [PASS | violations listed]
-
-### 1d. register.md consistency
-[PASS | mismatches listed]
 
 ## Stage 2 — Content
 

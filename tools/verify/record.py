@@ -699,6 +699,59 @@ PANEL_VOTES = ("pass", "divergent")
 # wording vocabulary is the copy-editor brief's; no other gate's readers are asked to write it.
 PANEL_STEP = "copy_editor"
 
+# ⚠⚠ WRONG-CHECKOUT REFUSAL (`RECCWD-1`). Every reading this CLI takes resolves the repository from
+# `common.REPO`, which is derived from `__file__`: the checkout THIS COPY of record.py lives in. Run
+# the main checkout's copy with a worktree as the working directory and `--observe` hashes the MAIN
+# checkout's bytes, exit 0, and a dry run validates (measured twice on 2026-12-04). Re-rooting on
+# the cwd would have to reach every `common` call that reads `REPO`, so the CLI REFUSES instead: a
+# refusal cannot bind wrong bytes. Its own exit status, 3, so no caller can read it as an outage
+# (2), a validate error (1) or a ledger refusal (4). A cwd in no checkout at all is not ambiguous
+# and proceeds.
+EXIT_WRONG_CHECKOUT = 3
+
+
+def _toplevel(cwd):
+    """`(status, path)` for the checkout containing `cwd`: `("ok", toplevel)`, `("none", None)` when
+    `cwd` is in no checkout, `("error", message)` when the question could not be answered."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=cwd, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+    except OSError as e:
+        return "error", str(e)
+    if r.returncode == 0 and r.stdout.strip():
+        return "ok", r.stdout.strip()
+    if "not a git repository" in (r.stderr or ""):
+        return "none", None
+    return "error", "exit %s: %s" % (r.returncode, (r.stderr or "").strip()[:200])
+
+
+def _same_dir(a, b):
+    return os.path.normcase(os.path.realpath(a)) == os.path.normcase(os.path.realpath(b))
+
+
+def checkout_guard(repo, cwd=None):
+    """None when this copy may run from `cwd`, else `(exit code, message)`.
+
+    Refuses when `cwd` sits in a checkout whose toplevel is not `repo` (EXIT_WRONG_CHECKOUT), and
+    when the toplevel of either could not be determined (2: nothing was decided)."""
+    cwd = cwd or os.getcwd()
+    st, top = _toplevel(cwd)
+    if st == "none":
+        return None
+    if st == "error":
+        return 2, ("UNDECIDED: could not tell which checkout the working directory %s belongs to "
+                   "(%s), so no reading was taken." % (cwd, top))
+    if _same_dir(top, repo):
+        return None
+    top = os.path.normpath(top)
+    return EXIT_WRONG_CHECKOUT, (
+        "REFUSED (wrong checkout, RECCWD-1): this record.py belongs to the checkout at\n"
+        "    %s\nbut the working directory is inside a DIFFERENT checkout,\n    %s\n"
+        "Every reading this copy takes would hash the first checkout's bytes, not the ones in the "
+        "working directory. Run that checkout's own copy instead:\n"
+        "    python %s ..." % (repo, top, os.path.join(top, "tools", "verify", "record.py")))
+
 
 def decided_for(how, passes, agreed, who):
     """The `decided` dict, built in ONE place so `--selftest` can read its bytes.
@@ -928,6 +981,12 @@ def _cli(argv):
                 if opt.startswith("--"):
                     print(opt)
         return 0
+    # ⚠ AFTER `--list-flags` (describing the parser reads no bytes) and BEFORE every route that
+    # takes a reading or resolves a basis. See `checkout_guard`.
+    refused = checkout_guard(str(common.REPO))
+    if refused:
+        print(refused[1], file=sys.stderr)
+        return refused[0]
     # ⚠ HANDLED BEFORE `parse_args` for the same reason: taking a reading must not require a record.
     if "--observe" in argv:
         op = argparse.ArgumentParser(prog="record.py --observe")
@@ -1590,6 +1649,10 @@ def selftest():
         return rc, buf.getvalue()
 
     rows = []
+    # ⚠ THE ROWS RUN FROM THIS CHECKOUT'S ROOT, whatever the caller's cwd: `_cli` now refuses a cwd
+    # in another checkout (`RECCWD-1`), and a row must test the CLI, not where it was launched.
+    start_cwd = os.getcwd()
+    os.chdir(str(common.REPO))
     try:
         bom_fail = write("failing.json", b"\xef\xbb\xbf" + json.dumps([P]).encode())
         rc, out = run(["--verdict", "fail", "--failing-file", bom_fail] + base)
@@ -1640,7 +1703,39 @@ def selftest():
         rc, out = run(["--observe", P, "nope/missing.md"])
         rows.append(("--observe prints the reading, exit 2 on an unreadable path",
                      rc == 2 and ('"%s"' % P) in out and "NO READING: nope/missing.md" in out))
+        # ⚠⚠ `RECCWD-1`: THE MISMATCHED-CWD STATE, CONSTRUCTED FOR REAL. A fresh repository in the
+        # scratch dir is a checkout whose toplevel is not this copy's, which is the shape a worktree
+        # cwd presents to the main checkout's record.py. The reading must be REFUSED with exit 3 and
+        # no JSON, and the message must name both toplevels; the matched cwd must still read.
+        import subprocess
+        other = os.path.join(tmp, "other-checkout")
+        os.makedirs(other)
+        init = subprocess.run(["git", "init", "-q", other], capture_output=True, text=True)
+        other_top = R._toplevel(other)
+        rows.append(("RECCWD-1 fixture: the scratch checkout exists",
+                     init.returncode == 0 and other_top[0] == "ok"))
+        os.chdir(other)
+        try:
+            rc, out = run(["--observe", P])
+            rc_dry, out_dry = run(["--verdict", "pass"] + base)
+        finally:
+            os.chdir(str(common.REPO))
+        rows.append(("RECCWD-1 --observe from another checkout is exit 3",
+                     rc == R.EXIT_WRONG_CHECKOUT == 3 and "wrong checkout" in out
+                     and ('"%s"' % P) not in out))
+        rows.append(("RECCWD-1 the refusal names both toplevels",
+                     other_top[0] == "ok" and str(common.REPO) in out
+                     and os.path.normpath(other_top[1]) in out))
+        rows.append(("RECCWD-1 a dry run from another checkout is exit 3, never validated",
+                     rc_dry == 3 and not seen_kw and "validate ->" not in out_dry))
+        rc, out = run(["--observe", P])
+        rows.append(("RECCWD-1 the same reading from this checkout still works",
+                     rc == 0 and ('"%s"' % P) in out))
+        rows.append(("RECCWD-1 a cwd in no checkout is not refused",
+                     R.checkout_guard(str(common.REPO), cwd=tmp) is None
+                     and R._toplevel(tmp)[0] == "none"))
     finally:
+        os.chdir(start_cwd)
         shutil.rmtree(tmp, ignore_errors=True)
     bad = 0
     print("RECORD CLI (inputs, reading, dry run)")

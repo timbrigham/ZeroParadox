@@ -10,7 +10,18 @@ import ZeroParadox.Settheory.Wall
 import ZeroParadox.Information.Disjunctive
 import ZeroParadox.Information.TapeHalting
 import ZeroParadox.Computability.GapDecoder
+import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Computability.Periodicity
+import ZeroParadox.Valuation.ScaleChainComplexity
+import ZeroParadox.Valuation.KolmogorovValuation
+import ZeroParadox.Valuation.KolmogorovComputableBounds
+import ZeroParadox.Category.NextTimeCategorical
+import ZeroParadox.Category.RecursiveWellFoundedCat
+import ZeroParadox.Category.RecursiveWellFoundedControl
+import ZeroParadox.Computability.LogStepPoles
+import ZeroParadox.Computability.IterateComplexity
+import ZeroParadox.Information.EnsembleTape
+import ZeroParadox.Information.ConservationRandomInput
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -274,6 +285,12 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 -- Statement: everything reachable from a self-looping configuration is that configuration.
 #check @ZeroParadox.loop_is_a_trap
 
+-- Statement: under `logStep α := some (log ω α)` on `Ordinal`, `α` reaches only itself iff
+--   `α = 0 ∨ ω ^ α = α`: 0, ⊥ of `Ordinal`, and the epsilon numbers loop in place, the rest depart.
+--   Under `logStep'`, undefined at 0, 0 halts instead and the set is the same
+--   (`ZeroParadox/Computability/LogStepPoles.lean`).
+#check @ZeroParadox.logStep_stays_iff
+
 -- Statement: no configuration of a deterministic machine is both its own fixed point AND
 --   departed from.
 -- Reading: the same SHAPE as `f_snap_impossible` for ordered fields — a resemblance between
@@ -328,6 +345,20 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 
 -- Statement: `dialClockMap g s` is onto iff every `q` is reached from `s d` in `Motion.ofFun g`, for some `d`.
 #check @ZeroParadox.dialClockMap_surjective_iff
+
+-- Statement: a valid partial run of `f` (consecutive pairs related by `f`) with last configuration
+--   `x` has at most one valid one-step extension, has one iff `f x ≠ none`, and each extension
+--   covers it in the prefix order `PrefixHist` (`ZeroParadox/Computability/OffsetReader.lean` § V).
+-- Reading: two faces, CARRIER above ⊥ of the prefix order and INVARIANT at it. Above the empty history, ⊥ of the prefix order, extension is single-valued
+--   because the step is a function, where IgnoranceSeam § VII's digit streams have two covers. At the
+--   empty history itself there is no last configuration and every one-entry history is a valid cover,
+--   so the first step is a choice in both charts (the `example`s closing OffsetReader § V). The snap's
+--   shape in this chart is that cover above ⊥ of the prefix order, the one step the function does not
+--   determine; no `=` to ⊥ of any other carrier.
+#check @ZeroParadox.validHist_extend
+-- Statement: `done x` is a value of `StateTransition.eval codeStepOpt` at `ev c n halt` iff
+--   `x ∈ eval c n`: halting as arrival in `runMotion codeStepOpt`.
+#check @ZeroParadox.mem_eval_codeStepOpt_iff
 
 /-! ### § VI-b. The pole, its swap, and what actually blocks the snap -/
 
@@ -409,8 +440,100 @@ example {σ : Type*} (f : σ → Option σ) {s t : σ} (h : f s = Option.none)
 --   of a step function `f : σ → Option σ` (§ VI), self-loops — that is the commitment.
 #check @ZeroParadox.loop_unfolds_to_infinity
 
+-- Statement: `stepCoalg f` is a well-founded coalgebra (`IsWellFoundedCoalg`) iff `stepRel f` is
+--   `WellFounded`; both directions.
+#check @ZeroParadox.isWellFoundedCoalg_stepCoalg_iff
+
+-- Statement: for any polynomial functor `P`, `α : X → P.Obj X` is a well-founded coalgebra iff its
+--   child relation `childRel α` (`y` is some `(α x).2 b`) is `WellFounded`; both directions
+--   (`ZeroParadox/Category/WellFoundedCoalgebra.lean`, § VI).
+#check @ZeroParadox.isWellFoundedCoalg_iff_wellFounded
+
+-- Statement: `wfPart α` is the set of `childRel α`-accessible points.
+#check @ZeroParadox.wfPart_eq_acc
+
+-- Statement: a well-founded polynomial-functor coalgebra is recursive (`IsRecursiveCoalg`: every
+--   algebra has exactly one coalgebra-to-algebra map).
+#check @ZeroParadox.isRecursiveCoalg_of_isWellFoundedCoalg
+
+-- Statement: a well-founded polynomial-functor coalgebra is parametrically recursive.
+#check @ZeroParadox.isParamRecursiveCoalg_of_isWellFoundedCoalg
+
+-- Statement: for a polynomial functor, recursive iff well-founded; both directions.
+#check @ZeroParadox.isRecursiveCoalg_iff
+
+-- Statement: categorical recursive coalgebra (AMM Def 3.2), any endofunctor on any category
+--   (`ZeroParadox/Category/NextTimeCategorical.lean`, § V).
+#check @ZeroParadox.IsRecursiveCoalgCat
+
+-- Statement: for a polynomial functor on `Type u`, `IsRecursiveCoalgCat` iff `IsRecursiveCoalg`.
+#check @ZeroParadox.isRecursiveCoalgCat_iff
+
+-- Statement: for a polynomial functor on `Type u`, `IsRecursiveCoalgCat` iff `IsWellFoundedCoalgCat`.
+#check @ZeroParadox.isRecursiveCoalgCat_iff_isWellFoundedCoalgCat
+
+-- Statement: with a two-sided inverse `β` of `α`, `(X, α)` is recursive iff every algebra receives
+--   exactly one algebra morphism from `(X, β)`.
+#check @ZeroParadox.isRecursiveCoalgCat_iff_initial
+
+-- Statement: an initial algebra, read as a coalgebra along its inverse structure map, is recursive.
+#check @ZeroParadox.IsInitialAlgebra.isRecursiveCoalgCat
+
+-- Statement: in any category with pullbacks and a subobject classifier, for an endofunctor
+--   preserving inverse images, recursive ⇒ well-founded (AMM Thm 8.6, Taylor); one direction only
+--   (`ZeroParadox/Category/RecursiveWellFoundedCat.lean`).
+#check @ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat
+
+-- Statement: the lemma it runs on: if `F` preserves inverse images, the characteristic map of next
+--   time of `s` is `α ≫ F.map (χ s) ≫ (classifierAlgebra F c).str` (AMM p. 34).
+-- Reading: next time on subobjects, read through characteristic maps, is one recursion step into the
+--   algebra on the classifier object.
+#check @ZeroParadox.χ_nextTimeCat_arrow
+
+-- Statement: the same on `Type u`, through `typesClassifier`, for every functor preserving inverse
+--   images, polynomial or not.
+#check @ZeroParadox.isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types
+
+-- Statement: the distinct-pair functor `R` of AMM Ex 2.3(5) does not preserve inverse images, by the
+--   contrapositive of `isWellFoundedCoalgCat_of_isRecursiveCoalgCat_types`: a coalgebra for it is
+--   recursive and not well-founded, AMM Ex 8.8 (`ZeroParadox/Category/RecursiveWellFoundedControl.lean`).
+#check @ZeroParadox.not_preservesInverseImages_distinctPairFunctor
+
+-- Statement: `isWellFoundedCoalg_stepCoalg_iff` is the instance `P := natPF_NatListRegime`, `α :=
+--   stepCoalg f` of the general theorem: the child relation of `stepCoalg f` is `stepRel f`.
+example {σ : Type} (f : σ → Option σ) :
+    ZeroParadox.childRel (ZeroParadox.stepCoalg f) = ZeroParadox.stepRel f ∧
+    (ZeroParadox.IsWellFoundedCoalg (P := ZeroParadox.natPF_NatListRegime)
+        (ZeroParadox.stepCoalg f) ↔ WellFounded (ZeroParadox.stepRel f)) := by
+  have e : ZeroParadox.childRel (ZeroParadox.stepCoalg f) = ZeroParadox.stepRel f := by
+    funext y x
+    apply propext
+    show (∃ b, (ZeroParadox.stepCoalg f x).2 b = y) ↔ f x = some y
+    cases hx : f x with
+    | none =>
+        have hc : ZeroParadox.stepCoalg f x = ⟨false, fun e => e.elim⟩ := by
+          unfold ZeroParadox.stepCoalg; rw [hx]
+        rw [hc]
+        exact ⟨fun ⟨b, _⟩ => (b : PEmpty).elim, fun h => by cases h⟩
+    | some s' =>
+        have hc : ZeroParadox.stepCoalg f x = ⟨true, fun _ => s'⟩ := by
+          unfold ZeroParadox.stepCoalg; rw [hx]
+        rw [hc]
+        exact ⟨fun ⟨_, hb⟩ => congrArg some hb, fun h => ⟨PUnit.unit, Option.some.inj h⟩⟩
+  refine ⟨e, ?_⟩
+  rw [← e]
+  exact ZeroParadox.isWellFoundedCoalg_iff_wellFounded _
+
 -- Statement: `wfPart` of `stepCoalg f` is `{s | (StateTransition.eval f s).Dom}`.
 #check @ZeroParadox.wfPart_stepCoalg_eq_eval_dom
+-- Statement: for every `f : σ → Option σ`, `stepCoalg f` is recursive iff `StateTransition.eval f s`
+--   is defined at every `s` (`isRecursiveCoalg_iff`, `isWellFoundedCoalg_iff_wfPart_univ`, the above).
+example {σ : Type} (f : σ → Option σ) :
+    ZeroParadox.IsRecursiveCoalg (P := ZeroParadox.natPF_NatListRegime) (ZeroParadox.stepCoalg f) ↔
+      ∀ s, (StateTransition.eval f s).Dom := by
+  rw [ZeroParadox.isRecursiveCoalg_iff, ZeroParadox.isWellFoundedCoalg_iff_wfPart_univ,
+    ZeroParadox.wfPart_stepCoalg_eq_eval_dom, Set.eq_univ_iff_forall]
+  rfl
 
 -- Statement: `s ∉ wfPart (stepCoalg f)` iff `Cofix.corec (stepCoalg f) s = natInfinity`; both
 --   directions, with no self-loop assumed.
@@ -512,5 +635,175 @@ example (D : (ℕ → Bool) → Option Nat.Partrec.Code) :
 --   (`trials_one_eq_dirac`), `Code.zero` is self-printing and not universal, and `gapDecode` is not
 --   a member.
 #check @ZeroParadox.gapDecode_p_one
+-- Statement: the three cases side by side, support of `trials p hp` and what `gapDecode` reads:
+--   `{⊥}` of `ℕ → Bool` and `none` with measure one at `p = 0`; all of `ℕ → Bool`, every code reached
+--   and decoding almost sure for `0 < p < 1`; `{⊤}` of `ℕ → Bool` and `Code.zero` with measure one at
+--   `p = 1`.
+#check @ZeroParadox.trials_support_gapDecode_trichotomy
+-- Reading: the offset reader, `readAt k w = gapDecode (shiftTape k w)`
+--   (`ZeroParadox/Computability/OffsetReader.lean`): the head is the offset, the rule one decoder and
+--   one stepper.
+-- Statement: for every `p ≤ 1`, the `trials p hp`-mass of reading `c` at offset `k` is that of
+--   `{w | gapDecode w = some c}`, independent of `k`.
+#check @ZeroParadox.trials_readAt_eq
+-- Statement: if `0 < p < 1`, every code is read at every offset with positive mass.
+#check @ZeroParadox.trials_readAt_pos
+-- Statement: if offset `k` reads `c`, the reader's configurations are a run of
+--   `Motion.ofFun codeStep` from `ev c n halt`, reaching `done x` iff `x ∈ eval c n`.
+#check @ZeroParadox.readerRun_isRun
+-- Statement: for `fairTape`-almost every tape, every code is read at infinitely many offsets.
+-- Reading: an offset chosen after seeing the tape is not a fixed `k`; `trials_readAt_eq` does not
+--   cover it, and at each fixed offset the mass is below one (`trials_readAt_lt_one`).
+#check @ZeroParadox.reads_every_code_ae
+-- Statement: if `0 < p < 1`, at each fixed offset the mass of reading `c` is below one.
+#check @ZeroParadox.trials_readAt_lt_one
+-- Statement: reading `c` at `k` iff the waiting computation from `k` halts at some step `f` and a gap
+--   of `encode c` falses then a `true` follows; both directions.
+-- Reading: WHAT (the code) after WHEN (the firing); which of the two is the dial is Tim's call
+--   (ruling 130).
+#check @ZeroParadox.readAt_eq_some_iff_results
+-- Statement: the waiting computation from `k` halts at step `0` with `trials p hp`-mass `p`.
+#check @ZeroParadox.trials_firstRead
+
+/-! ### § XI. The scale chain `2 ^ n` — complexity given the index is bounded
+
+`ZeroParadox/Valuation/ScaleChainComplexity.lean`, the complexity half beside `scaleChain_isDepthChain`. -/
+
+-- Statement: for an optimal `U`, `condK U (Nat.bits (2 ^ n)) (Nat.bits n)` is bounded by one constant;
+--   with `scaleChain_isDepthChain` and the unbounded plain complexity, in one conjunction.
+#check @ZeroParadox.scaleChain_depth_vs_condK
+-- Statement: CONTROL, for every `U` some sequence `g` has `n ≤ condK U (g n) (Nat.bits n)`.
+#check @ZeroParadox.exists_seq_condK_ge_index
+
+/-! ### § XII. Kolmogorov complexity against an `InfinitudeFloor ℕ`'s `cx`
+
+`ZeroParadox/Valuation/KolmogorovValuation.lean`. -/
+
+-- Statement: if the code `n ↦ encENat (cx n)` is computable (a hypothesis) and `U` is optimal, one `c`
+--   has `plainK U (encENat (cx n)) ≤ plainKNat U n + c` for all `n`.
+#check @ZeroParadox.plainK_cx_code_le
+-- Statement: CONTROL, for an optimal `U` some `InfinitudeFloor ℕ` has a code `n ↦ encENat (cx n)` that
+--   is not computable and for which no `c` has `plainK U (encENat (cx n)) ≤ plainKNat U n + c` for all
+--   `n` (`ZeroParadox/Information/EnsembleTape.lean`).
+#check @ZeroParadox.exists_infinitudeFloor_breaks_bridge
+-- Statement: if a fibre of `cx` is infinite and `U` is optimal, no `c` has
+--   `plainKNat U n ≤ plainK U (encENat (cx n)) + c` for all `n`.
+#check @ZeroParadox.not_plainKNat_le_cx_code
+-- Statement: for `v2` and an optimal `U`, the plain and conditional bounds from object to code hold
+--   and the bounds back fail.
+#check @ZeroParadox.v2_kolmogorov_one_way
+-- Statement: for an optimal `U`, `plainKNat U (2 ^ k)` and `plainKNat U k` agree within one constant.
+#check @ZeroParadox.plainKNat_two_pow_within_const
+-- Statement: CONTROL, for an optimal `U` some `g : ℕ → BitString` is not bounded by `plainKNat U n + c`.
+#check @ZeroParadox.exists_code_not_le_plainKNat
+-- Statement: CONTROL, under `codeAvoidingMap` the bound back from `v2` holds with `c = 0`.
+#check @ZeroParadox.codeAvoiding_reverse_holds
+-- Reading: the bound runs from the object to the code of its valuation; run backwards it fails on
+--   every infinite fibre, and along `2 ^ k`, where `k ↦ 2 ^ k` is a computable section of the
+--   valuation, it runs both ways.
+-- Statement: for a computable `g : ℕ → BitString` with `n ≤ |g n|` and an optimal `U`,
+--   `(plainK U (g n)).toNat / |g n|` does not tend to `1`
+--   (`ZeroParadox/Valuation/KolmogorovComputableBounds.lean`).
+#check @ZeroParadox.computable_chain_ratio_not_one
+-- Statement: for a fair `MLRandom` tape `w`, the ratio along `n ↦ cantorPrefix w n` tends to `1` and
+--   that map is not computable.
+#check @ZeroParadox.MLRandom_prefix_not_computable
+-- Statement: for a computable `g : α → BitString` on a `Primcodable` carrier and an optimal `U`, one `c`
+--   has `plainK U (g a) ≤ plainKNat U (encode a) + c` for all `a`.
+#check @ZeroParadox.plainK_code_le_encode
+-- Statement: for an `InfinitudeFloor ℕ` with `n ↦ (cx n).toNat` computable and an optimal `U`, no `c`
+--   has `(cx n).toNat ≤ plainKNat U n + c` for all `n`.
+#check @ZeroParadox.not_cx_le_plainKNat
+
+/-! ### § XIII. Iterates of a computable step, and the pole corners on bit strings
+
+`ZeroParadox/Computability/IterateComplexity.lean`. -/
+
+-- Statement: for an optimal `U` and a computable `f` (a hypothesis), one `c` has
+--   `condK U (f^[n] x) x ≤ plainKNat U n + c` for all `n` and `x`.
+#check @ZeroParadox.condK_iterate_le
+-- Statement: for a carrier `α` coded by computable `enc : α → BitString` with computable left inverse
+--   `dec`, a computable `f : α → α` and an optimal `U`, one `c` has
+--   `condK U (enc (f^[n] x)) (enc x) ≤ plainKNat U n + c` for all `n` and `x`; the `example` after it in
+--   the home file instantiates it on every inhabited `Primcodable` carrier.
+#check @ZeroParadox.condK_iterate_le_of_code
+-- Statement: for every margin `C` some step count `n` has `condK U (f^[n] x) x + C ≤ n` for every `x`.
+#check @ZeroParadox.condK_iterate_add_le_steps
+-- Statement: CONTROL, for an optimal `U` some step breaks the bound; the `example` after it in the home
+--   file shows that step is not computable.
+#check @ZeroParadox.exists_step_not_condK_iterate_le
+-- Statement: CONTROL, for every `U : Map` no `c` has
+--   `condK U (Nat.bits (Nat.succ^[n] x)) (Nat.bits x) ≤ c` for all `n` and `x`: the `K(n)` term is needed.
+#check @ZeroParadox.not_condK_succ_iterate_bounded
+-- Statement: for every `U : Map` and `n`, `condK U (Nat.bits (Nat.succ^[n] 0)) (Nat.bits 0) =
+--   plainKNat U n`: from `0` the successor attains the `K(n)` term.
+#check @ZeroParadox.condK_succ_iterate_zero
+-- Statement: for a computable `g : ℕ → BitString`, the bound to `g n` holds, the bound back holds
+--   under a computable left inverse, and fails on an infinite fibre.
+#check @ZeroParadox.code_bridge_cases
+-- Statement: letterwise on bit strings, the bound back holds iff the pole corner is bijective.
+#check @ZeroParadox.pole_corner_kolmogorov
+-- Statement: for an optimal `U`, one `c` has, for every bit string `w`,
+--   `plainK U (cornerWord Pole.cornerZero w) ≤ plainKNat U |w| + c` and
+--   `plainKNat U |w| ≤ plainK U (cornerWord Pole.cornerZero w) + c`. Proof route: the zero corner's
+--   image of `w` is the length-`|w|` prefix of the all-false tape, ⊥ of `ℕ → Bool`
+--   (`cornerWord_cornerZero`, `cantorPrefix_const`), and `const_prefix_within_const` bounds that prefix
+--   both ways (`ZeroParadox/Information/EnsembleTape.lean`).
+open ZeroParadox Kolmogorov in
+example (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ w : BitString,
+      plainK U (cornerWord Pole.cornerZero w) ≤ plainKNat U w.length + (c : ℕ∞) ∧
+        plainKNat U w.length ≤ plainK U (cornerWord Pole.cornerZero w) + (c : ℕ∞) := by
+  obtain ⟨c, hc⟩ := const_prefix_within_const U hU false
+  refine ⟨c, fun w => ?_⟩
+  rw [cornerWord_cornerZero]
+  have h := hc w.length
+  rw [cantorPrefix_const] at h
+  exact h
+-- Statement: the other collapsing corner. For an optimal `U`, one `c` has, for every bit string `w`,
+--   `plainK U (cornerWord Pole.cornerInfty w) ≤ plainKNat U |w| + c` and
+--   `plainKNat U |w| ≤ plainK U (cornerWord Pole.cornerInfty w) + c`. Proof route: the infinity
+--   corner's image of `w` is the length-`|w|` prefix of the all-true tape, which is ⊤ of `ℕ → Bool`
+--   (the top, not the least element; the next `example`), through `cornerWord_cornerInfty`,
+--   `cantorPrefix_const` and `const_prefix_within_const` at `true`.
+open ZeroParadox Kolmogorov in
+example (U : Map) (hU : isOptimalConditional U) :
+    ∃ c : ℕ, ∀ w : BitString,
+      plainK U (cornerWord Pole.cornerInfty w) ≤ plainKNat U w.length + (c : ℕ∞) ∧
+        plainKNat U w.length ≤ plainK U (cornerWord Pole.cornerInfty w) + (c : ℕ∞) := by
+  obtain ⟨c, hc⟩ := const_prefix_within_const U hU true
+  refine ⟨c, fun w => ?_⟩
+  rw [cornerWord_cornerInfty]
+  have h := hc w.length
+  rw [cantorPrefix_const] at h
+  exact h
+-- Statement: the all-true tape is ⊤ of `ℕ → Bool` (pointwise order).
+example : (⊤ : ℕ → Bool) = fun _ => true := rfl
+
+/-! ### § XIV. Conservation of information under computable maps with random input
+
+`ZeroParadox/Information/ConservationRandomInput.lean`. -/
+
+-- Statement: for an optimal `U` and a computable two-argument `F`, one `c` has
+--   `condK U (F s x) x ≤ condK U s x + c` for all `s` and `x`.
+#check @ZeroParadox.condK_read_le_condK
+-- Statement: for an optimal `U` and a fixed start `x`, `condK U (x ++ w↾t) x` and `plainK U (w↾t)` are
+--   within one constant both ways, for every tape `w` and every `t`.
+#check @ZeroParadox.copy_within_const
+-- Statement: for an optimal `U`, a computable `f` and a Martin-Löf random fair tape `w`, firing `f` once
+--   per success stays within `Nat.size t + c` of the start, and copying `w↾t` breaks every `K(t) + c`
+--   at every start.
+#check @ZeroParadox.clock_vs_copy
+-- Statement: CONTROL, at ⊥ of `ℕ → Bool` the copy stays within `K(t) + c` for all `t` and `x`.
+#check @ZeroParadox.bot_copy_within_count
+-- Statement: for an optimal `U` and a Martin-Löf random fair tape `w`, against the one bound
+--   `Nat.size t + c`: the clock run stays within it and the copy run breaks it at every start.
+#check @ZeroParadox.clock_vs_copy_size
+-- Statement: for an optimal `U` and a tape whose prefix map is computable, the copy stays within
+--   `K(t) + c` for all `t` and `x`, with `c` depending on the tape.
+#check @ZeroParadox.copy_within_count_of_computable
+-- Statement: for an optimal `U`, one `c` has, at every depth `t` and start `x`, a length-`t` string `s`
+--   with `t ≤ condK U (x ++ s) x + c`.
+#check @ZeroParadox.ensemble_copy_has_heavy_branch
 
 end ComputationCannotBeIndex

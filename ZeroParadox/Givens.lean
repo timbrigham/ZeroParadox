@@ -10,6 +10,7 @@ import ZeroParadox.Information.TwoRequirements
 import ZeroParadox.Information.MaxEntropy
 import ZeroParadox.Information.BottomTotality
 import ZeroParadox.Information.Surprisal
+import ZeroParadox.Information.Dial
 
 /-!
 # The givens at the die level: each a `Prop` (all but `GConnected`, `GJoined` on a die `Motion`), proved or refuted per chart
@@ -38,7 +39,7 @@ still "what they are".. each one of those field lines that I'm visualizing is un
 Every given is a `Prop`, never a class field. All but `GConnected` and `GJoined` take a die `Motion`
 (`ZeroParadox/Die.lean`); those two take two points of a topological space. § 0 the
 charts; § I the givens; § II per chart, with controls; § III the field lines; § IV given these,
-then; § V the limits; § VI the commitments that stay hypotheses. Long form: `ZeroParadox/Givens.md`.
+then; § V the limits; § VI what stays a hypothesis. Long form: `ZeroParadox/Givens.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -352,6 +353,64 @@ theorem real_norm_image : (fun x : ℝ => |x|) '' {x | x ≠ 0} = Set.Ioi 0 := b
 theorem real_norm_dense {a b : ℝ} (ha : 0 < a) (hab : a < b) : ∃ x : ℝ, a < |x| ∧ |x| < b :=
   ⟨(a + b) / 2, by rw [abs_of_pos (by linarith)]; constructor <;> linarith⟩
 
+/-- `Statement:` at nonzero `x : ℝ`, `|x|` lies in the band `log2Band (realExpView x)`
+(`ZeroParadox/Information/Dial.lean` § XV). -/
+theorem realExpView_mem_log2Band {x : ℝ} (hx : x ≠ 0) :
+    |x| ∈ log2Band (realExpView (OnePoint.some x)) :=
+  (mem_log2Band_iff (abs_pos.2 hx) _).2 rfl
+
+/-- `Statement:` for every `k : ℤ`, the nonzero absolute values of ℝ fill `log2Band k` and meet its
+interior, while the nonzero norms of `ℚ_[2]` meet `log2Band k` exactly at its left end `2 ^ k`.
+`Reading:` CARRIER, the keyway: the slots are the band indices, a key is a positive real, its
+tolerance the band `Int.log 2` sends to one slot, one doubling wide (constant ratio of the ends,
+length halving one band down, `log2Band_length`). The real chart fills each band; the 2-adic chart
+sits on the rungs `2 ^ k` with zero tolerance (`q2_log2_norm`). Rounding makes the run discrete
+(`real_dbl_GDiscrete_expView`) and creates no first step off ⊥ of `WithBot ℤ`
+(`log2Chart_stepOff_mass_zero`). -/
+theorem log2Band_two_charts (k : ℤ) :
+    log2Band k ⊆ (fun x : ℝ => |x|) '' {x | x ≠ 0} ∧
+      (∃ x : ℝ, |x| ∈ Set.Ioo ((2 : ℝ) ^ k) ((2 : ℝ) ^ (k + 1))) ∧
+      (fun x : ℚ_[2] => ‖x‖) '' {x | x ≠ 0} ∩ log2Band k = {(2 : ℝ) ^ k} := by
+  have hk : (0 : ℝ) < 2 ^ k := zpow_pos (by norm_num) k
+  have hlt : (2 : ℝ) ^ k < 2 ^ (k + 1) := by
+    have := (log2Band_length k).1; linarith
+  refine ⟨?_, ?_, ?_⟩
+  · rw [real_norm_image]; intro y hy; exact lt_of_lt_of_le hk hy.1
+  · obtain ⟨x, h1, h2⟩ := real_norm_dense hk hlt; exact ⟨x, h1, h2⟩
+  · ext r
+    simp only [Set.mem_inter_iff, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨⟨x, hx, rfl⟩, hb⟩
+      by_contra hne
+      exact q2_norm_not_mem_Ioo x k ⟨lt_of_le_of_ne hb.1 (Ne.symm hne), hb.2⟩
+    · rintro rfl
+      refine ⟨?_, le_refl _, hlt⟩
+      rw [q2_norm_image]; exact ⟨k, rfl⟩
+
+/-- `Statement:` in ℝ, `2 ∈ closedBall 1 1` and `closedBall 1 1 ≠ closedBall 2 1`: not every point
+of a closed ball is a centre, as it is in an ultrametric space
+(Mathlib `IsUltrametricDist.closedBall_eq_of_mem`). -/
+theorem real_not_every_point_centre :
+    (2 : ℝ) ∈ Metric.closedBall (1 : ℝ) 1 ∧
+      Metric.closedBall (1 : ℝ) 1 ≠ Metric.closedBall (2 : ℝ) 1 := by
+  refine ⟨by rw [Metric.mem_closedBall, Real.dist_eq]; norm_num, fun h => ?_⟩
+  have h3 : (3 : ℝ) ∈ Metric.closedBall (2 : ℝ) 1 := by
+    rw [Metric.mem_closedBall, Real.dist_eq]; norm_num
+  rw [← h, Metric.mem_closedBall, Real.dist_eq] at h3; norm_num at h3
+
+/-- `Statement:` in ℝ, `3/2` is the one point equidistant from 1 and 2, the ends of `log2Band 0`; in an
+ultrametric space `dist a b ≤ max (dist a m) (dist m b)` for every `m` (Mathlib `dist_triangle_max`). -/
+theorem real_log2Band_has_middle (m : ℝ) : dist m 1 = dist m 2 ↔ m = 3 / 2 := by
+  rw [Real.dist_eq, Real.dist_eq]
+  constructor
+  · intro h
+    rcases le_or_gt 1 m with h1 | h1 <;> rcases le_or_gt 2 m with h2 | h2
+    · rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)] at h; linarith
+    · rw [abs_of_nonneg (by linarith), abs_of_neg (by linarith)] at h; linarith
+    · linarith
+    · rw [abs_of_neg (by linarith), abs_of_neg (by linarith)] at h; linarith
+  · rintro rfl; norm_num [abs_of_pos, abs_of_neg]
+
 /-- `Statement:` `MachinePhase` chart: `GDiscrete` holds in ZP-A's induced order. -/
 theorem machine_GDiscrete :
     GDiscrete machineJoinMotion (zpSemilatticeSup MachinePhase).toPreorder := by
@@ -423,6 +482,29 @@ theorem unit_not_GDiscrete (M : Motion Unit) (P : Preorder Unit) : ¬ GDiscrete 
 -- Statement: CONTROL (ℝ): there is no `UpAndOver` on ℝ at all.
 example : IsEmpty (UpAndOver ℝ) := UpAndOver.isEmpty_of_denselyOrdered
 
+/-- `Statement:` in `lmSphN`, `a < b` for points of `ℚ_[2]` iff `‖a‖ < ‖b‖`. -/
+theorem sph_lt_iff (a b : ℚ_[2]) :
+    @LT.lt Sphere lmSphN.toLT (OnePoint.some a) (OnePoint.some b) ↔ ‖a‖ < ‖b‖ := by
+  show sNorm (OnePoint.some a) < sNorm (OnePoint.some b) ↔ _
+  simp only [sNorm, ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, coe_nnnorm]
+
+/-- `Statement:` in `lmSphN`, 0 of `ℚ_[2]` has no first step (no cover), although
+`GDiscrete dblQ2 lmSphN` holds (`q2_GDiscrete`): covers along the run do not give a first step at
+0 of `ℚ_[2]`. -/
+theorem q2_zero_not_firstStep : ¬ @HasFirstStep Sphere lmSphN.toLT (OnePoint.some 0) := by
+  rintro ⟨c, h0c, hc⟩
+  have h2n : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by simpa using (Padic.norm_p (p := 2))
+  induction c using OnePoint.rec with
+  | infty =>
+    refine hc (c := OnePoint.some 1) ((sph_lt_iff _ _).2 (by simp)) ?_
+    show sNorm (OnePoint.some 1) < sNorm OnePoint.infty
+    simp [sNorm]
+  | coe x =>
+    have hx : 0 < ‖x‖ := by simpa using (sph_lt_iff _ _).1 h0c
+    refine hc (c := OnePoint.some (2 * x)) ((sph_lt_iff _ _).2 ?_) ((sph_lt_iff _ _).2 ?_)
+    · rw [norm_zero, norm_mul, h2n]; positivity
+    · rw [norm_mul, h2n]; linarith
+
 /-! ### § II-2. Given (b), continuous face -/
 
 /-- `Statement:` on `OnePoint ℝ`, ∞ is in the connected component of 0 of ℝ. -/
@@ -451,6 +533,21 @@ theorem givens_two_charts :
   ⟨⟨lm_q2_dipole, lm_real_dipole, arc_never_meets_infty.2.2.2.1,
     by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial⟩,
    doubling_place_dichotomy 1 one_ne_zero⟩
+
+/-- `Statement:` 2-adic doubling meets `GDiscrete` in `lmSphN` and real doubling fails it in
+`lmRealN`; the `trials p hp` mass of `stepOff` is the switch on `Bool` (join `||`) and 0 on `NNReal`
+(join `max`) at every `p`; and 0 of ℝ has no first step in ℝ's standard order (not `lmRealN`). The
+probability conjuncts are on `Bool` and `NNReal`, not on the 2-adic or real charts; at 0 of `ℚ_[2]` in
+`lmSphN` there is no first step (`q2_zero_not_firstStep`). -/
+theorem two_charts_snap :
+    (GDiscrete dblQ2 lmSphN ∧ ¬ GDiscrete dblReal lmRealN) ∧
+    (∀ p (hp : p ≤ 1), trials p hp (@stepOff Bool boolOrZPS) = if p = 0 then 0 else 1) ∧
+    (∀ p (hp : p ≤ 1), trials p hp (@stepOff NNReal nnrealMaxZPS) = 0) ∧
+    ¬ HasFirstStep (0 : ℝ) := by
+  refine ⟨⟨q2_GDiscrete, real_not_GDiscrete⟩, fun p hp => ?_, fun p hp => ?_,
+    axb1_fails_in_ordered_field⟩
+  · rw [@stepOff_of_firstStep Bool boolOrZPS bool_botHasFirstStep, dial_fire_jump]
+  · rw [@stepOff_of_not_firstStep NNReal nnrealMaxZPS nnreal_not_botHasFirstStep]; simp
 
 /-- `Statement:` no homeomorphism `Sphere ≃ₜ OnePoint ℝ`. -/
 theorem no_homeo_sphere_real : IsEmpty (Sphere ≃ₜ OnePoint ℝ) := by
@@ -713,8 +810,160 @@ theorem z2_GCoincidence :
   · show z ≤ q2Val 0; rw [q2Val_bot]; exact le_top
   · exact q2Val_unique x (h.trans q2Val_bot)
 
+/-- `Statement:` on a commutative ring, `f (2x) = f x + 1` iterates to `f (2 ^ k * y) = f y + k`. -/
+theorem doubling_counter_pow {R : Type*} [CommRing R] (f : R → ℕ∞)
+    (hf : ∀ x, f (2 * x) = f x + 1) (k : ℕ) (y : R) : f ((2 : R) ^ k * y) = f y + k := by
+  induction k generalizing y with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, mul_comm ((2 : R) ^ k) 2, mul_assoc, hf, ih]; push_cast; ring
+
+/-- `Statement:` on a commutative ring, `f (2x) = f x + 1` forces `f 0 = ⊤`, ⊤ of `ℕ∞`. -/
+theorem doubling_counter_zero {R : Type*} [CommRing R] (f : R → ℕ∞)
+    (hf : ∀ x, f (2 * x) = f x + 1) : f 0 = ⊤ := by
+  by_contra h
+  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 h
+  have h1 := hf 0
+  rw [mul_zero, ← hn] at h1
+  have h2 : ((n : ℕ) : ℕ∞) = ((n + 1 : ℕ) : ℕ∞) := by rw [h1]; push_cast; rfl
+  exact absurd (Nat.cast_injective h2) (by omega)
+
+/-- `Statement:` on a commutative ring `R`, some `f : R → ℕ∞` has `f (2x) = f x + 1` and finite
+values off R's 0 iff (a) 2 is a non-zero-divisor (`2x = 0` forces `x = 0`) and (b) R is 2-adically
+separated (no nonzero `x` is divisible by every `2 ^ k`: ⋂ₖ 2ᵏR = 0, Mathlib's
+`IsHausdorff (Ideal.span {2}) R`, `doubling_counter_iff_isHausdorff`). The backward witness is the
+2-adic order (`emultiplicity 2`). Krull's intersection theorem (`IsHausdorff.of_isDomain`) gives (b)
+on a Noetherian domain whose ideal `(2)` is proper. -/
+theorem doubling_counter_iff {R : Type*} [CommRing R] :
+    (∃ f : R → ℕ∞, (∀ x, f (2 * x) = f x + 1) ∧ ∀ x, x ≠ 0 → f x ≠ ⊤) ↔
+      (∀ x : R, 2 * x = 0 → x = 0) ∧ ∀ x : R, x ≠ 0 → ∃ k : ℕ, ¬ (2 : R) ^ k ∣ x := by
+  constructor
+  · rintro ⟨f, hf, hfin⟩
+    have h0 := doubling_counter_zero f hf
+    refine ⟨fun x hx => ?_, fun x hx => ?_⟩
+    · by_contra hne
+      have h1 := hf x
+      rw [hx, h0] at h1
+      refine hfin x hne ?_
+      by_contra ht
+      obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 ht
+      rw [← hn] at h1
+      exact absurd h1.symm (by exact_mod_cast (ENat.natCast_ne_top (n + 1)))
+    · obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 (hfin x hx)
+      refine ⟨n + 1, fun ⟨y, hy⟩ => ?_⟩
+      have h1 := doubling_counter_pow f hf (n + 1) y
+      rw [← hy, ← hn] at h1
+      have hle : (((n + 1 : ℕ)) : ℕ∞) ≤ n := by rw [h1]; exact le_add_self
+      exact absurd (Nat.cast_le.1 hle) (by omega)
+  · rintro ⟨hreg, hint⟩
+    have hcan : ∀ (k : ℕ) (x : R), (2 : R) ^ (k + 1) ∣ 2 * x ↔ (2 : R) ^ k ∣ x := by
+      intro k x
+      constructor
+      · rintro ⟨y, hy⟩
+        refine ⟨y, sub_eq_zero.1 (hreg _ ?_)⟩
+        rw [mul_sub, hy, pow_succ]; ring
+      · rintro ⟨y, rfl⟩; exact ⟨y, by rw [pow_succ]; ring⟩
+    refine ⟨emultiplicity (2 : R), fun x => _root_.le_antisymm ?_ ?_, fun x hx htop => ?_⟩
+    · rw [← ENat.forall_natCast_le_iff_le]
+      intro a ha
+      rcases a with _ | a
+      · simp
+      · have h1 := le_emultiplicity_of_pow_dvd ((hcan a x).1 (pow_dvd_of_le_emultiplicity ha))
+        push_cast; exact add_le_add h1 le_rfl
+    · rw [← ENat.forall_natCast_le_iff_le]
+      intro a ha
+      rcases a with _ | a
+      · simp
+      · have ha' : (a : ℕ∞) ≤ emultiplicity 2 x := by
+          push_cast at ha; exact (ENat.add_le_add_iff_right ENat.one_ne_top).1 ha
+        exact le_emultiplicity_of_pow_dvd ((hcan a x).2 (pow_dvd_of_le_emultiplicity ha'))
+    · obtain ⟨k, hk⟩ := hint x hx
+      exact hk (pow_dvd_of_le_emultiplicity (htop ▸ le_top))
+
+/-- `Statement:` `doubling_counter_iff` with (b) as Mathlib's `IsHausdorff (Ideal.span {2}) R`. -/
+theorem doubling_counter_iff_isHausdorff {R : Type*} [CommRing R] :
+    (∃ f : R → ℕ∞, (∀ x, f (2 * x) = f x + 1) ∧ ∀ x, x ≠ 0 → f x ≠ ⊤) ↔
+      (∀ x : R, 2 * x = 0 → x = 0) ∧ IsHausdorff (Ideal.span {(2 : R)}) R := by
+  have hmem : ∀ (n : ℕ) (x : R),
+      x ≡ 0 [SMOD (Ideal.span {(2 : R)} ^ n • ⊤ : Submodule R R)] ↔ (2 : R) ^ n ∣ x := by
+    intro n x
+    rw [SModEq.zero, smul_eq_mul, Ideal.mul_top, Ideal.span_singleton_pow,
+      Ideal.mem_span_singleton]
+  have hsep : (∀ x : R, x ≠ 0 → ∃ k : ℕ, ¬ (2 : R) ^ k ∣ x) ↔
+      IsHausdorff (Ideal.span {(2 : R)}) R := by
+    rw [isHausdorff_iff]
+    simp only [hmem]
+    constructor
+    · intro h x hx
+      by_contra hne
+      obtain ⟨k, hk⟩ := h x hne
+      exact hk (hx k)
+    · intro h x hx
+      by_contra hne
+      exact hx (h x (fun k => not_not.1 (fun hk => hne ⟨k, hk⟩)))
+  rw [doubling_counter_iff, hsep]
+
+/-- `Statement:` one way: on a nontrivial commutative ring, a doubling counter forces `2 ≠ 0` and
+2 not a unit. The converse fails (CONTROLS below, `ZMod 4` and `ℤ × ℚ`). -/
+theorem doubling_counter_two_ne_zero_not_isUnit {R : Type*} [CommRing R] [Nontrivial R]
+    (f : R → ℕ∞) (hf : ∀ x, f (2 * x) = f x + 1) (hfin : ∀ x, x ≠ 0 → f x ≠ ⊤) :
+    (2 : R) ≠ 0 ∧ ¬ IsUnit (2 : R) := by
+  obtain ⟨hreg, hint⟩ := doubling_counter_iff.1 ⟨f, hf, hfin⟩
+  refine ⟨fun h2 => one_ne_zero (hreg 1 (by rw [mul_one, h2])), fun hu => ?_⟩
+  obtain ⟨k, hk⟩ := hint 1 one_ne_zero
+  exact hk (hu.pow k).dvd
+
+/-- `Statement:` on every field no `f : K → ℕ∞` has `f (2x) = f x + 1` and finite values off 0:
+in a field 2 is 0 or a unit. -/
+theorem no_doubling_valuation_field_any {K : Type*} [Field K] (f : K → ℕ∞)
+    (hf : ∀ x, f (2 * x) = f x + 1) (hfin : ∀ x, x ≠ 0 → f x ≠ ⊤) : False := by
+  obtain ⟨h2, hu⟩ := doubling_counter_two_ne_zero_not_isUnit f hf hfin
+  exact hu (Ne.isUnit h2)
+
+/-- `Statement:` on every field, `GCoincidence` of doubling into `+1` on `ℕ∞` fails at the
+field's 0. With `z2_GCoincidence` (occupied at ℤ_[2]'s 0): the occupancy pair. -/
+theorem field_no_GCoincidence_any {K : Type*} [Field K] (P : Preorder K) :
+    ¬ GCoincidence (Motion.ofFun (fun x : K => 2 * x)) (Motion.ofFun (fun n : ℕ∞ => n + 1)) P
+      inferInstance 0 := by
+  rintro ⟨φ, -, -, -, htop, hoff⟩
+  have hf : ∀ x, φ.toFun (2 * x) = φ.toFun x + 1 := fun x => φ.map_step (a := x) (b := 2 * x) rfl
+  have h0 : φ.toFun 0 = ⊤ := top_le_iff.1 (htop ⊤)
+  exact no_doubling_valuation_field_any φ.toFun hf (fun x hx => by rw [← h0]; exact hoff x hx)
+
+-- Statement: the doubling counter exists at ℤ_[2] (`q2Val`) and at ℤ.
+example : ∃ f : ℤ_[2] → ℕ∞, (∀ x, f (2 * x) = f x + 1) ∧ ∀ x, x ≠ 0 → f x ≠ ⊤ :=
+  ⟨q2Val, q2Val_double, fun x hx h => hx (q2Val_unique x h)⟩
+example : ∃ f : ℤ → ℕ∞, (∀ x, f (2 * x) = f x + 1) ∧ ∀ x, x ≠ 0 → f x ≠ ⊤ := by
+  refine doubling_counter_iff.2 ⟨fun x hx => by omega, fun x hx => ?_⟩
+  obtain ⟨n, hn⟩ := FiniteMultiplicity.def.1
+    (Int.finiteMultiplicity_iff.2 ⟨by norm_num, hx⟩ : FiniteMultiplicity (2 : ℤ) x)
+  exact ⟨n + 1, hn⟩
+-- Statement: CONTROL: on the zero ring `Unit` the constant ⊤ is a counter, and 2 is a unit there.
+example : ∃ f : Unit → ℕ∞, (∀ x, f (2 * x) = f x + 1) ∧ ∀ x, x ≠ 0 → f x ≠ ⊤ :=
+  ⟨fun _ => ⊤, fun _ => (top_add 1).symm, fun x hx => absurd (Subsingleton.elim x 0) hx⟩
+-- Statement: CONTROL: no counter on `ZMod 2`, where 2 = 0.
+example : ¬ ∃ f : ZMod 2 → ℕ∞, (∀ x, f (2 * x) = f x + 1) ∧ ∀ x, x ≠ 0 → f x ≠ ⊤ :=
+  fun ⟨f, hf, hfin⟩ => (doubling_counter_two_ne_zero_not_isUnit f hf hfin).1 (by decide)
+-- Statement: CONTROL: in `ZMod 4`, 2 is nonzero and not a unit, and no counter exists.
+example : (2 : ZMod 4) ≠ 0 ∧ ¬ IsUnit (2 : ZMod 4) ∧
+    ¬ ∃ f : ZMod 4 → ℕ∞, (∀ x, f (2 * x) = f x + 1) ∧ ∀ x, x ≠ 0 → f x ≠ ⊤ :=
+  ⟨by decide, by decide, fun h => absurd ((doubling_counter_iff.1 h).1 2 (by decide)) (by decide)⟩
+-- Statement: CONTROL: in `ℤ × ℚ`, `2x = 0` forces `x = 0` and 2 is not a unit, and no counter
+-- exists: `(0, 1)` is divisible by every `2 ^ k`.
+example : (∀ x : ℤ × ℚ, 2 * x = 0 → x = 0) ∧ ¬ IsUnit (2 : ℤ × ℚ) ∧
+    ¬ ∃ f : ℤ × ℚ → ℕ∞, (∀ x, f (2 * x) = f x + 1) ∧ ∀ x, x ≠ 0 → f x ≠ ⊤ := by
+  refine ⟨fun x hx => ?_, fun hu => ?_, fun h => ?_⟩
+  · ext
+    · simpa using congrArg Prod.fst hx
+    · simpa using congrArg Prod.snd hx
+  · have h2 : IsUnit (2 : ℤ) := by simpa using (Prod.isUnit_iff.1 hu).1
+    exact absurd (Int.isUnit_iff.1 h2) (by omega)
+  · obtain ⟨k, hk⟩ := (doubling_counter_iff.1 h).2 (0, 1) (by simp)
+    exact hk ⟨(0, ((2 : ℚ) ^ k)⁻¹), by ext <;> simp⟩
+
 /-- `Statement:` on a characteristic-0 field no `f : K → ℕ∞` has `f (2x) = f x + 1` and finite
-values off 0: halving would push a finite value past every natural number. -/
+values off 0: halving would push a finite value past every natural number. Every field:
+`no_doubling_valuation_field_any`. -/
 theorem no_doubling_valuation_field {K : Type} [Field K] [CharZero K] (f : K → ℕ∞)
     (hf : ∀ x, f (2 * x) = f x + 1) (hfin : ∀ x, x ≠ 0 → f x ≠ ⊤) : False := by
   have key : ∀ (k : ℕ) (y : K), f ((2 : K) ^ k * y) = f y + k := by
@@ -732,7 +981,7 @@ theorem no_doubling_valuation_field {K : Type} [Field K] [CharZero K] (f : K →
   exact absurd (Nat.cast_le.1 hle) (by omega)
 
 /-- `Statement:` CONTROL: on any characteristic-0 field (ℝ and `ℚ_[2]` both), `GCoincidence` of
-doubling into `+1` on `ℕ∞` fails at 0. -/
+doubling into `+1` on `ℕ∞` fails at 0. Every field: `field_no_GCoincidence_any`. -/
 theorem field_no_GCoincidence {K : Type} [Field K] [CharZero K] (P : Preorder K) :
     ¬ GCoincidence (Motion.ofFun (fun x : K => 2 * x)) (Motion.ofFun (fun n : ℕ∞ => n + 1)) P
       inferInstance 0 := by
@@ -948,7 +1197,7 @@ theorem ZeroParadox.q2_not_leavesByRun_zero :
 #check @ZeroParadox.q2_double_covBy            -- Statement: LIMIT (c): each 2-adic doubling step from a nonzero point is a cover in the norm order; the value group is discrete (`q2_norm_image`).
 #check @ZeroParadox.real_hlv_returnToStart     -- Statement: LIMIT (c), control: under real halving some sequence from 0 of ℝ also meets `GReturnToStart` (its tail's closure contains 0 of ℝ), through a dense value group (`real_norm_image`).
 
-/-! ### § VI. The commitments that stay hypotheses -/
+/-! ### § VI. What stays a hypothesis: AX-B1, CC-1, occurrence, the coin -/
 #check @ZeroParadox.BotHasFirstStep            -- Statement: AX-B1's first-step form, a `Prop` on `L`, used as the hypothesis `hR1`.
 #check @ZeroParadox.t_snap_given               -- Statement: CC-1 is the hypothesis `hcc1 : S 0 = bot`; occurrence at index 1 is `hocc`.
 -- Statement: the coin `0 < p ≤ 1` is two hypotheses, `hp` and `hp0`, beside `hR1`.
@@ -986,6 +1235,10 @@ open ZeroParadox
 #print axioms q2_norm_gap
 #print axioms real_norm_image
 #print axioms real_norm_dense
+#print axioms realExpView_mem_log2Band
+#print axioms log2Band_two_charts
+#print axioms real_not_every_point_centre
+#print axioms real_log2Band_has_middle
 #print axioms real_hlv_returnToStart
 #print axioms machine_GDiscrete
 #print axioms machine_GCoverAtLanding
@@ -995,10 +1248,13 @@ open ZeroParadox
 #print axioms upAndOver_GDiscrete
 #print axioms upAndOver_GCoverAtLanding
 #print axioms unit_not_GDiscrete
+#print axioms sph_lt_iff
+#print axioms q2_zero_not_firstStep
 #print axioms real_GConnected
 #print axioms q2_not_GConnected
 #print axioms q2_not_GJoined
 #print axioms givens_two_charts
+#print axioms two_charts_snap
 #print axioms no_homeo_sphere_real
 #print axioms no_homeoIso_dblQ2_dblReal
 #print axioms strictIso_zero_to_infty
@@ -1028,6 +1284,13 @@ open ZeroParadox
 #print axioms z2_GCoincidence
 #print axioms no_doubling_valuation_field
 #print axioms field_no_GCoincidence
+#print axioms doubling_counter_pow
+#print axioms doubling_counter_zero
+#print axioms doubling_counter_iff
+#print axioms doubling_counter_iff_isHausdorff
+#print axioms doubling_counter_two_ne_zero_not_isUnit
+#print axioms no_doubling_valuation_field_any
+#print axioms field_no_GCoincidence_any
 #print axioms valuation_two_zpow_mul
 #print axioms fieldLine_decomp
 #print axioms fieldLineLabel_zpow_mul

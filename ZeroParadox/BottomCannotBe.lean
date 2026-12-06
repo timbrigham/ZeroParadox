@@ -49,6 +49,7 @@ import ZeroParadox.Multihomed.TwoFacesBot
 import ZeroParadox.Computability.SelfCopyReference
 import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Valuation.InfinitudeFloor
+import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Multihomed.LimitMotion
 import ZeroParadox.Valuation.Scale
 import ZeroParadox.Information.Disjunctive
@@ -65,9 +66,19 @@ import ZeroParadox.Valuation.PadicStillPoint
 import ZeroParadox.Valuation.UltrametricView
 import ZeroParadox.Valuation.PadicWavelet
 import ZeroParadox.Information.BottomTotality
+import ZeroParadox.Information.EnsembleTape
 import ZeroParadox.Valuation.PadicKoopmanVladimirov
 import ZeroParadox.Givens
 import ZeroParadox.Information.Dial
+import ZeroParadox.Information.VoterDial
+import ZeroParadox.Information.FinSuppHaar
+import ZeroParadox.Settheory.ForkSchema
+import ZeroParadox.Valuation.FullCopy
+import ZeroParadox.Order.SnapMotion
+import ZeroParadox.Information.FairCoinLadder
+import ZeroParadox.Information.WalshCoin
+import ZeroParadox.Information.WalshTensor
+import ZeroParadox.Valuation.BallTree
 import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.Order.FixedPoints
 import Mathlib.SetTheory.Ordinal.FixedPoint
@@ -213,6 +224,9 @@ example : ∀ x : NNReal, ¬ ZeroParadox.HasFirstStep x := ZeroParadox.no_firstS
 -- Statement: INVARIANT within one `ZPSemilattice` structure (carrier and join): the join-identity
 -- `∀ x, join S x = x` holds exactly of `S = bot`.
 #check @ZeroParadox.da2_bottom_characterization
+-- Statement: in a `SemilatticeSup` with ⊥ of `α`, the join map `x ↦ x ⊔ a` is the identity iff `a` is
+-- ⊥ of `α` (`ZeroParadox/Order/SnapMotion.lean`).
+#check @ZeroParadox.joinMap_eq_id_iff
 -- Statement: control, one carrier with two structures has two occupants: on `Bool`, join `||` has ⊥
 -- `false` and join `&&` has ⊥ `true`.
 example :
@@ -403,6 +417,9 @@ example : (fun x : ℤ => -x) (0 : ℤ) = 0 := rfl
 -- upward and their union is all of ℚ₂.
 -- Reading: the other end of that line from `{0}`.
 #check @ZeroParadox.iUnion_ballLine
+-- Statement: `x ↦ 2 ^ n * x` maps `ballLine 0` bijectively onto `ballLine n`; a scaling, no inversion
+-- (`ZeroParadox/Valuation/FullCopy.lean`).
+#check @ZeroParadox.ball_copy
 -- Statement: in `TopCat`, `{0} ⊆ ℚ₂` with its inclusion cone is a limit of the ball tower `fB_functor`.
 #check @ZeroParadox.floorConeIsLimit
 -- Statement: that space is also terminal in `TopCat`; the proof uses only that it has one point, not the
@@ -445,6 +462,9 @@ example : (fun x : ℤ => -x) (0 : ℤ) = 0 := rfl
 -- Reading: INVERSION on the ball line; 0 is fixed by inversion in ℚ₂ (`inv_zero`), and the exchange
 -- of 0 with ∞ is `rInv` on `Sphere` (`sphere_exchange`), not this map.
 #check @ZeroParadox.ballLine_inv_shell
+-- Statement: `rInv x ∈ Ninf n` iff `x ∈ ballLine n`, for every `x` of `ℚ_[2]`, 0 included; `Ninf n` is
+-- level `n` at ∞ of `Sphere`, the points with `2 ^ n ≤ sNorm`, ∞ included (`ZeroParadox/Valuation/FullCopy.lean`).
+#check @ZeroParadox.rInv_mem_Ninf_iff
 -- Statement: for rational `x ≠ 0`, the one orbit `2ⁿx` converges to 0 in ℚ₂ AND diverges to ∞ in ℝ.
 -- Reading: this is where the literal 0=∞ content lives — one orbit, two place-views.
 #check @ZeroParadox.doubling_place_dichotomy
@@ -485,6 +505,11 @@ example : (fun x : ℤ => -x) (0 : ℤ) = 0 := rfl
 -- Reading: the min face is the step fixed point (0 of `ℚ_[2]` steps only to itself), not least norm;
 -- how least norm and greatest `cxQ2` relate is the `Reading:` on this theorem in
 -- `ZeroParadox/Multihomed/LimitMotion.lean` § VII.
+-- Statement: in every `InfinitudeFloor`, `cx floor = ⊤` of `ℕ∞`, its code `encENat ⊤` is `[false]`, and
+-- for an optimal `U` that code has `plainK` below ⊤ (`ZeroParadox/Valuation/KolmogorovValuation.lean` § V).
+#check @ZeroParadox.floor_cx_top_code_finite
+-- Reading: at the floor of an `InfinitudeFloor`, ⊤ of `ℕ∞` in the valuation, a constant in description
+-- length; reading the two as Tim's "simultaneously minimally and maximally complex" is interpretation.
 -- Statement: Mathlib's `IsInitial.op` — the opposite of an initial object is terminal.
 -- Reading: CITED, not ZP-proved; attribution is the point. Passing to `Cᵒᵖ` is the categorical face
 -- of inversion, swapping the μ-bottom to a terminal object.
@@ -645,6 +670,16 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- there is Lambek's lemma, indexed below.
 -- Statement: the structure map of an initial algebra is an isomorphism (Lambek).
 #check @CategoryTheory.Endofunctor.Algebra.Initial.str_isIso
+-- Statement: with initiality as explicit data (`IsInitialAlgebra`), `strInv ≫ I.str = 𝟙`; measured
+-- `[propext, Quot.sound]`, where `Algebra.Initial.str_isIso` reports `Classical.choice`.
+#check @ZeroParadox.IsInitialAlgebra.strInv_str
+-- Statement: and `I.str ≫ strInv = 𝟙`, the other half; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsInitialAlgebra.str_strInv
+-- Statement: the dual for an explicit terminal coalgebra (`IsTerminalCoalgebra`), `T.str ≫ strInv = 𝟙`;
+-- measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsTerminalCoalgebra.str_strInv
+-- Statement: and `strInv ≫ T.str = 𝟙`; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsTerminalCoalgebra.strInv_str
 
 /-! ### DYNAMICS — how ⊥ is approached and departed -/
 
@@ -755,6 +790,102 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: the Haar mass of `padicTape ⁻¹' {w | det w = ofNat n}` in ℤ_[2] equals the `trials 2⁻¹`
 -- mass of `{w | det w = ofNat n}` (`ZeroParadox/Information/PoleWithinEnsemble.lean`).
 #check @ZeroParadox.haarZp_padicTape_det_eq_trials
+-- Statement: `padicTape` carries `haarZp` on ℤ_[2] to `fairTape` (same file, § XI).
+#check @ZeroParadox.padicTape_measurePreserving
+-- Statement: under `haarZp` on ℤ_[2] the `±1` digit functions `x ↦ sgnCoord i (padicTape x)` are
+-- orthonormal (`ZeroParadox/Information/FairCoinLadder.lean` § E).
+#check @ZeroParadox.padic_sgnDigit_orthonormal
+-- Statement: under `haarZp` on ℤ_[2] the Walsh products `x ↦ walsh S (padicTape x)`, `S` a finite set
+-- of digits, are orthonormal (`ZeroParadox/Information/WalshCoin.lean`).
+#check @ZeroParadox.padic_walsh_orthonormal
+-- Statement: every real function of the depth-`n` residue `toZModPow n x` is a combination of the `2 ^ n`
+-- Walsh products over digits below `n`, as functions on ℤ_[2] (same file, § F).
+#check @ZeroParadox.exists_walsh_expansion
+-- Statement: `walsh S ∘ padicTape` is constant on every depth-`n` cell of ℤ_[2] iff `S ⊆ range n`
+-- (same file, § G).
+#check @ZeroParadox.walsh_padicTape_cell_iff
+-- Statement: the coordinate of `f` at `T` in `walshCellBasis n` is the `haarZp` integral of
+-- `f (toZModPow n x) * walsh T (padicTape x)` (same file, § G).
+#check @ZeroParadox.walshCellBasis_repr_eq_integral
+-- Statement: for any measure `μ` on ℤ_[2], the same coordinate formula with `μ` in place of `haarZp`
+-- holds for every `f` and `T` iff the Walsh products over digits below `n` are orthonormal under `μ`
+-- (same file, § G).
+#check @ZeroParadox.walshCellBasis_repr_eq_integral_iff_orthonormal
+-- Statement: for any measure `μ` on ℤ_[2], the same coordinate formula holds iff
+-- `∫ f (toZModPow n x) ∂μ = ∫ f (toZModPow n x) ∂haarZp` for every `f : ZMod (2 ^ n) → ℝ`
+-- (same file, § G).
+#check @ZeroParadox.walshCellBasis_repr_eq_integral_iff_integral_comp_toZModPow_eq
+-- Statement: for `S ⊆ range n`, `walsh S (wordTape w)` is `levelEquiv n` of the pure tensor with
+-- `levelSign` at the levels in `S`, `levelOne` elsewhere (`ZeroParadox/Information/WalshTensor.lean`).
+#check @ZeroParadox.walsh_eq_levelEquiv_tprod
+-- Statement: the `(w, p)` entry of `levelHadamard n`, read through `levelEquiv n`, is
+-- `∏ i, hadamardPM (w i) (p i)` (same file).
+#check @ZeroParadox.levelHadamard_matrix
+-- Statement: `walshCellBasis n S (wordResidue n w)` is `levelEquiv n` of the pure tensor with
+-- `levelSign` at the levels in `S`, `levelOne` elsewhere (same file).
+#check @ZeroParadox.walshCellBasis_wordResidue
+-- Statement: CONTROL: `bellIndicator`, the indicator of `{00, 11}` at depth `2`, is not `levelEquiv 2`
+-- of any pure tensor (same file).
+#check @ZeroParadox.bellIndicator_not_pure
+-- Statement: `walsh S (wordTape (levelFlip T w)) = (-1) ^ |S ∩ T| * walsh S (wordTape w)` (same file, § E).
+#check @ZeroParadox.walsh_wordTape_levelFlip
+-- Statement: a real function on depth-`n` words that is an eigenvector of every single-level flip is a
+-- scalar multiple of a Walsh product (same file, § E).
+#check @ZeroParadox.eq_smul_walsh_of_levelFlip_eigen
+-- Statement: pulling back along `levelFlip T` is `PiTensorProduct.map` of `swapLin` at the levels in `T`
+-- and the identity elsewhere (same file, § E).
+#check @ZeroParadox.levelFlip_pullback_eq_map
+-- Statement: pulling back along the vertex flip `vertexFlipAt0` is not `PiTensorProduct.map` of any
+-- family of linear maps (same file, § E).
+#check @ZeroParadox.vertexFlipAt0_not_map
+-- Statement: flipping every letter sends `wordResidue n w` to `-1 - wordResidue n w` (same file, § E).
+#check @ZeroParadox.wordResidue_flipAll
+-- Statement: a bijection of depth-`n` words acts factorwise (its pullback is `PiTensorProduct.map` of
+-- a family of linear maps) iff it is a level flip (same file, § F).
+#check @ZeroParadox.actsFactorwise_iff_levelFlip_of_bijective
+-- Statement: a tree automorphism of the depth-`n` words acts factorwise iff it is a level flip (same
+-- file, § F).
+#check @ZeroParadox.IsTreeAut.actsFactorwise_iff
+-- Statement: in a star-ordered `ℝ`-algebra, a CHSH tuple whose `A` pair or `B` pair commutes has CHSH
+-- combination `≤ 2` (`ZeroParadox/State/QubitCHSH.lean`, § I-b).
+#check @ZeroParadox.chsh_le_two_of_comm
+-- Statement: a CHSH combination not `≤ 2` forces both pairs to fail to commute (same file, § I-b).
+#check @ZeroParadox.not_comm_of_chsh_not_le_two
+-- Statement: for a unit `v` and diagonal `±1` observables, the CHSH quadratic form at `v` is the integral
+-- of the pointwise CHSH combination under the Born weights `bornPMF v` (same file, § I-b).
+#check @ZeroParadox.diagonal_chsh_eq_integral
+-- Statement: `zxOp`, the CHSH combination of `pauliZR` and `pauliXR = hadamard pauliZR hadamard` on each
+-- letter, is not `≤ 2` (`ZeroParadox/Information/WalshTensor.lean`, § G).
+#check @ZeroParadox.zxOp_not_le_two
+-- Statement: each word indicator against each column of `hadN n` has squared inner product `1` against
+-- column squared norm `2 ^ n` (mutually unbiased bases; same file, § H).
+#check @ZeroParadox.word_walsh_unbiased
+-- Statement: for `f ≠ 0`, `2 ^ n ≤` the support size of `f` times that of `hadN n *ᵥ f` (Donoho–Stark;
+-- same file, § H).
+#check @ZeroParadox.walsh_uncertainty
+-- Statement: every graph automorphism of `tree` fixes `root` (`ZeroParadox/Valuation/PadicTree.lean`).
+#check @ZeroParadox.treeIso_fixes_root
+-- Statement: `tree` embeds in a tree in which every vertex has exactly three neighbours, the tree of
+-- closed balls of `ℚ_[2]` (`ZeroParadox/Valuation/BallTree.lean`, § IV; `EmbedsInThreeRegularTree`).
+#check @ZeroParadox.BallTree.embedsInThreeRegularTree
+-- Statement: `z ↦ 2 z` sends `ball 0 0`, the image of `root`, to `ball 1 0 ≠ ball 0 0` (same file, § VI).
+#check @ZeroParadox.BallTree.scale_moves_root
+-- Statement: `z ↦ -1 - z` fixes `ball 0 0` and exchanges `ball 1 0` and `ball 1 1` (same file, § VII).
+#check @ZeroParadox.BallTree.comp_fixes_root_swaps
+-- Statement: every vertex of `BTgraph` has neighbour set in bijection with the projective line over
+-- the field with two elements (same file, § X).
+#check @ZeroParadox.BallTree.neighborSet_equiv_projLine
+-- Statement: CONTROL: in the rooted `tree`, `root` has two neighbours (same file, § X).
+#check @ZeroParadox.BallTree.tree_root_nbrs_equiv
+-- Statement: automorphisms fixing `ball 0 0` realize all six permutations of its three neighbours
+-- (same file, § XII).
+#check @ZeroParadox.BallTree.stabiliser_acts_fully
+-- Statement: CONTROL: every automorphism of `tree` is an involution on `root`'s neighbours (§ XII).
+#check @ZeroParadox.BallTree.tree_root_nbr_involutive
+-- Statement: each vertex of `BTgraph` has exactly one neighbour containing it (same file, § XV).
+#check @ZeroParadox.BallTree.parent_unique
+-- Statement: inversion does not commute with that parent map at `ball 0 0` (same file, § XV).
+#check @ZeroParadox.BallTree.invIso_breaks_parent
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles
@@ -774,11 +905,29 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: there are infinitely many distinct local floors `localBotEnd v`.
 -- Reading: ⊥ of `End` is one local floor among infinitely many, not the only one.
 #check @ZeroParadox.localFloors_infinite
+-- Reading: the ordinal chart has the same shape with a finite reach: under `log ω`, 0, ⊥ of
+-- `Ordinal`, and each epsilon number absorb their cell at a finite step (`basin_iff`,
+-- `cell_unique_fixed`, `ZeroParadox/Ordinal/CnfLogFibres.lean` § V), where ⊥ of `End` is reached
+-- only in the limit (`iterate_boundaryDouble_ne_bot`). A Reading only; no theorem links the carriers.
 -- Statement: every tower member is a local floor: `localMember v n = localBotEnd (v ++ 0ⁿ ++ [1])`.
 #check @ZeroParadox.localMember_is_floor
 -- Statement: no order isomorphism `End ≃o (ℕ → Fin 3)`.
 -- Reading: digit width is an order invariant, not a choice of presentation.
 #check @ZeroParadox.no_orderIso_end_fin3
+-- Statement: along an order isomorphism, the least elements have covers of the same cardinality.
+-- Reading: INVARIANT: the cover count of a least element, not a choice of presentation.
+#check @ZeroParadox.coversOf_least_card
+-- Statement: ⊥ of `End` has infinitely many covers, the `unitEnd k`.
+#check @ZeroParadox.end_coversOf_infinite
+-- Statement: along an order isomorphism, the least element of one side has infinitely many covers iff
+-- the least element of the other does; both directions.
+#check @ZeroParadox.coversOf_least_infinite
+-- Statement: for every node `v`, `prependEnd v` is injective and carries `boundaryFloor []` into
+-- `boundaryFloor v`, floor to floor, member `n` to member `n`, with `localCx v (prependEnd v y)` equal
+-- to `localCx [] y` (`ZeroParadox/Valuation/LocalFloor.lean`); not onto (CONTROL `example` there).
+#check @ZeroParadox.boundaryFloor_transport
+-- Statement: `localCx v (prependEnd v y) = endVal y`, the one-line core of `boundaryFloor_transport`.
+#check @ZeroParadox.localCx_prependEnd
 -- Statement: the `InfinitudeFloorInversion End`: floor `botEnd`, members `unitEnd k`, `cx := endVal`.
 -- Reading: CARRIER for `pole_inversion` (§ INVERSION) at ⊥ of `End`.
 #check @ZeroParadox.cellsFloorInversion
@@ -921,6 +1070,20 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- Reading: the law is minimal in description (one condition fixes it) and maximal in entropy; no
 -- description length is measured.
 #check @ZeroParadox.law_two_faces
+#check @ZeroParadox.ensemble_vs_tape -- Statement: for an optimal `U`, the full cube of length-`n` strings is within one constant of `K(n)` both ways, every Martin-Löf random fair tape's prefix map, for every `c`, exceeds `K(n) + c` at some `n`, and ⊥ of `ℕ → Bool`'s prefix map is within one constant both ways (`ZeroParadox/Information/EnsembleTape.lean`)
+#check @ZeroParadox.fairTape_depthSupport_plainSetComplexity -- Statement: for an optimal `U`, the depth-`n` support of `fairTape` (length-`n` strings of nonzero prefix-cylinder mass), which is the full cube (`depthSupport_fairTape`), has plain set complexity within one constant of `K(n)` both ways (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.trials_depthSupport_plainSetComplexity -- Statement: for an optimal `U` and `0 < p < 1`, the depth-`n` support of `trials p hp`, which is the full cube (`depthSupport_trials_of_pos_of_lt_one`), has plain set complexity within one constant of `K(n)` both ways (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.bot_support_three -- Statement: the support of `trials p hp` is `{⊥}` of `ℕ → Bool` at `p = 0`, all of `ℕ → Bool` for `0 < p < 1`, and `{⊤}` of `ℕ → Bool` at `p = 1` (`ZeroParadox/Information/PoleWithinEnsemble.lean`)
+#check @ZeroParadox.bot_MLRandom_trials_zero -- Statement: ⊥ of `ℕ → Bool` is Martin-Löf random for `trials 0 hp`, the point mass at it (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.avoidsTests_of_atom_of_null -- Statement: for every measure `μ` on `ℕ → Bool` and every test class each of whose intersections `⋂ m, U m` is `μ`-null, a point of positive `μ`-mass avoids every test in it; one way; strictly wider than the level-bounded class (CONTROL: under `fairTape`, `U m = univ` for `m ≤ 1` and `∅` after, `ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.avoidsTests_of_atom -- Statement: for every measure `μ` on `ℕ → Bool` and every test class whose members satisfy the level bound `μ (U m) ≤ 2⁻ᵐ`, a point of positive `μ`-mass avoids every test in it; one way; derived from `avoidsTests_of_atom_of_null`; `MLRandom_of_atom` is its case at `MLTest μ` (CONTROL: the constant test at `{w}`, without the level bound, catches `w`, `ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.MLRandom_of_atom -- Statement: for every measure `μ` on `ℕ → Bool`, no hypothesis on `μ`, a point of positive `μ`-mass is Martin-Löf random for `μ` in the corpus's blind-test sense (the proof uses only each level's bound `μ (U m) ≤ 2⁻ᵐ`; the test enumeration does not consult `μ`, so for a non-computable `μ` this is not the notion of Shen, Uspensky and Vereshchagin); every tape is random for its own point mass (a reach witness, not a control); `bot_MLRandom_trials_zero` is its case at ⊥ of `ℕ → Bool` under `trials 0 hp`; the converse of `MLRandom_of_atom` fails (CONTROL `example`, `ZeroParadox/Information/EnsembleTape.lean` § VI); derived from `avoidsTests_of_atom`
+#check @ZeroParadox.top_MLRandom_trials_one -- Statement: ⊤ of `ℕ → Bool` is Martin-Löf random for `trials 1 hp`, the point mass at it; the case of `MLRandom_of_atom` at the all-true tape, ⊤ of `ℕ → Bool` (`ZeroParadox/Information/EnsembleTape.lean` § VI)
+#check @ZeroParadox.map_complement_trials -- Statement: the complement map `w ↦ fun n => !(w n)` pushes `trials p hp` forward to `trials (1 - p)`, every `p ≤ 1`; it sends ⊥ of `ℕ → Bool` to ⊤ of `ℕ → Bool` and the point mass at the one to the point mass at the other, fixes `fairTape`, and for `p ≠ 1/2` does not preserve `trials p hp` (CONTROL `example`, `ZeroParadox/Information/EnsembleTape.lean` § VI): it preserves the law, a free flip, only at `p = 1/2` (`xorOffset_measurePreserving_iff`, the `example` below). Reading: (ruling 49) the `not` acts on the readout, a ruler flip
+-- Statement: the complement map is `xorOffset ⊤` (`ZeroParadox/Information/Dial.lean` § X), so its
+-- preservation of `trials p hp` iff `p = 1/2` is also `xorOffset_measurePreserving_iff` at `t = ⊤`.
+example : ⇑(ZeroParadox.xorOffset ⊤) = fun (w : ℕ → Bool) n => !(w n) := by
+  funext w n; rw [ZeroParadox.xorOffset_apply]; cases w n <;> rfl
 
 /-! ### The dial: the chance of changing state as the parameter `p` of `trials p hp` -/
 
@@ -937,6 +1100,27 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- ⊥ of `L` at every stage; for `0 < p ≤ 1`, for almost every tape it is somewhere not ⊥ of `L`.
 -- Forward maps only.
 #check @ZeroParadox.dial_jump_into_L
+-- Statement: for every carrier `L`, no assumption beyond the `ZPSemilattice` structure, the `trials p hp`
+-- mass of `stepOff L` (the tape fires and its run steps off ⊥ of `L` to a cover) is 1 if ⊥ of `L` has a
+-- first step and `p ≠ 0`, else 0.
+#check @ZeroParadox.stepOff_mass
+-- Statement: one way: on a densely ordered linear order with a least element that mass is 0 at every `p`;
+-- `W_not_firstStep` and `W_not_dense` show the converse fails.
+#check @ZeroParadox.dense_stepOff_mass_zero
+-- Statement: the mass of `stepOff` is 0 at `p = 0` on `Bool` (join `||`), where almost every tape never
+-- fires, and at `0 < p ≤ 1` on `NNReal` (join `max`), where almost every tape fires.
+#check @ZeroParadox.zero_mass_two_causes
+-- Statement: ⊥ of `Bool × ℕ∞ᵒᵈ` (product order) has a first step, the cover `(true, ⊥)`, and is the
+-- greatest lower bound and limit (product of the discrete topology on `Bool` and the order topology on
+-- `ℕ∞ᵒᵈ`) of a strictly decreasing run of covers avoiding it.
+#check @ZeroParadox.boolNInfL_bot_cover_and_limit
+-- Statement: `normN2 x = e2 (toDual (q2Val x))` for every `x : ℤ_[2]`, where `normN2` is the 2-adic norm onto
+-- its image `N2 ⊆ ℝ≥0` and `e2 : ℕ∞ᵒᵈ ≃o N2`; 0 of ℤ_[2] goes to ⊥ of `N2`, 0 of `ℝ≥0` (`normN2_zero`).
+#check @ZeroParadox.normN2_eq_e2_q2Val
+-- Statement: the same on the 2-adic norms: ⊥ of `Bool × N2`, `(false, 0)`, has a first step and is the greatest
+-- lower bound and limit (product of the discrete topology on `Bool` and the subspace topology of `N2` in `ℝ≥0`)
+-- of the strictly decreasing run of covers `n2Run`, second slot the norm of `2 ^ n`.
+#check @ZeroParadox.boolN2_bot_cover_and_limit
 -- Statement: if ⊥ of `L` has a first step and the stage chances `q n` sum to ∞, then for
 -- `fadingTrials q hq`-almost every tape some `φ` makes the run `φ ∘ firedRun w hw` step off ⊥ of `L`
 -- to a cover. One way.
@@ -946,6 +1130,12 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- Statement: for `1 ≤ x`, `(x⁻¹).toNNReal = 0` iff `x = ⊤`; at `p = 0` the mean of `wait + 1` is ⊤ and
 -- almost every tape never fires; ⊥ of `ℕ → Bool` has wait ⊤ of `ℕ∞`.
 #check @ZeroParadox.wait_chart_top
+-- Statement: the mean of `wait` under `trials p hp` is `p⁻¹ - 1` in `ℝ≥0∞`: for `0 < p`, the geometric
+-- distribution's mean `(1 - p)/p`; at `p = 0`, ⊤ of `ℝ≥0∞`, where Mathlib's `geometricMeasure 0` is
+-- `Measure.dirac 0`, mean 0.
+#check @ZeroParadox.lintegral_wait
+-- Statement: every `y : ℝ≥0∞`, ⊤ included, is the mean of `wait` at exactly one `p ≤ 1`.
+#check @ZeroParadox.wait_mean_existsUnique
 -- Statement: `unpack`, the columns of a tape along `Nat.pairEquiv`, is measure preserving from
 -- `trials p hp` to the product of countably many copies of `trials p hp`.
 #check @ZeroParadox.unpack_measurePreserving
@@ -963,6 +1153,125 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 #check @ZeroParadox.xorOffset_bot
 -- Statement: for `p ≤ 1`, `xorOffset t` preserves `trials p hp` iff `t` is ⊥ of `ℕ → Bool` or `p = 1/2`.
 #check @ZeroParadox.xorOffset_measurePreserving_iff
+-- Statement: a probability measure on `ℕ → Bool` preserved by every translation `xorOffset t` is a Haar
+-- measure of the Cantor group; one way.
+#check @ZeroParadox.isAddHaarMeasure_of_forall_xorOffset
+-- Statement: `fairTape` is a Haar measure of the Cantor group `ℕ → Bool`.
+#check @ZeroParadox.fairTape_isAddHaarMeasure
+-- Statement: a probability measure on `ℕ → Bool` preserved by every translation `xorOffset t` is
+-- `fairTape`; one way.
+#check @ZeroParadox.eq_fairTape_of_forall_xorOffset
+-- Statement: a probability measure on `ℕ → Bool` is preserved by every translation `xorOffset t` iff it
+-- is `fairTape`; both directions. ⊥ of `ℕ → Bool` stays the least tape in the pointwise order (`bot_le`).
+#check @ZeroParadox.forall_xorOffset_measurePreserving_iff
+-- Statement: a probability measure on `ℕ → Bool` is preserved by every finitely supported translation
+-- `xorOffset t` iff it is `fairTape`; both directions (`ZeroParadox/Information/FinSuppHaar.lean`).
+#check @ZeroParadox.forall_finite_support_xorOffset_iff
+-- Statement: a probability measure on `ℕ → Bool` is preserved by the flip of each single coordinate
+-- iff it is `fairTape`; both directions (`ZeroParadox/Information/FinSuppHaar.lean`).
+#check @ZeroParadox.forall_coordFlip_iff
+-- Statement: on a state space whose single points are measurable (`MeasurableSingletonClass`), under
+-- the law of the Markov chain with a supplied Markov kernel `K` started at `x₀`, almost every run
+-- leaves `x₀` iff `K x₀` gives positive mass to leaving; the `ZPSemilattice` case
+-- starts at ⊥ of `L` (the `example` closing `ZeroParadox/Information/Dial.lean` § XI).
+#check @ZeroParadox.ae_leaves_iff
+-- Statement: for measurable `f`, a supplied Markov kernel `K` lumps to `L` along `f` iff from every
+-- start the observed run has the law of the `L`-chain from the observed start; both directions
+-- (`ZeroParadox/Information/Dial.lean` § XII).
+#check @ZeroParadox.lumps_iff_runLaw_map
+-- Statement: if `K` lumps to `L` along measurable `f`, from every initial probability law `μ` the
+-- observed run has the law of the `L`-chain from `μ.map f`; one way.
+#check @ZeroParadox.chainLaw_map_of_lumps
+-- Statement: one step of the lazy two-site voter model with coupling `κ`, read through the agreement
+-- bit, is `slotKernel κ hκ` (the dial at `p = κ`): disagreement in `false`, agreement in the absorbing
+-- `true`; through XOR it is that kernel with both states swapped by `not` (`voter_map_xorBit`); the
+-- whole run through the agreement bit is the `slotKernel κ hκ` run (an `example`, through
+-- `lumps_iff_runLaw_map`) (`ZeroParadox/Information/VoterDial.lean`).
+#check @ZeroParadox.voter_map_agreeBit
+-- Statement: from `(false, true)`, and from `(true, false)` (`voter_reaches_agreement'`), the probability
+-- of ever agreeing is 0 if `κ = 0` and 1 otherwise; at `κ = 1` the synchronous update swaps the pair in
+-- one step from either disagreeing start (CONTROL `example`s there).
+#check @ZeroParadox.voter_reaches_agreement
+-- Statement: the same from `(true, false)`.
+#check @ZeroParadox.voter_reaches_agreement'
+-- Statement: from `(false, true)`, and from `(true, false)` (`voter_stay_eq_trials'`, `voter_stay_pow'`),
+-- the run stays through `k` transitions with the `trials κ hκ` mass of the length-`k` cylinder of ⊥ of
+-- `ℕ → Bool`, `(1 - κ) ^ k` (`voter_stay_pow`).
+#check @ZeroParadox.voter_stay_eq_trials
+-- Statement: the same from `(true, false)`.
+#check @ZeroParadox.voter_stay_eq_trials'
+-- Statement: for every Markov kernel `K` on a carrier with measurable singletons and every start `x₀`,
+-- the sum over `k` of the probability of staying at `x₀` through `k` transitions is `(K x₀ {x₀}ᶜ)⁻¹`
+-- in `ℝ≥0∞`; from an agreeing voter start it is ⊤ of `ℝ≥0∞` for every `κ` (CONTROL `example`,
+-- `ZeroParadox/Information/VoterDial.lean`).
+#check @ZeroParadox.runLaw_tsum_stay
+-- Statement: from `(false, true)`, and from `(true, false)` (`voter_tsum_stay'`), the sum over `k` of
+-- the probability of staying through `k` transitions is `κ⁻¹` in `ℝ≥0∞`, the case of `runLaw_tsum_stay`
+-- at leave-weight `κ`; ⊤ of `ℝ≥0∞` at `κ = 0` and 1 at `κ = 1` (the `example`s there); `κ⁻¹` is the
+-- mean of `wait + 1` under `trials κ hκ` (`lintegral_wait_succ`), read through `voter_stay_eq_trials`
+-- (`ZeroParadox/Information/VoterDial.lean`).
+#check @ZeroParadox.voter_tsum_stay
+-- Statement: the same from `(true, false)`.
+#check @ZeroParadox.voter_tsum_stay'
+-- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible
+-- w.r.t. the initial probability law, every measurable observer with measurable singletons on its target
+-- puts equal mass on `{(a, b, c)}` and `{(c, b, a)}` at times 0, 1, 2 (the full law at every window of
+-- consecutive times is `chainLaw_window_map_reverse`).
+#check @ZeroParadox.chainLaw_coarse3_reverse
+-- Statement: the rotation of `Fin 4` is reversible w.r.t. no probability measure and lumps along parity
+-- to the swap of `Bool`, which is reversible w.r.t. the counting measure on `Bool`.
+-- Reading: coarse-graining can erase an arrow.
+#check @ZeroParadox.a4_direction_erased
+-- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible
+-- w.r.t. the initial probability law `μ`, every measurable observer, lumpable or not, with measurable
+-- singletons on its target puts, for every `n`, equal mass on `{a}` and `{a ∘ Fin.rev}` at times
+-- 0, …, n.
+#check @ZeroParadox.chainLaw_coarseN_reverse
+-- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible
+-- w.r.t. the initial probability law `μ`, then for every measurable observer, every start `t` and every
+-- `n`, the law of the observed window at times t, …, t + n equals the law of its reversal, as measures.
+#check @ZeroParadox.chainLaw_window_map_reverse
+-- Statement: both directions: `rot4` is reversible w.r.t. no probability measure and lumps along parity
+-- to the swap of `Bool`, which is reversible w.r.t. some probability measure; and, with every premise of
+-- `chainLaw_window_map_reverse`, its statement.
+-- Reading: coarse-graining can erase an arrow, and from a reversible start it creates none, in any
+-- window of consecutive times.
+#check @ZeroParadox.coarse_graining_trade
+-- Statement: the rotation on `ZMod 4` is reversible w.r.t. no probability measure, lumps along `zoom 1`
+-- (forget the top binary digit) to the flip on `ZMod 2`, reversible w.r.t. the uniform law
+-- (`ZeroParadox/Information/Dial.lean` § XIV; `parity4_eq_zoom`: `parity4 x` decides whether `zoom 1 x = 1`).
+-- Reading: zooming out is coarse-graining; on this tower the rotation's arrow is erased only at the
+-- single-digit level.
+#check @ZeroParadox.zoom_last_step_erases_arrow
+-- Statement: from `ZMod (2^(n+3))` to `ZMod (2^(n+2))` the rotation lumps to the rotation, and on neither
+-- side is it reversible w.r.t. any probability measure.
+#check @ZeroParadox.zoom_preserves_rot_arrow
+-- Statement: from the uniform law on `ZMod (2^(n+1))`, the ±1 walk read through `zoom n` is the ±1 walk
+-- on `ZMod (2^n)`, reversible w.r.t. the image law, every window equal in law to its reversal.
+#check @ZeroParadox.zoom_symWalk_trade
+-- Statement: doubling on ℤ_[2] lumps along `PadicInt.toZModPow n` to doubling on `ZMod (2^n)`.
+#check @ZeroParadox.padic_doubling_lumps
+-- Statement: at every `x : ℚ_[2]`, 0 of `ℚ_[2]` included (both sides ⊤ of `ℕ∞`), `cxQ2 x` is the number of
+-- gaps of `n2Real` (`N2` read in ℝ) of length at least `‖x‖`; the amount missing, `spanGap`, is a separate
+-- quantity (`spanGap_scaled_n2Real`) (`ZeroParadox/Information/Dial.lean` § XIII).
+#check @ZeroParadox.cxQ2_eq_gap_count
+-- Statement: on the fixed-ratio ladder scaled by `t > 0`, at every level, the gap count equals
+-- `log₂ (1 / remaining) + log₂ t`.
+#check @ZeroParadox.ladder_count_eq_log
+-- Statement: for positive summable gaps, a constant `c` with count = `log₂ (1 / remaining) + c` at every
+-- level exists iff the gaps are `gapLadder t` for some `t > 0`; controls in `ZeroParadox/Information/Dial.lean`
+-- § XIII drop summability (constant 1) and positivity (all 0).
+#check @ZeroParadox.log_law_iff_ladder
+-- Statement: CONTROL, on the gaps `1/((n+1)(n+2))` no constant `c` gives count = `log₂ (1 / remaining) + c`.
+#check @ZeroParadox.harm_no_log_law
+-- Statement: for nonzero `x : ℤ_[2]`, `Int.log 2 ‖x‖ = -x.valuation` and `q2Val x = (-Int.log 2 ‖x‖).toNat`
+-- (`ZeroParadox/Information/Dial.lean` § XV); on `N2`, `Int.log 2` of `e2 (toDual n)` is `-n`
+-- (`log2_e2_toDual_coe`); `q2_log2_norm` for `ℚ_[2]`.
+#check @ZeroParadox.z2_log2_norm
+-- Statement: the gap `n2GapInt n` is the band `[2 ^ (-(n+1)), 2 ^ (-n))` without its left end; for nonzero
+-- `x : ℚ_[2]`, `cxQ2 x` is the number of band indices `k` with `Int.log 2 ‖x‖ ≤ k < 0`
+-- (`cxQ2_eq_log2Band_count`).
+#check @ZeroParadox.n2GapInt_eq_log2Band
 
 /-! ### The givens at the die level: given (a) as a chart claim (least in ℤ_[2]'s norm preorder, greatest at its image in `ℕ∞`), and a limit -/
 
@@ -973,8 +1282,13 @@ example : ZeroParadox.Disjunctive (fun n => xor (ZeroParadox.champ n) false) := 
 -- norm preorder, stepping only to itself) to a point greatest in `ℕ∞` and stepping only to itself,
 -- and sends no other point there. The proof's map is `q2Val` (`q2ValHom`), sending 0 to ⊤ of `ℕ∞`.
 -- Reading: COINCIDENCE; on any characteristic-0 field (universe 0) a map of the same shape, doubling into
--- `+1` on `ℕ∞`, fails (`field_no_GCoincidence`).
+-- `+1` on `ℕ∞`, fails (`field_no_GCoincidence`), and on every field (`field_no_GCoincidence_any`).
 #check @ZeroParadox.z2_GCoincidence
+-- Statement: on every field, any characteristic, `GCoincidence` of doubling into `+1` on `ℕ∞` fails
+-- at the field's 0; on a commutative ring a map `f` into `ℕ∞` with `f (2 * x) = f x + 1`, finite off
+-- R's 0, exists iff `2x = 0` forces `x = 0` and no nonzero point is divisible by every `2 ^ k`
+-- (`doubling_counter_iff`; the second condition as `IsHausdorff`, `doubling_counter_iff_isHausdorff`).
+#check @ZeroParadox.field_no_GCoincidence_any
 -- Statement: no run of doubling from 0 of `ℚ_[2]` leaves it at the first step (`¬ GLeavesByRun`).
 -- Reading: CARRIER, departure is supplied by another chart: a run leaves `c₀`, ⊥ of `MachinePhase`
 -- (`machine_leavesByRun`, `ZeroParadox/Givens.lean` § V).

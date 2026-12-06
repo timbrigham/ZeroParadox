@@ -119,13 +119,18 @@ def (a witness) per node, not a global instance. -/
 /-! ### § V. The capstone: every node roots a floor of infinite complexity. -/
 
 /-- **Every node is a floor of infinite complexity.** For all `v`, the constructed floor's complexity is
-`⊤`: the same floor structure recurs literally at every node of the generic tree.
+`⊤`: the same floor structure recurs literally at every node of the generic tree
+(`boundaryFloor_transport` below carries the global floor into each `boundaryFloor v`).
 
 `Reading:` **INVARIANT** (conjectural) — the framework reads this as the ratified **"iterative
 bottoms"** picture made concrete: each node roots a floor *relative to its own subtree*, and
-`boundaryFloor_nil_floor` below says the global floor `botEnd` is merely the empty-prefix case, so
-**under the per-node measures `localCx v`, no node floor is distinguished** — each has complexity `⊤`
-in its own subtree. ⚠ **The scoping is load-bearing.** Under the GLOBAL valuation `endVal`, `botEnd`
+`boundaryFloor_nil_floor` below says the global floor `botEnd` is merely the empty-prefix case.
+
+`Statement:` **under the per-node measures `localCx v`, no node floor is distinguished** — each has
+complexity `⊤` in its own subtree, and `boundaryFloor_transport` below carries `boundaryFloor []` into
+every `boundaryFloor v`, floor to floor, member `n` to member `n`, measure to measure.
+
+`Reading:` ⚠ **The scoping is load-bearing.** Under the GLOBAL valuation `endVal`, `botEnd`
 **is** distinguished: `botEnd_val_top : endVal botEnd = ⊤`
 (`ZeroParadox/Valuation/PadicTree.lean`), while a floor below a prefix **containing a nonzero digit**
 has finite `endVal`. ⚠ **A nonempty prefix is not enough** — an all-zero prefix gives
@@ -150,6 +155,45 @@ theorem boundaryFloor_nil_floor : (boundaryFloor []).floor = botEnd := by
   show localBotEnd [] n = botEnd n
   simp only [localBotEnd, prependEnd, List.length_nil]
   rw [if_neg (Nat.not_lt_zero n), Nat.sub_zero]
+
+/-- `Statement:` `localCx v (prependEnd v y) = endVal y`: prepending `v`'s digits carries the global
+valuation `endVal` onto the local measure at node `v`. -/
+theorem localCx_prependEnd (v : List (Fin 2)) (y : End) : localCx v (prependEnd v y) = endVal y := by
+  rw [localCx, shiftEnd_prependEnd]
+
+/-- `Statement:` for every node `v`, `prependEnd v` is injective and carries the global floor
+`boundaryFloor []` into `boundaryFloor v`: floor to floor, member `n` to member `n`, and
+`(boundaryFloor v).cx (prependEnd v y) = (boundaryFloor []).cx y` for every end `y`. -/
+theorem boundaryFloor_transport (v : List (Fin 2)) :
+    Function.Injective (prependEnd v) ∧
+    prependEnd v (boundaryFloor []).floor = (boundaryFloor v).floor ∧
+    (∀ n, prependEnd v ((boundaryFloor []).member n) = (boundaryFloor v).member n) ∧
+    ∀ y, (boundaryFloor v).cx (prependEnd v y) = (boundaryFloor []).cx y := by
+  have hnil : ∀ y : End, prependEnd [] y = y := fun y => by funext n; simp [prependEnd]
+  refine ⟨fun a b h => ?_, ?_, fun n => ?_, fun y => ?_⟩
+  · rw [← shiftEnd_prependEnd v a, h, shiftEnd_prependEnd]
+  · show prependEnd v (localBotEnd []) = localBotEnd v
+    rw [localBotEnd, hnil]; rfl
+  · show prependEnd v (localMember [] n) = localMember v n
+    rw [localMember, hnil]; rfl
+  · show localCx v (prependEnd v y) = localCx [] y
+    rw [localCx_prependEnd, localCx, List.length_nil]
+    congr 1
+    funext k; simp [shiftEnd]
+
+/-- `Statement:` `boundaryFloor_transport` with its two floors named: `I₀`, equal to `boundaryFloor []`,
+and `Iv`, equal to `boundaryFloor v`. -/
+example (v : List (Fin 2)) (I₀ Iv : InfinitudeFloor End) (h₀ : I₀ = boundaryFloor [])
+    (hv : Iv = boundaryFloor v) :
+    Function.Injective (prependEnd v) ∧ prependEnd v I₀.floor = Iv.floor ∧
+    (∀ n, prependEnd v (I₀.member n) = Iv.member n) ∧ ∀ y, Iv.cx (prependEnd v y) = I₀.cx y := by
+  subst h₀ hv; exact boundaryFloor_transport v
+
+/-- `Statement:` CONTROL, `prependEnd [1]` is not surjective: no end maps to ⊥ of `End`. -/
+example : ¬ Function.Surjective (prependEnd [1]) := fun h => by
+  obtain ⟨y, hy⟩ := h botEnd
+  have := congrFun hy 0
+  simp [prependEnd, botEnd] at this
 
 /-! ## § The discriminator is a nonzero digit — descending 0-ward is standing still
 
@@ -201,6 +245,8 @@ open ZeroParadox
 #print axioms boundaryFloor
 #print axioms every_node_is_a_floor
 #print axioms boundaryFloor_nil_floor
+#print axioms localCx_prependEnd
+#print axioms boundaryFloor_transport
 #print axioms zero_branch_same
 #print axioms one_branch_new
 end PurityCheck

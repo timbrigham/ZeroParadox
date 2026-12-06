@@ -9,23 +9,35 @@
 #   - INVOCATION, NOT MENTION (RLY40-4): text that names a checker without running it - quoted, in a
 #     here-string, in a heredoc, in a comment, or a limited read of an UNRELATED file - must ALLOW.
 #   - FAIL-CLOSED: unreadable input, and shapes the tokeniser cannot attribute, must DENY.
+# and a fourth, ACROSS CALLS (the checker-log registry, 2026-12-04): SEQUENCES of tool calls sharing
+# one registry - a checker run into a log in call A, then a cut of that log in call B, through the
+# PowerShell/Bash hook AND through block_checker_log_partial_read.ps1 (Read with offset/limit, Grep).
+# The first two rows of that section are the two routes as measured open on 2026-12-04.
 #
-# Run:  powershell -NoProfile -File tools\verify\claude_hooks\test_block_checker_truncation.ps1 [-HookPath <copy>]
-#       -HookPath runs the rows against another copy of the hook (how a mutation is checked).
+# Run:  powershell -NoProfile -File tools\verify\claude_hooks\test_block_checker_truncation.ps1 [-HookPath <copy>] [-ReadHookPath <copy>]
+#       -HookPath / -ReadHookPath run the rows against another copy of a hook (how a mutation is checked).
 # Exit: 0 all controls behaved, 1 otherwise.
+#
+# Every row runs against its OWN registry file (ZP_CHECKER_LOG_REGISTRY), so no row depends on
+# another and the machine's real registry is never touched.
 #
 # The harness decides on the evidence production has: exit code, then stdout alone, then exactly
 # one JSON document, then the decision field. Unreadable output is ERROR, never ALLOW (R-ZERONULL).
 
-param([string]$HookPath = '')
+param([string]$HookPath = '', [string]$ReadHookPath = '')
 
 $ErrorActionPreference = 'Stop'
 $hook = if ($HookPath) { $HookPath } else { Join-Path $PSScriptRoot 'block_checker_truncation.ps1' }
 if (-not (Test-Path -LiteralPath $hook)) { Write-Host "MISSING: $hook"; exit 1 }
+$readHook = if ($ReadHookPath) { $ReadHookPath } else { Join-Path $PSScriptRoot 'block_checker_log_partial_read.ps1' }
+if (-not (Test-Path -LiteralPath $readHook)) { Write-Host "MISSING: $readHook"; exit 1 }
 
 $tmpDir = Join-Path ([IO.Path]::GetTempPath()) ("truncctl_" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
 $utf8 = New-Object Text.UTF8Encoding($false)
+function New-Registry { $env:ZP_CHECKER_LOG_REGISTRY = Join-Path $tmpDir ("reg_" + [guid]::NewGuid().ToString('N') + '.jsonl') }
+# Every refusal header the two hooks emit; a DENY carrying anything else is some other refusal.
+$DENY_HEADER = 'BLOCKED: (this command (runs|reads) a checker|this command names the checker-log registry|a Read with offset/limit|a Grep of)'
 
 function Invoke-HookScript([string]$ScriptPath, [string]$Payload) {
     $inFile  = Join-Path $tmpDir ("in_"  + [guid]::NewGuid().ToString('N') + '.json')
@@ -53,6 +65,17 @@ function Invoke-HookScript([string]$ScriptPath, [string]$Payload) {
 function New-Payload([string]$command, [string]$tool) {
     return (@{ tool_name = $tool; tool_input = @{ command = $command } } | ConvertTo-Json -Compress -Depth 5)
 }
+function New-StepPayload($s) {
+    $tool = if ($s.tool) { $s.tool } else { 'PowerShell' }
+    $cwd = 'C:\Workspace\ZeroParadox'
+    if ($tool -eq 'Read') {
+        $ti = @{ file_path = $s.file }
+        if ($null -ne $s.limit) { $ti.limit = $s.limit }
+        if ($null -ne $s.offset) { $ti.offset = $s.offset }
+    } elseif ($tool -eq 'Grep') { $ti = @{ path = $s.file; pattern = 'FAIL' } }
+    else { $ti = @{ command = $s.cmd } }
+    return (@{ tool_name = $tool; tool_input = $ti; cwd = $cwd; session_id = 'controls' } | ConvertTo-Json -Compress -Depth 5)
+}
 
 $NL = "`n"
 $cases = @(
@@ -73,7 +96,7 @@ $cases = @(
     @{ want = 'DENY';  why = '? alias';                 cmd = 'python tools/verify/check_prose.py | ? { $_ -match "cap" }' }
     @{ want = 'DENY';  why = 'backslash path';          cmd = 'python tools\verify\check_figures.py | head -10' }
     @{ want = 'DENY';  why = 'absolute path';           cmd = 'python C:\Workspace\ZeroParadox\tools\verify\guards.py | head' }
-    @{ want = 'DENY';  why = 'interpreter flag first';  cmd = 'python -u tools/verify/check_hashes.py | head -2' }
+    @{ want = 'DENY';  why = 'interpreter flag first';  cmd = 'python -u tools/verify/check_paths.py | head -2' }
     @{ want = 'DENY';  why = 'py launcher';             cmd = 'py tools/verify/check_moved.py | tail -1' }
     @{ want = 'DENY';  why = 'a ps1 checker via &';     cmd = '& tools\verify\claude_hooks\test_block_git_gh.ps1 | Select-Object -First 3' }
     @{ want = 'DENY';  why = 'redirect THEN cut, one call';
@@ -207,6 +230,7 @@ function Report([bool]$ok, [string]$want, $res, [string]$why) {
 }
 
 foreach ($c in $cases) {
+    New-Registry
     $tool = if ($c.tool) { $c.tool } else { 'PowerShell' }
     $res = Invoke-HookScript $hook (New-Payload $c.cmd $tool)
     $ok = ($res.Verdict -eq $c.want)
@@ -214,6 +238,122 @@ foreach ($c in $cases) {
     if ($ok -and $c.want -eq 'DENY' -and $res.Reason -notmatch 'BLOCKED: this command runs a checker') { $ok = $false; $res.Why = 'deny text is not the truncation refusal' }
     if ($ok -and $c.reason -and $res.Reason -notmatch $c.reason) { $ok = $false; $res.Why = "denied by another leg, not '$($c.reason)'" }
     Report $ok $c.want $res $c.why
+}
+
+# --- ACROSS CALLS: sequences sharing one registry ------------------------------------------------
+# Each sequence: `setup` steps run first and must behave as `want`; then every `probe` runs against
+# the registry the setup left, each probe a row of its own. Tools: PowerShell / Bash (the truncation
+# hook), Read / Grep (block_checker_log_partial_read.ps1).
+$S = 'C:\scratch\hf'
+$runToLog = '$sp = ''C:\scratch\hf''; python tools\verify\gate_round.py show > "$sp\out.log" 2>&1'
+$seqs = @(
+    @{ name = 'two-call route, MEASURED OPEN 2026-12-04';
+       setup = @( @{ want = 'ALLOW'; why = 'call A: a checker run into a log, compliant'; cmd = $runToLog } )
+       probe = @(
+        @{ want = 'DENY';  why = 'ROUTE 1 MEASURED: Get-Content log -TotalCount 3, next call'; cmd = "Get-Content `"$S\out.log`" -TotalCount 3"; reason = 'SAVED output' }
+        @{ want = 'DENY';  why = 'ROUTE 2 MEASURED: Read limit=2, next call'; tool = 'Read'; file = "$S\out.log"; limit = 2 }
+        @{ want = 'DENY';  why = 'Read offset only';                tool = 'Read'; file = "$S\out.log"; offset = 10 }
+        @{ want = 'DENY';  why = 'Grep tool on the log';            tool = 'Grep'; file = "$S\out.log" }
+        @{ want = 'DENY';  why = '| Select-Object -Last 3';         cmd = "Get-Content `"$S\out.log`" | Select-Object -Last 3" }
+        @{ want = 'DENY';  why = 'Select-String -Path';             cmd = "Select-String -Path `"$S\out.log`" -Pattern FAIL" }
+        @{ want = 'DENY';  why = 'Bash tail on /c/ spelling';       tool = 'Bash'; cmd = 'tail -5 /c/scratch/hf/out.log' }
+        @{ want = 'DENY';  why = 'Bash grep';                       tool = 'Bash'; cmd = 'grep FAIL /c/scratch/hf/out.log' }
+        @{ want = 'DENY';  why = 'indexed whole read';              cmd = "(Get-Content $S\out.log)[0..3]" }
+        @{ want = 'DENY';  why = 'python -c reading the log';       cmd = "python -c `"print(open(r'$S\out.log').readlines()[:3])`"" }
+        @{ want = 'DENY';  why = 'Copy-Item (a copy escapes)';      cmd = "Copy-Item $S\out.log $S\copy.txt" }
+        @{ want = 'DENY';  why = 'variable holding the path';       cmd = "`$f = '$S\out.log'; Get-Content `$f -Tail 2" }
+        @{ want = 'DENY';  why = 'variable built by Join-Path';     cmd = "`$f = Join-Path '$S' 'out.log'; Get-Content `$f -Tail 2" }
+        @{ want = 'DENY';  why = 'wildcard through Get-ChildItem';  cmd = "Get-ChildItem $S\*.log | Get-Content -Tail 2" }
+        @{ want = 'DENY';  why = 'case re-spelling';                cmd = 'Get-Content C:\SCRATCH\HF\OUT.LOG -Tail 2' }
+        @{ want = 'DENY';  why = 'deleting the registry';           cmd = 'Remove-Item $env:LOCALAPPDATA\ZeroParadox\checker_logs.jsonl'; reason = 'names the checker-log registry' }
+        @{ want = 'ALLOW'; why = 'whole Get-Content';               cmd = "Get-Content `"$S\out.log`"" }
+        @{ want = 'ALLOW'; why = 'whole Get-Content -Raw';          cmd = "Get-Content -Raw $S\out.log" }
+        @{ want = 'ALLOW'; why = 'Bash cat whole';                  tool = 'Bash'; cmd = 'cat /c/scratch/hf/out.log' }
+        @{ want = 'ALLOW'; why = 'whole Read';                      tool = 'Read'; file = "$S\out.log" }
+        @{ want = 'ALLOW'; why = 'listing the directory';           cmd = "Get-ChildItem $S" }
+        @{ want = 'ALLOW'; why = 'limited read of an unrelated file'; cmd = "Get-Content $S\other.txt -TotalCount 5" }
+        @{ want = 'ALLOW'; why = 'Read limit of an unrelated file'; tool = 'Read'; file = "$S\other.txt"; limit = 5 }
+        @{ want = 'ALLOW'; why = 'Grep of an unrelated file';       tool = 'Grep'; file = "$S\other.txt" }
+        @{ want = 'ALLOW'; why = 'Grep of a directory';             tool = 'Grep'; file = $tmpDir }
+        @{ want = 'ALLOW'; why = 'build.log limited read, as today'; cmd = 'Get-Content build.log -Tail 50' }
+        @{ want = 'ALLOW'; why = 'build.log Read limit, as today';  tool = 'Read'; file = 'C:\Workspace\ZeroParadox\build.log'; limit = 50 }
+        @{ want = 'ALLOW'; why = 'same leaf, other resolved dir';   tool = 'Read'; file = 'C:\elsewhere\out.log'; limit = 5 }
+       ) }
+    @{ name = 'unresolved $sp registers the LEAF (fails closed)';
+       setup = @( @{ want = 'ALLOW'; why = 'call A: > "$sp\p.log", $sp never assigned'; cmd = 'python tools/verify/check_pov.py > "$sp\p.log" 2>&1' } )
+       probe = @(
+        @{ want = 'DENY';  why = 'leaf match, other spelling';      cmd = 'Get-Content D:\anywhere\p.log -Tail 3' }
+        @{ want = 'DENY';  why = 'leaf match, Read';                tool = 'Read'; file = 'C:\x\p.log'; limit = 3 }
+        @{ want = 'ALLOW'; why = 'different leaf';                  cmd = 'Get-Content D:\anywhere\q.log -Tail 3' }
+       ) }
+    @{ name = 'a whole copy into a sink is registered too';
+       setup = @(
+        @{ want = 'ALLOW'; why = 'call A: checker > a.log';         cmd = "python tools/verify/check_pov.py > $S\a.log" }
+        @{ want = 'ALLOW'; why = 'call B: whole a.log | Out-File b.log'; cmd = "Get-Content $S\a.log | Out-File $S\b.log" } )
+       probe = @(
+        @{ want = 'DENY';  why = 'call C: cut of the copy';         cmd = "Get-Content $S\b.log -Tail 2" }
+        @{ want = 'DENY';  why = 'copy and cut in ONE later call';  cmd = "Get-Content $S\a.log | Out-File $S\c.log; Get-Content $S\c.log -Tail 2" }
+       ) }
+    @{ name = 'a relative redirect resolves against cwd';
+       setup = @( @{ want = 'ALLOW'; why = 'call A: > rel.log in C:\Workspace\ZeroParadox'; cmd = 'python tools/verify/check_pov.py > rel.log' } )
+       probe = @(
+        @{ want = 'DENY';  why = 'Read limit, absolute spelling';   tool = 'Read'; file = 'C:\Workspace\ZeroParadox\rel.log'; limit = 3 }
+        @{ want = 'ALLOW'; why = 'Read limit, other directory';     tool = 'Read'; file = 'C:\Other\rel.log'; limit = 3 }
+       ) }
+    @{ name = 'Bash tee registers for PowerShell';
+       setup = @( @{ want = 'ALLOW'; why = 'call A: | tee /c/scratch/hf/t.log'; tool = 'Bash'; cmd = 'python tools/verify/check_pov.py 2>&1 | tee /c/scratch/hf/t.log' } )
+       probe = @(
+        @{ want = 'DENY';  why = 'PowerShell cut of the tee file';  cmd = "Get-Content $S\t.log -TotalCount 2" }
+       ) }
+    @{ name = 'a DENIED call registers nothing';
+       setup = @( @{ want = 'DENY'; why = 'call A: run and cut in one call'; cmd = "python tools/verify/check_pov.py > $S\d.log; Get-Content $S\d.log -Tail 1" } )
+       probe = @(
+        @{ want = 'ALLOW'; why = 'Read limit of a file never written'; tool = 'Read'; file = "$S\d.log"; limit = 1 }
+       ) }
+    @{ name = 'an unnameable redirect target';
+       setup = @()
+       probe = @(
+        @{ want = 'DENY';  why = 'checker > $out (no file name)';   cmd = 'python tools/verify/check_pov.py > $out' ; reason = 'cannot resolve' }
+       ) }
+)
+foreach ($sq in $seqs) {
+    $setupOk = $true
+    $regFile = $null
+    New-Registry; $regFile = $env:ZP_CHECKER_LOG_REGISTRY
+    foreach ($st in $sq.setup) {
+        $h = if ($st.tool -in @('Read', 'Grep')) { $readHook } else { $hook }
+        $res = Invoke-HookScript $h (New-StepPayload $st)
+        $ok = ($res.Verdict -eq $st.want)
+        if (-not $ok) { $setupOk = $false }
+        Report $ok $st.want $res ("[$($sq.name)] setup: " + $st.why)
+    }
+    foreach ($pr in $sq.probe) {
+        # Each probe reads the registry the setup left - a fresh copy, so one probe cannot feed another.
+        $env:ZP_CHECKER_LOG_REGISTRY = Join-Path $tmpDir ("reg_" + [guid]::NewGuid().ToString('N') + '.jsonl')
+        if (Test-Path -LiteralPath $regFile) { Copy-Item -LiteralPath $regFile -Destination $env:ZP_CHECKER_LOG_REGISTRY }
+        $h = if ($pr.tool -in @('Read', 'Grep')) { $readHook } else { $hook }
+        $res = Invoke-HookScript $h (New-StepPayload $pr)
+        $ok = $setupOk -and ($res.Verdict -eq $pr.want)
+        if (-not $setupOk) { $res.Why = 'setup misbehaved' }
+        if ($ok -and $pr.want -eq 'DENY' -and $res.Reason -notmatch $DENY_HEADER) { $ok = $false; $res.Why = 'deny text is not a truncation refusal' }
+        if ($ok -and $pr.reason -and $res.Reason -notmatch $pr.reason) { $ok = $false; $res.Why = "denied by another leg, not '$($pr.reason)'" }
+        Report $ok $pr.want $res ("[$($sq.name)] " + $pr.why)
+    }
+}
+
+# --- the registry itself: unreadable is NOT empty (R-ZERONULL) --------------------------------
+$broken = @(
+    @{ want = 'DENY';  why = 'corrupt registry: PS limited read';   cmd = 'Get-Content C:\x\any.txt -Tail 3' }
+    @{ want = 'DENY';  why = 'corrupt registry: Read limit';        tool = 'Read'; file = 'C:\x\any.txt'; limit = 3 }
+    @{ want = 'ALLOW'; why = 'corrupt registry: whole Read';        tool = 'Read'; file = 'C:\x\any.txt' }
+    @{ want = 'ALLOW'; why = 'corrupt registry: no reader at all';  cmd = 'Get-ChildItem C:\x' }
+)
+foreach ($b in $broken) {
+    New-Registry
+    [IO.File]::WriteAllText($env:ZP_CHECKER_LOG_REGISTRY, "{not json`n", $utf8)
+    $h = if ($b.tool -in @('Read', 'Grep')) { $readHook } else { $hook }
+    $res = Invoke-HookScript $h (New-StepPayload $b)
+    Report ($res.Verdict -eq $b.want) $b.want $res $b.why
 }
 
 # --- fail-closed controls: the hook must DENY when it cannot tell -------------
@@ -227,7 +367,19 @@ $bad = @(
     @{ why = 'analysis throws (test seam)'; p = '{"tool_name":"PowerShell","tool_input":{"command":"python tools/verify/check_pov.py","zp_selftest_throw":1}}' }
 )
 foreach ($b in $bad) {
+    New-Registry
     $res = Invoke-HookScript $hook $b.p
+    Report ($res.Verdict -eq 'DENY' -and $res.Reason -match 'fail-closed') 'DENY' $res ("fail-closed: " + $b.why)
+}
+$badRead = @(
+    @{ why = 'Read hook: empty stdin';     p = '' }
+    @{ why = 'Read hook: malformed json';  p = '{not json' }
+    @{ why = 'Read hook: limit, no file_path'; p = '{"tool_name":"Read","tool_input":{"limit":3}}' }
+    @{ why = 'Read hook: analysis throws (test seam)'; p = '{"tool_name":"Read","tool_input":{"file_path":"C:\\x\\a.log","limit":3,"zp_selftest_throw":1}}' }
+)
+foreach ($b in $badRead) {
+    New-Registry
+    $res = Invoke-HookScript $readHook $b.p
     Report ($res.Verdict -eq 'DENY' -and $res.Reason -match 'fail-closed') 'DENY' $res ("fail-closed: " + $b.why)
 }
 

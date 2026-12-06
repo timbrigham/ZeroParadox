@@ -1,7 +1,6 @@
 # Line-ending + binary policy for the Zero Paradox repository.
 #
-# Build-script integrity is tracked by SHA-256 of file bytes (the formal:/comp:
-# tokens in register.md, checked by check_hashes.py). Line endings change bytes,
+# Line endings change bytes, and checkers record verdicts against file bytes,
 # so every text file MUST be byte-stable across machines and contributors:
 # normalize all text to LF, and never let git touch binaries (PDFs especially —
 # line-ending conversion corrupts them).

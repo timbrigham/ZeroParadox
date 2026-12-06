@@ -1250,6 +1250,12 @@ theorem kleene_first_pinnedLimitUnique :
     | succ k ih => rw [← hf]; exact ih
   · intro n; rfl
 
+/-- `Statement:` `firstRecPhi` has no upper adjoint: it moves ⊥ of `ℕ → Part ℕ`
+(`kleene_first_pinnedLimitUnique`, second conjunct; `no_upper_adjoint_of_moves_bot`). -/
+theorem firstRecPhi_no_upper_adjoint :
+    ¬ ∃ g : (ℕ → Part ℕ) → (ℕ → Part ℕ), GaloisConnection firstRecPhi g :=
+  no_upper_adjoint_of_moves_bot kleene_first_pinnedLimitUnique.2.1
+
 /-- `Statement:` CONTROL: on `ℕ → Part ℕ`, no point occupies `PinnedLimit` of the shift
     `f ↦ (k ↦ f (k + 1))` along any sequence. -/
 theorem kleene_shift_not_pinnedLimit (s : ℕ → ℕ → Part ℕ) (c : ℕ → Part ℕ) :
@@ -1413,6 +1419,7 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox
 #print axioms firstRecPhi
 #print axioms firstRecPhi_iterate
 #print axioms kleene_first_pinnedLimitUnique
+#print axioms firstRecPhi_no_upper_adjoint
 #print axioms kleene_shift_not_pinnedLimit
 #print axioms padId
 #print axioms eval_padId

@@ -15,11 +15,11 @@ Code: Apache License, Version 2.0. Full text in LICENSE.
 
 Documents: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
 International (CC BY-NC-ND 4.0). Full text in LICENSE-DOCS.
-  The PDFs at the repository root, every Markdown (.md) file except
-  CLAUDE.md and those under tools/ and .claude/ (README.md, GUIDE.md,
-  CLAIMS.md, register.md, RELEASES.md, the companion .md files under
-  ZeroParadox/, scripts/README.md and scripts/PDF_Rendering_Standards.md
-  among them), and the site layouts in _layouts/.
+  Every Markdown (.md) file except CLAUDE.md and those under tools/ and
+  .claude/ (README.md, GUIDE.md, CLAIMS.md, RELEASES.md, the companion .md
+  files under ZeroParadox/ and scripts/README.md among them), and the site
+  layouts in _layouts/. The PDFs published through v6.0 keep this licence
+  in that release's archive.
 
 Third-party material, covered by neither licence above:
   ZeroParadox/Vendored/CorpusAudit/
@@ -33,12 +33,16 @@ Third-party material, covered by neither licence above:
     CombinatorialGames/NatOrdinal/Pow.lean from vihdzp/combinatorial-games;
     the port's changes are marked "-- [ZP]" in the file.
     Apache License, Version 2.0. Full text in LICENSE.
-  scripts/fonts/ (DejaVu)
-    Bitstream Vera and Arev font licences; the DejaVu changes are in the
-    public domain. Text in scripts/fonts/LICENSE-DejaVu.txt.
-  scripts/fonts/ (STIX Two)
-    SIL Open Font License, Version 1.1.
-    Text in scripts/fonts/LICENSE-STIXTwo-OFL.txt.
+  ZeroParadox/Information/Dial.lean, § XII (the lumping and run-law
+  declarations marked "[ZP]" in that file, including lumps_iff_runLaw_map)
+    Copyright 2025-2026 Degui Qian. Adapted and modified from
+    formalization/ueot-core/UEOT/V3/DynamicsKernel.lean in MurphyHoops/UEOT,
+    lean4-core-export v1.0.0, base commit
+    83ecdb1242f97b406d68444b34d792b7d29c3682, DOI 10.5281/zenodo.24433585;
+    the adaptations are marked "[ZP]" in the file.
+    Apache License, Version 2.0. Full text in LICENSE. Its NOTICE opens with:
+      Pure-Kernel Lean 4 Formalization Archive (Exported Software & Proof Bundle)
+      Copyright 2025-2026 Degui Qian
 
 Arguments followed, not code included:
   ZeroParadox/Order/PataraiaChoiceFree.lean

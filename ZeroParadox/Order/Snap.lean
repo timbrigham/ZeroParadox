@@ -4,6 +4,7 @@ import ZeroParadox.Information.Surprisal
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Order.Atoms
 import Mathlib.Tactic
+import ZeroParadox.Order.AdjointTemplate
 
 /-!
 # ZP-E: Bridge Document
@@ -305,6 +306,403 @@ example {L : Type*} [ZPSemilattice L] (f : L → L) (hf : ∀ x, le (f x) x) : f
 -- a deflationary map, such as scale in the ℕ∞ model, descends toward it and fixes it (whether it
 -- arrives there: the scale-iteration example in `ZeroParadox/Settheory/Model.lean`).
 
+-- Statement: for `a ≠ ⊥` of `α`, the join map `· ⊔ a` has no upper adjoint
+-- (`no_upper_adjoint_of_moves_bot`).
+example {α : Type*} [Lattice α] [OrderBot α] {a : α} (ha : a ≠ ⊥) :
+    ¬ ∃ g : α → α, GaloisConnection (fun x => x ⊔ a) g :=
+  no_upper_adjoint_of_moves_bot (by simpa using ha)
+
+/-- `Statement:` on a linear order with a least element, `y ↦ if y ≤ a then ⊥ else y` is the lower
+adjoint of the join map `· ⊔ a`. -/
+theorem sup_lower_gc_linear {α : Type*} [LinearOrder α] [OrderBot α] (a : α) :
+    GaloisConnection (fun y => if y ≤ a then ⊥ else y) (fun x => x ⊔ a) := by
+  intro y x
+  by_cases hy : y ≤ a
+  · simp only [hy, ↓reduceIte, _root_.bot_le, true_iff]; exact hy.trans le_sup_right
+  · simp only [hy, ↓reduceIte]
+    constructor
+    · intro h; exact h.trans le_sup_left
+    · intro h
+      rcases le_total x a with hxa | hxa
+      · rw [sup_eq_right.2 hxa] at h; exact absurd h hy
+      · rwa [sup_eq_left.2 hxa] at h
+
+-- Statement: Mathlib, on a co-Heyting algebra `· \ a` is the lower adjoint of `a ⊔ ·` (`sdiff_le_iff`).
+example {α : Type*} [GeneralizedCoheytingAlgebra α] (a : α) :
+    GaloisConnection (fun y => y \ a) (fun x => a ⊔ x) := fun _ _ => sdiff_le_iff
+
+/-- `Statement:` on `MachinePhase` in the order `zpSemilatticeSup` builds, the constant map to `c₀`
+is the lower adjoint of `x ↦ join x c₁`, and no `g` has `le (join x c₁) y ↔ le x (g y)`. -/
+theorem machinePhase_snap_adjoints :
+    letI := zpSemilatticeSup MachinePhase
+    GaloisConnection (fun _ : MachinePhase => c₀) (fun x => join x c₁) ∧
+    ¬ ∃ g : MachinePhase → MachinePhase, ∀ x y, le (join x c₁) y ↔ le x (g y) := by
+  refine ⟨?_, ?_⟩
+  · intro y x
+    show join c₀ x = x ↔ join y (join x c₁) = join x c₁
+    cases x <;> cases y <;> decide
+  · rintro ⟨g, hg⟩
+    have := (hg c₀ c₀).2 (show join c₀ (g c₀) = g c₀ by cases g c₀ <;> rfl)
+    exact absurd (show join (join c₀ c₁) c₀ = c₀ from this) (by decide)
+
+/-- `Statement:` the diamond: ⊥, three atoms `a1 a2 a3`, ⊤. -/
+inductive DiamondM3 | bot | a1 | a2 | a3 | top deriving DecidableEq
+
+/-- `Statement:` the join of `DiamondM3`. -/
+def DiamondM3.join : DiamondM3 → DiamondM3 → DiamondM3
+  | .bot, y => y
+  | x, .bot => x
+  | .a1, .a1 => .a1
+  | .a2, .a2 => .a2
+  | .a3, .a3 => .a3
+  | _, _ => .top
+
+/-- `Statement:` `DiamondM3` with `DiamondM3.join` and `DiamondM3.bot` is a `ZPSemilattice`. -/
+instance instZPSemilatticeDiamondM3 : ZPSemilattice DiamondM3 where
+  join := DiamondM3.join
+  bot := .bot
+  join_assoc := by intro x y z; cases x <;> cases y <;> cases z <;> rfl
+  join_comm := by intro x y; cases x <;> cases y <;> rfl
+  join_idem := by intro x; cases x <;> rfl
+  bot_join := by intro x; cases x <;> rfl
+
+/-- `Statement:` CONTROL for `sup_lower_gc_linear`: on `DiamondM3`, no `l` has
+`le (l y) x ↔ le y (join x a1)`. -/
+theorem m3_join_no_lower_adjoint :
+    ¬ ∃ l : DiamondM3 → DiamondM3, ∀ y x, le (l y) x ↔ le y (join x DiamondM3.a1) := by
+  rintro ⟨l, hl⟩
+  have h2 := (hl DiamondM3.top DiamondM3.a2).2 rfl
+  have h3 := (hl DiamondM3.top DiamondM3.a3).2 rfl
+  have hb := (hl DiamondM3.top DiamondM3.bot)
+  cases h : l DiamondM3.top <;> rw [h] at h2 h3 hb <;> revert h2 h3 hb <;>
+    unfold ZeroParadox.ZPSemilattice.le <;> decide
+
+/-! ### The diamond M3 and the pentagon N5 as Mathlib lattices
+`Statement:` on a finite bounded lattice, `· ⊔ a` has a lower adjoint iff `a` distributes over binary
+meets (`gc_sup_iff_finite`, `ZeroParadox/Order/AdjointTemplate.lean` § VI); below, that test run on
+`DiamondM3` (textbook name M3) and `PentagonN5` (textbook name N5). -/
+
+/-- `Statement:` the order of `DiamondM3` as a Boolean test: ⊥ of `DiamondM3` below every point, every
+point below its ⊤, each atom below itself only. -/
+def DiamondM3.leb : DiamondM3 → DiamondM3 → Bool
+  | .bot, _ => true
+  | _, .top => true
+  | .a1, .a1 => true
+  | .a2, .a2 => true
+  | .a3, .a3 => true
+  | _, _ => false
+
+/-- `Statement:` the meet of `DiamondM3`. -/
+def DiamondM3.meet : DiamondM3 → DiamondM3 → DiamondM3
+  | .top, y => y
+  | x, .top => x
+  | .a1, .a1 => .a1
+  | .a2, .a2 => .a2
+  | .a3, .a3 => .a3
+  | _, _ => .bot
+
+/-- `Statement:` `DiamondM3` has five points. -/
+instance instFintypeDiamondM3 : Fintype DiamondM3 :=
+  ⟨⟨[DiamondM3.bot, DiamondM3.a1, DiamondM3.a2, DiamondM3.a3, DiamondM3.top], by decide⟩, fun x => by cases x <;> decide⟩
+
+/-- `Statement:` `x ≤ y` on `DiamondM3` is `DiamondM3.leb x y = true`. -/
+instance instLEDiamondM3 : LE DiamondM3 := ⟨fun x y => DiamondM3.leb x y = true⟩
+
+/-- `Statement:` that order is decidable. -/
+instance instDecidableLEDiamondM3 : DecidableRel (α := DiamondM3) (· ≤ ·) :=
+  fun x y => inferInstanceAs (Decidable (DiamondM3.leb x y = true))
+
+/-- `Statement:` it is a partial order. -/
+instance instPartialOrderDiamondM3 : PartialOrder DiamondM3 where
+  le_refl := by decide
+  le_trans := by decide
+  le_antisymm := by decide
+
+/-- `Statement:` a lattice with join `DiamondM3.join` and meet `DiamondM3.meet`. -/
+instance instLatticeDiamondM3 : Lattice DiamondM3 where
+  sup := DiamondM3.join
+  inf := DiamondM3.meet
+  le_sup_left := by decide
+  le_sup_right := by decide
+  sup_le := by decide
+  inf_le_left := by decide
+  inf_le_right := by decide
+  le_inf := by decide
+
+/-- `Statement:` bounded, with ⊥ `DiamondM3.bot` and ⊤ `DiamondM3.top`. -/
+instance instBoundedOrderDiamondM3 : BoundedOrder DiamondM3 where
+  top := .top
+  bot := .bot
+  le_top := by decide
+  bot_le := by decide
+
+/-- `Statement:` ZP-A's induced order on `DiamondM3` is this lattice order. -/
+theorem m3_zp_le_iff (x y : DiamondM3) : le x y ↔ x ≤ y := by
+  show DiamondM3.join x y = y ↔ x ≤ y; exact sup_eq_right
+
+/-- `Statement:` `DiamondM3` is not distributive. -/
+theorem m3_not_distrib : ¬ ∀ x y z : DiamondM3, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z := by decide
+
+/-- `Statement:` on `DiamondM3`, `· ⊔ a` has a lower adjoint iff `a` is ⊥ or ⊤ of `DiamondM3`. -/
+theorem m3_gc_sup_iff (a : DiamondM3) :
+    (∃ l : DiamondM3 → DiamondM3, GaloisConnection l (· ⊔ a)) ↔ (a = .bot ∨ a = .top) := by
+  rw [gc_sup_iff_finite]; revert a; decide
+
+/-- `Statement:` on `DiamondM3` at `a = a1`: for `y` in `{a2, a3, ⊤}` the minimal `x` with
+`y ≤ x ⊔ a1` are exactly `a2` and `a3`; for `y` in `{⊥, a1}` the only one is ⊥ of `DiamondM3`. -/
+theorem m3_fork_shape :
+    (∀ y : DiamondM3, (y = .a2 ∨ y = .a3 ∨ y = .top) →
+      ∀ m, Minimal (fun x => y ≤ x ⊔ DiamondM3.a1) m ↔ (m = .a2 ∨ m = .a3)) ∧
+    (∀ y : DiamondM3, (y = .bot ∨ y = .a1) →
+      ∀ m, Minimal (fun x => y ≤ x ⊔ DiamondM3.a1) m ↔ m = .bot) := by
+  refine ⟨fun y hy => ?_, fun y hy => ?_⟩
+  · rcases hy with rfl | rfl | rfl <;> simp only [Minimal] <;> decide
+  · rcases hy with rfl | rfl <;> simp only [Minimal] <;> decide
+
+/-- `Statement:` on `DiamondM3`, `· ⊓ a` has an upper adjoint iff `a` is ⊥ or ⊤ of `DiamondM3`. -/
+theorem m3_gc_inf_iff (a : DiamondM3) :
+    (∃ u : DiamondM3 → DiamondM3, GaloisConnection (· ⊓ a) u) ↔ (a = .bot ∨ a = .top) := by
+  rw [gc_inf_iff_finite]; revert a; decide
+
+/-- `Statement:` the pentagon: `bot < p < q < top`, `bot < r < top`, `r` incomparable to `p`, `q`. -/
+inductive PentagonN5 | bot | p | q | r | top deriving DecidableEq
+
+/-- `Statement:` the order of `PentagonN5` as a Boolean test. -/
+def PentagonN5.leb : PentagonN5 → PentagonN5 → Bool
+  | .bot, _ => true
+  | _, .top => true
+  | .p, .p => true
+  | .p, .q => true
+  | .q, .q => true
+  | .r, .r => true
+  | _, _ => false
+
+/-- `Statement:` the join of `PentagonN5`. -/
+def PentagonN5.join (x y : PentagonN5) : PentagonN5 :=
+  if PentagonN5.leb x y then y else if PentagonN5.leb y x then x else .top
+
+/-- `Statement:` the meet of `PentagonN5`. -/
+def PentagonN5.meet (x y : PentagonN5) : PentagonN5 :=
+  if PentagonN5.leb x y then x else if PentagonN5.leb y x then y else .bot
+
+/-- `Statement:` `PentagonN5` has five points. -/
+instance instFintypePentagonN5 : Fintype PentagonN5 :=
+  ⟨⟨[PentagonN5.bot, PentagonN5.p, PentagonN5.q, PentagonN5.r, PentagonN5.top], by decide⟩, fun x => by cases x <;> decide⟩
+
+/-- `Statement:` `x ≤ y` on `PentagonN5` is `PentagonN5.leb x y = true`. -/
+instance instLEPentagonN5 : LE PentagonN5 := ⟨fun x y => PentagonN5.leb x y = true⟩
+
+/-- `Statement:` that order is decidable. -/
+instance instDecidableLEPentagonN5 : DecidableRel (α := PentagonN5) (· ≤ ·) :=
+  fun x y => inferInstanceAs (Decidable (PentagonN5.leb x y = true))
+
+/-- `Statement:` it is a partial order. -/
+instance instPartialOrderPentagonN5 : PartialOrder PentagonN5 where
+  le_refl := by decide
+  le_trans := by decide
+  le_antisymm := by decide
+
+/-- `Statement:` a lattice with join `PentagonN5.join` and meet `PentagonN5.meet`. -/
+instance instLatticePentagonN5 : Lattice PentagonN5 where
+  sup := PentagonN5.join
+  inf := PentagonN5.meet
+  le_sup_left := by decide
+  le_sup_right := by decide
+  sup_le := by decide
+  inf_le_left := by decide
+  inf_le_right := by decide
+  le_inf := by decide
+
+/-- `Statement:` bounded, with ⊥ `PentagonN5.bot` and ⊤ `PentagonN5.top`. -/
+instance instBoundedOrderPentagonN5 : BoundedOrder PentagonN5 where
+  top := .top
+  bot := .bot
+  le_top := by decide
+  bot_le := by decide
+
+/-- `Statement:` `PentagonN5` with `⊔` and ⊥ of `PentagonN5` is a `ZPSemilattice`. -/
+instance instZPSemilatticePentagonN5 : ZPSemilattice PentagonN5 :=
+  ⟨(· ⊔ ·), ⊥, fun x y z => sup_assoc x y z, fun x y => sup_comm x y, fun x => sup_idem x,
+    fun x => bot_sup_eq x⟩
+
+/-- `Statement:` ZP-A's induced order on `PentagonN5` is this lattice order. -/
+theorem n5_zp_le_iff (x y : PentagonN5) : le x y ↔ x ≤ y := by
+  show x ⊔ y = y ↔ x ≤ y; exact sup_eq_right
+
+/-- `Statement:` `PentagonN5` is not distributive. -/
+theorem n5_not_distrib : ¬ ∀ x y z : PentagonN5, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z := by decide
+
+/-- `Statement:` on `PentagonN5`, `· ⊔ a` has a lower adjoint iff `a ≠ p`. -/
+theorem n5_gc_sup_iff (a : PentagonN5) :
+    (∃ l : PentagonN5 → PentagonN5, GaloisConnection l (· ⊔ a)) ↔ a ≠ .p := by
+  rw [gc_sup_iff_finite]; revert a; decide
+
+/-- `Statement:` CONTROL beside `m3_join_no_lower_adjoint`: on the `ZPSemilattice` `PentagonN5` no `l`
+has `le (l y) x ↔ le y (join x p)`. -/
+theorem n5_zp_join_no_lower_adjoint :
+    ¬ ∃ l : PentagonN5 → PentagonN5, ∀ y x, le (l y) x ↔ le y (join x PentagonN5.p) := by
+  rintro ⟨l, hl⟩
+  refine (n5_gc_sup_iff PentagonN5.p).1 ⟨l, fun y x => ?_⟩ rfl
+  have := hl y x; rw [n5_zp_le_iff, n5_zp_le_iff] at this; exact this
+
+/-- `Statement:` on `PentagonN5` at `a = p`: the minimal `x` with `q ≤ x ⊔ p` are exactly `q` and `r`;
+for every `y ≠ q` any two minimal `x` with `y ≤ x ⊔ p` are equal. -/
+theorem n5_fork_shape :
+    (∀ m : PentagonN5, Minimal (fun x => PentagonN5.q ≤ x ⊔ PentagonN5.p) m ↔ (m = .q ∨ m = .r)) ∧
+    ∀ y : PentagonN5, y ≠ .q → ∀ m m',
+      Minimal (fun x => y ≤ x ⊔ PentagonN5.p) m → Minimal (fun x => y ≤ x ⊔ PentagonN5.p) m' →
+        m = m' := by
+  refine ⟨?_, fun y hy => ?_⟩
+  · simp only [Minimal]; decide
+  · cases y <;> first | exact absurd rfl hy | (simp only [Minimal]; decide)
+
+/-- `Statement:` on `PentagonN5`, `· ⊓ a` has an upper adjoint iff `a ≠ q`. -/
+theorem n5_gc_inf_iff (a : PentagonN5) :
+    (∃ u : PentagonN5 → PentagonN5, GaloisConnection (· ⊓ a) u) ↔ a ≠ .q := by
+  rw [gc_inf_iff_finite]; revert a; decide
+
+-- Statement: CONTROL, the distributive four-point square `Bool × Bool`: every `· ⊔ a` has a lower
+-- adjoint, the co-Heyting difference `· \ a` (Mathlib `sdiff_le_iff`).
+example : ∀ a : Bool × Bool, ∃ l : Bool × Bool → Bool × Bool, GaloisConnection l (· ⊔ a) :=
+  fun a => ⟨(· \ a), fun y x => by rw [sdiff_le_iff, sup_comm]⟩
+
+/-! ### The atoms of `DiamondM3`, per route -/
+
+/-- `Statement:` in `DiamondM3`, the minimal points strictly above ⊥ of `DiamondM3` are exactly `a1`,
+`a2`, `a3`. -/
+theorem m3_minimal_above_bot_iff (x : DiamondM3) :
+    Minimal (fun y => ⊥ < y) x ↔ (x = .a1 ∨ x = .a2 ∨ x = .a3) := by
+  let _ : DecidableLT DiamondM3 := decidableLTOfDecidableLE
+  revert x; simp only [Minimal]; decide
+
+-- Statement: they are the atoms of `DiamondM3` (Mathlib `IsAtom`), and there is one.
+example : (∀ x : DiamondM3, IsAtom x ↔ (x = .a1 ∨ x = .a2 ∨ x = .a3)) ∧
+    ∃ x : DiamondM3, Minimal (fun y => ⊥ < y) x := by
+  let _ : DecidableLT DiamondM3 := decidableLTOfDecidableLE
+  exact ⟨by unfold IsAtom; decide, ⟨.a1, (m3_minimal_above_bot_iff _).2 (Or.inl rfl)⟩⟩
+
+/-- `Statement:` in `DiamondM3` no point is least among the points strictly above ⊥ of `DiamondM3`. -/
+theorem m3_no_least_above_bot : ¬ ∃ m : DiamondM3, IsLeast {x | ⊥ < x} m := by
+  let _ : DecidableLT DiamondM3 := decidableLTOfDecidableLE
+  simp only [IsLeast, lowerBounds, Set.mem_ofPred_eq]; decide
+
+/-- `Statement:` on the route `⊥ < a < ⊤` through an atom `a` of `DiamondM3`, `a` is the least point of
+`{⊥, a, ⊤}` strictly above ⊥ of `DiamondM3`. -/
+theorem m3_route_least (a : DiamondM3) (ha : a = .a1 ∨ a = .a2 ∨ a = .a3) :
+    IsLeast {x | (x = ⊥ ∨ x = a ∨ x = ⊤) ∧ ⊥ < x} a := by
+  let _ : DecidableLT DiamondM3 := decidableLTOfDecidableLE
+  simp only [IsLeast, lowerBounds, Set.mem_ofPred_eq]; revert a; decide
+
+-- Statement: CONTROL, the distributive square `Bool × Bool`: the minimal points strictly above ⊥ of
+-- `Bool × Bool` are exactly `(true, false)` and `(false, true)`, and none is least.
+example : (∀ x : Bool × Bool, Minimal (fun y => ⊥ < y) x ↔ (x = (true, false) ∨ x = (false, true))) ∧
+    ¬ ∃ m : Bool × Bool, IsLeast {x | ⊥ < x} m := by
+  let _ : DecidableLT (Bool × Bool) := decidableLTOfDecidableLE
+  simp only [IsLeast, lowerBounds, Set.mem_ofPred_eq]; simp only [Minimal]; decide
+
+-- Reading: CARRIER — the first-step role has one occupant per route and no single least occupant on
+-- the joined carrier; a least-element readout cannot display a multi-valued answer.
+
+/-! ### The lines of the two-bit plane `ZMod 2 × ZMod 2`, ordered as `DiamondM3` -/
+
+/-- `Statement:` the subspace of `ZMod 2 × ZMod 2` named by each point of `DiamondM3`: ⊥ and ⊤ of the
+subspace lattice, and the spans of `(1, 0)`, `(0, 1)`, `(1, 1)` for `a1`, `a2`, `a3`. -/
+noncomputable def twoBitLine : DiamondM3 → Submodule (ZMod 2) (ZMod 2 × ZMod 2)
+  | .bot => ⊥
+  | .a1 => Submodule.span (ZMod 2) {(1, 0)}
+  | .a2 => Submodule.span (ZMod 2) {(0, 1)}
+  | .a3 => Submodule.span (ZMod 2) {(1, 1)}
+  | .top => ⊤
+
+/-- `Statement:` `twoBitLine x ≤ twoBitLine y ↔ x ≤ y`. -/
+theorem twoBitLine_le_iff (x y : DiamondM3) : twoBitLine x ≤ twoBitLine y ↔ x ≤ y := by
+  cases x <;> cases y <;>
+    simp only [twoBitLine, IsConcreteLE.le_iff, Submodule.mem_span_singleton, Submodule.mem_bot,
+      Submodule.mem_top] <;> decide
+
+/-- `Statement:` every subspace of `ZMod 2 × ZMod 2` is `twoBitLine x` for some `x`. -/
+theorem twoBitLine_surjective : Function.Surjective twoBitLine := by
+  intro W
+  have key : ∀ v : ZMod 2 × ZMod 2, v = (0, 0) ∨ v = (1, 0) ∨ v = (0, 1) ∨ v = (1, 1) := by decide
+  have z : ((0, 0) : ZMod 2 × ZMod 2) ∈ W := W.zero_mem
+  have e1 : ((1, 0) : ZMod 2 × ZMod 2) + (0, 1) = (1, 1) := by decide
+  have e2 : ((1, 0) : ZMod 2 × ZMod 2) + (1, 1) = (0, 1) := by decide
+  have e3 : ((0, 1) : ZMod 2 × ZMod 2) + (1, 1) = (1, 0) := by decide
+  by_cases h10 : ((1, 0) : ZMod 2 × ZMod 2) ∈ W <;> by_cases h01 : ((0, 1) : ZMod 2 × ZMod 2) ∈ W <;>
+    by_cases h11 : ((1, 1) : ZMod 2 × ZMod 2) ∈ W
+  · refine ⟨.top, SetLike.ext fun v => ?_⟩
+    rcases key v with rfl | rfl | rfl | rfl <;>
+      exact iff_of_true (by simp only [twoBitLine, Submodule.mem_top]) ‹_›
+  · exact absurd (show ((1, 1) : ZMod 2 × ZMod 2) ∈ W by rw [← e1]; exact W.add_mem h10 h01) h11
+  · exact absurd (show ((0, 1) : ZMod 2 × ZMod 2) ∈ W by rw [← e2]; exact W.add_mem h10 h11) h01
+  · refine ⟨.a1, SetLike.ext fun v => ?_⟩
+    rcases key v with rfl | rfl | rfl | rfl <;>
+      first
+        | exact iff_of_true (by simp only [twoBitLine, Submodule.mem_span_singleton]; decide) ‹_›
+        | exact iff_of_false (by simp only [twoBitLine, Submodule.mem_span_singleton]; decide) ‹_›
+  · exact absurd (show ((1, 0) : ZMod 2 × ZMod 2) ∈ W by rw [← e3]; exact W.add_mem h01 h11) h10
+  · refine ⟨.a2, SetLike.ext fun v => ?_⟩
+    rcases key v with rfl | rfl | rfl | rfl <;>
+      first
+        | exact iff_of_true (by simp only [twoBitLine, Submodule.mem_span_singleton]; decide) ‹_›
+        | exact iff_of_false (by simp only [twoBitLine, Submodule.mem_span_singleton]; decide) ‹_›
+  · refine ⟨.a3, SetLike.ext fun v => ?_⟩
+    rcases key v with rfl | rfl | rfl | rfl <;>
+      first
+        | exact iff_of_true (by simp only [twoBitLine, Submodule.mem_span_singleton]; decide) ‹_›
+        | exact iff_of_false (by simp only [twoBitLine, Submodule.mem_span_singleton]; decide) ‹_›
+  · refine ⟨.bot, SetLike.ext fun v => ?_⟩
+    rcases key v with rfl | rfl | rfl | rfl <;>
+      first
+        | exact iff_of_true (by simp only [twoBitLine, Submodule.mem_bot]; decide) ‹_›
+        | exact iff_of_false (by simp only [twoBitLine, Submodule.mem_bot]; decide) ‹_›
+
+/-- `Statement:` `twoBitLine` as an order isomorphism from `DiamondM3` onto the lattice of subspaces of
+`ZMod 2 × ZMod 2`. -/
+noncomputable def twoBitLineIso : DiamondM3 ≃o Submodule (ZMod 2) (ZMod 2 × ZMod 2) where
+  toEquiv := Equiv.ofBijective twoBitLine
+    ⟨fun x y h => _root_.le_antisymm ((twoBitLine_le_iff x y).1 h.le) ((twoBitLine_le_iff y x).1 h.ge),
+      twoBitLine_surjective⟩
+  map_rel_iff' := fun {a b} => twoBitLine_le_iff a b
+
+-- Statement: so every subspace of `ZMod 2 × ZMod 2` is ⊥, ⊤, or the span of `(1, 0)`, `(0, 1)` or
+-- `(1, 1)`.
+example (W : Submodule (ZMod 2) (ZMod 2 × ZMod 2)) :
+    W = ⊥ ∨ W = ⊤ ∨ W = Submodule.span (ZMod 2) {(1, 0)} ∨ W = Submodule.span (ZMod 2) {(0, 1)} ∨
+      W = Submodule.span (ZMod 2) {(1, 1)} := by
+  obtain ⟨d, rfl⟩ := twoBitLine_surjective W
+  cases d
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inr (Or.inl rfl))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
+  · exact Or.inr (Or.inl rfl)
+
+-- Statement: any two of the three lines meet in ⊥ and join to ⊤ of the subspace lattice.
+example : twoBitLine .a1 ⊓ twoBitLine .a2 = ⊥ ∧ twoBitLine .a1 ⊔ twoBitLine .a2 = ⊤ ∧
+    twoBitLine .a1 ⊓ twoBitLine .a3 = ⊥ ∧ twoBitLine .a1 ⊔ twoBitLine .a3 = ⊤ ∧
+    twoBitLine .a2 ⊓ twoBitLine .a3 = ⊥ ∧ twoBitLine .a2 ⊔ twoBitLine .a3 = ⊤ := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    first
+      | (show twoBitLineIso _ ⊓ twoBitLineIso _ = _; rw [← OrderIso.map_inf]; rfl)
+      | (show twoBitLineIso _ ⊔ twoBitLineIso _ = _; rw [← OrderIso.map_sup]; rfl)
+
+-- Statement: CONTRAST over `ZMod 3`: the spans of `(1, 0)`, `(0, 1)`, `(1, 1)`, `(1, 2)` are four
+-- pairwise distinct subspaces of `ZMod 3 × ZMod 3`.
+example : Function.Injective (fun i : Fin 4 => Submodule.span (ZMod 3)
+    {(![(1, 0), (0, 1), (1, 1), (1, 2)] : Fin 4 → ZMod 3 × ZMod 3) i}) := by
+  intro i j hij
+  have h : ∀ i j : Fin 4, i ≠ j → ¬ ∃ a : ZMod 3,
+      a • (![(1, 0), (0, 1), (1, 1), (1, 2)] : Fin 4 → ZMod 3 × ZMod 3) j =
+        (![(1, 0), (0, 1), (1, 1), (1, 2)] : Fin 4 → ZMod 3 × ZMod 3) i := by decide
+  by_contra hne
+  apply h i j hne
+  rw [← Submodule.mem_span_singleton]
+  have hij' : Submodule.span (ZMod 3) {(![(1, 0), (0, 1), (1, 1), (1, 2)] : Fin 4 → ZMod 3 × ZMod 3) i} =
+      Submodule.span (ZMod 3) {(![(1, 0), (0, 1), (1, 1), (1, 2)] : Fin 4 → ZMod 3 × ZMod 3) j} := hij
+  rw [← hij']
+  exact Submodule.mem_span_singleton_self _
+
 /-! ## III. DA-2 — Instantiation Succession
 
 DA-2: A state S satisfies the structural ⊥ role for instantiation I_{n+1} iff
@@ -349,9 +747,10 @@ DA-3-D1: The accessible cardinality of a position p in semilattice L is the
 cardinality of the set of states reachable from p by the partial order ≼.
 This captures that cardinality is position-dependent, not an intrinsic absolute.
 
-DA-3-C1 (candidate claim: appearance of absolute cardinality is an artifact of
-treating L as having a view from outside) is NOT formalised here — explicitly
-marked CANDIDATE in ZP-E v2.0; formal derivation deferred to OQ-E2. -/
+DA-3-C1 (candidate claim: appearance of absolute cardinality is an artifact of treating L
+as having a view from outside; CANDIDATE in ZP-E v2.0, deferred to OQ-E2) has two readings: set
+inclusion is the theorem `t_snap_accessible_proper_subset` (below); the predicate readings
+fail on ℕ and `Ordinal`, so are hypotheses (`ZeroParadox/Order/PerspectiveReplication.lean`). -/
 
 /-- DA-3-D1: Accessible cardinality from position p — the Cardinal of states ≽ p. -/
 noncomputable def da3_accessibleCardinality {L : Type*} [ZPSemilattice L] (p : L) : Cardinal :=
@@ -475,6 +874,49 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox
 #print axioms t_snap_given_cover
 #print axioms t_snap_derived_cover
 #print axioms t_snap_irreversible
+#print axioms sup_lower_gc_linear
+#print axioms machinePhase_snap_adjoints
+#print axioms DiamondM3
+#print axioms DiamondM3.join
+#print axioms instZPSemilatticeDiamondM3
+#print axioms m3_join_no_lower_adjoint
+#print axioms DiamondM3.leb
+#print axioms DiamondM3.meet
+#print axioms instFintypeDiamondM3
+#print axioms instLEDiamondM3
+#print axioms instDecidableLEDiamondM3
+#print axioms instPartialOrderDiamondM3
+#print axioms instLatticeDiamondM3
+#print axioms instBoundedOrderDiamondM3
+#print axioms m3_zp_le_iff
+#print axioms m3_not_distrib
+#print axioms m3_gc_sup_iff
+#print axioms m3_fork_shape
+#print axioms m3_gc_inf_iff
+#print axioms PentagonN5
+#print axioms PentagonN5.leb
+#print axioms PentagonN5.join
+#print axioms PentagonN5.meet
+#print axioms instFintypePentagonN5
+#print axioms instLEPentagonN5
+#print axioms instDecidableLEPentagonN5
+#print axioms instPartialOrderPentagonN5
+#print axioms instLatticePentagonN5
+#print axioms instBoundedOrderPentagonN5
+#print axioms instZPSemilatticePentagonN5
+#print axioms n5_zp_le_iff
+#print axioms n5_not_distrib
+#print axioms n5_gc_sup_iff
+#print axioms n5_zp_join_no_lower_adjoint
+#print axioms n5_fork_shape
+#print axioms n5_gc_inf_iff
+#print axioms m3_minimal_above_bot_iff
+#print axioms m3_no_least_above_bot
+#print axioms m3_route_least
+#print axioms twoBitLine
+#print axioms twoBitLine_le_iff
+#print axioms twoBitLine_surjective
+#print axioms twoBitLineIso
 #print axioms da2_bottom_characterization
 #print axioms c_da2_novelty
 #print axioms t_snap_accessible_proper_subset

@@ -156,8 +156,8 @@ transition, never that one occurs: `ZeroParadox/Order/Snap.lean` says so in its 
 makes it checkable with `tsnap_holds_but_nothing_moves`, a machine-checked model in which
 T-SNAP holds and **nothing moves** (`stuckPhase := id`). `t_snap_derived` is `⟨l_run, tq_ih,
 rfl⟩`, where `l_run` is `by decide` — it proves the two phases are distinct and that the join
-absorbs. That the snap occurs follows from the **occurrence commitment** (instantiation occurs)
-together with DA-1 (closed given DP-2); `Information/Surprisal.lean`'s `l_inf` docstring is
+absorbs. Whether the snap occurs: see the DA-1 row of `CLAIMS.md`;
+`Information/Surprisal.lean`'s `l_inf` docstring is
 the framework's designated honest statement of where the argument for it stops.
 
 So nothing below is unconditional. The bridge here is structural, and note that `hfp` **is**

@@ -467,7 +467,10 @@ def mask_takes(text, rel):
 SKIP_NAMES = {'check_modal.py', 'modal_baseline.txt'}
 
 # `--selftest` floors on the real `targets()`: live 2026-10-15 was 227 / 71 / 43, floors are half.
-FLOOR_LEAN, FLOOR_MD, FLOOR_BUILD = 113, 35, 21
+# ⚠ v7.0: the 39 PDF builders leave `scripts/`; the four markdown generators (`build_manifest`,
+# `build_dictionary_map`, `build_bottom_matrix`, `build_snap_map`) stay, so the build-script floor is
+# all four of them, named, and holds both before and after the deletion lands.
+FLOOR_LEAN, FLOOR_MD, FLOOR_BUILD = 113, 35, 4
 
 
 def targets():
@@ -733,7 +736,7 @@ def selftest():
          ('scripts/build_*.py >= FLOOR_BUILD', bs >= FLOOR_BUILD),
          ('sentinel ZeroParadox/Order/Snap.lean', 'ZeroParadox/Order/Snap.lean' in rels),
          ('sentinel ZeroParadox/Ordinal/SnapNucleus.md', 'ZeroParadox/Ordinal/SnapNucleus.md' in rels),
-         ('sentinel scripts/build_zpf.py', 'scripts/build_zpf.py' in rels)],
+         ('sentinel scripts/build_manifest.py', 'scripts/build_manifest.py' in rels)],
         [], lambda ok: ok, 'targets() reaches the corpus (%d/%d/%d)' % (zl, zm, bs), width=50)
     # ⚠ THE PATTERN PIN (PAT-1). Three controls guard fourteen phrases. Mutation-tested 2026-08-16:
     # replacing any of the other eleven with a string that cannot match leaves `--selftest` green and

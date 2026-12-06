@@ -25,3 +25,16 @@ The formal connection from Q₂'s topology to ZPC's surprisal field and ZPD's ba
 assignment is a design identification — those layers do not import ZPB as a Lean
 dependency. The choice of Q₂ is a motivated modelling commitment, not a uniquely
 forced consequence of AX-B1.
+
+## Prior art for p = 2
+
+T0's two readings of MP-1 are `t0_mp1_faithful_nonredundant` and `t0_mp1_least_prime_unique`
+(with `t0_mp1_least_prime`) in `ZeroParadox/Valuation/Padic.lean`. Shannon names the base-2 unit of
+information the bit, a word he credits to J. W. Tukey, and a device with two stable positions can
+store one bit (C. E. Shannon, "A Mathematical Theory of Communication", Bell System Technical
+Journal 27 (1948), Introduction). MP-1 minimises the number of digit values without redundancy. It
+does not use the cost measure that prices a base by the number of digit values times the number of
+digits it needs, whose optimum is e, so that 3 is almost always the most economical integer base
+(B. Hayes, "Third Base", American Scientist 89(6), November-December 2001, doi:10.1511/2001.6.490;
+the page, 490, is from the print record and was not checked against a paginated copy). For a given
+range rounding can tie or reverse that ranking (two values cost 2 in base 2 and 3 in base 3).

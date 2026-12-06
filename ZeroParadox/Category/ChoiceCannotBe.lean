@@ -5,6 +5,7 @@ import ZeroParadox.Category.DoubleNegationNucleus
 import ZeroParadox.Category.ExcludedMiddleBridge
 import ZeroParadox.Valuation.PoleChartSelection
 import ZeroParadox.Ordinal.SyntacticCollapse
+import ZeroParadox.Ordinal.DyadicCollapse
 import ZeroParadox.Computability.RootCutTrichotomy
 import ZeroParadox.Computability.ChoicePurityInvariant
 import ZeroParadox.Settheory.Wall
@@ -20,6 +21,8 @@ import ZeroParadox.Information.CrossingTrials
 import ZeroParadox.Information.TapeHalting
 import ZeroParadox.Valuation.TowerTape
 import ZeroParadox.Information.PoleWithinEnsemble
+import ZeroParadox.Settheory.ForkSchema
+import ZeroParadox.Category.WellFoundedCoalgebra
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
@@ -76,6 +79,25 @@ footprint; `[propext]` means propositional extensionality only. -/
 -- collapse is choice-free. See `ZeroParadox/Ordinal/SyntacticCollapse.md`'s "What this does NOT establish".
 #check @ZeroParadox.synCollapse_epsN
 #check @ZeroParadox.synVal_mono
+-- Statement: a restatement on `ℕ` of STATEMENT-CARRIED `tower_converges_to_zero`: for every `k`,
+-- `2 ^ k` eventually divides `cnfToNat (tower n)`; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.dyadicCollapse
+-- Statement: the bridge back, `tower_converges_to_zero`'s statement proved from `dyadicCollapse`
+-- through `natToZ2 (cnfToNat x.1) = cnfToZp2 x`; measured `[propext, Classical.choice, Quot.sound]`
+-- (`ZeroParadox/Ordinal/DyadicCollapse.lean`).
+#check @ZeroParadox.tendsto_of_dyadicCollapse
+-- Statement: a restatement on `ℕ` of STATEMENT-CARRIED `cnfToZp2_valuation_unbounded`, over `ONote`;
+-- measured `[propext, Quot.sound]`.
+#check @ZeroParadox.cnfToNat_valuation_unbounded
+-- Statement: a restatement on `ℕ` of STATEMENT-CARRIED `synVal_tower_eq_valuation`; measured
+-- `[propext, Quot.sound]`.
+#check @ZeroParadox.synVal_tower_eq_v2nat
+-- Statement: the bridge back, `cnfToZp2_valuation_unbounded`'s statement; measured
+-- `[propext, Classical.choice, Quot.sound]` (`ZeroParadox/Ordinal/DyadicCollapse.lean` § IV).
+#check @ZeroParadox.cnfToZp2_valuation_unbounded_of_nat
+-- Statement: the bridge back, `synVal_tower_eq_valuation`'s statement; measured
+-- `[propext, Classical.choice, Quot.sound]` (`ZeroParadox/Ordinal/DyadicCollapse.lean` § IV).
+#check @ZeroParadox.synVal_tower_eq_valuation_of_nat
 
 -- The ν-side inhabitation witnesses at the root cut: NO axioms. These matter because they REFUTE the
 -- general form of "choice enters precisely where the diagonal fixed point is asserted inhabited."
@@ -95,6 +117,29 @@ footprint; `[propext]` means propositional extensionality only. -/
 -- The μ side of the same fork, emptiness witnessed by the bare inductive `WType` eliminator: NO axioms,
 -- strictly tighter than `fix_isEmpty`'s (`[propext, Quot.sound]`).
 #check @ZeroParadox.fix_isEmpty_constructive
+
+-- Statement: Lambek's lemma with initiality as explicit data (`IsInitialAlgebra`), `strInv ≫ I.str = 𝟙`;
+-- measured `[propext, Quot.sound]`, where Mathlib's `Algebra.Initial.str_isIso` reports `Classical.choice`.
+#check @ZeroParadox.IsInitialAlgebra.strInv_str
+-- Statement: and `I.str ≫ strInv = 𝟙`; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsInitialAlgebra.str_strInv
+-- Statement: the dual for an explicit terminal coalgebra (`IsTerminalCoalgebra`), `T.str ≫ strInv = 𝟙`;
+-- measured `[propext, Quot.sound]`, where `Coalgebra.Terminal.str_isIso` reports `Classical.choice`.
+#check @ZeroParadox.IsTerminalCoalgebra.str_strInv
+-- Statement: and `strInv ≫ T.str = 𝟙`; measured `[propext, Quot.sound]`.
+#check @ZeroParadox.IsTerminalCoalgebra.strInv_str
+-- Statement: for every explicit initial algebra and terminal coalgebra of `idPFFunctor`, the
+-- comparison is not an isomorphism; measured `[propext, Quot.sound]`. The same μ-empty / ν-inhabited
+-- fork as `cofix_nonempty'` (§ III), over carriers compared with `PEmpty` and `PUnit` instead of
+-- `QPF.Fix` / `QPF.Cofix`.
+#check @ZeroParadox.idPF_fork_not_collapsesCF
+-- Statement: for a polynomial functor, a coalgebra is recursive iff well-founded (the General
+--   Recursion Theorem's plain form and its converse); measured `[propext, Quot.sound]`, while the
+--   same file's `wfPart_eq_acc` carries `Classical.choice` (`ZeroParadox/Category/WellFoundedCoalgebra.lean`).
+#check @ZeroParadox.isRecursiveCoalg_iff
+-- Statement: a well-founded polynomial-functor coalgebra is parametrically recursive (AMM Thm 7.2);
+--   measured `[propext, Quot.sound]`.
+#check @ZeroParadox.isParamRecursiveCoalg_of_isWellFoundedCoalg
 
 -- Statement: `boundaryDouble` is one-to-one, not onto, and has exactly one fixed point; measured
 -- `[propext, Quot.sound]`. That the point is `botEnd` is `boundaryDouble_botEnd` with

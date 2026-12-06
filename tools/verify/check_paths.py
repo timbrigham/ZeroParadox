@@ -1231,12 +1231,10 @@ def selftest():
                                     % (len(_dg), want)))
 
     print('  UNIVERSE')
-    # `RLY50-2`: the PDF enumerator gets the same invariant — it is the surface `--claim` calls
-    # authoritative, and it was narrowable 40 -> 1 with every control green.
+    # (The PDF enumerator's `RLY50-2` rows left at v7.0: it no longer feeds any sweep surface.)
     for _name, _paths, _pat in (('python', tracked_scripts(), '*.py'),
                                 ('markdown', tracked_markdown(), '*.md'),
-                                ('lean', tracked_lean(), '*.lean'),
-                                ('pdf', tracked_pdfs(), '*.pdf')):
+                                ('lean', tracked_lean(), '*.lean')):
         _live, _uni = _universe_gap(_paths, _pat)
         _ok = _live == _uni and bool(_uni)
         bad += 0 if _ok else 1
@@ -1253,8 +1251,7 @@ def selftest():
     print('  MUST FIRE  (a narrowed enumerator is INCOMPLETE)')
     for _name, _paths, _pat in (('python', tracked_scripts(), '*.py'),
                                 ('markdown', tracked_markdown(), '*.md'),
-                                ('lean', tracked_lean(), '*.lean'),
-                                ('pdf', tracked_pdfs(), '*.pdf')):
+                                ('lean', tracked_lean(), '*.lean')):
         _dropped = sorted(_paths)[:-1]
         _l, _u = _universe_gap(_dropped, _pat)
         _fires = _l != _u
@@ -1457,23 +1454,12 @@ def _published_text(path, raw):
 
 
 def tracked_pdfs():
+    """Tracked PDFs, for the REPORT only: the rendered-PDF surface is RETIRED at v7.0 and nothing
+    here is read. The claim-sweep header prints this count so "not swept" is never "none exist"."""
     out = subprocess.run(
-        ['git', 'ls-files', '*.pdf'], cwd=REPO, capture_output=True, text=True, check=True
+        ['git', 'ls-files'], cwd=REPO, capture_output=True, text=True, check=True
     ).stdout.split('\n')
-    return [REPO / p for p in out if p.strip()]
-
-
-def _pdf_text(path):
-    """Extracted text of a rendered PDF, or None if it cannot be read."""
-    try:
-        try:
-            from pypdf import PdfReader
-        except ImportError:
-            from PyPDF2 import PdfReader
-        return ' '.join((pg.extract_text() or '') for pg in PdfReader(str(path)).pages)
-    except Exception:                                             # noqa: BLE001
-        return None
-
+    return [REPO / p for p in out if p.strip() and p.strip().lower().endswith('.pdf')]
 
 def tracked_published():
     """Tracked HTML pages and `.zenodo.json` — the outward-facing surfaces `CARRY1008-26` names.
@@ -1498,120 +1484,47 @@ def _claim_targets():
     return out
 
 
-def _doc_family(path):
-    """The document family a path belongs to, or None — `ZP-J_AFA_Addendum.pdf` -> `ZP-J`.
-
-    The family is the unit a delta review actually wants. Measured 2026-09-02: the repository has
-    40 root PDFs and the ZP-J family has SIX, so sweeping the repo to check one document's claim
-    reads 34 documents that cannot be affected by it.
-    """
-    m = re.match(r'(ZP-[A-Z0-9]+)[_.]', Path(path).name)
-    return m.group(1) if m else None
-
-
 def _claim_domain(files=None, mode='delta', ranges=None):
     """**PURE. Returns (targets, label). Searches nothing.** The set a sweep will look in.
 
     ⚠⚠ THIS FUNCTION EXISTS BECAUSE THE DOMAIN WAS THE ONE THING NO CONTROL COULD SEE (`RLY45-1`,
-    2026-09-02). Domain construction was fused into `sweep_claim`, and every control passed
-    `files=[...]`, which suppressed the routing entirely — so **deleting `targets +=
-    tracked_pdfs()` left `--selftest` fully green, `bad=0`, while the header still advertised
-    `+ RENDERED PDF TEXT (authoritative)` and the sweep returned 0 sites for a phrase that
-    provably lived in a deposited PDF.** A membership test is only as good as its domain, and the
-    domain is exactly what nothing tested. Pulling it out as a pure function is the whole fix:
-    a control can now assert WHAT IS IN THE SET without running a search.
+    2026-09-02): domain construction was fused into `sweep_claim`, every control passed
+    `files=[...]`, and narrowing the domain left `--selftest` green. Pulled out as a pure function so
+    a control can assert WHAT IS IN THE SET without running a search.
 
-    ⭐ TWO MODES, AND THE MODE IS THE HONEST PART (Tim, 2026-09-02: *"there should be both a Delta
-    and a full mode available… with the Delta being used for day to day, and full reserved for
-    dedicated 'full review approved by Tim' tickets."*).
+    ⭐ TWO MODES, AND THE MODE IS THE HONEST PART (Tim, 2026-09-02: delta for day to day, full
+    reserved for "full review approved by Tim" tickets).
 
-      `delta` — the DEFAULT, and the day-to-day mode. The files changed in `ranges`, each one's
-                counterpart (a `.lean`'s ride-along `.md` and back), the PDF a changed build
-                script emits, and that PDF's DOCUMENT FAMILY. Tight, and it is the blast radius
-                of the change rather than the repository.
-      `full`  — every tracked surface plus every deposited PDF. **A deliberate act**, reserved
-                for an approved full-review ticket, never the default for a delta.
+      `delta` — the DEFAULT. The files changed in `ranges` and each one's counterpart (a `.lean`'s
+                ride-along `.md` and back).
+      `full`  — every tracked surface. **A deliberate act**, reserved for an approved ticket.
 
-    ⚠⚠ **A ZERO IN `delta` MODE IS NOT EVIDENCE ABOUT THE CORPUS**, and the caller MUST say so.
-    That is the cost of narrowing and it is why the label is returned rather than inferred: this
-    is `R-NOTINLIB`'s own shape — *"an exclusion you typed is not a fact about the corpus, and
-    'not in X' is not 'not anywhere' — say which set you searched."* Narrowing the domain without
-    narrowing the CLAIM is how a delta sweep becomes a false all-clear.
+    ⚠ v7.0: the rendered-PDF surface, the build-script -> PDF route and the document-FAMILY expansion
+    (`ZP-J` -> its six PDFs and their builders) are RETIRED with the PDFs; every label says so.
+
+    ⚠⚠ **A ZERO IN `delta` MODE IS NOT EVIDENCE ABOUT THE CORPUS**, and the caller MUST say so —
+    `R-NOTINLIB`: *"'not in X' is not 'not anywhere' — say which set you searched."*
     """
     if files is not None:
         return list(files), 'explicit file list (%d)' % len(files)
 
     if mode == 'full':
-        t = _claim_targets() + tracked_pdfs()
-        return t, 'FULL — every tracked surface + every deposited PDF (%d)' % len(t)
+        t = _claim_targets()
+        return t, 'FULL — every tracked surface (%d); rendered PDFs RETIRED at v7.0' % len(t)
 
     changed = [Path(REPO) / c for c in changed_in_range(ranges)]
-    keep, fams = {}, set()
+    keep = {}
     for p in changed:
         keep[str(p)] = p
-        f = _doc_family(p)
-        if f:
-            fams.add(f)
-        # a build script's rendered output, and that document's family
-        m = re.match(r'build_(zp[a-z0-9_]*)\.py$', p.name, re.I)
-        if m:
-            for pdf in tracked_pdfs():
-                if pdf.stem.lower().replace('-', '').replace('_', '') in \
-                        m.group(1).lower().replace('_', '') or \
-                        m.group(1).lower().replace('_', '') in \
-                        pdf.stem.lower().replace('-', '').replace('_', ''):
-                    keep[str(pdf)] = pdf
-                    if _doc_family(pdf):
-                        fams.add(_doc_family(pdf))
         # a .lean and its ride-along .md travel together
         for sib in (p.with_suffix('.md'), p.with_suffix('.lean')):
             if sib != p and sib.exists():
                 keep[str(sib)] = sib
-    for pdf in tracked_pdfs():
-        if _doc_family(pdf) in fams:
-            keep[str(pdf)] = pdf
-    # ⚠⚠ AND THE FAMILY'S BUILDERS, WHICH THE FIRST VERSION OMITTED — measured 2026-09-02, and the
-    #   omission is the interesting half. Delta mode found both `ZPJ-ITER` sites in the deposited
-    #   PDFs and NEITHER of the two build scripts that emit them, so it surfaced the SYMPTOM and
-    #   hid the SITE OF REPAIR. A domain that shows you a defect you cannot then fix is worse than
-    #   one that shows you nothing, because it looks like coverage.
-    # ⚠ IMPORTED, NOT RE-IMPLEMENTED. `check_hashes` already owns the document -> script map and
-    #   is the register's own source of truth for it; deriving a second mapping here would be the
-    #   half-applied duplicate this layer keeps paying for (`check_negatives` records the same
-    #   rule one file over). Keys are family-prefixed — 'ZP-J', 'ZP-J-formal', 'ZP-J AFA
-    #   Addendum' — so a prefix test reaches every script in a family.
-    # ⚠ `RLY50-5`: an import failure used to drop the builders SILENTLY. It still degrades rather
-    #   than refusing (the PDFs and changed files are still searched), but the label now says so.
-    _builders_note = ''
-    try:
-        import check_hashes as _ch
-        _maps = (_ch.COMP_SCRIPTS, _ch.FORMAL_SCRIPTS, _ch.FORMAL_ONLY_SCRIPTS,
-                 _ch.STANDALONE_SCRIPTS)
-    except (ImportError, AttributeError) as exc:
-        _maps = ()
-        _builders_note = '; family BUILDERS NOT INCLUDED (check_hashes map unavailable: %s)' % (
-            type(exc).__name__,)
-    for _m in _maps:
-        for _key, _script in _m.items():
-            if any(_key.startswith(f) for f in fams):
-                _p = Path(REPO) / 'scripts' / _script
-                if _p.exists():
-                    keep[str(_p)] = _p
     t = list(keep.values())
 
-    # ⚠⚠⚠ A ZERO DELTA IS AN ALARM, NEVER AN ANSWER (Tim, 2026-09-02: *"there should also never be
-    #   a zero delta… that should always trip an alarm"*). An empty domain makes every sweep return
-    #   zero hits, and a zero from an empty domain is BYTE-IDENTICAL to "the claim is absent" —
-    #   which is the sentence a caller then writes into a commit message.
-    #   **This is the EMPTINESS-AS-SUCCESS class, and this layer has now produced it three times:**
-    #   `HOOK-R5-3` (`PRE_COMMIT_CHECKS = []` certifies itself green, because `reconcile` iterates
-    #   the table and an empty table expects nothing), the PDF control that SKIPPED when extraction
-    #   broke and read as a pass, and this. Vacuous truth is the failure mode of every
-    #   "for each expected thing, check it ran" design; the fix is always the same, and it is to
-    #   assert the expectation set is itself non-empty.
-    #   ⚠ REFUSING IS NOT THE SAME AS FINDING NOTHING, and the distinction is the whole point:
-    #   exit 2 says the question could not be asked, exit 0 with zero hits says it was asked and
-    #   answered. Collapsing those two is what a fail-open IS.
+    # ⚠⚠⚠ A ZERO DELTA IS AN ALARM, NEVER AN ANSWER (Tim, 2026-09-02). An empty domain makes every
+    #   sweep return zero hits, BYTE-IDENTICAL to "the claim is absent". REFUSING is not the same as
+    #   finding nothing: exit 2 says the question could not be asked.
     if not t:
         raise RuntimeError(
             'the delta domain is EMPTY (%d changed file(s) in range) — refusing to sweep.\n'
@@ -1622,10 +1535,8 @@ def _claim_domain(files=None, mode='delta', ranges=None):
             '  --full, which is a deliberate approved-ticket act, not a way around this message.'
             % len(changed))
 
-    return t, ('DELTA — %d changed file(s), their counterparts, and the %s document famil%s (%d)%s'
-               % (len(changed), ', '.join(sorted(fams)) or 'no', 'ies' if len(fams) != 1 else 'y',
-                  len(t), _builders_note))
-
+    return t, ('DELTA — %d changed file(s) and their counterparts (%d); rendered PDFs RETIRED at '
+               'v7.0' % (len(changed), len(t)))
 
 def changed_in_range(ranges=None):
     """Repo-relative paths changed in `ranges` (default: unpushed on this branch)."""
@@ -1645,17 +1556,11 @@ def sweep_claim(phrases, files=None, pdfs=None, mode='delta', ranges=None):
     """[(rel, line, phrase, context)], [(rel, why)] — pure, prints nothing.
 
     ⚠ `pdfs` IS RETIRED AS AN AXIS and kept only so an old caller does not break: `pdfs=True`
-    now means `mode='full'`. The axis was never rendered-versus-source — the rendered text is
-    authoritative in BOTH modes — it was always SCOPE, and calling it `pdfs` is what hid that.
-
-    ⚠⚠ `pdfs=True` ADDS THE RENDERED TEXT, AND IT IS THE AUTHORITATIVE SURFACE, NOT AN EXTRA.
-    `vocabulary_reference.md`'s Update Log records the rule, paid for by a claim that survived FOUR
-    sweeps: *verify prose claims against the extracted PDF text, not the build script — that is the
-    only surface where concatenation and entity-escaping are already resolved.* Every formatting
-    shape `_soften` has to defend against upstream (`&#8212;`, `framework\\'s`, literals split across
-    adjacent strings) is a SOURCE artifact the PDF has already resolved. Sweeping source alone means
-    defending against the whole list; sweeping the render means the question was already answered.
-    Line numbers are meaningless there, so a PDF hit reports page-less line 0 and names the file.
+    means `mode='full'`. ⚠⚠ AND THE RENDERED-PDF SURFACE ITSELF IS RETIRED AT v7.0 (rulings 57-62,
+    133-137a): the root PDFs leave the tree and the v6.0 DOI is their archive. Until 2026-11-30 this
+    tool called the extracted PDF text the AUTHORITATIVE surface; with no PDFs the authoritative
+    surfaces are the `.md` pages GitHub renders, the `.lean` sources and the HTML/.zenodo.json pages.
+    A `.pdf` target is reported as NOT SWEPT rather than read.
     """
     hits, unreadable = [], []
     if pdfs is True and files is None:
@@ -1663,25 +1568,9 @@ def sweep_claim(phrases, files=None, pdfs=None, mode='delta', ranges=None):
     targets, _label = _claim_domain(files=files, mode=mode, ranges=ranges)
     for path in targets:
         if str(path).lower().endswith('.pdf'):
-            raw = _pdf_text(path)
-            if raw is None:
-                unreadable.append((_rel(path), 'PDF text could not be extracted'))
-                continue
-            # ⚠⚠ SOFTEN THE PDF TOO — RLY44-1, 2026-09-02, and this branch was the DEFAULT when the
-            #   defect was found. It read `re.sub(r'\s+', ' ', raw)`: whitespace folded, typography
-            #   NOT. The phrase is always folded, so **a phrase copied verbatim out of a deposited
-            #   PDF returned 0 against that same PDF.** Measured on ZP-N_The_Constructive_Snap.pdf:
-            #   a curly-apostrophe phrase gave 0 hits both as rendered and ASCII-typed; an em-dash
-            #   phrase gave 0 both ways. 15 of 40 deposited PDFs carry a curly apostrophe and 38 of
-            #   40 carry a dash — and this is the surface the tool calls AUTHORITATIVE.
-            #   The source branch had it right all along; the render branch is the one that shipped
-            #   half an equivalence. `_soften` is safe here: line numbers are already meaningless
-            #   for a PDF (every hit reports line 0), so its newline invariant costs nothing.
-            flat_pdf = re.sub(r'\s+', ' ', _soften(raw))
-            for phrase in phrases:
-                for m in _claim_pattern(phrase).finditer(flat_pdf):
-                    lo, hi = max(0, m.start() - 90), min(len(flat_pdf), m.end() + 90)
-                    hits.append((_rel(path) + '  [RENDERED]', 0, phrase, flat_pdf[lo:hi].strip()))
+            # The rendered-PDF surface is RETIRED at v7.0. A PDF that still reaches a sweep is
+            # REPORTED, never read and never counted as a zero (R-ZERONULL).
+            unreadable.append((_rel(path), 'NOT SWEPT — rendered-PDF surface RETIRED at v7.0'))
             continue
         try:
             raw = path.read_text(encoding='utf-8')
@@ -1764,7 +1653,7 @@ def cmd_claim(phrases, mode='delta', ranges=None):
     by_file = {}
     for rel, line, phrase, ctx in hits:
         by_file.setdefault(rel, []).append((line, ctx))
-    n_pdf = sum(1 for t in targets if str(t).lower().endswith('.pdf'))
+    n_pdf_tracked = len(tracked_pdfs())
     n_pub = sum(1 for t in targets if str(t).lower().endswith(('.html', '.htm'))
                 or Path(t).name == '.zenodo.json')
     print('=' * 78)
@@ -1774,8 +1663,12 @@ def cmd_claim(phrases, mode='delta', ranges=None):
         # the query actually searched, when softening changed it (`".*"` searches `"."`)
         print('    "%s"%s' % (p, '' if _eff == ' '.join(p.split()) else '   (searched as "%s")' % _eff))
     print('  domain     %s' % label)
-    print('             %d file(s), of which %d rendered PDF(s), %d HTML page(s) / .zenodo.json'
-          % (len(targets), n_pdf, n_pub))
+    print('             %d file(s), of which %d HTML page(s) / .zenodo.json'
+          % (len(targets), n_pub))
+    # ⚠ R-ZERONULL: the PDF surface is RETIRED, not "0 PDFs swept". Say which, and say whether any
+    #   PDF is still tracked (before the v7.0 deletion lands, 39 are; none is read).
+    print('  rendered   PDFs: RETIRED at v7.0 — not swept (%d still tracked; the v6.0 DOI is the '
+          'archive of record)' % n_pdf_tracked)
     print('=' * 78)
     for rel in sorted(by_file):
         print('\n  %s' % rel)
@@ -1794,7 +1687,7 @@ def cmd_claim(phrases, mode='delta', ranges=None):
         print('     domain named above. The honest sentence is "not located in <domain> as of')
         print('     <date>"; anything wider needs --full, which is an approved-ticket act.')
     else:
-        print('  ⚠ FULL MODE — every tracked surface and every deposited PDF. Slow by design.')
+        print('  ⚠ FULL MODE — every tracked surface (rendered PDFs retired). Slow by design.')
     print('  ⚠ Run BOTH POLARITIES, and grep the wording you DELETED, not the one you wrote.')
     return 0
 
@@ -1932,60 +1825,8 @@ def selftest_claim():
     bad += 0 if ok else 1
     print('    %-40s %s' % ('absence is not claimed over it', 'ok' if ok else '*** DROPPED ***'))
 
-    # ⚠⚠ THE PDF BRANCH — UNREACHABLE FROM EVERY CONTROL ABOVE, BY CONSTRUCTION (RLY44-3).
-    #   Every case above passes `files=[...]`, and `sweep_claim` only appends `tracked_pdfs()`
-    #   when `files is None`, so no control here has ever executed the render path. A `/rely`
-    #   round mutation-tested that with a harness first PROVEN able to redden — dropping the
-    #   curly fold, breaking newline preservation and dropping emphasis blanking each turned it
-    #   red — and then found ALL of these stayed GREEN: the default reverted to `pdfs=False`; the
-    #   CLI reverted to opt-in; the CLI hard-wired False; PDF sweeping deleted outright;
-    #   `_pdf_text` stubbed to return None; the unreadable report deleted.
-    #   **The branch promoted to DEFAULT this same day had no control at all, which is why the two
-    #   blockers below lived in it.** The loop dispatches on the extension of each target, so
-    #   passing a PDF in `files` reaches the branch — that is all this needed.
-    print('  MUST FIRE  (PDF branch: typography folded on BOTH sides)')
-    pdfs_avail = [p for p in tracked_pdfs() if p.exists()]
-    if not pdfs_avail:
-        print('    %-40s SKIPPED — no tracked PDF on disk' % 'render path')
-    else:
-        # Find a deposited PDF carrying a curly apostrophe or an em dash, then query it in ASCII.
-        # ⚠ ASCII IS THE POINT: the caller types a hyphen and the page carries an em dash, which
-        #   is precisely the direction that returned zero. Derived from the artifact at run time
-        #   rather than hard-coded, so it cannot go stale against a rebuilt document.
-        probe = None
-        for p in pdfs_avail[:12]:
-            raw = _pdf_text(p)
-            if not raw:
-                continue
-            flat = re.sub(r'\s+', ' ', raw)
-            for ch, ascii_ch in (('’', "'"), ('—', '-')):
-                i = flat.find(ch)
-                if i > 60 and i + 60 < len(flat):
-                    seg = flat[i - 45:i + 45].strip()
-                    if len(seg.split()) >= 6:
-                        probe = (p, ' '.join(seg.split()[1:-1]).replace(ch, ascii_ch))
-                        break
-            if probe:
-                break
-        if probe is None:
-            # ⚠⚠ A SKIP HERE IS A FAILURE, NOT A PASS, AND THE FIRST VERSION OF THIS CONTROL GOT
-            #   THAT WRONG. PDFs are on disk; if no phrase can be derived from any of the first
-            #   twelve, `_pdf_text` is returning nothing and the render path is broken — which is
-            #   precisely the state this control exists to detect. Mutation-tested: stubbing
-            #   `_pdf_text` to return None left the control GREEN through the skip branch. A
-            #   control that goes quiet when its subject breaks is the vacuous pass this whole
-            #   layer keeps paying for, committed inside the control written to end it.
-            bad += 1
-            print('    %-40s *** NO TEXT FROM ANY PDF — render path is broken ***'
-                  % 'render path')
-        else:
-            p, phrase = probe
-            hits, _u = sweep_claim([phrase], files=[p])
-            ok = len(hits) >= 1
-            bad += 0 if ok else 1
-            print('    %-40s %s (%s)'
-                  % ('ASCII query reaches rendered typography',
-                     'ok' if ok else '*** ZERO — one-sided fold ***', p.name))
+    # (The PDF-branch typography control, `RLY44-3`, left at v7.0 with the rendered-PDF surface it
+    #  exercised. The fold it guarded is still exercised on every source surface above and below.)
 
     # ⚠⚠ AND A MARKER-BEARING PHRASE, which is the OTHER half of the same asymmetry (RLY44-2).
     #   The PDF probe above is plain prose, so it exercises the TYPOGRAPHIC fold and nothing else
@@ -2080,32 +1921,21 @@ def selftest_claim():
     bad += 0 if ok else 1
     print('    %-40s %s' % ('words survive softening', 'ok' if ok else '*** OVER-REFUSED ***'))
 
-    # `RLY45-3`: an unreadable PDF is REPORTED, never read as an absence.
-    print('  MUST FIRE  (an unreadable PDF is reported)')
-    _real_pt = globals()['_pdf_text']
-    globals()['_pdf_text'] = lambda path: None
-    try:
-        hits, unreadable = sweep_claim([CLAIM], files=[Path(REPO) / 'probe_unreadable.pdf'])
-    finally:
-        globals()['_pdf_text'] = _real_pt
-    ok = not hits and len(unreadable) == 1
+    # `RLY45-3`, re-keyed at v7.0: the rendered-PDF surface is RETIRED, and a PDF that still reaches
+    # a sweep (an explicit file list, or one that re-entered the tree) is REPORTED as not swept —
+    # never read, and never allowed to contribute a silent zero.
+    print('  MUST FIRE  (a PDF is reported as NOT SWEPT, never a zero)')
+    hits, unreadable = sweep_claim([CLAIM], files=[Path(REPO) / 'probe_retired.pdf'])
+    ok = not hits and len(unreadable) == 1 and 'RETIRED' in unreadable[0][1]
     bad += 0 if ok else 1
-    print('    %-40s %s' % ('render failure is not a zero', 'ok' if ok else '*** DROPPED ***'))
+    print('    %-40s %s' % ('a PDF target is named, not dropped', 'ok' if ok else '*** DROPPED ***'))
 
-    # ⚠⚠ THE DOMAIN ITSELF — the thing `RLY45-1` proved NO control could see. Domain construction
-    #   was fused into `sweep_claim`, so deleting `targets += tracked_pdfs()` left every control
-    #   green while the sweep returned 0 for a phrase that provably lived in a deposited PDF.
-    #   `_claim_domain` is a PURE function now, so membership is assertable without searching —
-    #   which is the entire reason it was extracted. These are the cheapest controls in the file
-    #   and they cover the failure that survived four rounds.
+    # ⚠⚠ THE DOMAIN ITSELF — the thing `RLY45-1` proved NO control could see. `_claim_domain` is a
+    #   PURE function, so membership is assertable without searching. EVERY DELTA HERE IS
+    #   CONSTRUCTED, NEVER THE LIVE DIFF (`RLY46-4/5/6`, `MERGEDELTA-1`), and each universe a leg
+    #   quantifies over must be NON-EMPTY or the leg fails (`RLY50`: an empty universal is true).
     print('  MUST HOLD  (the DOMAIN, asserted without searching)')
-    # ⚠⚠ EVERY DELTA HERE IS CONSTRUCTED, NEVER THE LIVE DIFF (`RLY46-4/5/6`, `MERGEDELTA-1`). The
-    #   live range is empty after any merge whose tree matches origin — the normal state under
-    #   `R-BRANCH` — and this block then exited 4; on a range holding no PDF its legs went vacuous.
-    #   Controls on the CODE must not move with the tree, so each leg feeds `_claim_domain` a
-    #   changed-path list built here, and each universe it quantifies over must be NON-EMPTY or the
-    #   leg fails (`RLY50`: an empty universal is true, so every leg went green exactly where the
-    #   thing it guarded had broken).
+
     def _delta_for(paths):
         _real_cr = globals().get('changed_in_range')
         globals()['changed_in_range'] = lambda ranges=None: list(paths)
@@ -2114,85 +1944,49 @@ def selftest_claim():
         finally:
             globals()['changed_in_range'] = _real_cr
 
-    def _is_pdf(p):
-        return str(p).lower().endswith('.pdf')
-
-    # The PDF universe from an INDEPENDENT enumeration — every tracked path, filtered here — so a
-    # narrowed `tracked_pdfs()` cannot certify itself (`RLY50-2`).
     _all_tracked = [x for x in subprocess.run(
         ['git', 'ls-files'], cwd=REPO, capture_output=True, text=True, encoding='utf-8',
         errors='replace').stdout.split('\n') if x.strip()]
-    _pdf_uni = {x for x in _all_tracked if x.lower().endswith('.pdf')}
     _pub_uni = {x for x in _all_tracked if x.lower().endswith(('.html', '.htm'))
                 or x == '.zenodo.json'}
+    _md_uni = {x for x in _all_tracked if x.endswith('.md')}
+    _lean_uni = {x for x in _all_tracked if x.startswith('ZeroParadox/') and x.endswith('.lean')}
+    # The full domain must EXCLUDE PDFs even when one is tracked: stub the enumerator to report a
+    # fake one, so this leg cannot go vacuous once the real PDFs are gone.
+    _real_tp = globals()['tracked_pdfs']
+    globals()['tracked_pdfs'] = lambda: [Path(REPO) / 'ZZ_Ctl_Fake.pdf']
     try:
         d_full, _lbl_f = _claim_domain(mode='full')
     except RuntimeError as exc:
         print('    %-40s *** DOMAIN UNRESOLVABLE: %s ***' % ('full domain builds', exc))
         bad += 1
-        d_full = []
+        d_full, _lbl_f = [], ''
+    finally:
+        globals()['tracked_pdfs'] = _real_tp
     _full_rel = {_rel(p) for p in d_full}
-
-    # The family probe, and the builder probe, are DERIVED: a family-carrying PDF, and a
-    # `scripts/build_zp<x>.py` whose `ZP-<X>_*.pdf` is tracked — paired by name here, independently
-    # of the stem match the production route uses.
-    _fam_pdf = next((p for p in tracked_pdfs() if _doc_family(p)), None)
-    _fam = _doc_family(_fam_pdf) if _fam_pdf is not None else None
-    _fam_uni = {x for x in _pdf_uni if _fam and _doc_family(x) == _fam}
-    _builder = None
-    for x in sorted(_all_tracked):
-        m = re.match(r'scripts/build_zp([a-z])\.py$', x)
-        if m:
-            _want = [y for y in sorted(_pdf_uni)
-                     if y.startswith('ZP-%s_' % m.group(1).upper())]
-            if _want:
-                _builder = (x, _want[0])
-                break
     _pair = next(iter(sorted(ride_along_pairs().items())), None)
-
-    checks = []
-    if not _pdf_uni:
-        checks.append(('tracked PDF universe is non-empty', False))
-    checks += [
-        ('full covers every deposited PDF',
-         bool(_pdf_uni) and _pdf_uni <= _full_rel),
-        ('full covers every HTML page / .zenodo.json', _pub_uni <= _full_rel),
+    checks = [
+        ('full covers every tracked .md', bool(_md_uni) and _md_uni <= _full_rel),
+        ('full covers every corpus .lean', bool(_lean_uni) and _lean_uni <= _full_rel),
+        ('full covers every HTML page / .zenodo.json', bool(_pub_uni) and _pub_uni <= _full_rel),
+        ('full carries no PDF (surface RETIRED)',
+         bool(d_full) and not any(str(p).lower().endswith('.pdf') for p in d_full)),
+        ('full label says PDFs are RETIRED', 'RETIRED' in _lbl_f),
     ]
-    if _fam is None:
-        checks.append(('a PDF carries a document family', False))
-        _cap_why = 'no tracked PDF carries a document family - cannot test, failing closed'
-    else:
-        _probe = '%s_capability_probe.md' % _fam
-        try:
-            _dom, _ = _delta_for([_probe, 'tools/verify/check_paths.py'])
-            _rel_dom = {_rel(p) for p in _dom}
-            _dom_pdfs = [p for p in _dom if _is_pdf(p)]
-            _cap_why = '%s -> %d target(s), %d pdf(s)' % (_probe, len(_dom), len(_dom_pdfs))
-            checks += [
-                ('implicating delta carries rendered text', bool(_dom_pdfs)),
-                ('delta is a strict subset of full', 0 < len(_dom) < len(d_full)),
-                # ⚠⚠ THE WHOLE FAMILY, QUANTIFIED OVER THE CONSTRUCTED FAMILY (`RLY50-3`). The
-                #   siblings are the point: the `ZPJ-ITER` sites were in SIBLING documents.
-                ('delta reaches every PDF of the family',
-                 bool(_fam_uni) and _fam_uni <= _rel_dom),
-                ('delta carries the family\'s builders',
-                 any(_rel(p).startswith('scripts/build_') for p in _dom)),
-            ]
-        except RuntimeError as exc:
-            checks.append(('implicating delta carries rendered text', False))
-            _cap_why = 'domain refused: %s' % str(exc).split('\n')[0][:48]
-    # `RLY50-4`: the build-script -> PDF route, alone (a builder has no family of its own).
-    if _builder is None:
-        checks.append(('a builder/PDF pair exists to probe', False))
+    _probe_md = sorted(_md_uni)[0] if _md_uni else None
+    if _probe_md is None:
+        checks.append(('a tracked .md exists to probe delta', False))
     else:
         try:
-            _bdom, _ = _delta_for([_builder[0]])
-            checks.append(('a changed builder reaches its PDF',
-                           _builder[1] in {_rel(p) for p in _bdom}))
+            _dom, _lbl_d = _delta_for([_probe_md])
+            checks += [('delta is a strict subset of full', 0 < len(_dom) < len(d_full)),
+                       ('delta label says PDFs are RETIRED', 'RETIRED' in _lbl_d)]
         except RuntimeError:
-            checks.append(('a changed builder reaches its PDF', False))
+            checks.append(('delta is a strict subset of full', False))
     # `RLY50-5`: the `.lean` <-> `.md` counterpart route.
-    if _pair is not None:
+    if _pair is None:
+        checks.append(('a ride-along pair exists to probe', False))
+    else:
         _lean = _pair[1][:-3] + '.lean'
         try:
             _cdom, _ = _delta_for([_lean])
@@ -2203,9 +1997,9 @@ def selftest_claim():
     for name, ok in checks:
         bad += 0 if ok else 1
         print('    %-40s %s' % (name, 'ok' if ok else '*** FAIL ***'))
-    print('    %-40s %s' % ('universes (pdf / published / full)',
-                            '%d / %d / %d' % (len(_pdf_uni), len(_pub_uni), len(d_full))))
-    print('    %-40s %s' % ('capability probe', _cap_why))
+    print('    %-40s %s' % ('universes (md / lean / published / full)',
+                            '%d / %d / %d / %d' % (len(_md_uni), len(_lean_uni), len(_pub_uni),
+                                                   len(d_full))))
 
     # ⚠⚠ AND THE ALARM ITSELF. A refusal nobody has watched fire is a hypothesis, and this one
     #   guards the emptiness-as-success class that has already shipped here three times. Drive
@@ -2240,7 +2034,7 @@ def selftest_claim():
              'ok' if ok else '*** DEFAULT MOVED ***', _dflt))
 
     # `RLY45-2` / `RLY46-7..12`: the CLI WIRING, through `main` itself with `cmd_claim` stubbed.
-    # The default reaches delta (whose domain carries the family PDFs), `--full` reaches full,
+    # The default reaches delta, `--full` reaches full,
     # `--range` reaches the domain, and a phrase beginning `--` is kept rather than dropped.
     print('  MUST HOLD  (the CLI reaches cmd_claim as written)')
     _seen = []

@@ -122,11 +122,9 @@ COST     PREFER A DETECTOR WHOSE VERB IS *RUN* OVER ONE WHOSE VERB IS *READ*: ac
          runs every BEDROCK finding came from EXECUTING something and every ORDINARY one from
          READING something, without exception. Six of seventeen rows have a mechanical checker
          and eleven do not — that is visible debt, not a solved problem. ⚠ AND FOR PROSE THAT
-         SHIPS, THE DETECTOR RUNS ON THE RENDERED TEXT, NEVER THE SOURCE: a claim-sweep's unit
-         is the extracted PDF, because a claim can span two adjacent string literals, sit inside
-         a `Drawing` where no prose checker reaches it, or survive at sites the source grep never
-         listed. Measured 2026-08-27: a gate named four sites and counting the rendered text
-         found six.
+         SHIPS, THE DETECTOR SWEEPS EVERY SURFACE A READER MEETS, NEVER A HAND-PICKED SITE LIST:
+         a claim survives at sites the source grep never listed. Measured 2026-08-27: a gate
+         named four sites and counting the rendered text found six.
 
 ## R-DEFECTS  A defect's home is the ledger. Read it before choosing work.
 TRIGGER  you found a defect, you are choosing what to work on next, or you are about to
@@ -459,7 +457,7 @@ TRIGGER  you are about to write that anything is ABSENT or OPEN — in Mathlib O
          it goes stale in the direction nobody greps for.**
 RUN      before writing any of them about a CLAIM, sweep the wording you DELETED, not the one you
          wrote: `python tools/verify/check_paths.py --claim "<deleted phrasing>"` — `.md` + `.lean`
-         + tracked `.py` + the RENDERED PDFs in one pass, printing which surfaces it covered. The
+         + tracked `.py` in one pass, printing which surfaces it covered. The
          new phrasing appears only where you put it, so grepping it returns one hit and always
          reads clean.
 RULE     a failed `#synth` or grep is evidence about YOUR PROBE, never about the library. Read
@@ -540,13 +538,13 @@ COST     BOTH bypasses succeed SILENTLY and the push looks green: the identical 
          "a command that runs a GATE", a one-file `check_encoding` run did not feel like one, and
          `| Select-Object -Last 2` hid four warnings an hour after this rule was quoted. A CATEGORY
          leaks; A PIPE AFTER A PATH binds. A fail-closed `PreToolUse` hook keyed to INVOCATION
-         (`tools/verify/claude_hooks/block_checker_truncation.ps1`, 104 controls) is an ALLOW-LIST
-         OF SINKS (`RLY40-1`): after a checker run every pipe stage must be a file write or a
-         pass-through, so a consumer nobody listed is denied on arrival, and a file the call
-         redirected into must be read WHOLE in that same call. It tests INVOCATION, not mention,
-         so reading checker SOURCE and writing ABOUT truncation stay free. ⚠⚠ IT IS NOT A SEAL, SO
-         THE TRIGGER LIST ABOVE IS STILL LOAD-BEARING MEMORY: run-then-grep across two calls looks
-         clean, so does a narrowed Read of a saved log, and `--no-verify` has no hook of its own.
+         (`tools/verify/claude_hooks/block_checker_truncation.ps1`) is an ALLOW-LIST OF SINKS
+         (`RLY40-1`): after a checker run every pipe stage must be a file write or a pass-through,
+         and every file it fills is REGISTERED (`checker_log_registry.ps1`), so a LATER call, a Read
+         with offset/limit or a Grep that cuts it is denied as well — read it WHOLE. It tests
+         INVOCATION, so checker SOURCE stays free. ⚠⚠ STILL NOT A SEAL, SO THE TRIGGER LIST STAYS
+         LOAD-BEARING: a wrapper script on disk reading the log, a checker's own `--out` file, a
+         Grep over a whole directory, and `--no-verify` have no hook of their own.
 READ     tools/process/push-gate-bypass.md
 
 ## R-STAGE  Stage NAMED PATHS. Never `-A` on the main repo.
@@ -562,8 +560,8 @@ COST     background agents write to this checkout concurrently, so the tree is n
 READ     tools/process/staging.md
 
 ## R-ER  Editorial review completes BEFORE the commit that touches document prose.
-TRIGGER  you are about to commit a change to a build script's prose, a README/GUIDE/RELEASES/
-         register edit, or any root `.md` other than `CLAUDE.md`.
+TRIGGER  you are about to commit a change to any root `.md` other than `CLAUDE.md` (README,
+         GUIDE and RELEASES included).
 RULE     run `/editorial-review` in a FRESH agent — same-session self-review does not satisfy
          it — and PASS IT THE FILE PATHS EXPLICITLY. On FAIL, clear every kill-list item before
          committing. THE AGENT RECORDS ITS OWN VERDICT, FAIL and PASS alike (`record.py --step
@@ -594,31 +592,31 @@ TRIGGER  you can state the claim in one sentence of standard mathematical Englis
          about to write Lean, a SCRATCH PROBE included; Tim says it feels "familiar" or anyone
          asks "have you seen X?"; a synthesis layer is created, revised or prepared for
          outreach; or a new `.lean` file / >=50 net new lines lands.
-RULE     three steps, ~10 minutes, BEFORE building. (1) grep our own corpus. (2) grep the
-         pinned Mathlib for the CONCEPT — and if the claim is a Lean statement, RUN `exact?`;
-         it searches statement SHAPE, not names, and reaches attribute-generated siblings
-         that have no source line. (3) one literature search, run as the LADDER: papers →
-         `theoremsearch` (one phrasing `formality: "formal"`) → Lean libraries (LeanExplore,
-         GitHub `extension:lean`) → open web → RETRIEVE. Three phrasings at `theoremsearch`;
-         ignore its score; every null is UNINFORMATIVE. Only RETRIEVAL is VERIFICATION — a
-         theorem body is not a passage in hand. Standard framing, once found, is ADOPTED, not
-         noted and worked around; check purity before swapping a proof. `/prior-art-review`
-         is the deep gate, a fresh agent, and it records its verdict in the verdictLedger.
-         If you cannot yet state the claim, build first — then SEARCH BEFORE PROMOTING,
-         because a survey that became a theorem restarts the clock.
-COST     an uncited closest prior art reads as unaware — the crank-triage failure. And
-         searching first gets you MORE: one round yielded a stronger theorem than our own
-         claim, a purer proof, free lemmas, and the standard NAME for a thing described longhand.
+RULE     four steps BEFORE building. (1) grep our own corpus. (2) grep the pinned Mathlib
+         for the CONCEPT and, for a Lean statement, RUN `exact?` (it searches statement
+         SHAPE, reaching attribute-generated siblings with no source line). (3) CODE SEARCH,
+         UNCONDITIONALLY: GitHub code search per assistant (Lean, Agda, Coq/Rocq, Isabelle)
+         plus the known-adjacent repos read at a commit (prior-art.md § 2-CS). (4) the
+         literature LADDER: papers → `theoremsearch` (three phrasings, one `formality:
+         "formal"`; ignore its score) → LeanExplore → open web → RETRIEVE. Every null is
+         UNINFORMATIVE; only RETRIEVAL is VERIFICATION. Standard framing, once found, is
+         ADOPTED, not worked around; check purity before swapping a proof. `/prior-art-review`
+         is the deep gate, a fresh agent recording its verdict in the verdictLedger. If you
+         cannot yet state the claim, build first, then SEARCH BEFORE PROMOTING: a survey that
+         became a theorem restarts the clock.
+COST     an uncited closest prior art reads as unaware — the crank-triage failure; in one batch
+         every build agent missed a public Lean/Agda/Rocq formalization that code search then
+         found. Searching first also yields stronger theorems, purer proofs and standard NAMES.
 READ     tools/process/prior-art.md
 
 ## R-CONTEXT  What this repository is, and where a file belongs.
 TRIGGER  you are orienting in this repo, or deciding where a new file goes.
-RULE     this is a mathematical PUBLICATION repository first: the PDFs and the Lean corpus
-         under `ZeroParadox/` (indexed by `ZeroParadox/MANIFEST.md`) are the point, and the
-         tooling exists to keep them honest. Formal documents live at the root under FLAT,
-         version-free filenames — versions live in `register.md` and each PDF's title block,
-         never in a filename. Superseded versions are NOT archived: overwrite the flat root
-         PDF in place and let history plus each release's Zenodo snapshot be the record. Do
+RULE     this is a mathematical PUBLICATION repository first: the Lean corpus under
+         `ZeroParadox/` (indexed by `ZeroParadox/MANIFEST.md`) and the root `.md` pages are the
+         point, and the tooling exists to keep them honest. The layer PDFs through v6.0 live in
+         that release's Zenodo archive, never in the tree. Root files keep FLAT, version-free
+         filenames; superseded versions are NOT archived in the tree — history plus each
+         release's Zenodo snapshot is the record. Do
          not recreate `historical/`, and never rewrite history to purge old binaries —
          SHA-pinned permalinks and DOI-referenced commits depend on them. `.claude-local/` is
          its OWN repository with a private remote: commit AND PUSH it; the parent additionally
@@ -634,9 +632,9 @@ TRIGGER  Tim initiates a release, or you are about to draft a release body or a 
 RULE     `python tools/verify/check_release_ready.py <tag>` must EXIT 0 and its judgement
          checklist must be confirmed BEFORE the release body is drafted. It verifies the
          deterministic preconditions — Engineer's Takes filled (recursive glob over
-         `ZeroParadox/**/*.lean`), build-script hashes against `register.md`, the
-         `LEAN_CUSTOM_REGISTRY` invariant, `.zenodo.json` valid and its description current,
-         no conflict markers, a `## <tag>` entry in `RELEASES.md`, every linked PDF present,
+         `ZeroParadox/**/*.lean`), the `LEAN_CUSTOM_REGISTRY` invariant, `.zenodo.json`
+         valid and its description current, no conflict markers, a `## <tag>` entry in
+         `RELEASES.md`, no tracked PDF and no relative PDF link in README or GUIDE,
          **NO OPEN CONTENT BEDROCK IN `DEFECTS.md`** (ordinary ships as erratum issues). Then
          STOP: creating the release is Tim's command, never an agent's. Major = a new formal
          layer or a theorem status change; minor = a substantive feedback round or
@@ -645,73 +643,25 @@ RULE     `python tools/verify/check_release_ready.py <tag>` must EXIT 0 and its 
 COST     a release mints a PERMANENT Zenodo DOI and four already carry latent flaws that
          cannot be withdrawn. Deposited FILES are frozen; record METADATA can still be
          corrected in the Zenodo UI, so a wrong release description is fixable and a flaw
-         inside a published PDF is not.
+         inside a deposited file is not.
 READ     tools/process/document-workflow.md
 
-## R-REGISTER  `register.md` is canonical. Update it FIRST, then propagate.
-TRIGGER  you are bumping any document or companion version, or editing a build script.
-RULE     order matters: (1) `register.md` — formal version, filename, companion version;
-         (2) README.md's Framework table, the single derived copy. That is the whole
-         propagation path. GUIDE.md carries NO version numbers, deliberately — never "sync"
-         one into it; that is a regression to revert. A build-script change that moves the
-         RENDERED PDF takes four steps in ONE commit: edit, bump the internal version, rebuild,
-         recompute the `formal:` / `comp:` token. One SHOWN not to resyncs it, NO bump, reason in
-         the commit message: `check_hashes.py --sync-hash` if only comments or docstrings moved,
-         else `tools/verify/pdf_same.py` old vs rebuilt exits 0 (pixel-identical pages and text).
-         A document's own version appears in exactly ONE rendered place, the subtitle meta line
-         — no self-changelogs, no `[new in v1.7]` tags; cross-document citations are exempt.
-COST     a hash mismatch means a SKIPPED bump until that pixel proof shows otherwise; never
-         rebuild a visible change without incrementing.
-READ     tools/process/document-workflow.md
-
-## R-DIAGRAM  Diagram bounds are build-enforced; internal collisions are not.
-TRIGGER  you are adding or editing a `Drawing` in any companion build script.
-RULE     never derive `cy` from `dh` when the diagram holds fixed-size elements — use a fixed
-         numeric `cy`. Keep `max_y < dh - 10` and `min_y > 5`. Drop internal title strings
-         that duplicate the caption. Express `dh` in inches with a comment giving content top
-         and bottom. `zp_utils` validates every `Drawing` at `doc.build()` and HARD-FAILS on
-         escape, so a forgotten check can no longer ship one.
-COST     the bounds gate cannot see INTERNAL collisions — two elements overlapping inside the
-         box. Every build prints a diagram-page report; eyeball those pages on any
-         diagram-touching build before commit.
-READ     tools/process/document-workflow.md
-
-## R-COMPANION  A formal document and its companion move together.
-TRIGGER  you updated a formal document, or you are touching any rendered PDF text.
-RULE     review the companion IN THE SAME SESSION and bump its internal version in the SAME
-         commit; companion versions are independent of formal versions, and what matters is
-         that the companion is not materially stale. Read
-         `scripts/PDF_Rendering_Standards.md` before building ANY PDF. When a vocabulary
-         problem is surfaced by anyone, update `.claude-local/vocabulary_reference.md` in the
-         same session and log the term — both directions, wrong-term and needs-a-gloss.
-COST     a general reader meets the framework in the companion, so a stale key-result box
-         misdescribes what is proved.
-READ     tools/process/document-workflow.md
-
-## R-SCRIPTS  `scripts/` is the build scripts' only home. There is no mirror.
-TRIGGER  you are editing, adding, or looking for a PDF build script.
-RULE     edit the file in `scripts/` and commit it like any other source file — there is no
-         copy step. A new script gets a row in `scripts/README.md` in the same commit. The
-         fonts ship beside them under `scripts/fonts/` with their licences, so a clone can
-         actually build; if a font is added or replaced, read its `name` table id 13 and ship
-         whatever licence it declares. The private-only scripts emit no tracked artifact ⚠ AND
-         "EMITS" WAS THE WRONG TEST: `build_bottom_matrix.py` passed it while SUPPLYING the whole
-         data table of a published page, so it moved here 2026-08-29. Ask what a script FEEDS.
-COST     the retired mirror asked a human to remember a copy step while `register.md`
-         fingerprinted only the PRIVATE copy — so the PUBLISHED script sat outside the
-         integrity check and drifted three months unnoticed. A mirror plus a discipline adds
-         a way to be wrong and removes the way to detect it.
+## R-SCRIPTS  `scripts/` holds the CI reports and the Markdown generators. No mirror.
+TRIGGER  you are editing, adding, or looking for a script under `scripts/`.
+RULE     edit it there and commit it like any other source file; a new script gets a row in
+         `scripts/README.md` in the same commit. Ask what a script FEEDS, not what it emits.
+COST     a private mirror once left the PUBLISHED script outside every check for three months.
 READ     tools/process/repository-layout.md
 
 ## R-LEANPDF  Verify a Lean encoding at the source before stating it anywhere.
-TRIGGER  you are about to state a Lean type name, constructor, or theorem STATUS in a PDF,
-         companion, README, or correspondence.
+TRIGGER  you are about to state a Lean type name, constructor, or theorem STATUS in a
+         README, a `.md` page, or correspondence.
 RULE     open the actual `.lean` file and check; never rely on memory or prior documentation.
          No automated checker covers status labels or encoding descriptions — the session
-         workflow IS the mechanism, so cross-check the PDF script and companion in the same
-         session as any Lean status change. File references in CHECKABLE surfaces carry the
+         workflow IS the mechanism, so cross-check README, `CLAIMS.md` and the ride-along `.md`
+         in the same session as any Lean status change. File references in CHECKABLE surfaces carry the
          FULL repository path (`ZeroParadox/<Domain>/<Name>.lean`); declaration names stay
-         BARE and unprefixed; flowing companion prose may use a bare basename. Rollout is
+         BARE and unprefixed; flowing prose may use a bare basename. Rollout is
          as-touched, never a retrofit round.
 COST     a full path fails LOUD when a file moves; a bare basename fails SILENT — plausible
          and pointing nowhere. `Fin 2` survived in three surfaces after the Lean moved to
@@ -735,10 +685,9 @@ READ     tools/process/shell-conventions.md
 TRIGGER  a document is versioned up, an open question closes, a claim's status changes, or a
          document is added or archived.
 RULE     audit BOTH files. Preserve the section order in each — do not add top-level
-         sections, reorder, or drop terminal ones without agreement. `check_hashes.py`
-         mechanically compares `register.md` against README's Framework table on every run,
-         joined on the PDF FILENAME, never the `ZP-X` code (four register rows begin `ZP-J`).
-         Check GUIDE's link TARGETS resolve, and never sync a version into it. Where a
+         sections, reorder, or drop terminal ones without agreement. README's layer table
+         points at the Lean; the layer PDFs live only in the v6.0 archive. Check every link
+         TARGET in both files resolves, and never sync a version into it. Where a
          document's STATUS could mislead — speculative, superseded, a development artifact —
          say so in its own opening because it is TRUE, not because a linkage rule fired.
 COST     the retired transparency-notice rule bound seven files and exactly one honoured it,
@@ -759,7 +708,7 @@ RULE     ask: is this the CENTRAL claim of its section, or infrastructure for so
          occupancy is settled chart by chart; MC-1 is "the bottom family" and gets NO
          new readable name, because its object already has one — the diagonal fixed point.
          Keep every formal handle; never rename or remove an identifier. AX-1 is retired:
-         its SHAPE is Theorem T-SNAP (never an axiom); its OCCURRENCE is a separate commitment.
+         its SHAPE is Theorem T-SNAP (never an axiom); its OCCURRENCE: the `CLAIMS.md` DA-1 row.
 COST     the prefixes go stale as status changes and the label then misdescribes what is
          proved: CC-2's "Conditional Claim" outlived its own upgrade, and MC-1's numerical
          identity is RETIRED as ill-typed — `x = y` across distinct categories was never a
@@ -781,7 +730,7 @@ COST     issues are the public record of what is open or contested; an issue tha
          seeking validation converts a transparency mechanism into an outreach one.
 READ     tools/process/naming-and-labels.md
 
-## R-FRAMEWORK  The layer dependency order, and the one substantive commitment.
+## R-FRAMEWORK  The layer dependency order, and AX-B1 as a precondition.
 TRIGGER  you need the framework's shape, or are about to describe a layer's status.
 RULE     dependency order: **ZP-A** (lattice) → **ZP-B** (p-adic) → **ZP-C** (information) →
          **ZP-D** (state) → **ZP-E** (DA-1 / T-SNAP). **ZP-G** (category) → **ZP-H** (bridge)
@@ -789,15 +738,14 @@ RULE     dependency order: **ZP-A** (lattice) → **ZP-B** (p-adic) → **ZP-C**
          the initial-object half of AX-G1 are grounded, not novel; AX-G1's no-terminal half is
          ZP-G's own commitment — in ZP-A it is the optional hypothesis `HasNoTop`
          (`ZeroParadox/Order/Lattice.lean`), which the two-state carriers `MachinePhase` and
-         `OntologicalStates` do not satisfy. **AX-B1 is the framework's ONE substantive
-         modelling commitment** — discrete Boolean existence, not a continuum of partial
-         states — so never call it "directly verifiable" or "not a novel commitment"; the
-         `decide` proof only checks the two states are distinct GIVEN the two-element type.
-         AX-1 is retired (Tim, 2026-09-14): its shape is Theorem T-SNAP, its occurrence the
-         occurrence commitment.
-COST     the ZP-C forcing lemmas discharge the no-half-state worry but force only the
-         >=2-outcome lower bound; the residual commitment is DISCRETENESS, which they do not
-         eliminate and which the reals lack — the snap fails there (`f_snap_impossible`).
+         `OntologicalStates` do not satisfy. **AX-B1 is a PRECONDITION, a chart choice, never
+         "the one substantive commitment"** (rulings 100, 119): which chart steps off its least
+         element at a nonzero dial is `stepOff_mass` (`ZeroParadox/Information/Dial.lean`), both charts
+         `two_charts_snap`. Never call it "directly verifiable": `decide` only checks the two states
+         distinct GIVEN the two-element type. AX-1 is retired: shape T-SNAP; occurrence: `CLAIMS.md` DA-1 row.
+COST     the ZP-C forcing lemmas force only the >=2-outcome lower bound; what they leave is the chart
+         choice and MP-1's minimality (exactly two outcomes) — the discrete chart steps at any nonzero
+         dial, the reals never do (`f_snap_impossible`). The archived v6.0 PDFs keep the old wording.
 READ     tools/process/repository-layout.md
 
 ## R-HANDOFF  "Update the handoff" is a compound action defined in the file itself.
@@ -820,6 +768,8 @@ RULE     write `.claude-local/notes/<topic>_YYYY-MM-DD.md` now, without being as
          `.lean` docstring, `CLAUDE.md`, or a memory — because the note is the draft and being
          pointed at from a read surface is the durable act. Active notes only in `notes/`; open
          work in `notes/future-research/`; history in `notes/archive/`. Prefer KEEP when torn.
+         A VOCABULARY problem surfaced by anyone goes to `.claude-local/vocabulary_reference.md`
+         the same session — both directions, wrong-term and needs-a-gloss.
 COST     only ~10% of 767 notes were ever referenced again, and on one day four findings were
          rediscovered the slow way while the relevant note sat unread. Worse, a note recording
          PENDING work goes FALSE the moment the work is done — never act on a note's

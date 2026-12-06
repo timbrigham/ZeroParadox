@@ -113,14 +113,14 @@ CELLS = {
         "INV": "na: ZPSemilattice states no INVOLUTION and no ∞-counterpart, so there is nothing for z↦1/z to swap ⊥ WITH. ⚠ NOT that no member has a top: `trivialZPSemilattice : ZPSemilattice Unit` has ⊥=⊤ - the earlier reason said so and was refuted 2026-08-29 by the corpus's own standing control. ⚠ An earlier draft of THIS text also cited Bool, which is not a `ZPSemilattice` member at all",
         "CONC": "selfApp_bot_is_both_extremal*", "SELF": "derived_bot_self_mem*",
         "GEN": "na: ZPSemilattice STATES no infinite joins, so ⊔ₙfⁿ(⊥) is not expressible from the class alone; ε₀-generation lives in the ordinal row. ⚠ NOT that no member has them: `CompleteLattice Unit` exists and `trivialZPSemilattice` is a member - the class/member slip corrected in the INV cell above, swept here 2026-08-29",
-        "DYN": "out t_snap_derived (⊥=c₀ departs to c₁ - source/μ)",
+        "DYN": "out* t_snap_derived (the step off c₀, ⊥ of MachinePhase, to c₁ is an ascending join; shape only, that it occurs follows from the occurrence commitment together with DA-1 - source/μ)",
     },
     "p-adic (ℚ₂/ℤ₂)": {
         "CANT": "padic_bottom_not_initial", "NARR": "fB_bottom_is_limit", "MEAS": "addVal_bot",
         "INV": "rInv_swaps (Riemann sphere 0↔∞)",
         "CONC": "q2_zero_is_fixed", "SELF": "valuation_bot_is_quine*",
         "GEN": "na: ν-limit (inverse limit of balls) - carries inbound dynamics, not GEN (μ/ν fork)",
-        "DYN": "in contraction_orbit_tendsto_zero (converge) + c3_irreversible (arrival is a jump) - sink/ν",
+        "DYN": "in contraction_orbit_tendsto_zero (orbits of multiplication by a c with ‖c‖ < 1 converge to 0 of ℚ₂) - sink/ν; c3_irreversible (no continuous path into 0 of ℚ₂) is direction-free, since no path leaves 0 either (the two-distinct-endpoints example after it in ZeroParadox/Valuation/Padic.lean), so it does not set the direction",
     },
     "Info (ZPC)": {"MEAS": "t2_diverges",
         "CANT": "description_instantiation_gap_closed*",
@@ -128,7 +128,7 @@ CELLS = {
         "INV": "na: −log prob↔info is a coordinate change, not a ⊥↔∞ involution",
         "CONC": "na: no self-application operation on surprisal / distributions",
         "SELF": "da1_closed_concrete*", "GEN": "na: unbounded ascent, with no distinct level above it constructed - GEN asks the floor to generate the tower over it, and nothing here builds one",
-        "DYN": "out* t_snap_derived (snap off the machine null c₀; ZP-E bridge)"},
+        "DYN": "out* t_snap_derived (snap off the machine null c₀; ZP-E bridge; shape only, that it occurs follows from the occurrence commitment together with DA-1)"},
     "#4 Kleisli (Fin 0)": {
         "CANT": "kleisli_bottom_not_zero", "NARR": "fC_zero_isInitial",
         "MEAS": "na: the empty type carries no distribution at all, so no scalar exists to diverge. ⚠ `IsEmpty (PMF (Fin 0))` elaborates, so the stronger mark - a proved obstruction (✗) rather than a category error - is AVAILABLE and unbuilt as of 2026-08-29. Upgrading it costs one theorem; the mark stays ∅ until that theorem exists, because a cell may not cite a witness the corpus does not contain",
@@ -160,7 +160,7 @@ CELLS = {
         "CONC": "na: DEGENERATE, and that is the finding. The cone apex is a SUBSINGLETON, so `ContinuousMap.id` is an intrinsic self-map and EVERY self-map fixes every point - CONC holds VACUOUSLY, carrying no content about this bottom. ⚠ The earlier reason claimed no self-map exists; that was refuted by compilation 2026-08-29. No ZP witness is cited because none is owed for a degeneracy",
         "SELF": "na: SELF asks for a DIAGONAL (a self-application whose fixed point is the object), which the limit object does not carry. ⚠ Not that it has no self-map at all - the apex is a subsingleton and `ContinuousMap.id` is one; that degeneracy is recorded under CONC",
         "GEN": "na: ν-limit ({0} as a topological limit) - carries inbound dynamics, not GEN (μ/ν fork)",
-        "DYN": "in* c3_irreversible (topological no-return; stated on ambient Q₂) - sink/ν"},
+        "DYN": "in* c3_irreversible (no continuous path into 0 of ℚ₂, stated on ambient ℚ₂; direction-free, since no path leaves 0 either, so the inbound direction is inherited from the p-adic row's contraction_orbit_tendsto_zero) - sink/ν"},
     "#2 Markov (attractor)": {
         "CANT": "markov_node_no_universal_property", "NARR": "markov_node_irreducible_rescue*",
         "MEAS": "na: a probability distribution - no finite value diverges at it",
@@ -168,7 +168,7 @@ CELLS = {
         "CONC": "exists_stationary",
         "SELF": "na: no self-application; its fixed point is CONC, no self-similarity",
         "GEN": "na: ν-attractor - carries inbound dynamics, not GEN (μ/ν fork)",
-        "DYN": "in doubly_stochastic_mean_ergodic (converge) + fullMix_not_injective (that one chain is lossy) - sink/ν",
+        "DYN": "in doubly_stochastic_mean_ergodic (time averages of a doubly stochastic kernel converge) + fullMix_not_injective (that one chain is lossy) - sink/ν",
     },
     "Kleene (quine, ZPK)": {
         "CANT": "self_halting_undecidable", "NARR": "kleene_quine_is_bot",
@@ -176,7 +176,7 @@ CELLS = {
         "INV": "na: programs carry no ∞-counterpart for an inversion to swap the bottom WITH. ⚠ NOT that no involution exists - `Equiv.swap` on two distinct codes is one, compiled 2026-08-29. Narrowed to the half that stands, matching the Markov INV correction",
         "CONC": "computational_quine_exists", "SELF": "quine_period_is_goedel",
         "GEN": "na: self-coincident fixed point (reading ⊥ as the quine itself is the KleeneStructure requirement, botCode_is_quine, not a theorem) - carries SELF, not floor-generates-tower",
-        "DYN": "in quine_encodings_approach_bot (encodings approach ⊥; a static point)",
+        "DYN": "in* quine_encodings_approach_bot (for every ε > 0 some quine's 2-adic encoding 2^(encode c) lies within ε of ℤ_[2]'s 0, a carrier other than the codes; an existence statement through the 2-adic bridge, not a converging orbit, so ↓* here means points approach ℤ_[2]'s 0)",
     },
     "ε₀ (ordinal, ZPL/M)": {
         "CANT": "kruskal_is_wqo_not_descent*",
@@ -197,8 +197,8 @@ CELLS = {
         # slots, and nothing that iterates SLOTS reads it.
         "NOTE": "Control: every ZPSemilattice carries an AbstractSelfApp, trivialSelfApp, whose map is "
             "the constant map to ⊥ of that ZPSemilattice; there ⊥ still occupies the Quine-atom role "
-            "(the CONTROL example after selfApp_quine_role_iff in "
-            "ZeroParadox/Settheory/QuineDichotomy.lean), so that occupancy comes from the class "
+            "(the trivialSelfApp CONTROL example in ZeroParadox/Settheory/QuineDichotomy.lean, which "
+            "applies selfApp_quine_role_iff at trivialSelfApp), so that occupancy comes from the class "
             "fields, whatever the map is",
     },
 }
@@ -272,8 +272,11 @@ READOUT = """\
   (↑, depart FROM ⊥ irreversibly) - now merged into one directional column. ⊥'s dynamics is single-
   directional, set by its μ/ν polarity: **source (μ/initial) → ↑ outbound; sink (ν/limit/attractor) → ↓
   inbound; seam (μ=ν zero object) → ↕ both.** The apparent "both" of p-adic and Markov was a MIS-FILING:
-  `c3_irreversible` (no continuous path TO 0 - the *arrival* is a jump) and `fullMix_not_injective` (one
-  chain, `fullMix`, is lossy toward its stationary state) are inbound-irreversibility, not departures - re-sorted to ↓. So ↕
+  `c3_irreversible` (no continuous path TO 0) is DIRECTION-FREE - the two-distinct-endpoints `example` after
+  it in `ZeroParadox/Valuation/Padic.lean` rules out a path between any two distinct points, so none leaves 0
+  either - and sets neither direction; p-adic's ↓ comes from `contraction_orbit_tendsto_zero`. And
+  `fullMix_not_injective` (one chain, `fullMix`, is lossy toward its stationary state) is
+  inbound-irreversibility, not a departure. Both rows re-sorted to ↓. So ↕
   is a SEAM diagnostic; the only genuine ↕ is Hilbert (ε₀ shows ↕ because its row IS the snap-arc 0→ε₀).
 
 **SELF has two sub-senses (#5-Hilbert probe 2026-06-30).** self-APPLICATION (Kleene-quine: a code acts on

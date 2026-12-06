@@ -23,6 +23,13 @@ same applies to `ls` for a listing `Glob` can produce.
 session start, and prepending `cd` builds a compound command string that **misses the allowlist**,
 which triggers avoidable permission prompts and has caused repeated failures.
 
+⚠ **A WORKTREE AGENT IS THE EXCEPTION: it prefixes EVERY command with `Set-Location <worktree>;`.**
+The rule above is true for the main checkout only. The working directory resets to the main checkout
+between tool calls, so a `cd` into a worktree does not survive to the next call, and an unprefixed
+command silently runs against the MAIN checkout (`CWD-1`, 2026-09-20: a worktree agent's first build
+pass overwrote four files in the shared checkout). `gitRobot worktree(action='add')` says the same in
+its returned `note`. Briefs that hand an agent a worktree carry this line.
+
 ## Every external process gets `timeout: 300000`
 
 Any call that runs an external process — a PDF build script, `lake build`, `python <script>` — takes

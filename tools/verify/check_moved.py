@@ -54,26 +54,48 @@ SELF = common.self_rel(__file__)
 # ⚠ Do NOT post-process the patterns to add this. The first fix chained two `.replace` calls and
 # the second mangled the `[\\/]` the first had just inserted — seven controls failed at once.
 SEP = r"[\\/]"
+_RETIRED = "retired at v7.0 (was %s; the v6.0 DOI is the archive)"
 _VERIFY = ("hooks batch report guards vendored gate_round debaseline selfheal ship where "
-           "check_classes check_hashes check_invariants check_modal check_paths check_poles "
+           "check_classes check_invariants check_modal check_paths check_poles "
            "check_pov check_prose check_release_ready").split()
 MOVED = [(r"\.claude-local" + SEP + r"%s\.py" % n, "tools/verify/%s.py" % n) for n in _VERIFY]
+# `check_hashes` left `tools/verify/` at v7.0 with the PDFs; a stale private path to it still fires.
+MOVED += [(r"\.claude-local" + SEP + r"check_hashes\.py",
+           "retired at v7.0 (was tools/verify/check_hashes.py; the v6.0 DOI is the archive)")]
 MOVED += [(r"\.claude-local" + SEP + re.escape(n), "tools/verify/%s" % n) for n in
           ("class_baseline.txt", "modal_baseline.txt", "pov_baseline.txt", "prose_baseline.txt",
            "decl_baseline.txt", "vendored_files.txt",
            "proposed_pre_commit_hook.sh", "proposed_pre_push_hook.sh")]
-MOVED += [(r"\.claude-local" + SEP + re.escape(n), "scripts/%s" % n) for n in
+# (v7.0: the PDF build layer is retired; a stale private path to it is still reported.)
+MOVED += [(r"\.claude-local" + SEP + re.escape(n), _RETIRED % ("scripts/" + n)) for n in
           ("zp_utils.py", "scan_pdfs.py", "PDF_Rendering_Standards.md")]
 # ⚠ ENUMERATED, NOT GLOBBED. `\.claude-local/build_.*\.py` looks right and is wrong: five build
 # scripts (build_bottom_matrix, build_claim_map, build_padicbridge, build_zp_reals_companion,
 # build_zpj_bridge_companion) were never mirrored and legitimately stayed private, so a glob
 # reports their own correct self-references as stale. Caught on this checker's first run. A rule
 # that fires on correct code is the cry-wolf shape this project says to narrow, not tolerate.
-_MOVED_BUILDS = sorted(
-    f for f in os.listdir(os.path.join(REPO, "scripts"))
-    if f.startswith("build_") and f.endswith(".py")
-) if os.path.isdir(os.path.join(REPO, "scripts")) else []
-MOVED += [(r"\.claude-local" + SEP + re.escape(f), "scripts/" + f) for f in _MOVED_BUILDS]
+# ⚠⚠ v7.0: A LITERAL, NO LONGER A DIRECTORY LISTING. This was `os.listdir("scripts")`, so the day
+# the PDF builders are deleted their 39 rules would vanish with them — a stale `.claude-local/` path
+# to one would silently stop being reported, and the PAT-1 pin would go red for a deletion nobody
+# meant as a detector change. Frozen at the 43 builders `scripts/` held on 2026-11-30: the four
+# markdown generators still live there; the PDF builders are RETIRED with the PDFs (rulings 57-62,
+# 133-137a), and a reference to one is still stale, so it keeps its rule and names the retirement.
+_GENERATORS = ("build_bottom_matrix.py", "build_dictionary_map.py", "build_manifest.py", "build_snap_map.py")
+_RETIRED_BUILDERS = ("build_foreword.py", "build_tools.py", "build_zp_choice_free_core.py",
+    "build_zpa.py", "build_zpa_companion.py", "build_zpb.py", "build_zpb_companion.py",
+    "build_zpc.py", "build_zpc_companion.py", "build_zpd.py", "build_zpd_companion.py",
+    "build_zpe.py", "build_zpe_companion.py", "build_zpf.py", "build_zpf_companion.py",
+    "build_zpg.py", "build_zpg_companion.py", "build_zph.py", "build_zph_companion.py",
+    "build_zph_native_addendum.py", "build_zpi.py", "build_zpi_companion.py", "build_zpj.py",
+    "build_zpj_afa_addendum.py", "build_zpj_companion.py", "build_zpj_keystone_addendum.py",
+    "build_zpj_wheel_addendum.py", "build_zpj_wheel_companion.py", "build_zpk.py",
+    "build_zpk_companion.py", "build_zpl.py", "build_zpl_companion.py", "build_zpm.py",
+    "build_zpm_companion.py", "build_zpn.py", "build_zpp.py", "build_zpq.py", "build_zpr.py",
+    "build_zpr_addendum.py")
+_MOVED_BUILDS = sorted(_GENERATORS + _RETIRED_BUILDERS)
+MOVED += [(r"\.claude-local" + SEP + re.escape(f), "scripts/" + f) for f in _GENERATORS]
+MOVED += [(r"\.claude-local" + SEP + re.escape(f), _RETIRED % ("scripts/" + f))
+          for f in _RETIRED_BUILDERS]
 MOVED += [(r"\.claude-local" + SEP + "commands" + SEP, ".claude/commands/")]
 # ⚠ 2026-09-03: round state moved to the repo ROOT, tracked at `round: 0`, so each worktree gets
 # its own by checkout — a worktree IS an arc. It was listed below as private-and-never-moved,

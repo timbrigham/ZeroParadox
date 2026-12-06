@@ -156,6 +156,26 @@ theorem succ_realized_by_doubling :
 theorem withTopInt_has_negative : ∃ z : WithTop ℤ, z < 0 :=
   ⟨((-1 : ℤ) : WithTop ℤ), by exact_mod_cast (by norm_num : (-1 : ℤ) < 0)⟩
 
+-- Statement: CONTROL, an element below `0` alone does not rule out an order isomorphism, since an
+-- order isomorphism need not fix `0`: one `WithBot ℕ ≃o ℕ` exists, and every one moves `↑0`.
+example : Nonempty (WithBot ℕ ≃o ℕ) ∧
+    ∀ e : WithBot ℕ ≃o ℕ, e ((0 : ℕ) : WithBot ℕ) ≠ 0 :=
+  ⟨⟨orderIsoNatOfLinearSuccPredArch⟩, fun e h =>
+    WithBot.coe_ne_bot (e.injective (h.trans (map_bot e).symm))⟩
+
+-- Statement: what does rule it out: `ℕ∞` has a least element and `WithTop ℤ` has none, so no order
+-- isomorphism `ℕ∞ ≃o WithTop ℤ` exists.
+example : IsEmpty (ℕ∞ ≃o WithTop ℤ) := by
+  refine ⟨fun e => ?_⟩
+  have hmin : ∀ w, e ⊥ ≤ w := fun w => by
+    rw [← e.apply_symm_apply w]; exact e.monotone bot_le
+  cases h : e ⊥ with
+  | top => have := hmin ((0 : ℤ) : WithTop ℤ); rw [h] at this; exact absurd this (by simp)
+  | coe n =>
+    have := hmin ((n - 1 : ℤ) : WithTop ℤ); rw [h] at this
+    have : n ≤ n - 1 := by exact_mod_cast this
+    omega
+
 /-! ## § VI. BOTH BANKS — two valuations, independently supplied, advancing together
 
 The residue `ScaleDepthWitness.depthchain_iff_nonneg` exposed is that a depth index can be read back

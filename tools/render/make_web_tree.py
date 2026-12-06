@@ -120,7 +120,7 @@ def main():
     S.append(f'<text x="58" y="{ly}" font-size="12" font-weight="700" fill="#1b1b2b">Legend '
              f'— multi-role pairs shown in the strongest role; only bridges labelled · ◆ = hub</text>')
     leg = [("#2f5fd0", "", "bridge — proved directional transform"),
-           ("#1a9988", "", "core — cross-domain identity (Rosetta)"),
+           ("#1a9988", "", "core — cross-domain relation (Rosetta)"),
            ("#d98a16", 'stroke-dasharray="6 5"', "no-go — cross-domain obstruction"),
            ("#7a7a92", "", "trunk — hub is a face of ⊥ (the floor)")]
     for i, (c, da, t) in enumerate(leg):

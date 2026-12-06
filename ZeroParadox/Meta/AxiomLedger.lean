@@ -17,6 +17,13 @@ every non-auxiliary theorem (`Corpus.Audit.isAux` exempts by spelling) of
 `ZeroParadox/Computability/KleeneChoiceFree.lean`, `UniversalChoiceFree.lean` and this file has a row.
 -/
 
+-- Reading (cited, not claimed): `leanprover/comparator` (README read at commit `865edc14`) checks
+-- that listed theorems prove the same statement as a trusted challenge file and use no axioms beyond
+-- a permitted list; that README says it was merged into core as of Lean v4.35.0 as `lake comparator`.
+-- Per their own headers, `tools/verify/footprints.py` measures the axiom footprint of every
+-- `ZeroParadox.*` constant, and `ZeroParadox/Meta/Snapshot.lean` records each tracked declaration's
+-- axiom profile.
+
 open Lean
 
 namespace ZeroParadox.AxiomLedger

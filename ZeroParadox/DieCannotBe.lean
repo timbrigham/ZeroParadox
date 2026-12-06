@@ -27,6 +27,8 @@ import ZeroParadox.Settheory.Loeb
 import ZeroParadox.Settheory.Curry
 import ZeroParadox.Settheory.Tarski
 import ZeroParadox.Settheory.FixedPointFork
+import ZeroParadox.Settheory.ForkSchema
+import ZeroParadox.Settheory.ForkDuality
 import ZeroParadox.Category.LawvereTwoAdic
 import ZeroParadox.Multihomed.HilbertDiagonal
 import ZeroParadox.Order.UpAndOver
@@ -42,6 +44,7 @@ import ZeroParadox.Multihomed.InfoFunctor
 import Mathlib.CategoryTheory.Category.Preorder
 import ZeroParadox.Miniature
 import ZeroParadox.Valuation.PoleCorners
+import ZeroParadox.Computability.IterateComplexity
 import ZeroParadox.Reals.MarkovSpectralGap
 import ZeroParadox.Order.WellFoundedObstruct
 import ZeroParadox.Valuation.PoleCornersBridge
@@ -62,6 +65,12 @@ import ZeroParadox.Valuation.BranchingPerfect
 import ZeroParadox.Order.DieBranches
 import ZeroParadox.State.DieProjection
 import ZeroParadox.State.QubitDie
+import ZeroParadox.State.QubitInterference
+import ZeroParadox.State.QubitMotion
+import ZeroParadox.State.QubitSign
+import ZeroParadox.State.QubitCHSH
+import ZeroParadox.State.QubitLogic
+import ZeroParadox.State.QubitMerminSquare
 import ZeroParadox.State.FermiStepDie
 import ZeroParadox.Order.MotionFlips
 import ZeroParadox.Multihomed.TH3Die
@@ -70,9 +79,16 @@ import ZeroParadox.Multihomed.CollapseDie
 import ZeroParadox.Multihomed.LimitMotion
 import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Multihomed.TwoAdicBend
+import ZeroParadox.Multihomed.WeylTwist
 import ZeroParadox.DieSameness
 import ZeroParadox.Computability.GapDecoder
+import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Givens
+import ZeroParadox.Information.Dial
+import ZeroParadox.Order.AdjointTemplate
+import ZeroParadox.Ordinal.CnfLogFibres
+import ZeroParadox.Category.RoundingDie
+import ZeroParadox.Order.DieAdjoinedSymmetry
 
 set_option maxHeartbeats 400000
 
@@ -180,6 +196,27 @@ example : ¬ ∃ t : WithBot ℤ, IsTop t := by
   induction t using WithBot.recBotCoe with
   | bot => exact WithBot.not_coe_le_bot 0 (ht 0)
   | coe a => exact absurd (WithBot.coe_le_coe.1 (ht ((a + 1 : ℤ) : WithBot ℤ))) (by omega)
+-- One adjoined point, free or pinned (`ZeroParadox/Order/DieAdjoinedSymmetry.lean`):
+#check @ZeroParadox.perm_option_moves_none_iff   -- Statement: some permutation of `Option α` moves `none` iff `α` is inhabited
+#check @ZeroParadox.perm_option_fixes_none_iff   -- Statement: a permutation of `Option α` fixes `none` iff it is `Equiv.optionCongr e`, `e` a permutation of `α`
+#check @ZeroParadox.withBot_orderIso_fixes_bot   -- Statement: every order automorphism of `WithBot α` fixes ⊥ of `WithBot α`
+#check @ZeroParadox.withTop_orderIso_fixes_top   -- Statement: every order automorphism of `WithTop α` fixes ⊤ of `WithTop α`
+#check @ZeroParadox.adjoinedSource_sym_iff       -- Statement: when `none` steps to every other point and nothing else steps, the symmetries are the permutations fixing `none`
+#check @ZeroParadox.adjoinedHub_sym_iff          -- Statement: with two distinct points in `α`, the same for the undirected star at `none`; `Option Unit` is the CONTROL where it fails
+#check @ZeroParadox.perm_option_zmod2_fixes_none_iff -- Statement: on `Option (ZMod 2)`, the permutations fixing `none` are the translations `z ↦ z + d`
+#check @ZeroParadox.treeIso_fixes_root           -- Statement: every automorphism of the rooted 2-adic tree fixes its root
+-- Reading: CARRIER. How many points are adjoined and whether an adjoined point is pinned are two
+-- coordinates, not one. On `Option (Fin 2)`, one adjoined point throughout, the symmetry count is 6
+-- with no relation, 2 under a relation that pins `none`, 1 under the order of `WithBot (Fin 2)` (the
+-- counts in the home file § IV). A pinned adjoined point leaves exactly the symmetries of `Fin 2`
+-- (`perm_option_fixes_none_iff`), the count with none adjoined: a pinned point adds no symmetry and a
+-- free one adds four. On four points (`TriStep (Fin 2)`'s carrier) the undirected star at `none` has
+-- 6 symmetries, all permutations of the other three, and ⊥ with ⊤ adjoined over two incomparable
+-- points has 2. Read beside the rooted 2-adic tree, whose root every automorphism fixes
+-- (`treeIso_fixes_root`) and whose root has two neighbours (`root_adj_iff`,
+-- `ZeroParadox/Valuation/BoundaryGap.lean`): its symmetry at the root is the pinned case. That the
+-- unrooted tree's vertex is the free case on the same carrier, and that this one switch is what the
+-- corpus's other 2-versus-3 splits share, is not claimed here.
 -- Reading: CARRIER. An end approached from one side and not reached there is a cut point of this
 -- shape: a joint from below, a dual joint from above (`ZeroParadox/Order/DieJoints.lean`). If an end
 -- is adjoined as the limit of the finite stages, it is a joint with the stages as its lower side: ⊤ of `ℕ∞`
@@ -1140,6 +1177,11 @@ example : (ZeroParadox.runMotion (fun n : ℕ => some (n + 1))).StageClosure Set
   · exact (ZeroParadox.runMotion_run_diverges (fun n : ℕ => some (n + 1)) (s := id)
       (fun _ => rfl)).2
 #check @ZeroParadox.runMotion_run_diverges      -- Statement: along a run of the motion no stage is a landing and the closure is undefined
+#check @ZeroParadox.mem_eval_codeStepOpt_iff    -- Statement: `done x ∈ eval codeStepOpt (ev c n halt)` iff `x ∈ eval c n` (`ZeroParadox/Computability/OffsetReader.lean` § II)
+#check @ZeroParadox.isRun_codeStep_eq           -- Statement: every run `r` of `Motion.ofFun codeStep` is `t ↦ codeRun t (r 0)`
+-- Reading: two run forms for one machine. With the total step `codeStep` a halting run stutters at
+-- `done` and is a `Motion.IsRun`; with `codeStepOpt` it is a member of the set form (UP at the start is
+-- defined) and of no run form, by `runMotion_run_diverges` (the control in OffsetReader § II).
 -- Statement: the delay face: for `f a = some b`, the delayed runs from `a` and from `b` are weakly
 -- bisimilar (Mathlib `Computation.Equiv`); the proof unfolds the step as one `think`.
 example {σ : Type} (f : σ → Option σ) {a b : σ} (h : f a = some b) :
@@ -2577,6 +2619,10 @@ example {α : Type} [CompleteLattice α] (f : α →o α) :
     (∃! y, (ZeroParadox.Motion.ofFun f).SelfOnlyAt y) ↔ f.lfp = f.gfp :=
   (existsUnique_congr fun y => ZeroParadox.Motion.selfOnlyAt_ofFun_iff f y).trans
     (ZeroParadox.fork_collapse_iff f).symm
+#check @ZeroParadox.forkCollapses_iff_existsUnique_fixed -- Statement: the same fork as initial algebra (`lfp`) against terminal coalgebra (`gfp`): the canonical comparison is an isomorphism iff `f` has a unique fixed point (`ZeroParadox/Settheory/ForkSchema.lean`)
+#check @ZeroParadox.forkCollapsesCF_iff_existsUnique_fixed -- Statement: the same equivalence over explicit universal properties (`IsInitialAlgebra`, `IsTerminalCoalgebra`), with no `Classical.choice`
+#check @ZeroParadox.forkComparisonCF_op -- Statement: under the opposite category the ends swap (terminal coalgebra to initial `F.op`-algebra, initial algebra to terminal `F.op`-coalgebra) and the comparison is the same morphism read in `Cᵒᵖ`, so collapse is self-dual (`forkCollapsesCF_op_iff`, `ZeroParadox/Settheory/ForkDuality.lean`)
+#check @ZeroParadox.idPF_fork_not_collapses -- Statement: for the one-child polynomial functor on `Type`, that comparison is never an isomorphism, at any chosen initial algebra and terminal coalgebra
 #check @ZeroParadox.Motion.selfOnlyAt_ofFun_lfp  -- Statement: the existence half: on a complete lattice, for a monotone `f`, `f.lfp` steps to itself only in `ofFun f` (`OrderHom.map_lfp`)
 #check @ZeroParadox.Motion.not_monotone_of_forall_leavesAt -- Statement: so if `ofFun f` steps elsewhere at every point of a complete lattice, `f` is not monotone; one way
 -- Statement: `Bool` negation, which steps elsewhere at every point, is not monotone, through it.
@@ -2967,6 +3013,10 @@ example : (ZeroParadox.Motion.ofFun Nat.pred).SelfOnlyAt 0 :=
 -- x once it first visits x; such states are called absorbing"); the corpus uses the term at
 -- `blockKernel_pure0_stationary` (`ZeroParadox/Computability/MarkovNuUniversal.lean`). A transition
 -- matrix gives every state a step, so the second set's points with no step have no counterpart there.
+#check @ZeroParadox.not_subordinate_of_noStepAt -- Statement: CONTROL: at a point with no step, no Markov kernel gives full mass to the steps out of it (`ZeroParadox/Information/Dial.lean` § XI)
+#check @ZeroParadox.ofFun_kernel_dirac          -- Statement: CONTROL: a kernel subordinate to `Motion.ofFun g` gives `{g a}ᶜ` mass 0 at every `a`
+#check @ZeroParadox.ae_isRun                    -- Statement: the positive half of the two CONTROLs above: if a Markov kernel `K` is subordinate to `M` and the step relation is a measurable set of pairs, almost every run from `x₀` is a run of `M`
+#check @ZeroParadox.ae_leaves_iff               -- Statement: with measurable single points (`MeasurableSingletonClass`), under the chain law of a supplied Markov kernel `K` from `x₀`, almost every run leaves `x₀` iff `K x₀ {x₀}ᶜ > 0`; both directions
 -- Statement: ZP-A's join step `a → a ⊔ z` raises in the induced order, so
 -- `eq_of_step_le_of_stepRaises` re-derives `t_snap_irreversible`.
 example {L : Type*} [ZeroParadox.ZPSemilattice L] {x y : L} (hle : ZeroParadox.ZPSemilattice.le x y)
@@ -3598,7 +3648,81 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.qubit_flip_fixes_plus        -- Statement: σ_x fixes `|0⟩ + |1⟩`
 #check @ZeroParadox.qubit_perp_moves_plus        -- Statement: `|0⟩ + |1⟩` is not in the orthocomplement of its own line
 #check @ZeroParadox.qubit_flip_perp_agree_at_poles -- Statement: on complex lines, σ_x-image equals orthocomplement at `|0⟩` and `|1⟩`; at `|0⟩ + |1⟩` σ_x fixes the line and the orthocomplement differs from it
-#check @ZeroParadox.signDie                      -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
+#check @ZeroParadox.interference_separation      -- Statement: real Hadamard against `coinStep`: same one-step Born weights from `ket0R`, two steps give `ket0R` against outcome-1 mass `1/2` (`ZeroParadox/State/QubitInterference.lean`)
+#check @ZeroParadox.fullMix_transferMatrix_eq_coinStep -- Statement: `coinStep` is the transfer matrix `P fullMix`
+#check @ZeroParadox.orthostochastic_mem_doublyStochastic -- Statement: the entrywise square of a real orthogonal matrix is doubly stochastic
+#check @ZeroParadox.hadamard_exchanges_lines     -- Statement: INVERSION: the involution `hadamard` exchanges the lines through `ket0R` and `ketPlusR`, and conjugates `proj0R` and `coinStep` into each other
+#check @ZeroParadox.Motion.reverse_ofFun_eq_ofFun_iff -- Statement: the reverse of `ofFun g` is `ofFun h` iff `h` is a two-sided inverse of `g` (`ZeroParadox/State/QubitMotion.lean`)
+#check @ZeroParadox.Motion.reverse_ofFun_eq_self_iff -- Statement: `ofFun g` equals its reverse iff `g` is an involution
+#check @ZeroParadox.reverse_ofFun_mulVec_orthogonal -- Statement: for orthogonal `A`, the reverse of `ofFun (A *ᵥ ·)` is `ofFun (Aᵀ *ᵥ ·)`
+#check @ZeroParadox.orthogonal_reversible_iff    -- Statement: for orthogonal `A`: `DetailedBalance A` at weight `1` iff `Aᵀ = A` iff `A * A = 1` iff `ofFun (A *ᵥ ·)` equals its reverse
+#check @ZeroParadox.hadamardMotion_reverse       -- Statement: `ofFun (hadamard *ᵥ ·)` equals its reverse, and `DetailedBalance hadamard` holds at weight `1`
+#check @ZeroParadox.quarterTurn_separates        -- Statement: CONTROL: the quarter turn is orthogonal, its reverse motion is its transpose's motion, it is not symmetric, its motion differs from its reverse, no positive weight gives `DetailedBalance`
+#check @ZeroParadox.quarterTurn_detailedBalance_iff -- Statement: `DetailedBalance quarterTurn π` iff `π 1 = -π 0`
+#check @ZeroParadox.quarterTurn_entrywise_sq     -- Statement: the quarter turn and its transpose have the same entrywise square, the swap matrix, which meets `DetailedBalance` at weight `1`
+#check @ZeroParadox.up_orthogonal_eq_one         -- Statement: a motion whose total UP is `x ↦ A *ᵥ x` with `A` orthogonal has `A = 1`
+#check @ZeroParadox.hadamard_not_up              -- Statement: no motion has total UP `x ↦ hadamard *ᵥ x`
+#check @ZeroParadox.corner_proj0HadamardMotion   -- Statement: with UP `proj0R` and OVER `hadamard`, the corner fires from `ket0R`, landing at a point of squared norm `coinStep 0 0`
+#check @ZeroParadox.not_corner_hadamardMotion    -- Statement: CONTROL: with UP the identity and OVER `hadamard`, the corner does not fire
+#check @ZeroParadox.born_at_corner               -- Statement: UP by `proj0R` or `proj1R` after `A` from a basis vector has squared norm the matching entry of `A.map (· ^ 2)`
+#check @ZeroParadox.rotationMatrix_eq_planeConformalMatrix -- Statement: `rotationMatrix θ` is the matrix of Mathlib's `planeConformalMatrix (cos θ) (sin θ)` (`ZeroParadox/State/QubitSign.lean`)
+#check @ZeroParadox.toMatrix_rotation_circleExp  -- Statement: `rotationMatrix θ` is the matrix of Mathlib's `rotation (Circle.exp θ)` in `Complex.basisOneI`
+#check @ZeroParadox.rotationMatrix_add           -- Statement: `rotationMatrix (θ + φ) = rotationMatrix θ * rotationMatrix φ`
+#check @ZeroParadox.rotationMatrix_pi            -- Statement: `rotationMatrix π = -1`
+#check @ZeroParadox.rotationMatrix_add_pi_div_two -- Statement: `rotationMatrix (θ + π / 2) = rotationMatrix θ * quarterTurn`
+#check @ZeroParadox.rotationMatrix_nat_mul_pi_div_two -- Statement: `rotationMatrix (n * (π / 2)) = quarterTurn ^ n`
+#check @ZeroParadox.hadamard_eq_rotationMatrix_mul_pauliZR -- Statement: `hadamard = rotationMatrix (π / 4) * pauliZR = pauliZR * rotationMatrix (-(π / 4))`
+#check @ZeroParadox.hadamard_ne_rotationMatrix   -- Statement: `hadamard` has determinant `-1` and equals no `rotationMatrix θ`
+#check @ZeroParadox.rot4_two_steps_neg_of_intertwines -- Statement: a map `c` with `c (rot4 x) = quarterTurn *ᵥ c x` has `c (rot4 (rot4 x)) = -c x`
+#check @ZeroParadox.rot4PlaneChart_two_steps     -- Statement: `rot4PlaneChart (rot4 (rot4 x)) = -rot4PlaneChart x`
+#check @ZeroParadox.rot4ZeroChart_no_intertwiner -- Statement: CONTROL: no matrix intertwines `rot4` through `rot4ZeroChart`
+#check @ZeroParadox.rot4_parityChart             -- Statement: CONTROL: through `rot4ParityChart`, `rot4` is the swap matrix and two steps return the same vector
+#check @ZeroParadox.boolSwap_chart_eq_zero_of_mul_self_eq_neg_one -- Statement: CONTROL: a map intertwining the swap of `Bool` with a matrix squaring to `-1` is `0`
+#check @ZeroParadox.halfTurn_entrywise_sq        -- Statement: CONTROL: the entrywise square of `quarterTurn * quarterTurn` is `1`
+#check @ZeroParadox.rotationMatrix_pi_mulVec     -- Statement: `rotationMatrix π *ᵥ v = -v` for every `v` (`ZeroParadox/State/QubitSign.lean` § IV)
+#check @ZeroParadox.axisEmbed_neg                -- Statement: `axisEmbed (-n) = rotationMatrix π *ᵥ axisEmbed n`, where `axisEmbed n = (n, 0)`
+#check @ZeroParadox.axisEmbed_neg_reflection     -- Statement: `axisEmbed (-n) = axisReflection *ᵥ axisEmbed n`, where `axisReflection = [[-1, 0], [0, 1]] = -pauliZR`
+#check @ZeroParadox.axisReflection_not_rotation  -- Statement: CONTROL: `axisReflection` has determinant `-1` and equals no `rotationMatrix θ`
+#check @ZeroParadox.halfTurn_axisReflection_off_axis -- Statement: CONTROL: on `(0, 1)` the half turn gives `(0, -1)` and `axisReflection` gives `(0, 1)`
+#check @ZeroParadox.quarterTurn_leaves_axis      -- Statement: CONTROL: `quarterTurn *ᵥ axisEmbed 1 = (0, 1)`, which no `axisEmbed n` equals
+#check @ZeroParadox.rotationMatrix_preserves_axis_iff -- Statement: `rotationMatrix θ` sends `(1, 0)` into the first axis iff it is `1` or `-1`; both directions
+#check @ZeroParadox.chsh_abs_le_two_of_sq_eq_one -- Statement: for reals squaring to `1`, the CHSH combination has absolute value at most `2` (Mathlib `CHSH_inequality_of_comm`; `ZeroParadox/State/QubitCHSH.lean`)
+#check @ZeroParadox.chsh_integral_abs_le_two     -- Statement: under a probability measure, the integral of the CHSH combination of four `±1`-valued functions has absolute value at most `2`
+#check @ZeroParadox.sgnCoord_chsh_integral       -- Statement: under `trials p hp`, the integral of the CHSH combination of four `sgnCoord`s has absolute value at most `2`
+#check @ZeroParadox.chsh_isCHSHTuple             -- Statement: `pauliZR ⊗ₖ 1`, `pauliXR ⊗ₖ 1`, `1 ⊗ₖ hadamard`, `1 ⊗ₖ hadamardMinusR` form an `IsCHSHTuple` in real `4 × 4` matrices
+#check @ZeroParadox.chsh_tsirelson               -- Statement: in the Loewner order, `chshOp ≤ √2 ^ 3 • 1` (Mathlib `tsirelson_inequality`)
+#check @ZeroParadox.chshOp_mulVec_bellVecR       -- Statement: `chshOp *ᵥ bellVecR = (2 * √2) • bellVecR`
+#check @ZeroParadox.chshOp_not_le_two            -- Statement: in the Loewner order, `¬ chshOp ≤ 2`
+#check @ZeroParadox.chshOp_ket00R                -- Statement: CONTROL: `ket00R ⬝ᵥ (chshOp *ᵥ ket00R) = √2` with `ket00R ⬝ᵥ ket00R = 1`
+#check @ZeroParadox.chshOp_product_le            -- Statement: CONTROL: at every `x = fun p => u p.1 * v p.2`, `x ⬝ᵥ (chshOp *ᵥ x) ≤ √2 * (x ⬝ᵥ x)`
+#check @ZeroParadox.qubitPairEquiv_tmul          -- Statement: `qubitPairEquiv (u ⊗ₜ v) = fun p => u p.1 * v p.2`
+#check @ZeroParadox.bellVecR_not_pure_tensor     -- Statement: no `u ⊗ₜ v` is sent to `bellVecR` by `qubitPairEquiv`; `ket0R ⊗ₜ ket0R` is sent to `ket00R`
+#check @ZeroParadox.finrank_qubit_three          -- Statement: three copies of `Fin 2 → ℝ`: Cartesian product `finrank` `6`, tensor product `8`
+#check @ZeroParadox.finrank_qubit_pi_lt_piTensor -- Statement: for `3 ≤ n`, `finrank ℝ (Fin n → Fin 2 → ℝ)` is below the `finrank` of the `PiTensorProduct` of `n` copies (values `2 * n`, `2 ^ n`: `finrank_qubit_pi`, `finrank_qubit_piTensor`)
+#check @ZeroParadox.phaseZ_shiftX                -- Statement: `phaseZ S (shiftX T f) = (-1) ^ |S ∩ T| • shiftX T (phaseZ S f)` on real functions of depth-`n` words (`ZeroParadox/State/QubitMerminSquare.lean`)
+#check @ZeroParadox.phaseZ_shiftX_ne             -- Statement: CONTROL: at one level with `S = T = {0}`, `phaseZ` and `shiftX` do not commute
+#check @ZeroParadox.weyl_eigen                   -- Statement: for `φ ∘ σ = λ · φ`, `(φ · f) ∘ σ = λ · (φ · (f ∘ σ))` (`ZeroParadox/Multihomed/WeylTwist.lean`)
+#check @ZeroParadox.phaseZ_shiftX_via_weyl       -- Statement: `phaseZ_shiftX` re-derived from `weyl_addChar` at the Walsh character `walshChar`
+#check @ZeroParadox.dTwist_conj_mul_via_weyl     -- Statement: `dTwist_conj_mul` re-derived from `weyl_char` on `ℚ_[2]ˣ`, `z = 0` of `ℚ_[2]` separately
+#check @ZeroParadox.bendTwist_conj_via_weyl      -- Statement: `bendTwist_conj` re-derived from `weyl_char` on `ℂˣ`, `z = 0` of `ℂ` separately
+#check @ZeroParadox.bendFive_conj_via_weyl       -- Statement: `bendFive_conj` on `ℂˣ` from `weyl_eigen` at `σ = (ζ * ·)`, `λ = ζ`
+#check @ZeroParadox.bendFive_conj_via_weylChar   -- Statement: `bendFive_conj` on all of `ℂ` from `weyl_char` at the identity character, sector multiplier as `f`
+#check @ZeroParadox.dTwist_conj_mul_of_ne_zero   -- Statement: `dTwist_conj_mul` for every `c`, `z` of `ℚ_[2]`, given only `u ≠ 0`
+#check @ZeroParadox.dTwist_conj_mul_fails_zero   -- Statement: CONTROL: at `u = 0`, `c = 2`, `z = 1/2` that identity fails
+#check @ZeroParadox.bendTwist_conj_all           -- Statement: `bendTwist_conj` for every `c` of `ℂ`, `c = 0` included
+#check @ZeroParadox.bendSectorMult_not_char      -- Statement: CONTROL: the multiplier `z ↦ ζ ^ bendSector z` is not a character of `ℂˣ`
+#check @ZeroParadox.dTwistMult_not_eigen_zero    -- Statement: CONTROL: at `0` of `ℚ_[2]`, `z ↦ 3 ^ v(z)` fails the eigen-equation along `z ↦ 2 z`
+#check @ZeroParadox.bendTwistMult_not_eigen_zero -- Statement: CONTROL: at `0` of `ℂ`, `z ↦ exp (i π log ‖z‖)` fails the eigen-equation along `z ↦ e z`
+#check @ZeroParadox.control_indicator            -- Statement: CONTROL: for the indicator of `0` on `ZMod 3`, no `l : ℤ` satisfies `weyl_eigen`'s conclusion along `1 + ·`
+#check @ZeroParadox.pauliZR_mul_pauliXR          -- Statement: `pauliZR * pauliXR = -(pauliXR * pauliZR)`
+#check @ZeroParadox.pm_row_comm                  -- Statement: the cells of each row of the Peres–Mermin square `pm` commute pairwise
+#check @ZeroParadox.pm_col_comm                  -- Statement: the cells of each column of `pm` commute pairwise
+#check @ZeroParadox.pm_row_prod                  -- Statement: every row of `pm` multiplies to `1`
+#check @ZeroParadox.pm_col_prod                  -- Statement: the columns of `pm` multiply to `1, 1, -1`
+#check @ZeroParadox.grid_col_eq_one              -- Statement: in a commutative monoid, a `3 × 3` grid with rows multiplying to `1` and columns to `1, 1, c` has `c = 1`
+#check @ZeroParadox.pm_no_noncontextual          -- Statement: no real assignment to the cells of `pm` respects every row and column product identity
+#check @ZeroParadox.diagonal_grid_assignment     -- Statement: CONTROL: for a grid `d` of diagonal real matrices on a finite index and any index `ω` (so the index is nonempty), the assignment `d i j ω` respects every row and column product identity
+#check @ZeroParadox.signDie                     -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
 #check @ZeroParadox.isLanding_signDie_iff        -- Statement: its landings are exactly `-1`, `0`, `1`; both directions
 #check @ZeroParadox.sigmoid_cold_limit_is_sign   -- Statement: `Real.sigmoid (β * x) → (Real.sign x + 1) / 2` as `β → ∞`, at every `x`
 #check @ZeroParadox.signDieMirrorAuto            -- Statement: with OVER `≠`, negation is a strict self-isomorphism of `signDie`
@@ -3669,6 +3793,7 @@ example : (fun i : Fin 3 => i + 1) ≠ (fun i => i + 2) ∧
 #check @ZeroParadox.Pole.pole_polarity_swap      -- Statement: for every motion on `Pole`, raising under `poleViewSwap` is lowering under `poleView`
 #check @ZeroParadox.Pole.eq_cornerId_of_monotone_bijective -- Statement: a bijection of `Pole` monotone for `poleView` is `cornerId`
 #check @ZeroParadox.Pole.eq_swap_of_antitone_bijective -- Statement: a bijection of `Pole` antitone for `poleView` is `swap`; CONTROL in the home file: both collapses are monotone and antitone
+#check @ZeroParadox.pole_corner_kolmogorov        -- Statement: letterwise on bit strings, every corner's plain complexity bound runs forward; the bound back holds iff the corner is bijective (`ZeroParadox/Computability/IterateComplexity.lean` § IV)
 #check @ZeroParadox.towerToZp2Hom                -- Statement: `cnfToZp2` maps the steps of `ofFun omegaPowNote` on `NONote` to those of `ofFun towerImageStep` on ℤ_[2]
 #check @ZeroParadox.towerToOrdHom                -- Statement: `NONote.repr` maps the same steps to those of `ofFun (ω^·)` on `Ordinal`
 #check @ZeroParadox.towerNONote_orbits           -- Statement: the `n`-th stage maps to `towerImageStep^[n] 0` and to `fundamentalSeq n`
@@ -3995,6 +4120,16 @@ example : ∀ a b, (ZeroParadox.Motion.ofFun (fun y : ℤ_[2] => 2 * y)).reverse
 example {α : Type} (M : ZeroParadox.Motion α) :
     ((⊥ : M.closedSublattice) : Set α) = ∅ ∧ ((⊤ : M.closedSublattice) : Set α) = Set.univ :=
   ⟨rfl, rfl⟩
+#check @ZeroParadox.Motion.closed_inf_sup        -- Statement: `closedSublattice M` is distributive, at every motion (`ZeroParadox/Die.lean` § XVII-a)
+#check @ZeroParadox.Motion.closed_inf_sSup       -- Statement: `a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b` there (the frame law)
+#check @ZeroParadox.Motion.isCompl_closed        -- Statement: if UP and OVER are symmetric, every closed set has a closed complement
+#check @ZeroParadox.Motion.oneWay_not_complemented -- Statement: CONTROL: under the one-way step `false → true`, `{true}` has no complement
+#check @ZeroParadox.Motion.oneWay_closed_iff     -- Statement: there the closed sets are exactly `∅`, `{true}`, `Set.univ`
+#check @ZeroParadox.subspace_not_distrib         -- Statement: the subspace lattice of `Fin 2 → ℝ` fails distributivity at three lines (`ZeroParadox/State/QubitLogic.lean`)
+#check @ZeroParadox.coordSub_distrib             -- Statement: coordinate subspaces satisfy the distributive law
+#check @ZeroParadox.hadamard_leaves_coord        -- Statement: `hadamard` carries `coordSub {0}` to no coordinate subspace
+#check @ZeroParadox.quarterTurn_stays_coord      -- Statement: CONTROL: `quarterTurn` carries `coordSub {0}` to `coordSub {1}`
+#check @ZeroParadox.perm_map_coord               -- Statement: CONTROL: relabelling coordinates by `σ` carries `coordSub S` onto `coordSub (S.map σ)`
 -- Statement: CONTROL: on `Bool`, identity UP and the single step `false → true`, `{false}` is
 -- UP-closed and not OVER-closed.
 example :
@@ -4317,8 +4452,10 @@ example :
 -- beside the die (§ XXVIII), and ⊥ of `L` is not claimed random.
 #check @ZeroParadox.snap_of_firstStep_MLRandom    -- Statement: if ⊥ of `L` has a first step in ZP-A's induced order (`BotHasFirstStep L`) and `w` is Martin-Löf random for `trials p hp` with `0 < p`, then some `φ` and firing proof `hw` make `φ ∘ firedRun w hw` a state sequence meeting `hcc1`, `hocc` and `hcov`; one way
 #check @ZeroParadox.linearMaxZPS_snap_target      -- Statement: if `α` is linearly ordered with least element `b`, `b ⋖ a`, and `w` is as above, then under join `max` the run's `S 1` covers `b` in `α`'s order and equals `a`; one way
-#check @ZeroParadox.phase_snap_of_MLRandom        -- Statement: CORNER leg: if `w` is as above, then on `WithBot Ordinal` under join `max` some run's `S 1` covers ⊥ of `WithBot Ordinal`, equals the snap `↑0`, differs from `↑ε₀`, and `phaseUpAndOver.up` sends it to `↑ε₀`; one way
-#check @ZeroParadox.epsilonOrZero_snap_of_MLRandom -- Statement: COVER leg: if `w` is as above, then on `EpsilonOrZero` (0 of `Ordinal` and the fixed points of `ω^·`) under join `max` some run's `S 1` covers `epsilonOrZero_bot` (value 0 of `Ordinal`) in `EpsilonOrZero`'s subtype order and has value ε₀, which is not 0 of `Ordinal`; one way
+#check @ZeroParadox.phase_snap_of_MLRandom        -- Statement: CORNER leg: if `w` is as above, then on `WithBot Ordinal` under join `max` some run starting at ⊥ of `WithBot Ordinal` has `S 1` covering that ⊥, equal to the snap `↑0`, different from `↑ε₀`, and sent to `↑ε₀` by `phaseUpAndOver.up`; one way
+#check @ZeroParadox.epsilonOrZero_snap_of_MLRandom -- Statement: COVER leg: if `w` is as above, then on `EpsilonOrZero` (0 of `Ordinal` and the fixed points of `ω^·`) under join `max` some run starting at `epsilonOrZero_bot`, ⊥ of `EpsilonOrZero` (value 0 of `Ordinal`), has `S 1` covering it in `EpsilonOrZero`'s subtype order with value ε₀, which is not 0 of `Ordinal`; one way
+#check @ZeroParadox.phase_snap_of_fires            -- Statement: the CORNER leg for every firing tape, no randomness hypothesis, with the map fixed (`phaseSnapMap`); one way
+#check @ZeroParadox.epsilonOrZero_snap_of_fires    -- Statement: the COVER leg for every firing tape, no randomness hypothesis, with the map fixed (`epsilonOrZeroSnapMap`); one way
 #check @ZeroParadox.epsilonOrZeroIsoLanding_spec  -- Statement: RELATION: the order isomorphism from `EpsilonOrZero` to the landings of `phaseUpAndOver.up` sends 0 of `Ordinal` to ⊥ of `WithBot Ordinal` (not to `↑0`) and ε₀ to `↑ε₀`, and carries the cover `0 ⋖ ε₀` to a cover among the landings
 -- Reading: CARRIER, two views of one step, neither THE view. On the full carrier the first step
 -- lands on `↑0` and `↑ε₀` is one UP further (the corner); on the view of landings the first step is
@@ -4597,6 +4734,29 @@ example :
     exact hne (Quotient.sound ((ZeroParadox.carry_stutters a' b hs).trans (Quotient.exact ha')))
 -- Reading: when the kernel of the observation is step-compatible, stepping elsewhere is reflected by
 -- the observation (`leavesAt_of_quot`) and, by `carry`, not carried forward.
+-- Reading: the weighted observer (`ZeroParadox/Information/Dial.lean` § XII): lumping, `Lumps`, is to a
+-- supplied Markov kernel what `StepCompat` is to the steps.
+#check @ZeroParadox.lumps_deterministic_iff      -- Statement: with measurable singletons on the target, the deterministic kernel of measurable `g` lumps along measurable `f` to that of measurable `g'` iff `f (g a) = g' (f a)` for every `a`; both directions (that semiconjugacy is a strict map `ofFun g → ofFun g'`: `Motion.semiconj_iff_exists_hom`; a `RelHom` of the steps: `Motion.semiconj_iff_exists_relHom`)
+#check @ZeroParadox.lumps_iff_runLaw_map         -- Statement: for measurable `f`, `K` lumps to `L` along `f` iff from every start the observed run has the law of the `L`-chain; both directions
+#check @ZeroParadox.chainLaw_map_of_lumps        -- Statement: if `K` lumps to `L` along measurable `f`, from every initial probability law `μ` the observed run has the law of the `L`-chain from `μ.map f`; one way
+#check @ZeroParadox.stepCompat_supp_of_fiberConst -- Statement: on a countable carrier, lumpable weights make the support die step-compatible; one way (`suppControlKernel_stepCompat_not_fiberConst`: a step-compatible support die, weights that do not lump)
+#check @ZeroParadox.quot_leavesAt_of_ae          -- Statement: if `K` is subordinate to `M` and lumps along `f`, the kernel of `f` is step-compatible, and almost every observed run changes value, the class of `x₀` steps elsewhere in the quotient; one way
+#check @ZeroParadox.lumps_id_of_upStepInvariant  -- Statement: on a carrier with measurable singletons, with a total idempotent UP `r` and `UpStepInvariant`, a subordinate Markov kernel lumps along `r` to the identity kernel
+#check @ZeroParadox.ae_landing_const             -- Statement: on a carrier with measurable singletons, with a measurable total idempotent UP `r` and `UpStepInvariant`, under a subordinate Markov kernel almost every run from `x₀` has `r (x n) = r x₀` at every `n`
+#check @ZeroParadox.isReversible_map_of_lumps    -- Statement: if `K` is reversible w.r.t. `π` (Mathlib `Kernel.IsReversible`) and lumps to `L` along measurable `f`, `L` is reversible w.r.t. `π.map f`; one way
+#check @ZeroParadox.a4_direction_erased          -- Statement: the rotation of `Fin 4` is reversible w.r.t. no probability measure and lumps along parity to the swap of `Bool`, which is reversible w.r.t. the counting measure on `Bool`
+#check @ZeroParadox.chainLaw_coarse3_reverse     -- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible w.r.t. the initial probability law, every measurable observer with measurable singletons on its target puts equal mass on `{(a, b, c)}` and `{(c, b, a)}` at times 0, 1, 2 (the full law at every window of consecutive times is `chainLaw_window_map_reverse`)
+#check @ZeroParadox.chainLaw_coarseN_reverse     -- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible w.r.t. the initial probability law `μ`, every measurable observer (lumpable or not) with measurable singletons on its target puts, for every `n`, equal mass on `{a}` and `{a ∘ Fin.rev}` at times 0, …, n
+#check @ZeroParadox.chainLaw_window_map_reverse  -- Statement: on a finite carrier with measurable singletons, if the Markov kernel `K` is reversible w.r.t. the initial probability law `μ`, then for every measurable observer, every start `t` and every `n`, the law of the observed window at times t, …, t + n equals the law of its reversal, as measures
+#check @ZeroParadox.coarse_graining_trade        -- Statement: both directions: `rot4` is reversible w.r.t. no probability measure and lumps along parity to the swap of `Bool`, reversible w.r.t. some probability measure; and `chainLaw_window_map_reverse`'s statement, with all its premises, for every finite carrier
+#check @ZeroParadox.symWalk_lumps                -- Statement: along every additive map `φ` between discrete abelian groups, the symmetric walk `symWalk s` lumps to `symWalk (φ s)` (`ZeroParadox/Information/Dial.lean` § XIV)
+#check @ZeroParadox.symWalk_reversible           -- Statement: on a discrete abelian group, for every `s` and every measure `μ` (not only a probability measure) with `μ.map (· + s) = μ`, the symmetric walk `symWalk s` is reversible w.r.t. `μ` (Mathlib `Kernel.IsReversible`) (`ZeroParadox/Information/Dial.lean` § XIV)
+#check @ZeroParadox.zoom_rot_lumps               -- Statement: the rotation `x ↦ x + 1` on `ZMod (2^(n+1))` lumps along `zoom n` (forget the top binary digit) to the rotation on `ZMod (2^n)`
+#check @ZeroParadox.shr8_not_lumps               -- Statement: CONTROL, the right shift on `ZMod 8` lumps along `zoom 2` to no kernel on `ZMod 4`
+#check @ZeroParadox.zoom_last_step_erases_arrow  -- Statement: the rotation on `ZMod 4` is reversible w.r.t. no probability measure and lumps along `zoom 1` to the flip on `ZMod 2`, reversible w.r.t. the uniform law
+#check @ZeroParadox.parity4_eq_zoom              -- Statement: on `Fin 4 = ZMod 4`, `parity4 x` is `decide (zoom 1 x = 1)`
+#check @ZeroParadox.log2Band_two_charts          -- Statement: for every `k : ℤ`, the nonzero absolute values of ℝ fill the band `[2 ^ k, 2 ^ (k + 1))` of `Int.log 2` (`ZeroParadox/Information/Dial.lean` § XV; Mathlib's Galois coinsertion `Int.zpowLogGi`) and meet its interior, while the nonzero norms of `ℚ_[2]` meet it exactly at `2 ^ k` (`ZeroParadox/Givens.lean`)
+#check @ZeroParadox.absorb4_not_sigma_reversible -- Statement: no involution reverses the steps of `Motion.ofFun absorb4` (§ XIV's shape), while its kernel is reversible w.r.t. every measure on its fixed points (`absorb4_reversible`)
 #check @ZeroParadox.Motion.dom_factor            -- Statement: if the kernel of `obs` is UP-compatible, UP-definedness is `D ∘ obs` for some `D`
 #check @ZeroParadox.Motion.registeredDecidable_of_factor -- Statement: if UP-definedness is `D ∘ obs` and `D` is decided at every point, registration is decided
 #check @ZeroParadox.Motion.upCompat_ker_dom      -- Statement: the kernel of the definedness map `a ↦ (up a).Dom` is UP-compatible
@@ -5271,6 +5431,12 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 #check @ZeroParadox.endVal_gi                    -- Statement: `toDual ∘ endVal` is the lower adjoint of a Galois insertion (Mathlib `GaloisInsertion`), transported from `det_gi`
 #check @ZeroParadox.endVal_no_lower_adjoint     -- Statement: no `g : ℕ∞ → End` has `g v ≤ x ↔ endVal x ≤ v`. Reading: a section on one side, no adjoint on the other, as for `det`
 #check @ZeroParadox.endVal_not_injective        -- Statement: `endVal` is not injective. Reading: depth forgets the tape after its first nonzero digit, as halting does (the last CONTROL in `ZeroParadox/Information/TapeHalting.lean`)
+#check @ZeroParadox.template_descent           -- Statement: on a `WellFoundedLT` partial order, if `f` is inflationary with upper adjoint `g`, iterating `g` from a seed reaches, in finitely many steps, the greatest fixed point of `f` at or below the seed, and stays there (`ZeroParadox/Order/AdjointTemplate.lean`). Reading: the self-map case of an adjoint descent; `det` and `endVal` map between two carriers
+#check @ZeroParadox.opow_no_upper_adjoint      -- Statement: `ω ^ ·` on `Ordinal` has no upper adjoint; `opow_lower_gc`: it has the lower adjoint `y ↦ sInf {x | y ≤ ω ^ x}` (`ZeroParadox/Ordinal/CnfLogFibres.lean`)
+#check @ZeroParadox.add_no_upper_adjoint       -- Statement: for `b ≠ 0`, `b + ·` on `Ordinal` has no upper adjoint; `two_mul_lower_gc`, `mul_two_lower_gc`: `2 * ·` and `· * 2` have lower adjoints (`ZeroParadox/Ordinal/NormalBand.lean` § III-b)
+#check @ZeroParadox.ceil_floor_gc              -- Statement: `ceilR` is the lower adjoint of `floorR` (`ZeroParadox/Category/RoundingDie.lean`)
+#check @ZeroParadox.firstRecPhi_no_upper_adjoint -- Statement: `firstRecPhi` has no upper adjoint on `ℕ → Part ℕ` (`ZeroParadox/Computability/Kleene.lean`)
+#check @ZeroParadox.enat_pred_gc               -- Statement: in `ℕ∞`'s own order, `y ↦ y - 1` is the lower adjoint of `· + 1`; `enat_succ_no_upper_adjoint`: `· + 1` has no upper adjoint; `enat_pred_descent`: from `n : ℕ`, `n` steps reach 0 of `ℕ∞`, and ⊤ of `ℕ∞` is fixed (`ZeroParadox/Settheory/Model.lean`)
 
 /-! ### § XXXI. Two copies of a motion: pairing, doubling, and the tree -/
 -- Reading: Tim's rulings (2026-11-11): the doubling premise uses the interleaving pairing; doubling, a
@@ -5340,6 +5506,11 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.padic_sqWord_branch_semiconj -- Statement: `x ↦ wordBranch (Motion.sqWord j r a) (tapeIso (padicEndHomeo x))` sends `2 * x` on ℤ_[2] to `sqLayer false` (`Function.Semiconj`)
 #check @ZeroParadox.sqLayer_false_along_iff    -- Statement: under `Motion.sqWord_le_iff`'s hypotheses, `L` runs from depth `n` of the branch of `s` to depth `n + 1` of its `sqLayer false` image iff `s` is `false` below `n`; both directions
 #check @ZeroParadox.swap_not_separates         -- Statement: a predicate on tapes invariant under `s ↦ fun n => !s n` holds at the all-false tape iff at the all-true tape; the swap is an order automorphism of the word tree (`map_not_prefix_automorphism`)
+#check @ZeroParadox.vFlip_prefix_iff           -- Statement: the vertex flip `vFlip p` on `List (Fin 2)` preserves and reflects the prefix order (`ZeroParadox/Order/DieBranches.lean` § VII)
+#check @ZeroParadox.vFlip_adj_iff              -- Statement: `vFlip p` preserves and reflects adjacency in `tree`
+#check @ZeroParadox.prefixAut_bounded_fixes_nil -- Statement: a bijection of the words of length at most `n` preserving and reflecting the prefix order fixes `[]`
+#check @ZeroParadox.prefixMono_fixes_nil       -- Statement: a prefix-monotone self-map of `List (Fin 2)` with `[]` in its range fixes `[]`
+#check @ZeroParadox.cons_zero_moves_nil        -- Statement: CONTROL — prepend-`0` preserves and reflects the prefix order and moves `[]`
 #check @ZeroParadox.no_tree_finite             -- Statement: CONTROL — on a finite carrier no `f : List Bool → α` carries any relation as the prefix order
 
 /-! ### § XXXII. T-H3's four conjuncts, each as a motion on its own carrier -/
@@ -5431,6 +5602,7 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.complex_four_homeoIso      -- Statement: on `OnePoint ℂ`, any two of `c`, `conj c`, `c⁻¹`, `(conj c)⁻¹` give `HomeoIso`-related limit motions
 #check @ZeroParadox.conj_swaps_poles           -- Statement: every homeomorphism conjugating an expanding multiplier to a contracting one on `OnePoint K` exchanges `0` of `K` and `∞`
 #check @ZeroParadox.padic_two_poles            -- Statement: `×2` on `OnePoint ℚ_[2]`: `0` attracting, `∞` repelling; on `OnePoint ℂ` the roles are exchanged (`complex_two_poles`)
+#check @ZeroParadox.dTwist_step_no_arc         -- Statement: `dTwist 3` sends `2` to `6` in `ℚ_[2]`, chord `dist 2 6 = 1/4`, and no continuous `γ : ℝ → ℚ_[2]` joins them; on ℂ, `bendTwist_chord_lt_arc`: for `z ≠ 0` and a nonzero twist angle `α log ‖z‖`, the chord from `z` to its twist is shorter than `‖z‖ · |α log ‖z‖|` (arc length proved on the unit circle only, `arc_unitCirc`)
 
 /-! ### § XXXIX. The givens as predicates on a motion, per chart -/
 -- Reading: CARRIER — each given is a `Prop`, never a class field (all but `GConnected` and `GJoined`
@@ -5440,6 +5612,31 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.GMinMax                    -- Statement: `p` steps only to itself and is the limit sink off `q`; `q2_GMinMax` at 0 of `ℚ_[2]` under doubling, `const_GMinMax` the control
 #check @ZeroParadox.GReturnToStart             -- Statement: a sequence's tail is a run whose stage closure contains its start; `q2_arc_returnToStart` holds, `real_dbl_no_return_zero` fails for every sequence starting at 0 of ℝ
 #check @ZeroParadox.given_then_fixed_destination -- Statement: a limit sink off `q`, UP unchanged along steps, a run from off `q` with no landing: the run closes at UP of its start, holds the sink there, and the start does not arrive at the sink (`¬ Arrives`). One way
+#check @ZeroParadox.q2_zero_not_firstStep      -- Statement: in `lmSphN`, 0 of `ℚ_[2]` has no first step, although `q2_GDiscrete` holds
+#check @ZeroParadox.two_charts_snap            -- Statement: `q2_GDiscrete` and `real_not_GDiscrete`; the `trials p hp` mass of `stepOff` is the switch on `Bool` (join `||`) and 0 on `NNReal` (join `max`); 0 of ℝ has no first step
+#check @ZeroParadox.stepOff_mass               -- Statement: for every carrier `L`, no assumption beyond the `ZPSemilattice` structure, the mass of `stepOff L` is 1 if `BotHasFirstStep L` and `p ≠ 0`, and 0 otherwise (`ZeroParadox/Information/Dial.lean` § IV)
+#check @ZeroParadox.zero_mass_two_causes       -- Statement: the mass of `stepOff` is 0 at `p = 0` on `Bool` (join `||`), where almost every tape never fires, and at `0 < p ≤ 1` on `NNReal` (join `max`), where almost every tape fires (`ZeroParadox/Information/Dial.lean` § IV)
+#check @ZeroParadox.boolNInfL_bot_cover_and_limit -- Statement: ⊥ of `Bool × ℕ∞ᵒᵈ` has a first step (`(true, ⊥)`, its only cover, `boolNInfL_bot_cover_unique`) and is the limit (product of the discrete topology on `Bool` and the order topology on `ℕ∞ᵒᵈ`) of a strictly decreasing run of covers avoiding it (`ZeroParadox/Information/Dial.lean` § IV)
+#check @ZeroParadox.boolN2_bot_cover_and_limit -- Statement: the same on `Bool × N2`, `N2` the norm image of ℤ_[2] in `ℝ≥0` (`e2 : ℕ∞ᵒᵈ ≃o N2`, `normN2_eq_e2_q2Val`): ⊥ of `Bool × N2`, `(false, 0)`, has a first step and is the limit (product of the discrete topology on `Bool` and the subspace topology of `N2` in `ℝ≥0`) of the run `n2Run`, second slot the norm of `2 ^ n` (`n2Run_eq_norm`)
+#check @ZeroParadox.lintegral_wait            -- Statement: the mean of `wait` under `trials p hp` is `p⁻¹ - 1` in `ℝ≥0∞`; every `y : ℝ≥0∞` is that mean at exactly one `p ≤ 1` (`wait_mean_existsUnique`, `ZeroParadox/Information/Dial.lean` § VII)
+#check @ZeroParadox.z2_GCoincidence            -- Statement: `GCoincidence` of doubling into `+1` on `ℕ∞` holds at ℤ_[2]'s 0 in the norm-lifted preorder `Preorder.lift (‖·‖)`, witness `q2Val`
+#check @ZeroParadox.field_no_GCoincidence_any  -- Statement: CONTROL — the same `GCoincidence` fails at 0 of every field, any characteristic, at every source preorder
+#check @ZeroParadox.doubling_counter_iff       -- Statement: on a commutative ring, a map `f` into `ℕ∞` with `f (2 * x) = f x + 1`, finite off R's 0, exists iff `2x = 0` forces `x = 0` and no nonzero point is divisible by every `2 ^ k`
+#check @ZeroParadox.doubling_counter_iff_isHausdorff -- Statement: the same iff, its second condition as `IsHausdorff (Ideal.span {2}) R`
+#check @ZeroParadox.doubling_counter_two_ne_zero_not_isUnit -- Statement: one way: a counter on a nontrivial commutative ring forces `2 ≠ 0` and 2 not a unit; the converse fails at `ZMod 4` and `ℤ × ℚ`
 #check @ZeroParadox.q2_not_leavesByRun_zero    -- Statement: LIMIT — 0 of `ℚ_[2]` never leaves under doubling; `machine_leavesByRun` leaves `c₀`, ⊥ of `MachinePhase`
+
+/-! ### § XL. Operators on `Ordinal`: normal functions, their derivatives, and where the Veblen ladder's closure from below stops -/
+-- Reading: CARRIER — one carrier, `Ordinal`; UP for a normal map `f` is `nfp f`, its landings the values of
+-- `deriv f`; each result beside its control in `ZeroParadox/Ordinal/NormalBand.lean`. "Complete" has two
+-- readings there, closure and generation, and the second fails at ω for finitely many derivative steps, and at Γ₀ for closure from below.
+#check @ZeroParadox.nfp_eq_deriv_add_one_of_band -- Statement: for normal `f`, `deriv f o < a ≤ deriv f (o + 1)` gives `nfp f a = deriv f (o + 1)`; the successor map and a map discontinuous at ω are the controls
+#check @ZeroParadox.exists_unique_nfp_eq_deriv -- Statement: for normal `f`, every seed lands at `deriv f o` for exactly one `o`
+#check @ZeroParadox.nfp_veblen_band            -- Statement: the same band for every level `veblen β`, between consecutive values of `veblen (β + 1)`
+#check @ZeroParadox.nfp_op_band                -- Statement: for `op` monotone in each argument, a floor base climbing to `q` and `q` absorbing every base below it, every base in `[p, q)` lands at `q`; `band_add`, `band_mul`, `band_opow` are addition, multiplication and exponentiation
+#check @ZeroParadox.deriv_iterate_one_add      -- Statement: `n` derivative steps from `1 + ·` give `ω ^ n + ·`; `ω ^ ·` is no translation (`opow_ne_add`)
+#check @ZeroParadox.veblen_omega0_ne_deriv_iterate -- Statement: `veblen ω` is no finite derivative iterate of `ω ^ ·`, while `veblen n` is the `n`-th (`veblen_natCast_eq_deriv_iterate`)
+#check @ZeroParadox.diagonal_ne_veblen         -- Statement: the normal diagonal `x ↦ veblen x 0` is no level `veblen o`
+#check @ZeroParadox.isPrincipal_veblen_gamma   -- Statement: every `Γ_ o` is principal under `veblen`; Γ₀ is the least positive one (`gamma_zero_le_of_isPrincipal_veblen`); CONTROL ε₀ is not
 
 end DieCannotBeIndex

@@ -12,13 +12,13 @@ stub-first rationale and the full SJV sync sequence are here.
 
 ## Framework Structure (for context)
 
-The Zero Paradox is a multi-layer mathematical ontology whose central theorem T-SNAP proves the shape of the Binary Snap, the step from the bottom element ⊥ of a two-state carrier to the state above it (named ε₀ in that chart), and not that the step occurs: occurrence rests on the occurrence commitment (with DA-1). The dependency order of the formal layers is:
+The Zero Paradox is a multi-layer mathematical ontology whose central theorem T-SNAP proves the shape of the Binary Snap, the step from the bottom element ⊥ of a two-state carrier to the state above it (named ε₀ in that chart), and not that the step occurs: occurrence is stated in two charts (`Reading:` CARRIER) in the DA-1 row of `CLAIMS.md`. The dependency order of the formal layers is:
 
 **ZP-A** (lattice algebra) → **ZP-B** (p-adic topology) → **ZP-C** (information theory) → **ZP-D** (state layer) → **ZP-E** (DA-1/T-SNAP derivation)
 
 **ZP-G** (category theory) → **ZP-H** (categorical bridge) — self-contained; depends on ZP-E conceptually but not formally.
 
-Each formal document has a paired illustrated companion for general readers. AX-G1 and AX-G2 are the two structural commitments of ZP-G's categorical layer. Neither is a novel commitment: AX-G1 is grounded in ZP-A's bottom element ⊥; AX-G2 follows from ZP-A antisymmetry and ZP-B C3 (topological irreversibility). ZP-G is self-contained by design and states them explicitly within that layer. AX-B1 (binary/discrete existence) is the framework's **one substantive modeling commitment** (discrete Boolean existence, not a continuum of partial states) — do NOT call it "directly verifiable / not a novel commitment" (reclassified 2026-07-15): the `decide` proof (`ax_b1_distinct`) only checks the two states are distinct *given* the two-element type, not the choice of a discrete alphabet over a continuum. The ZP-C forcing lemmas (`pmf_subsingleton_isPure` / `binaryState_exhaustive`, `Information/Surprisal.lean`) discharge the no-half-state worry (leaving ⊥ needs a second outcome) but force only the ≥2-outcome lower bound; the residual substantive commitment is that the outcome space is DISCRETE, not a continuum - which those lemmas do not eliminate and which the reals lack (the snap fails there, `f_snap_impossible`). See the CLAIMS AX-B1 row. AX-1 (Binary Snap Causality) is retired (Tim, 2026-09-14). Its content was split in two: the shape of the snap is proved, as Theorem T-SNAP, derived in ZP-E — do not refer to it as an axiom — and that the snap occurs is stated separately: it follows from the occurrence commitment (instantiation occurs) together with DA-1 (closed given DP-2). `tsnap_holds_but_nothing_moves` shows T-SNAP does not carry it.
+Each formal document has a paired illustrated companion for general readers. AX-G1 and AX-G2 are the two structural commitments of ZP-G's categorical layer. Neither is a novel commitment: AX-G1 is grounded in ZP-A's bottom element ⊥; AX-G2 follows from ZP-A antisymmetry and ZP-B C3 (topological irreversibility). ZP-G is self-contained by design and states them explicitly within that layer. AX-B1 (binary/discrete existence) is the framework's **one substantive modeling commitment** (discrete Boolean existence, not a continuum of partial states) — do NOT call it "directly verifiable / not a novel commitment" (reclassified 2026-07-15): the `decide` proof (`ax_b1_distinct`) only checks the two states are distinct *given* the two-element type, not the choice of a discrete alphabet over a continuum. The ZP-C forcing lemmas (`pmf_subsingleton_isPure` / `binaryState_exhaustive`, `Information/Surprisal.lean`) discharge the no-half-state worry (leaving ⊥ needs a second outcome) but force only the ≥2-outcome lower bound; the residual substantive commitment is that the outcome space is DISCRETE, not a continuum - which those lemmas do not eliminate and which the reals lack (the snap fails there, `f_snap_impossible`). See the CLAIMS AX-B1 row. AX-1 (Binary Snap Causality) is retired (Tim, 2026-09-14). Its content was split in two: the shape of the snap is proved, as Theorem T-SNAP, derived in ZP-E — do not refer to it as an axiom — and whether the snap occurs is stated in two charts (`Reading:` CARRIER) in the DA-1 row of `CLAIMS.md`. `tsnap_holds_but_nothing_moves` shows T-SNAP does not carry it.
 
 ## Four-Fingerprint Scan — Decision Log Requirement
 
@@ -60,8 +60,9 @@ below stands as GUIDANCE, reached from `R-EDITLEAN` step 3 and `R-COREOBJ`.
 
 **Before fresh mathematical development, read the whole relevant subsystem. Do not start from
 targeted search.** This is scoped to *development*; error-sweeps have their own discipline and a
-different unit — for prose that ships, the sweep unit is the RENDERED PDF text, never the source
-(`R-DEFECTCLASS` carries that now).
+different unit — for prose that ships, the sweep runs on what a reader meets (`R-DEFECTCLASS`
+carries that now). ⚠ Since 2026-11-30 `check_paths --claim` no longer reads rendered PDF text: the
+PDFs leave at v7.0, and the sweep says "rendered PDFs: RETIRED" rather than counting them.
 
 ```
 python tools/verify/where.py "<Tim's phrasing, verbatim>"      # -> ranked folders + token cost
@@ -95,9 +96,11 @@ declaratives — and the ORDERING rule that the Take goes in *before* the gates 
 `tools/process/gated-conventions.md`. This line is a pointer because a second copy of that rule was
 nearly written here on 2026-09-16 and would have drifted.
 
-**Not this, for error-sweeps.** A claim-sweep's unit is the **rendered PDF text**, never the source —
+**Not this, for error-sweeps.** A claim-sweep's unit was the **rendered PDF text**, never the source —
 a claim survived four vocabulary changes and one split across two Python string literals. See
-`vocabulary_reference.md`.
+`vocabulary_reference.md`. ⚠ That surface is RETIRED (2026-11-30, v7.0): `check_paths --claim` now
+sweeps `.md`, `.lean`, tracked `.py` and the HTML/`.zenodo.json` pages, and reports any PDF it is
+handed as NOT SWEPT.
 
 ## High-Value Insight Capture — Standing Rule
 
@@ -166,14 +169,14 @@ Reviewer feedback and correspondence are tracked in `.claude-local/feedback/revi
 
 ## License
 
-Code, third-party material aside, is Apache License, Version 2.0 (`LICENSE`); documents, the root
-PDFs, every `.md` except `CLAUDE.md` and those under `tools/` and `.claude/`, and `_layouts/`, are
+Code, third-party material aside, is Apache License, Version 2.0 (`LICENSE`); documents, every
+`.md` except `CLAUDE.md` and those under `tools/` and `.claude/`, and `_layouts/`, are
 CC BY-NC-ND 4.0 (`LICENSE-DOCS`). `NOTICE` states which paths fall under which.
 
 
 # .claudecodes instructions for Lean 4 development
 - Always run lake build as two separate PowerShell calls: first `lake build 2>&1 | Out-File -FilePath build.log -Encoding utf8`, then `Get-Content build.log | Select-Object -Last 1` (or with a `-match` filter). Never combine them with `;` in a single call.
-- Ignore PDF rendering assets and website build artifacts in the root.
+- Ignore website build artifacts in the root.
 - Always check 'lake-manifest.json' for dependency updates before adding new imports.
 
 - When searching for Lean source files in this project, always use the pattern ZeroParadox/**/*.lean, never **/*.lean. The .lake/ folder contains thousands of Mathlib library files that aren't mine."
@@ -182,16 +185,16 @@ CC BY-NC-ND 4.0 (`LICENSE-DOCS`). `NOTICE` states which paths fall under which.
 
 ## Development Branch
 
-All work — Lean 4 proofs and PDF rendering — happens on the `illustrated` branch. This is the single active development branch. `main` is production/public. The `lake_testing` branch is retired; do not switch to it or push to it.
+All work — Lean 4 proofs and the pages beside them — happens on the `illustrated` branch. This is the single active development branch. `main` is production/public. The `lake_testing` branch is retired; do not switch to it or push to it.
 
 ## Operational Rules
-1. **Single branch:** All Lean and PDF work happens on `illustrated`. No branch switching required.
+1. **Single branch:** All work happens on `illustrated`. No branch switching required.
 2. **Math Workflow:** Verify theorem changes with two separate calls: `lake build 2>&1 | Out-File -FilePath build.log -Encoding utf8` then `Get-Content build.log | Select-Object -Last 1`.
-3. **PDF Workflow:** Use existing rendering scripts and strictly follow the document versioning and archiving conventions defined above.
+3. **No PDF workflow:** the layer PDFs left the tree at v7.0; the v6.0 release is their archive (`tools/process/document-workflow.md` § 1).
 4. **Transparency:** Maintain the `.claude-local/` folder for in-progress scripts and internal notes as a private "collaboration buffer."
 5. **Sync before starting work:** At the start of any session, `fetch()` then `merge(branch='origin/main', reason=...)` before making any changes. Never make edits against a stale base. ⚠ A dirty tree does not block `merge`; what does, and the remedy for each case, is in `gitRobot merge`'s own description and in its refusal. Read the receipt's `carried_forward` to see what rode along.
 6. **Verify no conflict markers after any merge:** Before committing after a merge, run `read(op='diff', args=['--check'])` to confirm no conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) remain in any file. A file with unresolved markers will commit silently and corrupt the document. This has happened twice on this project.
-7. **5-minute timeout on all external tool calls:** Every `PowerShell` or `Bash` call that invokes an external process (PDF build scripts, `lake build`, `python <script>`, long-running `git` or `gh` operations) must use `timeout: 300000` (5 minutes). If the command exceeds this limit, kill it and report back — never wait indefinitely. If it times out, diagnose the cause rather than retrying blindly.
+7. **5-minute timeout on all external tool calls:** Every `PowerShell` or `Bash` call that invokes an external process (`lake build`, `python <script>`, long-running `git` or `gh` operations) must use `timeout: 300000` (5 minutes). If the command exceeds this limit, kill it and report back — never wait indefinitely. If it times out, diagnose the cause rather than retrying blindly.
 ⚠ **STANDARDS 8, 9 AND 10 ARE TIM'S TO RUN — `gh` IS DENIED FOR AGENTS (2026-08-22).** PR creation
 and editing, and every GitHub Discussion mutation, reach outside the repository and are governed by
 the Adversary Review Gate, which is Tim's decision by construction. **GitHub READS are untouched** —
@@ -217,7 +220,7 @@ the command.
    After every update, verify the live body via `mcp__github__get_discussion` before proceeding to the next thread. This issue was discovered 2026-05-23 when ZP-C (#69) was posted with garbled math.
 
 ## File Priority
-- Both `.lean` files and PDF build scripts are first-class on `illustrated`.
+- `.lean` files and the `.md` pages beside them are first-class on `illustrated`.
 - All other conventions (versioning, archiving, scripts/ sync) apply as documented above.
 
 ## Lean 4 Proof Development: Stub-First Protocol
@@ -226,7 +229,7 @@ As proofs grow more complex (ZP-D onward), always use a stub-first approach befo
 
 **The workflow for every new ZP-X Lean file:**
 
-1. **Symbol map** — before writing any Lean, map each PDF symbol to its Lean 4 / Mathlib equivalent. Identify which imports are required and which are dangerously heavy (p-adics + EuclideanSpace together, for example, can cause elaborator hangs).
+1. **Symbol map** — before writing any Lean, map each symbol to its Lean 4 / Mathlib equivalent. Identify which imports are required and which are dangerously heavy (p-adics + EuclideanSpace together, for example, can cause elaborator hangs).
 2. **Stub file** — write the complete file with all definitions and theorem statements, but use `sorry` for every proof body. Add `set_option maxHeartbeats 400000` at the top. Do not write proof bodies during the planning or stub step — output the stub file and stop. Wait for a clean build before proceeding.
 3. **Build the stub** — run `lake build` and confirm 0 errors on the skeleton. This validates that types elaborate correctly before any proof work begins.
 4. **Build is the checkpoint, not a commit** — do not commit while any `sorry` remains (`batch.py precommit` refuses it). The clean stub build is what validates the skeleton.

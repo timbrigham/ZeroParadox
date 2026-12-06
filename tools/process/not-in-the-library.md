@@ -122,7 +122,7 @@ payment; the routing entry keeps TRIGGER / RULE / COST / READ and this file keep
 
 ### The register, and why it is the discharge
 
-**`CLAIMS.md` is the canonical register of claim status, exactly as `register.md` is for versions.**
+**`CLAIMS.md` is the canonical register of claim status.**
 Read the row before assigning a status, and CITE it rather than restating it — a paraphrase goes
 stale the instant the original moves. `ZeroParadox/ClaimsMirror.lean` is the same answer in Lean.
 

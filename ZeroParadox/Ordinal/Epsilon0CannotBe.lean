@@ -10,6 +10,7 @@ import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Information.SnapEpsilonZero
 import ZeroParadox.Ordinal.UniverseZoom
 import ZeroParadox.Valuation.TowerHeightFloor
+import ZeroParadox.Ordinal.CnfLogFibres
 
 /-!
 # Machine-checked characterization index of ε₀ — what ε₀ IS and what it IS NOT
@@ -157,11 +158,32 @@ example : (∀ a : Ordinal.{u}, Ordinal.nfp (fun α => Ordinal.omega0 ^ α) a =
           rw [← Ordinal.nfp_fp hn a]; exact hn.strictMono.monotone (Ordinal.le_nfp _ _)))
       exact Ordinal.nfp_le_fp hn.strictMono.monotone hs (le_of_eq (Ordinal.nfp_fp hn _))
   exact ⟨key, (key 0).2 ZeroParadox.bot_is_not_a_step⟩
+#check @ZeroParadox.iterate_log_le_iff_lt_omegaTowerAbove -- Statement: at every floor `f`, `(log ω)^[m] α ≤ f ↔ α < (ω^·)^[m] (succ f)`; so an ordinal reaches `f` or below in finitely many `log ω` steps exactly when it lies below `nfp (ω^·) (succ f)`, the fixed point seeded strictly above f, and never from at or above it (`exists_iterate_log_le_iff_lt_nfp`, `ZeroParadox/Ordinal/CnfLogFibres.lean` § IV)
+#check @ZeroParadox.log_omega0_fixes_zero_and_epsilon0 -- Statement: `log ω 0 = 0` by Mathlib's convention while `ω ^ 0 ≠ 0`, at 0, ⊥ of `Ordinal`; `log ω ε₀ = ε₀` because `ω ^ ε₀ = ε₀`
+#check @ZeroParadox.log_omega0_eq_self_iff_opow_eq -- Statement: for `e ≠ 0`, `log ω e = e ↔ ω ^ e = e`; ε₀, ⊥ of `Set.Ici ε₀`, satisfies both sides, and 0, ⊥ of `Ordinal`, is the one fixed point of `log ω` that `ω^·` does not fix
+#check @ZeroParadox.range_two_pow_cellLogDepth -- Statement: for every floor `f`, the range of `α ↦ 2 ^ cellLogDepth f α` in ℤ_[2] is `{2 ^ n | n : ℕ}`; INVARIANT over floors is the depth's surjectivity onto ℕ (`cellLogDepth_surjective`), while the fibres vary with `f` (`cellLogDepth_eq_succ_iff`)
+#check @ZeroParadox.cellLogDepth_zero_eq_cnfLogDepth -- Statement: for every `α < ε₀`, `cellLogDepth 0 α = cnfLogDepth α`: at the floor 0, ⊥ of `Ordinal`, the floor-relative depth is the log-depth below ε₀; at the floor ε₀, ⊥ of `Set.Ici ε₀`, the cell runs up to ε₁ instead (the ε₁ `example` in `ZeroParadox/Ordinal/CnfLogFibres.lean` § IV)
+#check @ZeroParadox.cnf_log_encode_eq_two_pow_cellLogDepth_zero -- Statement: for every `α < ε₀`, `cnf_log_encode α = 2 ^ cellLogDepth 0 α` in ℤ_[2]
+#check @ZeroParadox.basin_iff                  -- Statement: for a fixed point `e` of `log ω` and `e ≤ α`, some iterate `(log ω)^[m] α` equals `e` iff `α < nfp (ω^·) (succ e)`: the basin of 0, ⊥ of `Ordinal`, is `α < ε₀`, and of ε₀, ⊥ of `Set.Ici ε₀`, is `ε₀ ≤ α < ε₁` (`ZeroParadox/Ordinal/CnfLogFibres.lean` § V)
+#check @ZeroParadox.log_fixed_iff_cell_lands   -- Statement: at every floor `f`, every start in `[f, nfp (ω^·) (succ f))` lands on `f` iff `log ω f = f`: `basin_iff`'s hypothesis is necessary (`ZeroParadox/Ordinal/CnfLogFibres.lean` § V)
+#check @ZeroParadox.cell_unique_fixed          -- Statement: `e` is the only fixed point of `log ω` in `[e, nfp (ω^·) (succ e))`
+#check @ZeroParadox.log_fixed_iff              -- Statement: `log ω e = e ↔ e = 0 ∨ ω ^ e = e`: the fixed points of `log ω` are 0, ⊥ of `Ordinal`, and the epsilon numbers (`ZeroParadox/Ordinal/CnfLogFibres.lean` § V)
+#check @ZeroParadox.log_fibre_infinite         -- Statement: for every `β`, `{α | log ω α = β}` is infinite: run backwards, one `log ω` step has infinitely many pre-steps
+#check @ZeroParadox.backward_chain             -- Statement: from every `β` some strictly increasing `c` has `c 0 = β` and `log ω (c (n + 1)) = c n` for all `n`: the arrow of `basin_iff` run backwards never stops
+-- Statement: at the floor ε₀, ⊥ of `Set.Ici ε₀`, every `ε₀ ≤ α < ε₁` reaches ε₀ under `log ω` and stays.
+example (α : Ordinal.{u}) (h1 : Ordinal.epsilon 0 ≤ α) (h2 : α < Ordinal.epsilon 1) :
+    ∃ m, ∀ k, (fun a => Ordinal.log Ordinal.omega0 a)^[m + k] α = Ordinal.epsilon 0 := by
+  have he := ZeroParadox.log_omega0_eq_self_of_opow_eq (Ordinal.omega0_opow_epsilon (0 : Ordinal.{u}))
+  have hn : Ordinal.nfp (fun a => Ordinal.omega0 ^ a) (Order.succ (Ordinal.epsilon 0 : Ordinal.{u}))
+      = Ordinal.epsilon 1 := by
+    rw [Order.succ_eq_add_one, ← Ordinal.epsilon_add_one_eq_nfp, zero_add]
+  obtain ⟨m, hm⟩ := (ZeroParadox.basin_iff he α h1).2 (h2.trans_eq hn.symm)
+  exact ⟨m, ZeroParadox.iterate_log_stays he α m hm⟩
 -- Statement: the strict form in the floor-below boundary model: `↑ε₀` is the least closed point
 -- (landing) of `phaseUpAndOver.up` strictly above ⊥ of `WithBot Ordinal`.
 #check @ZeroParadox.phase_epsilon0_isLeast_landing_above_floor
-#check @ZeroParadox.phase_snap_of_MLRandom        -- Statement: CORNER: on `WithBot Ordinal` under join `max`, if the tape `w` is Martin-Löf random for `trials p hp` with `0 < p`, some run's first step covers ⊥ of `WithBot Ordinal` at the snap `↑0`, not at `↑ε₀`, and `phaseUpAndOver.up` sends `↑0` to `↑ε₀`; one way
-#check @ZeroParadox.epsilonOrZero_snap_of_MLRandom -- Statement: COVER: on `EpsilonOrZero`, whose ⊥ is 0 of `Ordinal`, under the same hypothesis some run's first step covers that ⊥ with value ε₀ ≠ 0; one way. Reading: ε₀ occupies the cover of that floor, never the floor (§ I)
+#check @ZeroParadox.phase_snap_of_MLRandom        -- Statement: CORNER: on `WithBot Ordinal` under join `max`, if the tape `w` is Martin-Löf random for `trials p hp` with `0 < p`, some run starting at ⊥ of `WithBot Ordinal` has its first step cover that ⊥ at the snap `↑0`, not at `↑ε₀`, and `phaseUpAndOver.up` sends `↑0` to `↑ε₀`; the randomness enters only through the tape firing (`phase_snap_of_fires`); one way
+#check @ZeroParadox.epsilonOrZero_snap_of_MLRandom -- Statement: COVER: on `EpsilonOrZero`, whose ⊥ is 0 of `Ordinal`, under the same hypothesis some run starting at that ⊥ has its first step cover it with value ε₀ ≠ 0 (`epsilonOrZero_snap_of_fires` without the randomness); one way. Reading: ε₀ occupies the cover of that floor, never the floor (§ I)
 
 /-! ### § II. What ε₀ IS — the construction: first fixed point of the ω-tower from ⊥ of `Ordinal` -/
 #check @ZeroParadox.epsilon0_eq_nfp_bot       -- Statement: ε₀ = nfp (ω^·) ⊥, seeded at ⊥ of `Ordinal`
@@ -185,6 +207,7 @@ example : (∀ a : Ordinal.{u}, Ordinal.nfp (fun α => Ordinal.omega0 ^ α) a =
 -- Reading: ε₀ is the minimum step next to the pole, never the pole: "next to" in the fixed-point order
 -- above, the pole ⊥ = 0 = ∞ a chart claim (`ZeroParadox/BottomCannotBe.lean` § INVERSION), "never"
 -- `epsilon0_ne_bot` (§ I). Scopes: `ZeroParadox/Ordinal/Epsilon0CannotBe.md`.
+#check @ZeroParadox.eps0_edge                  -- Statement: in the order of `Ordinal`: no cover below ε₀, the cover `ε₀ ⋖ succ ε₀` above, and every `a < ε₀` absorbed, `a + ε₀ = ε₀` (`isPrincipal_add_edge` at `eps0_isPrincipal_add`). Reading: this does not single out ε₀, ω too (`isPrincipal_add_edge` at ω, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
 
 /-! ### § IV. ε₀ as the snap threshold ⊥ of `Ordinal` → ε₀, co-witnessed with the limit of the tower's 2-adic images and the machine snap -/
 #check @ZeroParadox.epsilonZero_fixedPoint    -- Statement: ω ^ ε₀ = ε₀ (the `epsilonZero` spelling). Reading: the fixed point the snap lands the ascent on
@@ -225,6 +248,24 @@ example (m n : ℕ) (hm : 1 ≤ m) (hmn : m < n) :
 -- Statement: in the lines below ε₀ occurs only as a LANDING (the least fixed point a seed reaches)
 -- and as an ORDER TYPE (a width). None of them places ε₀ at the floor of any carrier; § I stands.
 #check @ZeroParadox.first_cell_eq_Iic          -- Statement: the seeds `α` with `nfp (ω^·) α = ε₀` are exactly `Set.Iic ε₀`
+#check @ZeroParadox.snapLower_epsilon0         -- Statement: `snapLower (epsilon 0) = 0`: the lower adjoint of `snapNucleus` (`snapLower_gc`) sends ε₀ to 0 of `Ordinal`, the least element of the cell `Set.Iic ε₀` on the line above; it does not place ε₀ at ⊥ of `Ordinal` (§ I) (`ZeroParadox/Ordinal/SnapNucleus.lean`)
+#check @ZeroParadox.snapLower_epsilon0_add_one -- Statement: `snapLower (epsilon 0 + 1) = epsilon 0 + 1`
+#check @ZeroParadox.nfp_natOpow_eq_omega0      -- Statement: for a natural number `b > 1`, every seed `a ≤ ω` has `nfp (b ^ ·) a = ω`: at the seed 0, ⊥ of `Ordinal`, the step `2 ^ ·` reaches ω where `ω ^ ·` reaches ε₀, and every seed at or below ω lands on ω under `2 ^ ·`, as every seed at or below ε₀ lands on ε₀ under `ω ^ ·` (the step-axis table, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.nfp_le_nfp_of_le           -- Statement: for monotone `f` with `f x ≤ g x` at every `x`, `nfp f a ≤ nfp g a`; one way: `2 ^ ·` and `3 ^ ·` differ and both reach ω from 0, so the map from steps to destinations is not injective (CONTROL `example` there)
+#check @ZeroParadox.epsilon0_le_nfp_opow_of_omega0_le -- Statement: for every ordinal `b ≥ ω`, `ε₀ ≤ nfp (b ^ ·) 0`: from the seed 0, ⊥ of `Ordinal`, an exponential step with natural base `b > 1` lands at ω (`nfp_natOpow_eq_omega0`) and with base `b ≥ ω` at ε₀ or above; equality holds exactly for `ω ≤ b < ε₀` (`nfp_opow_eq_epsilon0`, `epsilon0_lt_nfp_opow_of_epsilon0_le`) (CONTROL `b = 1` reaches 1; the sharper control is `2 ^ ·`, below ω and landing at ω < ε₀, the `example` comparing it with `ω ^ ·`, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.nfp_opow_eq_omega0_or_epsilon0_le -- Statement: for every ordinal base `b > 1`, `nfp (b ^ ·) 0 = ω ∨ ε₀ ≤ nfp (b ^ ·) 0`: from the seed 0, ⊥ of `Ordinal`, no exponential step lands strictly between ω and ε₀ (CONTROL `b = 1` lands at 1, neither disjunct, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.nfp_opow_eq_omega0_iff   -- Statement: for every ordinal base `b > 1`, `nfp (b ^ ·) 0 = ω ↔ b < ω`: the two disjuncts above are exclusive, decided by `b < ω` (CONTROL `b = 1`, outside `1 < b`, breaks the biconditional, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.nfp_opow_eq_epsilon0     -- Statement: for every ordinal base `b` with `ω ≤ b < ε₀`, `nfp (b ^ ·) 0 = ε₀`: from the seed 0, ⊥ of `Ordinal`, every such step lands exactly at ε₀, `b = ω ^ ω` included (`example`, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.epsilon0_lt_nfp_opow_of_epsilon0_le -- Statement: for every ordinal base `b ≥ ε₀`, `ε₀ < nfp (b ^ ·) 0`: from the seed 0, ⊥ of `Ordinal`, the step overshoots ε₀; with `nfp_opow_eq_epsilon0`, the lower bound `ε₀ ≤ nfp (b ^ ·) 0` for `b ≥ ω` is an equality exactly when `b < ε₀` (CONTROL `b = ε₀`, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.lt_nfp_opow_of_one_lt      -- Statement: for every ordinal base `b > 1` and every seed, `b < nfp (b ^ ·) a`: the step lands strictly above its base (CONTROL `b = 1`, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.nfp_opow_eq_epsilon0_of_seed_le -- Statement: for `ω ≤ b < ε₀` and every seed `a ≤ ε₀`, `nfp (b ^ ·) a = ε₀` (CONTROL: the seed `succ ε₀` under `ω ^ ·`, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.nfp_epsilon_opow_eq_epsilon_succ -- Statement: for every `o` and every seed `a ≤ ε_(o+1)`, `nfp (ε_o ^ ·) a = ε_(o+1)`: from 0, ⊥ of `Ordinal`, the base ε₀ lands at ε₁ (`example`), the base ω at ε₀ (CONTROL, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.band_opow                  -- Statement: for `ε_o ≤ b < ε_(o+1)` and every seed `a ≤ ε_(o+1)`, `nfp (b ^ ·) a = ε_(o+1)` (CONTROL: the base `ε_(o+1)` lands above it, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.nfp_opow_eq_nfp_omega0_opow_succ -- Statement: for every ordinal base `b ≥ ω` and every seed `a ≤ nfp (ω ^ ·) (succ b)`, `nfp (b ^ ·) a = nfp (ω ^ ·) (succ b)`, the least fixed point of `ω ^ ·` strictly above `b` (`isLeast_nfp_opow_zero`) (CONTROL: the base 2 lands at ω, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.omega0_opow_eq_self_and_lt_of_opow_eq_self -- Statement: for every ordinal base `b ≥ ω`, `b ^ x = x → ω ^ x = x ∧ b < x`: a fixed point of `b ^ ·` is an epsilon number strictly above `b` (Cantor 1897 § 20, Theorem H; CONTROL: the base 2 fixes ω, which `ω ^ ·` does not, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.opow_eq_self_of_omega0_opow_eq_self -- Statement: for every ordinal base `b > 1`, `ω ^ x = x → b < x → b ^ x = x` (Cantor 1897 § 20, Theorem G; CONTROL: the base 1 fixes no epsilon number, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.opow_eq_self_iff_omega0_opow_eq_self_and_lt -- Statement: for every ordinal base `b ≥ ω`, `b ^ x = x ↔ ω ^ x = x ∧ b < x`: the fixed points of `b ^ ·` are exactly the epsilon numbers strictly above `b` (CONTROL: with `b ≤ x` in place of `b < x` it fails at `b = x = ε₀`, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.cell_add_one_eq_Ioc        -- Statement: for any normal `f`, the seeds with `nfp f a = deriv f (o + 1)` are `Set.Ioc (deriv f o) (deriv f (o + 1))`; at `f = ω ^ ·` this is `successor_cell_eq_Ioc` (`ZeroParadox/Ordinal/NormalBand.lean` § I)
 #check @ZeroParadox.successor_cell_width       -- Statement: the seeds strictly between `ε_o` and `ε_(o+1)` have order type `ε_(o+1)`, lifted one universe. That the seeds strictly below ε₀ have order type ε₀ is Mathlib's `Ordinal.type_lt_Iio`, true of every ordinal
 -- Statement: control, the cell strictly between ε₀ and ε₁ has width ε₁, not ε₀.
 open Ordinal in
@@ -234,7 +275,8 @@ example : typeLT (Set.Ioo (Ordinal.epsilon 0 : Ordinal.{0}) (Ordinal.epsilon 1))
   rw [Order.succ_eq_add_one, zero_add] at h
   rw [h, Ne, Ordinal.lift_inj]
   exact (Ordinal.veblen_right_strictMono 1 zero_lt_one).ne'
-#check @ZeroParadox.card_epsilon0              -- Statement: COUNTING chart, `ε₀.card = ℵ₀`. A cell indexed past the countable ordinals is not countable (the control in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.tail_type                  -- Statement: for additively principal `o` and `a < o`, `[a, o)` has order type `o`, lifted one universe. Reading: this does not single out ε₀, ω too (the ω `example` beside it in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.card_epsilon0             -- Statement: COUNTING chart, `ε₀.card = ℵ₀`. A cell indexed past the countable ordinals is not countable (the control in `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
 #check @ZeroParadox.repr_surj_below_epsilon0   -- Statement: every ordinal below ε₀ is denoted by a normal-form `ONote`, a finite term; no `ONote` denotes ε₀ (`repr_lt_epsilon0`, § I-b)
 -- Reading: CARRIER, two charts of one cell, neither denied: the order-type chart (`first_cell_eq_Iic`,
 -- `successor_cell_width`) and the counting chart (`card_epsilon0`, `repr_surj_below_epsilon0`) above.

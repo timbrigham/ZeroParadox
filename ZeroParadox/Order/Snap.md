@@ -10,18 +10,21 @@ Cross-framework synthesis of ZP-A through ZP-D. Provides three formal inserts:
 - DA-1 (Instantiation as Execution), closed given DP-2. Given its precondition, that the
   configuration reaching P₀ is a running machine's current configuration (Sense B) and not an inert
   string, c₀ → c₁ is D7's (T-SNAP Step 3), and DP-2 with `da1_minimal_path` shows the two
-  configurations distinct while returning the same output value. The precondition is what the
-  occurrence commitment asserts; DA-1 consumes it and does not supply it. Three paths argue for the
+  configurations distinct while returning the same output value. DA-1 consumes the precondition and
+  does not supply it; for occurrence, see the DA-1 row of `CLAIMS.md`. Three paths argue for the
   precondition and none derives it (ZP-E, DA-1 insert § IV):
   - Path 1 (structural, ZP-J T-EXEC + ZP-K): nothing external to ⊥ can execute ⊥, so if ⊥ executes
     at all, the executor is ⊥ itself; the premise "nothing external can execute ⊥" is the framework's
     requirement, not a theorem. That rules out an external executor, not an inert ⊥. Its Lean
     counterpart is `da1_closed_concrete`, which proves IsQuineAtom (bot : MachinePhase) and nothing
     computational. The self-executing reading splits: its identity half is retired, no code being
-    equated with ⊥ and the code chart having its own occupant of the die's Quine-atom role, a class
-    of codes up to equal `eval` for computable `eval`-respecting maps (`codes_vs_classes`) and never a
-    single code (`evalStepMotion_not_selfOnlyAt`), both `ZeroParadox/Computability/Kleene.lean` § IX;
-    that ⊥ runs is the occurrence commitment.
+    equated with ⊥ and the code chart having its own occupants of the die's Quine-atom role, step by
+    step: under the behaviour step `evalStepMotion` never a single code
+    (`evalStepMotion_not_selfOnlyAt`), under its quotient by equal `eval` a class of codes for
+    computable `eval`-respecting maps (`codes_vs_classes`), and under the self-printing step a single
+    code (`exists_selfPrintsStepMotion_selfOnlyAt`), `ZeroParadox/Computability/Kleene.lean` § IX and § IX-b
+    (the four levels: `ZeroParadox/Computability/Occurrence.md`, "Consequence 1");
+    for whether ⊥ of `MachinePhase` actually executes, see the DA-1 row of `CLAIMS.md`.
   - Path 2 (informational), in two charts; the point chart's `Statement:` COINCIDENCE is named below. Depth chart, ZP-C L-INF: surprisal is unbounded in the
     ball-hierarchy depth n while each value is finite (`l_inf`, `ZeroParadox/Information/Surprisal.lean`).
     Point chart: at 0 of ℚ₂, the one point in every ball B(0, 2⁻ⁿ) of the chain centred at 0
@@ -30,8 +33,7 @@ Cross-framework synthesis of ZP-A through ZP-D. Provides three formal inserts:
     one point, is `infinitude_forces_infinite_complexity` at `q2InfinitudeFloor`. ⊥ of `MachinePhase`, c₀,
     corresponds to that point (the `l_inf` docstring). From this the framework argues that no finite
     interpreter holds ⊥ as a static description. The step from there to executing is a bridge principle of its own,
-    which the framework does not adopt, which is not the occurrence commitment, and which is not a
-    premise of the Snap.
+    which the framework does not adopt, which is neither AX-B1 nor a setting of the dial (⊥ of `L`'s chance of changing state, `p` or the stage chances `q n`), and which is not a premise of the Snap.
   - Path 3 (computational, ZP-C D1 + AIT): incompressibility rules out a shorter external
     generator, not an inert string, so this path does not derive executing from incompressibility.
     Its Lean counterpart is the machinePhaseKleene instance's botCode_is_quine field, a KleeneStructure
@@ -56,8 +58,8 @@ Cross-framework synthesis of ZP-A through ZP-D. Provides three formal inserts:
 ## T-SNAP, and the retirement of AX-1
 
 AX-1 (Binary Snap Causality) is retired. Its content was split in two: the SHAPE of the snap is proved,
-as Theorem T-SNAP, and that the snap OCCURS is stated separately: it follows from the occurrence commitment
-(instantiation occurs) together with DA-1 (closed given DP-2). `tsnap_holds_but_nothing_moves` shows T-SNAP does not carry it. Here the Binary Snap is ⊥ → ε₀ with ε₀
+as Theorem T-SNAP; for whether the snap OCCURS, see the DA-1 row of `CLAIMS.md`.
+`tsnap_holds_but_nothing_moves` shows T-SNAP does not carry it. Here the Binary Snap is ⊥ → ε₀ with ε₀
 the running phase c₁ of MachinePhase, the first state above ⊥ in the discrete-state chart. The cross-framework link is
 established by giving `MachinePhase` (`ZeroParadox/Information/Surprisal.lean`) a `ZPSemilattice`
 instance, which makes the join conjunct of T-SNAP a direct consequence of the semilattice bottom law

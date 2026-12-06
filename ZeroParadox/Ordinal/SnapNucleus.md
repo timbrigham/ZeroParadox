@@ -141,4 +141,7 @@ statement-only measurements, "whose statement carries choice", were made 2026-10
 `ZeroParadox/Order/LeastFixedPoint.md`; nuclei = point-free
 Lawvere–Tierney), which Mathlib happens not to package for `nfp`. The framework contribution is the
 **instance** — its own ⊥ / snap / ε₀ triad exhibited as this modality — and the **placement** (seeded at
-the self-dual pole), not a new theorem of the general theory.
+⊥ of `Ordinal`, `epsilon0_eq_nfp_bot`; that seed is the denotation of `towerNONote 0`, which `cnfToZp2`
+sends to 0 of `ℤ_[2]`, `seed_maps_to_bot_both`, a point least in the norm preorder of `ℤ_[2]` and
+greatest in its `q2Val` preorder, `z2_two_views`; Reading: that 0 is the pole, a chart claim), not a new
+theorem of the general theory.

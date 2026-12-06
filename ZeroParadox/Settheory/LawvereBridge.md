@@ -47,6 +47,9 @@ Lawvere's theorem is an implication: **if** a point-surjection `e : A → (A →
   every computable self-map on codes, is a Lawvere instance is cited (Yanofsky 2003, Theorem 5; Bauer
   2017, Theorem 5.2 and Corollary 5.3), not checked in Lean; the narrower case of computable
   `eval`-respecting maps is checked in Lean (`hasWitnessRel_evalClass` with `fixedPoint_of_witnessRel`).
+  The same derivation, Rogers' form from the relative diagonal step, is in Lean as MeTTapedia's `kleene`
+  (`Logic/Diagonal/Kleene.lean`, zariuq/MeTTapedia@7d2656ba), carrying `Classical.choice` through Mathlib's
+  computability library.
 
 ## Honest status — the fence
 

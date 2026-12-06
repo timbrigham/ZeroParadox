@@ -57,8 +57,36 @@ this shape" theorem — it would restate Mathlib's own construction.**
 
 **What that does and does not license.** It licenses: *the framework's occurrence results hold for
 anything with a single-valued step function, of which Turing machines are one witness among many.* It
-does **not** license "the framework's bottom is a Turing machine" — that is an identity across carriers,
-and the same type boundary as everywhere else. The requirements are Mathlib's (`StateTransition`), the
+does **not** license "the framework's bottom is a Turing machine". The levels below are stated over
+Mathlib's program codes `Nat.Partrec.Code`, not over `Turing.TM0` configurations: the paragraphs above
+carry the occurrence results to Turing machines, and nothing cited here carries these levels from codes
+to machines. Each level fixes a STEP relation (a motion) and is settled by its own theorem; which
+program holds the die's Quine-atom role `Motion.SelfOnlyAt` (stepping to itself and to nothing else)
+depends on the step chosen, so no level is "the" code chart:
+
+1. **Across carriers** (⊥ of a generic `L` equals a code): ill-typed, neither true nor false. No Lean `=`
+   between a `Code` and an element of a generic `L` typechecks; at `L := Code` one does (the two
+   `example`s after `KleeneStructure.botCode_is_quine`, `ZeroParadox/Computability/ComputationCannotBe.lean`
+   § IV).
+2. **Behaviour step, by program text** (`evalStepMotion F`, `F : Code → ℕ →. ℕ`, OVER `a → b` when
+   `eval b = F a`): no single code holds the role, for every `F`, with no computability hypothesis,
+   because padding gives every code a different code with the same `eval` (`evalStepMotion_not_selfOnlyAt`,
+   `ZeroParadox/Computability/Kleene.lean` § IX).
+3. **Behaviour step, by class** (the quotient by equal `eval` of `evalStepMotion (eval ∘ F)`, for
+   `F : Code → Code` computable and `eval`-respecting): the class of a fixed point of Rogers' fixed-point
+   theorem holds the role (`codes_vs_classes`, `ZeroParadox/Computability/Kleene.lean` § IX-b, from
+   `computability_face_fixedPoint`, `ZeroParadox/Category/Lawvere.lean`); the class of `c` holds it exactly
+   when `eval (F c) = eval c`, both directions (`class_selfOnlyAt_iff`).
+4. **Self-printing step, by program text** (`selfPrintsStepMotion selfPrintOrDelegate`, the same OVER
+   relation on the codes that print their own Gödel number): a single code holds the role, and it is
+   universal (`exists_selfPrintsStepMotion_selfOnlyAt`, `ZeroParadox/Computability/Kleene.lean` § IX).
+
+Levels 2 and 4 answer one question, whether a single code holds the role, oppositely under two steps;
+the further code step of Rogers' unit sets, where infinitely many single codes hold the role, is in
+`ZeroParadox/Computability/Kleene.md` (prior art for a code-side self-singleton).
+
+None of the four says the role-holder RUNS. That is the occurrence question, § V of the Lean file, whose
+status is the row "DA-1: Instantiation alignment" in the "Resolved questions" table of `CLAIMS.md`. The requirements are Mathlib's (`StateTransition`), the
 witness is Mathlib's (`Turing.TM0`); what is the framework's own is the **reading** of the trichotomy,
 nothing more. Compare `ZeroParadox/Settheory/QuineHost.lean`, where there is a commitment of the
 framework's own: adopting AFA is CC-2's commitment, and the host requirements (`QuineAtomHost`) are its Lean
@@ -69,8 +97,10 @@ abstraction.
 Beyond `Reaches` and `eval` it already carries `Reaches₁`, a full `Reaches₀` family (`trans`, `refl`,
 `single`, `head`, `tail`, `tail'`), `reaches₁_eq`, `reaches_total`, `mem_eval`, `evalInduction`, and
 **`eval_maximal₁`** and its non-subscript sibling **`eval_maximal`** — *a halted state reaches nothing
-further* — which are adjacent to `loop_is_a_trap` and are nowhere cited in this corpus. `reaches_total`
-is likewise uncited; § VI is the natural place to point at it, though § VI's own result is a one-step
+further* — which are adjacent to `loop_is_a_trap`. `eval_maximal` is cited in
+`ZeroParadox/Computability/ExecutionPoles.lean` (the docstring of `stays_iff_extremal`); `eval_maximal₁`
+was not located elsewhere in the corpus as of 2026-12-01 (grep of `ZeroParadox/` `.lean` and `.md`).
+`reaches_total` was not located outside this page by the same grep; § VI is the natural place to point at it, though § VI's own result is a one-step
 fact (via `Option.some_injective`) and `reaches_total` is the reachability-level form — adjacent, not
 the lemma § VI applies. Several results in the Lean file are already known to duplicate Lean-core or
 Mathlib lemmas (see the prior-art section above); that gate looked at `Option` and `PartrecCode`,

@@ -30,7 +30,10 @@ OUT = os.path.join(REPO_ROOT, "SNAP.md")  # front-door reference at repo root (r
 # --- Resolver: name -> "ZeroParadox/rel/path.lean" by scanning the actual Lean source ---
 _DECL = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+|scoped\s+|local\s+)*"
-    r"(?:theorem|lemma|def|abbrev|instance|structure)\s+([A-Za-z0-9_']+)")
+    r"(?:theorem|lemma|def|abbrev|instance|structure)\s+([A-Za-z0-9_'.]+)")
+# A declaration may be written with its namespace (`theorem ZeroParadox.q2_not_leavesByRun_zero`).
+# Index it under its LAST segment only: indexing a namespace prefix such as `ZeroParadox` would make
+# the auto-linker rewrite that word wherever it appears, URLs and file paths included.
 
 def scan_declarations():
     index = {}
@@ -44,7 +47,9 @@ def scan_declarations():
                         for line in f:
                             m = _DECL.match(line)
                             if m:
-                                index.setdefault(m.group(1), rel)
+                                name = m.group(1).rsplit(".", 1)[-1]
+                                if name:
+                                    index.setdefault(name, rel)
                 except Exception:
                     pass
     return index
@@ -74,19 +79,28 @@ def render_table(rows, headers):
 _TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_']*")
 def _decl_shaped(name):
     return "_" in name or re.search(r"[A-Z]", name[1:]) is not None
+# Spans the linker never rewrites: inline code, a markdown link's target, a bare URL, and a file path.
+_PROTECTED = re.compile(r"`[^`]*`|\]\([^)]*\)|https?://[^\s)]+|[\w.-]+(?:/[\w.-]+)+")
 def link_in_text(text):
     def repl(m):
         name = m.group(0)
         if _decl_shaped(name) and name in INDEX:
             return link_witness(name)
         return name
-    return _TOKEN.sub(repl, text or "")
+    text = text or ""
+    out, pos = [], 0
+    for p in _PROTECTED.finditer(text):
+        out.append(_TOKEN.sub(repl, text[pos:p.start()]))
+        out.append(p.group(0))
+        pos = p.end()
+    out.append(_TOKEN.sub(repl, text[pos:]))
+    return "".join(out)
 
 # --- Dictionary: positive faces.  (aspect, characterization, [witness names]) ---
 # The snap is fundamentally a VERB - the action off the floor - so most faces are verbs; the endpoints
 # (what departs, what is reached) are the nouns.
 IS_FACES = [
-    ("theorem", "the *derived* (not assumed) transition off c₀, ⊥ of MachinePhase, into c₁ (in that two-state carrier c₁ covers c₀: `ZeroParadox/Order/SnapCannotBe.lean` § II) - derived, which is a claim about its provenance and not that it is taken: the join c₀ ∨ c₁ = c₁ is a valid transition, and c₀, c₁ are provably distinct in both directions. AX-1 (the Binary Snap) is retired: its shape is proved, as Theorem T-SNAP, and that the snap occurs is stated separately: it follows from the occurrence commitment (instantiation occurs) together with DA-1 (closed given DP-2)",
+    ("theorem", "the *derived* (not assumed) transition off c₀, ⊥ of MachinePhase, into c₁ (in that two-state carrier c₁ covers c₀: `ZeroParadox/Order/SnapCannotBe.lean` § II) - derived, which is a claim about its provenance and not that it is taken: the join c₀ ∨ c₁ = c₁ is a valid transition, and c₀, c₁ are provably distinct in both directions. AX-1 (the Binary Snap) is retired: its shape is proved, as Theorem T-SNAP; for whether the snap occurs, see the DA-1 row of CLAIMS.md",
      ["t_snap_derived"]),
     ("verb", "*one-way*: the departure from ⊥ does not reverse. No join can return to a strictly lower state (algebraic form, and the direction is the order's), and the Kleisli face proves the no-return categorically. The 2-adic face proves no continuous path from a nonzero point back to 0 topologically, and that fact is symmetric: it holds between any two distinct points of Q₂, either way round (the `example` restating c3_irreversible for any two distinct endpoints, in ZeroParadox/Valuation/Padic.lean), so the one-way direction comes from the order and categorical charts, not the topology",
      ["t_snap_irreversible", "c3_irreversible", "fC_no_return"]),
@@ -114,7 +128,7 @@ IS_NOT = [
      []),
     ("*a physical, temporal, or causal event*. The framework is silent on physics. The snap is an order and derivation transition, not a process unfolding in time; which specific state emerges first is outside its scope",
      []),
-    ("*dependent on a snap-specific axiom*. T-SNAP is derived from the bottom axiom A4 (the join identity ∀ x, ⊥ ∨ x = x) and the framework's commitments; `t_snap_given` states two of them, the start at ⊥ and occurrence at the first step, as its hypotheses. No snap axiom appears anywhere in the development: AX-1 is retired, and that the snap occurs follows from the occurrence commitment together with DA-1, neither of them an axiom",
+    ("*dependent on a snap-specific axiom*. T-SNAP is derived from the bottom axiom A4 (the join identity ∀ x, ⊥ ∨ x = x) and two hypotheses `t_snap_given` states, the start at ⊥ and occurrence at the first step. No snap axiom appears anywhere in the development: AX-1 is retired; for whether the snap occurs, see the DA-1 row of CLAIMS.md",
      ["t_snap_derived", "t_snap_given"]),
     ("*proved to be a choice-free least fixed point*. Leastness is proved on `Ordinal` (`epsilon0_min_eq_max`, with choice); the choice is carried by the statement, through Mathlib's `Ordinal` order instance and operations, so no proof of the statement as written can drop it; restated on a carrier whose statements are choice-free, it has two readings: a defined one, in Lean on `E0Note`, where the fixed point is unique by theorem and exists by definition (`e0OmegaPow_fixedpoint_iff`), and a derived one, on a well-founded Lean carrier with leastness derived, not located as of 2026-10-13 (both, with the search record: `ZeroParadox/Ordinal/SnapNucleus.md` § Axiom footprint; the same-carrier respelling: `ZeroParadox/Category/ChoiceCannotBe.md`, STATEMENT-CARRIED). The from-below ascent on notations is choice-free (`tower_strictMono`)",
      ["epsilon0_min_eq_max", "epsilonZero_eq_nfp"]),
@@ -149,7 +163,7 @@ BOUNDARY_MAP = [
      "the fork collapses to the diagonal fixed point exactly when the map has a unique fixed point, and the Quine atom (CC-2) realizes it: in the die, under a self-application map supplied by AbstractSelfApp, ⊥ of a ZP-A semilattice is the only point that steps to itself and to nothing else, by that class's own fields (selfApp_quine_role_iff), which the constant map onto ⊥ also meets; the set-theoretic content sits in the host: adopting AFA is CC-2's commitment, the host requirements (QuineAtomHost) are its Lean abstraction, and that any such host gives up Foundation is forced (quineAtomHost_not_wellFounded). The field snaps form one family (MC-1); the reading that they are numerically one object is retired as ill-typed (object equality across categories does not typecheck and is not invariant under equivalence)",
      ["fork_collapse_iff", "selfMem_eq_singleton_bot", "selfApp_quine_role_iff", "quineAtomHost_not_wellFounded"]),
     ("real numbers", "**Walled - the snap fails**",
-     "two global properties, each a separate fence. Order: the field order is dense, and an order is dense exactly when no element has a first step (Mathlib's denselyOrdered_iff_forall_not_covBy, restated as axb1_fails_everywhere_iff_dense), so 0 has none either, in every ordered field (axb1_fails_in_ordered_field). Topology: ℝ is connected while ℚ₂ is totally disconnected (place_topological_signature). Lacking a first step at 0 is not the wall on its own: ℚ₂'s 0 lacks one too in its norm preorder, which is nonetheless not dense (ZeroParadox/BottomCannotBe.lean § ROLE), and the first step the snap takes is AX-B1's cover of ⊥ on the state carrier, a commitment rather than a property of ℚ₂. The one row of this map where the transition provably cannot happen, and that impossibility is itself a theorem: the order fence is proved for every ordered field, ℝ among them. Statement: CARRIER, for the topology fence",
+     "two global properties, each a separate fence. Order: the field order is dense, and an order is dense exactly when no element has a first step (Mathlib's denselyOrdered_iff_forall_not_covBy, restated as axb1_fails_everywhere_iff_dense), so 0 has none either, in every ordered field (axb1_fails_in_ordered_field). Topology: ℝ is connected while ℚ₂ is totally disconnected (place_topological_signature). Lacking a first step at 0 is not the wall on its own: ℚ₂'s 0 lacks one too in its norm preorder, which is nonetheless not dense (ZeroParadox/BottomCannotBe.lean § ROLE), and the first step the snap takes is AX-B1's cover of ⊥ on the state carrier, a precondition (chart choice) rather than a property of ℚ₂. The one row of this map where the transition provably cannot happen, and that impossibility is itself a theorem: the order fence is proved for every ordered field, ℝ among them. Statement: CARRIER, for the topology fence",
      ["axb1_fails_everywhere_iff_dense", "axb1_fails_in_ordered_field", "place_topological_signature", "f_snap_impossible"]),
 ]
 
@@ -158,7 +172,7 @@ def render_boundary_map():
 
 The dictionary above sorts the snap by *aspect* - what it is, what it does. This section re-cuts the same results by *field*. Walk into any one of the framework's domains and ask a single question: **is the departure from ⊥ available here, or is it walled?** Every cell has a verdict; nothing is left merely posited.
 
-**Available does not mean it happens.** No field in this table establishes that the snap *occurs* - that follows from the occurrence commitment (instantiation occurs) together with DA-1 (closed given DP-2), and tsnap_holds_but_nothing_moves exhibits a model in which T-SNAP holds and nothing moves. What each row records is that the field's own structure supplies the ingredients and raises no obstruction. One row is different in kind: in the reals the snap is provably blocked.
+**Available does not mean it happens.** No field in this table establishes that the snap *occurs* (for whether it does, see the DA-1 row of CLAIMS.md), and tsnap_holds_but_nothing_moves exhibits a model in which T-SNAP holds and nothing moves. What each row records is that the field's own structure supplies the ingredients and raises no obstruction. One row is different in kind: in the reals the snap is provably blocked.
 
 The pattern is worth stating plainly. The self-referential *shape* - the diagonal fixed point - recurs across every face, but the faces are not one object across them - they are one **family** (MC-1): the numerical identity is retired as ill-typed (object equality across categories does not typecheck and is not invariant under equivalence). What is available across almost every field is the *snap itself*, each by its own native mechanism. One field is the telling exception: in the real numbers the snap provably fails, and the failure is a theorem. Every row here cites machine-checked results; what singles out the reals is that theirs records an *obstruction* where the others record a *mechanism*.
 
@@ -174,7 +188,7 @@ def render_rosetta():
 
 The snap is the framework's one theorem - the one-way departure from ⊥ into the first structured state ε₀ - and its central *action*. Everything provable is checkable: clone the repo and run `#print axioms <name>`.
 
-**Proved - the snap is DERIVED rather than assumed, and adds no axiom.** T-SNAP (t_snap_derived): the transition ⊥ → ε₀ (in the discrete state chart, ε₀ names c₁, which covers c₀, ⊥ of MachinePhase, because that carrier has two states, `ZeroParadox/Order/SnapCannotBe.lean` § II; the ordinal ε₀ is a different chart, at once the least fixed point of α ↦ ω^α and the supremum of its tower, epsilon0_min_eq_max, indexed in `ZeroParadox/Ordinal/Epsilon0CannotBe.lean`) is a derived consequence of the bottom axiom A4 and the framework's computational commitments, not an assumption. **"Derived" is a claim about where the transition comes from, not that it is taken:** T-SNAP constrains the SHAPE of the transition and the same file's tsnap_holds_but_nothing_moves proves it holds where nothing moves. That the snap occurs is not a theorem. Earlier layers posited the Binary Snap as AX-1. AX-1 is retired: its content was split in two, the shape proved as Theorem T-SNAP, and that the snap occurs stated separately, following from the occurrence commitment (instantiation occurs) together with DA-1 (closed given DP-2); no snap-specific axiom appears anywhere.
+**Proved - the snap is DERIVED rather than assumed, and adds no axiom.** T-SNAP (t_snap_derived): the transition ⊥ → ε₀ (in the discrete state chart, ε₀ names c₁, which covers c₀, ⊥ of MachinePhase, because that carrier has two states, `ZeroParadox/Order/SnapCannotBe.lean` § II; the ordinal ε₀ is a different chart, at once the least fixed point of α ↦ ω^α and the supremum of its tower, epsilon0_min_eq_max, indexed in `ZeroParadox/Ordinal/Epsilon0CannotBe.lean`) is a derived consequence of the bottom axiom A4: the general form `t_snap_given` takes two hypotheses, the start at ⊥ of `L` and occurrence at the first step, and derives only the join, from A4; `t_snap_derived` takes none, because its statement is that form's instance at the sequence c₀, c₁, c₁, … of MachinePhase, where both are discharged. The start and occurrence enter as hypotheses, not as axioms. **"Derived" is a claim about where the transition comes from, not that it is taken:** T-SNAP constrains the SHAPE of the transition and the same file's tsnap_holds_but_nothing_moves proves it holds where nothing moves. That the snap occurs is not a consequence of T-SNAP. Earlier layers posited the Binary Snap as AX-1. AX-1 is retired: its content was split in two: the shape, proved as Theorem T-SNAP, and whether the snap occurs (see the DA-1 row of CLAIMS.md); no snap-specific axiom appears anywhere.
 
 **Proved - the snap is one-way.** It does not reverse: no join returns to a strictly lower state (t_snap_irreversible, algebraic; the order chart carries a one-way direction), no return is proved categorically in the probability functor (fC_no_return; that chart is one-way too: the floor's initial maps run out to every stage (fC_zero_isInitial) and no later stage maps back), and topologically the 2-adics admit no continuous path from a nonzero point back to 0 (c3_irreversible), a symmetric fact that holds between any two distinct points of Q₂ in either direction (the `example` restating c3_irreversible for any two distinct endpoints, in ZeroParadox/Valuation/Padic.lean), so the topology supplies no direction of its own. ⊥ is a source, not a round trip.
 
@@ -186,7 +200,7 @@ The snap is the framework's one theorem - the one-way departure from ⊥ into th
 
 **The family (proved), the identity (retired), choice-free minimality (open).** The domain snaps form one **family** (MC-1): per-domain membership is proved, the reading that they are *numerically one* transition is retired as ill-typed (object equality across categories does not typecheck and is not invariant under equivalence). Separately, leastness is proved on `Ordinal` (epsilon0_min_eq_max, with choice); the choice is carried by the statement, so no proof of the statement as written can drop it; restated on a carrier whose statements are choice-free, it has two readings: a defined one, in Lean on E0Note, where the fixed point is unique by theorem and exists by definition (e0OmegaPow_fixedpoint_iff), and a derived one, on a well-founded Lean carrier with leastness derived, not located as of 2026-10-13 (both, with the search record: `ZeroParadox/Ordinal/SnapNucleus.md` § Axiom footprint; the same-carrier respelling: `ZeroParadox/Category/ChoiceCannotBe.md`, STATEMENT-CARRIED).
 
-**A note on the frame-change faces.** snap_is_frameflip, catseam_is_frameflip, and fork_is_frameflip are proved theorems that compose known results (no novelty is claimed); the per-domain frame-flips and the order-theoretic universal hold. Two different statements are kept apart. That the faces are literally one change of frame is not stated: an equation across the domains is ill-typed (a type boundary, MC-1), and each domain's frame-flip is proved in its own chart. That "the snap ⊥ → ε₀ IS the change of point of view" is ZP-Q's open conjecture. The formal write-up is the finalized document [ZP-Q The Frame-Change](ZP-Q_The_Frame_Change.pdf) (see register.md for the current version). Note the scope: the DOCUMENT is finalized; the three Lean files above are still marked experimental probes in their own headers, and `SnapFrameChange.lean` carries the snap-as-instance reading as an explicit open conjecture. "Finalized" refers to the write-up, not to the Lean support."""
+**A note on the frame-change faces.** snap_is_frameflip, catseam_is_frameflip, and fork_is_frameflip are proved theorems that compose known results (no novelty is claimed); the per-domain frame-flips and the order-theoretic universal hold. Two different statements are kept apart. That the faces are literally one change of frame is not stated: an equation across the domains is ill-typed (a type boundary, MC-1), and each domain's frame-flip is proved in its own chart. That "the snap ⊥ → ε₀ IS the change of point of view" is ZP-Q's open conjecture. The formal write-up was the ZP-Q document, The Frame-Change, finalized and archived in the [v6.0 release](https://github.com/timbrigham/ZeroParadox/releases/tag/v6.0). Note the scope: the DOCUMENT was finalized; the three Lean files above are still marked experimental probes in their own headers, and `SnapFrameChange.lean` carries the snap-as-instance reading as an explicit open conjecture. "Finalized" referred to the write-up, not to the Lean support."""
     return link_in_text(body)
 
 PAGE = """# The Binary Snap (⊥ → ε₀) - Dictionary and Map
@@ -203,7 +217,7 @@ For the framework's *object*, the bottom element ⊥, see its companion referenc
 
 This is a **reference** for the framework's central transition, the **snap** - the one-way move off the bottom element ⊥ into the first structured state, ε₀. It is the companion to [The Bottom Element](BOTTOMELEMENT.md): that page maps the *object* ⊥ (the noun); this page maps the *transition* off it (the verb). Where the bottom dictionary is mostly nouns, this one is mostly verbs - the snap is an action.
 
-It is a **beginning, not a resolution.** What is *proved* is that the snap's shape is derived rather than assumed (that it occurs follows from the occurrence commitment together with DA-1, closed given DP-2), one-way, takes its first step from below, and that the domain snaps form one **family** (MC-1, membership proved per domain); what is *retired* is the reading that they are numerically one object (ill-typed: object equality across categories does not typecheck and is not invariant under equivalence); and what stays *open* is the derived reading of the choice-free restatement: ε₀'s fixed point, leastness included, derived on a well-founded Lean carrier whose statements are choice-free, not located as of 2026-10-13 (the defined reading, on E0Note, is in Lean; both: `ZeroParadox/Ordinal/SnapNucleus.md` § Axiom footprint). The frame-change faces are proved theorems that compose known results, so no new theorem is claimed there; no identity across the domains is stated - an equation across them is ill-typed (a type boundary, MC-1) - so "the faces are literally one change of frame" is not a well-formed statement; each domain's frame-flip is proved in its own chart. Whether the snap is an instance of the frame-change is a separate question, ZP-Q's open conjecture (`Reading:` INVERSION, conjectural), written up in [ZP-Q](ZP-Q_The_Frame_Change.pdf).
+It is a **beginning, not a resolution.** What is *proved* is that the snap's shape is derived rather than assumed (for whether it occurs, see the DA-1 row of CLAIMS.md), one-way, takes its first step from below, and that the domain snaps form one **family** (MC-1, membership proved per domain); what is *retired* is the reading that they are numerically one object (ill-typed: object equality across categories does not typecheck and is not invariant under equivalence); and what stays *open* is the derived reading of the choice-free restatement: ε₀'s fixed point, leastness included, derived on a well-founded Lean carrier whose statements are choice-free, not located as of 2026-10-13 (the defined reading, on E0Note, is in Lean; both: `ZeroParadox/Ordinal/SnapNucleus.md` § Axiom footprint). The frame-change faces are proved theorems that compose known results, so no new theorem is claimed there; no identity across the domains is stated - an equation across them is ill-typed (a type boundary, MC-1) - so "the faces are literally one change of frame" is not a well-formed statement; each domain's frame-flip is proved in its own chart. Whether the snap is an instance of the frame-change is a separate question, ZP-Q's open conjecture (`Reading:` INVERSION, conjectural), written up in the ZP-Q document, archived in the [v6.0 release](https://github.com/timbrigham/ZeroParadox/releases/tag/v6.0).
 
 ---
 

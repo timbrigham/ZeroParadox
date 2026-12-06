@@ -1519,7 +1519,7 @@ def check_push_verdict_registry():
     # tuple emptied. The expected set is written out INDEPENDENTLY here, every entry a literal, and
     # the two are required to agree. A legitimate change to the gating legs turns this row red:
     # that is the row working, so update it deliberately in the same change.
-    _need = ("purity", "ssot", "pdf_coupling", "prior_art_attrib",
+    _need = ("purity", "ssot", "no_pdf", "prior_art_attrib",
              "signal:editorial", "signal:adversary")
     try:
         batch.verdict_reset()
@@ -1626,7 +1626,7 @@ def check_push_verdict_registry():
             "check_purity": (lambda d, _o=_purity_ok:
                              (_o, "stub" if _o else "SYNTHETIC purity failure (guards control)")),
             "check_ssot": lambda d: (True, "stub"),
-            "check_pdf_coupling": lambda *a, **k: (True, "stub"),
+            "check_no_pdf": lambda *a, **k: (True, "stub"),
             "check_prior_art_attribution": lambda *a, **k: (True, "stub"),
             "prose_shrank_unpaired": lambda *a, **k: [],
             "reviewable_changed": lambda *a, **k: [],

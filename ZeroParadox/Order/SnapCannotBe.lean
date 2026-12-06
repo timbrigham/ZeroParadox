@@ -4,6 +4,7 @@ import ZeroParadox.Valuation.SemilatticeInstance
 import ZeroParadox.Valuation.SnapDichotomy
 import ZeroParadox.Reals.OrderedField
 import ZeroParadox.Multihomed.BoundaryOrder
+import ZeroParadox.Multihomed.BoundaryBridge
 import ZeroParadox.Information.CrossingTrials
 import ZeroParadox.Valuation.PolePassage
 import ZeroParadox.Valuation.BallLine
@@ -17,6 +18,14 @@ import ZeroParadox.Valuation.TowerTapeSnap
 import ZeroParadox.Information.StartBit
 import ZeroParadox.Settheory.QuineDichotomy
 import ZeroParadox.Information.Dial
+import ZeroParadox.Multihomed.TwoAdicBend
+import ZeroParadox.Order.PerspectiveReplication
+import ZeroParadox.Order.SnapMotion
+import ZeroParadox.Order.CoverGap
+import ZeroParadox.Valuation.DenseValueSet
+import ZeroParadox.Information.FairCoinLadder
+import ZeroParadox.Order.AdjointTemplate
+import ZeroParadox.State.QubitSign
 
 /-!
 # Machine-checked characterization index of the snap ⊥ → ε₀ — what the snap IS and IS NOT
@@ -41,6 +50,26 @@ section SnapCannotBeIndex
 #check @ZeroParadox.tsnap_holds_but_nothing_moves     -- Statement: in `MachinePhase`, T-SNAP's statement holds together with a dynamics `stuckPhase` in which every phase is fixed, so T-SNAP is not an occurrence claim
 -- `Statement:` a state sequence in `MachinePhase` that starts at its ⊥ `c₀` and never steps exists: the `example` in `ZeroParadox/Order/Snap.lean` stating that `MachinePhase` does not discharge `hocc` (`∃ S, S 0 = bot ∧ IsStateSequence S ∧ ∀ n, S (n + 1) = S n`).
 #check @ZeroParadox.t_snap_irreversible              -- Statement: in any `ZPSemilattice`, for `le x y` and `x ≠ y`, no `z` has `join y z = x`. Reading: at `x := bot` and `y` any state above it (c₁ in `MachinePhase`, which the discrete chart names ε₀), no join from `y` returns to that semilattice's ⊥. The statement mentions neither ⊥ nor the snap
+#check @ZeroParadox.no_upper_adjoint_of_moves_bot    -- Statement: on a partial order with a least element, a self-map `f` with `f ⊥ ≠ ⊥` (⊥ of `α`) is not a lower adjoint, that is, has no upper adjoint (Mathlib `GaloisConnection.l_bot`). Statement: COINCIDENCE, such a map can still be undone from below: successor on `ℕ` moves 0, so has no upper adjoint, and truncated predecessor, its lower adjoint, undoes it (the `example` after `no_lower_adjoint_of_moves_top`, `ZeroParadox/Order/AdjointTemplate.lean`). A different statement from `t_snap_irreversible`
+#check @ZeroParadox.snapNucleus_no_upper_adjoint      -- Statement: no `g` has `GaloisConnection snapNucleus g` on `Ordinal`, since `snapNucleus` moves ⊥ of `Ordinal`; its lower adjoint `snapLower` (`snapLower_gc`) exists (`ZeroParadox/Ordinal/SnapNucleus.lean`, indexed in `ZeroParadox/Ordinal/Epsilon0CannotBe.lean` § VII)
+#check @ZeroParadox.sup_lower_gc_linear               -- Statement: on a linear order with a least element, `y ↦ if y ≤ a then ⊥ else y` is the lower adjoint of the join map `· ⊔ a` (`ZeroParadox/Order/Snap.lean`)
+#check @ZeroParadox.machinePhase_snap_adjoints        -- Statement: on `MachinePhase`, the constant map to `c₀` is the lower adjoint of `x ↦ join x c₁`, and no `g` has `le (join x c₁) y ↔ le x (g y)`
+#check @ZeroParadox.m3_join_no_lower_adjoint          -- Statement: CONTROL, on the `ZPSemilattice` `DiamondM3` no `l` has `le (l y) x ↔ le y (join x a1)`
+#check @ZeroParadox.gc_sup_iff_finite                 -- Statement: on a finite bounded lattice, `· ⊔ a` has a lower adjoint iff `(x ⊓ y) ⊔ a = (x ⊔ a) ⊓ (y ⊔ a)` for all `x y`; both directions (`ZeroParadox/Order/AdjointTemplate.lean` § VI)
+#check @ZeroParadox.forall_gc_sup_iff_distrib_finite  -- Statement: on a finite bounded lattice, every `· ⊔ a` has a lower adjoint iff the lattice is distributive; both directions
+#check @ZeroParadox.distrib_of_forall_gc_sup          -- Statement: on any lattice, if every `· ⊔ a` has a lower adjoint then the lattice is distributive; one way, no finiteness hypothesis
+#check @ZeroParadox.gc_sup_iff_unique_minimal         -- Statement: on a `WellFoundedLT` lattice, `· ⊔ a` has a lower adjoint iff for every `y` the set `{x | y ≤ x ⊔ a}` has exactly one minimal element; both directions
+#check @ZeroParadox.cl_join_no_lower_adjoint          -- Statement: CONTROL, on the infinite distributive lattice `CL` the map `· ⊔ ↑(toDual {0})` has no lower adjoint
+#check @ZeroParadox.m3_gc_sup_iff                     -- Statement: on `DiamondM3` (textbook name M3), `· ⊔ a` has a lower adjoint iff `a` is ⊥ or ⊤ of `DiamondM3` (`ZeroParadox/Order/Snap.lean`)
+#check @ZeroParadox.m3_fork_shape                     -- Statement: on `DiamondM3` at `a = a1`, for `y` in `{a2, a3, ⊤}` the minimal `x` with `y ≤ x ⊔ a1` are exactly `a2` and `a3`; for `y` in `{⊥, a1}` the only one is ⊥ of `DiamondM3`
+#check @ZeroParadox.n5_gc_sup_iff                     -- Statement: on `PentagonN5` (textbook name N5), `· ⊔ a` has a lower adjoint iff `a ≠ p`
+#check @ZeroParadox.n5_zp_join_no_lower_adjoint       -- Statement: CONTROL, on the `ZPSemilattice` `PentagonN5` no `l` has `le (l y) x ↔ le y (join x p)`
+#check @ZeroParadox.n5_fork_shape                     -- Statement: on `PentagonN5` at `a = p`, the minimal `x` with `q ≤ x ⊔ p` are exactly `q` and `r`; for every `y ≠ q` any two minimal `x` with `y ≤ x ⊔ p` are equal
+#check @ZeroParadox.m3_gc_inf_iff                     -- Statement: on `DiamondM3`, `· ⊓ a` has an upper adjoint iff `a` is ⊥ or ⊤ of `DiamondM3`
+#check @ZeroParadox.n5_gc_inf_iff                     -- Statement: on `PentagonN5`, `· ⊓ a` has an upper adjoint iff `a ≠ q`
+#check @ZeroParadox.m3_no_least_above_bot             -- Statement: in `DiamondM3` no point is least among the points strictly above ⊥ of `DiamondM3`; the minimal ones are `a1`, `a2`, `a3` (`m3_minimal_above_bot_iff`, `ZeroParadox/Order/Snap.lean`)
+#check @ZeroParadox.m3_route_least                    -- Statement: for an atom `a` of `DiamondM3`, `a` is the least point of `{⊥, a, ⊤}` strictly above ⊥ of `DiamondM3`
+#check @ZeroParadox.twoBitLineIso                      -- Statement: an order isomorphism from `DiamondM3` onto the lattice of subspaces of `ZMod 2 × ZMod 2`
 #check @ZeroParadox.dp2_execution_distinguishability  -- Statement: `preInstantiation` and `postInstantiation` share the output value and differ in machine state. Reading: the post-snap null and the pre-snap null are distinct instances in `TrackedOutput`; in the ℤ₂ chart the arc reapproaches the SAME 0 (`snap_arc_z2_loop`, § IV)
 #check @ZeroParadox.da1_minimal_path                  -- Statement: the two configurations are DISTINCT while sharing an output value, with states `c₀` before and `c₁` after. It does NOT carry that the step is taken, and irrecoverability is not in it — see the fence in its home docstring
 
@@ -124,8 +153,11 @@ example : ¬ @CovBy ℕ (ZeroParadox.zpSemilatticeSup ℕ).toLT 0 2 := fun h =>
 -- Reading: CARRIER — the slot chart's `hw` from typicality of one tape, the cover from AX-B1's form on `L`, each a
 --   hypothesis and neither discharged (the `NNReal` and all-`false` controls in `ZeroParadox/Information/TwoRequirements.lean`).
 #check @ZeroParadox.snap_of_firstStep_MLRandom        -- Statement: the same conclusion with `ZeroBlockTypical` replaced by Martin-Löf randomness for `trials p hp` (`MLRandom`, defined in `ZeroParadox/Information/TwoRequirements.lean`), which implies it (`zeroBlockTypical_of_MLRandom`); one way. No tape is named and ⊥ of `L` is not claimed random
-#check @ZeroParadox.phase_snap_of_MLRandom            -- Statement: CORNER, on `WithBot Ordinal` under join `max` (`ZeroParadox/Information/SnapEpsilonZero.lean`): if `w` is Martin-Löf random for `trials p hp` with `0 < p`, some run's `S 1` covers ⊥ of `WithBot Ordinal`, equals the snap `↑0 ≠ ↑ε₀`, and `phaseUpAndOver.up` sends it to `↑ε₀`; one way
-#check @ZeroParadox.epsilonOrZero_snap_of_MLRandom    -- Statement: COVER, on `EpsilonOrZero`, the subtype `{o : Ordinal // o = 0 ∨ ω ^ o = o}` (the carrier of the ε₀-covers-0 `example` earlier in this section), under join `max`: if `w` is as above, some run's `S 1` covers `epsilonOrZero_bot`, ⊥ of `EpsilonOrZero` (value 0 of `Ordinal`), and has value ε₀ ≠ 0; one way. The two are related by `epsilonOrZeroIsoLanding_spec`, and neither is the snap's only form
+#check @ZeroParadox.phase_snap_of_MLRandom            -- Statement: CORNER, on `WithBot Ordinal` under join `max` (`ZeroParadox/Information/SnapEpsilonZero.lean`): if `w` is Martin-Löf random for `trials p hp` with `0 < p`, some run starting at ⊥ of `WithBot Ordinal` has `S 1` covering that ⊥, equal to the snap `↑0 ≠ ↑ε₀`, and sent to `↑ε₀` by `phaseUpAndOver.up`; one way
+#check @ZeroParadox.epsilonOrZero_snap_of_MLRandom    -- Statement: COVER, on `EpsilonOrZero`, the subtype `{o : Ordinal // o = 0 ∨ ω ^ o = o}` (the carrier of the ε₀-covers-0 `example` earlier in this section), under join `max`: if `w` is as above, some run starting at `epsilonOrZero_bot`, ⊥ of `EpsilonOrZero` (value 0 of `Ordinal`), has `S 1` covering it with value ε₀ ≠ 0; one way. The two are related by `epsilonOrZeroIsoLanding_spec`, and neither is the snap's only form
+#check @ZeroParadox.phase_snap_of_fires               -- Statement: the CORNER conclusion for every firing tape, no randomness hypothesis, with the map fixed (`phaseSnapMap`: `false` to ⊥ of `WithBot Ordinal`, `true` to `↑0`); one way
+#check @ZeroParadox.epsilonOrZero_snap_of_fires       -- Statement: the COVER conclusion for every firing tape, no randomness hypothesis, with the map fixed (`epsilonOrZeroSnapMap`: `false` to ⊥ of `EpsilonOrZero`, `true` to ε₀); one way
+#check @ZeroParadox.firedRun_indep                    -- Statement: every two firing tapes give the same `firedRun`
 #check @ZeroParadox.snap_ae_of_firstStep              -- Statement: if ⊥ of `L` has a first step (`BotHasFirstStep L`) and `0 < p ≤ 1`, then for `trials p hp`-almost every tape `w` some `φ` and `hw` give `snap_of_two_requirements`'s conclusion; one way. Almost every, not every: the all-`false` tape never fires. No map from ⊥ of `L` to a tape or to `trials p hp` appears
 -- `Statement:` at `L := MachinePhase` the first step is proved (`t_snap_derived_cover`), so there
 -- `snap_ae_of_firstStep` needs only `0 < p ≤ 1`; almost every tape, not every.
@@ -158,8 +190,27 @@ example (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) :
 #check @ZeroParadox.dial_digital_limit                -- Statement: the mass of "fires within the first `n` stages", `1 - (1 - p) ^ n` and continuous in `p`, tends as `n → ∞` to the switch, 0 at `p = 0` and 1 for `p > 0`; not uniformly on `(0, 1]` (`dial_not_uniform`)
 #check @ZeroParadox.schedule_fires_of_tsum_top        -- Statement: with independent stage chances `q n` (`fadingTrials`) whose sum diverges, some stage fires with probability one; `schedule_never_pos`: with a convergent sum and every `q n < 1`, with positive probability no stage fires
 #check @ZeroParadox.schedule_snap_ae                  -- Statement: `snap_ae_of_firstStep` with `trials p hp` replaced by `fadingTrials q hq` whose chances sum to ∞: if ⊥ of `L` has a first step, almost every tape gives a run stepping off ⊥ of `L` to a cover; one way
+#check @ZeroParadox.stepOff_mass                      -- Statement: the dial (`ZeroParadox/Information/Dial.lean` § IV): for every carrier `L`, no assumption beyond the `ZPSemilattice` structure, the `trials p hp` mass of `stepOff L`, `snap_ae_of_firstStep`'s event, is 1 if ⊥ of `L` has a first step (`BotHasFirstStep L`) and `p ≠ 0`, and 0 otherwise
+#check @ZeroParadox.stepOff_ae_iff                    -- Statement: at `0 < p ≤ 1`, almost every tape is in `stepOff L` iff `BotHasFirstStep L`; both directions
+#check @ZeroParadox.linear_stepOff_mass_one_iff       -- Statement: on a linear order with a least element (join `max`), that mass is 1 iff the order has an atom (`IsAtom`, via `bot_covBy_iff`) and `p ≠ 0`
+#check @ZeroParadox.dense_stepOff_mass_zero           -- Statement: one way: densely ordered gives mass 0 at every `p`; CONTROL `W := WithTop (WithTop NNReal)` is not densely ordered (`W_not_dense`) and its ⊥ has no first step (`W_not_firstStep`), so the converse fails
+#check @ZeroParadox.zero_mass_two_causes              -- Statement: the mass of `stepOff` is 0 at `p = 0` on `Bool` (join `||`), where almost every tape never fires, and at `0 < p ≤ 1` on `NNReal` (join `max`), where almost every tape fires
+#check @ZeroParadox.boolNInfL_stepOff_mass            -- Statement: on `Bool × ℕ∞ᵒᵈ` (product order, join `⊔`) the mass of `stepOff` is the switch, while ⊥ of `Bool × ℕ∞ᵒᵈ` is also the limit of a run of covers (`boolNInfL_bot_cover_and_limit`); CONTROL `nInfDual_stepOff_mass`: 0 on `ℕ∞ᵒᵈ` alone
+#check @ZeroParadox.boolN2_stepOff_mass               -- Statement: the same on `Bool × N2`, `N2` the norm image of ℤ_[2] in `ℝ≥0` (`e2 : ℕ∞ᵒᵈ ≃o N2`, `normN2_eq_e2_q2Val`): the mass of `stepOff` is the switch, while ⊥ of `Bool × N2` is also the limit of a run of covers (`boolN2_bot_cover_and_limit`)
+#check @ZeroParadox.log2Chart_stepOff_mass_zero       -- Statement: on `WithBot ℤ`, the target of `Int.log 2` extended by ⊥ (`log2WithBot`, `ZeroParadox/Information/Dial.lean` § XV), each `k` is covered by `k + 1` and the mass of `stepOff` is 0 at every `p` (`withBotInt_no_atom`)
+#check @ZeroParadox.q2_norm_not_mem_Ioo               -- Statement: no norm of `ℚ_[2]` lies in an open band `(2 ^ k, 2 ^ (k + 1))`; the nonzero norms are the left ends (`q2_log2_norm`)
+-- Reading: CARRIER, mass 0 alone does not tell the dial at 0 from ⊥ of the carrier having no first step (⊥ of `Bool` has one, `bool_botHasFirstStep`; ⊥ of `NNReal` has none, `nnreal_not_botHasFirstStep`).
+#check @ZeroParadox.lintegral_wait                    -- Statement: the mean of `wait` (stages before the first firing) under `trials p hp` is `p⁻¹ - 1` in `ℝ≥0∞`: for `0 < p`, the geometric distribution's mean `(1 - p)/p`; at `p = 0`, ⊤ of `ℝ≥0∞`, where Mathlib's `geometricMeasure 0` is `Measure.dirac 0`, mean 0
+#check @ZeroParadox.wait_mean_existsUnique            -- Statement: every `y : ℝ≥0∞`, ⊤ included, is the mean of `wait` at exactly one `p ≤ 1` (`wait_mean_surj`, `wait_mean_inj`)
 #check @ZeroParadox.dial_pinned_faces                 -- Statement: if `binEntropy p > 0` (equivalently `0 < p < 1`, `dial_entropy_pos_iff`), "some stage fires" has mass 1 and every tape, ⊥ of `ℕ → Bool` among them, is in the support of `trials p hp` and null
 #check @ZeroParadox.fair_wait_offset                  -- Statement: under `fairTape`, the wait to the first disagreement with a tape `t` (`det_xorOffset_eq_ofNat_iff`) has the law of the wait from ⊥ of `ℕ → Bool`; `xorOffset_measurePreserving_iff`: for `p ≤ 1` and `t` not ⊥ of `ℕ → Bool`, `xorOffset t` preserves `trials p hp` only at `p = 1/2`
+#check @ZeroParadox.forall_xorOffset_measurePreserving_iff -- Statement: a probability measure on `ℕ → Bool` is preserved by every translation `xorOffset t` iff it is `fairTape`, the Cantor group's normalized Haar measure (`fairTape_isAddHaarMeasure`, `eq_fairTape_of_forall_xorOffset`); ⊥ of `ℕ → Bool` stays the least tape in the pointwise order (`bot_le`)
+#check @ZeroParadox.ae_ne_every_ref_iff               -- Statement: for `p ≤ 1`, for every reference tape `t`, `trials p hp`-almost every tape differs from `t` (fires read against `t`, `exists_xorOffset_true_iff`) iff `0 < p < 1`, iff positive binary entropy (`ae_ne_every_ref_iff_entropy_pos`); both directions (`ZeroParadox/Information/FairCoinLadder.lean` § B)
+#check @ZeroParadox.firstStep_law_ref_free_iff        -- Statement: for `p ≤ 1`, the law of the first-step time read against `t` equals the law read against ⊥ of `ℕ → Bool` at every finite stage, for every `t`, iff `p = 1/2`, iff `binEntropy p = log 2` (`firstStep_law_ref_free_iff_maxEnt`), iff every `xorOffset t` preserves `trials p hp` (`firstStep_law_ref_free_iff_forall_measurePreserving`); both directions; CONTROLs `p = 1/4` and `p = 1` fail
+#check @ZeroParadox.snap_ae_and_ref_free              -- Statement: if `BotHasFirstStep L` and `binEntropy p = log 2`, almost every tape gives the snap and the first-step law is the same against every reference tape; one way, and only the second conjunct uses maximality
+#check @ZeroParadox.kraft_bound_iff                   -- Statement: for `p ≤ 1`, `trials p hp (compressibleTapes D c) ≤ 2⁻ᶜ` for every prefix-free decoder `D` and every `c` iff `p = 1/2` (`kraft_bound_iff_maxEnt`: iff `binEntropy p = log 2`); both directions. `D` ranges over all functions on words, not an optimal machine
+#check @ZeroParadox.sgnCoord_orthogonal_iff           -- Statement: for `p ≤ 1` and `i ≠ j`, `∫ sgnCoord i * sgnCoord j ∂(trials p hp) = 0` iff `p = 1/2`; both directions; the covariance of `sgnCoord i` and `sgnCoord j` is 0 at every `p ≤ 1` (`sgnCoord_covariance_eq_zero`) (`ZeroParadox/Information/FairCoinLadder.lean` § E)
+-- Reading: CARRIER, `snap_ae_of_firstStep` above needs only `0 < p ≤ 1`, so maximal complexity is not load-bearing for occurrence (the `p = 1` CONTROL in § A of `ZeroParadox/Information/FairCoinLadder.lean`); maximal entropy is load-bearing for the first-step law not depending on the reference tape (`firstStep_law_ref_free_iff`), and at `p = 1` the firing mass is 1 against ⊥ of `ℕ → Bool` and 0 against the all-`true` tape (the § B `example` there)
 -- Reading: CARRIER, the tower tape fed to the snap as a family indexed by chart, never a union
 --   (`ZeroParadox/Valuation/TowerTapeSnap.lean`): `tapeIso` carries `towerTape [] x` to a tape `ℕ → Bool`.
 #check @ZeroParadox.towerTape_fires_iff               -- Statement: `tapeIso (towerTape [] x)` fires iff `x ≠ botEnd`; at `botEnd` it is ⊥ of `ℕ → Bool` (`towerTape_floor_allFalse`)
@@ -233,6 +284,10 @@ example : ¬ @IsAtom (Set.Ici (0 : ℕ)) _ Set.Ici.orderBot ⟨2, Nat.zero_le 2�
   have c12 : (1 : ℕ) ⋖ 2 := ⟨by decide, fun c h1 h2 => by omega⟩
   exact ⟨fun h => ((covBy_iff_atom_Ici h02).2 h).2 (c := 1) (by decide) (by decide),
     (covBy_iff_atom_Ici h12).1 c12⟩
+#check @ZeroParadox.zp_snap_as_motion                 -- Statement: in a `ZPSemilattice`, under `t_snap_given`'s binders, the map `x ↦ join x (S 1)` sends `S 0` to `S 1` (T-SNAP's join conjunct), its fixed points are the up-set `{x | le (S 1) x}` of `t_snap_accessible_proper_subset`, and ⊥ of `L` is not among them (`ZeroParadox/Order/SnapMotion.lean`)
+#check @ZeroParadox.joinMotion_faces                  -- Statement: under `Motion.ofFun (· ⊔ a)`, ⊥ of `α` leaves iff `a ≠ ⊥`, and `a` steps to itself only
+#check @ZeroParadox.joinMap_injective                 -- Statement: `a ↦ (fun x => x ⊔ a)` is one-to-one; no least element is assumed
+#check @ZeroParadox.snapNucleus_ne_joinMap            -- Statement: `snapNucleus` on `Ordinal` is not the join map `x ↦ x ⊔ ε₀`: under the join map `ε₀ + 1` would be fixed, and it is not a fixed point of `α ↦ ω ^ α`
 
 /-! ### § III. What the snap DOES — it narrows reachability, permanently -/
 #check @ZeroParadox.t_snap_accessible_proper_subset   -- Statement: in any `ZPSemilattice`, for `bot ≠ ε₀` (any such element), the up-set of ε₀ is a proper subset of the up-set of `bot`. Reading: `bot` is not in the smaller set
@@ -254,6 +309,7 @@ example : da3_accessibleCardinality (1 : ℕ) = da3_accessibleCardinality (bot :
       invFun := fun x => ⟨x.1 + 1, (hle _ _).2 (by omega)⟩
       left_inv := fun x => Subtype.ext (by have := (hle _ _).1 x.2; simp only; omega)
       right_inv := fun x => Subtype.ext (by simp only; omega) }
+#check @ZeroParadox.NoPositionReplicates              -- Statement: a PREDICATE, no up-set above a point other than ⊥ of `α` admits an order embedding of `α`; implied by `AccessShrinks` (`noPositionReplicates_of_accessShrinks`), holds on finite carriers, fails on ℕ and `Ordinal` (`not_noPositionReplicates_nat`, `not_noPositionReplicates_ordinal`), and does not imply `AccessShrinks` (`mOmegaStem_noPositionReplicates`). Reading: a reading of DA-3-C1, for explicit hypotheses only (`ZeroParadox/Order/PerspectiveReplication.lean`)
 -- `Statement:` `Nonempty (ZPSemilattice (Set ℝ))`, and the covers of ∅ in `Set ℝ`'s inclusion order
 -- (the singletons) are not countable. The first conjunct holds for every nonempty type (the
 -- well-ordering `example` in `ZeroParadox/Order/Lattice.lean`); the instance in the proof term is `∪`
@@ -283,30 +339,40 @@ example : Nonempty (ZeroParadox.ZPSemilattice (Set ℝ)) ∧
 
 Reading: CARRIER. These lines BOUND the snap; none supplies it. ZP-F rules it out in every ordered
 field; ZP-B removes the topological obstruction in ℚ_p without replacing it. The first step is AX-B1,
-a modelling commitment. Its conditional form is a property a carrier has or lacks: `Bool` and `ℕ` have
+a precondition (chart choice). Its conditional form is a property a carrier has or lacks: `Bool` and `ℕ` have
 it, `ℝ` lacks it (the examples beside `HasFirstStep`, `ZeroParadox/Reals/OrderedField.lean`); the
-commitment is that the framework's carrier has it. AX-B1 holds at every state with anything above it:
+precondition is that the framework's carrier has it. AX-B1 holds at every state with anything above it:
 each has a first distinct state above it, with nothing strictly between. A state with nothing above it
 owes no step. -/
 #check @ZeroParadox.axb1_gives_unique_target          -- Statement: on a LINEAR order, AX-B1 at `bot` gives exactly one cover; the `Set Bool` control beside it in `ZeroParadox/Reals/OrderedField.lean` has two
 #check @ZeroParadox.HasFirstStep                      -- Statement: an ORDER predicate — `∃ a, bot ⋖ a`, Mathlib's covering relation. ⚠ `LT ℚ_[2]` does not synthesize (probed at p = 2, the `#check_failure` in `ZeroParadox/BottomCannotBe.lean` § ROLE), so this is not statable of ℚ₂ until an order is supplied (the norm preorder of `ZeroParadox/BottomCannotBe.lean` § ROLE); the p-adic line below fences NORM values, a different predicate
 #check @ZeroParadox.f_snap_blocked                    -- Statement: over `Field + LinearOrder + IsStrictOrderedRing`, every positive ε₀ admits a smaller positive δ; the binder ε₀ is any positive element of `F`, a candidate first step above `F`'s 0, not the ordinal
 #check @ZeroParadox.f_snap_impossible                 -- Statement: hence no such field has a least positive element. No Archimedean hypothesis appears in the binders
-#check @ZeroParadox.axb1_fails_in_ordered_field       -- Statement: `¬ HasFirstStep (0 : F)`. Reading: AX-B1 is what supplies the step; an ordered field lacks it, and that the framework's carrier has it is the commitment
+#check @ZeroParadox.axb1_fails_in_ordered_field       -- Statement: `¬ HasFirstStep (0 : F)`. Reading: AX-B1 is what supplies the step; an ordered field lacks it, and that the framework's carrier has it is the precondition
 #check @ZeroParadox.axb1_fails_everywhere_iff_dense   -- Statement: the obstruction CHARACTERIZED, over a bare `Preorder` with no field and no topology — `DenselyOrdered α ↔ ∀ bot, ¬ HasFirstStep bot`. `axb1_fails_in_ordered_field` directly above is an instance of its right-hand side; `f_snap_impossible` is the same fact in the halving vocabulary, not an instance of this statement. Reading: CARRIER — density is what obstructs a first step — connectedness is a topological fence (on ℝ, Mathlib's `PreconnectedSpace ℝ` instance, used by the ℝ `example` in `ZeroParadox/Reals/ConnectedNoFirstStep.lean`; `real_no_snap`, not totally disconnected, is weaker); on a linear order with its order topology it implies this one (`no_firstStep_of_preconnected`), and not conversely
 #check @ZeroParadox.no_firstStep_of_preconnected      -- Statement: on a linear order with its order topology, preconnected gives `¬ HasFirstStep bot` at every `bot`; Mathlib's `denselyOrdered_of_preconnectedSpace` in `HasFirstStep` form, at `[propext, Quot.sound]`. Reading: on one linearly ordered carrier the topological fence implies the order fence, not conversely (the ℚ control in `ZeroParadox/Reals/ConnectedNoFirstStep.lean`)
 #check @ZeroParadox.preconnected_iff_no_firstStep     -- Statement: on a conditionally complete linear order with its order topology, `PreconnectedSpace α ↔ ∀ bot, ¬ HasFirstStep bot`; the completeness binder carries the backward direction (ℚ is dense and not preconnected)
 #check @ZeroParadox.cover_at_zero_iff_not_dense      -- Statement: at one point, in a linearly ordered additive commutative group: `HasFirstStep 0` iff the order is not dense; no Archimedean hypothesis (`ZeroParadox/Valuation/PolePassage.lean` § VI)
 #check @ZeroParadox.cover_at_zero_iff_int             -- Statement: with `[Archimedean G]` added, `HasFirstStep 0` iff `G ≃+o ℤ`
+#check @ZeroParadox.hasFirstStep_zero_iff_exists_covBy_zero -- Statement: in a partially ordered additive commutative group, `HasFirstStep 0` iff some `c ⋖ 0`; negation carries `0 ⋖ b` to `-b ⋖ 0` (`neg_covBy_neg_iff`, `ZeroParadox/State/QubitSign.lean` § IV)
+#check @ZeroParadox.int_neg_one_covBy_zero            -- Statement: in ℤ, `-1 ⋖ 0` and `0 ⋖ 1`, and `OrderIso.neg ℤ` sends `0` to `0` and `1` to `-1`
+#check @ZeroParadox.zp_orderIso_dual_fixes_bot_iff    -- Statement: CONTROL: on a `ZPSemilattice L` in the order `zpSemilatticeSup L` builds, an order isomorphism `L ≃o Lᵒᵈ` fixes ⊥ of `L` iff `Subsingleton L`. Reading: CARRIER — the snap's carrier with two or more points has no negation fixing its ⊥; ℤ, where `OrderIso.neg` fixes `0`, has no least element
+-- Statement: in a linearly ordered Archimedean additive commutative group `G`, `Nonempty (G ≃+o ℤ)` gives some `c ⋖ 0`.
+example {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] [Archimedean G]
+    (h : Nonempty (G ≃+o ℤ)) : ∃ c : G, c ⋖ 0 :=
+  ZeroParadox.hasFirstStep_zero_iff_exists_covBy_zero.1 (ZeroParadox.cover_at_zero_iff_int.2 h)
 #check @ZeroParadox.hahnArc_loop                      -- Statement: CONTROL, on `HahnSeries ℚ ℚ`, value group ℚ (no first step at 0), `addVal` of `hahnArc` is ⊤ at stage 0, finite after, and eventually above every rational. Reading: CARRIER — density refuses the value group a first step and does not refuse the valuation loop ⊤ → finite → ⊤
 #check @ZeroParadox.ballLine_covBy                    -- Statement: in `Set.range ballLine`, the closed balls of radius `2^(-n)` about 0 of `ℚ_[2]` under inclusion, `ballLine (n + 1) ⋖ ballLine n` (`ZeroParadox/Valuation/BallLine.lean`)
 #check @ZeroParadox.end_bot_no_first_step             -- Statement: in `WithBot (WithTop ℤ)`, that line with both ends adjoined, ⊥ has no first step. Reading: CARRIER — the first step lives at the vertices, not at the ends
 #check @ZeroParadox.end_top_covers_nothing            -- Statement: in `WithBot (WithTop ℤ)`, nothing is covered by ⊤
 #check @ZeroParadox.radiusPath                        -- Statement: CONTROL, a path in `ℝ≥0∞` from 0 to ⊤; `ℝ≥0∞` is densely ordered, so 0 has no first step there (`axb1_fails_everywhere_iff_dense`). Reading: CARRIER — the radius order joins the ends and has no first step; read back as balls, a positive radius lands on a vertex (`closedBall_eq_ballLine`)
-#check @ZeroParadox.accPt_ballRadii_iff               -- Statement: the radii `ballRadii = {2 ^ (-n) | n : ℤ}` of the vertices, in `ℝ≥0∞`, have accumulation points exactly 0 and ⊤ of `ℝ≥0∞`, and each radius is an isolated point (`ballRadii_discrete`). Reading: CARRIER — the radii are discrete away from the two ends and accumulate only at them, the ends at which `WithBot (WithTop ℤ)` has no cover (`end_bot_no_first_step`, `end_top_covers_nothing`); ℤ in ℝ, the control beside it, accumulates nowhere. No first step is supplied, and AX-B1 stays a commitment
+#check @ZeroParadox.accPt_ballRadii_iff               -- Statement: the radii `ballRadii = {2 ^ (-n) | n : ℤ}` of the vertices, in `ℝ≥0∞`, have accumulation points exactly 0 and ⊤ of `ℝ≥0∞`, and each radius is an isolated point (`ballRadii_discrete`). Reading: CARRIER — the radii are discrete away from the two ends and accumulate only at them, the ends at which `WithBot (WithTop ℤ)` has no cover (`end_bot_no_first_step`, `end_top_covers_nothing`); ℤ in ℝ, the control beside it, accumulates nowhere. No first step is supplied, and AX-B1 stays a precondition (chart choice)
 #check @ZeroParadox.real_no_snap                      -- Statement: CARRIER — ℝ is NOT totally disconnected
 #check @ZeroParadox.padic_snaps                       -- Statement: CARRIER — ℚ_p IS totally disconnected. Reading: this removes the obstruction and supplies no first step — norms accumulate at 0 in ANY non-trivially normed field (Mathlib `NormedField.exists_norm_lt`), ℝ included, so that half is not p-adic
+#check @ZeroParadox.totallyDisconnected_not_imp_firstStep -- Statement: ℂ_[2] is totally disconnected and no value in its set of nonzero norm values has a first step; ℚ_[2]'s has `‖2‖ ⋖ 1` (`cp2_q2_separation`, `ZeroParadox/Valuation/DenseValueSet.lean`). Reading: CARRIER, one way: total disconnectedness does not supply the step, non-density of the value set does
 #check @ZeroParadox.snap_dichotomy                    -- Statement: every ℚ_p is totally disconnected and ℝ is not, and for NONTRIVIAL absolute values on ℚ, real and p-adic are exclusive and exhaustive (Ostrowski). ⚠ SCOPE: completions of ℚ only
+#check @ZeroParadox.spanGap_eq_zero_iff_interval      -- Statement: for `S ⊆ ℝ` closed, bounded and nonempty, span minus material (`ediam S - volume S`) is 0 iff `S = Icc (sInf S) (sSup S)`; controls `spanGap_cantorSet` (= 1) and `irr_unit_spanGap_zero_not_ordConnected` (closedness needed) (`ZeroParadox/Reals/ConnectedNoFirstStep.lean`)
+#check @ZeroParadox.q2_arc_zero                       -- Statement: every continuous `γ : ℝ → ℚ_[2]` has `eVariationOn` 0 on every set; in ℂ the unit circle's arc over `[0, θ]` is `θ` (`arc_unitCirc`) and every finite chord sum falls short of it (`chordSum_lt`) (`ZeroParadox/Multihomed/TwoAdicBend.lean` § VIII)
 
 /-! ### § VI. The up-and-over shape's climbing kind — OVER is a cover, UP is a closure; two orders on one boundary model -/
 #check @ZeroParadox.UpAndOver                         -- Statement: a structure on a partial order: a closure operator `up`, a corner (a closed `y`, a cover `y ⋖ b`, `up b ≠ b`), and a cover at every non-maximal closed point
@@ -328,6 +394,9 @@ example : IsLeast {x : WithBot Ordinal | phaseUpAndOver.up.IsClosed x ∧ phaseE
     rw [← Set.mem_Ici, ← phase_floor_covBy_snap.Ioi_eq]; exact hw
 #check @ZeroParadox.UpAndOver.isEmpty_of_denselyOrdered -- Statement: no densely ordered carrier carries an `UpAndOver`; the corner's cover is refused. Reading: as § V refuses ℝ a first step
 example : IsEmpty (ZeroParadox.UpAndOver ℝ) := ZeroParadox.UpAndOver.isEmpty_of_denselyOrdered
+#check @ZeroParadox.lift_covBy_iff                    -- Statement: in the preorder lifted along `f` into a linear order, `a ⋖ b` iff `f a < f b` and no value `f c` lies strictly between them (`ZeroParadox/Order/CoverGap.lean`)
+#check @ZeroParadox.rd_unique_cover                   -- Statement: the only covering pair in `RD` (the subtype of `ℝ ×ₗ Bool` holding every `(r, false)` and the one point `(0, true)`) is `emb 0 ⋖ delta`
+#check @ZeroParadox.cover_at_zero_mirror              -- Statement: in the norm order on `ℚ_[2]`, 0 of `ℚ_[2]` has no first step; in `RD`, `emb 0` has one, and it is the only cover of `RD`
 #check @ZeroParadox.ordinalUpAndOver                  -- Statement: `Ordinal` carries it: `up` is `nfp (ω^·)` (`snapNucleus`), covers by `Order.succ`, the corner at ε₀ and `succ ε₀`
 #check @ZeroParadox.phase_floor_covBy_snap            -- Statement: floor-below order, `WithBot Ordinal`: its ⊥ (the boundary model's floor) is covered by the snap `↑0` (OVER)
 #check @ZeroParadox.phaseUp_snap                      -- Statement: floor-below order: `phaseUpAndOver.up` sends `↑0` to `↑ε₀` (UP)
@@ -338,5 +407,11 @@ example : IsEmpty (ZeroParadox.UpAndOver ℝ) := ZeroParadox.UpAndOver.isEmpty_o
 -- Reading: CARRIER. The two orders are a dichotomy over one boundary model, neither of them THE order.
 --   In each, `↑ε₀` is the first closed point (landing) of the closure above that order's ⊥. On all of `Ordinal`, ⊥ ⋖ ε₀ is false
 --   (§ II); in `WithBot Ordinal`, ⊥ to `↑ε₀` is one OVER (a cover) followed by one UP (the closure).
+
+/-! ### § VII. The boundary model as a coalgebra — well-founded part and recursion (`ZeroParadox/Multihomed/BoundaryBridge.lean`) -/
+#check @ZeroParadox.childRel_phase_eq                 -- Statement: the child relation of `phaseCoalg` is `phaseRel`
+#check @ZeroParadox.phase_wfPart                      -- Statement: the well-founded part of `phaseCoalg` is every point except the boundary model's floor `Phase.floor`
+#check @ZeroParadox.phase_not_recursive               -- Statement: `phaseCoalg` is not a recursive coalgebra (`IsRecursiveCoalg`)
+#check @ZeroParadox.ascent_recursive                  -- Statement: the ascent coalgebra on `Ordinal` (children of `o` are the `a < o`) is recursive
 
 end SnapCannotBeIndex

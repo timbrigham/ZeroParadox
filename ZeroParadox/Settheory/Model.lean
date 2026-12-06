@@ -1,6 +1,7 @@
 import ZeroParadox.Valuation.Scale
 import Mathlib.Algebra.Tropical.Basic
 import Mathlib.Tactic
+import ZeroParadox.Order.AdjointTemplate
 
 /-!
 # ZPJ — Concrete ValuationStructure Instance: (ℕ∞, min, ⊤)
@@ -122,6 +123,29 @@ example (x : ℕ∞) (hx : x ≠ bot) (k : ℕ) : ValuationStructure.scale^[k] x
     rw [Function.iterate_succ_apply']
     exact WithTop.add_ne_top.mpr ⟨ih, WithTop.one_ne_top⟩
 
+/-- `Statement:` in ℕ∞'s own order, not the reversed ZP order, `· + 1` has no upper adjoint: it
+moves 0 of `ℕ∞`, ⊥ of `ℕ∞` in that order (`no_upper_adjoint_of_moves_bot`). -/
+theorem enat_succ_no_upper_adjoint : ¬ ∃ g : ℕ∞ → ℕ∞, GaloisConnection (· + 1) g :=
+  no_upper_adjoint_of_moves_bot (by simp)
+
+/-- `Statement:` in ℕ∞'s own order, `y ↦ y - 1` is the lower adjoint of `· + 1`
+(Mathlib `tsub_le_iff_right`). -/
+theorem enat_pred_gc : GaloisConnection (fun y : ℕ∞ => y - 1) (· + 1) :=
+  fun _ _ => tsub_le_iff_right
+
+/-- `Statement:` from `n : ℕ`, `n` steps of `y ↦ y - 1` reach 0 of `ℕ∞`, and ⊤ of `ℕ∞` is fixed. -/
+theorem enat_pred_descent (n : ℕ) :
+    (fun y : ℕ∞ => y - 1)^[n] (n : ℕ∞) = 0 ∧ (⊤ : ℕ∞) - 1 = ⊤ := by
+  refine ⟨?_, by simp⟩
+  have : ∀ m k : ℕ, (fun y : ℕ∞ => y - 1)^[k] (m : ℕ∞) = ((m - k : ℕ) : ℕ∞) := by
+    intro m k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Function.iterate_succ_apply', ih]
+      norm_cast
+  simpa using this n n
+
 /-! ## § III. Derived AFA Content -/
 
 /-- The unique fixed point of (· + 1) in ℕ∞ is ⊤. -/
@@ -144,5 +168,8 @@ open ZeroParadox
 #print axioms instNatInfVal
 #print axioms natInf_scale_unique_fp
 #print axioms natInf_selfMem_singleton
+#print axioms enat_succ_no_upper_adjoint
+#print axioms enat_pred_gc
+#print axioms enat_pred_descent
 
 end PurityCheck

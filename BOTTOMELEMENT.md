@@ -21,7 +21,7 @@ reading that the various bottoms are *one object* is retired as ill-typed (objec
 
 One self-referential structure - a thing that is its own fixed point - keeps turning up in fields that do not expect to meet. Here is each coincidence, ordered by how sure we are of it. Everything provable is checkable: clone the repo and run `#print axioms <name>`.
 
-**Proved - the same element (three names); and the fourth compared through a role.** In any ZP lattice carrying an AFA structure, the *Quine atom* (a set that is its own only member, set theory / AFA), the *order-bottom* ⊥ of that lattice, and the *algebraic join-identity* are proved to be the **same element** - the three-name core, **axiom-free** ([`t_exec_triple_iff`](ZeroParadox/Settheory/SetTheoryAFA.lean)). The fourth, the *Kleene fixed point* (a program equal to its own transform up to evaluation, computability), names no element of the lattice, and no code is equated with ⊥. The [`KleeneStructure`](ZeroParadox/Computability/Kleene.lean) typeclass was motivated by reading its field [`botCode`](ZeroParadox/Computability/Kleene.lean) as the computational witness of the lattice's bottom role; that reading's identity half is retired. The fourth is compared with the three through the die's Quine-atom **role** (Motion.[`SelfOnlyAt`](ZeroParadox/Die.lean)): under the eval step no single code occupies it ([`evalStepMotion_not_selfOnlyAt`](ZeroParadox/Computability/Kleene.lean)), and for a computable map respecting equal output a class of codes up to equal output does ([`codes_vs_classes`](ZeroParadox/Computability/Kleene.lean)). What stays a commitment is the running half: that ⊥ actually executes is the occurrence commitment. No equation between the code and the set is well-formed: [`botCode`](ZeroParadox/Computability/Kleene.lean) is a Code and ⊥ is an element of the lattice, so neither side can be stated equal or unequal to the other. The code side rests on Mathlib's recursion theorem, which carries `Classical.choice`; the three-name core needs none.
+**Proved - the same element (three names); and the fourth compared through a role.** In any ZP lattice carrying an AFA structure, the *Quine atom* (a set that is its own only member, set theory / AFA), the *order-bottom* ⊥ of that lattice, and the *algebraic join-identity* are proved to be the **same element** - the three-name core, **axiom-free** ([`t_exec_triple_iff`](ZeroParadox/Settheory/SetTheoryAFA.lean)). The fourth, the *Kleene fixed point* (a program equal to its own transform up to evaluation, computability), names no element of the lattice, and no code is equated with ⊥. The [`KleeneStructure`](ZeroParadox/Computability/Kleene.lean) typeclass was motivated by reading its field [`botCode`](ZeroParadox/Computability/Kleene.lean) as the computational witness of the lattice's bottom role; that reading's identity half is retired. The fourth is compared with the three through the die's Quine-atom **role** (Motion.[`SelfOnlyAt`](ZeroParadox/Die.lean)): under the eval step no single code occupies it ([`evalStepMotion_not_selfOnlyAt`](ZeroParadox/Computability/Kleene.lean)), and for a computable map respecting equal output a class of codes up to equal output does ([`codes_vs_classes`](ZeroParadox/Computability/Kleene.lean)). For the running half, whether ⊥ of the lattice actually executes, see the DA-1 row of CLAIMS.md. No equation between the code and the set is well-formed: [`botCode`](ZeroParadox/Computability/Kleene.lean) is a Code and ⊥ is an element of the lattice, so neither side can be stated equal or unequal to the other. The code side rests on Mathlib's recursion theorem, which carries `Classical.choice`; the three-name core needs none.
 
 **Proved - each field's own floor.** 0 in the 2-adics, where v₂(0) = ∞ ([`padic_addVal_bot`](ZeroParadox/Valuation/ValuationAFA_Padic.lean)); unbounded surprisal, the state with no finite description ([`t2_diverges`](ZeroParadox/Information/Surprisal.lean)); a categorical characterization in each real Mathlib category, differing by category, the three full positions stated together in [`floor_positions_full`](ZeroParadox/Category/TreeSeam.lean) (a zero object; initial and not terminal; terminal and not initial), with every half cited per category: a zero object, initial and terminal, in `ModuleCat` ℂ ([`fD_zero_isInitial`](ZeroParadox/State/HilbFunctor.lean), [`hilbert_bottom_isZero`](ZeroParadox/Category/TreeSeam.lean)); initial and not terminal in `KleisliCat` PMF ([`fC_zero_isInitial`](ZeroParadox/Multihomed/InfoFunctor.lean), [`kleisli_bottom_not_terminal`](ZeroParadox/Category/TreeSeam.lean)); in `TopCat` terminal, since it has one point ([`padic_bottom_isTerminal`](ZeroParadox/Multihomed/TreeObstructions.lean)), not initial ([`padic_bottom_not_initial`](ZeroParadox/Multihomed/TreeObstructions.lean)), and separately the limit of the ball tower ([`floorConeIsLimit`](ZeroParadox/Order/PadicLimitCone.lean)); [`mc1_correspondence`](ZeroParadox/Multihomed/MC1Bridge.lean) collects the two initial-object witnesses with the no-return fact [`fC_no_return`](ZeroParadox/Multihomed/InfoFunctor.lean) and the set equation [`fB_bottom_is_limit`](ZeroParadox/Valuation/TopFunctor.lean); and the case where the coincidence *fails*, ℝ vs ℚ₂ by Ostrowski ([`completions_exhaustive`](ZeroParadox/Valuation/Ostrowski.lean), [`real_not_equiv_padic`](ZeroParadox/Valuation/Ostrowski.lean)). They share a SHAPE (`Statement:` COINCIDENCE, per field's own witness above) - one object carrying both extremal characterisations at once - and a shared shape across distinct structures is a type boundary, never a common theorem. (The order-theoretic form of that shape is [`fork_collapse_iff`](ZeroParadox/Settheory/FixedPointFork.lean), choice-free, but none of these satisfies its hypotheses of a complete lattice and a monotone map, so none is an instance of it.) ε₀ is co-witnessed with the limit of the ordinal tower's 2-adic images and the machine snap ([`zpm_triangle`](ZeroParadox/Ordinal/Incompleteness.lean)).
 
@@ -115,7 +115,7 @@ not.*
 | concurrency | hinge | the fixed point where least and greatest coincide (operation = result) - `Statement:` COINCIDENCE | [`unique_fp`](ZeroParadox/Computability/SelfApp.lean) *(class field of AbstractSelfApp - assumed by the class, discharged by each instance)*, [`selfApp_bot_is_both_extremal`](ZeroParadox/Multihomed/SelfAppSeam.lean) |
 | self-reference | hinge | the self-containing fixed point: the Quine atom (x = {x}), and in computability a code fixed by self-application up to evaluation | [`kleene_quine_is_bot`](ZeroParadox/Computability/Kleene.lean), [`quine_period_is_goedel`](ZeroParadox/Computability/Kleene.lean) |
 | generation | verb | the floor generates the tower above it (ε₀ is the least fixed point of α ↦ ω^α seeded at the base, and equally that tower's supremum) | [`epsilon0_min_eq_max`](ZeroParadox/Ordinal/Epsilon0MinMax.lean), [`epsilonZero_eq_nfp`](ZeroParadox/Ordinal/Gentzen.lean) |
-| dynamics | verb | ⊥'s one-way approach and departure - two sub-senses: **inbound** (↓, orbits converge *to* ⊥ - a sink) and **outbound** (↑, structure departs *from* ⊥ irreversibly - a source); ↕ = both, only at a seam (μ=ν) | [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean), [`t_snap_derived`](ZeroParadox/Order/Snap.lean), [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean), [`fC_no_return`](ZeroParadox/Multihomed/InfoFunctor.lean) |
+| dynamics | verb | ⊥'s one-way approach and departure - two sub-senses: **inbound** (↓, orbits converge *to* ⊥ - a sink) and **outbound** (↑, structure departs *from* ⊥ irreversibly - a source); ↕ = both, only at a seam (μ=ν) | [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean), [`t_snap_derived`](ZeroParadox/Order/Snap.lean), [`t_snap_irreversible`](ZeroParadox/Order/Snap.lean), [`fC_no_return`](ZeroParadox/Multihomed/InfoFunctor.lean) |
 
 ---
 
@@ -130,14 +130,14 @@ map cell's own witness, or the reason it has none, is in *Why each cell* below.)
 
 | construction | CANT | NARR | MEAS | INV | CONC | SELF | GEN | DYN |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Lat ⊥ (ZPA/ZPE) | ✓ | ✓ | ∅ | ∅ | ✓* | ✓* | ∅ | ↑ |
+| Lat ⊥ (ZPA/ZPE) | ✓ | ✓ | ∅ | ∅ | ✓* | ✓* | ∅ | ↑* |
 | p-adic (ℚ₂/ℤ₂) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓* | ∅ | ↓ |
 | Info (ZPC) | ✓* | ∅ | ✓ | ∅ | ∅ | ✓* | ∅ | ↑* |
 | #4 Kleisli (Fin 0) | ✓ | ≝ | ∅ | ≝ | ∅ | ∅ | ✓ | ↑ |
 | #5 Hilbert (zero obj/seam) | ✓ | ✓ | ∅ | ✓ | ✓ | ✓ | ∅ | ↕ |
 | #3 TopCat ({0} limit) | ✓ | ≝ | ∅ | ∅ | ∅ | ∅ | ∅ | ↓* |
 | #2 Markov (attractor) | ✓ | ✓* | ∅ | ∅ | ✓ | ∅ | ∅ | ↓ |
-| Kleene (quine, ZPK) | ✓ | ✓ | ✓ | ∅ | ✓ | ✓ | ∅ | ↓ |
+| Kleene (quine, ZPK) | ✓ | ✓ | ✓ | ∅ | ✓ | ✓ | ∅ | ↓* |
 | ε₀ (ordinal, ZPL/M) | ✓* | ✓ | ✓ | ∅ | ✓ | ✓* | ✓ | ↕ |
 | selfApp (abstract ⊥) | ✓ | ✓ | ∅ | ∅ | ≝ | ✓ | ∅ | ↑* |
 
@@ -198,10 +198,17 @@ level above rather than sitting at one point.
 
 **The correction that reading forced.** Two constructions, p-adic and Markov, *looked* two-directional because
 two irreversibility theorems sat in the outbound column and do not belong there. `c3_irreversible` says there is
-no continuous path *to* 0 - that is the **arrival** being a discontinuous jump, an inbound fact.
-`fullMix_not_injective` says the relaxation of one chain, `fullMix`, loses information - again inbound. Re-sorted,
-both are pure sinks, and `↕` becomes a seam diagnostic. The reach-in / cannot-return-out asymmetry is ⊥'s
-one-way irreversibility: you can reach ⊥, and the snap off it does not reverse. (Physics calls one-wayness an
+no continuous path from a nonzero point of ℚ₂ *to* 0, and the two-distinct-endpoints `example` after it in
+ZeroParadox/Valuation/Padic.lean says the same of any two distinct points, so no path leaves 0 either: it is
+direction-free and sets neither direction. The p-adic row's inbound direction comes from
+`contraction_orbit_tendsto_zero`, a limit statement: the orbits of multiplication by a c with ‖c‖ < 1 in ℚ₂ converge to 0 of ℚ₂.
+`fullMix_not_injective` says the relaxation of one chain, `fullMix`, loses information, an inbound fact. Re-sorted,
+both rows are pure sinks: the p-adic row's direction is carried by `contraction_orbit_tendsto_zero`, the Markov
+row's by `doubly_stochastic_mean_ergodic` (time averages converge, von Neumann's mean ergodic theorem) with `fullMix_not_injective`, and `↕` becomes a seam diagnostic. Each one-way direction has its own witness on its own
+carrier, one direction per bottom: inbound, the orbits of multiplication by a c with ‖c‖ < 1 in ℚ₂ converge toward 0 of ℚ₂
+(`contraction_orbit_tendsto_zero`); outbound, once a join in a `ZPSemilattice` has left ⊥ of that semilattice,
+no further join returns to it (`t_snap_irreversible`). Neither bottom is given both directions; one that had
+both would read `↕`. (Physics calls one-wayness an
 arrow of time; the framework is inspired by the analogy and claims nothing about physics - the irreversibility
 lemmas are the statements, the analogy is not one.)
 
@@ -216,7 +223,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓* - [`selfApp_bot_is_both_extremal`](ZeroParadox/Multihomed/SelfAppSeam.lean)
 - `SELF` ✓* - [`derived_bot_self_mem`](ZeroParadox/Computability/SelfApp.lean)
 - `GEN` ∅ - [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean) STATES no infinite joins, so ⊔ₙfⁿ(⊥) is not expressible from the class alone; ε₀-generation lives in the ordinal row. ⚠ NOT that no member has them: ``CompleteLattice` Unit` exists and `[`trivialZPSemilattice`](ZeroParadox/Valuation/Scale.lean)` is a member - the class/member slip corrected in the INV cell above, swept here 2026-08-29
-- `DYN` ↑ - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (⊥=c₀ departs to c₁ - source/μ)
+- `DYN` ↑* - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (the step off c₀, ⊥ of [`MachinePhase`](ZeroParadox/Information/Surprisal.lean), to c₁ is an ascending join; shape only, that it occurs follows from the occurrence commitment together with DA-1 - source/μ)
 
 **p-adic (ℚ₂/ℤ₂)**
 - `CANT` ✓ - [`padic_bottom_not_initial`](ZeroParadox/Multihomed/TreeObstructions.lean)
@@ -226,7 +233,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓ - [`q2_zero_is_fixed`](ZeroParadox/Computability/SelfApp.lean)
 - `SELF` ✓* - [`valuation_bot_is_quine`](ZeroParadox/Valuation/ValuationAFA.lean)
 - `GEN` ∅ - ν-limit (inverse limit of balls) - carries inbound dynamics, not GEN (μ/ν fork)
-- `DYN` ↓ - [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean) (converge) + [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (arrival is a jump) - sink/ν
+- `DYN` ↓ - [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean) (orbits of multiplication by a c with ‖c‖ < 1 converge to 0 of ℚ₂) - sink/ν; [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (no continuous path into 0 of ℚ₂) is direction-free, since no path leaves 0 either (the two-distinct-endpoints example after it in ZeroParadox/Valuation/Padic.lean), so it does not set the direction
 
 **Info (ZPC)**
 - `CANT` ✓* - [`description_instantiation_gap_closed`](ZeroParadox/Computability/Kleene.lean)
@@ -236,7 +243,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ∅ - no self-application operation on surprisal / distributions
 - `SELF` ✓* - [`da1_closed_concrete`](ZeroParadox/Computability/Kleene.lean)
 - `GEN` ∅ - unbounded ascent, with no distinct level above it constructed - GEN asks the floor to generate the tower over it, and nothing here builds one
-- `DYN` ↑* - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (snap off the machine null c₀; ZP-E bridge)
+- `DYN` ↑* - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (snap off the machine null c₀; ZP-E bridge; shape only, that it occurs follows from the occurrence commitment together with DA-1)
 
 **#4 Kleisli (Fin 0)**
 - `CANT` ✓ - [`kleisli_bottom_not_zero`](ZeroParadox/Category/SeamUniqueness.lean)
@@ -266,7 +273,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ∅ - DEGENERATE, and that is the finding. The cone apex is a SUBSINGLETON, so ``ContinuousMap`.id` is an intrinsic self-map and EVERY self-map fixes every point - CONC holds VACUOUSLY, carrying no content about this bottom. ⚠ The earlier reason claimed no self-map exists; that was refuted by compilation 2026-08-29. No ZP witness is cited because none is owed for a degeneracy
 - `SELF` ∅ - SELF asks for a DIAGONAL (a self-application whose fixed point is the object), which the limit object does not carry. ⚠ Not that it has no self-map at all - the apex is a subsingleton and ``ContinuousMap`.id` is one; that degeneracy is recorded under CONC
 - `GEN` ∅ - ν-limit ({0} as a topological limit) - carries inbound dynamics, not GEN (μ/ν fork)
-- `DYN` ↓* - [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (topological no-return; stated on ambient Q₂) - sink/ν
+- `DYN` ↓* - [`c3_irreversible`](ZeroParadox/Valuation/Padic.lean) (no continuous path into 0 of ℚ₂, stated on ambient ℚ₂; direction-free, since no path leaves 0 either, so the inbound direction is inherited from the p-adic row's [`contraction_orbit_tendsto_zero`](ZeroParadox/Valuation/ContractionRate.lean)) - sink/ν
 
 **#2 Markov (attractor)**
 - `CANT` ✓ - [`markov_node_no_universal_property`](ZeroParadox/Computability/MarkovNuUniversal.lean)
@@ -276,7 +283,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓ - [`exists_stationary`](ZeroParadox/Reals/PerronFrobenius.lean)
 - `SELF` ∅ - no self-application; its fixed point is CONC, no self-similarity
 - `GEN` ∅ - ν-attractor - carries inbound dynamics, not GEN (μ/ν fork)
-- `DYN` ↓ - [`doubly_stochastic_mean_ergodic`](ZeroParadox/State/MeanErgodic.lean) (converge) + [`fullMix_not_injective`](ZeroParadox/Reals/MarkovSpectralGap.lean) (that one chain is lossy) - sink/ν
+- `DYN` ↓ - [`doubly_stochastic_mean_ergodic`](ZeroParadox/State/MeanErgodic.lean) (time averages of a doubly stochastic kernel converge) + [`fullMix_not_injective`](ZeroParadox/Reals/MarkovSpectralGap.lean) (that one chain is lossy) - sink/ν
 
 **Kleene (quine, ZPK)**
 - `CANT` ✓ - [`self_halting_undecidable`](ZeroParadox/Computability/Kleene.lean)
@@ -286,7 +293,7 @@ lemmas are the statements, the analogy is not one.)
 - `CONC` ✓ - [`computational_quine_exists`](ZeroParadox/Computability/Kleene.lean)
 - `SELF` ✓ - [`quine_period_is_goedel`](ZeroParadox/Computability/Kleene.lean)
 - `GEN` ∅ - self-coincident fixed point (reading ⊥ as the quine itself is the [`KleeneStructure`](ZeroParadox/Computability/Kleene.lean) requirement, [`botCode_is_quine`](ZeroParadox/Computability/Kleene.lean), not a theorem) - carries SELF, not floor-generates-tower
-- `DYN` ↓ - [`quine_encodings_approach_bot`](ZeroParadox/Multihomed/PadicBridge.lean) (encodings approach ⊥; a static point)
+- `DYN` ↓* - [`quine_encodings_approach_bot`](ZeroParadox/Multihomed/PadicBridge.lean) (for every ε > 0 some quine's 2-adic encoding 2^(encode c) lies within ε of ℤ_[2]'s 0, a carrier other than the codes; an existence statement through the 2-adic bridge, not a converging orbit, so ↓* here means points approach ℤ_[2]'s 0)
 
 **ε₀ (ordinal, ZPL/M)**
 - `CANT` ✓* - [`kruskal_is_wqo_not_descent`](ZeroParadox/Ordinal/ProofFloorCanonical.lean)
@@ -307,7 +314,7 @@ lemmas are the statements, the analogy is not one.)
 - `SELF` ✓ - [`derived_bot_self_mem`](ZeroParadox/Computability/SelfApp.lean)
 - `GEN` ∅ - self-coincident (μ=ν seam, ⊥ = the least fixed point) - carries SELF/CONC, not GEN
 - `DYN` ↑* - [`t_snap_derived`](ZeroParadox/Order/Snap.lean) (inherited; the static seam-point does not itself move)
-- Control: every [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean) carries an [`AbstractSelfApp`](ZeroParadox/Computability/SelfApp.lean), [`trivialSelfApp`](ZeroParadox/Computability/SelfApp.lean), whose map is the constant map to ⊥ of that [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean); there ⊥ still occupies the Quine-atom role (the CONTROL example after [`selfApp_quine_role_iff`](ZeroParadox/Settheory/QuineDichotomy.lean) in ZeroParadox/Settheory/QuineDichotomy.lean), so that occupancy comes from the class fields, whatever the map is
+- Control: every [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean) carries an [`AbstractSelfApp`](ZeroParadox/Computability/SelfApp.lean), [`trivialSelfApp`](ZeroParadox/Computability/SelfApp.lean), whose map is the constant map to ⊥ of that [`ZPSemilattice`](ZeroParadox/Order/Lattice.lean); there ⊥ still occupies the Quine-atom role (the [`trivialSelfApp`](ZeroParadox/Computability/SelfApp.lean) CONTROL example in ZeroParadox/Settheory/QuineDichotomy.lean, which applies [`selfApp_quine_role_iff`](ZeroParadox/Settheory/QuineDichotomy.lean) at [`trivialSelfApp`](ZeroParadox/Computability/SelfApp.lean)), so that occupancy comes from the class fields, whatever the map is
 
 </details>
 

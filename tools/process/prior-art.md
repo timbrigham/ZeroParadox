@@ -52,6 +52,81 @@ precedent: no regression.
 **3. One literature search** if the object has a name (Glauber dynamics, coalgebra, covering
 relation). **Run the LADDER in § 2a** — it has five rungs and the last one is not optional.
 
+**3a. Cross-assistant CODE SEARCH, before building, whether or not step 3 runs.** § 2-CS below. It is
+not conditional on the object having a name: a construction always has standard names, and an earlier
+formalization in any proof assistant is cited prior art the same way a paper is.
+
+## 2-CS. The code-search rung — Lean, Agda, Coq/Rocq, Isabelle — runs BEFORE the first line of Lean
+
+**Executable, one sitting, before writing Lean.** It is § 2a rung 3 promoted out of the middle of a
+paragraph and widened past Lean, because that is where the misses below came from.
+
+1. **Name the construction three ways** along the `R-NOTINLIB` axes (body:
+   `tools/process/not-in-the-library.md`): the exact construction in the target field's words, its
+   standard name, and the DECLARATION idiom a library would use for it (`IsInitial`, `F-Coalgebra`,
+   `lfp`, `Lambek`, camelCase and Agda's `⇒`-style names alike). The finds below were all
+   declaration-shaped: `lfpIsInitial`, `coIsTerminal⇒Initial`, `CoLambek`.
+2. **GitHub code search** (`mcp__github__search_code`, `perPage` ≤ 10,
+   `-repo:timbrigham/ZeroParadox`), each phrasing once per assistant: `extension:lean`, `extension:agda`
+   and `extension:lagda`, then literate Agda as `extension:md agda` (and `extension:tex`, `rst`, `typ`,
+   `org`, `tree` with the same `agda` token), `extension:v` (Coq/Rocq; add a token such as `Lemma` or `Qed`, since
+   `.v` is also Verilog), `extension:thy` (Isabelle). Use `extension:`, never `language:` (§ 2a rung 3,
+   2026-10-31). Read `incomplete_results` on every null. `extension:` matches only the FINAL suffix,
+   so `X.lagda.md` is `md` to it: measured 2026-11-29, `Functor repo:UniMath/agda-unimath` (every
+   source file `.lagda.md`) returned 866 hits unfiltered, 0 with `extension:agda`, 0 with
+   `extension:lagda` and 862 with `extension:md`, all `incomplete_results: false`; `"module
+   Cat.Functor" extension:md agda` returned 60, from the1lab/1lab's `src/Cat/Functor/*.lagda.md`.
+3. **Lean-only indexes:** Reservoir and LeanExplore, as § 2a rung 3 specifies.
+4. **Read the KNOWN-ADJACENT REPOSITORIES directly** — a `repo:<owner>/<repo>` query per phrasing,
+   then the tree or archive (below). These are repositories this project has already been found to
+   overlap; a search engine's ranking is not trusted to surface them.
+
+   | repository | assistant | overlaps on | added |
+   |---|---|---|---|
+   | `zariuq/MeTTapedia` | Lean | initial algebras / final coalgebras, `lfp` as an initial algebra, uniform-QPF recursion, well-founded and recursive coalgebras | 2026-11-28 |
+   | `agda/agda-categories` | Agda | F-algebras and F-coalgebras, initial/terminal transport under the opposite category, Lambek's lemma and its dual | 2026-11-28 |
+   | `martinescardo/TypeTopology` | Agda | the conatural numbers, constructive taboos, choice-free proofs (Escardó's `not-finite-is-∞'`, § 1) | 2026-07-27 |
+   | `corpetty/information-book` | Lean | Kolmogorov complexity of iterates (`Conditional.K_iterate_le`, unconditional prefix form), `condK_map_le`, `iterate_computable`, information dynamics | 2026-12-01 |
+   | `koteitan/googology-lean` | Lean | ordinal logarithm base ω, epsilon numbers (`log_lt_self_of_lt_eps1`), googology ordinals | 2026-12-01 |
+   | `LeanPool/lean-pool` | Lean | 2-adic digit map is measure-preserving, Haar on ℤ_[2] to the fair-coin product (`Collatz.TwoAdic.bits_measurePreserving`) | 2026-12-01 |
+   | `rwst/lean-code` | Lean | Haar on ℤ_[2] to the i.i.d. product on `ℕ → ZMod 2` (`BL/ShiftBernoulli.lean`, private `map_dig`) | 2026-12-01 |
+   | `Polarnova/FABL` | Lean | p-biased Fourier analysis of Boolean functions (O'Donnell ch. 8): biased ±1 coordinate products, orthonormal centred coordinates | 2026-12-02 |
+   | `rocq-community/gaia` | Rocq | ordinal arithmetic after Bourbaki, epsilon numbers, fixed points of `a ^ ·` and their enumeration (`theories/ordinals/sset14.v`: `least_critical_pow`, `ord_epsilon_p9`, `ord_epsilon_p13`) | 2026-12-04 |
+   | `cslib-community/cslib-frontier` | Lean | Kolmogorov complexity of computable maps, universal machines (`exists_complexity_universal_comp_le`) | 2026-12-01 |
+
+   **How the list grows:** every repository a `/prior-art-review` cites that the build-side search
+   did not find is added here IN THE CHANGE THAT CITES IT, with its assistant, its overlap in a few
+   field terms, and the date. Pinned dependencies (Mathlib, batteries) are covered by steps 2 of § 2
+   and are not listed. The list is a READING LIST, never coverage: a clean read of every row licenses
+   nothing about the repositories not on it.
+5. **A tree or archive read beats a snippet.** A code-search snippet is a LEAD, cut to the matched
+   lines and missing the section binders; a code-search miss is uninformative (§ 2a rung 3,
+   2026-11-27: `Feller` returned 0 hits in a repository using it throughout). For any repository a
+   hit lands in, read the declaration's source at a fixed commit — the archive procedure of § 2a
+   rung 3, any assistant's files, or `mcp__github__get_repository_tree` plus `get_file_contents` for
+   a directory-sized read — and record `owner/repo@commit`. Outside this project's dependency closure
+   the status is PARTLY VERIFIED: source read, not checked by its own assistant here. Count and grep
+   each assistant's own source files, every Agda name containing `.lagda.` included; a read whose
+   source-file count is 0 searched nothing and is recorded NOT RUN, per `.claude/commands/prior-art-review.md`
+   rung B2 steps 3b (the zero-count rule) and 3d (the extension pattern, which hits name a candidate
+   repository, and the measurement).
+6. **Record it, null included, in the file's prior-art section** — the ride-along `.md` where the
+   folder uses one. A null is written *"not located as of &lt;date&gt;, searched as follows:"* followed
+   by each query string, its hit count, its `incomplete_results` flag, and every repository read at
+   its commit. Worked format: `ZeroParadox/Category/WellFoundedCoalgebra.md`, "Prior formalization".
+   Never "absent", never "none exists".
+
+**COST — measured 2026-11-28, THREE OF THREE.** Three overnight build agents each ran the three-step
+check before building (own corpus, pinned Mathlib plus `exact?`, a literature ladder), and every one
+missed a public prior formalization of its central construction: `zariuq/MeTTapedia` (Lean:
+`lfpIsInitial`, the uniform-QPF general recursion theorem, `meeting_underlying_eq`) and
+`agda/agda-categories` (Agda: `coIsTerminal⇒Initial`, the `coF-Algebra` transport, `CoLambek`).
+`/prior-art-review` found all of them by GitHub code search and graded each BEDROCK, an uncited earlier
+formalization. **The gate worked and the build-side step did not:** step 3 was conditional on a name
+and literature-shaped, code search sat mid-paragraph inside a Lean-only rung, and no Agda, Coq or
+Isabelle search was specified anywhere on the build side. Per `R-RECUR`, a third occurrence means the
+step's shape was wrong, so this rung is a numbered, unconditional list rather than a louder sentence.
+
 ## 2a. The literature-search LADDER — papers → theoremsearch (one formal phrasing) → Lean libraries → open web → retrieve; a citation is not confirmed until rung 5
 
 **Adopted 2026-08-23, after calibrating `theoremsearch` (an MCP theorem-statement search over the
@@ -88,29 +163,83 @@ the thing a title search cannot reach. Five standing rules, each measured:
   is not a rate limit. Record the refusal message verbatim (2026-10-31: every rung-2 call of one review
   was refused by the permission mode).
 
-**Rung 3 — Lean libraries, always run.** LeanExplore (Justin Asher, arXiv:2506.11085): `search_summary`,
+**Rung 3 — Lean libraries, always run.** (Agda, Coq/Rocq and Isabelle, and the known-adjacent
+repositories: § 2-CS, which runs before building and is not repeated here.) LeanExplore (Justin Asher, arXiv:2506.11085): `search_summary`,
 two phrasings minimum (`packages=[...]` narrows to named packages), then `get_source_code` on any
 candidate plus its elaborated type, because the returned text can omit section binders (2026-10-31:
 `OrderHom.lfp` lost `[CompleteLattice α]`). Inside this project's dependency closure, running it is the
 only route: `#check` and `exact?` in a scratchpad `.lean`, run with `lake env lean <absolute path>` from
-the repo root. Outside it (FLT, carleson, pfr), Tim ruled 2026-10-31 that the source file read via
+the repo root; that file can also call `#loogle`, `#leansearch` and the tactic `#statesearch`, already in
+the closure through `LeanSearchClient`, all hosted services. On 2026-11-27 `#loogle` returned Lean-core
+hits (e.g. `Init.Prelude`, `Init.Data.List.Lemmas`), and its site reported serving Mathlib revision
+a8a89e8, not this project's pin. `#statesearch` is a tactic: it sends the current proof goal to
+premise-search.com, so never run it on a goal stating an unpublished claim; its server was unreachable on
+2026-11-27. Outside it (FLT, carleson, pfr), Tim ruled 2026-10-31 that the source file read via
 `get_source_link`, section `variable` lines included, is cited **PARTLY VERIFIED: source read, type not
 elaborated**. `get_dependencies` returns a partial list as a JSON-encoded string (2026-10-31: for
 `Nat.Partrec.Code.fixed_point₂`, some statement constants, but not `Partrec₂` from its hypothesis, nor
 the proof's constants), and LeanExplore's snapshot is not the pinned Mathlib, so confirm a hit at the pin.
-Then search Reservoir's own index (`https://reservoir.lean-lang.org/packages?q=<term>`, three terms
-minimum, the concept's standard name first) for packages on the topic, and read any candidate's source
-(Tim, 2026-11-22, ruling 47: Reservoir is a named source, never only implied). Its search is
-client-side: a plain fetch (WebFetch, curl) of the `?q=` URL returns the first page of the UNFILTERED
-catalogue (20 rows and a total, 955 as of 2026-11-22), so a fetch-only null is recorded NOT RUN, never as
-a null. In a browser (e.g. Claude in Chrome) the search filters client-side (measured 2026-11-22:
-`q=mathlib` returned 5 results); wait for the "Search Results for" header and run that positive control
-before recording a null. Then GitHub code
-search with `extension:lean`, not `language:Lean` (2026-10-31: 9 files against 0), `perPage` ≤ 10 and
-`-repo:timbrigham/ZeroParadox`, for the Reservoir long tail (955 packages as of 2026-11-22). The LeanExplore half may be recorded NOT RUN if the tools are unavailable or refused; the
-code search is always required. Its null is uninformative too; both services are rate-limited, and only
-a rate-limit response is a wait. A Lean-only prior art is cited by repository, declaration name and
-commit read, plus that verification status. Full rules: `.claude/commands/prior-art-review.md`, rung B2.
+Then Reservoir (Tim, 2026-11-22, ruling 47: Reservoir is a named source, never only implied; reshaped
+by ruling 111, 2026-11-27, and ruling 112, 2026-11-27, for code-search finds). Reservoir and GitHub code
+search FIND repositories; the grep of each one's accepted archive is the step that SEARCHES a
+repository's text, and every repository either finds goes through it. Measured 2026-11-27, Reservoir's
+matching depends on the route: the `reservoirSearch` MCP's `search` matches package name, description
+and keywords, every term of one query required; the website's `?q=` matches owner/name only (per the
+site's source, leanprover/reservoir `site/pages/packages.vue` at commit 4a58a5f), keywords only through
+the exact-match `?keyword=<kw>`. The header search box's dropdown (`site/components/SearchBar.vue`, same
+commit) also matches descriptions, except a description that begins with the query
+(`if (descrIdx && descrIdx > -1)` at 4a58a5f); the `?q=` results page does not. The MCP's local index also lists
+packages the website does not show (2026-11-27), so neither is a superset of the other. Either way it
+ENUMERATES candidates and never establishes whether a theorem is stated. Shortlist with broad field terms
+(e.g. `markov`, `probability`, `kernel`, `measure`), three separate searches minimum, since one
+multi-term query narrows rather than widens, the standard name first, taking each package's `repoUrl`;
+run field terms through the MCP, since a website `?q=` null for a field term covers package names only —
+via the MCP (`search`, `get_package`, over a possibly partial local index whose package count and load
+date `status()` reports) or the website (`https://reservoir.lean-lang.org/packages?q=<term>`), whose
+search is client-side: a plain fetch (WebFetch, curl) of the `?q=` URL returns the first page of the
+UNFILTERED catalogue (20 rows and the whole catalogue's total, measured 2026-11-22), so a fetch-only null
+is recorded NOT RUN, never as a null. In a browser (e.g. Claude in Chrome) the search filters client-side
+(measured 2026-11-22: `q=mathlib` returned 5 results); wait for the "Search Results for" header and run
+that positive control before recording a null. GitHub code search with `extension:lean`, not
+`language:Lean` (2026-10-31: 9 files against 0), `perPage` ≤ 10 and `-repo:timbrigham/ZeroParadox`,
+FINDS repositories that are not in the local Reservoir index (loaded 2026-11-22; 2026-11-27: MurphyHoops/UEOT, Erotemic/shufflemath
+and paulklemstine/Lean, cited in one review, were found only this way). For each repository found
+either way, download its archive at a fixed commit (e.g.
+`https://codeload.github.com/<owner>/<repo>/zip/<commit>`: a package's Reservoir revision, or for a
+code-search find the default branch's HEAD at search time, read via `mcp__github__list_commits` and
+recorded) into its own new, empty scratchpad directory, and verify it by the brief's `python -I`
+commands run from another directory: it is accepted when `testzip()` prints `None` (ruling 113,
+2026-11-27); anything else (2026-11-27: a damaged archive raised `BadZipFile` or `zlib.error`), and the
+repository is recorded NOT RUN. Cross-check the archive's `.lean` count against
+`mcp__github__get_repository_tree` (recursive, at the commit) when that response is readable; a response
+saved to a file by the harness is readable (2026-11-27: about 80k characters, saved, `truncated: false`,
+260 `.lean` files, equal to the archive's 260). If the counts differ, the repository is recorded NOT RUN.
+If the response is `truncated: true` (GitHub's cap: 100,000 entries / 7 MB per the REST docs) or
+unreadable, search the archive anyway and write "completeness not cross-checked" beside any "none
+located" that relies on it (ruling 113, 2026-11-27): the integrity test does not establish completeness
+(2026-11-27: an archive rewritten with half its members still passes it). Then grep every `.lean` file for declaration-level terms, recording
+`owner/repo@commit` with each hit. A hit is a lead; once the declaration's source is read in the archive,
+section `variable` lines included, it is PARTLY VERIFIED: source read at owner/repo@commit, type not
+elaborated, by analogy with the outside-the-closure ruling above. For a repository inside this project's
+dependency closure (e.g. batteries, mathlib), defer to the closure route above: elaborate, do not rely
+on the archive read. Never execute anything from the archive; a repository whose archive could not be
+fetched or accepted is recorded NOT RUN, never a null, and a "none located" covers only the repositories
+searched, names each NOT RUN repository beside it, and still rests on rungs 2 and 4. If Reservoir and
+code search find no candidate repositories, this step ran and found none, and a "none located" may be
+recorded; if candidates were found and every one was recorded NOT RUN, this step did not run, and no
+"none located" may be recorded until it does (ruling 113, 2026-11-27). The LeanExplore half may be recorded NOT RUN if the tools are
+unavailable or refused; the Reservoir, code-search and archive steps are always required. Code search's
+misses are uninformative (2026-11-27: `Feller` returned 0 hits in scottnarmstrong/MarkovProcess, which
+uses the word throughout, and a `repo:` query with no search term also returned 0, both with
+`incomplete_results: true`, so that repository was not returned by GitHub code search; the bare `repo:`
+control is valid, `repo:leanprover/reservoir` returning 82 with `incomplete_results: false`). Read
+`incomplete_results` on every code-search null. LeanExplore, code search, the Reservoir website, codeload archive
+downloads and the `LeanSearchClient` backends (loogle.lean-lang.org, leansearch.net, premise-search.com;
+`#loogle` and `#leansearch` send the query text, so phrase queries neutrally, and `#statesearch` sends
+the current goal) are all hosted services, and only a
+rate-limit response is a wait. A Lean-only prior art is
+cited by repository, declaration name and commit read, plus that verification status. Full rules:
+`.claude/commands/prior-art-review.md`, rung B2.
 
 **Rung 4 — the open web.** Runs when rung 2 returns no good match, **and also when it returns a
 neighbourhood hit whose actual source needs identifying**. This is where everything pre-arXiv lives —
@@ -305,11 +434,13 @@ free analyticity lemmas, and the standard NAME for a thing described longhand.
    name you would never have guessed, and it reaches the attribute-generated siblings (`@[to_dual]`,
    `@[simps]`) that have **no source line to grep**.
 3. **One literature search** if the object has a name — **run the LADDER in order: `.claude-local/papers/`
-   → `theoremsearch` (one phrasing `formality: "formal"`) → Lean libraries (LeanExplore, GitHub
-   `extension:lean`) → the open web → RETRIEVE THE FULL DOCUMENT.** Three phrasings minimum at
+   → `theoremsearch` (one phrasing `formality: "formal"`) → Lean libraries (LeanExplore; Reservoir
+   and GitHub `extension:lean` to find repositories, then each one's archive) → the open web → RETRIEVE THE FULL DOCUMENT.** Three phrasings minimum at
    `theoremsearch`; ignore its similarity score; **every null is UNINFORMATIVE** (coverage-bounded).
    **Rungs 1–4 are DISCOVERY, only rung 5 is VERIFICATION** — a returned body is not a passage in hand.
    📖 `tools/process/prior-art.md` §§ 2a–2b.
+   **And, unconditionally, the code-search rung (§ 2-CS):** GitHub code search across Lean, Agda,
+   Coq/Rocq and Isabelle plus the known-adjacent repositories read directly, before building.
 
 **⚠ AND WHEN YOU FETCH A SOURCE, FILE IT** — `.claude-local/papers/`, named
 `author_topic_year[_id].pdf`. **Validate before filing** (a tiny PDF is an error page, not a paper).

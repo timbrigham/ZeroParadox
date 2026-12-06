@@ -118,7 +118,7 @@ liftings of dominances, not dominances**, and "the Rosolini dominance" is a thir
 naturals witnesses it, so *"a proposition is Rosolini if there exists a semi-decision procedure for
 it."*
 
-⚠ **Rosolini is NOT the same notion as semidecidable, and this file used to say it was.** Knapp keeps
+⚠ **Rosolini is NOT the same notion as semidecidable.** Knapp keeps
 them apart and puts them in different chapters. § 8.5 (Definition 8.21) defines *semidecidable* by
 restricting to sequences with **computable structure**, and opens: *"The Rosolini partial functions
 provide an abstract notion of semidecidable proposition. A more concrete notion is given by
@@ -235,8 +235,9 @@ sweep returns a larger one every time the section is edited. **The durable claim
 every hit falls inside this file and `PoleRegistration.lean` — and that is what the section is for.
 Re-run the command above rather than citing a figure from it.
 
-⚠ **A claim about the WORDS, not about the ideas.** The same instrument finds "Scott domain" in
-`ZP-R_Cross_Category_Fixed_Point.pdf` and `ZeroParadox/Valuation/PricedPadicInterface.md`, so the
+⚠ **A claim about the WORDS, not about the ideas.** The same instrument found "Scott domain" in
+the ZP-R PDF (now in the v6.0 archive, which it no longer sweeps) and in
+`ZeroParadox/Valuation/PricedPadicInterface.md`, so the
 domain-theoretic neighbourhood was in the corpus before this file was; only this vocabulary is new.
 
 ⚠ **Grep an accented name BOTH ways.** `Sierpiński` and `Escardó` do not match sweeps written

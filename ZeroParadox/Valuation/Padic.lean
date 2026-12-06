@@ -458,6 +458,15 @@ non-Archimedean case made topologically explicit.
 
 See `ZeroParadox/Reals/OrderedField.lean` (`f_snap_impossible`) for the ordered-field side. -/
 
+-- Statement: CARRIER, CONTROL for "ultrametric structure is not sufficient": ℚ₂'s distance is ultrametric, and
+-- under its norm preorder nothing covers `0` of ℚ₂ (as in `ZeroParadox/BottomCannotBe.lean` § ROLE).
+example : IsUltrametricDist ℚ_[2] ∧
+    ¬ ∃ a : ℚ_[2], @CovBy ℚ_[2] (Preorder.lift (‖·‖ : ℚ_[2] → ℝ)).toLT 0 a := by
+  refine ⟨inferInstance, fun ⟨a, h0a, hc⟩ => ?_⟩
+  have ha : (0 : ℝ) < ‖a‖ := norm_zero (E := ℚ_[2]) ▸ h0a
+  obtain ⟨c, hc0, hca⟩ := NormedField.exists_norm_lt ℚ_[2] ha
+  exact hc (c := c) (show ‖(0 : ℚ_[2])‖ < ‖c‖ from norm_zero (E := ℚ_[2]) ▸ hc0) hca
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check

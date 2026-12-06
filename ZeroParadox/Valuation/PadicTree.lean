@@ -25,7 +25,7 @@ Contents:
 2. The boundary. Ends = infinite binary paths `ℕ → Fin 2` ≅ ℤ₂. The all-zeros end `botEnd`
    corresponds to `0 ∈ ℤ₂`, where the 2-adic valuation is ∞ (= ⊤); `endVal` is the combinatorial
    2-adic valuation under ℤ₂ ≅ (ℕ → Fin 2).
-3. An open question. `EmbedsAsRootedSubtree`: this tree embeds as the rooted subtree, at a chosen
+3. The embedding question (sharp form proved in `ZeroParadox/Valuation/BallTree.lean`). `EmbedsAsRootedSubtree`: this tree embeds as the rooted subtree, at a chosen
    end, of a 3-regular tree, the (p+1 = 3)-regular Bruhat-Tits tree of ℚ₂. Stated abstractly
    because the BT-tree type is not a dependency here.
 
@@ -315,9 +315,9 @@ theorem botEnd_val_top : endVal botEnd = ⊤ := by
   unfold endVal
   rw [h, Set.image_empty, sInf_empty]
 
-/-! ## § IV. The embedding question (open) -/
+/-! ## § IV. The embedding question (sharp form proved in `ZeroParadox/Valuation/BallTree.lean`) -/
 
-/-- **Open question (stated, not proved).** This `tree` embeds as the rooted subtree, at a chosen
+/-- **Embedding question (stated here; sharp form proved: `BallTree.embedsInThreeRegularTree`).** This `tree` embeds as the rooted subtree, at a chosen
     end, of a 3-regular tree. The intended witness is the Bruhat-Tits tree of ℚ₂ (which is
     `(p+1) = 3`-regular for `p = 2`), with `root` mapping to a vertex adjacent to the chosen
     boundary end. Stated abstractly because the BT-tree type (arXiv:2505.12933 /
@@ -330,7 +330,7 @@ def EmbedsAsRootedSubtree : Prop :=
 The acyclicity proof used the self-similar structure; here it is as a theorem. The prefix map
 `x ↦ v ++ x` carries the whole tree faithfully onto the subtree `below(v)`: it preserves *and*
 reflects adjacency. So beneath every vertex sits an exact copy of the whole tree. This is the
-in-house analogue of the open question above (does this tree sit as a rooted subtree inside the
+in-house analogue of the embedding question above (does this tree sit as a rooted subtree inside the
 Bruhat-Tits tree?), answered here for the tree inside *itself*. -/
 
 /-- **Self-similarity.** Prefixing by `v` reflects and preserves adjacency, so the subtree below
@@ -348,9 +348,43 @@ theorem adj_prefix_iff (v x y : Vtx) : tree.Adj (v ++ x) (v ++ y) ↔ tree.Adj x
     · exact Or.inl ⟨d, by rw [List.append_assoc]⟩
     · exact Or.inr ⟨d, by rw [List.append_assoc]⟩
 
+/-! ## § V-b. Graph automorphisms fix the root -/
+
+/-- `Statement:` every graph automorphism of `tree` fixes `root`. -/
+theorem treeIso_fixes_root (φ : tree ≃g tree) : φ root = root := by
+  by_cases hv : φ root = root
+  · exact hv
+  exfalso
+  have hne : φ root ≠ [] := hv
+  have pull : ∀ x, tree.Adj (φ root) x → φ.symm x = [0] ∨ φ.symm x = [1] := by
+    intro x hx
+    rw [← φ.apply_symm_apply x, φ.map_adj_iff] at hx
+    have hm : φ.symm x ∈ tree.neighborSet root := hx
+    rw [neighborSet_root] at hm
+    simpa [root] using hm
+  set v := φ root with hvdef
+  have a0 : tree.Adj v (v ++ [0]) := Or.inl ⟨0, rfl⟩
+  have a1 : tree.Adj v (v ++ [1]) := Or.inl ⟨1, rfl⟩
+  have a2 : tree.Adj v v.dropLast :=
+    Or.inr ⟨v.getLast hne, (List.dropLast_append_getLast hne).symm⟩
+  have n01 : v ++ [0] ≠ v ++ [1] := by
+    intro h; have := List.append_cancel_left h; simp at this
+  have n02 : v ++ [0] ≠ v.dropLast := by
+    intro h; have := congrArg List.length h; simp at this; omega
+  have n12 : v ++ [1] ≠ v.dropLast := by
+    intro h; have := congrArg List.length h; simp at this; omega
+  have inj : ∀ x y, φ.symm x = φ.symm y → x = y := fun x y h => φ.symm.injective h
+  rcases pull _ a0 with h0 | h0 <;> rcases pull _ a1 with h1 | h1 <;>
+    rcases pull _ a2 with h2 | h2
+  all_goals first
+    | exact n01 (inj _ _ (h0.trans h1.symm))
+    | exact n02 (inj _ _ (h0.trans h2.symm))
+    | exact n12 (inj _ _ (h1.trans h2.symm))
+
 /-! ## § VI. Purity check -/
 
 section PurityCheck
+#print axioms treeIso_fixes_root
 #print axioms tree_acyclic
 #print axioms tree_isTree
 #print axioms adj_prefix_iff

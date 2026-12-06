@@ -75,6 +75,15 @@ theorem linearMaxZPS_snap_target {α : Type*} [LinearOrder α] (b : α) (hb : �
   have hcov : b ⋖ (φ ∘ firedRun w hw) 1 := (linearMaxZPS_covBy_iff b hb _ _).1 h.2.2
   exact ⟨φ, hw, h.1, hcov, (axb1_gives_unique_target b ⟨a, ha⟩).unique hcov ha⟩
 
+/-- `Statement:` every two firing tapes give the same `firedRun`: `false` at stage 0, `true` after
+(`firedRun_spec`). -/
+theorem firedRun_indep (w w' : ℕ → Bool) (hw : ∃ k, w k = true) (hw' : ∃ k, w' k = true) :
+    firedRun w hw = firedRun w' hw' := by
+  funext n
+  cases n with
+  | zero => rw [(firedRun_spec w hw).1, (firedRun_spec w' hw').1]
+  | succ n => rw [(firedRun_spec w hw).2 n, (firedRun_spec w' hw').2 n]
+
 /-! ## § II. The corner: `WithBot Ordinal`, the floor-below order of `BoundaryOrder.lean` -/
 
 /-- `Statement:` `linearMaxZPS` on `WithBot Ordinal`, ⊥ of `WithBot Ordinal` as its ⊥. -/
@@ -86,20 +95,63 @@ theorem phaseMaxZPS_botHasFirstStep : @BotHasFirstStep (WithBot Ordinal.{0}) pha
   (linearMaxZPS_botHasFirstStep_iff _ _).2 ⟨_, phase_floor_covBy_snap⟩
 
 /-- `Statement:` under `phaseMaxZPS`, if `w` is Martin-Löf random for `trials p hp` with `0 < p`,
-some run `S` from the tape has `⊥ ⋖ S 1`, `S 1 = ↑0 ≠ ↑ε₀`, and `phaseUpAndOver.up (S 1) = ↑ε₀`.
-One way. -/
+some `φ` and firing proof `hw` give a run `S := φ ∘ firedRun w hw` with `S 0` = ⊥ of
+`WithBot Ordinal`, `⊥ ⋖ S 1`, `S 1 = ↑0 ≠ ↑ε₀`, and `phaseUpAndOver.up (S 1) = ↑ε₀`; the two stage
+values fix `φ`. The randomness enters only through `hw`, that the tape fires
+(`phase_snap_of_fires`). One way. -/
 theorem phase_snap_of_MLRandom (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (w : ℕ → Bool)
     (hML : MLRandom (trials p hp) w) :
     ∃ (φ : Bool → WithBot Ordinal.{0}) (hw : ∃ k, w k = true),
+      (φ ∘ firedRun w hw) 0 = ⊥ ∧
       (⊥ : WithBot Ordinal.{0}) ⋖ (φ ∘ firedRun w hw) 1 ∧
       (φ ∘ firedRun w hw) 1 = ((0 : Ordinal) : WithBot Ordinal) ∧
       (φ ∘ firedRun w hw) 1 ≠ ((epsilonZero : Ordinal) : WithBot Ordinal) ∧
       phaseUpAndOver.up ((φ ∘ firedRun w hw) 1) = ((epsilonZero : Ordinal) : WithBot Ordinal) := by
-  obtain ⟨φ, hw, -, hcov, h1⟩ := linearMaxZPS_snap_target (⊥ : WithBot Ordinal.{0})
+  obtain ⟨φ, hw, ⟨h0, -, -⟩, hcov, h1⟩ := linearMaxZPS_snap_target (⊥ : WithBot Ordinal.{0})
     (fun _ => bot_le) _ phase_floor_covBy_snap p hp hp0 w hML
-  refine ⟨φ, hw, hcov, h1, ?_, ?_⟩
+  refine ⟨φ, hw, h0, hcov, h1, ?_, ?_⟩
   · rw [h1]; exact phase_floor_snap_epsilon0_ne.1
   · rw [h1]; exact phaseUp_snap
+
+/-- `Statement:` `false` to ⊥ of `WithBot Ordinal`, `true` to the snap `↑0`. -/
+noncomputable def phaseSnapMap : Bool → WithBot Ordinal.{0} :=
+  fun b => if b then ((0 : Ordinal) : WithBot Ordinal) else ⊥
+
+/-- `Statement:` for every tape `w` that fires (`hw`), no randomness hypothesis, the run
+`S := phaseSnapMap ∘ firedRun w hw` has `S 0` = ⊥ of `WithBot Ordinal`, `⊥ ⋖ S 1`,
+`S 1 = ↑0 ≠ ↑ε₀`, and `phaseUpAndOver.up (S 1) = ↑ε₀`. One way. -/
+theorem phase_snap_of_fires (w : ℕ → Bool) (hw : ∃ k, w k = true) :
+    let S := phaseSnapMap ∘ firedRun w hw
+    S 0 = ⊥ ∧ (⊥ : WithBot Ordinal.{0}) ⋖ S 1 ∧
+      S 1 = ((0 : Ordinal) : WithBot Ordinal) ∧
+      S 1 ≠ ((epsilonZero : Ordinal) : WithBot Ordinal) ∧
+      phaseUpAndOver.up (S 1) = ((epsilonZero : Ordinal) : WithBot Ordinal) := by
+  intro S
+  have h0 : S 0 = ⊥ := by simp [S, phaseSnapMap, (firedRun_spec w hw).1]
+  have h1 : S 1 = ((0 : Ordinal) : WithBot Ordinal) := by
+    simp [S, phaseSnapMap, (firedRun_spec w hw).2 0]
+  refine ⟨h0, ?_, h1, ?_, ?_⟩
+  · rw [h1]; exact phase_floor_covBy_snap
+  · rw [h1]; exact phase_floor_snap_epsilon0_ne.1
+  · rw [h1]; exact phaseUp_snap
+
+-- `Statement:` CONTROL: the constant map at `↑0` fails `phase_snap_of_MLRandom`'s first conjunct
+-- for every firing tape: its stage 0 is `↑0`, not ⊥ of `WithBot Ordinal`.
+example (w : ℕ → Bool) (hw : ∃ k, w k = true) :
+    ¬ ((fun _ => ((0 : Ordinal.{0}) : WithBot Ordinal)) ∘ firedRun w hw) 0 = ⊥ := by
+  simp
+
+-- `Statement:` CONTROL: the all-`true` tape is not Martin-Löf random for `trials (1/2)` and
+-- `phase_snap_of_fires` applies to it, so firing is strictly weaker than the randomness hypothesis.
+example : (¬ MLRandom (trials (1/2) (by norm_num)) (fun _ => true)) ∧
+    let S := phaseSnapMap ∘ firedRun (fun _ => true) ⟨0, rfl⟩
+    S 0 = ⊥ ∧ (⊥ : WithBot Ordinal.{0}) ⋖ S 1 := by
+  refine ⟨fun h => ?_, (phase_snap_of_fires _ _).1, (phase_snap_of_fires _ _).2.1⟩
+  obtain ⟨g, hg, hgf⟩ := constBlock_presented true (fun m => (0, m))
+    (Primrec.pair (Primrec.const 0) Primrec.id)
+  refine h (fun m => constBlock true 0 m) ⟨fun m => ?_, g, hg, hgf⟩ ?_
+  · rw [trials_constBlock]; simp
+  · simp [constBlock]
 
 -- `Statement:` CONTROL: in `WithBot Ordinal`, `↑ε₀` does not cover ⊥ of `WithBot Ordinal` (`↑0` lies
 -- between), so no run's first step lands there.
@@ -142,15 +194,45 @@ theorem epsilonOrZeroMaxZPS_botHasFirstStep : @BotHasFirstStep EpsilonOrZero eps
   (linearMaxZPS_botHasFirstStep_iff _ _).2 ⟨_, epsilonOrZero_bot_covBy_eps0⟩
 
 /-- `Statement:` under `epsilonOrZeroMaxZPS`, if `w` is Martin-Löf random for `trials p hp` with
-`0 < p`, some run `S` from the tape has `S 1` covering 0 with value ε₀ ≠ 0. One way. -/
+`0 < p`, some `φ` and firing proof `hw` give a run `S := φ ∘ firedRun w hw` with `S 0` =
+`epsilonOrZero_bot`, ⊥ of `EpsilonOrZero`, and `S 1` covering it with value ε₀ ≠ 0 of `Ordinal`;
+the two stage values fix `φ`. The randomness enters only through `hw`
+(`epsilonOrZero_snap_of_fires`). One way. -/
 theorem epsilonOrZero_snap_of_MLRandom (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (w : ℕ → Bool)
     (hML : MLRandom (trials p hp) w) :
     ∃ (φ : Bool → EpsilonOrZero) (hw : ∃ k, w k = true),
+      (φ ∘ firedRun w hw) 0 = epsilonOrZero_bot ∧
       epsilonOrZero_bot ⋖ (φ ∘ firedRun w hw) 1 ∧
       ((φ ∘ firedRun w hw) 1).1 = Ordinal.epsilon 0 ∧ ((φ ∘ firedRun w hw) 1).1 ≠ (0 : Ordinal) := by
-  obtain ⟨φ, hw, -, hcov, h1⟩ := linearMaxZPS_snap_target epsilonOrZero_bot epsilonOrZero_bot_le _
-    epsilonOrZero_bot_covBy_eps0 p hp hp0 w hML
-  exact ⟨φ, hw, hcov, congrArg Subtype.val h1, by rw [h1]; exact epsilon0_ne_zero⟩
+  obtain ⟨φ, hw, ⟨h0, -, -⟩, hcov, h1⟩ := linearMaxZPS_snap_target epsilonOrZero_bot
+    epsilonOrZero_bot_le _ epsilonOrZero_bot_covBy_eps0 p hp hp0 w hML
+  exact ⟨φ, hw, h0, hcov, congrArg Subtype.val h1, by rw [h1]; exact epsilon0_ne_zero⟩
+
+/-- `Statement:` `false` to `epsilonOrZero_bot`, ⊥ of `EpsilonOrZero`; `true` to ε₀. -/
+noncomputable def epsilonOrZeroSnapMap : Bool → EpsilonOrZero :=
+  fun b => if b then epsilonOrZero_eps0 else epsilonOrZero_bot
+
+/-- `Statement:` for every tape `w` that fires (`hw`), no randomness hypothesis, the run
+`S := epsilonOrZeroSnapMap ∘ firedRun w hw` has `S 0` = ⊥ of `EpsilonOrZero` and `S 1` covering it
+with value ε₀ ≠ 0 of `Ordinal`. One way. -/
+theorem epsilonOrZero_snap_of_fires (w : ℕ → Bool) (hw : ∃ k, w k = true) :
+    let S := epsilonOrZeroSnapMap ∘ firedRun w hw
+    S 0 = epsilonOrZero_bot ∧ epsilonOrZero_bot ⋖ S 1 ∧
+      (S 1).1 = Ordinal.epsilon 0 ∧ (S 1).1 ≠ (0 : Ordinal) := by
+  intro S
+  have h0 : S 0 = epsilonOrZero_bot := by simp [S, epsilonOrZeroSnapMap, (firedRun_spec w hw).1]
+  have h1 : S 1 = epsilonOrZero_eps0 := by
+    simp [S, epsilonOrZeroSnapMap, (firedRun_spec w hw).2 0]
+  refine ⟨h0, ?_, ?_, ?_⟩
+  · rw [h1]; exact epsilonOrZero_bot_covBy_eps0
+  · rw [h1]; rfl
+  · rw [h1]; exact epsilon0_ne_zero
+
+-- `Statement:` CONTROL: the constant map at ε₀ fails `epsilonOrZero_snap_of_MLRandom`'s first
+-- conjunct for every firing tape: its stage 0 has value ε₀, not 0 of `Ordinal`.
+example (w : ℕ → Bool) (hw : ∃ k, w k = true) :
+    ¬ ((fun _ => epsilonOrZero_eps0) ∘ firedRun w hw) 0 = epsilonOrZero_bot := fun h =>
+  (Ordinal.epsilon_pos 0).ne' (congrArg Subtype.val h)
 
 -- `Statement:` CONTROL, non-vacuity: `EpsilonOrZero` holds ε₁, distinct from 0 and ε₀ and above ε₀;
 -- ε₁ does not cover 0, and 0 has exactly one cover.
@@ -254,9 +336,12 @@ open ZeroParadox
 #print axioms linearMaxZPS_covBy_iff
 #print axioms linearMaxZPS_botHasFirstStep_iff
 #print axioms linearMaxZPS_snap_target
+#print axioms firedRun_indep
 #print axioms phaseMaxZPS
 #print axioms phaseMaxZPS_botHasFirstStep
 #print axioms phase_snap_of_MLRandom
+#print axioms phaseSnapMap
+#print axioms phase_snap_of_fires
 #print axioms EpsilonOrZero
 #print axioms epsilonOrZero_bot
 #print axioms epsilonOrZero_eps0
@@ -266,6 +351,8 @@ open ZeroParadox
 #print axioms epsilonOrZero_bot_covBy_eps0
 #print axioms epsilonOrZeroMaxZPS_botHasFirstStep
 #print axioms epsilonOrZero_snap_of_MLRandom
+#print axioms epsilonOrZeroSnapMap
+#print axioms epsilonOrZero_snap_of_fires
 #print axioms PhaseLanding
 #print axioms phaseUp_coe
 #print axioms phaseUp_bot
