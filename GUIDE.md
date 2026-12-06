@@ -27,7 +27,7 @@ Run it backwards to see what each precondition does. With the dial at zero, almo
 
 No snap-specific axioms appear anywhere in the framework. The theorem fixes the step's shape and does not say the step happens: it stays true in a model where nothing ever moves (`tsnap_holds_but_nothing_moves`). Whether the step occurs is stated once, in the [DA-1 row of the Claims Ledger](CLAIMS.md#da-1-instantiation-alignment). The full statement, with every hedge, is [The Result in Full](RESULT.md).
 
-Each layer of the proof is internally closed before any cross-framework claim is made. The supporting structure examines the bottom role across several mathematical frameworks: each field fills the same structural role with its own bottom, named as ⊥ of its own carrier and order (in computability by Kleene codes up to equal output, not by a least element), and the reading that these are numerically one object is retired as ill-typed. The framework's commitments are catalogued in [Axiomatic Commitments](README.md#axiomatic-commitments) in the formal index.
+Each layer of the proof is internally closed before any cross-framework claim is made. The supporting structure examines the bottom role across several mathematical frameworks: the same structural role is filled field by field, in most fields by ⊥ of that field's own carrier and order, in computability by Kleene codes up to equal output rather than a least element, and under well-founded membership by nothing, and the reading that these are numerically one object is retired as ill-typed. The framework's commitments are catalogued in [Axiomatic Commitments](README.md#axiomatic-commitments) in the formal index.
 
 ---
 
