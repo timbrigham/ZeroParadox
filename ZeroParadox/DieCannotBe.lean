@@ -70,6 +70,7 @@ import ZeroParadox.State.QubitMotion
 import ZeroParadox.State.QubitSign
 import ZeroParadox.State.QubitCHSH
 import ZeroParadox.State.QubitLogic
+import ZeroParadox.State.QubitMerminSquare
 import ZeroParadox.State.FermiStepDie
 import ZeroParadox.Order.MotionFlips
 import ZeroParadox.Multihomed.TH3Die
@@ -3697,6 +3698,15 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.bellVecR_not_pure_tensor     -- Statement: no `u ⊗ₜ v` is sent to `bellVecR` by `qubitPairEquiv`; `ket0R ⊗ₜ ket0R` is sent to `ket00R`
 #check @ZeroParadox.finrank_qubit_three          -- Statement: three copies of `Fin 2 → ℝ`: Cartesian product `finrank` `6`, tensor product `8`
 #check @ZeroParadox.finrank_qubit_pi_lt_piTensor -- Statement: for `3 ≤ n`, `finrank ℝ (Fin n → Fin 2 → ℝ)` is below the `finrank` of the `PiTensorProduct` of `n` copies (values `2 * n`, `2 ^ n`: `finrank_qubit_pi`, `finrank_qubit_piTensor`)
+#check @ZeroParadox.phaseZ_shiftX                -- Statement: `phaseZ S (shiftX T f) = (-1) ^ |S ∩ T| • shiftX T (phaseZ S f)` on real functions of depth-`n` words (`ZeroParadox/State/QubitMerminSquare.lean`)
+#check @ZeroParadox.phaseZ_shiftX_ne             -- Statement: CONTROL: at one level with `S = T = {0}`, `phaseZ` and `shiftX` do not commute
+#check @ZeroParadox.pauliZR_mul_pauliXR          -- Statement: `pauliZR * pauliXR = -(pauliXR * pauliZR)`
+#check @ZeroParadox.pm_row_comm                  -- Statement: the cells of each row of the Peres–Mermin square `pm` commute pairwise
+#check @ZeroParadox.pm_col_comm                  -- Statement: the cells of each column of `pm` commute pairwise
+#check @ZeroParadox.pm_row_prod                  -- Statement: every row of `pm` multiplies to `1`
+#check @ZeroParadox.pm_col_prod                  -- Statement: the columns of `pm` multiply to `1, 1, -1`
+#check @ZeroParadox.pm_no_noncontextual          -- Statement: no real assignment to the cells of `pm` respects every row and column product identity
+#check @ZeroParadox.diagonal_grid_assignment     -- Statement: CONTROL: for a grid of diagonal matrices, reading every diagonal at one index respects every product identity
 #check @ZeroParadox.signDie                     -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
 #check @ZeroParadox.isLanding_signDie_iff        -- Statement: its landings are exactly `-1`, `0`, `1`; both directions
 #check @ZeroParadox.sigmoid_cold_limit_is_sign   -- Statement: `Real.sigmoid (β * x) → (Real.sign x + 1) / 2` as `β → ∞`, at every `x`
