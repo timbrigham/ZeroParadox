@@ -10,7 +10,7 @@ import Mathlib.Tactic
 
 "I'm wondering if this is something that is in the die or if it's in the motion of the die. Do you know what I mean... Trying to break things down into those two separate objects I think is exactly what we've been trying to align.. and the physics stuff might be that exact seam"
 
-"we still definitely need to hedge this appropriately. Time off building connections that show how these theories connect to quantum physics, but I don't think we can stay today actually explain it or that that's what reality is all that good stuff.. how other than math itself? That's a different story"
+"we still definitely need to hedge this appropriately. I'm all for building connections that show how these theories connect to quantum physics, and I don't think we can say today that it actually explains it, or that that's what reality is, all that good stuff. As for the math itself? That's a different story."
 
 ---
 ## Formal Overview (AI-assisted)

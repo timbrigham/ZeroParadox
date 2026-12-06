@@ -9,7 +9,7 @@ import Mathlib.Tactic
 
 ## Engineer's Take
 
-"How about instead of forcing a sign.. what if you rotate the motion 180° along the axis and offset it.. kind of like what you would do for a sign and a cosign"
+"How about instead of forcing a sign.. what if you rotate the motion 180° along the axis and offset it.. kind of like what you would do for a sine and a cosine"
 
 ---
 ## Formal Overview (AI-assisted)

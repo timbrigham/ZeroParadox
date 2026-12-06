@@ -12,7 +12,7 @@ import Mathlib.Tactic
 
 ## Engineer's Take
 
-"we still definitely need to hedge this appropriately. Time off building connections that show how these theories connect to quantum physics, but I don't think we can stay today actually explain it or that that's what reality is all that good stuff.. how other than math itself? That's a different story"
+"we still definitely need to hedge this appropriately. I'm all for building connections that show how these theories connect to quantum physics, and I don't think we can say today that it actually explains it, or that that's what reality is, all that good stuff. As for the math itself? That's a different story."
 
 ---
 ## Formal Overview (AI-assisted)

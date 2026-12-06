@@ -12,9 +12,7 @@ import Mathlib.Tactic
 
 ## Engineer's Take
 
-"I really think we've done work with  tensors before.  What was it?"
-
-"The June work is what I was thinking about"
+"This completes a thought that I had from June into July. That much I agree with well enough..."
 
 ---
 
