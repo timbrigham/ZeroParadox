@@ -170,11 +170,13 @@ built = len(re.findall(r"\] Built ", log))
 replayed = len(re.findall(r"\] Replayed ", log))
 below_floor = floor is not None and total < floor
 # Module progress lines only: `[i/n] Replayed X` or `[i/n] Built X (1.2s)` at the start of
-# a line, optionally after one status mark (`✔`, `⚠`). A `Built` name must end the line or
+# a line, optionally after one status mark (`✔`, `⚠`, `ℹ`). `ℹ` (U+2139) is named
+# explicitly because Unicode classes it as a letter, so `[^\w\s\[]` alone rejects it.
+# A `Built` name must end the line or
 # be followed by its timing, so text quoting `[i/n] Built ...` mid-line and facet lines
 # (`X:c.o`) are not counted. A `Replayed` corpus name may be followed by `:` - a false
 # match there only turns a cold run red. `ZeroParadoxFoo` matches neither.
-PROGRESS = r"^[^\S\r\n]*(?:[^\w\s\[]{1,2}[^\S\r\n]+)?\[\d+/\d+\] "
+PROGRESS = r"^[^\S\r\n]*(?:(?:[^\w\s\[]|ℹ){1,2}[^\S\r\n]+)?\[\d+/\d+\] "
 replayed_names = sorted(set(re.findall(
     PROGRESS + r"Replayed (ZeroParadox(?:\.[^\s:()]+)*)(?=[\s:(]|$)", log, re.MULTILINE)))
 replayed_corpus = len(replayed_names)
