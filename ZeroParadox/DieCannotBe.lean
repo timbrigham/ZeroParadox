@@ -3705,8 +3705,9 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.pm_col_comm                  -- Statement: the cells of each column of `pm` commute pairwise
 #check @ZeroParadox.pm_row_prod                  -- Statement: every row of `pm` multiplies to `1`
 #check @ZeroParadox.pm_col_prod                  -- Statement: the columns of `pm` multiply to `1, 1, -1`
+#check @ZeroParadox.grid_col_eq_one              -- Statement: in a commutative monoid, a `3 × 3` grid with rows multiplying to `1` and columns to `1, 1, c` has `c = 1`
 #check @ZeroParadox.pm_no_noncontextual          -- Statement: no real assignment to the cells of `pm` respects every row and column product identity
-#check @ZeroParadox.diagonal_grid_assignment     -- Statement: CONTROL: for a grid of diagonal matrices, reading every diagonal at one index respects every product identity
+#check @ZeroParadox.diagonal_grid_assignment     -- Statement: CONTROL: for a grid `d` of diagonal real matrices on a finite index and any index `ω` (so the index is nonempty), the assignment `d i j ω` respects every row and column product identity
 #check @ZeroParadox.signDie                     -- Statement: the die on ℝ with UP `Real.sign` (idempotent: `real_sign_idem`) and OVER `st` (`ZeroParadox/State/FermiStepDie.lean`)
 #check @ZeroParadox.isLanding_signDie_iff        -- Statement: its landings are exactly `-1`, `0`, `1`; both directions
 #check @ZeroParadox.sigmoid_cold_limit_is_sign   -- Statement: `Real.sigmoid (β * x) → (Real.sign x + 1) / 2` as `β → ∞`, at every `x`
