@@ -11,8 +11,8 @@ A real-qubit sub-file. See the Engineer's Take in `ZeroParadox/State/QubitCHSH.l
 ---
 ## Formal Overview (AI-assisted)
 § I Weyl commutation `phaseZ_shiftX`, from `walsh_wordTape_levelFlip`; § II the Peres–Mermin square
-`pm` in real `4 × 4` matrices over `pauliZR`, `pauliXR`; § III no real assignment respects its row
-and column products. Both standard, formalized elsewhere; new here is the real form on the level flips
+`pm` in real `4 × 4` matrices over `pauliZR`, `pauliXR`; § III the commutative-monoid parity lemma
+`grid_col_eq_one` (`pm` fails it), so no real assignment respects its row and column products. Both standard, formalized elsewhere; new here is the real form on the level flips
 (`ZeroParadox/State/QubitMerminSquare.md`). `Reading:` real matrices only; no physical claim.
 -/
 
@@ -156,6 +156,16 @@ theorem grid_col_eq_one {M : Type*} [CommMonoid M] (v : Fin 3 → Fin 3 → M) (
     simp only [Fin.prod_univ_three]; rw [h0, h1, h2]; simp
   rw [← hcols, Finset.prod_comm, hrows]
 
+-- Statement: CONTROL for `grid_col_eq_one`: in the noncommutative monoid of real `4 × 4` matrices,
+-- `pm` meets the row and first two column hypotheses with third column product `c = -1`, and `-1 ≠ 1`.
+example : (∀ i, pm i 0 * pm i 1 * pm i 2 = 1) ∧ pm 0 0 * pm 1 0 * pm 2 0 = 1 ∧
+    pm 0 1 * pm 1 1 * pm 2 1 = 1 ∧ pm 0 2 * pm 1 2 * pm 2 2 = -1 ∧
+    (-1 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ) ≠ 1 := by
+  refine ⟨pm_row_prod, by simpa [colSign] using pm_col_prod 0, by simpa [colSign] using pm_col_prod 1,
+    by simpa [colSign] using pm_col_prod 2, fun h => ?_⟩
+  have := congrFun (congrFun h (0, 0)) (0, 0)
+  norm_num at this
+
 /-- `Statement:` no `ℤˣ`-valued grid has rows multiplying to `1` and columns to `1, 1, -1`. -/
 theorem no_units_grid :
     ¬ ∃ v : Fin 3 → Fin 3 → ℤˣ, (∀ i, v i 0 * v i 1 * v i 2 = 1) ∧
@@ -164,10 +174,11 @@ theorem no_units_grid :
   have := grid_col_eq_one v (-1) hr ⟨h0, h1, h2⟩
   exact absurd this (by decide)
 
--- Statement: CONTROL: with the third column target `+1`, the all-ones grid meets every constraint.
-example : ∃ v : Fin 3 → Fin 3 → ℤˣ, (∀ i, v i 0 * v i 1 * v i 2 = 1) ∧
-    v 0 0 * v 1 0 * v 2 0 = 1 ∧ v 0 1 * v 1 1 * v 2 1 = 1 ∧ v 0 2 * v 1 2 * v 2 2 = 1 :=
-  ⟨fun _ _ => 1, by simp⟩
+-- Statement: CONTROL: with the third column target `+1`, the all-ones grid `fun _ _ => 1` meets every
+-- constraint.
+example (v : Fin 3 → Fin 3 → ℤˣ) (hv : v = fun _ _ => 1) : (∀ i, v i 0 * v i 1 * v i 2 = 1) ∧
+    v 0 0 * v 1 0 * v 2 0 = 1 ∧ v 0 1 * v 1 1 * v 2 1 = 1 ∧ v 0 2 * v 1 2 * v 2 2 = 1 := by
+  subst hv; simp
 
 /-- `Statement:` no real assignment `v` to the nine cells of `pm` satisfies
 `Π pm = c • 1 → Π v = c` for every row and every column; the `±1`-valued assignments are a special
@@ -184,18 +195,17 @@ theorem pm_no_noncontextual :
     by simpa [colSign] using hc' 1, by simpa [colSign] using hc' 2⟩
   norm_num at h
 
-/-- `Statement:` CONTROL: for a grid of diagonal real matrices on an inhabited finite index, reading
-every diagonal at one index `ω` respects every row and column product identity, and is `±1`-valued
-when the entries are. -/
+/-- `Statement:` CONTROL: for a grid `d` of diagonal real matrices on a finite index and any index `ω`,
+the assignment `d i j ω` respects every row and column product identity, and is `±1`-valued when
+every entry is. -/
 theorem diagonal_grid_assignment {Ω : Type*} [Fintype Ω] [DecidableEq Ω] (ω : Ω)
     (d : Fin 3 → Fin 3 → Ω → ℝ) :
-    ∃ v : Fin 3 → Fin 3 → ℝ,
-      ((∀ i j x, d i j x ^ 2 = 1) → ∀ i j, v i j ^ 2 = 1) ∧
+      ((∀ i j x, d i j x ^ 2 = 1) → ∀ i j, d i j ω ^ 2 = 1) ∧
       (∀ i (c : ℝ), diagonal (d i 0) * diagonal (d i 1) * diagonal (d i 2) = c • 1 →
-        v i 0 * v i 1 * v i 2 = c) ∧
+        d i 0 ω * d i 1 ω * d i 2 ω = c) ∧
       (∀ j (c : ℝ), diagonal (d 0 j) * diagonal (d 1 j) * diagonal (d 2 j) = c • 1 →
-        v 0 j * v 1 j * v 2 j = c) := by
-  refine ⟨fun i j => d i j ω, fun h i j => h i j ω, fun i c h => ?_, fun j c h => ?_⟩
+        d 0 j ω * d 1 j ω * d 2 j ω = c) := by
+  refine ⟨fun h i j => h i j ω, fun i c h => ?_, fun j c h => ?_⟩
   · have := congrFun (congrFun h ω) ω
     simpa [diagonal_mul_diagonal] using this
   · have := congrFun (congrFun h ω) ω
