@@ -18,9 +18,9 @@ identities the corpus proved separately are re-derived from it.
   character of the unit group of `ℚ_[2]`.
 - `bendTwist_conj` (`ZeroParadox/Multihomed/BendDie.lean`): `weyl_char` at `bendChar`, a character of
   the unit group of `ℂ`.
-- `bendFive_conj` (`ZeroParadox/Multihomed/BendDie.lean`): `weyl_eigen` directly. The sector multiplier
-  is an eigenfunction of `z ↦ ζ z` (`bendSectorMult_eigen`) and is not a character
-  (`bendSectorMult_not_char`), so this instance needs the eigenfunction form, not the character form.
+- `bendFive_conj` (`ZeroParadox/Multihomed/BendDie.lean`), on the unit group of `ℂ`: `weyl_eigen` at
+  `σ = (ζ * ·)` with the sector multiplier as `φ`. The sector multiplier is an eigenfunction of
+  `z ↦ ζ z` (`bendSectorMult_eigen`) and is not a character (`bendSectorMult_not_char`).
 
 ## What the probe measured
 
