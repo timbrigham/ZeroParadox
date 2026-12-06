@@ -449989,6 +449989,567 @@
           "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\tensor_gates\\reconstruct_inputs_r2"
         },
         {
+          "decl": "EmbedsAsRootedSubtree (docstring L28-30, L320-324)",
+          "diff_kind": "unbacked",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ce5847b6200cfea1ac193695648bcaa2ee6e25cdf32c8c5f29e3cf25ca612770",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "513db40a0f89fa9fa1ccab8cfb860ff6e4ad9f4bdd4b9334f0cefea72aa021cb",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "9c4bcaf659411c22aeb635f0915d9eccd05da04f",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "EmbedsAsRootedSubtree is only 'exists a tree T with tree embedding into T' (trivially true); embedsInThreeRegularTree has no rooted-subtree or chosen-end clause. Follows by a degree argument, not stated in Lean. PRIMARY.",
+          "line": 28,
+          "line_sha256": "ce5847b6200cfea1ac193695648bcaa2ee6e25cdf32c8c5f29e3cf25ca612770",
+          "path": "ZeroParadox/Valuation/PadicTree.lean",
+          "prose": "embeds as the rooted subtree, at a chosen end, of a 3-regular tree ... sharp form proved: BallTree.embedsInThreeRegularTree",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "section XVII-a Reading",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "d305c6de6ad0bb6342524e541567a5893d04df37a6794467f5a2bb48df3575ed",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "976f2dffdc70fa3d11ef27c8de4f22952739aca0ad317e8d5f1099a610897c35",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "290a70e9edc195820b093823a58a78b88e333401",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#10",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "oneWay_not_complemented is for the single motion oneWay : Motion Bool; adversary PRIMARY ran a counterexample (3-cycle on Fin 3) refuting the general reading. SHADOW + adversary.",
+          "line": 1926,
+          "line_sha256": "d305c6de6ad0bb6342524e541567a5893d04df37a6794467f5a2bb48df3575ed",
+          "path": "ZeroParadox/Die.lean",
+          "prose": "a one-way step leaves an element with no complement",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "closing Reading",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "8e95728d769d0b8c28b04aca0b6acb6d0e9d5eb3fd6d2ed4704f5d5ca9552cf5",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "3e2795e69281a03f7c8f43f87150d8238b1acc6a456f8514ea0d999a0932d701",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "1f47ca483dcce2be6aaa2113b7bac4ae2c2ad255",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#11",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "same as Die.lean L1926: only the Bool oneWay motion is proved. SHADOW + adversary.",
+          "line": 250,
+          "line_sha256": "8e95728d769d0b8c28b04aca0b6acb6d0e9d5eb3fd6d2ed4704f5d5ca9552cf5",
+          "path": "ZeroParadox/State/QubitLogic.lean",
+          "prose": "the die side is intuitionistic, not Boolean, under a one-way step",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "Reading L1190-1195 'what is proved'",
+          "diff_kind": "unbacked",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "01c9b16cd79e6c2fc7c9ff6a7a57a3df7bee4a211cc1b7ebca1478b90796af13",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "9c2f2e681cfe2419db7c8617fbe1c83d7922ea49905f6b448f3895f2ff09cf1f",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "deef811ba4e9401c27630836085be806eb5030a9",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#12",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "interpretation filed under 'what is proved'; named theorems prove degree/stabiliser/parent facts. Also L1145 'one parent and two children': parent_unique proves the parent half only. SHADOW.",
+          "line": 1190,
+          "line_sha256": "01c9b16cd79e6c2fc7c9ff6a7a57a3df7bee4a211cc1b7ebca1478b90796af13",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "prose": "a root takes two choices, an end then a vertex",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "module docstring L35-38",
+          "diff_kind": "stale",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "8d070af0daddfe003280367c5087b269161b3b2c0aafffb8a333f454cbdf6901",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "b9f14105ef65c6c0f46a35a384d868fadc2d53e33df6224a14561e1c5bc16167",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "d241fc70fcc6fabb8dc5e2c7e4542d4c11390a36",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#13",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "present-tense 'needs' after BallTree.embedsInThreeRegularTree landed; Take L14-15 'What stays open' is Tim's words (left). SHADOW + adversary + prior-art.",
+          "line": 35,
+          "line_sha256": "8d070af0daddfe003280367c5087b269161b3b2c0aafffb8a333f454cbdf6901",
+          "path": "ZeroParadox/Valuation/BoundaryGap.lean",
+          "prose": "building one needs either the Ludwig-Merten BT formalization or a substantial in-house 3-regular construction",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "Formal Overview L22-23",
+          "diff_kind": "stale",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "2e578da4d7431660e0bb03461f5f402f0db6f3cca0622eb36748f41fbf394de1",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "439f9919b237c46971987d36659ebaf1b860ee2786a87b28171f08998679b730",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "647e52382a53e071c4a93b5d634a4271b810de12",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#14",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "file has sections E-H as well. SHADOW.",
+          "line": 22,
+          "line_sha256": "2e578da4d7431660e0bb03461f5f402f0db6f3cca0622eb36748f41fbf394de1",
+          "path": "ZeroParadox/Information/WalshTensor.lean",
+          "prose": "lists sections A-D and Long form",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "Reading",
+          "diff_kind": "unbacked",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0d488e7dc5217059d3e490ad08027eb19db046a58f65726415d198a67455155f",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "82a38177d8533d2411b5b2b8a75a081542dc454c8f814228f67b2cfdb5b249e5",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "bf3dd7d97ba5043554060c66b11137fef680a0e6",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#15",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "non sequitur against the new L161 control (WithBot N <=o N exists); the sound reason is the L168 least-element example. SHADOW.",
+          "line": 155,
+          "line_sha256": "0d488e7dc5217059d3e490ad08027eb19db046a58f65726415d198a67455155f",
+          "path": "ZeroParadox/Valuation/ScaleRealization.lean",
+          "prose": "so it is not order-isomorphic to N-infinity",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "example (control)",
+          "diff_kind": "unbacked",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "efefd60466c68a608b83cbf07ab1d57c99c3515dbc893bcc0afeff0ec129aab0",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "0641fe1cf6a889b73e06543218cc4adbaff3e2e242e22323f8f9c35427a20ba3",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "33346ee37de094a16a316f7f17799fdb2e78b169",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#16",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "class fields hand-transcribed as local lets; no ZPSemilattice Bool instance exhibited (R-CONTROLS). Low. SHADOW.",
+          "line": 50,
+          "line_sha256": "efefd60466c68a608b83cbf07ab1d57c99c3515dbc893bcc0afeff0ec129aab0",
+          "path": "ZeroParadox/Valuation/Scale.lean",
+          "prose": "control on Bool",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "Reading",
+          "diff_kind": "unbacked",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0b5ee40beed4d11cc23a03e9df073a0979c0ef3571c5d5ada13263ca7568a2b1",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "50b4d6e5e5f00cfcee4b34dc947544fc84e1fe80113eb5005d82b812209cfb3c",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "763ab23b62537a7ce66094bc059e47d7de61dacd",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#17",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "cites TriStep, which ComputationCannotBe L547 marks a counter-model never to be used as a framework object; only cardinality 4 used. Low. SHADOW.",
+          "line": 211,
+          "line_sha256": "0b5ee40beed4d11cc23a03e9df073a0979c0ef3571c5d5ada13263ca7568a2b1",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "On four points (TriStep (Fin 2)'s carrier)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "overview + section X title L715-719 (neighborSet_equiv_projLine)",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "88859d9f75763bc068090e1329ebe349fc1283180e1b087cce5ddfc204e28816",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "ebe99fc7f44bc8eddc0bfdcc00ad7636d145432c42ff6b94b9cd7c46aec22e10",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "deef811ba4e9401c27630836085be806eb5030a9",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "type is Nonempty (neighborSet v equiv P^1(F_2)), proved by cardinality 3 = 3; no equivariance (unlike Ludwig-Merten neighborSetEquivProjectivization). Declaration docstring L767-768 honest. PRIMARY.",
+          "line": 24,
+          "line_sha256": "88859d9f75763bc068090e1329ebe349fc1283180e1b087cce5ddfc204e28816",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "prose": "neighbours as the projective line over the two-element field",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "section IV title",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "62375148d6aa98b5b0b5dff9661193d5d48e9e5d1604f0f0ebb1de0cbb385ff8",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "b31f1734c66916fecc7f5ee373a50f7f000505f7d834c22ff3ded949137800ca",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "ea0e89e6324c0e718ef4f2af920b2510f441c0d3",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "same as BallTree L24: cardinality-only bijection. PRIMARY.",
+          "line": 161,
+          "line_sha256": "62375148d6aa98b5b0b5dff9661193d5d48e9e5d1604f0f0ebb1de0cbb385ff8",
+          "path": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+          "prose": "neighbours as the projective line over the two-element field",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "gloss of BallTree.neighborSet_equiv_projLine",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "f27b695a2b5c214e8a301f3abd6a0ab904dd92b9d5f6bec1d8aa1a900b072607",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "df53d43524956b2ddeeb10cbfe14aae5de9b5211e05d9b02ae8e607f53740f90",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "084dfcc428de862aed94c5cf42058829c483a8ee",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "same as BallTree L24: cardinality-only bijection. PRIMARY.",
+          "line": 875,
+          "line_sha256": "f27b695a2b5c214e8a301f3abd6a0ab904dd92b9d5f6bec1d8aa1a900b072607",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "neighbours as the projective line",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "gloss of diagonal_chsh_eq_integral",
+          "diff_kind": "understated",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "bcc2f7e8a91334239a22a3b815afb4f200912253c55dccbc8d7301ff69e082eb",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "e204659daa20c6abb8069fac6279825eb8f42019717ff9a3f65dc22eec12e5f4",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "084dfcc428de862aed94c5cf42058829c483a8ee",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#5",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "type has no +-1 hypothesis: arbitrary real diagonals, unit vector. SHADOW (also DIFF-3).",
+          "line": 854,
+          "line_sha256": "bcc2f7e8a91334239a22a3b815afb4f200912253c55dccbc8d7301ff69e082eb",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "diagonal +-1 observables",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "example L461-468 (comment)",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "728c5f1befc10086efc8dccfc5066867eb9e5a8eb8c7a240fef817026c9b3d72",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "cc72088ab257e4f463593917fea03ca8f6333009eb682e8fc3c50867799f45ff",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "6a7bd1dc2553d863c0ede0d0baffd7cac28c9156",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#6",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "elaborated type is a conjunction of two facts about one carrier (Q_2 ultrametric and no cover of 0 in the norm preorder); a control needs a non-instance. SHADOW.",
+          "line": 461,
+          "line_sha256": "728c5f1befc10086efc8dccfc5066867eb9e5a8eb8c7a240fef817026c9b3d72",
+          "path": "ZeroParadox/Valuation/Padic.lean",
+          "prose": "CONTROL for 'ultrametric structure is not sufficient'",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "example L94-96 (comment)",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "19ab70be5d4d53eec05924b695e2dad33f948a9d5ef7531126c2a9967e2ca379",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "db12a95da6b20e07166c754d151fbe86d0f26d31e65d5685c77c4018e81ff824",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "f54786c7652dbd0c33e37b80420873158f3b7233",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "type gives at least two (constStream false != constStream true), not exactly two. SHADOW.",
+          "line": 94,
+          "line_sha256": "19ab70be5d4d53eec05924b695e2dad33f948a9d5ef7531126c2a9967e2ca379",
+          "path": "ZeroParadox/Computability/OutputSeparates.lean",
+          "prose": "idPF has one behaviour and streamPF two",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "header comment",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c9417ab045e25a4f807abbe06a116a30c9d7ff57ae4abe8d75245183c2fd5f31",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "2b08999655c6be5fc7e32ca187304ecfc0c35de358c26d165e14fc8bdf82721e",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "ea0e89e6324c0e718ef4f2af920b2510f441c0d3",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#8",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "order side proves only withBot_orderIso_fixes_bot (one direction); step-relation half is exact. SHADOW; adversary union item on DieCannotBe L209 'exactly the symmetries of Fin 2'.",
+          "line": 1,
+          "line_sha256": "c9417ab045e25a4f807abbe06a116a30c9d7ff57ae4abe8d75245183c2fd5f31",
+          "path": "ZeroParadox/Order/DieAdjoinedSymmetry.lean",
+          "prose": "pinned by an order or a step relation, the symmetries are exactly those of alpha",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
+          "decl": "Reading (adjoined-point symmetry counts)",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "17daab625a41a3723332a063c284ffcba747545a72b89668fb291b70b3dd57d1",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Caller of the reader (orchestrating session), 2026-12-05, under Tim's 2026-12-05 'save reviewer rounds for batching'; not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "c81ee2e6c5906f760dbc126a70a4cef20d402c1233fbdbfc4c0043e59d28156c",
+              "reason": "ordinary .lean wording; carried to Tim's queue (.claude-local/queue/tim-lean-wording-proposals-2026-12-05-tensor.md, P58).",
+              "utc": "2026-12-05T21:20:00+00:00"
+            }
+          ],
+          "git_blob_id": "763ab23b62537a7ce66094bc059e47d7de61dacd",
+          "id": "rc-5fe0e9af-batch3-2026-12-05#9",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "same order-side gap as DieAdjoinedSymmetry L1. SHADOW + adversary.",
+          "line": 209,
+          "line_sha256": "17daab625a41a3723332a063c284ffcba747545a72b89668fb291b70b3dd57d1",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "a pinned adjoined point leaves exactly the symmetries of Fin 2",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss/comment line.",
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\937440519571\\scratchpad\\gates_batch3\\reconstruct_inputs"
+        },
+        {
           "decl": "module header",
           "diff_kind": "other",
           "dispositions": [
@@ -481958,6 +482519,122 @@
           "run_id": "rc-5bb8c39c-qubit-2026-12-05",
           "skipped": [],
           "started_utc": "2026-12-05T19:05:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "5fe0e9afa7e2e79b1ade70afdccc120d86190155",
+          "diff1_count": 17,
+          "examined": [
+            {
+              "git_blob_id": "37014df887017df835b3fd812e146181e4a33193",
+              "path": "ZeroParadox/Algebra/WheelFrac.lean"
+            },
+            {
+              "git_blob_id": "084dfcc428de862aed94c5cf42058829c483a8ee",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "f54786c7652dbd0c33e37b80420873158f3b7233",
+              "path": "ZeroParadox/Computability/OutputSeparates.lean"
+            },
+            {
+              "git_blob_id": "290a70e9edc195820b093823a58a78b88e333401",
+              "path": "ZeroParadox/Die.lean"
+            },
+            {
+              "git_blob_id": "763ab23b62537a7ce66094bc059e47d7de61dacd",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "5cc0841ad40d60127e775c2da983774acf5c4aa1",
+              "path": "ZeroParadox/Information/WalshCoin.lean"
+            },
+            {
+              "git_blob_id": "647e52382a53e071c4a93b5d634a4271b810de12",
+              "path": "ZeroParadox/Information/WalshTensor.lean"
+            },
+            {
+              "git_blob_id": "ea0e89e6324c0e718ef4f2af920b2510f441c0d3",
+              "path": "ZeroParadox/Order/DieAdjoinedSymmetry.lean"
+            },
+            {
+              "git_blob_id": "f72713d36ef25d05ef5c97bae738768e675de892",
+              "path": "ZeroParadox/Order/DieBranches.lean"
+            },
+            {
+              "git_blob_id": "b08a74057c54db5404739f16e5307fa2d0c21df5",
+              "path": "ZeroParadox/State/QubitCHSH.lean"
+            },
+            {
+              "git_blob_id": "1f47ca483dcce2be6aaa2113b7bac4ae2c2ad255",
+              "path": "ZeroParadox/State/QubitLogic.lean"
+            },
+            {
+              "git_blob_id": "deef811ba4e9401c27630836085be806eb5030a9",
+              "path": "ZeroParadox/Valuation/BallTree.lean"
+            },
+            {
+              "git_blob_id": "d241fc70fcc6fabb8dc5e2c7e4542d4c11390a36",
+              "path": "ZeroParadox/Valuation/BoundaryGap.lean"
+            },
+            {
+              "git_blob_id": "6a7bd1dc2553d863c0ede0d0baffd7cac28c9156",
+              "path": "ZeroParadox/Valuation/Padic.lean"
+            },
+            {
+              "git_blob_id": "9c4bcaf659411c22aeb635f0915d9eccd05da04f",
+              "path": "ZeroParadox/Valuation/PadicTree.lean"
+            },
+            {
+              "git_blob_id": "33346ee37de094a16a316f7f17799fdb2e78b169",
+              "path": "ZeroParadox/Valuation/Scale.lean"
+            },
+            {
+              "git_blob_id": "bf3dd7d97ba5043554060c66b11137fef680a0e6",
+              "path": "ZeroParadox/Valuation/ScaleRealization.lean"
+            }
+          ],
+          "finished_utc": "2026-12-05T21:10:00+00:00",
+          "line_sha256": "74117a670f71c782a15377596985744f6e5ee67a6322d3440f29f2ebe7570bf1",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "eee118f0af79128f68bdc299c77506d574ea7801",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/eee118f0af79128f68bdc299c77506d574ea7801.md"
+          },
+          "run_id": "rc-5fe0e9af-batch3-2026-12-05",
+          "skipped": [],
+          "started_utc": "2026-12-05T21:00:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "635f96c9ae1d5d1a520d212bdb69b3fdac811f33",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "fb7030cd366498d4e0fef270bf975612dae0c9d0",
+              "path": "ZeroParadox/Die.lean"
+            },
+            {
+              "git_blob_id": "4c6aba6be389fcf0e3dce4b0671cf92766f00430",
+              "path": "ZeroParadox/State/QubitLogic.lean"
+            }
+          ],
+          "finished_utc": "2026-12-05T22:16:00+00:00",
+          "line_sha256": "965a8f9a68718491ae1526f2e52460cdc9d5bb08e98cb2736c77050883110805",
+          "reader_model": "PRIMARY opus, SHADOW sonnet",
+          "reader_prompt": {
+            "git_blob_id": "10bdd2956460435f6e3a39e8ffb8b32064543236",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/10bdd2956460435f6e3a39e8ffb8b32064543236.md"
+          },
+          "run_id": "rc-635f96c9-batch3r2-2026-12-05",
+          "skipped": [],
+          "started_utc": "2026-12-05T22:10:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -482638,8 +483315,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6426,
-        "files": 293
+        "declarations": 6446,
+        "files": 294
       },
       "entries": [
         {
@@ -485230,6 +485907,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "02f23937-8f89-4a7c-9bf2-dfc38e708f32",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pm",
+            "short": "pm"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pm",
+            "short": "pm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -491734,6 +492448,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0964ecc7-a956-4796-aed5-f70b7b6a7b68",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_col_prod",
+            "short": "pm_col_prod"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_col_prod",
+            "short": "pm_col_prod",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "096e3625-5054-4970-93c6-eb16d2e3be99",
           "new": {
             "file": "ZeroParadox/Multihomed/CollapseDie.lean",
@@ -497390,6 +498141,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0f17b118-5639-4ee9-8f06-a0fe7bdb88d8",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_row_prod",
+            "short": "pm_row_prod"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_row_prod",
+            "short": "pm_row_prod",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -524758,6 +525546,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "2d99219e-4bd8-4eb3-a35d-6f7bfa34b667",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ",
+            "short": "phaseZ"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ",
+            "short": "phaseZ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "2d9cbd93-77ca-4099-96e0-970f4e998e8d",
           "new": {
@@ -545247,6 +546072,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "443c6eaa-5b52-4f65-ac08-fd44a96959da",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_mul_self",
+            "short": "pm_mul_self"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_mul_self",
+            "short": "pm_mul_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -566113,6 +566975,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5a9a6c6d-bee8-414a-a8ba-6bdc29dfed11",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.shiftX_shiftX",
+            "short": "shiftX_shiftX"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.shiftX_shiftX",
+            "short": "shiftX_shiftX",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5aa4e9de-e435-4db4-9967-9475ad3299bb",
           "new": {
             "file": "ZeroParadox/State/QubitLogic.lean",
@@ -577864,6 +578763,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6767cb9e-8f61-4af8-90b8-9ea614d507e2",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.shiftX",
+            "short": "shiftX"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.shiftX",
+            "short": "shiftX",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "67693f9a-12ab-4ed3-981d-1f0ee62489da",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -581387,6 +582323,43 @@
             ]
           },
           "reason": "KleeneChoiceFree: code-form Kleene second recursion theorem with choice-free proofs, clean re-proofs of Mathlib pairing/sqrt/eval lemmas, statement controls",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6b8e1685-d9a9-49da-8025-75bc0fc82b21",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_col_comm",
+            "short": "pm_col_comm"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_col_comm",
+            "short": "pm_col_comm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -590449,6 +591422,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "75a79a11-0faf-4bb5-9b15-54c07fc648ff",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.colSign",
+            "short": "colSign"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.colSign",
+            "short": "colSign",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "75c1d48b-0361-416e-b109-39c33c47b596",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
@@ -593588,6 +594598,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7903388e-f440-4977-974d-e69f0343378f",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ_shiftX_ne",
+            "short": "phaseZ_shiftX_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ_shiftX_ne",
+            "short": "phaseZ_shiftX_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -598078,6 +599125,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7e299e87-5dc4-4924-b88f-cb63c9bd60e8",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.no_units_grid",
+            "short": "no_units_grid"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.no_units_grid",
+            "short": "no_units_grid",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -619608,6 +620692,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "962c7952-31ec-4bd1-9017-b1b58ec63e15",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_transpose",
+            "short": "pm_transpose"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_transpose",
+            "short": "pm_transpose",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "963f154a-5cbc-4c3b-8927-258d58d7a75a",
           "new": {
             "file": "ZeroParadox/Computability/CodeDataFrameChange.lean",
@@ -620832,6 +621953,43 @@
             ]
           },
           "reason": "Dial.lean § XI (2026-11-26): the dial on the die. A Markov kernel subordinate to the step relation (a Markov chain whose directed graph lies in Motion.step, Levin-Peres-Wilmer Rem. 1.24); the chain law by Ionescu-Tulcea (Kernel.trajMeasure); geometric holding identified with trials p; almost every run leaves iff leaving has positive weight; controls: no kernel at a point with no step, absorbing points have leave-weight 0, ofFun forces Dirac.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "97896f4c-8a46-4249-92e6-7a95216a8048",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.grid_col_eq_one",
+            "short": "grid_col_eq_one"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.grid_col_eq_one",
+            "short": "grid_col_eq_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -628153,6 +629311,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9f02652b-e45d-4d36-8605-b9886435438e",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pauliXZR",
+            "short": "pauliXZR"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pauliXZR",
+            "short": "pauliXZR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -636763,6 +637958,43 @@
             ]
           },
           "reason": "2026-07-26 ZP-K occurrence arc: NO-GO gauges (SelfApp, Snap) + new Occurrence.lean (machine model, trap, trilemma, inversion, occurrence-is-halting). ComputationCannotBe.lean is #check-only, 0 decls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a8fffdee-aa19-4d46-b709-993952438e8c",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pauliZR_mul_pauliXR",
+            "short": "pauliZR_mul_pauliXR"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pauliZR_mul_pauliXR",
+            "short": "pauliZR_mul_pauliXR",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -652238,6 +653470,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "b89bac22-7999-41b1-aeae-b5b464f7511b",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ_shiftX",
+            "short": "phaseZ_shiftX"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ_shiftX",
+            "short": "phaseZ_shiftX",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "b8b08b4f-5718-43b6-90bb-225d9a0f04f8",
           "new": {
@@ -654188,6 +655457,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ba84c742-89d8-4a0d-a60b-a7258b7586c9",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_grid_assignment",
+            "short": "diagonal_grid_assignment"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.diagonal_grid_assignment",
+            "short": "diagonal_grid_assignment",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -658989,6 +660295,43 @@
             ]
           },
           "reason": "Choice-free tree_isTree re-proof: new direct-acyclicity infrastructure + tree_acyclic in PadicTree.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bfe2190f-e0e4-4e5b-9238-859703d64643",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_no_noncontextual",
+            "short": "pm_no_noncontextual"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_no_noncontextual",
+            "short": "pm_no_noncontextual",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -688400,6 +689743,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "de398faa-00bd-4ce8-b267-fea9a67ebc92",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_row_comm",
+            "short": "pm_row_comm"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pm_row_comm",
+            "short": "pm_row_comm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -719299,6 +720679,43 @@
             ]
           },
           "reason": "New file Order/UpAndOver.lean — atlas core v1: the up-and-over shape (closure + cover), controls, ordinal instance",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fe702055-d2a2-4b81-b18c-8f295073906f",
+          "new": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ_phaseZ",
+            "short": "phaseZ_phaseZ"
+          },
+          "old": {
+            "file": "ZeroParadox/State/QubitMerminSquare.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ_phaseZ",
+            "short": "phaseZ_phaseZ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
