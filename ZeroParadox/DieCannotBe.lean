@@ -79,6 +79,7 @@ import ZeroParadox.Multihomed.CollapseDie
 import ZeroParadox.Multihomed.LimitMotion
 import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Multihomed.TwoAdicBend
+import ZeroParadox.Multihomed.WeylTwist
 import ZeroParadox.DieSameness
 import ZeroParadox.Computability.GapDecoder
 import ZeroParadox.Computability.OffsetReader
@@ -3700,6 +3701,15 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.finrank_qubit_pi_lt_piTensor -- Statement: for `3 ≤ n`, `finrank ℝ (Fin n → Fin 2 → ℝ)` is below the `finrank` of the `PiTensorProduct` of `n` copies (values `2 * n`, `2 ^ n`: `finrank_qubit_pi`, `finrank_qubit_piTensor`)
 #check @ZeroParadox.phaseZ_shiftX                -- Statement: `phaseZ S (shiftX T f) = (-1) ^ |S ∩ T| • shiftX T (phaseZ S f)` on real functions of depth-`n` words (`ZeroParadox/State/QubitMerminSquare.lean`)
 #check @ZeroParadox.phaseZ_shiftX_ne             -- Statement: CONTROL: at one level with `S = T = {0}`, `phaseZ` and `shiftX` do not commute
+#check @ZeroParadox.weyl_eigen                   -- Statement: for `φ ∘ σ = λ · φ`, `(φ · f) ∘ σ = λ · (φ · (f ∘ σ))` (`ZeroParadox/Multihomed/WeylTwist.lean`)
+#check @ZeroParadox.phaseZ_shiftX_via_weyl       -- Statement: `phaseZ_shiftX` re-derived from `weyl_addChar` at the Walsh character `walshChar`
+#check @ZeroParadox.dTwist_conj_mul_via_weyl     -- Statement: `dTwist_conj_mul` re-derived from `weyl_char` on `ℚ_[2]ˣ`, `z = 0` of `ℚ_[2]` separately
+#check @ZeroParadox.bendTwist_conj_via_weyl      -- Statement: `bendTwist_conj` re-derived from `weyl_char` on `ℂˣ`, `z = 0` of `ℂ` separately
+#check @ZeroParadox.bendFive_conj_via_weyl       -- Statement: `bendFive_conj` on `ℂˣ` from `weyl_eigen` at `σ = (ζ * ·)`, `λ = ζ`
+#check @ZeroParadox.bendSectorMult_not_char      -- Statement: CONTROL: the multiplier `z ↦ ζ ^ bendSector z` is not a character of `ℂˣ`
+#check @ZeroParadox.dTwistMult_not_eigen_zero    -- Statement: CONTROL: at `0` of `ℚ_[2]`, `z ↦ 3 ^ v(z)` fails the eigen-equation along `z ↦ 2 z`
+#check @ZeroParadox.bendTwistMult_not_eigen_zero -- Statement: CONTROL: at `0` of `ℂ`, `z ↦ exp (i π log ‖z‖)` fails the eigen-equation along `z ↦ e z`
+#check @ZeroParadox.control_indicator            -- Statement: CONTROL: for the indicator of `0` on `ZMod 3`, no `l : ℤ` satisfies `weyl_eigen`'s conclusion along `1 + ·`
 #check @ZeroParadox.pauliZR_mul_pauliXR          -- Statement: `pauliZR * pauliXR = -(pauliXR * pauliZR)`
 #check @ZeroParadox.pm_row_comm                  -- Statement: the cells of each row of the Peres–Mermin square `pm` commute pairwise
 #check @ZeroParadox.pm_col_comm                  -- Statement: the cells of each column of `pm` commute pairwise

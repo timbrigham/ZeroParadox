@@ -464458,6 +464458,84 @@
           "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs4"
         },
         {
+          "decl": "diagonal_grid_assignment (docstring)",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "336b79deb30e1df9ae1174ca99a395e8583a1801da815b2eeca85b3988042d05",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "770089b877bc96ecfbfe47c9cb18766d4517140c",
+          "id": "rc-mermin-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "elaborated type is only 'exists v'; omega enters only as an inhabitant and the read-at-omega witness is in the proof. True (probe with v := d . . omega elaborates); state the witness in the type or say 'some assignment'.",
+          "line": 187,
+          "line_sha256": "336b79deb30e1df9ae1174ca99a395e8583a1801da815b2eeca85b3988042d05",
+          "path": "ZeroParadox/State/QubitMerminSquare.lean",
+          "prose": "reading every diagonal at one index omega respects every row and column product identity",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-mermin-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_opus_primary"
+        },
+        {
+          "decl": "diagonal_grid_assignment (index gloss)",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "14948a576a505e21199e573022271c6eea9a71d91f4bd3f4c27591baec5802a0",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "0cf7d7e9f295ac6cff90af035ebf577f57eadb6e",
+          "id": "rc-mermin-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "same witness gap as #1, and the load-bearing nonempty-index premise is dropped: at Omega = Empty no such v exists (probe elaborates).",
+          "line": 3709,
+          "line_sha256": "14948a576a505e21199e573022271c6eea9a71d91f4bd3f4c27591baec5802a0",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "for a grid of diagonal matrices, reading every diagonal at one index respects every product identity",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-mermin-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_opus_primary"
+        },
+        {
+          "decl": "zpExample_L168 (control comment)",
+          "diff_kind": "wrong_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "30486999833125c1ac0bb4ee9bdfa0f0f9b3e6d9ed1ac5e771c0fbaaa94887a4",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "770089b877bc96ecfbfe47c9cb18766d4517140c",
+          "id": "rc-mermin-opus#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "type is 'exists v : Fin 3 -> Fin 3 -> Z units, ...'; the all-ones witness lives in the proof term only. Same class as rc-5bb8c39c #3/#5. Lowest priority.",
+          "line": 167,
+          "line_sha256": "30486999833125c1ac0bb4ee9bdfa0f0f9b3e6d9ed1ac5e771c0fbaaa94887a4",
+          "path": "ZeroParadox/State/QubitMerminSquare.lean",
+          "prose": "with the third column target +1, the all-ones grid meets every constraint",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a gloss line.",
+          "run_id": "rc-mermin-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_opus_primary"
+        },
+        {
           "decl": "module header (Engineer's Take)",
           "diff_kind": "scope_widened",
           "dispositions": [
@@ -482635,6 +482713,62 @@
           "run_id": "rc-635f96c9-batch3r2-2026-12-05",
           "skipped": [],
           "started_utc": "2026-12-05T22:10:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "fafa63995455e1c763107742ea0d62a84f349847",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "0cf7d7e9f295ac6cff90af035ebf577f57eadb6e",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "770089b877bc96ecfbfe47c9cb18766d4517140c",
+              "path": "ZeroParadox/State/QubitMerminSquare.lean"
+            }
+          ],
+          "finished_utc": "2026-12-06T22:45:00+00:00",
+          "line_sha256": "67abc2bba4a17435e63ba94d3a7c1af98e9bd92694461baf9fa90eeba2cd976a",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "e8f9b34086ae9dc89c33bb18fc9ce5f7956562bf",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/e8f9b34086ae9dc89c33bb18fc9ce5f7956562bf.md"
+          },
+          "run_id": "rc-mermin-opus",
+          "skipped": [],
+          "started_utc": "2026-12-06T22:03:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "8c26933e5bbae201aac758476fb35e17daa525fb",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "73a44ce63584ee5c7d1652b24ced202e681ecfe0",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "38efff7518714b8755f53fc0c489b58a438c3318",
+              "path": "ZeroParadox/State/QubitMerminSquare.lean"
+            }
+          ],
+          "finished_utc": "2026-12-07T00:05:00+00:00",
+          "line_sha256": "0a2fe2a22d9a3871f8f83c4068e106035be7074eab47cfe8c64e1e85fae7486d",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "f615f1b9901797d2927f72a52d3ca565d693293d",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/f615f1b9901797d2927f72a52d3ca565d693293d.md"
+          },
+          "run_id": "rc-mermin-r2-opus",
+          "skipped": [],
+          "started_utc": "2026-12-06T23:30:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -483315,8 +483449,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6446,
-        "files": 294
+        "declarations": 6470,
+        "files": 295
       },
       "entries": [
         {
@@ -503280,6 +503414,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1471b858-948d-415a-b474-930d6fe97c1e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.indZ3",
+            "short": "indZ3"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.indZ3",
+            "short": "indZ3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "14782efc-b32c-475f-b1fc-c697891b3e0a",
           "new": {
             "file": "ZeroParadox/Order/Snap.lean",
@@ -520715,6 +520886,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "28290455-06c1-4070-83d2-4dda615b7aae",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshChar_levelInd",
+            "short": "walshChar_levelInd"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshChar_levelInd",
+            "short": "walshChar_levelInd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "282a2af4-f544-4969-aa41-517e4e681be8",
           "new": {
             "file": "ZeroParadox/Valuation/PadicKozyrev.lean",
@@ -521562,6 +521770,43 @@
             ]
           },
           "reason": "Dial § XIV (Tim 2026-11-28): zooming out on the 2-adic tower ZMod (2^(n+1)) -> ZMod (2^n) is a coarse-graining observer; lumping, reversibility and the arrow erased only at the last zoom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2921e823-308c-44f5-88ac-051bfc350103",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendFive_conj_via_weyl",
+            "short": "bendFive_conj_via_weyl"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendFive_conj_via_weyl",
+            "short": "bendFive_conj_via_weyl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -528088,6 +528333,43 @@
             "role": []
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3031e22f-5518-4c29-b0fc-df3dcb058acc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendSectorMult_not_char",
+            "short": "bendSectorMult_not_char"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendSectorMult_not_char",
+            "short": "bendSectorMult_not_char",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -548650,6 +548932,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "4724de9d-344d-4795-b2c2-eecafb512c6d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwistMult_not_eigen_zero",
+            "short": "dTwistMult_not_eigen_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwistMult_not_eigen_zero",
+            "short": "dTwistMult_not_eigen_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "473756d4-03e1-40e0-8e38-22888f02e2b3",
           "new": {
@@ -555092,6 +555411,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4e097c63-9141-4a39-b403-bd581a3334f9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walshChar",
+            "short": "walshChar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walshChar",
+            "short": "walshChar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4e20affb-e012-43dc-97bc-27174644cd8e",
           "new": {
             "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
@@ -559421,6 +559777,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "527d6e98-1e44-45d8-98f9-6cea68e74cbe",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwist_conj_units",
+            "short": "dTwist_conj_units"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwist_conj_units",
+            "short": "dTwist_conj_units",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "52824fa1-7e35-47cd-9322-e1430df5a99e",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -561861,6 +562254,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "55b0778f-83d2-493e-9be2-21594330b0c1",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendTwist_conj_via_weyl",
+            "short": "bendTwist_conj_via_weyl"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendTwist_conj_via_weyl",
+            "short": "bendTwist_conj_via_weyl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -565496,6 +565926,43 @@
             ]
           },
           "reason": "Limit retraction (Abate-Bedford) as the UP leg of a die motion: orbit convergence is finite arrival at a landing or a stage closure, with controls, healed/torn conjugacy and Q2/R instances (ZeroParadox/Multihomed/LimitMotion.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "591689cf-bb09-4674-9160-305d74854b42",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendTwist_conj_units",
+            "short": "bendTwist_conj_units"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendTwist_conj_units",
+            "short": "bendTwist_conj_units",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -571042,6 +571509,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5eef2412-fffa-493d-8355-1f4de9f03268",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.control_indicator",
+            "short": "control_indicator"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.control_indicator",
+            "short": "control_indicator",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5ef0db55-d0a2-439a-ab54-a6d2b01769fb",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -575711,6 +576215,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "643ff8e2-2ef4-4aec-a9ff-77acf9ca301f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendChar",
+            "short": "bendChar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendChar",
+            "short": "bendChar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -592503,6 +593044,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "76f5eaf5-4e94-4d2e-bd4a-1bdd0710e8e1",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.weyl_eigen",
+            "short": "weyl_eigen"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.weyl_eigen",
+            "short": "weyl_eigen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "76f7f776-5833-4f09-87a0-c93a3301ea11",
           "new": {
@@ -605223,6 +605801,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "84a62549-1420-40d9-98ab-23b5ff1c68dc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwist_conj_mul_via_weyl",
+            "short": "dTwist_conj_mul_via_weyl"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwist_conj_mul_via_weyl",
+            "short": "dTwist_conj_mul_via_weyl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627109,6 +627724,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9cee6e9d-c39f-4505-a8c9-edfd6cc0c718",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendSectorMult_eigen",
+            "short": "bendSectorMult_eigen"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendSectorMult_eigen",
+            "short": "bendSectorMult_eigen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9cefc1a6-53b7-4786-8388-2962fb059383",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -635354,6 +636006,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a66be921-8894-498c-8be8-d333eeefe55d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendTwistMult_not_eigen_zero",
+            "short": "bendTwistMult_not_eigen_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendTwistMult_not_eigen_zero",
+            "short": "bendTwistMult_not_eigen_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651641,6 +652330,43 @@
             ]
           },
           "reason": "Capstone: the monotone/fork regime derives the framework's existence+uniqueness content (what IS crossed)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b66c4336-159a-424c-98b3-0197229d8ffb",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.weyl_action",
+            "short": "weyl_action"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.weyl_action",
+            "short": "weyl_action",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -680867,6 +681593,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d53d60ac-1b22-4363-af79-81c499dc8a7e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.weyl_char",
+            "short": "weyl_char"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.weyl_char",
+            "short": "weyl_char",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d53dc6c7-db93-48b6-ad29-7beb303392a7",
           "new": {
             "file": "ZeroParadox/Reals/ConnectedNoFirstStep.lean",
@@ -698686,6 +699449,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e770d6a1-a346-416e-abcc-f5ba686bb463",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_levelFlip_via_weyl",
+            "short": "walsh_levelFlip_via_weyl"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.walsh_levelFlip_via_weyl",
+            "short": "walsh_levelFlip_via_weyl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e791761d-5e1a-4c5d-9250-06f0c58fddbc",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -701577,6 +702377,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e9b3ce8d-3033-4309-8b85-0ee8862e4a98",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_eq_add",
+            "short": "levelFlip_eq_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelFlip_eq_add",
+            "short": "levelFlip_eq_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e9d4e97c-6084-4f0d-8e73-d1f4413f05fa",
           "new": {
             "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
@@ -702345,6 +703182,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "eab11cac-4663-475f-90c9-d64ea313bdf6",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.levelInd",
+            "short": "levelInd"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.levelInd",
+            "short": "levelInd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -703422,6 +704296,43 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ebc70796-547d-4d39-a20c-1c8643a95552",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.weyl_addChar",
+            "short": "weyl_addChar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.weyl_addChar",
+            "short": "weyl_addChar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -715730,6 +716641,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f917a6a4-3d18-42fb-9f52-813ac444b686",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wordTape_add",
+            "short": "wordTape_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wordTape_add",
+            "short": "wordTape_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f91cedc2-4539-43b3-bf40-33522ce24930",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -718315,6 +719263,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "fbc5936b-4505-40af-92d4-128c29ce15e6",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ_shiftX_via_weyl",
+            "short": "phaseZ_shiftX_via_weyl"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.phaseZ_shiftX_via_weyl",
+            "short": "phaseZ_shiftX_via_weyl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "state"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "fbcaa1a8-0e86-4ae5-ab81-79f9a8b23713",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -720044,6 +721029,43 @@
             "role": []
           },
           "reason": "SyntacticCollapse: choice-free syntactic surrogate for the 2-adic metric collapse (evidence the choice in tower_converges_to_zero is Mathlib-imposed)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fdd7f39c-b4b5-4150-b6e4-26b531dda71f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.twoAdicChar",
+            "short": "twoAdicChar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.twoAdicChar",
+            "short": "twoAdicChar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
           "verify": {
             "axioms": null,
             "sorry_free": null
