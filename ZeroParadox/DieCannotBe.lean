@@ -3706,6 +3706,10 @@ example : ¬ ∃ φ : Hom (qubitMeasure qubitLine0) (qubitMeasure qubitLine1), �
 #check @ZeroParadox.dTwist_conj_mul_via_weyl     -- Statement: `dTwist_conj_mul` re-derived from `weyl_char` on `ℚ_[2]ˣ`, `z = 0` of `ℚ_[2]` separately
 #check @ZeroParadox.bendTwist_conj_via_weyl      -- Statement: `bendTwist_conj` re-derived from `weyl_char` on `ℂˣ`, `z = 0` of `ℂ` separately
 #check @ZeroParadox.bendFive_conj_via_weyl       -- Statement: `bendFive_conj` on `ℂˣ` from `weyl_eigen` at `σ = (ζ * ·)`, `λ = ζ`
+#check @ZeroParadox.bendFive_conj_via_weylChar   -- Statement: `bendFive_conj` on all of `ℂ` from `weyl_char` at the identity character, sector multiplier as `f`
+#check @ZeroParadox.dTwist_conj_mul_of_ne_zero   -- Statement: `dTwist_conj_mul` for every `c`, `z` of `ℚ_[2]`, given only `u ≠ 0`
+#check @ZeroParadox.dTwist_conj_mul_fails_zero   -- Statement: CONTROL: at `u = 0`, `c = 2`, `z = 1/2` that identity fails
+#check @ZeroParadox.bendTwist_conj_all           -- Statement: `bendTwist_conj` for every `c` of `ℂ`, `c = 0` included
 #check @ZeroParadox.bendSectorMult_not_char      -- Statement: CONTROL: the multiplier `z ↦ ζ ^ bendSector z` is not a character of `ℂˣ`
 #check @ZeroParadox.dTwistMult_not_eigen_zero    -- Statement: CONTROL: at `0` of `ℚ_[2]`, `z ↦ 3 ^ v(z)` fails the eigen-equation along `z ↦ 2 z`
 #check @ZeroParadox.bendTwistMult_not_eigen_zero -- Statement: CONTROL: at `0` of `ℂ`, `z ↦ exp (i π log ‖z‖)` fails the eigen-equation along `z ↦ e z`

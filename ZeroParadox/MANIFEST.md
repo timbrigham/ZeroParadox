@@ -162,7 +162,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/Multihomed/SeparatedSuccession.lean` - The type bridge: a separated succession as an interface, with two known implementations
 - `ZeroParadox/Multihomed/TopNumEdge.lean` - Web edge: topology ↔ number theory (the valuation generates the ball topology)
 - `ZeroParadox/Multihomed/TreeObstructions.lean` - ZP-H: The bottom-diagram tree — machine-checked obstruction core (E4 + SPLIT, rebuilt)
-- `ZeroParadox/Multihomed/WeylTwist.lean` - Twisted commutation from an eigenfunction of a pullback: one lemma behind the Walsh, 2-adic and logarithmic-spiral twist identities
+- `ZeroParadox/Multihomed/WeylTwist.lean` - Twisted commutation from an eigenfunction of a pullback: a common shape of the Walsh, 2-adic and logarithmic-spiral twist identities
   - ride-along docs: `ZeroParadox/Multihomed/WeylTwist.md` - Twisted commutation from an eigenfunction of a pullback: sources and search record
 
 ### Set theory / AFA (ZP-J)
