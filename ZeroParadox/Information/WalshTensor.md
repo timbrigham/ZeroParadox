@@ -45,7 +45,8 @@ functions on words `2 ^ n`.
 
 Two kinds of flip act on depth-`n` words. A LEVEL FLIP (`levelFlip T`) adds `1` to the letters at a set
 `T` of levels, the same at every vertex of a level; in standard terms, the translations of the group
-`(ZMod 2) ^ n`, whose characters are the Walsh functions (standard, not formalized as such here). A VERTEX FLIP (`vertexFlip`, and `vFlip` on
+`(ZMod 2) ^ n`, whose characters are the Walsh functions (standard, not formalized as such here; the
+Walsh product as an `AddChar` of `Fin n → Fin 2` is `walshChar` in `ZeroParadox/Multihomed/WeylTwist.lean`). A VERTEX FLIP (`vertexFlip`, and `vFlip` on
 `Vtx` words in `ZeroParadox/Order/DieBranches.lean` § VII) swaps the two subtrees below one vertex of the
 binary tree and changes nothing elsewhere.
 

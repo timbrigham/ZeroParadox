@@ -464536,6 +464536,32 @@
           "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_opus_primary"
         },
         {
+          "decl": "module header (Formal Overview)",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "fd720cdbff82c43018828eb95a34f3be8ee1f961995820defbd212f827b7319b",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "6218f4e522c988306b34ab427ba6d903779c113d",
+          "id": "rc-twist-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "bendFive_conj is forall z : C; bendFive_conj_via_weyl takes z : C units only, so only its restriction is re-derived. The decl gloss L193 and DieCannotBe L3708 say 'on units' correctly. Same overreach in WeylTwist.md L11-12/L21 ('four identities ... re-derived', five named) and L31-32 ('treat z = 0 separately', false for bendFive). The z = 0 case is one simp line (probe p_bendFive elaborates).",
+          "line": 15,
+          "line_sha256": "fd720cdbff82c43018828eb95a34f3be8ee1f961995820defbd212f827b7319b",
+          "path": "ZeroParadox/Multihomed/WeylTwist.lean",
+          "prose": "§§ II–V re-derive `phaseZ_shiftX`, `dTwist_conj_mul`, `bendTwist_conj` and `bendFive_conj` from it",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a header prose line.",
+          "run_id": "rc-twist-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_twist"
+        },
+        {
           "decl": "module header (Engineer's Take)",
           "diff_kind": "scope_widened",
           "dispositions": [
@@ -482769,6 +482795,34 @@
           "run_id": "rc-mermin-r2-opus",
           "skipped": [],
           "started_utc": "2026-12-06T23:30:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "74923c1a1e23a04ebead55c11cfcc240df56c71c",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "626d9463db9e4ed58daf1814c5a6a0b6a76cc9ba",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "6218f4e522c988306b34ab427ba6d903779c113d",
+              "path": "ZeroParadox/Multihomed/WeylTwist.lean"
+            }
+          ],
+          "finished_utc": "2026-12-07T01:10:00+00:00",
+          "line_sha256": "1d2d81c7246d605210fa7ee38724885ed51b77fcd443c8b2cd6f2232b48f4435",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "fcf7b5a98f7158e0d16ffff40c863cab68e38c1c",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/fcf7b5a98f7158e0d16ffff40c863cab68e38c1c.md"
+          },
+          "run_id": "rc-twist-opus",
+          "skipped": [],
+          "started_utc": "2026-12-07T00:30:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -483449,7 +483503,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6470,
+        "declarations": 6474,
         "files": 295
       },
       "entries": [
@@ -556551,6 +556605,43 @@
             "role": []
           },
           "reason": "PricedInterface: the constructive/classical boundary with its cost measured - carrier choice-free, crossing carries Classical.choice at every declaration. The carrier has the shape of Casteran's ON_plus with a one-point right summand and is not an instance of it (its order is not well-founded); the map has two of ON_correct's three fields (into, onto) and not the comparator field. Cited; the measurement is the delta.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4f4328dd-27b5-4f11-9711-81abe6bae4db",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwist_conj_mul_fails_zero",
+            "short": "dTwist_conj_mul_fails_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwist_conj_mul_fails_zero",
+            "short": "dTwist_conj_mul_fails_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist fix round 1 (Tim ruling D-1206-7, 2026-12-06): dTwist_conj_mul under u != 0 only, its u = 0 control, bendTwist_conj for every c, bendFive_conj on all of C via weyl_char; shared mathematics only",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644013,6 +644104,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ae562c92-b3c8-4101-81ea-edad2492887e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendFive_conj_via_weylChar",
+            "short": "bendFive_conj_via_weylChar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendFive_conj_via_weylChar",
+            "short": "bendFive_conj_via_weylChar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist fix round 1 (Tim ruling D-1206-7, 2026-12-06): dTwist_conj_mul under u != 0 only, its u = 0 control, bendTwist_conj for every c, bendFive_conj on all of C via weyl_char; shared mathematics only",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ae605a04-176a-4c58-a851-433e320839bb",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -676477,6 +676605,43 @@
             "role": []
           },
           "reason": "PoleChartSelection: NEGATIVE result - chart selection at the built pole is axiom-free, refuting the naive 'choice = chart selection' reading; § II is a labelled conditional model",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d027be8e-3530-47bc-9aae-0c87a0fa21da",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwist_conj_mul_of_ne_zero",
+            "short": "dTwist_conj_mul_of_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dTwist_conj_mul_of_ne_zero",
+            "short": "dTwist_conj_mul_of_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist fix round 1 (Tim ruling D-1206-7, 2026-12-06): dTwist_conj_mul under u != 0 only, its u = 0 control, bendTwist_conj for every c, bendFive_conj on all of C via weyl_char; shared mathematics only",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -719663,6 +719828,43 @@
             ]
           },
           "reason": "die-sameness round 1: upper control (HomeoIso without LipIso: R vs (-1,1); x2 vs x4 on R) ported from probe 39dd870c96, and measured choice members at the HomeoIso level (handTopBool vs Mathlib Bool, N)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fc3bcaea-deef-4e7d-a1ae-af0ce5347d82",
+          "new": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bendTwist_conj_all",
+            "short": "bendTwist_conj_all"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/WeylTwist.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bendTwist_conj_all",
+            "short": "bendTwist_conj_all",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "WeylTwist fix round 1 (Tim ruling D-1206-7, 2026-12-06): dTwist_conj_mul under u != 0 only, its u = 0 control, bendTwist_conj for every c, bendFive_conj on all of C via weyl_char; shared mathematics only",
           "verify": {
             "axioms": null,
             "sorry_free": null
