@@ -54,11 +54,14 @@ checked here:
     (`HasHnf`, reached by any beta reduction) iff the head reduction strategy terminates on it.
   - The same file proves `Lambda.isHnf_iff_no_hstep`: head normal forms are exactly the terms with no head
     step, for its head reduction `hstep`.
+  - Link 3, in the direction the chain uses: `Lambda.hasHnf_of_solvable` in `Start/HeadSolvable.lean`.
+    Every solvable term has a head normal form, so a term with none is unsolvable.
   - Links 3 and 4: `ScottDinf.ddenot_eq_botDinf_of_not_hasHnf` in `Start/DinfAdequacy.lean`. A term with
     no head normal form denotes the least element of its D-infinity in every environment.
-  - Link 4 for closed terms, both directions: `ScottDinf.ddenot_eq_botDinf_iff_not_solvable`. A term is
-    unsolvable iff it denotes the least element in every environment.
-  - The Ω case: `ScottDinf.ddenot_omega` in `Start/DinfApprox.lean`.
+  - Link 4 for closed terms, both directions: `ScottDinf.ddenot_eq_botDinf_iff_not_solvable`, same file.
+    A closed term is unsolvable iff it denotes the least element in every environment.
+  - The Ω case, twice: `ScottDinf.ddenot_omega` in `Start/DinfApprox.lean`, and a declaration of the same
+    name in `Start/ScottDinfOmega.lean` that computes the denotation of Ω directly, without links 2 to 4.
 - `Atry/Gezi` at commit 536808380a834b83666ada49c31095a9d9d2b709 (MIT licence, read 2026-12-07) works on
   the extended calculus Λ_{+∥}, which adds choice and parallel constructors to pure lambda terms.
   - `DdLP96Model.interpretOmega` in `lean/LambdaJit/ContextualPreorderCompleteness.lean` is proved from the
@@ -81,20 +84,28 @@ across the two charts is stated.
 
 Through the cited links, the implication runs from the operational face to the denotational one only, and
 only under head beta. `W3` reaches no head normal form (`W3_no_hnf`, proved here) without stepping to
-itself only. By links 2 to 4 (cited, not checked) it would then denote the least element too. Under full
-beta the operational face does not imply it: `λx. x Ω` steps to itself only and is a head normal form.
+itself only. By links 2 to 4 (cited, not checked) it would then denote the least element too.
+
+Under full beta the operational face does not imply the denotational one. `λx. x Ω` steps to itself only
+(`xOmega_selfOnly_beta`) and has no head step (`xOmega_no_head`). That it does not denote the least
+element needs the converse direction, which is none of the four links above. It is cited, not checked:
+`λx. x Ω` is closed and a head normal form, hence solvable (`Lambda.solvable_of_hasHnf`, called in that
+iff's proof with the closedness hypothesis), so by the other direction of
+`ScottDinf.ddenot_eq_botDinf_iff_not_solvable` it does not denote the least element in every environment.
 
 ## Prior art
 
 Searched 2026-12-07, as follows.
 
 - Our corpus: grep over `ZeroParadox/` for lambda calculus (both spellings, `lambda` and `λ-`), head
-  normal form, unsolvable, Wadsworth and de Bruijn. There are three hits outside this file's own entries,
-  and none has lambda-term syntax:
+  normal form, unsolvable, Wadsworth and de Bruijn. Re-run 2026-12-07: four files hit outside this file's
+  own entries, and none has lambda-term syntax:
   - a citation of Forster and Smolka in `ZeroParadox/Computability/KleeneChoiceFree.lean`;
   - a citation of a call-by-value λ-calculus extraction in
     `ZeroParadox/Computability/UniversalChoiceFree.lean`;
-  - the fixed point property of the λ-calculus in `ZeroParadox/Order/OrbitDichotomy.lean` § fpp.
+  - the fixed point property of the λ-calculus in `ZeroParadox/Order/OrbitDichotomy.lean` § fpp;
+  - `ZeroParadox/Category/WellFoundedCoalgebra.lean`, where `λ-` matches AMM's λ-chains, λ an ordinal, not
+    a lambda term.
 - Pinned Mathlib: grep for the same terms. The hits are tactic and metaprogramming files, with no untyped
   lambda calculus.
 - GitHub code search: `"head normal form" Omega` in Lean, and `unsolvable` with lambda or head normal
@@ -125,7 +136,9 @@ Closest prior formalizations, ranked:
    - Its proof uses determinism of the step where this file uses `SelfOnlyAt`. Its `WhnfStep` has no rule
      under λ, while this file reduces under λ.
 
-`DrPolonsky/FPLA` carries a module of the same name and was not read. No Coq or Isabelle hit came back for
+`DrPolonsky/FPLA` at commit e506c69d4cd986d85cc7162f1abbac51356d27c8 carries `LAM/Homega/Unsolvable.agda`
+(read 2026-12-07) with the same named items: `_⟶h_` with `abs⟶h`, `Omega⟶hOmega`, `𝓤`, `Omega∈𝓤` and
+`SingleValued⟶h`, with `omega` and `Omega` stated for every variable context. No Coq or Isabelle hit came back for
 these queries. That null is uninformative: it says nothing about formalizations these queries do not
 match.
 
@@ -137,5 +150,6 @@ unsolvable terms.
 - No denotational model is built. "Ω denotes the least element" is cited, not proved.
 - `Motion.ofTotal id _ R` takes UP to be the identity, so landings carry no content here. Only OVER is in play.
 - `#print axioms`:
-  - the role theorems, `no_hnf_of_selfOnly_head`, `W3_no_hnf` and its lemmas print `[propext]`;
-  - the step characterizations and `w3chain` print no axioms.
+  - `betaMotion`, `headMotion`, the role theorems and their controls, `no_hnf_of_selfOnly_head`,
+    `Omega_no_hnf`, `W3_no_hnf` and its lemmas print `[propext]`;
+  - the terms, the two reductions, `HeadNF`, the step characterizations and `w3chain` print no axioms.
