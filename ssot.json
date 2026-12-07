@@ -464562,6 +464562,39 @@
           "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_twist"
         },
         {
+          "decl": "module header (Formal Overview)",
+          "diff_kind": "overreach_route",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "abb720373b4258878d0e87abaed229ec362915f5a5c15895b428b3a29b5aa4d8",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller (main session) at the ordinary cap, R-LOOPCAP; Tim standing ruling 2026-11-16 (\"Auto-carry ordinary, hold bedrock\")",
+              "disposition": "carried",
+              "line_sha256": "1c650ff028c7f9ea475b9a1d3a966e9695ca2a35de1256e49d2d1e0527ec6eff",
+              "reason": "ordinary (overreach_route): carried at the ordinary cap (round 2 of 2, R-LOOPCAP); the header route claim for all-of-C bendFive_conj is narrowed in the next WeylTwist batch, queued with the other r2 outstanding items. Every declaration gloss is accurate; the identity is true.",
+              "utc": "2026-12-07T02:30:00+00:00"
+            }
+          ],
+          "git_blob_id": "825c6c7468efb985d2591fe929d6c3e447e854d8",
+          "id": "rc-twist-r2-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "all-of-C bendFive_conj is re-derived by bendFive_conj_via_weylChar, which applies weyl_char at the identity character; that instance is associativity alone for arbitrary f (probe rcr2_probe2.lean: funext; simp [mul_assoc]), and bendFive_conj on C follows from bendSectorMult_eigen + ring with no weyl lemma. The eigen content enters by direct rewrite, outside the common shape; the shape covers bendFive_conj on C units only (bendFive_conj_via_weyl). Decl gloss L234-235 and DieCannotBe L3709 state the mechanics accurately. Same overreach in WeylTwist.md L16-18 and L29-30. Introduced by the round-1 fix of rc-twist-opus#1.",
+          "line": 14,
+          "line_sha256": "abb720373b4258878d0e87abaed229ec362915f5a5c15895b428b3a29b5aa4d8",
+          "path": "ZeroParadox/Multihomed/WeylTwist.lean",
+          "prose": "§§ II–V re-derive five corpus identities in this common shape (`walsh_wordTape_levelFlip`, `phaseZ_shiftX`, `dTwist_conj_mul`, `bendTwist_conj`, `bendFive_conj`); each instance's content is its eigen property.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a header prose line.",
+          "run_id": "rc-twist-r2-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc2_twist"
+        },
+        {
           "decl": "module header (Engineer's Take)",
           "diff_kind": "scope_widened",
           "dispositions": [
@@ -482823,6 +482856,34 @@
           "run_id": "rc-twist-opus",
           "skipped": [],
           "started_utc": "2026-12-07T00:30:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "4ce755df3b1f8b33d1cbbdb5b581d7b3b5ef4516",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "55065f6f176a02b979d9149caec00f1a913c591f",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "825c6c7468efb985d2591fe929d6c3e447e854d8",
+              "path": "ZeroParadox/Multihomed/WeylTwist.lean"
+            }
+          ],
+          "finished_utc": "2026-12-07T02:15:00+00:00",
+          "line_sha256": "8ca73cd9e9d43f5b808f706240c4e1cccea3d9e7257e84f029e1809a7ee00e10",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "95e2172b927f8d7493f091dcb8480a157af3b55d",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/95e2172b927f8d7493f091dcb8480a157af3b55d.md"
+          },
+          "run_id": "rc-twist-r2-opus",
+          "skipped": [],
+          "started_utc": "2026-12-07T01:30:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -483503,8 +483564,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6474,
-        "files": 295
+        "declarations": 6517,
+        "files": 297
       },
       "entries": [
         {
@@ -504203,6 +504264,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "15612a6f-2c7f-45a4-b800-84c05ef24310",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.readout_stepOff_mass",
+            "short": "readout_stepOff_mass"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.readout_stepOff_mass",
+            "short": "readout_stepOff_mass",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "157b910b-2ee2-4d2e-9188-738f1fb91ac2",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -505227,6 +505325,43 @@
             ]
           },
           "reason": "Land PoleWithinEnsemble and TowerTape: ⊥ of ℕ → Bool null yet in the support of trials p hp (iff p < 1) and in the closure of random firing tapes; local floors as subtape poles; a local tower as one tape; limit and value forms (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1652dab8-61d6-4bbf-aa51-95765a6ec7d2",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega_no_hnf",
+            "short": "Omega_no_hnf"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega_no_hnf",
+            "short": "Omega_no_hnf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -510417,6 +510552,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1c401456-b378-40a2-8193-2bf3f1b055b1",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Head",
+            "short": "Head"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Head",
+            "short": "Head",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1c50fb70-8dcc-4185-87c8-de2b54b42cea",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -511235,6 +511407,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1d09ef1d-a7bf-46da-b5ec-97a4119bcc99",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.carrier_vs_readout",
+            "short": "carrier_vs_readout"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.carrier_vs_readout",
+            "short": "carrier_vs_readout",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1d10a32a-14d2-4760-9b81-f9fbf6a60844",
           "new": {
             "file": "ZeroParadox/Category/RootCutDegeneracy.lean",
@@ -511556,6 +511765,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1d5ecf79-b8ea-4f13-b1d1-8406122fa38d",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega_selfOnly_beta",
+            "short": "Omega_selfOnly_beta"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega_selfOnly_beta",
+            "short": "Omega_selfOnly_beta",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -518711,6 +518957,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "26094737-2489-414f-abc1-5d44793750bc",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_close",
+            "short": "obsCeil_close"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_close",
+            "short": "obsCeil_close",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "260b995a-e297-4482-89b2-1ce2ccc524c9",
           "new": {
             "file": "ZeroParadox/Valuation/DenseValueSet.lean",
@@ -520028,6 +520311,43 @@
             ]
           },
           "reason": "c123-digit-tape: Z_[2] digit tape is a homeomorphism to End conjugating x2 to boundaryDouble (DepthIsWait § V); depth law through padicTape (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "275326c5-1ce2-4f81-b1a5-cc3dba775817",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.beta_omegaHalf_none",
+            "short": "beta_omegaHalf_none"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.beta_omegaHalf_none",
+            "short": "beta_omegaHalf_none",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -526429,6 +526749,43 @@
             ]
           },
           "reason": "New experimental probe OrbitDichotomy.lean — the 1-or-∞ (no finite middle) dichotomy as an orbit argument (Tim's meta-pattern trunk; linear/scaling branch)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2e3b6248-a0dc-4d07-b064-061b98948ee1",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.W3_not_selfOnly_head",
+            "short": "W3_not_selfOnly_head"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.W3_not_selfOnly_head",
+            "short": "W3_not_selfOnly_head",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -534945,6 +535302,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "37f85b12-b915-4415-b2a8-6752bc729d27",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tick_tendsto_zero",
+            "short": "tick_tendsto_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tick_tendsto_zero",
+            "short": "tick_tendsto_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "37fb998a-628f-4491-b2ff-5d6c00fb691f",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -541815,6 +542209,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3f52dfe0-8a97-4807-b1f8-6bda4ed44cbe",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.beta_xOmega_iff",
+            "short": "beta_xOmega_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.beta_xOmega_iff",
+            "short": "beta_xOmega_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3f712bd6-1abe-44bd-bda8-308e31593285",
           "new": {
             "file": "ZeroParadox/Valuation/Interleave.lean",
@@ -543729,6 +544160,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4196911b-0023-42c7-9321-7d15cb814105",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega",
+            "short": "Omega"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega",
+            "short": "Omega",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -552077,6 +552545,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4a8a8b8b-65ad-46db-b5b3-0664304a3063",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.xOmega",
+            "short": "xOmega"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.xOmega",
+            "short": "xOmega",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4aa41195-7e5b-488a-a8c1-a02d8e6c5ebf",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -553848,6 +554353,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c87c0f2-e4f8-4472-a54c-86ee2ba42dbd",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.betaMotion",
+            "short": "betaMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.betaMotion",
+            "short": "betaMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -571748,6 +572290,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5efa25d9-7a77-4ac1-ba84-7a401c1305ed",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.xOmega_not_selfOnly_head",
+            "short": "xOmega_not_selfOnly_head"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.xOmega_not_selfOnly_head",
+            "short": "xOmega_not_selfOnly_head",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5efae924-5972-4abf-a0cd-6fd95eb070d4",
           "new": {
             "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
@@ -574189,6 +574768,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6187a0ae-abf4-4d55-a2ac-3c2d016533a1",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.w3",
+            "short": "w3"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.w3",
+            "short": "w3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "619c7f44-37de-45fd-b882-035e4c139a17",
           "new": {
             "file": "ZeroParadox/Valuation/PadicBallWave.lean",
@@ -575834,6 +576450,43 @@
             ]
           },
           "reason": "PadicBallWave: ball integrals of every additive character of Z_p (general subgroup form), the paChar level, and continuous characters factor through paChar (2026-11-21).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "63802ea3-3071-44bc-bb02-070414f27d07",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_mono",
+            "short": "obsCeil_mono"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_mono",
+            "short": "obsCeil_mono",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -577940,6 +578593,43 @@
             ]
           },
           "reason": "Land CnfLogFibres (2026-11-30 probe): fibres of cnfLogDepth are the tower intervals; cnfRank = cnfLogDepth + 1; cnf_log_encode not injective, no left inverse; retraction onto the tower.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "66116e6b-da4d-45bf-8469-80061180a4a5",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.subst",
+            "short": "subst"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.subst",
+            "short": "subst",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -581501,6 +582191,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "69dc3359-4da9-41c7-9345-2a8ae69bfea3",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.headMotion",
+            "short": "headMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.headMotion",
+            "short": "headMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -587516,6 +588243,43 @@
             ]
           },
           "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7068e00f-cadd-454f-9866-15b4719ed513",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega_selfOnly_head",
+            "short": "Omega_selfOnly_head"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega_selfOnly_head",
+            "short": "Omega_selfOnly_head",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -593679,6 +594443,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7788747a-631b-4a31-97f1-4c5451aaf9c2",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.xOmega_no_head",
+            "short": "xOmega_no_head"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.xOmega_no_head",
+            "short": "xOmega_no_head",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -600458,6 +601259,43 @@
             ]
           },
           "reason": "Dial § XV + Givens (Tim 2026-11-28, key/keyway/tolerance): bands of Int.log 2 (fibres of Mathlib's Galois coinsertion Int.zpowLogGi); 2-adic norms on the left ends (rounding = valuation); § XIII gaps = bands minus left end; no first step off bottom of WithBot Int.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7f1d8aea-0ef3-458c-b41f-398c73b74b59",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil",
+            "short": "obsCeil"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil",
+            "short": "obsCeil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -608616,6 +609454,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "87885598-910b-41b4-be9c-29c902ce3c0d",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.xOmega_selfOnly_beta",
+            "short": "xOmega_selfOnly_beta"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.xOmega_selfOnly_beta",
+            "short": "xOmega_selfOnly_beta",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "878a6b7d-e40b-4f96-8bb7-9279239057db",
           "new": {
             "file": "ZeroParadox/Valuation/Scale.lean",
@@ -608681,6 +609556,43 @@
             ]
           },
           "reason": "New files Die.lean + DieCannotBe.lean — the die: order-free Motion, switches, existence premises (provisional)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "87c422c6-579c-4105-b90e-7a4785783c6c",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.obsFloor",
+            "short": "obsFloor"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.obsFloor",
+            "short": "obsFloor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611944,6 +612856,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "8b9ae469-f4c8-472b-b6b4-e650d6e28b32",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.carrier_readout_stepOff_mass",
+            "short": "carrier_readout_stepOff_mass"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.carrier_readout_stepOff_mass",
+            "short": "carrier_readout_stepOff_mass",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "8ba01455-7f01-4eb7-80bb-50a4105d877f",
           "new": {
@@ -613008,6 +613957,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8d2d3b30-da63-4db7-9691-e33feb2d4787",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.no_hnf_of_selfOnly_head",
+            "short": "no_hnf_of_selfOnly_head"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.no_hnf_of_selfOnly_head",
+            "short": "no_hnf_of_selfOnly_head",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -614316,6 +615302,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8ee6d389-7946-4b4f-be14-c0b188da5315",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.head_Omega_iff",
+            "short": "head_Omega_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.head_Omega_iff",
+            "short": "head_Omega_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -617882,6 +618905,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "925599ea-95a5-42b1-8ceb-c26394af8bd8",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Tm",
+            "short": "Tm"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Tm",
+            "short": "Tm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "9262edc0-7fba-4c4d-9da9-6a5a14239613",
           "new": {
@@ -618319,6 +619379,43 @@
             ]
           },
           "reason": "New experimental probe RequirementsGap.lean — instance-vs-requirements gap as a fork instance (object-level of Tim's conjecture)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "92de965c-f73e-4a23-8f0a-815bc2a2688e",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.beta_var_none",
+            "short": "beta_var_none"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.beta_var_none",
+            "short": "beta_var_none",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -620387,6 +621484,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "952dbf8d-b8a2-48bc-b30a-be4de6b93e8c",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_surjective",
+            "short": "obsCeil_surjective"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_surjective",
+            "short": "obsCeil_surjective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "95391bd2-c042-4c6c-ad38-91da08e8b7b2",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -622065,6 +623199,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "96ca5b89-3d34-46ac-aeb9-3d8dcf075c7c",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega_contractum",
+            "short": "Omega_contractum"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Omega_contractum",
+            "short": "Omega_contractum",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "96ceed95-7d68-4432-899f-e6957871c468",
           "new": {
             "file": "ZeroParadox/Order/CoverGap.lean",
@@ -623247,6 +624418,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9811ec49-85ba-47d6-a775-5a755a5c03e8",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Beta",
+            "short": "Beta"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.Beta",
+            "short": "Beta",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -625173,6 +626381,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "99e8516c-8118-4180-b7ea-22a842ebdd47",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.beta_Omega_iff",
+            "short": "beta_Omega_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.beta_Omega_iff",
+            "short": "beta_Omega_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -629644,6 +630889,43 @@
             ]
           },
           "reason": "New experimental files ZeroParadox/Information/BrudnoBridge.lean (trials and MLRandom bridged to Milovanov's kolmogorov-complexity-lean, citing his Brudno and Levin-Schnorr theorems) and ZeroParadox/Information/SnapEpsilonZero.lean (snap_of_firstStep_MLRandom instantiated on WithBot Ordinal and on EpsilonOrZero, with an order isomorphism between them).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9ea4979e-0bb3-4703-b07c-f7431a540c83",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.natZP_le_iff",
+            "short": "natZP_le_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.natZP_le_iff",
+            "short": "natZP_le_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637496,6 +638778,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a7a86f8d-7f23-48f7-b4b5-3be1171d2341",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.head_W3_iff",
+            "short": "head_W3_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.head_W3_iff",
+            "short": "head_W3_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a7c342b7-dde2-4a1a-b3ad-36953cc081ef",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -640450,6 +641769,43 @@
             ]
           },
           "reason": "Dial § IV: one carrier, Bool x N-inf order dual (product order), whose bottom has a first step (cover (true, bot)) and is the greatest lower bound and limit of a strictly decreasing run of covers; supBotZPS from any SemilatticeSup with OrderBot; controls N-inf dual alone and Bool alone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "aab9be31-b6b0-4c8d-884c-cd72c948e0d7",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.HeadNF",
+            "short": "HeadNF"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.HeadNF",
+            "short": "HeadNF",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -667189,6 +668545,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c62b1f1c-8a41-4344-9766-dcdf2791e3a0",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.obsFloor_eq_zero_iff",
+            "short": "obsFloor_eq_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.obsFloor_eq_zero_iff",
+            "short": "obsFloor_eq_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c633175e-27e5-4855-b493-9b44eca1c161",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -670864,6 +672257,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "caca8dfc-5d6a-41ce-b01f-2730c19c491a",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.omegaHalf",
+            "short": "omegaHalf"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.omegaHalf",
+            "short": "omegaHalf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -682650,6 +684080,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d5f6039a-7276-48c5-82f2-7b1f76ba0b1f",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nat_botHasFirstStep",
+            "short": "nat_botHasFirstStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nat_botHasFirstStep",
+            "short": "nat_botHasFirstStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d5f96079-eda3-4041-afe0-34f7f8935973",
           "new": {
             "file": "ZeroParadox/Order/WellFoundedObstruct.lean",
@@ -687841,6 +689308,43 @@
             ]
           },
           "reason": "Succession-as-representation arc: the offset structure, the carrier split, the fiber, and the fiber-supported distribution",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "db55899c-c858-4903-bdd2-48c9370c6f30",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_eq_zero_iff",
+            "short": "obsCeil_eq_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_eq_zero_iff",
+            "short": "obsCeil_eq_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -698436,6 +699940,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e65f41bb-5987-485c-9015-debc2ade0f18",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.W3",
+            "short": "W3"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.W3",
+            "short": "W3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e66a450f-5147-4e37-906c-7a4bfd51aac8",
           "new": {
             "file": "ZeroParadox/Valuation/Interleave.lean",
@@ -700214,6 +701755,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e808dfb6-6489-4149-a004-6caa7b119907",
+          "new": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_eq_one_iff",
+            "short": "obsCeil_eq_one_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Reals/ResolutionFirstStep.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.obsCeil_eq_one_iff",
+            "short": "obsCeil_eq_one_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "reals"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e8140dc1-f34f-496f-be32-c7540a2b6340",
           "new": {
             "file": "ZeroParadox/Multihomed/LimitMotion.lean",
@@ -701574,6 +703152,43 @@
             ]
           },
           "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8fdcc65-310f-457b-a5b0-8665e913ac0d",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.head_var_none",
+            "short": "head_var_none"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.head_var_none",
+            "short": "head_var_none",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -711866,6 +713481,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f3be2623-4637-46e3-a691-2e63561ded1d",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.lift",
+            "short": "lift"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.lift",
+            "short": "lift",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null

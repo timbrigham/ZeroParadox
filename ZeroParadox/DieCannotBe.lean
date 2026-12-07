@@ -89,6 +89,7 @@ import ZeroParadox.Order.AdjointTemplate
 import ZeroParadox.Ordinal.CnfLogFibres
 import ZeroParadox.Category.RoundingDie
 import ZeroParadox.Order.DieAdjoinedSymmetry
+import ZeroParadox.Computability.OmegaRole
 
 set_option maxHeartbeats 400000
 
@@ -2740,6 +2741,9 @@ example {L : Type} [ZeroParadox.QuineAtomHost L] :
       (fun a b => ZeroParadox.QuineAtomHost.mem b a)).SelfOnlyAt ZeroParadox.QuineAtomHost.bot :=
   ⟨(ZeroParadox.QuineAtomHost.bot_mem_iff _).2 rfl,
     fun b hb => (ZeroParadox.QuineAtomHost.bot_mem_iff b).1 hb⟩
+#check @ZeroParadox.Lam.Omega_selfOnly_head      -- Statement: untyped lambda terms, OVER head beta: `Ω = (λx. x x)(λx. x x)` steps to itself only (`Omega_selfOnly_beta`: also under full beta; `ZeroParadox/Computability/OmegaRole.lean`)
+#check @ZeroParadox.Lam.xOmega_selfOnly_beta     -- Statement: CONTROL: the head normal form `λx. x Ω` steps to itself only under full beta and has no head step (`xOmega_no_head`)
+#check @ZeroParadox.Lam.no_hnf_of_selfOnly_head  -- Statement: under head beta, stepping to itself only excludes reaching a head normal form; one way (`W3_not_selfOnly_head`)
 -- Reading: CARRIER — the seam role is exactly one point stepping to itself only (on a complete lattice,
 -- `lfp = gfp`, the `fork_collapse_iff` entry above); each chart below occupies it or not by its own
 -- theorem, and no equation across the charts is stated.

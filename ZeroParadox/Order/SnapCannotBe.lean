@@ -26,6 +26,7 @@ import ZeroParadox.Valuation.DenseValueSet
 import ZeroParadox.Information.FairCoinLadder
 import ZeroParadox.Order.AdjointTemplate
 import ZeroParadox.State.QubitSign
+import ZeroParadox.Reals.ResolutionFirstStep
 
 /-!
 # Machine-checked characterization index of the snap ⊥ → ε₀ — what the snap IS and IS NOT
@@ -198,6 +199,8 @@ example (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) :
 #check @ZeroParadox.boolNInfL_stepOff_mass            -- Statement: on `Bool × ℕ∞ᵒᵈ` (product order, join `⊔`) the mass of `stepOff` is the switch, while ⊥ of `Bool × ℕ∞ᵒᵈ` is also the limit of a run of covers (`boolNInfL_bot_cover_and_limit`); CONTROL `nInfDual_stepOff_mass`: 0 on `ℕ∞ᵒᵈ` alone
 #check @ZeroParadox.boolN2_stepOff_mass               -- Statement: the same on `Bool × N2`, `N2` the norm image of ℤ_[2] in `ℝ≥0` (`e2 : ℕ∞ᵒᵈ ≃o N2`, `normN2_eq_e2_q2Val`): the mass of `stepOff` is the switch, while ⊥ of `Bool × N2` is also the limit of a run of covers (`boolN2_bot_cover_and_limit`)
 #check @ZeroParadox.log2Chart_stepOff_mass_zero       -- Statement: on `WithBot ℤ`, the target of `Int.log 2` extended by ⊥ (`log2WithBot`, `ZeroParadox/Information/Dial.lean` § XV), each `k` is covered by `k + 1` and the mass of `stepOff` is 0 at every `p` (`withBotInt_no_atom`)
+#check @ZeroParadox.carrier_readout_stepOff_mass      -- Statement: the mass of `stepOff` is 0 at every `p` on `NNReal` (join `max`) and the switch on ℕ under `natZPSemilattice` (join `max`), the carrier of the dyadic readouts `obsCeil`, `obsFloor` (`ZeroParadox/Reals/ResolutionFirstStep.lean`)
+#check @ZeroParadox.obsCeil_eq_one_iff                -- Statement: the ceiling readout at resolution `2⁻ⁿ` is 1 exactly on `0 < x`, `x · 2ⁿ ≤ 1`, and 0 exactly at 0 (`obsCeil_eq_zero_iff`)
 #check @ZeroParadox.q2_norm_not_mem_Ioo               -- Statement: no norm of `ℚ_[2]` lies in an open band `(2 ^ k, 2 ^ (k + 1))`; the nonzero norms are the left ends (`q2_log2_norm`)
 -- Reading: CARRIER, mass 0 alone does not tell the dial at 0 from ⊥ of the carrier having no first step (⊥ of `Bool` has one, `bool_botHasFirstStep`; ⊥ of `NNReal` has none, `nnreal_not_botHasFirstStep`).
 #check @ZeroParadox.lintegral_wait                    -- Statement: the mean of `wait` (stages before the first firing) under `trials p hp` is `p⁻¹ - 1` in `ℝ≥0∞`: for `0 < p`, the geometric distribution's mean `(1 - p)/p`; at `p = 0`, ⊤ of `ℝ≥0∞`, where Mathlib's `geometricMeasure 0` is `Measure.dirac 0`, mean 0
