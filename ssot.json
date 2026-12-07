@@ -464536,6 +464536,110 @@
           "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_opus_primary"
         },
         {
+          "decl": "no_hnf_of_selfOnly_head",
+          "diff_kind": "miscited_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9935b3dcfa9f79063a66e7ab08495260f5d67e31ef659bf7afa9563bfbae0220",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "f7788b67fc4ca177f5b3dbdc429fff7c7a2b23c7",
+          "id": "rc-probes-r1-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "head_W3_iff states only W3's single head step (to W3 w3); no declaration states W3 reaches no head normal form. The fact is true: scratch W3_no_hnf (invariant: every head reduct of W3 is W3 w3...w3) elaborates at [propext]. The .md L22 correctly says 'not proved here'.",
+          "line": 181,
+          "line_sha256": "9935b3dcfa9f79063a66e7ab08495260f5d67e31ef659bf7afa9563bfbae0220",
+          "path": "ZeroParadox/Computability/OmegaRole.lean",
+          "prose": "One way: `W3` reaches none either (`head_W3_iff`) and does not step to itself only.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose line.",
+          "run_id": "rc-probes-r1-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_probes"
+        },
+        {
+          "decl": "ZeroParadox.Lam.no_hnf_of_selfOnly_head",
+          "diff_kind": "miscited_witness",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c8f32698f0cbe5a7385054ce71b14fd9096b49a637ba409554bc1c6cf4e9262d",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "e7a17b11f62bba6a1483f880bef1fa55e9bbe313",
+          "id": "rc-probes-r1-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "'one way' (converse fails) needs W3 not self-only AND W3 has no hnf; the pointer names only the first; the second is unproved in the corpus (provable, scratch W3_no_hnf).",
+          "line": 2746,
+          "line_sha256": "c8f32698f0cbe5a7385054ce71b14fd9096b49a637ba409554bc1c6cf4e9262d",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "under head beta, stepping to itself only excludes reaching a head normal form; one way (`W3_not_selfOnly_head`)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose line.",
+          "run_id": "rc-probes-r1-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_probes"
+        },
+        {
+          "decl": "cited bridge / Reading",
+          "diff_kind": "unverified_source",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "17179939adc23c731215a70ccd57ba5d0a6e8d1e4371ec225f8142e7b17a4b68",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "51dfa16d1f0c313f4d0294610b6f8caf5b124067",
+          "id": "rc-probes-r1-opus#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Wadsworth 1976 not retrieved by caller or reader; every claim about its content is UNVERIFIED. L47 also rests on W3 having no hnf, unproved in the corpus.",
+          "line": 35,
+          "line_sha256": "17179939adc23c731215a70ccd57ba5d0a6e8d1e4371ec225f8142e7b17a4b68",
+          "path": "ZeroParadox/Computability/OmegaRole.md",
+          "prose": "unsolvable => denotes the least element of Scott's D-infinity model: C. P. Wadsworth ... 1976; and L46-47 '`W3` denotes the least element too'",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose line.",
+          "run_id": "rc-probes-r1-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_probes"
+        },
+        {
+          "decl": "prior art",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "678eb156f7d9cd0a74faca9cae5a8e0b28aa6f4dae61278855adb527bb5e07a6",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "51dfa16d1f0c313f4d0294610b6f8caf5b124067",
+          "id": "rc-probes-r1-opus#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "verified at d081ab71: NoWhnf t := forall b, not WhnfSteps t (lam b) (L362), 'never weak-head-reduces to an abstraction'; equals 'no whnf' only on closed terms (Closed.noWhnf_iff_no_isWhnf L695). Determinism claim verified.",
+          "line": 60,
+          "line_sha256": "678eb156f7d9cd0a74faca9cae5a8e0b28aa6f4dae61278855adb527bb5e07a6",
+          "path": "ZeroParadox/Computability/OmegaRole.md",
+          "prose": "`Term.NoWhnf.of_self_step` proves that a term with a self-loop `WhnfStep t t` under deterministic weak head reduction has no weak head normal form",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose line.",
+          "run_id": "rc-probes-r1-opus",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rc_probes"
+        },
+        {
           "decl": "module header (Formal Overview)",
           "diff_kind": "overreach_scope",
           "dispositions": [
@@ -482884,6 +482988,46 @@
           "run_id": "rc-twist-r2-opus",
           "skipped": [],
           "started_utc": "2026-12-07T01:30:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "91cd9e1cb012221e339c387db1530e751b4710b3",
+          "diff1_count": 4,
+          "examined": [
+            {
+              "git_blob_id": "f7788b67fc4ca177f5b3dbdc429fff7c7a2b23c7",
+              "path": "ZeroParadox/Computability/OmegaRole.lean"
+            },
+            {
+              "git_blob_id": "51dfa16d1f0c313f4d0294610b6f8caf5b124067",
+              "path": "ZeroParadox/Computability/OmegaRole.md"
+            },
+            {
+              "git_blob_id": "e7a17b11f62bba6a1483f880bef1fa55e9bbe313",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "28f10d65bf5f2d5b1b8eb067f7443f3d5ee34f2f",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            },
+            {
+              "git_blob_id": "025497763a005d39e4fb7d59e563c5ac3b90394d",
+              "path": "ZeroParadox/Reals/ResolutionFirstStep.lean"
+            }
+          ],
+          "finished_utc": "2026-12-07T13:00:00+00:00",
+          "line_sha256": "024ed4e8f120379d85ec366cbb6772e15c02f8d2ac663d7178f79276470976e1",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "b4e61d070edddd358d2cf010b8ecc1bd0b73f051",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/b4e61d070edddd358d2cf010b8ecc1bd0b73f051.md"
+          },
+          "run_id": "rc-probes-r1-opus",
+          "skipped": [],
+          "started_utc": "2026-12-07T12:00:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -483564,7 +483708,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6517,
+        "declarations": 6522,
         "files": 297
       },
       "entries": [
@@ -530664,6 +530808,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "324a05ee-98b0-49bd-b611-10a158bc02ff",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.head_w3chain",
+            "short": "head_w3chain"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.head_w3chain",
+            "short": "head_w3chain",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Probes gate round 1 fix (2026-12-07): land W3_no_hnf so the converse-fails control for no_hnf_of_selfOnly_head is proved, not cited; the glosses citing head_W3_iff for it stated more than that theorem proves. Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -653862,6 +654043,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b679515a-5ea6-4181-834a-885e219c80e8",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.w3chain",
+            "short": "w3chain"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.w3chain",
+            "short": "w3chain",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Probes gate round 1 fix (2026-12-07): land W3_no_hnf so the converse-fails control for no_hnf_of_selfOnly_head is proved, not cited; the glosses citing head_W3_iff for it stated more than that theorem proves. Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b68014f9-34c0-4c1c-9665-ec16516f6eaa",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -669735,6 +669953,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c75dfe92-de97-48cc-9fed-971a449e5e1f",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.W3_no_hnf",
+            "short": "W3_no_hnf"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.W3_no_hnf",
+            "short": "W3_no_hnf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Probes gate round 1 fix (2026-12-07): land W3_no_hnf so the converse-fails control for no_hnf_of_selfOnly_head is proved, not cited; the glosses citing head_W3_iff for it stated more than that theorem proves. Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -694494,6 +694749,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e0c7b805-b6de-4761-8ff0-4a0d5cb6cfc3",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.w3chain_step",
+            "short": "w3chain_step"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.w3chain_step",
+            "short": "w3chain_step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Probes gate round 1 fix (2026-12-07): land W3_no_hnf so the converse-fails control for no_hnf_of_selfOnly_head is proved, not cited; the glosses citing head_W3_iff for it stated more than that theorem proves. Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -719331,6 +719623,43 @@
             ]
           },
           "reason": "RiemannSphere § 0: inversion on OnePoint K over any proper normed field, with ℚ₂ and ℝ instances (ZPQ-REALS-NO-REPAIR-1 evidence, ruling 64)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fa2c0e51-c4c8-4c84-862f-03999d09fd3c",
+          "new": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "namespace": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.w3chain_not_lam",
+            "short": "w3chain_not_lam"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/OmegaRole.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Lam",
+            "qualified": "ZeroParadox.Lam.w3chain_not_lam",
+            "short": "w3chain_not_lam",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Probes gate round 1 fix (2026-12-07): land W3_no_hnf so the converse-fails control for no_hnf_of_selfOnly_head is proved, not cited; the glosses citing head_W3_iff for it stated more than that theorem proves. Tim 2026-12-07: \"keep working on these probes and land what you can\".",
           "verify": {
             "axioms": null,
             "sorry_free": null
