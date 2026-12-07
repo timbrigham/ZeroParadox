@@ -14,12 +14,15 @@ Engineer's Take and the per-declaration glosses.
   else under both reductions (`Motion.SelfOnlyAt`, the Quine-atom role in `ZeroParadox/DieCannotBe.lean`).
 - `no_hnf_of_selfOnly_head`: under head beta, a term stepping to itself only reaches no head normal form.
   The proof is `Motion.eq_of_reflTransGen_of_selfOnlyAt` plus the self-step.
+- `HeadNF u` is defined as "`u` has no head step". That this matches the syntactic shape `λx̄. y M̄` of a
+  head normal form is standard and not proved here.
 
 ## Directions
 
-- `no_hnf_of_selfOnly_head` runs one way. The converse fails at `W3 = (λx. x x x)(λx. x x x)`: its only
+- `no_hnf_of_selfOnly_head` runs one way. The converse fails at `W3 = (λx. x x x)(λx. x x x)`. Its only
   head step goes to the different term `W3 w3` (`head_W3_iff`), so it does not step to itself only
-  (`W3_not_selfOnly_head`), and it reaches no head normal form either (standard; not proved here).
+  (`W3_not_selfOnly_head`). Every head reduct of `W3` is `W3 w3 … w3` and steps again, so it reaches no
+  head normal form either (`W3_no_hnf`).
 - The role is chart-dependent on `Tm`. `λx. x Ω` is a head normal form, and under full beta it still steps
   to itself only (`xOmega_selfOnly_beta`), because its only redex sits inside the argument. Under head beta it
   has no step at all (`xOmega_no_head`). So full beta does not support the link to head normal forms and
@@ -27,51 +30,112 @@ Engineer's Take and the per-declaration glosses.
 
 ## The cited bridge, NOT checked here
 
-The chain the file points at has three links, and only the first is machine-checked in this corpus:
+The chain the file points at has four links. Only the first is machine-checked in this corpus:
 
-1. stepping to itself only under head beta ⇒ head reduction never reaches a head normal form
+1. stepping to itself only under head beta ⇒ no head-reduction path reaches a term with no head step
    (`no_hnf_of_selfOnly_head`);
-2. no head normal form ⇒ unsolvable (standard: a term is solvable iff it has a head normal form);
-3. unsolvable ⇒ denotes the least element of Scott's D-infinity model: C. P. Wadsworth, "The relation
-   between computational and denotational properties for Scott's D∞-models of the lambda-calculus",
-   SIAM J. Comput. 5 (1976), 488–521, DOI 10.1137/0205036.
+2. ⇒ no beta reduction reaches a head normal form. This is the head normalization theorem: if a term
+   beta-reduces to a head normal form, head reduction reaches one;
+3. no head normal form ⇒ unsolvable (standard: a term is solvable iff it has a head normal form);
+4. unsolvable ⇒ denotes the least element of Scott's D-infinity model.
 
-A Lean statement of the Ω case of link 3 exists outside this repository:
-`DdLP96Model.interpretOmega` in `lean/LambdaJit/ContextualPreorderCompleteness.lean` of `Atry/Gezi` at
-commit 5368083 (MIT licence), whose docstring reads "Ω reads as ⊥ in every environment: it is closed and
-not solvable (theorem 4.1)". It is proved from the fields of a model structure, not from a construction
-of D-infinity. Neither link 2 nor link 3 is built, imported or checked here.
+Link 4 is attributed to C. P. Wadsworth, "The relation between computational and denotational properties
+for Scott's D∞-models of the lambda-calculus", SIAM J. Comput. 5 (1976), 488–521, DOI 10.1137/0205036.
+The paper was not retrieved. Its content, and so the attribution of link 4 to it, is unverified. The
+bibliographic data was matched against the Crossref record only.
 
-`Reading:` the operational face (Ω steps only to itself) and the denotational face (Ω denotes the least
-element) are two charts on one term. The implication runs from the first to the second only, and `W3`
-denotes the least element too without stepping to itself only. No equation across the two charts is
-stated.
+Links 2 to 4 are formalized outside this repository, on other term types, and none of them is imported or
+checked here:
+
+- `jiamo/lambda-computability` at commit 5474f4f3ff36b73d22cd96af8db49734374cc88d (read 2026-12-07) works
+  on pure untyped lambda terms and builds Scott's D-infinity as an inverse limit over the tower
+  `D₀ = Bool`, `Dₙ₊₁ = [Dₙ →𝒄 Dₙ]`.
+  - Link 2: `Lambda.hasHnf_iff_hasHeadEval` in `Start/HeadReduction.lean`. A term has a head normal form
+    (`HasHnf`, reached by any beta reduction) iff the head reduction strategy terminates on it.
+  - The same file proves `Lambda.isHnf_iff_no_hstep`: head normal forms are exactly the terms with no head
+    step, for its head reduction `hstep`.
+  - Links 3 and 4: `ScottDinf.ddenot_eq_botDinf_of_not_hasHnf` in `Start/DinfAdequacy.lean`. A term with
+    no head normal form denotes the least element of its D-infinity in every environment.
+  - Link 4 for closed terms, both directions: `ScottDinf.ddenot_eq_botDinf_iff_not_solvable`. A term is
+    unsolvable iff it denotes the least element in every environment.
+  - The Ω case: `ScottDinf.ddenot_omega` in `Start/DinfApprox.lean`.
+- `Atry/Gezi` at commit 536808380a834b83666ada49c31095a9d9d2b709 (MIT licence, read 2026-12-07) works on
+  the extended calculus Λ_{+∥}, which adds choice and parallel constructors to pure lambda terms.
+  - `DdLP96Model.interpretOmega` in `lean/LambdaJit/ContextualPreorderCompleteness.lean` is proved from the
+    fields of a model structure. Its docstring reads "Ω reads as ⊥ in every environment: it is closed and
+    not solvable (theorem 4.1)". The theorem 4.1 there is that of the record Gezi formalizes, not
+    Wadsworth's.
+  - The same commit has an instance of that structure: `LambdaJit.DInfinity.wadsworthModel` in
+    `lean/LambdaJit/DInfinityModel.lean`, whose docstring describes it as Wadsworth's D∞ with the two-point
+    D₀, every field proved.
+  - At that instance `LambdaJit.ContextualPreorder.solvableIffInterpretNotBottom`
+    (`lean/LambdaJit/ContextualPreorderUnconditional.lean`) states, for every term, Gezi's `Solvable` iff
+    its reading in the environment sending every variable to the greatest element is not the least
+    element.
+  - `ContextualPreorderUnconditionalAxioms.lean` records `[propext, Classical.choice, Quot.sound]` for
+    both. That is the source's own record and was not re-run here.
+
+`Reading:` CARRIER: the operational face (Ω steps only to itself, under head beta) and the denotational
+face (Ω denotes the least element of D-infinity, cited above) are two charts on one term. No equation
+across the two charts is stated.
+
+Through the cited links, the implication runs from the operational face to the denotational one only, and
+only under head beta. `W3` reaches no head normal form (`W3_no_hnf`, proved here) without stepping to
+itself only. By links 2 to 4 (cited, not checked) it would then denote the least element too. Under full
+beta the operational face does not imply it: `λx. x Ω` steps to itself only and is a head normal form.
 
 ## Prior art
 
-Searched 2026-12-07, as follows. Our corpus: grep over `ZeroParadox/` for lambda calculus, head normal
-form, unsolvable, Wadsworth, de Bruijn; one hit, a citation of Forster and Smolka in
-`ZeroParadox/Computability/KleeneChoiceFree.lean`, with no lambda-term syntax. Pinned Mathlib: grep for
-the same terms; the hits are tactic and metaprogramming files, with no untyped lambda calculus. GitHub code
-search: `"head normal form" Omega` in Lean, and `unsolvable` with lambda or head normal form in Agda, Coq
-and Isabelle.
+Searched 2026-12-07, as follows.
 
-- `google-deepmind/formal-papers` at d081ab71, `PaperLib/Computability/LambdaCalculus/Basic.lean`:
-  `Term.NoWhnf.of_self_step` proves that a term with a self-loop `WhnfStep t t` under deterministic weak
-  head reduction has no weak head normal form, and `omega_noWhnf` applies it to Ω. That is the closest
-  prior formalization. It differs here in two ways: it uses determinism of the step where this file uses
-  `SelfOnlyAt`, and it concerns weak head normal forms (no reduction under λ) where this file reduces
-  under λ.
-- `DrPolonsky/LAM` and `DrPolonsky/FPLA` (Agda) carry modules named `Homega/Unsolvable.agda`. They were
-  located by name only and not read.
-- No Coq or Isabelle hit for these queries. That null is uninformative: it says nothing about
-  formalizations these queries do not match.
+- Our corpus: grep over `ZeroParadox/` for lambda calculus (both spellings, `lambda` and `λ-`), head
+  normal form, unsolvable, Wadsworth and de Bruijn. There are three hits outside this file's own entries,
+  and none has lambda-term syntax:
+  - a citation of Forster and Smolka in `ZeroParadox/Computability/KleeneChoiceFree.lean`;
+  - a citation of a call-by-value λ-calculus extraction in
+    `ZeroParadox/Computability/UniversalChoiceFree.lean`;
+  - the fixed point property of the λ-calculus in `ZeroParadox/Order/OrbitDichotomy.lean` § fpp.
+- Pinned Mathlib: grep for the same terms. The hits are tactic and metaprogramming files, with no untyped
+  lambda calculus.
+- GitHub code search: `"head normal form" Omega` in Lean, and `unsolvable` with lambda or head normal
+  form in Agda, Coq and Isabelle.
 
-Standard names: β-reduction, head reduction, head normal form, solvable and unsolvable terms.
+Closest prior formalizations, ranked:
+
+1. For the bridge (links 2 to 4): `jiamo/lambda-computability`, above. It proves the head normalization
+   theorem and the D-infinity adequacy theorem on pure lambda terms, unconditionally. Its `HasHnf` is
+   reachability of a head normal form by any beta reduction, so its link 3 starts where this file's link 2
+   ends.
+2. For link 1: `DrPolonsky/LAM` at commit bd2803557e550172622ecc2ba4b76bcfdc29a18e, `Homega/Unsolvable.agda`
+   (Agda, read 2026-12-07).
+   - Head reduction `_⟶h_` is weak head reduction plus reduction under an abstraction (`abs⟶h`), as here.
+   - `Omega⟶hOmega : Omega ⟶h Omega` is the self-step.
+   - Unsolvability is a coinductive predicate `𝓤`: an infinite head reduction sequence. `Omega∈𝓤` puts Ω
+     in it.
+   - `SingleValued⟶h` proves head reduction is a function.
+
+   This file differs by working from `SelfOnlyAt` rather than from single-valuedness of the step, and by
+   concluding that no head reduct is head-irreducible rather than membership in a coinductive predicate.
+3. `Atry/Gezi`, above: link 4 for its own `Solvable` on Λ_{+∥}, in a constructed D-infinity.
+4. `google-deepmind/formal-papers` at d081ab71, `PaperLib/Computability/LambdaCalculus/Basic.lean`.
+   - `Term.NoWhnf.of_self_step` proves that a term with a self-loop `WhnfStep t t` satisfies `Term.NoWhnf`,
+     and `omega_noWhnf` applies it to Ω.
+   - `Term.NoWhnf t` says `t` never weak-head reduces to an abstraction. The source states that this
+     coincides with having no weak head normal form on closed terms (`Term.Closed.noWhnf_iff_no_isWhnf`).
+   - Its proof uses determinism of the step where this file uses `SelfOnlyAt`. Its `WhnfStep` has no rule
+     under λ, while this file reduces under λ.
+
+`DrPolonsky/FPLA` carries a module of the same name and was not read. No Coq or Isabelle hit came back for
+these queries. That null is uninformative: it says nothing about formalizations these queries do not
+match.
+
+Standard names: β-reduction, head reduction, head normal form, head normalization, solvable and
+unsolvable terms.
 
 ## Fences
 
 - No denotational model is built. "Ω denotes the least element" is cited, not proved.
 - `Motion.ofTotal id _ R` takes UP to be the identity, so landings carry no content here. Only OVER is in play.
-- `#print axioms`: the role theorems and `no_hnf_of_selfOnly_head` print `[propext]`, and the step
-  characterizations print no axioms.
+- `#print axioms`:
+  - the role theorems, `no_hnf_of_selfOnly_head`, `W3_no_hnf` and its lemmas print `[propext]`;
+  - the step characterizations and `w3chain` print no axioms.

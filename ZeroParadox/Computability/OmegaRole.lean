@@ -179,7 +179,7 @@ theorem W3_not_selfOnly_head : ¬ headMotion.SelfOnlyAt W3 := by
 def HeadNF (u : Tm) : Prop := ∀ v, ¬ Head u v
 
 /-- `Statement:` under head beta, a term stepping to itself only reaches no head normal form. One way:
-    `W3` reaches none either (`head_W3_iff`) and does not step to itself only. -/
+    `W3` reaches none either (`W3_no_hnf`) and does not step to itself only (`W3_not_selfOnly_head`). -/
 theorem no_hnf_of_selfOnly_head {t : Tm} (hs : headMotion.SelfOnlyAt t) :
     ¬ ∃ u, Relation.ReflTransGen Head t u ∧ HeadNF u := by
   rintro ⟨u, hr, hnf⟩
@@ -189,6 +189,43 @@ theorem no_hnf_of_selfOnly_head {t : Tm} (hs : headMotion.SelfOnlyAt t) :
 /-- `Statement:` `Ω` reaches no head normal form. -/
 theorem Omega_no_hnf : ¬ ∃ u, Relation.ReflTransGen Head Omega u ∧ HeadNF u :=
   no_hnf_of_selfOnly_head Omega_selfOnly_head
+
+/-- `Statement:` `W3` followed by `n` copies of the argument `w3`: `W3 w3 … w3`. -/
+def w3chain : ℕ → Tm
+  | 0 => W3
+  | n + 1 => app (w3chain n) w3
+
+/-- `Statement:` no `w3chain n` is an abstraction. -/
+theorem w3chain_not_lam (n : ℕ) (t : Tm) : w3chain n ≠ lam t := by
+  cases n <;> simp [w3chain, W3]
+
+/-- `Statement:` the only head step from `w3chain n` goes to `w3chain (n + 1)`. -/
+theorem head_w3chain (n : ℕ) (u : Tm) (h : Head (w3chain n) u) : u = w3chain (n + 1) := by
+  induction n generalizing u with
+  | zero => exact (head_W3_iff u).1 h
+  | succ n ih =>
+    have h1 : Head (app (w3chain n) w3) u := h
+    generalize hc : w3chain n = c at h1
+    cases h1 with
+    | beta t v => exact absurd hc (w3chain_not_lam n t)
+    | appL _ h' _ => subst hc; rw [ih _ h']; rfl
+
+/-- `Statement:` `w3chain n` head-steps to `w3chain (n + 1)`. -/
+theorem w3chain_step (n : ℕ) : Head (w3chain n) (w3chain (n + 1)) := by
+  induction n with
+  | zero => exact (head_W3_iff _).2 rfl
+  | succ n ih => exact Head.appL _ ih (w3chain_not_lam n)
+
+/-- `Statement:` `W3` reaches no head normal form under head beta. -/
+theorem W3_no_hnf : ¬ ∃ u, Relation.ReflTransGen Head W3 u ∧ HeadNF u := by
+  rintro ⟨u, hr, hnf⟩
+  have key : ∀ u, Relation.ReflTransGen Head W3 u → ∃ n, u = w3chain n := by
+    intro u hu
+    induction hu with
+    | refl => exact ⟨0, rfl⟩
+    | tail _ hs ih => obtain ⟨n, rfl⟩ := ih; exact ⟨n + 1, head_w3chain n _ hs⟩
+  obtain ⟨n, rfl⟩ := key u hr
+  exact hnf _ (w3chain_step n)
 
 -- `Reading:` CARRIER — on `Tm`, the Quine-atom role (`SelfOnlyAt`) is chart-dependent: full beta puts
 -- the head normal form `λx. x Ω` in it, head beta does not. The step to "denotes the least element of
@@ -228,5 +265,10 @@ open ZeroParadox.Lam
 #print axioms W3_not_selfOnly_head
 #print axioms no_hnf_of_selfOnly_head
 #print axioms Omega_no_hnf
+#print axioms w3chain
+#print axioms w3chain_not_lam
+#print axioms head_w3chain
+#print axioms w3chain_step
+#print axioms W3_no_hnf
 
 end PurityCheck
