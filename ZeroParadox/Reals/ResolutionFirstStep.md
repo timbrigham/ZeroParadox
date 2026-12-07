@@ -54,10 +54,18 @@ Searched 2026-12-07, as follows.
   `Nat.ceil_natCast`, `Nat.ceil_eq_iff`, `Nat.floor_eq_zero`, `Nat.le_ceil`, `Nat.ceil_lt_add_one` and
   `tendsto_pow_atTop_nhds_zero_of_lt_one`. The individual facts are standard.
 - The prior-art gate of 2026-12-07 searched further:
-  - theoremsearch: three phrasings;
+  - theoremsearch: three phrasings, on the ceiling being 0 exactly at 0, on quantization making a dense
+    set discrete, and on a monotone surjection onto ℕ creating a covering pair;
   - LeanExplore: two phrasings;
-  - the Reservoir package index;
-  - GitHub code search in Lean, Agda, Coq and Isabelle, each reported complete.
+  - the Reservoir package index, query `quantization`;
+  - GitHub code search, 2026-12-07: in Lean, `"Nat.ceil" "2 ^ n" NNReal resolution` (26 hits) and
+    `CovBy quantization ceil` (1 hit); in Agda, Coq and Isabelle, no hits. GitHub returned each of
+    these result lists as complete (`incomplete_results: false`); that says the index answered in
+    full, not that no formalization exists outside what the queries match.
+- Adjacent, not governing: `ProbabilityTheory.dyadicFloorEuc` in `google-deepmind/formal-papers` at
+  d081ab71, `PaperLib/Probability/StochasticProcess/MeasurableField.lean`, rounds each coordinate of a
+  point of Euclidean space down at resolution `2⁻ⁿ`. It does not pair the rounding with a first step or
+  with `stepOff`.
 
 What is put together here is the pairing of the readout with the dial. A combined statement of this shape
 was not located as of 2026-12-07 in any of those searches.
@@ -66,8 +74,8 @@ was not located as of 2026-12-07 in any of those searches.
 
 - One resolution family only, dyadic `2⁻ⁿ` on `NNReal`. Other carriers and the 2-adic readout
   (`toZModPow`) are not treated.
-- `natZPSemilattice` and `natZPSemilattice_zpi` (`ZeroParadox/Valuation/SemilatticeInstance.lean`) are
-  both instances on ℕ. Every statement here about ℕ's ZP-A structure names `natZPSemilattice`
+- `natZPSemilattice` (`ZeroParadox/Multihomed/CategoricalBridge.lean`) and `natZPSemilattice_zpi`
+  (`ZeroParadox/Valuation/SemilatticeInstance.lean`) are both instances on ℕ. Every statement here about ℕ's ZP-A structure names `natZPSemilattice`
   explicitly.
 - `#print axioms`:
   - `natZP_le_iff` prints `[propext]`;
