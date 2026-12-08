@@ -14,8 +14,7 @@ the first `n` letters of `x`.
 
 ## Directions
 
-- `cylinder_next_differs_iff` is an equivalence; the other three state single cases of it or a
-  conjunction, not implications.
+- `cylinder_next_differs_iff` is an equivalence.
 - Toward the root the routes merge: Mathlib's `PiNat.cylinder_anti` nests the cylinder sets, and in
   the word tree the prefixes of a word form a chain, and a nonempty word has one lower cover
   (`ZeroParadox/Category/IgnoranceSeam.lean` § VII; `btree_down_chain` in
