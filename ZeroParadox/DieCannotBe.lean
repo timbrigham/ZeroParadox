@@ -90,6 +90,7 @@ import ZeroParadox.Ordinal.CnfLogFibres
 import ZeroParadox.Category.RoundingDie
 import ZeroParadox.Order.DieAdjoinedSymmetry
 import ZeroParadox.Computability.OmegaRole
+import ZeroParadox.Information.AgreementPoint
 
 set_option maxHeartbeats 400000
 
@@ -5502,6 +5503,7 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.wordBranch_injective       -- Statement: if `f` carries `L` as the prefix order on `Bool` words, `s ↦ wordBranch f s` is one-to-one
 #check @ZeroParadox.wordBranch_surj            -- Statement: if `f` carries `L` as the prefix order on `Bool` words, every `L`-increasing `f (w n)` with `w n` of length `n` is the branch of exactly one `s : ℕ → Bool`
 #check @ZeroParadox.wordBranch_near            -- Statement: if `f` carries `L` as the prefix order on `Bool` words, for every `s` and `n` some `t ≠ s` has a different branch agreeing with that of `s` at depths `0..n`
+#check @ZeroParadox.cylinder_agree_and_branch  -- Statement: in Cantor space `ℕ → Bool`, at every `x` and depth `n`, every route in the cylinder set `PiNat.cylinder x n` agrees with `x` below `n`, and two of them differ at position `n`; `cylinder_next_forced` is the `ℕ → Unit` control (`ZeroParadox/Information/AgreementPoint.lean`)
 #check @ZeroParadox.sqWord_branch_semiconj_cons -- Statement: the `Motion.sqWord` branch map sends prepend-`b` (`tapeCons b`) on tapes to `sqLayer b` on branches (`Function.Semiconj`)
 #check @ZeroParadox.wordBranch_isClosedEmbedding -- Statement: if `f` carries `L` as the prefix order, for any T2 topology on `α`, `wordBranch f` is a closed embedding into `ℕ → α`
 #check @ZeroParadox.dist_wordBranch            -- Statement: if `f` carries `L` as the prefix order, `dist (wordBranch f s) (wordBranch f t) = dist s t / 2` for `PiNat.dist`
