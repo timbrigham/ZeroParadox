@@ -16,9 +16,9 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ---
 
 ## Formal Overview (AI-assisted)
-`hist β`: words over `β`, OVER the one-letter extension, the empty word ⊥ of the prefix order; its
-maps onto ℕ with successor and onto the one-point loop, controls, meets, upper bounds and transitive
-closure (§ I–X). Prior art, directions and fences: `ZeroParadox/Order/HistoryTree.md`.
+`hist β`: words over `β`, OVER the one-letter extension, the empty word ⊥ of the prefix order; maps,
+controls, meets, closure (§ I–X); idempotents, two maps of motions, fan-in (§ XI–XIII). Prior art,
+directions and fences: `ZeroParadox/Order/HistoryTree.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -373,6 +373,225 @@ example : ([[true], [false]] : List (List Bool)).flatten = [[true, false]].flatt
 -- Reading: `List.flatten` identifies distinct block histories and still creates no self-loop
 --   (`transGen_hist_irrefl`): it forgets intermediate words, never the length.
 
+/-! ### § XI. Idempotent self-maps of words, and which way each moves in the prefix order -/
+
+/-- `Statement:` the prefix order on `List β` as an `LE`, passed as data. -/
+@[instance_reducible] def pfx (β : Type) : LE (List β) := ⟨fun u v => u <+: v⟩
+
+/-- `Statement:` extend `w` by `k` letters, each the value of `σ` at the word so far. -/
+def fill {β : Type} (σ : List β → β) : ℕ → List β → List β
+  | 0, w => w
+  | k + 1, w => fill σ k (w ++ [σ w])
+
+/-- `Statement:` `fill σ k w` has length `w.length + k`. -/
+theorem fill_length {β : Type} (σ : List β → β) : ∀ k w, (fill σ k w).length = w.length + k
+  | 0, _ => rfl
+  | k + 1, w => by rw [fill, fill_length σ k]; simp only [List.length_append,
+      List.length_singleton]; omega
+
+/-- `Statement:` `w` is a prefix of `fill σ k w`. -/
+theorem prefix_fill {β : Type} (σ : List β → β) : ∀ k w, w <+: fill σ k w
+  | 0, w => List.prefix_refl w
+  | k + 1, w => (List.prefix_append w [σ w]).trans (prefix_fill σ k _)
+
+/-- `Statement:` extend `w` under `σ` up to length `N` (no change if `w` is already that long). -/
+def tip {β : Type} (σ : List β → β) (N : ℕ) (w : List β) : List β := fill σ (N - w.length) w
+
+/-- `Statement:` `tip σ N` is idempotent. -/
+theorem tip_idem {β : Type} (σ : List β → β) (N : ℕ) (w : List β) :
+    tip σ N (tip σ N w) = tip σ N w := by
+  unfold tip
+  rw [fill_length]
+  have : N - (w.length + (N - w.length)) = 0 := by omega
+  rw [this]; rfl
+
+/-- `Statement:` the motion with UP `tip σ N` and the step of `hist β`. -/
+def tipMotion {β : Type} (σ : List β → β) (N : ℕ) : Motion (List β) :=
+  Motion.ofTotal (tip σ N) (tip_idem σ N) (hist β).step
+
+/-- `Statement:` the landings of `tipMotion σ N` are the words of length at least `N`; both
+directions. -/
+theorem tip_isLanding_iff {β : Type} (σ : List β → β) (N : ℕ) (w : List β) :
+    (tipMotion σ N).IsLanding w ↔ N ≤ w.length := by
+  rw [tipMotion, Motion.isLanding_ofTotal_iff]
+  constructor
+  · intro h
+    have := congrArg List.length h
+    rw [tip, fill_length] at this; omega
+  · intro h; unfold tip; rw [show N - w.length = 0 by omega]; rfl
+
+/-- `Statement:` in the prefix order, UP and the step of `tipMotion σ N` both raise
+(`Motion.Agree`). -/
+theorem tip_agree {β : Type} (σ : List β → β) (N : ℕ) :
+    @Motion.Agree (List β) (tipMotion σ N) (pfx β) := by
+  refine ⟨fun x y hy => ?_, fun x y ⟨b, hb⟩ => hb ▸ List.prefix_append x [b]⟩
+  have : y = tip σ N x := Part.mem_some_iff.1 hy
+  subst this; exact prefix_fill σ _ x
+
+/-- `Statement:` the motion whose UP is defined exactly on the prefixes of `d` and sends each to
+`d`, with the step of `hist β`. -/
+def ffMotion {β : Type} (d : List β) : Motion (List β) where
+  up c := ⟨c <+: d, fun _ => d⟩
+  up_idem x y h := by
+    obtain ⟨_, rfl⟩ := h
+    exact ⟨List.prefix_refl _, rfl⟩
+  step := (hist β).step
+
+/-- `Statement:` the only landing of `ffMotion d` is `d`; both directions. -/
+theorem ff_isLanding_iff {β : Type} (d w : List β) : (ffMotion d).IsLanding w ↔ w = d :=
+  ⟨fun ⟨_, h⟩ => h.symm, fun h => h ▸ ⟨List.prefix_refl _, rfl⟩⟩
+
+/-- `Statement:` for inhabited `β`, UP of `ffMotion []` is not total. -/
+theorem ff_not_total {β : Type} (b : β) : ¬ (ffMotion ([] : List β)).UpTotal := fun h => by
+  have := h [b]; simp [ffMotion] at this
+
+/-- `Statement:` over a monoid, keep the first `k` letters and replace the rest, if any, by their
+product. -/
+def sq {β : Type} [Monoid β] (k : ℕ) (w : List β) : List β :=
+  if k < w.length then w.take k ++ [(w.drop k).prod] else w
+
+/-- `Statement:` `sq k` is idempotent. -/
+theorem sq_idem {β : Type} [Monoid β] (k : ℕ) (w : List β) : sq k (sq k w) = sq k w := by
+  unfold sq
+  by_cases h : k < w.length
+  · have hl : (w.take k).length = k := by simp only [List.length_take]; omega
+    simp only [h, ite_true, List.length_append, List.length_singleton, hl,
+      show k < k + 1 by omega]
+    rw [List.take_left' hl, List.drop_left' hl]; simp
+  · simp [h]
+
+/-- `Statement:` the motion with UP `sq k` and the step of `hist β`. -/
+def sqMotion {β : Type} [Monoid β] (k : ℕ) : Motion (List β) :=
+  Motion.ofTotal (sq k) (sq_idem k) (hist β).step
+
+/-- `Statement:` the landings of `sqMotion k` are the words of length at most `k + 1`; both
+directions. -/
+theorem sq_isLanding_iff {β : Type} [Monoid β] (k : ℕ) (w : List β) :
+    (sqMotion k).IsLanding w ↔ w.length ≤ k + 1 := by
+  rw [sqMotion, Motion.isLanding_ofTotal_iff]; unfold sq
+  by_cases h : k < w.length
+  · simp only [h, ite_true]
+    constructor
+    · intro e; have := congrArg List.length e; simp at this; omega
+    · intro hl
+      conv_rhs => rw [← List.take_append_drop k w]
+      congr 1
+      have hd : (w.drop k).length = 1 := by simp only [List.length_drop]; omega
+      obtain ⟨a, ha⟩ := List.length_eq_one_iff.1 hd
+      rw [ha]; simp
+  · simp only [h, ite_false, true_iff]; omega
+
+/-- `Statement:` CONTROL, the motion with UP the constant map to `[]` and the step of `hist β`. -/
+def rootMotion (β : Type) : Motion (List β) :=
+  Motion.ofTotal (fun _ => []) (fun _ => rfl) (hist β).step
+
+/-- `Statement:` CONTROL, UP of `rootMotion β` lowers in the prefix order (`Motion.UpLowers`). -/
+theorem root_upLowers (β : Type) : @Motion.UpLowers (List β) (rootMotion β) (pfx β) :=
+  fun _ _ hy => (Part.mem_some_iff.1 hy) ▸ List.nil_prefix
+
+/-- `Statement:` CONTROL, UP of `rootMotion Bool` does not raise in the prefix order. -/
+theorem root_not_upRaises : ¬ @Motion.UpRaises (List Bool) (rootMotion Bool) (pfx Bool) :=
+  fun h => by
+    have h1 : [true] <+: [] := h [true] [] (Part.mem_some _)
+    exact absurd h1.length_le (by simp)
+
+/-- `Statement:` UP of `sqMotion 0` over `Multiplicative ℕ` does not raise in the prefix order. -/
+theorem sq_not_upRaises : ¬ @Motion.UpRaises (List (Multiplicative ℕ)) (sqMotion 0) (pfx _) :=
+  fun h => by
+    have h1 : [Multiplicative.ofAdd 1, Multiplicative.ofAdd 1] <+: _ :=
+      h [Multiplicative.ofAdd (1 : ℕ), Multiplicative.ofAdd 1] _ (Part.mem_some _)
+    exact absurd h1.length_le (by decide)
+-- Reading: `tip` (the branch end under a policy), `ffMotion` (fast-forward to `d`) and `sq` (squash
+--   past depth `k`) are idempotent; so is the constant map to `[]` (checkout of the root), which
+--   lowers. Idempotence carries no git content; the direction in the prefix order
+--   (`Motion.UpRaises` against `Motion.UpLowers`) does.
+
+/-! ### § XII. Two maps of motions -/
+
+/-- `Statement:` `s ↦ q ++ s` is a strict map of motions from `hist β` to itself. -/
+def rebaseHom {β : Type} (q : List β) : Motion.Hom (hist β) (hist β) where
+  toFun s := q ++ s
+  map_step := fun ⟨b, hb⟩ => ⟨b, by rw [hb]; simp⟩
+  map_up _ := by simp [hist, Motion.ofTotal]
+
+/-- `Statement:` `rebaseHom q` has the back clause (`Motion.StepBack`). -/
+theorem rebase_stepBack {β : Type} (q : List β) :
+    Motion.StepBack (hist β) (hist β) (rebaseHom q).toFun := fun a _ ⟨b, hb⟩ =>
+  ⟨a ++ [b], ⟨b, rfl⟩, by rw [hb]; simp [rebaseHom]⟩
+
+/-- `Statement:` `rebaseHom q` is one-to-one. -/
+theorem rebase_injective {β : Type} (q : List β) : Function.Injective (rebaseHom q).toFun :=
+  fun _ _ h => List.append_cancel_left h
+-- Reading: rebase onto `q`; the subtree below each word is a copy of the whole tree. Letters are
+--   context-free here, so a diff that changes on a new base is outside the model.
+
+/-- `Statement:` lists of letter-blocks, identity UP, step: append one nonempty block. -/
+def blocks (β : Type) : Motion (List (List β)) :=
+  Motion.ofTotal id (fun _ => rfl) (fun W V => ∃ c, c ≠ [] ∧ V = W ++ [c])
+
+/-- `Statement:` words, identity UP, step: the transitive closure of the step of `hist β`. -/
+def histPlus (β : Type) : Motion (List β) :=
+  Motion.ofTotal id (fun _ => rfl) (Relation.TransGen (hist β).step)
+
+/-- `Statement:` `List.flatten` is a strict map of motions from `blocks β` to `histPlus β`. -/
+def squashHom (β : Type) : Motion.Hom (blocks β) (histPlus β) where
+  toFun W := W.flatten
+  map_step := fun ⟨c, hc, hV⟩ => (transGen_hist_iff _ _).2 ⟨c, hc, by rw [hV]; simp⟩
+  map_up _ := by simp [blocks, histPlus, Motion.ofTotal]
+
+/-- `Statement:` `squashHom β` has the back clause (`Motion.StepBack`). -/
+theorem squash_stepBack (β : Type) :
+    Motion.StepBack (blocks β) (histPlus β) (squashHom β).toFun := fun W _ h => by
+  obtain ⟨c, hc, rfl⟩ := (transGen_hist_iff _ _).1 h
+  exact ⟨W ++ [c], ⟨c, hc, rfl⟩, by simp [squashHom]⟩
+
+/-- `Statement:` `squashHom Bool` is not one-to-one. -/
+theorem squash_not_injective : ¬ Function.Injective (squashHom Bool).toFun := fun h => by
+  have := @h [[true], [false]] [[true, false]] (by decide)
+  revert this; decide
+-- Reading: squash as a map; `squashHom` repackages `flatten_transGen` and `flatten_transGen_back`
+--   of § X as a functional bisimulation.
+
+/-! ### § XIII. Fan-in: two distinct predecessors -/
+
+/-- `Statement:` no word of `hist β` has two distinct predecessors (`Motion.FanIn`). -/
+theorem hist_no_fanIn (β : Type) (y : List β) : ¬ (hist β).FanIn y := by
+  rintro ⟨a, a', hne, ⟨b, hb⟩, ⟨b', hb'⟩⟩
+  apply hne
+  have h1 := congrArg List.dropLast hb
+  have h2 := congrArg List.dropLast hb'
+  rw [List.dropLast_concat] at h1 h2
+  exact h1.symm.trans h2
+
+-- `[DecidableEq α]` is used by the forward direction (`¬ a ≠ b → a = b`) and keeps it choice-free.
+set_option linter.unusedDecidableInType false in
+/-- `Statement:` a motion has no fan-in anywhere iff every point has at most one predecessor; both
+directions. -/
+theorem noFanIn_iff_parent_unique {α : Type} [DecidableEq α] (M : Motion α) :
+    (∀ y, ¬ M.FanIn y) ↔ ∀ a b y, M.step a y → M.step b y → a = b := by
+  constructor
+  · intro h a b y ha hb
+    exact Decidable.byContradiction fun hne => h y ⟨a, b, hne, ha, hb⟩
+  · rintro h y ⟨a, b, hne, ha, hb⟩; exact hne (h a b y ha hb)
+
+/-- `Statement:` CONTROL, the motion on `Fin 5` with identity UP and step the strict part of
+`bowtieLE`. -/
+def bowtieMotion : Motion (Fin 5) :=
+  Motion.ofTotal id (fun _ => rfl) (fun a b => bowtieLE a b = true ∧ a ≠ b)
+
+/-- `Statement:` CONTROL, `bowtieMotion` has fan-in at `3` and at `4`, and none at `0` or `1`. -/
+theorem bowtie_fanIn : bowtieMotion.FanIn 3 ∧ bowtieMotion.FanIn 4 ∧ ¬ bowtieMotion.FanIn 0 ∧
+    ¬ bowtieMotion.FanIn 1 := by
+  have h : ∀ a b : Fin 5, bowtieLE a b = true ∧ a ≠ b → bowtieMotion.step a b := fun _ _ h => h
+  refine ⟨⟨1, 2, by decide, h _ _ (by decide), h _ _ (by decide)⟩,
+    ⟨1, 2, by decide, h _ _ (by decide), h _ _ (by decide)⟩, ?_, ?_⟩
+  · show ¬ ∃ a b : Fin 5, a ≠ b ∧ (bowtieLE a 0 = true ∧ a ≠ 0) ∧ (bowtieLE b 0 = true ∧ b ≠ 0)
+    decide
+  · show ¬ ∃ a b : Fin 5, a ≠ b ∧ (bowtieLE a 1 = true ∧ a ≠ 1) ∧ (bowtieLE b 1 = true ∧ b ≠ 1)
+    decide
+-- Reading: a merge commit is a point of fan-in; `hist_no_fanIn` says the tree has none, and
+--   `bowtieMotion` is the commit graph of two criss-cross merges.
+
 end ZeroParadox.HistoryTree
 
 /-! ## Axiom Purity Check -/
@@ -413,4 +632,36 @@ open ZeroParadox.HistoryTree
 #print axioms transGen_hist_irrefl
 #print axioms flatten_transGen
 #print axioms flatten_transGen_back
+#print axioms pfx
+#print axioms fill
+#print axioms fill_length
+#print axioms prefix_fill
+#print axioms tip
+#print axioms tip_idem
+#print axioms tipMotion
+#print axioms tip_isLanding_iff
+#print axioms tip_agree
+#print axioms ffMotion
+#print axioms ff_isLanding_iff
+#print axioms ff_not_total
+#print axioms sq
+#print axioms sq_idem
+#print axioms sqMotion
+#print axioms sq_isLanding_iff
+#print axioms rootMotion
+#print axioms root_upLowers
+#print axioms root_not_upRaises
+#print axioms sq_not_upRaises
+#print axioms rebaseHom
+#print axioms rebase_stepBack
+#print axioms rebase_injective
+#print axioms blocks
+#print axioms histPlus
+#print axioms squashHom
+#print axioms squash_stepBack
+#print axioms squash_not_injective
+#print axioms hist_no_fanIn
+#print axioms noFanIn_iff_parent_unique
+#print axioms bowtieMotion
+#print axioms bowtie_fanIn
 end PurityCheck
