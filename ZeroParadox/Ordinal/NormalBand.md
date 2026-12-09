@@ -133,9 +133,9 @@ is formalized here.
 * Finite basis, finitely many derivative steps: from `ω ^ ·` this gives exactly the finite levels
   (`veblen_natCast_eq_deriv_iterate`) and never `veblen ω` (`veblen_omega0_ne_deriv_iterate`). **FALSE for
   the basis `{ω ^ ·}` with the derivative as the only step:** level ω needs an infinitary step, the common
-  fixed points of all lower levels (`Ordinal.veblen_of_ne_zero`, the `example` in § V). Whether every finite
-  basis with finitely many steps misses some level is not measured here; a counting argument is a
-  candidate, not a result. Veblen 1908, p. 285, Theorem 6 (read) builds
+  fixed points of all lower levels (`Ordinal.veblen_of_ne_zero`, the `example` in § V). Every basis and rule
+  set indexed by countable types, finite ones included, misses some level `veblen o` with `o < ω₁`
+  (`exists_level_not_generated`, § VI below). Veblen 1908, p. 285, Theorem 6 (read) builds
   this hierarchy: `f(x, α)` enumerates the common solutions of `f(x, β) = x` for every `β < α`, and its
   Corollary 4 takes `f(x) = ω^x`. `veblen_natCast_eq_deriv_iterate` is its finite-α case for `ω ^ ·`,
   `veblen_omega0_ne_deriv_iterate` is the negative fact beside it, and `Ordinal.veblen_of_ne_zero` is its
@@ -195,6 +195,34 @@ iterates among those applications, the least fixed point of the diagonal (`Ordin
 engineer's register: the class of normal functions is closed under "take fixed points", and a program that
 starts from 0 and applies `veblen` only at levels and arguments it has already computed outputs only values
 below Γ₀, and Γ₀ is the limit of its outputs, reached by a supremum step and by no application.
+
+## § VI. Generation by a countable term language
+
+`OpTerm ι κ μ` is the type of terms built from atoms indexed by `ι`, unary rules by `κ` and binary rules by
+`μ`; `OpTerm.eval b s c` reads a term as a map on `Ordinal`. What is proved:
+
+* GENERATION gives CLOSURE: the term values are closed under every unary rule (`generated_closed_un`), with
+  no `Classical.choice`. One direction only.
+* CLOSURE does not give GENERATION: the normal maps are closed under `deriv` and composition, and for
+  countable `ι`, `κ`, `μ` some normal map, a level `veblen o`, is the value of no term
+  (`normal_closed_not_countably_generated`, from `exists_level_not_generated`, with `o < ω₁`). The engine is
+  that `o ↦ veblen o` is injective (`veblen_level_injective`, from Mathlib's `Ordinal.veblen_zero_inj`) and
+  that `Set.Iio ω₁` is not countable (`not_countable_Iio_omega_one`).
+* `deriv` as one more rule: `withDeriv s` adjoins it; with `ω ^ ·` among the atoms the terms reach every
+  `veblen n`, `n : ℕ`, and still miss a level below ω₁ (`finite_levels_and_miss`), because `Option κ` is
+  countable when `κ` is.
+* Any `Small.{u}` set of maps on `Ordinal.{u}` misses some level (`exists_veblen_not_mem_of_small`); the
+  countable case places the miss below ω₁.
+* CONTROL: atoms indexed by `Ordinal` itself reach every level, and `Ordinal` is not countable (an
+  `example`); the countability of the index types is load-bearing. The identity is normal and is its own
+  derivative (an `example`), a member of the closure.
+
+Prior art: the argument is the standard cardinality one, countably many terms against uncountably many
+distinct levels. Not located as one formal statement as of 2026-12-08, searched by GitHub code search in
+Lean, Agda, Coq and Isabelle, theoremsearch and LeanExplore; the nearest are closure-only statements
+(robdockins/ordinals at f2bc5edd, `veblen_normal`; the Isabelle AFP entry *Ordinal*, `oVeblen`). Footprints:
+`OpTerm` none, `OpTerm.eval` and `generated_closed_un` `[propext, Quot.sound]`, the rest also
+`Classical.choice`, which comes with Mathlib's ordinal and cardinal API here and was not measured further.
 
 ## Fences
 

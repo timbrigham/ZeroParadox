@@ -5503,7 +5503,12 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.wordBranch_injective       -- Statement: if `f` carries `L` as the prefix order on `Bool` words, `s ↦ wordBranch f s` is one-to-one
 #check @ZeroParadox.wordBranch_surj            -- Statement: if `f` carries `L` as the prefix order on `Bool` words, every `L`-increasing `f (w n)` with `w n` of length `n` is the branch of exactly one `s : ℕ → Bool`
 #check @ZeroParadox.wordBranch_near            -- Statement: if `f` carries `L` as the prefix order on `Bool` words, for every `s` and `n` some `t ≠ s` has a different branch agreeing with that of `s` at depths `0..n`
-#check @ZeroParadox.cylinder_agree_and_branch  -- Statement: in Cantor space `ℕ → Bool`, at every `x` and depth `n`, every route in the cylinder set `PiNat.cylinder x n` agrees with `x` below `n`, and two of them differ at position `n`; `cylinder_next_forced` is the `ℕ → Unit` control (`ZeroParadox/Information/AgreementPoint.lean`)
+#check @ZeroParadox.cylinder_agree_and_branch  -- Statement: in Cantor space `ℕ → Bool`, at every `x` and depth `n`, every route in the cylinder set `PiNat.cylinder x n` agrees with `x` below `n` (that half is `PiNat.mem_cylinder_iff`, for any letter type), and there exist two of them that differ at position `n`; `cylinder_next_forced` is the `ℕ → Unit` control (`ZeroParadox/Information/AgreementPoint.lean`)
+#check @ZeroParadox.range_cylResolve           -- Statement: the plays `cylResolve σ y n` over all policies `σ : List β → β` from the depth-`n` node of `y` are exactly `PiNat.cylinder y n`; a route there following `σ` from `n` is the play (`eq_cylResolve_of_followsFrom`)
+#check @ZeroParadox.cylResolveMotion_isLanding_iff -- Statement: `y ↦ cylResolve σ y n` is a die UP whose landings are the routes following `σ` from depth `n`; two routes have the same play iff they share the depth-`n` node (`cylResolve_eq_iff`)
+#check @ZeroParadox.cylSquare_iff              -- Statement: one level deeper along the letter `a`, then playing `σ`, equals playing `σ` from the node iff `a` is `σ`'s letter there; off it the play lands in a sibling cylinder set (`cylSquare_off_choice_sibling`)
+#check @ZeroParadox.cylResolve_not_injective   -- Statement: for nontrivial `β`, policy to play is not injective; child to parent is not injective either (`cylinder_children_ne`), and each child is a strict subset of its parent (`cylinder_child_strict`)
+#check @ZeroParadox.missed_propagates          -- Statement: if no path begins with the first `n` letters of a depth-`m` word `w`, no path begins with `w`; the pigeonhole bound is Mathlib's `Fintype.card_le_of_surjective`
 #check @ZeroParadox.sqWord_branch_semiconj_cons -- Statement: the `Motion.sqWord` branch map sends prepend-`b` (`tapeCons b`) on tapes to `sqLayer b` on branches (`Function.Semiconj`)
 #check @ZeroParadox.wordBranch_isClosedEmbedding -- Statement: if `f` carries `L` as the prefix order, for any T2 topology on `α`, `wordBranch f` is a closed embedding into `ℕ → α`
 #check @ZeroParadox.dist_wordBranch            -- Statement: if `f` carries `L` as the prefix order, `dist (wordBranch f s) (wordBranch f t) = dist s t / 2` for `PiNat.dist`
@@ -5635,7 +5640,8 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 /-! ### § XL. Operators on `Ordinal`: normal functions, their derivatives, and where the Veblen ladder's closure from below stops -/
 -- Reading: CARRIER — one carrier, `Ordinal`; UP for a normal map `f` is `nfp f`, its landings the values of
 -- `deriv f`; each result beside its control in `ZeroParadox/Ordinal/NormalBand.lean`. "Complete" has two
--- readings there, closure and generation, and the second fails at ω for finitely many derivative steps, and at Γ₀ for closure from below.
+-- readings there, closure and generation, and the second fails at ω for finitely many derivative steps, at Γ₀ for closure from below,
+-- and below ω₁ for any countable term language.
 #check @ZeroParadox.nfp_eq_deriv_add_one_of_band -- Statement: for normal `f`, `deriv f o < a ≤ deriv f (o + 1)` gives `nfp f a = deriv f (o + 1)`; the successor map and a map discontinuous at ω are the controls
 #check @ZeroParadox.exists_unique_nfp_eq_deriv -- Statement: for normal `f`, every seed lands at `deriv f o` for exactly one `o`
 #check @ZeroParadox.nfp_veblen_band            -- Statement: the same band for every level `veblen β`, between consecutive values of `veblen (β + 1)`
@@ -5644,5 +5650,7 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.veblen_omega0_ne_deriv_iterate -- Statement: `veblen ω` is no finite derivative iterate of `ω ^ ·`, while `veblen n` is the `n`-th (`veblen_natCast_eq_deriv_iterate`)
 #check @ZeroParadox.diagonal_ne_veblen         -- Statement: the normal diagonal `x ↦ veblen x 0` is no level `veblen o`
 #check @ZeroParadox.isPrincipal_veblen_gamma   -- Statement: every `Γ_ o` is principal under `veblen`; Γ₀ is the least positive one (`gamma_zero_le_of_isPrincipal_veblen`); CONTROL ε₀ is not
+#check @ZeroParadox.exists_level_not_generated -- Statement: for countable atom and rule index types, some `o < ω₁` has `veblen o` the value of no `OpTerm`; with `deriv` adjoined as a rule the miss stays (`finite_levels_and_miss`)
+#check @ZeroParadox.normal_closed_not_countably_generated -- Statement: the normal maps are closed under `deriv` and composition, and some normal map is the value of no term of a countable term language; term values are closed under every rule (`generated_closed_un`)
 
 end DieCannotBeIndex
