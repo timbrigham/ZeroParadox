@@ -96,6 +96,7 @@ import ZeroParadox.Order.HistorySplit
 import ZeroParadox.Order.HistoryAlphabet
 import ZeroParadox.Order.HistoryTip
 import ZeroParadox.Order.HistoryReverse
+import ZeroParadox.Order.HistoryCode
 
 set_option maxHeartbeats 400000
 
@@ -5698,5 +5699,6 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HistoryTree.hist_branches_iff_ontStates_embed -- Statement: the step of `hist β` is not single-valued iff `OntologicalStates` embeds in `β`, and likewise for every two-element type (`hist_branches_iff_embed_of_card_two`); MP-1's least prime is the least branching size (`branch_threshold_is_mp1_base`, `ZeroParadox/Order/HistoryAlphabet.lean`)
 #check @ZeroParadox.HistoryTree.cutWord_deepen -- Statement: `cutWord` after `deepen (σ ∘ List.reverse) N` is `tip σ N` after `cutWord`; `cutWordTipHom` and `padPlayTipHom` are strict maps with words to routes to words the identity (`cutWordTip_comp_padPlayTip`); CONTROL the same `σ` on both sides fails (`ZeroParadox/Order/HistoryTip.lean` § V)
 #check @ZeroParadox.HistoryTree.reverseTipIso -- Statement: `List.reverse` is a strict isomorphism from `tipMotion σ N` to the stack tree with `σ ∘ List.reverse`, and a relation isomorphism from the prefix order to the suffix order (`reversePrefixSuffix`); any two policies give strictly isomorphic `tipMotion`s (`tipMotionIso`, `ZeroParadox/Order/HistoryReverse.lean`)
+#check @ZeroParadox.HistoryCode.cons_is_pushHist_step -- Statement: under `List.ofFn`, prepending a letter to a binary word is a step of `pushHist Bool`; it keeps Hamming distance (`hammingDist_cons_same`), and the first-letter split gives `A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w)` (`maxConstWeightCode_succ_le`); `A(24,10,8) ≥ 39` by `decide` (`le_maxConstWeightCode_24_10_8`, `ZeroParadox/Order/HistoryCode.lean`)
 
 end DieCannotBeIndex
