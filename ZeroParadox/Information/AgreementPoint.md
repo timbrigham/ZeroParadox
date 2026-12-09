@@ -18,7 +18,8 @@ cylinder set `PiNat.cylinder x n`, the routes sharing the first `n` letters of `
   on. `range_cylResolve`: the plays over all policies from the depth-`n` node of `y` are exactly its
   cylinder set. A route there that follows `σ` from `n` (`FollowsFrom σ n`) is the play
   (`eq_cylResolve_of_followsFrom`). `cylResolveMotion_isLanding_iff`: for fixed `σ` and `n` the map
-  `y ↦ cylResolve σ y n` is a die UP whose landings are the routes following `σ` from `n`, and two routes
+  `y ↦ cylResolve σ y n` is an idempotent map (a retraction onto its image; in ZP terms the UP leg of a die,
+  `Motion.ofTotal` in `ZeroParadox/Die.lean`, its landings the fixed points) whose landings are the routes following `σ` from `n`, and two routes
   have the same play iff they share the depth-`n` node (`cylResolve_eq_iff`).
 - § V. Going one level deeper along the letter `a` and then playing `σ` gives the play of `σ` from the node
   iff `a` is `σ`'s letter there (`cylSquare_iff`); for any other letter the play lands in a sibling
@@ -36,9 +37,12 @@ cylinder set `PiNat.cylinder x n`, the routes sharing the first `n` letters of `
 - `cylinder_next_differs_iff`, `cylResolve_eq_iff`, `cylResolveMotion_isLanding_iff` and `cylSquare_iff` are
   equivalences.
 - Policy to play is a function; play to policy is existence only, witnessed by `w ↦ z w.length`
-  (`cylResolve_copy_eq`). `range_cylResolve` is not a bijection: `σ` is read only along its own play.
-- Child to parent is a function (`cylinder_parent_child`); parent to child needs a letter. The lossy
-  direction is forward for policy to play and backward for child to parent.
+  (`cylResolve_copy_eq`). `range_cylResolve` is a set equation; for nontrivial `β` the map policy to play
+  is not injective (`cylResolve_not_injective`, hypothesis `[Nontrivial β]`): `σ` is read only along its
+  own play.
+- Child to parent is a function (`cylinder_parent_child`); parent to child needs a letter. Both forgetful
+  (many-to-one) maps run toward the coarser object: policy to play, and child to parent (distinct letters
+  give distinct children with one parent, `cylinder_children_ne`).
 - `missed_propagates` runs one way, from a depth-`n` word to its depth-`m` extensions.
 - Toward the root the routes merge: Mathlib's `PiNat.cylinder_anti` nests the cylinder sets, and in
   the word tree the prefixes of a word form a chain, and a nonempty word has one lower cover
@@ -57,10 +61,16 @@ cylinder set `PiNat.cylinder x n`, the routes sharing the first `n` letters of `
 - § IV is the one-player case of a play in a Gale–Stewart game following a strategy. Closest formal:
   google-deepmind/formal-papers@92f7e90c, `PaperLib/SetTheory/FineStructureDeterminacy/GaleStewart/Basic.lean`
   (source read): `FollowsOne`, `strategicPlay`, uniqueness `eq_strategicPlay_of_followsOne_of_followsTwo`,
-  and `eq_playAgainstTwo_of_followsTwo`, whose length-indexed witness is the one in `cylResolve_copy_eq`.
-  There every play starts at the empty history. What is ours is the start at depth `n` and the statement
-  that the range over policies is the cylinder set; no textbook sentence of that form was located as of
-  2026-12-08 (searched: GitHub code search for Lean, Agda, Coq and Isabelle, theoremsearch, LeanExplore).
+  and `eq_playAgainstTwo_of_followsTwo`. The length-indexed witness `fun s ↦ a (s.1.length / 2)` sits in
+  the definition `playAgainstTwo`, which `eq_playAgainstTwo_of_followsTwo` uses; `cylResolve_copy_eq` uses
+  the one-player form `w ↦ z w.length`. There every play starts at the empty history.
+- The policy-free counterpart of `range_cylResolve` is `Cslib.ωSequence.cylinder_eq_prepend_range`
+  (leanprover/cslib@573984db, `Cslib/Foundations/Data/OmegaSequence/Topology.lean`, source read, not
+  elaborated): `xs.cylinder n = range (xs.take n ++ω ·)`, the cylinder set as the range over tails.
+- What is ours is the start at depth `n` and the statement that the range over policies is the cylinder
+  set. A formal statement of that form was not located as of 2026-12-08, searched as follows: GitHub code
+  search for Lean, Agda, Coq and Isabelle, theoremsearch and LeanExplore. Those are code and
+  formal-statement search engines; the textbook literature was not searched to completion.
 - Mathlib's `Descriptive.Tree.subAt` is the residual tree at a node, regarded as the new root.
 
 ## Corpus neighbours

@@ -133,9 +133,10 @@ is formalized here.
 * Finite basis, finitely many derivative steps: from `ω ^ ·` this gives exactly the finite levels
   (`veblen_natCast_eq_deriv_iterate`) and never `veblen ω` (`veblen_omega0_ne_deriv_iterate`). **FALSE for
   the basis `{ω ^ ·}` with the derivative as the only step:** level ω needs an infinitary step, the common
-  fixed points of all lower levels (`Ordinal.veblen_of_ne_zero`, the `example` in § V). Every basis and rule
-  set indexed by countable types, finite ones included, misses some level `veblen o` with `o < ω₁`
-  (`exists_level_not_generated`, § VI below). Veblen 1908, p. 285, Theorem 6 (read) builds
+  fixed points of all lower levels (`Ordinal.veblen_of_ne_zero`, the `example` in § V). Every basis with
+  unary and binary rules (finitary terms, `OpTerm`), atoms and rules indexed by countable types, finite ones
+  included, misses some level `veblen o` with `o < ω₁` (`exists_level_not_generated`, § VI below); rules of
+  infinite arity, such as that infinitary step, are outside that statement. Veblen 1908, p. 285, Theorem 6 (read) builds
   this hierarchy: `f(x, α)` enumerates the common solutions of `f(x, β) = x` for every `β < α`, and its
   Corollary 4 takes `f(x) = ω^x`. `veblen_natCast_eq_deriv_iterate` is its finite-α case for `ω ^ ·`,
   `veblen_omega0_ne_deriv_iterate` is the negative fact beside it, and `Ordinal.veblen_of_ne_zero` is its
