@@ -464585,6 +464585,13 @@
               "line_sha256": "c9bbb73abea9eeb91a708f4095fba11ec29e2a5059d7519ad0f84e763721771d",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "641b3d05f60067476af213fec66a766f8344597890d2c9256426c2f2d6eef8fd",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): DieCannotBe L5694 gloss now 'one-to-one iff Subsingleton beta (cutWord_injective_iff); padPlayHom sigma has the back clause iff Subsingleton beta, for every sigma (padPlay_stepBack_iff)'; verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
@@ -464611,6 +464618,13 @@
               "line_sha256": "b26bb395592592c1eabb1dadc7e9d84ddf82d0698c1bf0ca920d3fd9029c2ad5",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "87c37ea32e31cc2e68e01a1c2a32747dc291dfd19d15a77820a8457433bf025a",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): HistorySplit L1 header now 'the section pads and plays, and has the back clause iff the alphabet is a subsingleton', backed by padPlay_stepBack_iff; verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "806a6a9a6e9d711d41769f5cc58582e9ef16e5a7",
@@ -464637,6 +464651,13 @@
               "line_sha256": "846f0480ac1dccf0b7648ad970095dadf513d8993c1f6f84805b41148c4fb76a",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "bd5c8fd2d45175b601e26cfe90c8aea6718f14b78121520452f8bd8703491e99",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): DieCannotBe L5681 gloss reduced to the conjunction; BottomCannotBe sibling rewritten the same way; verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
@@ -464663,6 +464684,13 @@
               "line_sha256": "9d91618ae00c479f51baf67e661cc104711a16c017c1458cd53209a65d838de3",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "7a68ed2166ceee697938151ced9ba1198fca66617a443fc89cac916084545ffe",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): ff_not_total generalised to every d given a letter, Empty control example added; DieCannotBe L5688 gloss updated; verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
@@ -464689,6 +464717,13 @@
               "line_sha256": "021da8d462ae5c774efdffc8e0a0f0dd49903799e8cfbf98f3b0b968e330b4ed",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "e154c3dbc5048c955f54b8c92694ece3266e2e08da7d1c3fc238254bfd4fef9f",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): sq_not_upRaises generalised to every monoid and every k; verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
@@ -464715,6 +464750,13 @@
               "line_sha256": "244611f847909d3dca9b2be125e6b2be07b06761b857b5527dff9d9d0c24cd95",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "aadc40383fcd075f6a908dcaaf7d0246482c2e501df03a731d35ed22fc25ba01",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): example added after squash_not_injective: squashHom beta not one-to-one for every beta ([[]] against []); verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
@@ -464741,6 +464783,13 @@
               "line_sha256": "0d27d72c93400cfb1bdac646e42fa3d7cdd1e4bab07fa8dade906f194fc4124f",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "616dcac0df3715e19a54abb144ca158003367719fac123216b68a9055723fd22",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): the example at L181 now proves both halves (steps to itself, and not only to itself); verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "68fd32fa53a8d65cfd59e5dbd88176f536cfc3a0",
@@ -464767,6 +464816,13 @@
               "line_sha256": "14920de298fbb04f54e9c8ab4c7619d1301cc40c882c3528d4c96ae2d84fdd51",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "02fbb358d0521e023faf79995c63327942d05e5538d44f8495b566f897edf1ba",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): Reading rewritten: flatten identifies distinct block histories (the example above), and its target, the transitive closure, has no self-loop (transGen_hist_irrefl); the 'never the length' clause removed; verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "68fd32fa53a8d65cfd59e5dbd88176f536cfc3a0",
@@ -464793,6 +464849,13 @@
               "line_sha256": "8e19bc2cbedad5c2b7d4e5079a755c1e7b40977c618cacafcf61affb45ed75e6",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Recording agent (round-2 gate runner), 2026-12-08, verified at the artifact. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "d1e3bff5a132244fdbef1959b2b6d944d9669058edde3da4d19b07ba2b914981",
+              "reason": "fixed in a newer blob: commit 73aa4f62 (merged 386ffc1b): Reading rewritten: bowtieMotion is the ancestry order of two criss-cross merges, its step relating every ancestor to every descendant (0 steps to 3); verified by the recorder in the 9ecd8ede..386ffc1b diff and by the round-2 reader (rc-hist-r2-opus), who found the line consistent with its declaration at HEAD. Ordinary.",
+              "utc": "2026-12-09T05:30:00+00:00"
             }
           ],
           "git_blob_id": "68fd32fa53a8d65cfd59e5dbd88176f536cfc3a0",
@@ -464808,6 +464871,58 @@
           "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
           "run_id": "rc-hist-r1-opus",
           "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "rebase_injective",
+          "diff_kind": "wrong_statement",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "79bb7ea3601798dc209468f8bee95cd9906bc9b37c2dde1f80550101862f923e",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "f04b1e81ce2ef94bbc1b1435056efe6e7e59da1a",
+          "id": "rc-hist-r2-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Direction: in the file's own convention (the empty word is the least element of the prefix order, steps go up) rebaseHom q maps onto the up-set of q, its extensions; below q there is only the finite chain of its prefixes. 'Below' is right only under the drawn-tree convention (root at top). Reader fanin_probe: rebaseHom [true] misses [].",
+          "line": 543,
+          "line_sha256": "79bb7ea3601798dc209468f8bee95cd9906bc9b37c2dde1f80550101862f923e",
+          "path": "ZeroParadox/Order/HistoryTree.lean",
+          "prose": "-- Reading: rebase onto `q`; the subtree below each word is a copy of the whole tree. Letters are",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Reading or section header).",
+          "run_id": "rc-hist-r2-opus",
+          "signature": "elaborated types in scratchpad recon2/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, index_checks.log; reader probes gen_probe.lean, fanin_probe.lean"
+        },
+        {
+          "decl": "hist_collapse_bisim",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "020bfd35aa2492234c53dd64dc851f07d4cb35af81486b83565c2b839d5e18f9",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "0f66307f97f191ac2369c60ed2c6777b1a0796cd",
+          "id": "rc-hist-r2-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The collapse onto the loop needs a letter (hist_collapse_bisim (b : beta)); at beta = Empty the back clause holds onto pointHalt and fails onto pointLoop (hist_empty_collapse). Same unconditional phrasing in the HistoryTree.lean L7 title. The Statement lines beneath say 'given a letter', so borderline.",
+          "line": 1298,
+          "line_sha256": "020bfd35aa2492234c53dd64dc851f07d4cb35af81486b83565c2b839d5e18f9",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "/-! ### The history tree: rooted at ⊥ of the prefix order, collapsing onto the one-point loop -/",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Reading or section header).",
+          "run_id": "rc-hist-r2-opus",
+          "signature": "elaborated types in scratchpad recon2/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, index_checks.log; reader probes gen_probe.lean, fanin_probe.lean"
         },
         {
           "decl": "diagonal_grid_assignment (docstring)",
@@ -483528,6 +483643,42 @@
           "run_id": "rc-hist-r1-opus",
           "skipped": [],
           "started_utc": "2026-12-09T04:43:59+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "386ffc1bec386f5678f0487c7eeaa2bfbf007a4f",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "f04b1e81ce2ef94bbc1b1435056efe6e7e59da1a",
+              "path": "ZeroParadox/Order/HistoryTree.lean"
+            },
+            {
+              "git_blob_id": "7ed6d1e92ff17c7b31495e198854f31630d3761a",
+              "path": "ZeroParadox/Order/HistorySplit.lean"
+            },
+            {
+              "git_blob_id": "5a38da9cd0caf315521025919171d1d1ec9bf677",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "0f66307f97f191ac2369c60ed2c6777b1a0796cd",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-09T05:20:13+00:00",
+          "line_sha256": "ef54c764a0b2161bdfb0d4a9a89b6968108dd3d9bd0202328f1d2bdced457091",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "8a027ec7aae8088f84b314457eeaf494d96fd26c",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/8a027ec7aae8088f84b314457eeaf494d96fd26c.md"
+          },
+          "run_id": "rc-hist-r2-opus",
+          "skipped": [],
+          "started_utc": "2026-12-09T05:15:04+00:00"
         }
       ],
       "schema_version": "1"
@@ -484208,8 +484359,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6651,
-        "files": 300
+        "declarations": 6664,
+        "files": 301
       },
       "entries": [
         {
@@ -486655,6 +486806,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "02984614-630f-43bf-8473-39f2f682d42a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.HistFunctional",
+            "short": "HistFunctional"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.HistFunctional",
+            "short": "HistFunctional",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -569083,6 +569271,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "591e2fe5-9158-4d24-9eba-23b76bd98c8a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.mp1_base_is_branch_threshold",
+            "short": "mp1_base_is_branch_threshold"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.mp1_base_is_branch_threshold",
+            "short": "mp1_base_is_branch_threshold",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5921e6af-4076-4920-9270-6c0593807c97",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -572280,6 +572505,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5c5d6674-a5b9-4062-b0c3-e248830fcd46",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_iff_ontStates_embed",
+            "short": "hist_branches_iff_ontStates_embed"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_iff_ontStates_embed",
+            "short": "hist_branches_iff_ontStates_embed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -609661,6 +609923,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "84596242-c6c8-44d2-b444-7d2ded0571d3",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_of_embed",
+            "short": "hist_branches_of_embed"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_of_embed",
+            "short": "hist_branches_of_embed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8476e802-23b3-49ee-bc03-313380906fc3",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
@@ -619631,6 +619930,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "900eaebe-a787-41be-9ec5-fe1f86150e77",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branch_threshold",
+            "short": "hist_branch_threshold"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branch_threshold",
+            "short": "hist_branch_threshold",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -657301,6 +657637,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b5f35d5e-7a4a-4281-84d0-e459a193ac34",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branch_threshold_eq_states",
+            "short": "hist_branch_threshold_eq_states"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branch_threshold_eq_states",
+            "short": "hist_branch_threshold_eq_states",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b5fb4be3-c6c6-4fb8-bd10-ed6581d6e77d",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -659381,6 +659754,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b7f761c4-ce55-4083-ba5e-dcd0f941f1c4",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_iff_one_lt_card",
+            "short": "hist_branches_iff_one_lt_card"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_iff_one_lt_card",
+            "short": "hist_branches_iff_one_lt_card",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b7fb0025-da3e-4874-b5b2-51c3de2b193e",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -659818,6 +660228,43 @@
             ]
           },
           "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b8ad48c9-20af-420c-a625-6bc4c141017f",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_of_ne",
+            "short": "hist_branches_of_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_of_ne",
+            "short": "hist_branches_of_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -667219,6 +667666,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c059edd5-5c14-43c4-89aa-142ea32c6bde",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.branch_threshold_is_mp1_base",
+            "short": "branch_threshold_is_mp1_base"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.branch_threshold_is_mp1_base",
+            "short": "branch_threshold_is_mp1_base",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c063fac6-6bfc-4939-bbb9-6b833e9b1ae6",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -672719,6 +673203,43 @@
             ]
           },
           "reason": "PadicBallWave: ball integrals of every additive character of Z_p (general subgroup form), the paChar level, and continuous characters factor through paChar (2026-11-21).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c60ad378-c272-42d8-bc89-4c00d5ea4765",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_fin_functional_iff",
+            "short": "hist_fin_functional_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_fin_functional_iff",
+            "short": "hist_fin_functional_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -699580,6 +700101,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e10729ee-fb8c-4831-8274-3edf249ab41d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.branch_threshold_faithful_nonredundant",
+            "short": "branch_threshold_faithful_nonredundant"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.branch_threshold_faithful_nonredundant",
+            "short": "branch_threshold_faithful_nonredundant",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e1147f29-d402-4c79-8d03-5dbff6d3dbd8",
           "new": {
             "file": "ZeroParadox/Computability/SelfCopyReference.lean",
@@ -711273,6 +711831,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ebce3590-8c77-4ecc-8144-6e4862422f47",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_functional_iff_card_le_one",
+            "short": "hist_functional_iff_card_le_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_functional_iff_card_le_one",
+            "short": "hist_functional_iff_card_le_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ebdea1f8-dda3-458b-93f9-6a87e961dc34",
           "new": {
             "file": "ZeroParadox/Valuation/PoleCorners.lean",
@@ -715798,6 +716393,43 @@
             ]
           },
           "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f0dce6ed-83c1-4159-b50b-6079ac7e7958",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.subsingleton_of_isEmpty_ontStates_embed",
+            "short": "subsingleton_of_isEmpty_ontStates_embed"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.subsingleton_of_isEmpty_ontStates_embed",
+            "short": "subsingleton_of_isEmpty_ontStates_embed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
           "verify": {
             "axioms": null,
             "sorry_free": null
