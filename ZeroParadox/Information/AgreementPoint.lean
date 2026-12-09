@@ -22,7 +22,7 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ## Formal Overview (AI-assisted)
 § I pointers; § II the full tree on `β` splits at every node iff `β` is nontrivial, with the `Unit`
 control; § III both at every node of Cantor space; § IV the play from a node following a policy; § V one
-level deeper against playing; § VI ancestors that receive nothing. Long form: `AgreementPoint.md`.
+level deeper against playing; § VI depth-`n` words that no path begins with. Long form: `AgreementPoint.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -111,9 +111,12 @@ theorem cylinder_agree_and_branch (x : ℕ → Bool) (n : ℕ) :
 
 -- Reading: standard name: a policy `σ : List β → β` is a strategy in a one-player Gale–Stewart game and
 --   `cylResolve σ y n` the play from position `res y n` following it. The two-player twin is
---   `Descriptive.strategicPlay`, with uniqueness `eq_strategicPlay_of_followsOne_of_followsTwo` and the
---   length-indexed witness of `eq_playAgainstTwo_of_followsTwo` (google-deepmind/formal-papers@92f7e90c,
---   `PaperLib/SetTheory/FineStructureDeterminacy/GaleStewart/Basic.lean`); its plays start at `[]`.
+--   `Descriptive.strategicPlay`, with uniqueness `eq_strategicPlay_of_followsOne_of_followsTwo`, and the
+--   length-indexed witness sits in the definition `playAgainstTwo`, which `eq_playAgainstTwo_of_followsTwo`
+--   uses (google-deepmind/formal-papers@92f7e90c,
+--   `PaperLib/SetTheory/FineStructureDeterminacy/GaleStewart/Basic.lean`); its plays start at `[]`. The
+--   policy-free counterpart of `range_cylResolve` is `Cslib.ωSequence.cylinder_eq_prepend_range`
+--   (leanprover/cslib@573984db, `Cslib/Foundations/Data/OmegaSequence/Topology.lean`).
 
 section Play
 variable {β : Type*}
@@ -388,12 +391,15 @@ example (y : ℕ → Fin 3) (n : ℕ) :
 
 -- Reading: policy to play forgets (`cylResolve_not_injective`), and its backward map is a section only
 --   (`cylResolve_copy_not_retraction`); child to parent forgets (`cylinder_children_ne`), and the
---   `σ`-child of the parent is a section only (`cylinder_child_not_section`). The lossy direction is forward
---   on the first arrow and backward on the second.
+--   `σ`-child of the parent is a section only (`cylinder_child_not_section`). Both forgetful maps run toward
+--   the coarser object: policy to play, and child to parent.
 
 end Play
 
-/-! ### § VI. Ancestors that receive nothing -/
+/-! ### § VI. Depth-`n` words that no path begins with -/
+
+-- Reading: in the word tree the miss runs away from the root, from a word to its extensions
+--   (`missed_propagates`); a genealogy reading is fenced in `AgreementPoint.md`.
 
 -- Statement: Mathlib, a surjection from a finite type gives a cardinality bound; at `Fin k → (Fin n → β)`
 --   with `k < card β ^ n`, some depth-`n` word is the image of no `i` (pigeonhole).
