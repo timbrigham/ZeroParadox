@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): binary constant-weight codes on the stack tree; prepending a letter is the step of `pushHist Bool`, keeps Hamming distance and adds one to the weight iff the letter is `true`; lengthening, the first-letter split, shortening, the recursion A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w), complement, and the Echols certificate A(24,10,8) ≥ 39 by `decide`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): binary constant-weight codes on the stack tree; prepending a letter is the step of `pushHist Bool`; prepending the same bit to both words keeps Hamming distance, and prepending a letter adds one to the weight iff the letter is `true`; lengthening, the first-letter split, shortening, the recursion A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w), complement, and the Echols certificate A(24,10,8) ≥ 39 by `decide`. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Order.HistoryReverse
 import Mathlib.InformationTheory.Hamming
 import Mathlib.Tactic
@@ -74,9 +74,31 @@ theorem cons_is_pushHist_step {n : ℕ} (a : Bool) (x : Fin n → Bool) :
     (ZeroParadox.HistoryTree.pushHist Bool).step (List.ofFn x)
       (List.ofFn (Fin.cons a x : Fin (n + 1) → Bool)) :=
   ⟨a, List.ofFn_cons a x⟩
--- Reading: prepend is the push of the stack tree (`ZeroParadox/Order/HistoryReverse.lean`). Hamming
---   distance is not the prefix-agreement metric of the history tree: `hammingDist_cons_same` keeps the
---   distance where prepending one letter to both words lengthens their common prefix by one.
+-- Reading: prepend is the push of the stack tree (`ZeroParadox/Order/HistoryReverse.lean`), ordered by
+--   the suffix order (`reversePrefixSuffix`). Prepending the same letter to two distinct words of equal
+--   length keeps their common suffixes (first `example` below), so their meeting point in the stack tree
+--   stays put, as their Hamming distance does (`hammingDist_cons_same`). Hamming distance is still not
+--   the stack tree's agreement measure (second `example`).
+
+-- Statement: for distinct words of equal length, prepending the same letter to both keeps the set of
+-- their common suffixes.
+example (a : Bool) (x y s : List Bool) (hl : x.length = y.length) (hne : x ≠ y) :
+    (s <:+ a :: x ∧ s <:+ a :: y) ↔ (s <:+ x ∧ s <:+ y) := by
+  simp only [List.suffix_cons_iff]
+  constructor
+  · rintro ⟨h1 | h1, h2 | h2⟩
+    · exact absurd (List.cons.inj (h1.symm.trans h2)).2 hne
+    · have := h2.length_le; rw [h1] at this; simp at this; omega
+    · have := h1.length_le; rw [h2] at this; simp at this; omega
+    · exact ⟨h1, h2⟩
+  · rintro ⟨h1, h2⟩; exact ⟨Or.inr h1, Or.inr h2⟩
+
+-- Statement: CONTROL, two pairs at the same Hamming distance `2`, the first sharing the suffix
+-- `[false]`, the second not sharing it.
+example : hammingDist (![true, false, false] : Fin 3 → Bool) ![false, true, false] = 2 ∧
+    hammingDist (![true, false, false] : Fin 3 → Bool) ![false, false, true] = 2 ∧
+    ([false] <:+ [true, false, false] ∧ [false] <:+ [false, true, false]) ∧
+    ¬ ([false] <:+ [false, false, true]) := by decide
 -- Reading: bit-swap tabu search (Echols's `src/bit_swap_tabu.c`, derived from Rosin's CWBC) is no
 --   policy `List β → β` (`cylResolve`, `ZeroParadox/Information/AgreementPoint.lean`). The first unjustified step is reading its tabu rule
 --   as one: the rule FILTERS candidate moves, the move taken is a minimum over a conflicting pair
@@ -244,12 +266,14 @@ theorem card_shorten_of_all_false {n : ℕ} {C : Finset (Fin (n + 1) → Bool)}
 /-! ### § IV. The largest code size `A(n,d,w)` and the recursion -/
 
 /-- `Statement:` `A(n,d,w)`, the largest size of a binary constant-weight code of length `n`,
-weight `w` and distance at least `d`, as a `Finset.sup` over all codes. -/
+weight `w` and distance at least `d`, as a `Finset.sup` over all codes; the construction of
+formal-papers `Coding.maxConstantWeightCodeCard` (`ZeroParadox/Order/HistoryCode.md`). -/
 def maxConstWeightCode (n d w : ℕ) : ℕ :=
   ((Finset.univ : Finset (Finset (Fin n → Bool))).filter fun C => IsConstWeightCode C w d).sup
     Finset.card
 
-/-- `Statement:` every code of weight `w` and distance at least `d` has size at most `A(n,d,w)`. -/
+/-- `Statement:` every code of weight `w` and distance at least `d` has size at most `A(n,d,w)`. The
+formal-papers analogue is `Coding.IsConstantWeightCode.card_le_maxConstantWeightCodeCard_fin`. -/
 theorem card_le_maxConstWeightCode {n d w : ℕ} {C : Finset (Fin n → Bool)}
     (h : IsConstWeightCode C w d) : C.card ≤ maxConstWeightCode n d w :=
   Finset.le_sup (f := Finset.card) (Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩)
