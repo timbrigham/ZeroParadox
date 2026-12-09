@@ -458590,6 +458590,58 @@
           "signature": "elaborated types in scratchpad rc/AgreementPoint_full.log and rc/NormalBand_full.log"
         },
         {
+          "decl": "branch_threshold_faithful_nonredundant",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "05f58adb79ef72eb01650c8fd639cb587c4901509085d29eec1068a92e2bcdea",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "a2d8acd8ad38cc444a4fee7c40f3bef9da388f67",
+          "id": "rc-alpha-r1-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The branching threshold never mentions OntologicalStates (hist_branch_threshold's type; witness Fin 2); the embedding iff holds verbatim with Bool, so the 'structural link' is a fact about any two-element type, not OntologicalStates specifically. Sibling: DieCannotBe L5696 inherits the framing.",
+          "line": 145,
+          "line_sha256": "05f58adb79ef72eb01650c8fd639cb587c4901509085d29eec1068a92e2bcdea",
+          "path": "ZeroParadox/Order/HistoryAlphabet.lean",
+          "prose": "-- Reading: both thresholds equal 2 because both reduce to `OntologicalStates` having two elements;",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Reading or section header).",
+          "run_id": "rc-alpha-r1-opus",
+          "signature": "elaborated types in scratchpad recon_sig2.log, *_ex.log, recon_index_checks.log; reader probe: example (b) : not HistFunctional b iff Nonempty (Bool embeds in b) elaborated via Fintype.equivOfCardEq"
+        },
+        {
+          "decl": "hist_functional_iff_card_le_one",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c5a4a3b550fc9492a196e75bf2ec25ca4b64dfcd1b6ed7489118205cbe838508",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "a2d8acd8ad38cc444a4fee7c40f3bef9da388f67",
+          "id": "rc-alpha-r1-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Ambiguous direction: if 'run backward' means the child-to-parent step, that is a function at every alphabet (hist_no_fanIn), so 'at one letter' is false; only the reading 'the iff read right to left' is correct.",
+          "line": 53,
+          "line_sha256": "c5a4a3b550fc9492a196e75bf2ec25ca4b64dfcd1b6ed7489118205cbe838508",
+          "path": "ZeroParadox/Order/HistoryAlphabet.lean",
+          "prose": "-- Reading: run backward, the step is a function at one letter, where the tree is a single path,",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Reading or section header).",
+          "run_id": "rc-alpha-r1-opus",
+          "signature": "elaborated types in scratchpad recon_sig2.log, *_ex.log, recon_index_checks.log; reader relied on compiled signatures of hist_no_fanIn and noFanIn_iff_parent_unique (own probe had a typo, not rerun)"
+        },
+        {
           "decl": "section header L93",
           "diff_kind": "scope_widened",
           "dispositions": [
@@ -483679,6 +483731,46 @@
           "run_id": "rc-hist-r2-opus",
           "skipped": [],
           "started_utc": "2026-12-09T05:15:04+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "d291a13642e6176dd9a34f0cfb2f7bff2a6a64ef",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "a2d8acd8ad38cc444a4fee7c40f3bef9da388f67",
+              "path": "ZeroParadox/Order/HistoryAlphabet.lean"
+            },
+            {
+              "git_blob_id": "3935754fefd5a5437e73b58d14e7db7dd55c736c",
+              "path": "ZeroParadox/Order/HistoryTree.lean"
+            },
+            {
+              "git_blob_id": "17e9eeadccb649735ac55a2ad9d092d660022fe9",
+              "path": "ZeroParadox/Information/AgreementPoint.lean"
+            },
+            {
+              "git_blob_id": "4c28a4cac597b54ed35b6a9c5cddf016cffc6d35",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "0bd3eff869f1a03ed12826c8e439d8d47b93cad1",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-09T12:40:09+00:00",
+          "line_sha256": "655a201f50888977812d14a743e8130162072483fef5b926b797eb1ba4e7b160",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "9a3da4f0109ad0746c198f059c8a4300fb48e14d",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/9a3da4f0109ad0746c198f059c8a4300fb48e14d.md"
+          },
+          "run_id": "rc-alpha-r1-opus",
+          "skipped": [],
+          "started_utc": "2026-12-09T12:36:21+00:00"
         }
       ],
       "schema_version": "1"
@@ -484359,8 +484451,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6664,
-        "files": 301
+        "declarations": 6721,
+        "files": 303
       },
       "entries": [
         {
@@ -490521,6 +490613,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "067a037d-472e-482e-a1ef-b55cec2a12c3",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverse_stackTip",
+            "short": "reverse_stackTip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverse_stackTip",
+            "short": "reverse_stackTip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -502031,6 +502160,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "11f8e608-49c3-4d18-99fd-d2018f7764d3",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWordTip_stepBack",
+            "short": "cutWordTip_stepBack"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWordTip_stepBack",
+            "short": "cutWordTip_stepBack",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "120155ed-4ae1-4023-8a54-0745b79e2c7e",
           "new": {
@@ -505100,6 +505266,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "14c55631-eefa-45ce-b183-900a2cfe087f",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.deepen_idem",
+            "short": "deepen_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.deepen_idem",
+            "short": "deepen_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "14e37f7a-fca4-487e-ad86-7d4429e31cc2",
           "new": {
             "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
@@ -505275,6 +505478,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "153be0d6-c93d-491d-ae00-998ff1ed146f",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlayTipHom",
+            "short": "padPlayTipHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlayTipHom",
+            "short": "padPlayTipHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -511202,6 +511442,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1b493277-281b-4d61-9ce0-b16df6ce1534",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.deepen",
+            "short": "deepen"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.deepen",
+            "short": "deepen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1b55e242-a905-4e2e-a999-77420e2b8862",
           "new": {
             "file": "ZeroParadox/Information/EnsembleTape.lean",
@@ -511302,6 +511579,43 @@
             ]
           },
           "reason": "Ruling 281 (batch Q6 D, 2026-11-15, plus Tim's same-day class addition): one tape-to-program decoder (gapDecode, the gap after the start bit read as a code number, ONE CHOICE among many) and the predicate ReachesEveryCode it witnesses; any member reaches the self-printing universal codes with positive probability; controls: constant decoder and gapDecode at p = 1 are non-members (GapDecoder.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1b5b9f8a-04bb-4cc5-b4f9-1892187c848f",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fillL_reverse",
+            "short": "fillL_reverse"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fillL_reverse",
+            "short": "fillL_reverse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -515132,6 +515446,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "1fe00c6b-dd6a-4581-a617-8361f8a0f771",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_length",
+            "short": "relabel_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_length",
+            "short": "relabel_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "1fe2ebad-08a8-4907-93de-8167bef928b5",
           "new": {
@@ -516526,6 +516877,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "21460897-9ba2-4759-be2c-8da791299b23",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabelAux",
+            "short": "relabelAux"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabelAux",
+            "short": "relabelAux",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "214d24a0-9f48-4adf-be17-918e393eb84f",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -516781,6 +517169,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "21bdc8ea-9ac9-49d4-becf-2063693181da",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_tip",
+            "short": "relabel_tip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_tip",
+            "short": "relabel_tip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -518140,6 +518565,43 @@
             ]
           },
           "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "235dcee6-b610-469f-bacf-724659407991",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWordTipHom",
+            "short": "cutWordTipHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWordTipHom",
+            "short": "cutWordTipHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -532882,6 +533344,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "32a12b0d-b61d-4a5f-bedd-f40854c43306",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_iff_embed_of_card_two",
+            "short": "hist_branches_iff_embed_of_card_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_iff_embed_of_card_two",
+            "short": "hist_branches_iff_embed_of_card_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "32a24bb4-40e1-41e6-bf8e-3d20dd86aaeb",
           "new": {
             "file": "ZeroParadox/Information/BrudnoBridge.lean",
@@ -535888,6 +536387,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "35e89c95-abfc-46a4-bf40-5dbe451bc865",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverseTipHom",
+            "short": "reverseTipHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverseTipHom",
+            "short": "reverseTipHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "35ee0576-54fb-45a7-ab51-f996bc18623c",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -537294,6 +537830,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "37bc1468-0518-4905-b538-641802eb229c",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pushHist",
+            "short": "pushHist"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pushHist",
+            "short": "pushHist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "37c13493-82ab-4f05-960f-df4e35d15368",
           "new": {
             "file": "ZeroParadox/Category/LawvereTaboo.lean",
@@ -538134,6 +538707,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3875dd67-62a4-49aa-aec4-493cb485bab7",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverseStackHom",
+            "short": "reverseStackHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverseStackHom",
+            "short": "reverseStackHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -539497,6 +540107,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3a081c3c-6e7c-4bb8-9504-62307d8f2711",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabelAux_snoc",
+            "short": "relabelAux_snoc"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabelAux_snoc",
+            "short": "relabelAux_snoc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -547194,6 +547841,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "42768bb5-9ce8-49f2-962f-47ce155bf4ad",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fillL",
+            "short": "fillL"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fillL",
+            "short": "fillL",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "42915639-6d74-4c5d-8abd-6df8db23b0e6",
           "new": {
             "file": "ZeroParadox/Order/UpAndOver.lean",
@@ -547788,6 +548472,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4311a5cc-eff9-468c-94e2-0b6cffe4aded",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.isEmpty_ontStates_embed_of_subsingleton",
+            "short": "isEmpty_ontStates_embed_of_subsingleton"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.isEmpty_ontStates_embed_of_subsingleton",
+            "short": "isEmpty_ontStates_embed_of_subsingleton",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -551918,6 +552639,43 @@
             ]
           },
           "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "472b9311-c6a4-410a-bc8e-d6e6c5d62071",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_fill",
+            "short": "relabel_fill"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_fill",
+            "short": "relabel_fill",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -570661,6 +571419,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5a775a72-e3b7-4e1c-82b4-ca544c338ac8",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.wordsEquivFollows",
+            "short": "wordsEquivFollows"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.wordsEquivFollows",
+            "short": "wordsEquivFollows",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5a808fff-a147-44c9-8044-997edc29faf1",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -578023,6 +578818,80 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "62073291-d94d-4de9-b190-ec57b207177a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tipRoute",
+            "short": "tipRoute"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tipRoute",
+            "short": "tipRoute",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6214e992-9fe8-4a94-a9b9-58df8c1605d3",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tipRoute_tip",
+            "short": "tipRoute_tip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tipRoute_tip",
+            "short": "tipRoute_tip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "621cb968-0835-4773-ba42-469c2cd7cfea",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTape.lean",
@@ -579442,6 +580311,43 @@
             ]
           },
           "reason": "Dial.lean § X (ruling 129, 2026-11-28): on the Cantor group N -> Bool, a probability measure preserved by every xor translation is a Haar measure and equals fairTape (uniqueness of the Haar probability measure); fairTape is a Haar measure; iff form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "63e1efd4-e459-48e0-bf22-795126c9f872",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_nil",
+            "short": "relabel_nil"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_nil",
+            "short": "relabel_nil",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -586502,6 +587408,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6b59c3c3-92aa-4425-a509-0b3dcc3da180",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_deepen",
+            "short": "cutWord_deepen"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_deepen",
+            "short": "cutWord_deepen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6b606b15-ca57-4bf0-8ac2-c9d16753b7a3",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -587394,6 +588337,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6c30e12f-923a-43f5-9485-ae809b596ab7",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel",
+            "short": "relabel"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel",
+            "short": "relabel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6c364375-7f6c-49a0-ac35-9df42f349de3",
           "new": {
@@ -587605,6 +588585,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6c7e3513-180a-4138-99e5-617820659ea6",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_iff_embed_of_equiv_bool",
+            "short": "hist_branches_iff_embed_of_equiv_bool"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_iff_embed_of_equiv_bool",
+            "short": "hist_branches_iff_embed_of_equiv_bool",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -592992,6 +594009,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "72ab5d72-3cfd-4372-ac3f-b3773ca5eb75",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_cutWord_deepen",
+            "short": "padPlay_cutWord_deepen"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_cutWord_deepen",
+            "short": "padPlay_cutWord_deepen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "72bebead-4dad-4e01-a624-df140aaa5b4b",
           "new": {
@@ -593275,6 +594329,43 @@
             ]
           },
           "reason": "Arc n (D-1202-11): cover count of a least element as an order-isomorphism invariant; infinitely many covers at the least element of End (ZeroParadox/Valuation/Interleave.lean section III).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "730e67eb-8bb7-4bac-879b-06c5c5d1adbc",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.swapL",
+            "short": "swapL"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.swapL",
+            "short": "swapL",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -593920,6 +595011,43 @@
             ]
           },
           "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "73b52bee-8d29-4a0e-a5f5-62f068544e70",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabelAux_length",
+            "short": "relabelAux_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabelAux_length",
+            "short": "relabelAux_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -598822,6 +599950,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "787bfc7a-daf1-4d8b-baba-6babf440f1ed",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.swapL_swapL",
+            "short": "swapL_swapL"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.swapL_swapL",
+            "short": "swapL_swapL",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "788218ab-ae3d-4b72-9cf4-aced2e96fdb0",
           "new": {
             "file": "ZeroParadox/Order/AdjointTemplate.lean",
@@ -602910,6 +604075,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7d60935b-45cb-4129-9e99-f58ef82ea0b0",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_snoc",
+            "short": "relabel_snoc"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_snoc",
+            "short": "relabel_snoc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7d7b1d68-e7d3-4cfe-9052-d180ae81ec1e",
           "new": {
             "file": "ZeroParadox/Ordinal/UniverseZoom.lean",
@@ -603828,6 +605030,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7e24caec-5bce-411e-b794-82ff024e50c5",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverse_tip",
+            "short": "reverse_tip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverse_tip",
+            "short": "reverse_tip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7e299e87-5dc4-4924-b88f-cb63c9bd60e8",
           "new": {
             "file": "ZeroParadox/State/QubitMerminSquare.lean",
@@ -604331,6 +605570,43 @@
             ]
           },
           "reason": "Die extension: OVER selection (data/total), OVER trichotomy at a point, fan-in and reversal (Die.lean § VIII-X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7ef6a897-4d5a-4904-a284-9f3fb4f91efb",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.swapL_self",
+            "short": "swapL_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.swapL_self",
+            "short": "swapL_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611828,6 +613104,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "86406ad3-ed9f-4e74-aeff-9b362ebfb6ee",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.stackTip_idem",
+            "short": "stackTip_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.stackTip_idem",
+            "short": "stackTip_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "864c22d4-b1cf-4222-a48c-1879ec2e29ae",
           "new": {
             "file": "ZeroParadox/Order/HistoryTree.lean",
@@ -613494,6 +614807,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "883a244e-91aa-4e33-a084-95e549ce5634",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.stackTip",
+            "short": "stackTip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.stackTip",
+            "short": "stackTip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "883a6673-80c6-4234-970b-0f7de7c62c7f",
           "new": {
             "file": "ZeroParadox/Valuation/OneWayFlow.lean",
@@ -613856,6 +615206,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "889f7787-5882-4f2b-abb1-af7dc5ae60c1",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.deepMotion",
+            "short": "deepMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.deepMotion",
+            "short": "deepMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -618337,6 +619724,80 @@
             ]
           },
           "reason": "Epsilon0LeastFP.lean (2026-10-04, lane Q): cells of nfp (omega^.) as widths — first cell = Iic eps0; successor cell (eps_o, eps_(o+1)) order-isomorphic to Iio eps_(o+1), width eps_(o+1); eps0 countable. From probes_2026-10-04/CellWidth.lean.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8e464952-3e87-49a2-ab5b-38edfca180a4",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reversePrefixSuffix",
+            "short": "reversePrefixSuffix"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reversePrefixSuffix",
+            "short": "reversePrefixSuffix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8e4a6904-c2f3-4459-8137-626dc9967157",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fillL_length",
+            "short": "fillL_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fillL_length",
+            "short": "fillL_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -626903,6 +628364,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "96ce574b-96c3-457b-9dce-ab79d54bee8d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_of_bool_embed",
+            "short": "hist_branches_of_bool_embed"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branches_of_bool_embed",
+            "short": "hist_branches_of_bool_embed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "96ceed95-7d68-4432-899f-e6957871c468",
           "new": {
             "file": "ZeroParadox/Order/CoverGap.lean",
@@ -630874,6 +632372,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9aa152d1-4034-4609-9d47-d7fd361d897b",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.stackTipMotion",
+            "short": "stackTipMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.stackTipMotion",
+            "short": "stackTipMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9aa50498-c337-41f5-8447-b46fbfaca9fc",
           "new": {
             "file": "ZeroParadox/DieSameness.lean",
@@ -633351,6 +634886,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "9d4baeac-7dfd-4c28-95ec-cb1eb2b0c37c",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_cylResolve_fill",
+            "short": "cutWord_cylResolve_fill"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_cylResolve_fill",
+            "short": "cutWord_cylResolve_fill",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "9d58b797-4676-46c5-9298-a295a1059225",
           "new": {
@@ -634039,6 +635611,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9e141fe5-9a14-49bb-810e-636dd90dee1d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverseTipIso",
+            "short": "reverseTipIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverseTipIso",
+            "short": "reverseTipIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -647335,6 +648944,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "abe2f01f-b643-4e70-ab41-9251cf79b18a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_relabel",
+            "short": "relabel_relabel"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_relabel",
+            "short": "relabel_relabel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "abf5154f-92e2-48a5-a052-cdf90cfca57f",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTape.lean",
@@ -650161,6 +651807,43 @@
             ]
           },
           "reason": "Land TapeHalting: toComp (det w) halts exactly at the first firing, equals the slot run's crossing step, a.s. under trials p with 0 < p, and depth endVal (2026-11-10).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "aede2ee2-3e78-4add-b34d-45b890cc9300",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branch_threshold_bool",
+            "short": "hist_branch_threshold_bool"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryAlphabet.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_branch_threshold_bool",
+            "short": "hist_branch_threshold_bool",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -655217,6 +656900,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b39538fc-acd2-4490-9663-b61e56ae1d93",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_tip",
+            "short": "padPlay_tip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_tip",
+            "short": "padPlay_tip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -663426,6 +665146,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bbcd9056-4e98-4f6e-93ed-83a9e06d4b26",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_succ",
+            "short": "cutWord_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_succ",
+            "short": "cutWord_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bbd5d916-346e-4c07-b2cb-534928dc73d9",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -664685,6 +666442,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "bd29c97e-89c7-4f33-b210-a913fca79352",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverseHistIso",
+            "short": "reverseHistIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverseHistIso",
+            "short": "reverseHistIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "bd2c10e0-2e1f-4724-b685-3919f593eee4",
           "new": {
@@ -665077,6 +666871,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bdacef61-de1c-4cc7-b26d-9cb1557f2799",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverse_res",
+            "short": "reverse_res"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverse_res",
+            "short": "reverse_res",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -668283,6 +670114,43 @@
             ]
           },
           "reason": "c123-digit-tape: Z_[2] digit tape is a homeomorphism to End conjugating x2 to boundaryDouble (DepthIsWait § V); depth law through padicTape (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c10f1788-1e24-4bcc-ae87-7ed56b0fcddd",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cylResolve_of_followsFrom_le",
+            "short": "cylResolve_of_followsFrom_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cylResolve_of_followsFrom_le",
+            "short": "cylResolve_of_followsFrom_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -675858,6 +677726,43 @@
             ]
           },
           "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c8e35846-8850-40c8-bcbf-39e43ce52c9a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_self",
+            "short": "relabel_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabel_self",
+            "short": "relabel_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -688343,6 +690248,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d53b09fd-434e-4bdd-ab28-008af3103233",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverse_fill",
+            "short": "reverse_fill"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.reverse_fill",
+            "short": "reverse_fill",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d53d60ac-1b22-4363-af79-81c499dc8a7e",
           "new": {
             "file": "ZeroParadox/Multihomed/WeylTwist.lean",
@@ -692042,6 +693984,43 @@
             ]
           },
           "reason": "Die quotients carrying UP: UpCompat, quotUp, landing transfer, identity-UP reduction to quot",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d8fd1d0a-7dc1-4ee5-b463-12298a5da5db",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tipMotionIso",
+            "short": "tipMotionIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tipMotionIso",
+            "short": "tipMotionIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -695854,6 +697833,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dcc3bb3e-920d-4d84-afe6-28964589edb0",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabelHom",
+            "short": "relabelHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.relabelHom",
+            "short": "relabelHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dccc15ad-e035-41dc-9228-62d8fccd9ceb",
           "new": {
             "file": "ZeroParadox/Order/AdjointTemplate.lean",
@@ -696324,6 +698340,43 @@
             ]
           },
           "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dd248c26-7fb2-4b9c-9c79-bc1b862af3d9",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWordTip_comp_padPlayTip",
+            "short": "cutWordTip_comp_padPlayTip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWordTip_comp_padPlayTip",
+            "short": "cutWordTip_comp_padPlayTip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -703170,6 +705223,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e3f72397-bf65-48c4-a2ee-7cae3b1080a9",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.swapL_left",
+            "short": "swapL_left"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.swapL_left",
+            "short": "swapL_left",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e404ea70-fb7e-432c-a4ca-abc4bbc8d4ce",
           "new": {
@@ -705308,6 +707398,43 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e626e564-dd92-4df0-9ec4-f2506eb376ec",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fill_succ_eq_append",
+            "short": "fill_succ_eq_append"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTip.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fill_succ_eq_append",
+            "short": "fill_succ_eq_append",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -711712,6 +713839,43 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ebc12bc7-783b-4f5c-8c4a-dad5fba25b26",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.comp_reverse_eq_iff",
+            "short": "comp_reverse_eq_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.comp_reverse_eq_iff",
+            "short": "comp_reverse_eq_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -723868,6 +726032,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f86aa483-6a58-4d92-8858-50a60192e99c",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.id_upStrict_iff",
+            "short": "id_upStrict_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryReverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.id_upStrict_iff",
+            "short": "id_upStrict_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
           "verify": {
             "axioms": null,
             "sorry_free": null

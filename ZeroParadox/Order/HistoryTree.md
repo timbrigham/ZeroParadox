@@ -1,6 +1,6 @@
 # The history tree: prior art, directions and fences
 
-Ride-along for `ZeroParadox/Order/HistoryTree.lean` and `ZeroParadox/Order/HistorySplit.lean`. The Lean files hold the declarations, the Engineer's Take
+Ride-along for `ZeroParadox/Order/HistoryTree.lean` and `ZeroParadox/Order/HistorySplit.lean` (and see `ZeroParadox/Order/HistoryTip.md`, `ZeroParadox/Order/HistoryReverse.md`). The Lean files hold the declarations, the Engineer's Take
 and a `Statement:` per declaration; this file holds the standard framing, the search record and the fences.
 
 ## Standard framing
@@ -96,10 +96,11 @@ the direction. `Unit` under `cylResolve`: one play for every policy (`cylResolve
   (`rebaseHom`, `squashHom`). The count six matches nothing built here.
 - Reading: the history tree is where the policy play from a cut is split: a commit is the cut, and the play
   from it is recovered by `padPlay` (`padPlay_cutWord`).
-- First unjustified step, recorded as such: no map between `tipMotion` and `cylResolveMotion` was built. `tip`
-  has a finite horizon `N` with no counterpart there, and its `σ` reads the word forward while `cylResolve`'s
-  `σ` reads the reversed history. The splitting needs `[Inhabited β]` for the padding letter, and its carrier
-  is route × depth with all depths summed, not one `cylResolveMotion` with its free step relation `st`.
+- The step recorded here as first unjustified, the map between `tipMotion` and the play, is built in
+  `ZeroParadox/Order/HistoryTip.lean`: the horizon `N` is matched by `deepen`, the reading order by
+  `σ ∘ List.reverse` (`cutWord_deepen`, `cutWordTipHom`, `padPlayTipHom`; with `σ` on both sides it fails, the
+  `decide` control there), and the carrier is route × depth (`deepMotion`), not one `cylResolveMotion`. The
+  change of reading order itself is `ZeroParadox/Order/HistoryReverse.lean` (`reverseTipIso`).
 - Reading: what this model does not see. Letters are context-free, so a diff that changes or conflicts on a
   new base, and a revert that conflicts, are outside it.
 - Reading: restoring to an earlier state, counted as an edge, lands on a new word (`restore_edge_new`) whose

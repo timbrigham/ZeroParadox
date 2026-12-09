@@ -174,7 +174,7 @@ theorem hist_unit_eq_ofFun (w v : List Unit) :
 example : ¬ ∀ w v v', (hist Bool).step w v → (hist Bool).step w v' → v = v' := by
   rw [hist_functional_iff]; intro h; exact absurd (Subsingleton.elim true false) (by decide)
 -- Reading: as relations, every inhabited alphabet collapses onto the same loop
---   (`hist_total_bisim`); one letter is singled out only once the step is a function.
+--   (`hist_collapse_bisim`); one letter is singled out only once the step is a function.
 
 /-! ### § V. Controls on the carrier `List Unit` -/
 
