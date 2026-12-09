@@ -43,7 +43,8 @@ instance {n : ℕ} (C : Finset (Fin n → Bool)) (w d : ℕ) : Decidable (IsCons
 
 /-! ### § I. Prepend: the step of the stack tree -/
 
-/-- `Statement:` `hammingDist (cons a x) (cons b y) = hammingDist x y + [a ≠ b]`. -/
+/-- `Statement:` `hammingDist (cons a x) (cons b y) = hammingDist x y + [a ≠ b]`. Same statement
+(here at `Bool`) and proof as TauCeti `hammingDist_cons`. -/
 theorem hammingDist_cons_cons {n : ℕ} (a b : Bool) (x y : Fin n → Bool) :
     hammingDist (Fin.cons a x : Fin (n + 1) → Bool) (Fin.cons b y) =
       hammingDist x y + if a = b then 0 else 1 := by
@@ -60,7 +61,8 @@ theorem hammingDist_cons_true_false {n : ℕ} (x y : Fin n → Bool) :
     hammingDist (Fin.cons true x : Fin (n + 1) → Bool) (Fin.cons false y) = hammingDist x y + 1 := by
   simp [hammingDist_cons_cons]
 
-/-- `Statement:` `weight (cons a x) = weight x + 1` if `a = true`, and `weight x` otherwise. -/
+/-- `Statement:` `weight (cons a x) = weight x + 1` if `a = true`, and `weight x` otherwise. The
+`weight` analogue of TauCeti `hammingNorm_cons`, with the same first proof step. -/
 theorem weight_cons {n : ℕ} (a : Bool) (x : Fin n → Bool) :
     weight (Fin.cons a x : Fin (n + 1) → Bool) = weight x + if a then 1 else 0 := by
   simp only [weight, Finset.card_filter, Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ]
@@ -74,9 +76,9 @@ theorem cons_is_pushHist_step {n : ℕ} (a : Bool) (x : Fin n → Bool) :
   ⟨a, List.ofFn_cons a x⟩
 -- Reading: prepend is the push of the stack tree (`ZeroParadox/Order/HistoryReverse.lean`). Hamming
 --   distance is not the prefix-agreement metric of the history tree: `hammingDist_cons_same` keeps the
---   distance where a common first letter lengthens the common prefix.
--- Reading: bit-swap tabu search (Rosin, arXiv:2603.00174) is no policy `List β → β` (`cylResolve`,
---   `ZeroParadox/Information/AgreementPoint.lean`). The first unjustified step is reading its tabu rule
+--   distance where prepending one letter to both words lengthens their common prefix by one.
+-- Reading: bit-swap tabu search (Echols's `src/bit_swap_tabu.c`, derived from Rosin's CWBC) is no
+--   policy `List β → β` (`cylResolve`, `ZeroParadox/Information/AgreementPoint.lean`). The first unjustified step is reading its tabu rule
 --   as one: the rule FILTERS candidate moves, the move taken is a minimum over a conflicting pair
 --   drawn at random, and many move histories reach one code, where `hist_no_fanIn` forbids fan-in.
 
