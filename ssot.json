@@ -458642,6 +458642,32 @@
           "signature": "elaborated types in scratchpad recon_sig2.log, *_ex.log, recon_index_checks.log; reader relied on compiled signatures of hist_no_fanIn and noFanIn_iff_parent_unique (own probe had a typo, not rerun)"
         },
         {
+          "decl": "cutWord_deepen",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0e320df6589b96cbe0ef9440f7611d1be0c44d280a2524a900de79b54f5acfb6",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "2423e6c2a8403163917cbaedda70450462e7c506",
+          "id": "rc-alpha-r2-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "'with σ on both sides it fails' reads as universal; it fails for some σ (the headD control, L195) and holds for every reversal-invariant σ (§ V L200-204, comp_reverse_eq_iff). Sibling wording: DieCannotBe L5699 'CONTROL the same σ on both sides fails'.",
+          "line": 93,
+          "line_sha256": "0e320df6589b96cbe0ef9440f7611d1be0c44d280a2524a900de79b54f5acfb6",
+          "path": "ZeroParadox/Order/HistoryTip.lean",
+          "prose": "-- Reading: `tip` reads the word oldest letter first, `cylResolve` reads `PiNat.res`, newest letter first, so the square closes through `σ ∘ List.reverse`; with `σ` on both sides it fails (§ V).",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Reading).",
+          "run_id": "rc-alpha-r2-opus",
+          "signature": "elaborated types in scratchpad recon_r2_sig.log, *_ex_r2.log; reader probe: example (b : β) N p : cutWord (deepen (fun _ => b) N p) = tip (fun _ => b) N (cutWord p) := cutWord_deepen _ N p elaborated"
+        },
+        {
           "decl": "section header L93",
           "diff_kind": "scope_widened",
           "dispositions": [
@@ -483771,6 +483797,50 @@
           "run_id": "rc-alpha-r1-opus",
           "skipped": [],
           "started_utc": "2026-12-09T12:36:21+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "152d5a222b83136dd2360523c239847e850ff27c",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "2423e6c2a8403163917cbaedda70450462e7c506",
+              "path": "ZeroParadox/Order/HistoryTip.lean"
+            },
+            {
+              "git_blob_id": "40e7e14c18e274039fcfb7b87ecc088a0b0002b6",
+              "path": "ZeroParadox/Order/HistoryReverse.lean"
+            },
+            {
+              "git_blob_id": "7c64f38fc797379326ad5d0149b349be4505411e",
+              "path": "ZeroParadox/Order/HistoryAlphabet.lean"
+            },
+            {
+              "git_blob_id": "21fedde19bed22ef8eb5394af2cdd2b8acccee73",
+              "path": "ZeroParadox/Order/HistoryTree.lean"
+            },
+            {
+              "git_blob_id": "7e362fcc0b693b630fec6a11e87ca7abb05d42c1",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "49bf89478a6ab98925aeeeb30a57e9d74f1754c1",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-09T13:40:00+00:00",
+          "line_sha256": "eb3ca9829837c516d85e86e917f94ebc607a77df455207297a9dfe497f5f4845",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "f015a04541b38f62d14ad6201cbaca6c06aeb225",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/f015a04541b38f62d14ad6201cbaca6c06aeb225.md"
+          },
+          "run_id": "rc-alpha-r2-opus",
+          "skipped": [],
+          "started_utc": "2026-12-09T13:21:07+00:00"
         }
       ],
       "schema_version": "1"
@@ -484451,8 +484521,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6721,
-        "files": 303
+        "declarations": 6763,
+        "files": 304
       },
       "entries": [
         {
@@ -487044,6 +487114,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "02bbef82-796d-43e2-8236-f67c8ba8299c",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_eq_listHammingDist",
+            "short": "hammingDist_eq_listHammingDist"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_eq_listHammingDist",
+            "short": "hammingDist_eq_listHammingDist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -492421,6 +492528,43 @@
             ]
           },
           "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0870c5a0-b426-4e84-92db-3ebd7ac1ad20",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.consEmb_apply",
+            "short": "consEmb_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.consEmb_apply",
+            "short": "consEmb_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -520407,6 +520551,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "25508f42-9e78-4a95-966e-5e006dcfdb8b",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.isConstWeightCode_lengthen_iff",
+            "short": "isConstWeightCode_lengthen_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.isConstWeightCode_lengthen_iff",
+            "short": "isConstWeightCode_lengthen_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "255339ae-96e8-47a8-8512-74e71cfc29b8",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -538235,6 +538416,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "382d2a45-aa93-4458-9a1c-198d54fc6c8b",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_lengthen",
+            "short": "card_lengthen"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_lengthen",
+            "short": "card_lengthen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "382e842b-5ce5-42a4-8849-a421e8c20fb8",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTapeSnap.lean",
@@ -546960,6 +547178,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4158c800-8e73-4b77-acd0-879b0ea0d5b2",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.cons_is_pushHist_step",
+            "short": "cons_is_pushHist_step"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.cons_is_pushHist_step",
+            "short": "cons_is_pushHist_step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "415e1f11-06c0-461d-b4b3-ab6fd6f5eb8c",
           "new": {
             "file": "ZeroParadox/State/DieProjection.lean",
@@ -552613,6 +552868,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "471b607b-b972-44ff-bcbf-55d6744f49da",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsCode",
+            "short": "echolsCode"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsCode",
+            "short": "echolsCode",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4724de9d-344d-4795-b2c2-eecafb512c6d",
           "new": {
             "file": "ZeroParadox/Multihomed/WeylTwist.lean",
@@ -554984,6 +555276,43 @@
             ]
           },
           "reason": "D-22: promote the involutive-fork witnesses from private/physics-bridge into a tracked file so Wall.lean's NO-GO table row is citable",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4983d759-4f0f-45b5-8285-127ec5772c1e",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.maxConstWeightCode",
+            "short": "maxConstWeightCode"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.maxConstWeightCode",
+            "short": "maxConstWeightCode",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -560207,6 +560536,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4f122f12-5480-4c34-a241-02520332f790",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.complEmb",
+            "short": "complEmb"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.complEmb",
+            "short": "complEmb",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4f1583d7-b1ca-4155-9f01-536375d9de5f",
           "new": {
             "file": "ZeroParadox/Computability/OutputSeparates.lean",
@@ -560528,6 +560894,43 @@
             ]
           },
           "reason": "WeylTwist fix round 1 (Tim ruling D-1206-7, 2026-12-06): dTwist_conj_mul under u != 0 only, its u = 0 control, bendTwist_conj for every c, bendFive_conj on all of C via weyl_char; shared mathematics only",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4f48d29a-3a52-44ef-844b-b5dbf0aebe82",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.isConstWeightCode_firstLetterBranch",
+            "short": "isConstWeightCode_firstLetterBranch"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.isConstWeightCode_firstLetterBranch",
+            "short": "isConstWeightCode_firstLetterBranch",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -564004,6 +564407,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "52ac2cfd-58e6-4360-a2b0-9b0fc93c69e2",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_complWord",
+            "short": "hammingDist_complWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_complWord",
+            "short": "hammingDist_complWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -573752,6 +574192,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5cd1b95e-70d1-438d-9ccc-18832f977765",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.complEmb_apply",
+            "short": "complEmb_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.complEmb_apply",
+            "short": "complEmb_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5cdca064-1208-4e2a-8e21-ce50ccb94078",
           "new": {
             "file": "ZeroParadox/Valuation/BottomInvariant.lean",
@@ -581386,6 +581863,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "64d7cacd-8cbd-4afe-af2b-13da8caff0d3",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsCode_spec",
+            "short": "echolsCode_spec"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsCode_spec",
+            "short": "echolsCode_spec",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "64e5e1dc-eebc-4af0-b3ba-6fd06107453b",
           "new": {
             "file": "ZeroParadox/Valuation/PadicCharacter.lean",
@@ -585799,6 +586313,43 @@
         {
           "claims": {
             "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "699f91e2-92d2-4343-bc70-53f2f3031437",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.weight",
+            "short": "weight"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.weight",
+            "short": "weight",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
             "witness_of": [
               "Perron-info-state"
             ]
@@ -586019,6 +586570,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "69d5c8ff-15f0-4cf8-9588-b5c8e2298502",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_shorten_of_all_false",
+            "short": "card_shorten_of_all_false"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_shorten_of_all_false",
+            "short": "card_shorten_of_all_false",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -587996,6 +588584,43 @@
             "role": []
           },
           "reason": "die-pinnedlimit-1103: Tim's die role PinnedLimit (Die.lean § XXIV: role, NInf order + occupant, link, WLPO separation, WithTop control) and the ε₀ occupant (Epsilon0MinMax § III); Tim ruled 2026-11-03",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6be36831-79a4-41c4-98cb-d6a71a4b3d43",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsData",
+            "short": "echolsData"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsData",
+            "short": "echolsData",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -596540,6 +597165,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "75355821-1422-47c3-b171-b4503eac5801",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.weight_complWord",
+            "short": "weight_complWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.weight_complWord",
+            "short": "weight_complWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7539608c-50af-4fe2-adba-976a973806f1",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -603192,6 +603854,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7c59db86-23f5-479f-8a87-4e2a8b96bbce",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.disjoint_lengthen",
+            "short": "disjoint_lengthen"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.disjoint_lengthen",
+            "short": "disjoint_lengthen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7c5a0bba-b259-4553-b834-d24152f9702c",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -605646,6 +606345,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7efc8ad6-7b3e-4f37-9a2d-962346fe89c9",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_le_weight_add",
+            "short": "hammingDist_le_weight_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_le_weight_add",
+            "short": "hammingDist_le_weight_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -614807,6 +615543,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "883960f9-5fad-43e0-b7ff-fb6e8f27e69b",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.weight_eq_count",
+            "short": "weight_eq_count"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.weight_eq_count",
+            "short": "weight_eq_count",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "883a244e-91aa-4e33-a084-95e549ce5634",
           "new": {
             "file": "ZeroParadox/Order/HistoryReverse.lean",
@@ -622178,6 +622951,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "90ae7245-ceab-4a6e-b10d-2ddec76a91d9",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.isConstWeightCode_compl",
+            "short": "isConstWeightCode_compl"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.isConstWeightCode_compl",
+            "short": "isConstWeightCode_compl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -629693,6 +630503,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9832c235-3b40-4d1c-8ad5-16945c53df2c",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.IsConstWeightCode",
+            "short": "IsConstWeightCode"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.IsConstWeightCode",
+            "short": "IsConstWeightCode",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651181,6 +652028,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ae4cc33f-29d9-4a4f-a131-6f6ed4d1c710",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_le_maxConstWeightCode",
+            "short": "card_le_maxConstWeightCode"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_le_maxConstWeightCode",
+            "short": "card_le_maxConstWeightCode",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ae4d4e00-0cf4-406f-ad2b-ac1cf51c5839",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -664881,6 +665765,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bb70d23d-014e-4198-b63c-5d7dd422de0d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsLists_ofFn",
+            "short": "echolsLists_ofFn"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsLists_ofFn",
+            "short": "echolsLists_ofFn",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bb83c053-c36d-4902-bb0a-87d5633840fe",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -666797,6 +667718,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bd83dec8-a730-48cb-a2e6-fd787ab54fc1",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsLists_dist",
+            "short": "echolsLists_dist"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsLists_dist",
+            "short": "echolsLists_dist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -669091,6 +670049,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bff051c1-2ad4-4f7c-bd3b-8aac871f0189",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.maxConstWeightCode_succ_le",
+            "short": "maxConstWeightCode_succ_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.maxConstWeightCode_succ_le",
+            "short": "maxConstWeightCode_succ_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c0005973-6838-49c7-afef-cc0f2d3c5d3c",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleBridge.lean",
@@ -670693,6 +671688,43 @@
             "role": []
           },
           "reason": "DyadicCollapse: choice-free restatement on ℕ of STATEMENT-CARRIED tower_converges_to_zero (eventual divisibility by 2^k), with a choice-carrying bridge back to ℤ_[2]",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c1caadc0-60be-4aaa-9961-1a15f060b32a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.weight_cons",
+            "short": "weight_cons"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.weight_cons",
+            "short": "weight_cons",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -672745,6 +673777,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c3dc1591-1eb6-4e7e-b4c4-8ddbdf38efdb",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.firstLetterBranch",
+            "short": "firstLetterBranch"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.firstLetterBranch",
+            "short": "firstLetterBranch",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c3df09e5-c8df-41c3-88b4-e1320cec3169",
           "new": {
             "file": "ZeroParadox/Valuation/PadicBallWave.lean",
@@ -674327,6 +675396,43 @@
             ]
           },
           "reason": "Die computability face (halting as arrival, clock machine), quotients of a motion (drawing vs set: hypersets, codes), carrier-changing steps (wrap, Option), PoleEnds with inhabitation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c572aa22-01af-4537-8ec1-5868f3c34998",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_le_one_of_two_mul_lt",
+            "short": "card_le_one_of_two_mul_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_le_one_of_two_mul_lt",
+            "short": "card_le_one_of_two_mul_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -679778,6 +680884,80 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cb57cf53-5404-4dbe-80c9-761e3b3dbdb5",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_cons_same",
+            "short": "hammingDist_cons_same"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_cons_same",
+            "short": "hammingDist_cons_same",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cb5bcafa-d8e4-4189-a153-6df6bbeadc81",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsLists",
+            "short": "echolsLists"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsLists",
+            "short": "echolsLists",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cb6307fa-6c05-44e5-8b77-a190138d1040",
           "new": {
             "file": "ZeroParadox/Information/MaxEntropy.lean",
@@ -684027,6 +685207,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cf36e72e-e5d9-46c2-bac1-c6a86bb2f0bd",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.lengthen_firstLetterBranch",
+            "short": "lengthen_firstLetterBranch"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.lengthen_firstLetterBranch",
+            "short": "lengthen_firstLetterBranch",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cf3aa72b-4d48-4ba7-9f64-de45471cd861",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -685277,6 +686494,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d06bbb7a-7832-4659-b83a-5d6d447b9832",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.complWord",
+            "short": "complWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.complWord",
+            "short": "complWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -688845,6 +690099,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d3bed35f-8806-4b52-a15f-8123b7d6629f",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.consEmb",
+            "short": "consEmb"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.consEmb",
+            "short": "consEmb",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d3c7dc2f-832f-4337-a07b-a0ce0486d29f",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -689864,6 +691155,43 @@
             ]
           },
           "reason": "lane F arc 2 round 2: role transport at c1; doubling occupancy iff",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d4ebcb7a-a659-467f-9cbb-b72bdad6f503",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.le_maxConstWeightCode_24_10_8",
+            "short": "le_maxConstWeightCode_24_10_8"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.le_maxConstWeightCode_24_10_8",
+            "short": "le_maxConstWeightCode_24_10_8",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -691460,6 +692788,43 @@
             ]
           },
           "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d6609f73-8e6e-446c-9fee-4ec879340e83",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.listToWord",
+            "short": "listToWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.listToWord",
+            "short": "listToWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -696022,6 +697387,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "daa8dd25-4fcd-49e0-ae90-92a7f8490708",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.lengthen",
+            "short": "lengthen"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.lengthen",
+            "short": "lengthen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -708513,6 +709915,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e72d2508-e758-4b15-b338-dc180870a32d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.listHammingDist",
+            "short": "listHammingDist"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.listHammingDist",
+            "short": "listHammingDist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e7398e7a-873f-4fd4-93eb-f7064ed64de0",
           "new": {
@@ -712838,6 +714277,43 @@
             ]
           },
           "reason": "Dial.lean § VII-IX (2026-11-26): the wait chart (shifted-geometric mean p^-1 in ENNReal by the tail-sum formula, p = 0 included as the defective endpoint; chart x = p^-1 via OrderIso.invENNReal), packing (unpack along Nat.pairEquiv, measure preserving both directions between trials p and its countable product; reindexing of an infinite product measure), and the two faces pinning the dial (bot of N -> Bool in the support and binEntropy p > 0 iff 0 < p < 1; then firing has mass 1 and bot is a null member).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "eb10ca7d-61f3-4c2c-9af0-9636d59354b1",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_cons_cons",
+            "short": "hammingDist_cons_cons"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_cons_cons",
+            "short": "hammingDist_cons_cons",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -721959,6 +723435,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f42fd1f7-bcf1-4eea-9b06-9f56ce0499d1",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_firstLetterBranch_add",
+            "short": "card_firstLetterBranch_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.card_firstLetterBranch_add",
+            "short": "card_firstLetterBranch_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f4337da2-6332-4f1d-9955-eba06fb128b5",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -725751,6 +727264,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f80ee5df-95d4-4e36-aa4f-3726733c1382",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.isConstWeightCode_shorten",
+            "short": "isConstWeightCode_shorten"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.isConstWeightCode_shorten",
+            "short": "isConstWeightCode_shorten",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f81a4bb6-8a82-439e-b653-952a093b617c",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -729516,6 +731066,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "fbe1aa1b-81c1-4949-9b00-31e9d0a012f0",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_cons_true_false",
+            "short": "hammingDist_cons_true_false"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.hammingDist_cons_true_false",
+            "short": "hammingDist_cons_true_false",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "fbe7d660-01b0-461c-8154-ce456405cabb",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -729800,6 +731387,43 @@
             ]
           },
           "reason": "die-sameness round 1: upper control (HomeoIso without LipIso: R vs (-1,1); x2 vs x4 on R) ported from probe 39dd870c96, and measured choice members at the HomeoIso level (handTopBool vs Mathlib Bool, N)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fc2d4b88-6c90-45c2-9fec-9b8905c9baf4",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "namespace": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsLists_count",
+            "short": "echolsLists_count"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryCode.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryCode",
+            "qualified": "ZeroParadox.HistoryCode.echolsLists_count",
+            "short": "echolsLists_count",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
           "verify": {
             "axioms": null,
             "sorry_free": null
