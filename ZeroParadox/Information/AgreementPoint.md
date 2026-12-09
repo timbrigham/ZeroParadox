@@ -18,8 +18,8 @@ cylinder set `PiNat.cylinder x n`, the routes sharing the first `n` letters of `
   on. `range_cylResolve`: the plays over all policies from the depth-`n` node of `y` are exactly its
   cylinder set. A route there that follows `σ` from `n` (`FollowsFrom σ n`) is the play
   (`eq_cylResolve_of_followsFrom`). `cylResolveMotion_isLanding_iff`: for fixed `σ` and `n` the map
-  `y ↦ cylResolve σ y n` is an idempotent map (a retraction onto its image; in ZP terms the UP leg of a die,
-  `Motion.ofTotal` in `ZeroParadox/Die.lean`, its landings the fixed points) whose landings are the routes following `σ` from `n`, and two routes
+  `y ↦ cylResolve σ y n` is an idempotent map (in ZP terms the UP leg of a die, `Motion.ofTotal` in
+  `ZeroParadox/Die.lean`) whose fixed points, the landings, are the routes following `σ` from `n`, and two routes
   have the same play iff they share the depth-`n` node (`cylResolve_eq_iff`).
 - § V. Going one level deeper along the letter `a` and then playing `σ` gives the play of `σ` from the node
   iff `a` is `σ`'s letter there (`cylSquare_iff`); for any other letter the play lands in a sibling
@@ -40,9 +40,10 @@ cylinder set `PiNat.cylinder x n`, the routes sharing the first `n` letters of `
   (`cylResolve_copy_eq`). `range_cylResolve` is a set equation; for nontrivial `β` the map policy to play
   is not injective (`cylResolve_not_injective`, hypothesis `[Nontrivial β]`): `σ` is read only along its
   own play.
-- Child to parent is a function (`cylinder_parent_child`); parent to child needs a letter. Both forgetful
-  (many-to-one) maps run toward the coarser object: policy to play, and child to parent (distinct letters
-  give distinct children with one parent, `cylinder_children_ne`).
+- Child to parent is a function (`cylinder_parent_child`); parent to child needs a letter. For nontrivial `β`
+  two maps here are many-to-one: policy to play (`cylResolve_not_injective`, hypothesis `[Nontrivial β]`),
+  and child to parent (two distinct letters give distinct children with one parent, `cylinder_children_ne`,
+  hypothesis `a ≠ b`).
 - `missed_propagates` runs one way, from a depth-`n` word to its depth-`m` extensions.
 - Toward the root the routes merge: Mathlib's `PiNat.cylinder_anti` nests the cylinder sets, and in
   the word tree the prefixes of a word form a chain, and a nonempty word has one lower cover
@@ -67,10 +68,14 @@ cylinder set `PiNat.cylinder x n`, the routes sharing the first `n` letters of `
 - The policy-free counterpart of `range_cylResolve` is `Cslib.ωSequence.cylinder_eq_prepend_range`
   (leanprover/cslib@573984db, `Cslib/Foundations/Data/OmegaSequence/Topology.lean`, source read, not
   elaborated): `xs.cylinder n = range (xs.take n ++ω ·)`, the cylinder set as the range over tails.
-- What is ours is the start at depth `n` and the statement that the range over policies is the cylinder
-  set. A formal statement of that form was not located as of 2026-12-08, searched as follows: GitHub code
-  search for Lean, Agda, Coq and Isabelle, theoremsearch and LeanExplore. Those are code and
-  formal-statement search engines; the textbook literature was not searched to completion.
+- What is ours is the reading over policies: the plays of all policies from the depth-`n` node are exactly
+  its cylinder set. A formal statement of that form was not located as of 2026-12-08, searched as follows:
+  theoremsearch and LeanExplore; GitHub code search in Lean, Agda, Coq and Isabelle; the local Reservoir
+  index (dated 2026-12-06) for game, ordinal, descriptive and veblen; and grepped source archives of
+  Hilbert-beinghappy/lean-descriptive-set-theory@a91633e, iehality/Hydra@fde0d1e and
+  leanprover/cslib@573984db. Four repositories that code search surfaced were not grepped:
+  facebookresearch/atlas-lean, pazz/2026-bounded-memory-strategies-lean, isabelle-prover/mirror-afp-devel
+  and AndrasKovacs/misc-stuff. The textbook literature was not searched to completion.
 - Mathlib's `Descriptive.Tree.subAt` is the residual tree at a node, regarded as the new root.
 
 ## Corpus neighbours

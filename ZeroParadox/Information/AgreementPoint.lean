@@ -389,10 +389,10 @@ example (y : ℕ → Fin 3) (n : ℕ) :
     fun h => by simpa using (cylSquare_iff _ y n 2).1 h, fun h => ?_⟩
   have := congrFun h n; simp [cylResolve] at this
 
--- Reading: policy to play forgets (`cylResolve_not_injective`), and its backward map is a section only
---   (`cylResolve_copy_not_retraction`); child to parent forgets (`cylinder_children_ne`), and the
---   `σ`-child of the parent is a section only (`cylinder_child_not_section`). Both forgetful maps run toward
---   the coarser object: policy to play, and child to parent.
+-- Reading: for nontrivial `β`, policy to play forgets (`cylResolve_not_injective`, `[Nontrivial β]`), and
+--   its backward map is a section only (`cylResolve_copy_not_retraction`); child to parent forgets for two
+--   distinct letters (`cylinder_children_ne`, `a ≠ b`), and the `σ`-child of the parent is a section only
+--   (`cylinder_child_not_section`).
 
 end Play
 

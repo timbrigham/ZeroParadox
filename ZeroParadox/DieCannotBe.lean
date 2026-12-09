@@ -5639,14 +5639,29 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 
 /-! ### § XL. Operators on `Ordinal`: normal functions, their derivatives, and where the Veblen ladder's closure from below stops -/
 -- Reading: CARRIER — one carrier, `Ordinal`; UP for a normal map `f` is `nfp f`, its landings the values of
--- `deriv f`; each result beside its control in `ZeroParadox/Ordinal/NormalBand.lean`. "Complete" has two
+-- `deriv f` (the `example` after `exists_unique_nfp_eq_deriv`); each result beside its control in
+-- `ZeroParadox/Ordinal/NormalBand.lean`. "Complete" has two
 -- readings there, closure and generation, and the second fails at ω for finitely many derivative steps, at Γ₀ for closure from below,
--- and below ω₁ for terms built from unary and binary rules over countable index types (finitary terms,
--- `OpTerm`); rules of infinite arity are outside that statement.
+-- and below ω₁ for terms built from unary and binary rules over countable index types (`OpTerm`).
 #check @ZeroParadox.nfp_eq_deriv_add_one_of_band -- Statement: for normal `f`, `deriv f o < a ≤ deriv f (o + 1)` gives `nfp f a = deriv f (o + 1)`; the successor map and a map discontinuous at ω are the controls
 #check @ZeroParadox.exists_unique_nfp_eq_deriv -- Statement: for normal `f`, every seed lands at `deriv f o` for exactly one `o`
+-- Statement: for normal `f`, `nfp f` is idempotent, and in the motion it gives (`Motion.ofTotal`, any step
+-- relation) the landings are exactly the values of `deriv f`.
+example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
+    (st : Ordinal.{u} → Ordinal.{u} → Prop) :
+    ∃ hr : ∀ x, Ordinal.nfp f (Ordinal.nfp f x) = Ordinal.nfp f x,
+      ∀ y, (ZeroParadox.Motion.ofTotal (Ordinal.nfp f) hr st).IsLanding y ↔
+        y ∈ Set.range (Ordinal.deriv f) :=
+  ⟨fun x => Ordinal.nfp_eq_self (Ordinal.nfp_fp hf x), fun y => by
+    rw [ZeroParadox.Motion.isLanding_ofTotal_iff]
+    constructor
+    · intro h
+      obtain ⟨o, ho, -⟩ := ZeroParadox.exists_unique_nfp_eq_deriv hf y
+      exact ⟨o, ho.symm.trans h⟩
+    · rintro ⟨o, rfl⟩
+      exact Ordinal.nfp_eq_self (Ordinal.deriv_fp hf o)⟩
 #check @ZeroParadox.nfp_veblen_band            -- Statement: the same band for every level `veblen β`, between consecutive values of `veblen (β + 1)`
-#check @ZeroParadox.nfp_op_band                -- Statement: for `op` monotone in each argument, a floor base climbing to `q` and `q` absorbing every base below it, every base in `[p, q)` lands at `q`; `band_add` (addition) is an instance; `band_mul` (multiplication) and `band_opow` (exponentiation, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`) are proved from `nfp_eq_of_sandwich` directly
+#check @ZeroParadox.nfp_op_band                -- Statement: for `op` monotone in each argument, a floor base `p` whose climb from the seed `a` reaches `q` (`q ≤ nfp (op p) a`), `q` absorbing every base below it, and the seed at or below `q` (`a ≤ q`): every base in `[p, q)` lands at `q` from `a`; `band_add` (addition) is an instance; `band_mul` (multiplication) and `band_opow` (exponentiation, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`) are proved from `nfp_eq_of_sandwich` directly
 #check @ZeroParadox.deriv_iterate_one_add      -- Statement: `n` derivative steps from `1 + ·` give `ω ^ n + ·`; `ω ^ ·` is no translation (`opow_ne_add`)
 #check @ZeroParadox.veblen_omega0_ne_deriv_iterate -- Statement: `veblen ω` is no finite derivative iterate of `ω ^ ·`, while `veblen n` is the `n`-th (`veblen_natCast_eq_deriv_iterate`)
 #check @ZeroParadox.diagonal_ne_veblen         -- Statement: the normal diagonal `x ↦ veblen x 0` is no level `veblen o`
