@@ -483942,8 +483942,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6603,
-        "files": 299
+        "declarations": 6648,
+        "files": 300
       },
       "entries": [
         {
@@ -502955,6 +502955,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1347d1bb-defd-4941-b6c3-360c902e887c",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.ffMotion",
+            "short": "ffMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.ffMotion",
+            "short": "ffMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "135051a9-e8a7-4901-9737-6e6d7556eba6",
           "new": {
             "file": "ZeroParadox/Valuation/PoleCorners.lean",
@@ -504339,6 +504376,43 @@
             ]
           },
           "reason": "Dial § XV + Givens (Tim 2026-11-28, key/keyway/tolerance): bands of Int.log 2 (fibres of Mathlib's Galois coinsertion Int.zpowLogGi); 2-adic norms on the left ends (rounding = valuation); § XIII gaps = bands minus left end; no first step off bottom of WithBot Int.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "149c4fe1-fb33-4328-aa99-05385990116d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fill",
+            "short": "fill"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fill",
+            "short": "fill",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -506692,6 +506766,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1743a4d8-3a03-422f-8848-3575588f635b",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sq_isLanding_iff",
+            "short": "sq_isLanding_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sq_isLanding_iff",
+            "short": "sq_isLanding_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "17450ace-5d20-4d5e-a620-485469778f26",
           "new": {
             "file": "ZeroParadox/Settheory/ForkDuality.lean",
@@ -507470,6 +507581,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "18114c2c-47a4-4940-bda1-7f47e9417557",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.prefix_fill",
+            "short": "prefix_fill"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.prefix_fill",
+            "short": "prefix_fill",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "18122282-6f26-45a0-b1e0-c8114d6be4e4",
           "new": {
@@ -507798,6 +507946,43 @@
             ]
           },
           "reason": "Bridge-audit C5/C7 cited formalizations: GroundZero § V-b (Acc of stepRel = eval.Dom = wfPart, clock-machine wfPart r.e. not decidable, complement unfolds to natInfinity; Mathlib PFun.fix, AMM); GapDecoder ML-random tapes decode and halt (0 < p); BrudnoBridge MLRandom implies FreqBalanced at computable p (Milovanov, SUV Thm 34).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "188c195b-1432-4d21-b86d-50d8d3e69dfb",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tip_isLanding_iff",
+            "short": "tip_isLanding_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tip_isLanding_iff",
+            "short": "tip_isLanding_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -510369,6 +510554,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1aee2b94-89c3-4644-91af-7b339e3b79e0",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tip_agree",
+            "short": "tip_agree"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tip_agree",
+            "short": "tip_agree",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -520340,6 +520562,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "268075ac-0830-435d-b553-6c1d77c24ea1",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.rebase_stepBack",
+            "short": "rebase_stepBack"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.rebase_stepBack",
+            "short": "rebase_stepBack",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "268ea019-65e3-4a6c-a06f-27bc42aa587b",
           "new": {
@@ -521031,6 +521290,43 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "27342a79-4f2c-4c4a-864a-a9439d57ad09",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tip",
+            "short": "tip"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tip",
+            "short": "tip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -522525,6 +522821,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "28441fae-f1d1-4b80-bd20-b39961dd1b9a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sq_not_upRaises",
+            "short": "sq_not_upRaises"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sq_not_upRaises",
+            "short": "sq_not_upRaises",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -533725,6 +534058,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "349aa490-ec19-4875-80d9-047bd5eac739",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.rebaseHom",
+            "short": "rebaseHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.rebaseHom",
+            "short": "rebaseHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "349ce731-4816-4807-8b20-7b1f0a991fa7",
           "new": {
             "file": "ZeroParadox/Order/CoverGap.lean",
@@ -534534,6 +534904,43 @@
             ]
           },
           "reason": "Occurrence.lean completed to Miniature's shape: pole swap (flipPoles involution), the fan-out finding (determinism is what blocks the snap), uniqueness limit, and the capstone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "35558eaf-4b6a-40b6-8f6b-268be8be67ab",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pfx",
+            "short": "pfx"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pfx",
+            "short": "pfx",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -537604,6 +538011,43 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "38f1b245-32d3-465d-b99c-5532ee42e5b3",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord",
+            "short": "cutWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord",
+            "short": "cutWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -540915,6 +541359,43 @@
             ]
           },
           "reason": "die-sameness-1119: levels of the die isomorphism (StrictIso bare, HomeoIso, LipIso with continuity defaults), identities, the N/Q control, and lmIsoOfConj at the HomeoIso level. Tim ruling 2026-11-19 (three-structure chain)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3c6e355f-670f-443f-8de8-b1d814da596f",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.bowtieMotion",
+            "short": "bowtieMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.bowtieMotion",
+            "short": "bowtieMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -547085,6 +547566,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4355cf37-07e4-4bc4-94c2-8be394ccce7f",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWordHom",
+            "short": "cutWordHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWordHom",
+            "short": "cutWordHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4355d011-6e98-42bd-9627-a6dd0929deeb",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -548118,6 +548636,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4422dfec-ddd1-4147-93ac-0f64e2b38a45",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.rebase_injective",
+            "short": "rebase_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.rebase_injective",
+            "short": "rebase_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -555002,6 +555557,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4bcc0da4-c256-4c03-9fd5-2b1dc0844e1d",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_not_injective",
+            "short": "cutWord_not_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_not_injective",
+            "short": "cutWord_not_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -568666,6 +569258,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "595461aa-45dd-403a-81f1-866f788095cd",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_no_fanIn",
+            "short": "hist_no_fanIn"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_no_fanIn",
+            "short": "hist_no_fanIn",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "595cf3d0-79d1-401b-9850-3936717924ad",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -568767,6 +569396,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "59706e14-7622-46a9-a1b5-5da3b7ad277f",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.blocks",
+            "short": "blocks"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.blocks",
+            "short": "blocks",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -589538,6 +590204,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6fee5fbc-6920-45a8-9bd3-cf2d9deff32f",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.ff_not_total",
+            "short": "ff_not_total"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.ff_not_total",
+            "short": "ff_not_total",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "70003017-f623-46f2-8a6a-ccc9207cd927",
           "new": {
             "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
@@ -593835,6 +594538,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "74d942de-55e8-47dc-a314-c6b3b2bbed80",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.squash_stepBack",
+            "short": "squash_stepBack"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.squash_stepBack",
+            "short": "squash_stepBack",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -599886,6 +600626,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7b864fa1-ae38-413a-9e50-bc2655bf78c2",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.map_range_getD",
+            "short": "map_range_getD"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.map_range_getD",
+            "short": "map_range_getD",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -607662,6 +608439,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "83719598-d783-46da-92f2-3dadf8b08b96",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_cutWord",
+            "short": "padPlay_cutWord"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_cutWord",
+            "short": "padPlay_cutWord",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "837f98e3-ab5b-4920-9739-9aa8613a07d5",
           "new": {
             "file": "ZeroParadox/Multihomed/LimitMotion.lean",
@@ -613333,6 +614147,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "89e57c52-1985-4b06-9ae9-1f1c199379e2",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tipMotion",
+            "short": "tipMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tipMotion",
+            "short": "tipMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "89eced14-c200-486c-afa5-e7e5f0585893",
           "new": {
@@ -613359,6 +614210,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8a073c0b-1162-4f02-8f1c-e6d04881d2de",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.noFanIn_iff_parent_unique",
+            "short": "noFanIn_iff_parent_unique"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.noFanIn_iff_parent_unique",
+            "short": "noFanIn_iff_parent_unique",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -624143,6 +625031,43 @@
         {
           "claims": {
             "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "95ab7b7b-7434-439a-8344-c32fefc8741e",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_stepBack",
+            "short": "cutWord_stepBack"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_stepBack",
+            "short": "cutWord_stepBack",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
             "witness_of": [
               "node-computability"
             ]
@@ -626666,6 +627591,43 @@
             "role": []
           },
           "reason": "die-bend-1104: Tim's \"bend\" (ruling 38): first-occurrence time det as a Galois insertion of tapes onto NInf, order reversed (Die.lean § XXV)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "98562599-57a7-43d1-9aa0-ff80af01b4a4",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlayHom",
+            "short": "padPlayHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlayHom",
+            "short": "padPlayHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -635015,6 +635977,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a04a373c-510f-4a13-81be-c10cfb7ebb51",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.rootMotion",
+            "short": "rootMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.rootMotion",
+            "short": "rootMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a04c7ba3-1e74-45b7-95c4-077856f1bbb0",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -636598,6 +637597,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a21217e8-d0dc-4ad4-b755-2aa0a353711c",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay",
+            "short": "padPlay"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay",
+            "short": "padPlay",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -640311,6 +641347,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a6ee1114-8eb3-4d97-a990-314782057e70",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_not_stepBack",
+            "short": "padPlay_not_stepBack"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_not_stepBack",
+            "short": "padPlay_not_stepBack",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a6f7d418-f934-4190-a383-05295be08782",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -640870,6 +641943,43 @@
             ]
           },
           "reason": "die-sameness-1119: levels of the die isomorphism (StrictIso bare, HomeoIso, LipIso with continuity defaults), identities, the N/Q control, and lmIsoOfConj at the HomeoIso level. Tim ruling 2026-11-19 (three-structure chain)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a76c3123-9dd6-493f-8919-7cfef5fbeb34",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.ff_isLanding_iff",
+            "short": "ff_isLanding_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.ff_isLanding_iff",
+            "short": "ff_isLanding_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -641829,6 +642939,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a89acdd9-f81a-44fe-b7de-13cb9b536d5a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.bowtie_fanIn",
+            "short": "bowtie_fanIn"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.bowtie_fanIn",
+            "short": "bowtie_fanIn",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654371,6 +655518,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b4930bcd-17d6-4113-85b5-a68de8faba03",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tip_idem",
+            "short": "tip_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.tip_idem",
+            "short": "tip_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b497ae9e-a8aa-4dbb-8c09-bd62556970a6",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -657267,6 +658451,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b77370c1-a51b-4716-8341-6a7043c59ea2",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sq",
+            "short": "sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sq",
+            "short": "sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b77ba7cf-5daa-409b-ae66-fb8e91ae3e76",
           "new": {
             "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
@@ -657439,6 +658660,43 @@
             ]
           },
           "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b79bae06-0b20-454a-b25f-4cde0b17c0cc",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.root_not_upRaises",
+            "short": "root_not_upRaises"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.root_not_upRaises",
+            "short": "root_not_upRaises",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -660629,6 +661887,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bae032d9-647d-4905-af2e-0abd723bccc2",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.histPlus",
+            "short": "histPlus"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.histPlus",
+            "short": "histPlus",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -665291,6 +666586,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c0210aaf-9716-49dc-9782-59dfc011f851",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sqMotion",
+            "short": "sqMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sqMotion",
+            "short": "sqMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c0316f26-9bc0-4682-b58c-164259e0be6f",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -665610,6 +666942,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c094d85b-de1e-4dfc-9c1e-86e7d7c0a44d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.root_upLowers",
+            "short": "root_upLowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.root_upLowers",
+            "short": "root_upLowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -678088,6 +679457,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cd75c73b-4a62-403c-8eea-7f395ece7409",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.squash_not_injective",
+            "short": "squash_not_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.squash_not_injective",
+            "short": "squash_not_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cd839727-ba95-474e-b669-217fd78f8611",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -680667,6 +682073,43 @@
             ]
           },
           "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d001ad5d-c8e8-437b-8c7d-f6a3fffb2a10",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sq_idem",
+            "short": "sq_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.sq_idem",
+            "short": "sq_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -696951,6 +698394,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e02e8dd8-9d80-4d8d-adee-aaf6c079cf05",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_padPlay",
+            "short": "cutWord_padPlay"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_padPlay",
+            "short": "cutWord_padPlay",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e03d0624-0311-40df-bdbf-f05af8a4d65b",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -705610,6 +707090,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e89eac8b-a109-4d96-b6d4-4e3e457630c2",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.squashHom",
+            "short": "squashHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.squashHom",
+            "short": "squashHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e89f1862-b672-4407-bf64-cc627f4fe4e4",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -708747,6 +710264,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "eb45e4fd-09b2-414b-b611-4ec7fc3a34e3",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.playMotion",
+            "short": "playMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.playMotion",
+            "short": "playMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "eb50c155-9649-44f6-824f-b832edde304d",
           "new": {
             "file": "ZeroParadox/Order/Snap.lean",
@@ -711484,6 +713038,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ede0a37a-1bb9-4615-9a4a-811653b706fe",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_eq_of_mem_cylinder",
+            "short": "cutWord_eq_of_mem_cylinder"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_eq_of_mem_cylinder",
+            "short": "cutWord_eq_of_mem_cylinder",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -717081,6 +718672,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f420b103-b9b6-4272-a9ae-ffd0f37801aa",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.playMotion_up",
+            "short": "playMotion_up"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.playMotion_up",
+            "short": "playMotion_up",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f4218e17-7dbf-48e4-a405-714214d9ba14",
           "new": {
             "file": "ZeroParadox/Computability/SelfCopyReference.lean",
@@ -717918,6 +719546,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f53c8c5b-b009-4838-b796-6e3e191e7289",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fill_length",
+            "short": "fill_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.fill_length",
+            "short": "fill_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -92,6 +92,7 @@ import ZeroParadox.Order.DieAdjoinedSymmetry
 import ZeroParadox.Computability.OmegaRole
 import ZeroParadox.Information.AgreementPoint
 import ZeroParadox.Order.HistoryTree
+import ZeroParadox.Order.HistorySplit
 
 set_option maxHeartbeats 400000
 
@@ -5683,5 +5684,13 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HistoryTree.no_upper_bound -- Statement: two words neither a prefix of the other have no common upper bound
 #check @ZeroParadox.HistoryTree.transGen_hist_irrefl -- Statement: the transitive closure of the step has no self-loop; `List.flatten` carries block appends onto it, forth and back (`flatten_transGen`, `flatten_transGen_back`)
 #check @ZeroParadox.HistoryTree.restore_edge_new -- Statement: appending a truncation event gives a word equal to no prefix of the old one; `dp2_tree`, two distinct words with one `replay`
+#check @ZeroParadox.HistoryTree.tip_agree -- Statement: UP `tip σ N` (idempotent, `tip_idem`) and the step both raise in the prefix order; landings: length at least `N` (`tip_isLanding_iff`)
+#check @ZeroParadox.HistoryTree.ff_isLanding_iff -- Statement: UP defined exactly on the prefixes of `d`, sending each to `d`, has `d` as its only landing; not total (`ff_not_total`)
+#check @ZeroParadox.HistoryTree.sq_not_upRaises -- Statement: `sq k` is idempotent (`sq_idem`) and does not raise in the prefix order; CONTROL the constant map to `[]` is idempotent and lowers (`root_upLowers`)
+#check @ZeroParadox.HistoryTree.rebase_stepBack -- Statement: `s ↦ q ++ s` is a one-to-one strict map of `hist β` to itself with the back clause (`rebaseHom`, `rebase_injective`)
+#check @ZeroParadox.HistoryTree.squash_stepBack -- Statement: `List.flatten` is a strict map from `blocks β` to `histPlus β` with the back clause, not one-to-one (`squash_not_injective`)
+#check @ZeroParadox.HistoryTree.hist_no_fanIn -- Statement: no word has two distinct predecessors; no fan-in iff predecessors unique (`noFanIn_iff_parent_unique`); CONTROL `bowtie_fanIn`
+#check @ZeroParadox.HistoryTree.padPlay_cutWord -- Statement: `padPlay σ ∘ cutWord` is UP of `playMotion σ` and `cutWord ∘ padPlay σ` is the identity (`cutWord_padPlay`); at each depth UP is that of `cylResolveMotion` (`playMotion_up`)
+#check @ZeroParadox.HistoryTree.cutWord_stepBack -- Statement: `cutWord` is a strict map onto `hist β` with the back clause, not one-to-one (`cutWord_not_injective`); `padPlayHom` lacks it (`padPlay_not_stepBack`)
 
 end DieCannotBeIndex
