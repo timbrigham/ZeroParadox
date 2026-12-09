@@ -464576,6 +464576,240 @@
           "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs4"
         },
         {
+          "decl": "cutWord_stepBack",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c9bbb73abea9eeb91a708f4095fba11ec29e2a5059d7519ad0f84e763721771d",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
+          "id": "rc-hist-r1-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Unscoped Statement: cutWord_not_injective and padPlay_not_stepBack are proved at Bool only; reader elaborated cutWord injective and padPlayHom with StepBack for every sigma at beta = Unit, and cutWord not onto at beta = Empty.",
+          "line": 5694,
+          "line_sha256": "c9bbb73abea9eeb91a708f4095fba11ec29e2a5059d7519ad0f84e763721771d",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "#check @ZeroParadox.HistoryTree.cutWord_stepBack -- Statement: `cutWord` is a strict map onto `hist β` with the back clause, not one-to-one (`cutWord_not_injective`); `padPlayHom` lacks it (`padPlay_not_stepBack`)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "padPlay_not_stepBack",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "b26bb395592592c1eabb1dadc7e9d84ddf82d0698c1bf0ca920d3fd9029c2ad5",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "806a6a9a6e9d711d41769f5cc58582e9ef16e5a7",
+          "id": "rc-hist-r1-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Header states the section has no back clause unconditionally; at beta = Unit padPlayHom has StepBack for every sigma (reader P2) and the splitting is an isomorphism. Same sentence in HistoryTree.md L23, L37-38.",
+          "line": 1,
+          "line_sha256": "b26bb395592592c1eabb1dadc7e9d84ddf82d0698c1bf0ca920d3fd9029c2ad5",
+          "path": "ZeroParadox/Order/HistorySplit.lean",
+          "prose": "-- EXPERIMENTAL (...): ... the retraction keeps the first n letters and has the back clause, the section pads and plays and has none.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "collapse_creates_role",
+          "diff_kind": "wrong_statement",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "846f0480ac1dccf0b7648ad970095dadf513d8993c1f6f84805b41148c4fb76a",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
+          "id": "rc-hist-r1-opus#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The declaration is a conjunction of two facts and names no map; 'not one-to-one' is backed only by the List Unit example at HistoryTree L134 and is false on List Empty (reader P4). Sibling out of scope: BottomCannotBe.lean L1303-1306.",
+          "line": 5681,
+          "line_sha256": "846f0480ac1dccf0b7648ad970095dadf513d8993c1f6f84805b41148c4fb76a",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "#check @ZeroParadox.HistoryTree.collapse_creates_role -- Statement: no word of `hist β` steps to itself only, the point of `pointLoop` does; the constant map is not one-to-one, the hypothesis of `Motion.LaxHom.selfOnlyAt_of_image`",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "ff_isLanding_iff",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9d91618ae00c479f51baf67e661cc104711a16c017c1458cd53209a65d838de3",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
+          "id": "rc-hist-r1-opus#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "ff_not_total is d = [] with an inhabited beta only; over Empty ffMotion [] is total (reader P3).",
+          "line": 5688,
+          "line_sha256": "9d91618ae00c479f51baf67e661cc104711a16c017c1458cd53209a65d838de3",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "#check @ZeroParadox.HistoryTree.ff_isLanding_iff -- Statement: UP defined exactly on the prefixes of `d`, sending each to `d`, has `d` as its only landing; not total (`ff_not_total`)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "sq_not_upRaises",
+          "diff_kind": "missing_example",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "021da8d462ae5c774efdffc8e0a0f0dd49903799e8cfbf98f3b0b968e330b4ed",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
+          "id": "rc-hist-r1-opus#5",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "General 'sq k does not raise' is true for every k and monoid (reader P5) but Lean proves only k = 0 over Multiplicative Nat.",
+          "line": 5689,
+          "line_sha256": "021da8d462ae5c774efdffc8e0a0f0dd49903799e8cfbf98f3b0b968e330b4ed",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "#check @ZeroParadox.HistoryTree.sq_not_upRaises -- Statement: `sq k` is idempotent (`sq_idem`) and does not raise in the prefix order; CONTROL ...",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "squash_stepBack",
+          "diff_kind": "missing_example",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "244611f847909d3dca9b2be125e6b2be07b06761b857b5527dff9d9d0c24cd95",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
+          "id": "rc-hist-r1-opus#6",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Not one-to-one is proved at Bool only; true for every beta (reader P6, [[]] against []) but unstated.",
+          "line": 5691,
+          "line_sha256": "244611f847909d3dca9b2be125e6b2be07b06761b857b5527dff9d9d0c24cd95",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "#check @ZeroParadox.HistoryTree.squash_stepBack -- Statement: `List.flatten` is a strict map from `blocks β` to `histPlus β` with the back clause, not one-to-one (`squash_not_injective`)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "example at L181",
+          "diff_kind": "missing_example",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0d27d72c93400cfb1bdac646e42fa3d7cdd1e4bab07fa8dade906f194fc4124f",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "68fd32fa53a8d65cfd59e5dbd88176f536cfc3a0",
+          "id": "rc-hist-r1-opus#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The example at L181 proves only the not-only half; the steps-to-itself half is true (reader P7) and unstated.",
+          "line": 179,
+          "line_sha256": "0d27d72c93400cfb1bdac646e42fa3d7cdd1e4bab07fa8dade906f194fc4124f",
+          "path": "ZeroParadox/Order/HistoryTree.lean",
+          "prose": "-- Statement: CONTROL, with the always-true relation as OVER, `[]` steps to itself and not only to itself.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "flatten_transGen_back",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "14920de298fbb04f54e9c8ab4c7619d1301cc40c882c3528d4c96ae2d84fdd51",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "68fd32fa53a8d65cfd59e5dbd88176f536cfc3a0",
+          "id": "rc-hist-r1-opus#8",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "If 'length' is the block count the sentence is false (the example two lines above: 2 blocks vs 1, same flatten; reader P8); if the letter count, true but no declaration states it. A Reading carrying mathematical content.",
+          "line": 373,
+          "line_sha256": "14920de298fbb04f54e9c8ab4c7619d1301cc40c882c3528d4c96ae2d84fdd51",
+          "path": "ZeroParadox/Order/HistoryTree.lean",
+          "prose": "-- Reading: `List.flatten` identifies distinct block histories and still creates no self-loop (`transGen_hist_irrefl`): it forgets intermediate words, never the length.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
+          "decl": "bowtieMotion",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "8e19bc2cbedad5c2b7d4e5079a755c1e7b40977c618cacafcf61affb45ed75e6",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "68fd32fa53a8d65cfd59e5dbd88176f536cfc3a0",
+          "id": "rc-hist-r1-opus#9",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "bowtieMotion's step is the strict order, including 0 -> 3 and 0 -> 4 (reader P10): the ancestor relation, not a parent (commit-graph) relation. Fan-in claims still hold.",
+          "line": 592,
+          "line_sha256": "8e19bc2cbedad5c2b7d4e5079a755c1e7b40977c618cacafcf61affb45ed75e6",
+          "path": "ZeroParadox/Order/HistoryTree.lean",
+          "prose": "-- Reading: ... `bowtieMotion` is the commit graph of two criss-cross merges.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a comment line (Statement gloss, Reading or header).",
+          "run_id": "rc-hist-r1-opus",
+          "signature": "elaborated types in scratchpad recon/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, die_xli.log; reader probe recon/r1_probe.lean (11 examples, exit 0)"
+        },
+        {
           "decl": "diagonal_grid_assignment (docstring)",
           "diff_kind": "wrong_witness",
           "dispositions": [
@@ -483262,6 +483496,38 @@
           "run_id": "rc-agp-dcb-r4-opus",
           "skipped": [],
           "started_utc": "2026-12-09T02:41:54+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "9ecd8ede0d471cfb16de15649ff2f3a9fc953228",
+          "diff1_count": 9,
+          "examined": [
+            {
+              "git_blob_id": "68fd32fa53a8d65cfd59e5dbd88176f536cfc3a0",
+              "path": "ZeroParadox/Order/HistoryTree.lean"
+            },
+            {
+              "git_blob_id": "806a6a9a6e9d711d41769f5cc58582e9ef16e5a7",
+              "path": "ZeroParadox/Order/HistorySplit.lean"
+            },
+            {
+              "git_blob_id": "c09599e91fe12be261e25b19d670e409a36d3344",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-09T04:50:52+00:00",
+          "line_sha256": "b9c2a54a4832f4a325f35ecd4f42a6686955193f48d6d9e290f9ef85ddbb4658",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "d1629eefb874f5c2afb81d481bb27992eb397b29",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/d1629eefb874f5c2afb81d481bb27992eb397b29.md"
+          },
+          "run_id": "rc-hist-r1-opus",
+          "skipped": [],
+          "started_utc": "2026-12-09T04:43:59+00:00"
         }
       ],
       "schema_version": "1"
@@ -483942,7 +484208,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6648,
+        "declarations": 6651,
         "files": 300
       },
       "entries": [
@@ -498673,6 +498939,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0ee7772d-c9c9-45f7-81ac-6b9402db9c01",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.ff_upRaises",
+            "short": "ff_upRaises"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.ff_upRaises",
+            "short": "ff_upRaises",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "History batch gate round 1 (2026-12-08): fast-forward UP raises in the prefix order; cutWord one-to-one iff the alphabet is a subsingleton; padPlayHom has the back clause iff the alphabet is a subsingleton, for every policy.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0efdc17f-5135-4064-bd54-3f857af0db12",
           "new": {
             "file": "ZeroParadox/State/QubitCHSH.lean",
@@ -503351,6 +503654,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "138ecfde-2905-4fd5-a396-c54b76078677",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_injective_iff",
+            "short": "cutWord_injective_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.cutWord_injective_iff",
+            "short": "cutWord_injective_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "History batch gate round 1 (2026-12-08): fast-forward UP raises in the prefix order; cutWord one-to-one iff the alphabet is a subsingleton; padPlayHom has the back clause iff the alphabet is a subsingleton, for every policy.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -605821,6 +606161,43 @@
             ]
           },
           "reason": "Uses of the invariance bound: complexity per bit along computable chains, the Primcodable-carrier bound; and, through not_computable_unbounded_lowerBound instead, no computable InfinitudeFloor N valuation below K (D-1201-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "80abcb4f-0bba-44a1-bc29-95e5368a8b72",
+          "new": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_stepBack_iff",
+            "short": "padPlay_stepBack_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistorySplit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.padPlay_stepBack_iff",
+            "short": "padPlay_stepBack_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "History batch gate round 1 (2026-12-08): fast-forward UP raises in the prefix order; cutWord one-to-one iff the alphabet is a subsingleton; padPlayHom has the back clause iff the alphabet is a subsingleton, for every policy.",
           "verify": {
             "axioms": null,
             "sorry_free": null

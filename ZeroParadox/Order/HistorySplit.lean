@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the play-from-the-cut idempotent on route × cut depth splits through the history tree; the retraction keeps the first n letters and has the back clause, the section pads and plays and has none. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the play-from-the-cut idempotent on route × cut depth splits through the history tree; the retraction keeps the first n letters and has the back clause; the section pads and plays, and has the back clause iff the alphabet is a subsingleton. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Order.HistoryTree
 import ZeroParadox.Information.AgreementPoint
 import Mathlib.Tactic
@@ -81,6 +81,18 @@ theorem cutWord_not_injective : ¬ Injective (cutWord : (ℕ → Bool) × ℕ �
   have := congrArg (fun p => p.1 0) (@h ((fun _ => true), 0) ((fun _ => false), 0) rfl)
   simp at this
 
+/-- `Statement:` `cutWord` is one-to-one iff `β` is a subsingleton; both directions. -/
+theorem cutWord_injective_iff : Injective (cutWord : (ℕ → β) × ℕ → List β) ↔ Subsingleton β := by
+  constructor
+  · intro h
+    refine ⟨fun a b => ?_⟩
+    have := congrArg (fun p => p.1 0) (@h ((fun _ => a), 0) ((fun _ => b), 0) rfl)
+    simpa using this
+  · intro _ p q h
+    have hl := congrArg List.length h
+    simp only [cutWord, List.length_map, List.length_range] at hl
+    exact Prod.ext (funext fun _ => Subsingleton.elim _ _) hl
+
 /-- `Statement:` pad `w` with `default` to a route, play `σ` from depth `w.length`, keep that depth. -/
 def padPlay [Inhabited β] (σ : List β → β) (w : List β) : (ℕ → β) × ℕ :=
   (cylResolve σ (fun k => w.getD k default) w.length, w.length)
@@ -133,6 +145,33 @@ theorem padPlay_not_stepBack :
     ⟨rfl, mem_cylinder_iff.2 fun i hi => absurd hi (Nat.not_lt_zero _)⟩
   have := congrArg (fun p => p.1 1) he
   cases b <;> exact absurd this (by decide)
+
+/-- `Statement:` for every `σ`, `padPlayHom σ` has the back clause iff `β` is a subsingleton; both
+directions. -/
+theorem padPlay_stepBack_iff [Inhabited β] (σ : List β → β) :
+    Motion.StepBack (hist β) (playMotion σ) (padPlayHom σ).toFun ↔ Subsingleton β := by
+  constructor
+  · intro h
+    refine ⟨fun a b => ?_⟩
+    have hstep : ∀ y : ℕ → β, (playMotion σ).step ((padPlayHom σ).toFun []) (y, 1) := fun _ =>
+      ⟨rfl, mem_cylinder_iff.2 fun i hi => absurd hi (Nat.not_lt_zero _)⟩
+    have pre : ∀ y : ℕ → β, y 0 = default → padPlay σ [default] = (y, 1) := fun y hy0 => by
+      obtain ⟨w', ⟨c, rfl⟩, he⟩ := h [] (y, 1) (hstep y)
+      have hw := congrArg cutWord he
+      rw [show (padPlayHom σ).toFun ([] ++ [c]) = padPlay σ ([] ++ [c]) from rfl,
+        cutWord_padPlay] at hw
+      have hc : c = default := by
+        simpa [cutWord, hy0] using hw
+      subst hc; exact he
+    have h1 := pre (Function.update (fun _ => default) 1 a) (by simp)
+    have h2 := pre (Function.update (fun _ => default) 1 b) (by simp)
+    have := congrArg (fun p => p.1 1) (h1.symm.trans h2)
+    simpa using this
+  · intro _ w c hc
+    refine ⟨w ++ [default], ⟨default, rfl⟩, Prod.ext (funext fun _ => Subsingleton.elim _ _) ?_⟩
+    obtain ⟨h2, -⟩ := hc
+    show (w ++ [default]).length = c.2
+    rw [h2]; simp [padPlayHom, padPlay]
 -- Reading: `padPlay` reads a commit as the branch played onward by a policy; a step of the play may
 --   leave the policy, and a word cannot record that.
 
@@ -152,10 +191,12 @@ open ZeroParadox.HistoryTree
 #print axioms cutWordHom
 #print axioms cutWord_stepBack
 #print axioms cutWord_not_injective
+#print axioms cutWord_injective_iff
 #print axioms padPlay
 #print axioms map_range_getD
 #print axioms cutWord_padPlay
 #print axioms padPlay_cutWord
 #print axioms padPlayHom
 #print axioms padPlay_not_stepBack
+#print axioms padPlay_stepBack_iff
 end PurityCheck
