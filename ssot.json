@@ -483056,6 +483056,34 @@
           "run_id": "rc-probes-r3-opus",
           "skipped": [],
           "started_utc": "2026-12-07T19:00:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "4ad183f9a98909a1fbab1c3ad8c52e61a962122a",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "0420a183f31ee0a91ce533f5d2124c7e5b93fdb6",
+              "path": "ZeroParadox/Information/AgreementPoint.lean"
+            },
+            {
+              "git_blob_id": "8aa9b632a685b0ca6f517bd533b3b06be27ee405",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-08T00:30:00+00:00",
+          "line_sha256": "cb00d821dca68d1af53408b52cc82a0aeaebe03eeb643b3051b7de5c6958c80d",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "09185a60327add4be570e55c890a0908bc62c9ef",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/09185a60327add4be570e55c890a0908bc62c9ef.md"
+          },
+          "run_id": "rc-agreementpoint-r1-opus",
+          "skipped": [],
+          "started_utc": "2026-12-08T00:00:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -483736,7 +483764,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6526,
+        "declarations": 6568,
         "files": 298
       },
       "entries": [
@@ -483957,6 +483985,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0053b6bc-53c4-49ae-8d78-9d3145e9b88e",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylinder_parent_child",
+            "short": "cylinder_parent_child"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylinder_parent_child",
+            "short": "cylinder_parent_child",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -488861,6 +488927,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "057e9d3b-1df0-4d83-9074-1fa44e424099",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_idem",
+            "short": "cylResolve_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_idem",
+            "short": "cylResolve_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "057ff315-d3d6-4378-9fb5-7e5bfebb183d",
           "new": {
             "file": "ZeroParadox/Computability/GapDecoder.lean",
@@ -491518,6 +491622,44 @@
             ]
           },
           "reason": "Dial § IV (ruling 125 Q3): N2, the norm image of Z_2 in NNReal; e2 : N-inf order dual =o N2; normN2 = e2 after q2Val; the both-faces bottom carried onto Bool x N2 by transport from boolNInfL_bot_cover_and_limit.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "086dd0c1-5e3c-4995-bc8b-a69dcf14f48b",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.missed_propagates",
+            "short": "missed_propagates"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.missed_propagates",
+            "short": "missed_propagates",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -502561,6 +502703,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1334c463-70e7-4e55-a29e-486f0f7ceaea",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_level_not_generated",
+            "short": "exists_level_not_generated"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_level_not_generated",
+            "short": "exists_level_not_generated",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1338350a-e288-455f-bc9b-9399fb18ae4d",
           "new": {
             "file": "ZeroParadox/Category/DieNucleus.lean",
@@ -504399,6 +504578,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "155dccdd-06e6-4ecf-924d-642eb2f3892d",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.range_cylResolve_next",
+            "short": "range_cylResolve_next"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.range_cylResolve_next",
+            "short": "range_cylResolve_next",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "155ec9e7-8ea1-4456-b830-d5545543e0f5",
           "new": {
             "file": "ZeroParadox/Order/LeastFixedPoint.lean",
@@ -505508,6 +505725,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "164bc6ce-1394-4e1e-9d09-455a4425fbee",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.range_cylResolve",
+            "short": "range_cylResolve"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.range_cylResolve",
+            "short": "range_cylResolve",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1652dab8-61d6-4bbf-aa51-95765a6ec7d2",
           "new": {
             "file": "ZeroParadox/Computability/OmegaRole.lean",
@@ -505943,6 +506198,44 @@
             ]
           },
           "reason": "die-negswap-1111: negation on the double-negation layer as the pole swap (PoleCorners § VI); the corner's DNE reduction to excluded middle (Die § III); Escardó searchability against Bool-valued OVER (Die § XXIII); Tim 'Land it' 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "16e6e5c3-72e1-4e9c-a393-fd11f51144bf",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolveMotion",
+            "short": "cylResolveMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolveMotion",
+            "short": "cylResolveMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -511616,6 +511909,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1d0e5d90-e9d1-4588-ba96-bf9e6ee8b664",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.generated_closed_un",
+            "short": "generated_closed_un"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.generated_closed_un",
+            "short": "generated_closed_un",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1d10a32a-14d2-4760-9b81-f9fbf6a60844",
           "new": {
             "file": "ZeroParadox/Category/RootCutDegeneracy.lean",
@@ -514972,6 +515302,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "212b1d3a-4d92-4ce0-a3e7-d4734897333c",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_mem_cylinder",
+            "short": "cylResolve_mem_cylinder"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_mem_cylinder",
+            "short": "cylResolve_mem_cylinder",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "212cd5a0-7ffe-49c8-a516-5d14d5dbe0a0",
           "new": {
             "file": "ZeroParadox/Computability/IterateComplexity.lean",
@@ -515445,6 +515813,44 @@
             "role": []
           },
           "reason": "die-tagged-1101: Prop-step trichotomy/selector reductions (EM, WEM), Rosolini lifting RosPart with toRos onto iff LPO, wlpo_of_discrete_tag (Die §§ VIII, IX, XXIII); Tim authorised 2026-11-01",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "21ceff64-99bc-4f6a-a700-d2699d7c574d",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_of_lt",
+            "short": "cylResolve_of_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_of_lt",
+            "short": "cylResolve_of_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -517347,6 +517753,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "24202c72-08b9-49ab-bbee-759c2f32d43d",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolveMotion_isLanding_iff",
+            "short": "cylResolveMotion_isLanding_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolveMotion_isLanding_iff",
+            "short": "cylResolveMotion_isLanding_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "24313a4f-7f3a-4cb0-9b9c-a913a573b4d5",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -519118,6 +519562,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "26081eb4-d808-4f37-9f5e-5c74ae72d36d",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.normal_closed_not_countably_generated",
+            "short": "normal_closed_not_countably_generated"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.normal_closed_not_countably_generated",
+            "short": "normal_closed_not_countably_generated",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -521458,6 +521939,44 @@
             ]
           },
           "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2829a55e-99e4-4b1d-b35e-9d8dfa7f0915",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylinder_child_not_section",
+            "short": "cylinder_child_not_section"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylinder_child_not_section",
+            "short": "cylinder_child_not_section",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -531917,6 +532436,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "336578a9-3eb9-49ed-85ba-1307983b94bf",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.range_cylResolve_eq_iUnion",
+            "short": "range_cylResolve_eq_iUnion"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.range_cylResolve_eq_iUnion",
+            "short": "range_cylResolve_eq_iUnion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3366224f-e684-4ba8-9f28-3fe109256b53",
           "new": {
             "file": "ZeroParadox/Ordinal/UniverseZoom.lean",
@@ -535399,6 +535956,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "37c78e92-d0fc-41da-bb05-9a666d96d3dd",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylSquare_iff",
+            "short": "cylSquare_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylSquare_iff",
+            "short": "cylSquare_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "37c8a3bb-a0fb-435d-9f86-b6d820192d73",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -537050,6 +537645,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "396e4b4b-23fd-4703-975c-e5ede7918230",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_veblen_not_mem_of_small",
+            "short": "exists_veblen_not_mem_of_small"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_veblen_not_mem_of_small",
+            "short": "exists_veblen_not_mem_of_small",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -539286,6 +539918,44 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3bda0325-6faa-40dd-b00e-0b7377aa8ea4",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve",
+            "short": "cylResolve"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve",
+            "short": "cylResolve",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -543446,6 +544116,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "405c55c7-5268-46d5-aa32-f50529c6c072",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_const_false",
+            "short": "cylResolve_const_false"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_const_false",
+            "short": "cylResolve_const_false",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553191,6 +553899,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4b54fccb-d052-45e7-b62a-6c633e2b496f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.withDeriv",
+            "short": "withDeriv"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.withDeriv",
+            "short": "withDeriv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4b582cdd-1aa7-40e0-a43f-ecd385309524",
           "new": {
             "file": "ZeroParadox/Information/WalshCoin.lean",
@@ -555747,6 +556492,44 @@
           "verify": {
             "axioms": "[propext, Quot.sound]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4daeb299-3345-4eba-9d1a-28c470002a3e",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_copy_not_retraction",
+            "short": "cylResolve_copy_not_retraction"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_copy_not_retraction",
+            "short": "cylResolve_copy_not_retraction",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -575237,6 +576020,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "61c58ae0-dbb4-4bf9-b0ce-7dd6384eab5f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.OpTerm",
+            "short": "OpTerm"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.OpTerm",
+            "short": "OpTerm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "61c8ac77-85de-4263-9f05-09072e0aa32c",
           "new": {
             "file": "ZeroParadox/State/QubitMotion.lean",
@@ -577144,6 +577964,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "642fb03f-df9f-44be-92a2-c3555cbd3c7d",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_countable_Iio_omega_one",
+            "short": "not_countable_Iio_omega_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_countable_Iio_omega_one",
+            "short": "not_countable_Iio_omega_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6432a5bd-9e93-4cc5-9938-45e19af45505",
           "new": {
@@ -577992,6 +578849,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "64f0f622-292f-436b-aa35-52fe535ed202",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolveHist",
+            "short": "cylResolveHist"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolveHist",
+            "short": "cylResolveHist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6502ddf4-b5df-47ce-82fd-29eb5c565298",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -578277,6 +579172,44 @@
             ]
           },
           "reason": "KleeneChoiceFree: code-form Kleene second recursion theorem with choice-free proofs, clean re-proofs of Mathlib pairing/sqrt/eval lemmas, statement controls",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "65571598-fe5f-4b94-9942-d00f2c973e75",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_at",
+            "short": "cylResolve_at"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_at",
+            "short": "cylResolve_at",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -589647,6 +590580,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "71eec22a-fa68-4005-b1e5-4f8a20208d4e",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_copy_eq",
+            "short": "cylResolve_copy_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_copy_eq",
+            "short": "cylResolve_copy_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "71f71b3a-72ae-485e-b6eb-56fb68830c00",
           "new": {
@@ -591105,6 +592076,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "73b31a8a-5a7d-4eab-a57a-e7fcc4a23f1b",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_branches_bool",
+            "short": "cylResolve_branches_bool"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_branches_bool",
+            "short": "cylResolve_branches_bool",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "73c571ac-9911-49be-9aee-35df2aa3295d",
           "new": {
@@ -591356,6 +592365,44 @@
             ]
           },
           "reason": "RiemannSphere § 0: inversion on OnePoint K over any proper normed field, with ℚ₂ and ℝ instances (ZPQ-REALS-NO-REPAIR-1 evidence, ruling 64)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "74121f40-6555-4f69-902c-4c0a9102e7a3",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_cylResolve_of_followsFrom",
+            "short": "eq_cylResolve_of_followsFrom"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_cylResolve_of_followsFrom",
+            "short": "eq_cylResolve_of_followsFrom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -593017,6 +594064,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "758b8e0a-511c-4854-9f05-3d6a8afd1e40",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylSquare_off_choice_sibling",
+            "short": "cylSquare_off_choice_sibling"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylSquare_off_choice_sibling",
+            "short": "cylSquare_off_choice_sibling",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -607175,6 +608260,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "84d8a542-8464-470d-ac54-470037a15e6d",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.FollowsFrom",
+            "short": "FollowsFrom"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.FollowsFrom",
+            "short": "FollowsFrom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "84dc69e9-294e-47a9-b232-36419ea2fe9f",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -608877,6 +610000,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8686f460-5aeb-4a5d-baad-924a35ce7791",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_forced_unit",
+            "short": "cylResolve_forced_unit"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_forced_unit",
+            "short": "cylResolve_forced_unit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -624237,6 +625397,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "97ab7bf6-f620-46f7-a1f2-5f21006fc0d2",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.finite_levels_and_miss",
+            "short": "finite_levels_and_miss"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.finite_levels_and_miss",
+            "short": "finite_levels_and_miss",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "97ac9817-b417-477d-9efa-3ebe40a34864",
           "new": {
             "file": "ZeroParadox/Valuation/PricedPadicInterface.lean",
@@ -627142,6 +628339,44 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9a790299-66b5-4dbc-b771-320983af6a9b",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_followsFrom",
+            "short": "cylResolve_followsFrom"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_followsFrom",
+            "short": "cylResolve_followsFrom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -650951,6 +652186,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b342958d-fd82-4098-81f2-b259d66f3a28",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_not_injective",
+            "short": "cylResolve_not_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_not_injective",
+            "short": "cylResolve_not_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b3481a8c-3949-426c-80a0-f6ecdcd178d6",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -662839,6 +664112,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bfcfc723-32d7-423a-aecc-a33d6e3631ad",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.res_cylResolve_self",
+            "short": "res_cylResolve_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.res_cylResolve_self",
+            "short": "res_cylResolve_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bfd79d2c-eea9-4358-a71d-3a2c57f4c52e",
           "new": {
             "file": "ZeroParadox/Valuation/PadicTree.lean",
@@ -667235,6 +668546,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c49a7cb4-1695-47c6-b7c6-460599c6060e",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_eq_iff",
+            "short": "cylResolve_eq_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylResolve_eq_iff",
+            "short": "cylResolve_eq_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c49d48da-7a68-4760-a672-0fbb06b21cec",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -669607,6 +670956,44 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "c6e85e7f-be32-4c03-a090-28332571bee3",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylSquare_commutes",
+            "short": "cylSquare_commutes"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylSquare_commutes",
+            "short": "cylSquare_commutes",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "c6e86699-4606-4d3f-93a0-055589a3faf7",
           "new": {
@@ -669792,6 +671179,44 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c706a042-fb53-4ad1-a9c1-fe494ca6f8c2",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylinder_children_ne",
+            "short": "cylinder_children_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylinder_children_ne",
+            "short": "cylinder_children_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -670058,6 +671483,44 @@
             ]
           },
           "reason": "Limit retraction (Abate-Bedford) as the UP leg of a die motion: orbit convergence is finite arrival at a landing or a stage closure, with controls, healed/torn conjugacy and Q2/R instances (ZeroParadox/Multihomed/LimitMotion.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c74fad48-6257-4071-982b-fff69c7dbd2b",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cylinder_child_strict",
+            "short": "cylinder_child_strict"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cylinder_child_strict",
+            "short": "cylinder_child_strict",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -678286,6 +679749,43 @@
             ]
           },
           "reason": "Bridge-audit C5/C7 cited formalizations: GroundZero § V-b (Acc of stepRel = eval.Dom = wfPart, clock-machine wfPart r.e. not decidable, complement unfolds to natInfinity; Mathlib PFun.fix, AMM); GapDecoder ML-random tapes decode and halt (0 < p); BrudnoBridge MLRandom implies FreqBalanced at computable p (Milovanov, SUV Thm 34).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cff25c08-7e68-432c-a8fc-0c74add6e073",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.veblen_level_injective",
+            "short": "veblen_level_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.veblen_level_injective",
+            "short": "veblen_level_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -701224,6 +702724,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e71a4762-76d1-4957-85ed-4f67f30d1f88",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_lt_omega_one_veblen_not_mem",
+            "short": "exists_lt_omega_one_veblen_not_mem"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_lt_omega_one_veblen_not_mem",
+            "short": "exists_lt_omega_one_veblen_not_mem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e71e952e-0825-4baa-9a9a-0f9585b3932f",
           "new": {
             "file": "ZeroParadox/Category/LawvereTaboo.lean",
@@ -701952,6 +703489,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e7c2cb7a-9def-4080-bbfc-59fd9ce43190",
+          "new": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.OpTerm.eval",
+            "short": "eval"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/NormalBand.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.OpTerm.eval",
+            "short": "eval",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -706654,6 +708228,44 @@
             ]
           },
           "reason": "Die v2 final batch: the four corners as die motions and the tower as a span of motions (experimental PoleCorners / PoleCornersBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ebe1c075-ec57-44d8-97d8-6c7b63d35b57",
+          "new": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.res_cylResolve",
+            "short": "res_cylResolve"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/AgreementPoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.res_cylResolve",
+            "short": "res_cylResolve",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information",
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
           "verify": {
             "axioms": null,
             "sorry_free": null

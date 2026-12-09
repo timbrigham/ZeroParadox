@@ -1,20 +1,45 @@
-# Cylinder sets in Cantor space: prior art, directions and fences
+# Cylinder sets and plays from a node: prior art, directions and fences
 
-Ride-along for `ZeroParadox/Information/AgreementPoint.lean`. The carrier is Cantor space `ℕ → Bool`;
-a node of the binary tree at depth `n` is the cylinder set `PiNat.cylinder x n`, the routes sharing
-the first `n` letters of `x`.
+Ride-along for `ZeroParadox/Information/AgreementPoint.lean`. Routes are maps `ℕ → β` for a letter type
+`β`; Cantor space `ℕ → Bool` is the case `β = Bool`, where § III is stated. A node at depth `n` is the
+cylinder set `PiNat.cylinder x n`, the routes sharing the first `n` letters of `x`.
 
 ## What the file states
 
 - `cylinder_next_differs_iff`: there exist two routes in the cylinder set of `x : ℕ → β` at depth `n`
   that differ at position `n` iff `β` is nontrivial.
 - `cylinder_next_differs` is the `Bool` case; `cylinder_next_forced` is its control on `ℕ → Unit`.
-- `cylinder_agree_and_branch`: at every `x` and every depth `n`, agreement below `n` and a branch at
-  `n` (some two routes differ there). The root is depth 0, where Mathlib's `PiNat.cylinder_zero` gives all of Cantor space.
+- `cylinder_agree_and_branch`: in Cantor space, at every `x` and every depth `n`, every route in the
+  cylinder set agrees with `x` below `n`, and there exist two of them that differ at `n`. The first half is
+  Mathlib's `PiNat.mem_cylinder_iff` and holds for any letter type. The root is depth 0, where Mathlib's
+  `PiNat.cylinder_zero` gives all of Cantor space.
+- § IV. A policy `σ : List β → β` reads the history so far, most recent letter first (Mathlib's
+  `PiNat.res`), and returns the next letter. `cylResolve σ y n` copies `y` below `n` and asks `σ` from `n`
+  on. `range_cylResolve`: the plays over all policies from the depth-`n` node of `y` are exactly its
+  cylinder set. A route there that follows `σ` from `n` (`FollowsFrom σ n`) is the play
+  (`eq_cylResolve_of_followsFrom`). `cylResolveMotion_isLanding_iff`: for fixed `σ` and `n` the map
+  `y ↦ cylResolve σ y n` is a die UP whose landings are the routes following `σ` from `n`, and two routes
+  have the same play iff they share the depth-`n` node (`cylResolve_eq_iff`).
+- § V. Going one level deeper along the letter `a` and then playing `σ` gives the play of `σ` from the node
+  iff `a` is `σ`'s letter there (`cylSquare_iff`); for any other letter the play lands in a sibling
+  cylinder set (`cylSquare_off_choice_sibling`). Over all policies, the depth-`n` plays are the union over
+  letters of the depth-`n + 1` plays (`range_cylResolve_eq_iUnion`, Mathlib's `PiNat.iUnion_cylinder_update`).
+  For nontrivial `β`, policy to play is not injective (`cylResolve_not_injective`), and copying the play
+  back is a right inverse only (`cylResolve_copy_not_retraction`). Distinct letters give distinct children
+  (`cylinder_children_ne`), each a strict subset of its parent (`cylinder_child_strict`), and the `σ`-child of
+  the parent is a right inverse of child to parent only (`cylinder_child_not_section`).
+- § VI. `missed_propagates`: if no path begins with the first `n` letters of a depth-`m` word, no path begins
+  with the word. The pigeonhole bound beside it is Mathlib's `Fintype.card_le_of_surjective`.
 
 ## Directions
 
-- `cylinder_next_differs_iff` is an equivalence.
+- `cylinder_next_differs_iff`, `cylResolve_eq_iff`, `cylResolveMotion_isLanding_iff` and `cylSquare_iff` are
+  equivalences.
+- Policy to play is a function; play to policy is existence only, witnessed by `w ↦ z w.length`
+  (`cylResolve_copy_eq`). `range_cylResolve` is not a bijection: `σ` is read only along its own play.
+- Child to parent is a function (`cylinder_parent_child`); parent to child needs a letter. The lossy
+  direction is forward for policy to play and backward for child to parent.
+- `missed_propagates` runs one way, from a depth-`n` word to its depth-`m` extensions.
 - Toward the root the routes merge: Mathlib's `PiNat.cylinder_anti` nests the cylinder sets, and in
   the word tree the prefixes of a word form a chain, and a nonempty word has one lower cover
   (`ZeroParadox/Category/IgnoranceSeam.lean` § VII; `btree_down_chain` in
@@ -23,16 +48,43 @@ the first `n` letters of `x`.
 ## Prior art
 
 - Cylinder sets of a product space are standard; Mathlib: `PiNat.cylinder`, `PiNat.mem_cylinder_iff`,
-  `PiNat.cylinder_zero`, `PiNat.cylinder_anti`.
-- ⊥ of the prefix order on words is `PrefixHist`'s `OrderBot` (`ZeroParadox/Computability/OffsetReader.lean`
-  § V); when `f` carries `L` as the prefix order, a different branch agreeing with a given one to depth `n`
-  is `wordBranch_near` (`ZeroParadox/Order/DieBranches.lean`, this corpus).
+  `PiNat.cylinder_zero`, `PiNat.cylinder_anti`, `PiNat.iUnion_cylinder_update`.
+- `cylinder_next_differs_iff` is the standard fact that the full tree on `β` is perfect, every node a
+  splitting node, iff `β` is nontrivial. Closest formal: `Descriptive.Tree.isSacksTree_top`
+  (google-deepmind/formal-papers@e40841e, `PaperLib/SetTheory/Descriptive/SacksTree.lean`, source read),
+  `[Nontrivial A] → IsSacksTree ⊤`, proved through `exists_pair_ne` as here. What is ours is the converse
+  with the `Unit` control and the cylinder-set phrasing.
+- § IV is the one-player case of a play in a Gale–Stewart game following a strategy. Closest formal:
+  google-deepmind/formal-papers@92f7e90c, `PaperLib/SetTheory/FineStructureDeterminacy/GaleStewart/Basic.lean`
+  (source read): `FollowsOne`, `strategicPlay`, uniqueness `eq_strategicPlay_of_followsOne_of_followsTwo`,
+  and `eq_playAgainstTwo_of_followsTwo`, whose length-indexed witness is the one in `cylResolve_copy_eq`.
+  There every play starts at the empty history. What is ours is the start at depth `n` and the statement
+  that the range over policies is the cylinder set; no textbook sentence of that form was located as of
+  2026-12-08 (searched: GitHub code search for Lean, Agda, Coq and Isabelle, theoremsearch, LeanExplore).
+- Mathlib's `Descriptive.Tree.subAt` is the residual tree at a node, regarded as the new root.
+
+## Corpus neighbours
+
+- The root of the word tree, the empty word, is ⊥ of the prefix order on words, `PrefixHist`'s `OrderBot`
+  (`ZeroParadox/Computability/OffsetReader.lean` § V). The two roots, depth 0 of the cylinder sets and the
+  empty word, are matched by `tapePrefix_prefix_iff` (`ZeroParadox/Order/DieBranches.lean` § I): the first
+  `n` letters of `s` are a prefix of the first `n` of `t` iff `s` and `t` agree below `n`, and
+  `tapePrefix s 0` is the empty word.
+- For a relation `L` on a type `α` and a map `f : List Bool → α` carrying `L` as the prefix order
+  (`L (f l) (f l') ↔ l <+: l'`), a different branch agreeing with a given one to depth `n` is
+  `wordBranch_near` (`ZeroParadox/Order/DieBranches.lean`).
 
 ## Fences
 
-- `Reading:` "agreement point" (Tim, 2026-12-07) names the root of the word tree, the empty word: ⊥ of the prefix order. It is not
-  `ZeroParadox/Information/Dial.lean` § X's "every tape is a local bottom", where a route is sent to
-  ⊥ of `ℕ → Bool` by `xorOffset` under the pointwise order.
+- `Reading:` the root of the word tree, the empty word, is ⊥ of the prefix order; Tim's name for it is
+  "agreement point" (2026-12-07). It is not `ZeroParadox/Information/Dial.lean` § X's "every tape is a local
+  bottom", where a route is sent to ⊥ of `ℕ → Bool` by `xorOffset` under the pointwise order.
+- `Reading:` (not a theorem, no genetics source read or cited) § VI reads a depth-`n` word as an ancestor
+  `n` generations back and a path as one inherited segment; segments are modelled as unsplit.
 - Nothing here is stated across carriers.
-- Footprints: `cylinder_next_forced` uses no axioms; the other three use `propext` and `Quot.sound`,
-  with no `Classical.choice`.
+- Footprints: `cylinder_next_forced`, `missed_propagates`, `cylResolveHist`, `cylResolve`, `FollowsFrom`,
+  `res_cylResolve` and `cylResolve_const_false` use no axioms; every other declaration uses at most
+  `propext` and `Quot.sound`, with no `Classical.choice`. Stated with `⊂` on `Set`, `cylinder_child_strict`
+  prints `Classical.choice`: measured 2026-12-08, the bare `h : s ⊂ t ⊢ s ⊂ t` on `Set ℕ` prints
+  `[propext, Classical.choice, Quot.sound]`, so the `⊂` instance carries it and the file states the
+  conjunction, which is its definition.

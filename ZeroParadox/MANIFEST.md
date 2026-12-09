@@ -235,7 +235,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/Ordinal/Kruskal.lean` - Kruskal's Tree Theorem (labeled) — finite rose trees are well-quasi-ordered
   - ride-along docs: `ZeroParadox/Ordinal/Kruskal.md` - Where the choice comes from, and which half of the axiom-free proof transfers
 - `ZeroParadox/Ordinal/NaturalOpsPow.lean` - Natural sum on powers of ω — the deferred CNF characterization (ported)
-- `ZeroParadox/Ordinal/NormalBand.lean` - The band theorem for any normal function, the base-indexed band, and where the Veblen ladder's closure from below stops
+- `ZeroParadox/Ordinal/NormalBand.lean` - The band theorem for any normal function, the base-indexed band, where the Veblen ladder's closure from below stops, and what a countable term language misses
   - ride-along docs: `ZeroParadox/Ordinal/NormalBand.md` - The band theorem for any normal function, and two readings of "a complete set of operators"
 - `ZeroParadox/Ordinal/OrdinalChoiceEssential.lean` - Comparability of well-orders is a constructive taboo
   - ride-along docs: `ZeroParadox/Ordinal/OrdinalChoiceEssential.md` - Comparability of well-orders is a constructive taboo: result, prior art and fences
@@ -390,8 +390,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 ### Information (ZP-C)
 
-- `ZeroParadox/Information/AgreementPoint.lean` - Cylinder sets in Cantor space: agreement below the node, a branch at the next position
-  - ride-along docs: `ZeroParadox/Information/AgreementPoint.md` - Cylinder sets in Cantor space: prior art, directions and fences
+- `ZeroParadox/Information/AgreementPoint.lean` - Cylinder sets: agreement below the node, a branch at the next position, and the play from a node following a policy
+  - ride-along docs: `ZeroParadox/Information/AgreementPoint.md` - Cylinder sets and plays from a node: prior art, directions and fences
 - `ZeroParadox/Information/BrudnoBridge.lean` - Brudno bridge: `trials` and `MLRandom` against `kolmogorov-complexity-lean`
 - `ZeroParadox/Information/ConservationRandomInput.lean` - Conservation of information under computable maps with random input
   - ride-along docs: `ZeroParadox/Information/ConservationRandomInput.md` - Conservation of information under computable maps with random input: directions, controls and prior art
