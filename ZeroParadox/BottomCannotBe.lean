@@ -1295,7 +1295,7 @@ example : ⇑(ZeroParadox.xorOffset ⊤) = fun (w : ℕ → Bool) n => !(w n) :=
 -- (`machine_leavesByRun`, `ZeroParadox/Givens.lean` § V).
 #check @ZeroParadox.q2_not_leavesByRun_zero
 
-/-! ### The history tree: rooted at ⊥ of the prefix order, collapsing onto the one-point loop -/
+/-! ### The history tree: rooted at ⊥ of the prefix order, collapsing, given a letter, onto the one-point loop -/
 
 -- Statement: no word of `hist β`, the empty word (⊥ of the prefix order) included, steps to itself only
 -- (`ZeroParadox/Order/HistoryTree.lean` § II).

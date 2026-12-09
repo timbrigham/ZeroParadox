@@ -4,7 +4,7 @@ import ZeroParadox.Settheory.Wall
 import Mathlib.Tactic
 
 /-!
-# The history tree: its collapse to the one-point loop, and meets in the prefix order
+# The history tree: its collapse, given a letter, to the one-point loop, and meets in the prefix order
 
 ## Engineer's Take
 
@@ -116,13 +116,15 @@ theorem hist_collapse_bisim {β : Type} (b : β) :
       Motion.StepBack (hist β) pointLoop (fun _ => PUnit.unit) :=
   ⟨fun _ _ _ => rfl, fun w _ _ => ⟨w ++ [b], ⟨b, rfl⟩, rfl⟩⟩
 
-/-- `Statement:` given a letter `b : β`, the relation relating every two words is a bisimulation of
-`hist β` with itself (`Motion.isBisim_ker` at the constant map). -/
-theorem hist_total_bisim {β : Type} (b : β) :
+/-- `Statement:` the relation relating every two words is a bisimulation of `hist β` with itself
+(`Motion.isBisim_iff`). -/
+theorem hist_total_bisim {β : Type} :
     Motion.IsBisim (hist β) (hist β) (fun _ _ => True) := by
-  have := Motion.isBisim_ker (M := hist β) (N := pointLoop) (f := fun _ => PUnit.unit)
-    (hist_collapse_bisim b).1 (hist_collapse_bisim b).2 (fun _ => rfl)
-  simpa using this
+  rw [Motion.isBisim_iff]
+  intro a a' _
+  refine ⟨Iff.rfl, fun _ _ => trivial, ?_, ?_⟩
+  · rintro _ ⟨b, rfl⟩; exact ⟨a' ++ [b], ⟨b, rfl⟩, trivial⟩
+  · rintro _ ⟨b, rfl⟩; exact ⟨a ++ [b], ⟨b, rfl⟩, trivial⟩
 
 /-- `Statement:` no word of `hist β` steps to itself only, and the point of `pointLoop` does. -/
 theorem collapse_creates_role (β : Type) :
@@ -540,8 +542,8 @@ theorem rebase_stepBack {β : Type} (q : List β) :
 /-- `Statement:` `rebaseHom q` is one-to-one. -/
 theorem rebase_injective {β : Type} (q : List β) : Function.Injective (rebaseHom q).toFun :=
   fun _ _ h => List.append_cancel_left h
--- Reading: rebase onto `q`; the subtree below each word is a copy of the whole tree. Letters are
---   context-free here, so a diff that changes on a new base is outside the model.
+-- Reading: rebase onto `q`; the words extending each word form a copy of the whole tree. Letters
+--   are context-free here, so a diff that changes on a new base is outside the model.
 
 /-- `Statement:` lists of letter-blocks, identity UP, step: append one nonempty block. -/
 def blocks (β : Type) : Motion (List (List β)) :=

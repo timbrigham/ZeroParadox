@@ -241,10 +241,10 @@ example (y : ℕ → Fin 3) (n : ℕ) :
 example : cylResolve (fun _ => false) (fun _ => true) 0 ≠ (fun _ => true) := fun h => by
   have := congrFun h 0; simp [cylResolve] at this
 
--- Reading: one UP per `σ`, each with the same collapse (`cylResolve_eq_iff`, every `σ`) and different
---   landings (`cylResolve_branches_bool`); floor and nearest rounding on ℝ are the other pole, same landings
---   and different collapse (`floor_round_same_landings_different_collapse`,
---   `ZeroParadox/Category/RoundingDie.lean`).
+-- Reading: one UP per `σ`, each with the same collapse (`cylResolve_eq_iff`, every `σ`); over `Bool`
+--   the two constant policies have different landings (`cylResolve_branches_bool`); floor and nearest
+--   rounding on ℝ are the other pole, same landings and different collapse
+--   (`floor_round_same_landings_different_collapse`, `ZeroParadox/Category/RoundingDie.lean`).
 
 /-! ### § V. One level deeper against playing -/
 
@@ -391,7 +391,8 @@ example (y : ℕ → Fin 3) (n : ℕ) :
 
 -- Reading: for nontrivial `β`, policy to play forgets (`cylResolve_not_injective`, `[Nontrivial β]`), and
 --   its backward map is a section only (`cylResolve_copy_not_retraction`); child to parent forgets for two
---   distinct letters (`cylinder_children_ne`, `a ≠ b`), and the `σ`-child of the parent is a section only
+--   distinct letters: the children differ (`cylinder_children_ne`, `a ≠ b`) and share the parent
+--   (`cylinder_parent_child`), and the `σ`-child of the parent is a section only
 --   (`cylinder_child_not_section`).
 
 end Play
@@ -404,6 +405,15 @@ end Play
 -- Statement: Mathlib, a surjection from a finite type gives a cardinality bound; at `Fin k → (Fin n → β)`
 --   with `k < card β ^ n`, some depth-`n` word is the image of no `i` (pigeonhole).
 #check @Fintype.card_le_of_surjective
+
+-- Statement: for `k < card β ^ n`, some depth-`n` word is the image of no `i : Fin k`.
+example {β : Type*} [Fintype β] [DecidableEq β] (n k : ℕ) (h : k < Fintype.card β ^ n)
+    (paths : Fin k → (Fin n → β)) : ∃ w : Fin n → β, ∀ i, paths i ≠ w := by
+  by_contra hc
+  push_neg at hc
+  have hle := Fintype.card_le_of_surjective paths hc
+  rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin] at hle
+  exact absurd hle (Nat.not_le.2 h)
 
 /-- `Statement:` for paths `p s : ℕ → β`, `n ≤ m` and a depth-`m` word `w`: if no path begins with the
 first `n` letters of `w`, no path begins with `w`. -/
