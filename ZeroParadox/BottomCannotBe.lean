@@ -50,6 +50,8 @@ import ZeroParadox.Computability.SelfCopyReference
 import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Order.HistoryTree
 import ZeroParadox.Order.HistoryAlphabet
+import ZeroParadox.Order.HistoryTip
+import ZeroParadox.Order.HistoryReverse
 import ZeroParadox.Valuation.InfinitudeFloor
 import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Multihomed.LimitMotion
@@ -1310,5 +1312,11 @@ example : ⇑(ZeroParadox.xorOffset ⊤) = fun (w : ℕ → Bool) n => !(w n) :=
 #check @ZeroParadox.HistoryTree.collapse_creates_role
 -- Statement: for finite `β`, the step of `hist β` is single-valued iff `β` has at most one element (`ZeroParadox/Order/HistoryAlphabet.lean`).
 #check @ZeroParadox.HistoryTree.hist_functional_iff_card_le_one
+-- Statement: words of length `n` correspond one to one with the routes following `σ ∘ List.reverse` from
+-- depth `n` (`ZeroParadox/Order/HistoryTip.lean`).
+#check @ZeroParadox.HistoryTree.wordsEquivFollows
+-- Statement: `List.reverse` is a relation isomorphism from the prefix order to the suffix order; the empty
+-- word, ⊥ of both, is its own reverse (`ZeroParadox/Order/HistoryReverse.lean`).
+#check @ZeroParadox.HistoryTree.reversePrefixSuffix
 
 end CannotBeIndex

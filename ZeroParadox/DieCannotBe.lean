@@ -94,6 +94,8 @@ import ZeroParadox.Information.AgreementPoint
 import ZeroParadox.Order.HistoryTree
 import ZeroParadox.Order.HistorySplit
 import ZeroParadox.Order.HistoryAlphabet
+import ZeroParadox.Order.HistoryTip
+import ZeroParadox.Order.HistoryReverse
 
 set_option maxHeartbeats 400000
 
@@ -5693,6 +5695,8 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HistoryTree.hist_no_fanIn -- Statement: no word has two distinct predecessors; no fan-in iff predecessors unique (`noFanIn_iff_parent_unique`); CONTROL `bowtie_fanIn`
 #check @ZeroParadox.HistoryTree.padPlay_cutWord -- Statement: `padPlay σ ∘ cutWord` is UP of `playMotion σ` and `cutWord ∘ padPlay σ` is the identity (`cutWord_padPlay`); at each depth UP is that of `cylResolveMotion` (`playMotion_up`)
 #check @ZeroParadox.HistoryTree.cutWord_stepBack -- Statement: `cutWord` is a strict map to `hist β` with the back clause, one-to-one iff `Subsingleton β` (`cutWord_injective_iff`); `padPlayHom σ` has the back clause iff `Subsingleton β`, for every `σ` (`padPlay_stepBack_iff`)
-#check @ZeroParadox.HistoryTree.hist_branches_iff_ontStates_embed -- Statement: the step of `hist β` is not single-valued iff `OntologicalStates` embeds in `β`; MP-1's least prime is the least branching size (`branch_threshold_is_mp1_base`, `ZeroParadox/Order/HistoryAlphabet.lean`)
+#check @ZeroParadox.HistoryTree.hist_branches_iff_ontStates_embed -- Statement: the step of `hist β` is not single-valued iff `OntologicalStates` embeds in `β`, and likewise for every two-element type (`hist_branches_iff_embed_of_card_two`); MP-1's least prime is the least branching size (`branch_threshold_is_mp1_base`, `ZeroParadox/Order/HistoryAlphabet.lean`)
+#check @ZeroParadox.HistoryTree.cutWord_deepen -- Statement: `cutWord` after `deepen (σ ∘ List.reverse) N` is `tip σ N` after `cutWord`; `cutWordTipHom` and `padPlayTipHom` are strict maps with words to routes to words the identity (`cutWordTip_comp_padPlayTip`); CONTROL the same `σ` on both sides fails (`ZeroParadox/Order/HistoryTip.lean` § V)
+#check @ZeroParadox.HistoryTree.reverseTipIso -- Statement: `List.reverse` is a strict isomorphism from `tipMotion σ N` to the stack tree with `σ ∘ List.reverse`, and a relation isomorphism from the prefix order to the suffix order (`reversePrefixSuffix`); any two policies give strictly isomorphic `tipMotion`s (`tipMotionIso`, `ZeroParadox/Order/HistoryReverse.lean`)
 
 end DieCannotBeIndex
