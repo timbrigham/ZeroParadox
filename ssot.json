@@ -458472,6 +458472,124 @@
           "signature": "Nonempty (ZPSemilattice (Set ℝ)) ∧ ¬{a : Set ℝ | ∅ ⋖ a}.Countable"
         },
         {
+          "decl": "cylResolve_branches_bool",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ec5653afd3250ca8248bb25b3550a737ce133ab9ea13dacfac3c396b7a666ccf",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the round-4 reader), 2026-12-09, under the carry-ordinary practice of the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "b6b59dbe186c9f48f82eff65d21f8a357a44f857e13e0cb69194e1174d0ec385",
+              "reason": "ordinary, carried as outstanding: the arc is past the ORDINARY cap (R-LOOPCAP: 2 rounds for ordinary), so ordinary findings ride the PASS rather than starting another fix round. Fix: narrow the L244-245 Reading to the policies cylResolve_branches_bool separates, or cite a statement covering distinct landings.",
+              "utc": "2026-12-09T02:50:00+00:00"
+            }
+          ],
+          "git_blob_id": "e639508b6ae83692dc782ad4e5fe6db1eda24f18",
+          "id": "rc-agp-dcb-r4-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Reading after cylResolve_forced_unit (L244-245) says each sigma's UP has different landings, citing cylResolve_branches_bool, which separates only one pair of constant policies; the reader elaborated (exit 0) two distinct policies over Bool at depth 1 whose motions have identical landings.",
+          "line": 244,
+          "line_sha256": "ec5653afd3250ca8248bb25b3550a737ce133ab9ea13dacfac3c396b7a666ccf",
+          "path": "ZeroParadox/Information/AgreementPoint.lean",
+          "prose": "-- Reading: one UP per `σ`, each with the same collapse (`cylResolve_eq_iff`, every `σ`) and different",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a Reading comment line.",
+          "run_id": "rc-agp-dcb-r4-opus",
+          "signature": "elaborated types in scratchpad recon/ap_enum.sig.txt and recon/ap_ex.log; reader probe in scratchpad recon4/"
+        },
+        {
+          "decl": "Fintype.card_le_of_surjective",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ec483968d4d33b0df6a9e010f90cae7265914e702ef420c435397baaf4d83290",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "Recording agent (caller of the round-4 reader), 2026-12-09, under the carry-ordinary practice of the previous runs on these files. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "2a22d3bb420803010ad5661bcf0e63a86670d5d71867179ea9ce628bb666c570",
+              "reason": "ordinary, carried as outstanding: the arc is past the ORDINARY cap (R-LOOPCAP: 2 rounds for ordinary). Fix: add an elaborating example for the pigeonhole instance after the L404 #check.",
+              "utc": "2026-12-09T02:50:00+00:00"
+            }
+          ],
+          "git_blob_id": "e639508b6ae83692dc782ad4e5fe6db1eda24f18",
+          "id": "rc-agp-dcb-r4-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Statement gloss (L404-405) asserts the pigeonhole instance at Fin k -> (Fin n -> beta) with k < card beta ^ n; nothing elaborates that instance, yet it is the only source for the existence half of section VI's title. Checkable claim with no declaration or example behind it (R-TOLEAN step 2).",
+          "line": 404,
+          "line_sha256": "ec483968d4d33b0df6a9e010f90cae7265914e702ef420c435397baaf4d83290",
+          "path": "ZeroParadox/Information/AgreementPoint.lean",
+          "prose": "-- Statement: Mathlib, a surjection from a finite type gives a cardinality bound; at `Fin k → (Fin n → β)`",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a Statement comment line on a Mathlib #check.",
+          "run_id": "rc-agp-dcb-r4-opus",
+          "signature": "elaborated types in scratchpad recon/ap_enum.sig.txt and recon/ap_ex.log"
+        },
+        {
+          "decl": "nfp_op_band",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "30feafb3fbd9e4ae6dab9907cb8fc571d8802d5f3d4a8eec5af533f6c38dc7a7",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "4b349ba037c1aa13bb40914a6c8f7e5a970f07cf",
+          "id": "rc-agp-nb-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "nfp_op_band requires forall b, Monotone (op b); for op = (^) this fails at b = 0 (elaborated: not Monotone (fun x : Ordinal => 0 ^ x)), so band_opow is not an instance; band_opow (Epsilon0LeastFP.lean) and band_mul are proved from nfp_eq_of_sandwich. NormalBand.md L82-86 states it correctly.",
+          "line": 5648,
+          "line_sha256": "30feafb3fbd9e4ae6dab9907cb8fc571d8802d5f3d4a8eec5af533f6c38dc7a7",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "`band_add`, `band_mul`, `band_opow` are addition, multiplication and exponentiation",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is an index gloss line.",
+          "run_id": "rc-agp-nb-opus",
+          "signature": "elaborated types in scratchpad rc/AgreementPoint_full.log and rc/NormalBand_full.log"
+        },
+        {
+          "decl": "normal_closed_not_countably_generated",
+          "diff_kind": "overreach_scope",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "7d09274a21f411277e28c8d6624f8181e95488ceee5bd6a4e4103dd5b8d82931",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "4b349ba037c1aa13bb40914a6c8f7e5a970f07cf",
+          "id": "rc-agp-nb-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "generated_closed_un states closure under every UNARY rule s k only; no declaration states binary-rule closure (NormalBand.lean L428 says 'every unary rule').",
+          "line": 5654,
+          "line_sha256": "7d09274a21f411277e28c8d6624f8181e95488ceee5bd6a4e4103dd5b8d82931",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "term values are closed under every rule (`generated_closed_un`)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is an index gloss line.",
+          "run_id": "rc-agp-nb-opus",
+          "signature": "elaborated types in scratchpad rc/AgreementPoint_full.log and rc/NormalBand_full.log"
+        },
+        {
           "decl": "section header L93",
           "diff_kind": "scope_widened",
           "dispositions": [
@@ -483084,6 +483202,66 @@
           "run_id": "rc-agreementpoint-r1-opus",
           "skipped": [],
           "started_utc": "2026-12-08T00:00:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "ad4bd91f2240e52bc8b7d53f0c4d96bdb6e901ae",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "fd60075cfeb4d212dc755d5947f59e0f952fa9be",
+              "path": "ZeroParadox/Information/AgreementPoint.lean"
+            },
+            {
+              "git_blob_id": "add1cc5d7d103eb141ccb7d3c510ce5c6faf1356",
+              "path": "ZeroParadox/Ordinal/NormalBand.lean"
+            },
+            {
+              "git_blob_id": "4b349ba037c1aa13bb40914a6c8f7e5a970f07cf",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-08T00:00:00+00:00",
+          "line_sha256": "42531ebc18463615c08f790b2f5333bf1fd898429b63add87180308182c56518",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "9b0fccb75f184585e8dc6090b56f83e8d049f745",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/9b0fccb75f184585e8dc6090b56f83e8d049f745.md"
+          },
+          "run_id": "rc-agp-nb-opus",
+          "skipped": [],
+          "started_utc": "2026-12-08T00:00:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "b8956f07812c4cbfeadc2d256eeb7cb5f25f37a4",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "e639508b6ae83692dc782ad4e5fe6db1eda24f18",
+              "path": "ZeroParadox/Information/AgreementPoint.lean"
+            },
+            {
+              "git_blob_id": "16ff472409e6bbbd294957c265be5e1aabb37de2",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-09T02:46:15+00:00",
+          "line_sha256": "18cda10d0abcba7128219316c56c4b68561066600fbb6d64c3cb9854ac36ff39",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "129841e3e6b7bcf60e02f4ac85b5fc30b1f26d22",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/129841e3e6b7bcf60e02f4ac85b5fc30b1f26d22.md"
+          },
+          "run_id": "rc-agp-dcb-r4-opus",
+          "skipped": [],
+          "started_utc": "2026-12-09T02:41:54+00:00"
         }
       ],
       "schema_version": "1"
@@ -483764,8 +483942,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6568,
-        "files": 298
+        "declarations": 6603,
+        "files": 299
       },
       "entries": [
         {
@@ -506849,6 +507027,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "17995aa0-739d-4145-9aa7-892dffb80447",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.dp2_tree",
+            "short": "dp2_tree"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.dp2_tree",
+            "short": "dp2_tree",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "179c59df-7a83-4692-9144-2cddab497f80",
           "new": {
@@ -508031,6 +508246,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1903fbf0-da3a-4183-b38d-1377cfdc5a57",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_quine_role_unoccupied",
+            "short": "hist_quine_role_unoccupied"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_quine_role_unoccupied",
+            "short": "hist_quine_role_unoccupied",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -513945,6 +514197,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1f955e76-5029-4b30-b20b-d54c67fbdcb4",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.collapse_creates_role",
+            "short": "collapse_creates_role"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.collapse_creates_role",
+            "short": "collapse_creates_role",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1fa0a03e-d151-456b-823e-8bd4147da8b7",
           "new": {
             "file": "ZeroParadox/Category/DieNucleus.lean",
@@ -515851,6 +516140,43 @@
             ]
           },
           "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "21d845c3-c87a-4736-a1be-e7b7c6d64b2c",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_unit_step_iff",
+            "short": "hist_unit_step_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_unit_step_iff",
+            "short": "hist_unit_step_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -518116,6 +518442,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "246dffe1-4ef7-41f4-b4f3-0721ec558ec8",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.bowtie_no_meet",
+            "short": "bowtie_no_meet"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.bowtie_no_meet",
+            "short": "bowtie_no_meet",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -532695,6 +533058,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "33bb99c7-c024-4764-899e-c15e3ed751a2",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.restore_edge_new",
+            "short": "restore_edge_new"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.restore_edge_new",
+            "short": "restore_edge_new",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "33bc109b-6759-451e-b2a6-6d3aa4d9ae68",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -534394,6 +534794,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "35b5ef4c-75c2-4c5c-ae9e-3c5e95dd5f02",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.flatten_transGen_back",
+            "short": "flatten_transGen_back"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.flatten_transGen_back",
+            "short": "flatten_transGen_back",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553523,6 +553960,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4aa76308-34cc-409d-b7ed-ed37c86cc253",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_total_bisim",
+            "short": "hist_total_bisim"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_total_bisim",
+            "short": "hist_total_bisim",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -583865,6 +584339,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6a7e41ad-4d37-4292-ae3a-96cc0a0fe8ba",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pointLoop_selfOnly",
+            "short": "pointLoop_selfOnly"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pointLoop_selfOnly",
+            "short": "pointLoop_selfOnly",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6a81e959-a148-41c7-b51e-006b644a88c4",
           "new": {
             "file": "ZeroParadox/Order/AdjointTemplate.lean",
@@ -609827,6 +610338,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "864c22d4-b1cf-4222-a48c-1879ec2e29ae",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_reverse_wf",
+            "short": "hist_reverse_wf"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_reverse_wf",
+            "short": "hist_reverse_wf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8660820c-fe2b-4ac9-aad2-5beb2245a757",
           "new": {
             "file": "ZeroParadox/Valuation/InfinitudeFloor.lean",
@@ -615477,6 +616025,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8d42aa48-b6b1-49e3-b799-a4aef93109c0",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pointLoop",
+            "short": "pointLoop"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pointLoop",
+            "short": "pointLoop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -622772,6 +623357,43 @@
             "role": []
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "94f26bd4-42ee-45c2-a222-39f8e3354312",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.succ_no_quine",
+            "short": "succ_no_quine"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.succ_no_quine",
+            "short": "succ_no_quine",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -631091,6 +631713,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9d5f164a-b7c1-4091-9e7c-c90bb344112d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_unit_length_bij",
+            "short": "hist_unit_length_bij"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_unit_length_bij",
+            "short": "hist_unit_length_bij",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9d7e3417-b1ef-4ae1-a702-57184a9d9050",
           "new": {
             "file": "ZeroParadox/Information/Surprisal.lean",
@@ -634056,6 +634715,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "a032de27-c5c1-4a54-b039-0186ed98b9ad",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_step_length",
+            "short": "hist_step_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_step_length",
+            "short": "hist_step_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "a0340f17-f6e1-43c3-b809-b73d88b300f8",
           "new": {
@@ -635238,6 +635934,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a11f10bc-d135-4640-9cf2-840e848ced84",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.bowtieLE",
+            "short": "bowtieLE"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.bowtieLE",
+            "short": "bowtieLE",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -643932,6 +644665,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "ab40d636-8f27-4060-8746-73be5802d1f9",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_length_bisim",
+            "short": "hist_length_bisim"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_length_bisim",
+            "short": "hist_length_bisim",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "ab5635e7-6490-40a0-aeb6-e4d4d369c64f",
           "new": {
@@ -645294,6 +646064,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ac817aa5-596d-4904-893e-2d0bfc6992b7",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.isPrefix_commonPrefix_iff",
+            "short": "isPrefix_commonPrefix_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.isPrefix_commonPrefix_iff",
+            "short": "isPrefix_commonPrefix_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -653230,6 +654037,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b44ca42a-2030-4263-a422-be15b8aa3f8d",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.no_upper_bound",
+            "short": "no_upper_bound"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.no_upper_bound",
+            "short": "no_upper_bound",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b45faaec-9af0-4b39-ae4b-39042b601410",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -657855,6 +658699,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b9197a17-b235-4e51-80a9-2f0ae8e2ecbc",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.append_stamp_ne",
+            "short": "append_stamp_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.append_stamp_ne",
+            "short": "append_stamp_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -683829,6 +684710,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d3e1850e-531e-402c-8557-94244d76c78e",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.replay",
+            "short": "replay"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.replay",
+            "short": "replay",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d3e3f884-6d16-4110-a9cb-dd8c1b8f1c6e",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
@@ -686078,6 +686996,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d62bc28a-a3f6-4dc3-86ef-a3df861db910",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.unit_prefix_total",
+            "short": "unit_prefix_total"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.unit_prefix_total",
+            "short": "unit_prefix_total",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -688757,6 +689712,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d8ff354a-ab28-4a05-a306-959ea3c21c23",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.transGen_hist_iff",
+            "short": "transGen_hist_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.transGen_hist_iff",
+            "short": "transGen_hist_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d8ff3cc9-3fdc-45b2-a682-63565071992d",
           "new": {
             "file": "ZeroParadox/State/DieProjection.lean",
@@ -690348,6 +691340,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "da6c9653-5bb6-497b-b966-21719a39a71a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.commonPrefix",
+            "short": "commonPrefix"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.commonPrefix",
+            "short": "commonPrefix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "da6ffbd8-5eab-45e6-aa61-0db3b543ef7b",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -690451,6 +691480,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "da7705f4-0faf-4e81-add2-d0ad70f42685",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_empty_collapse",
+            "short": "hist_empty_collapse"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_empty_collapse",
+            "short": "hist_empty_collapse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -693812,6 +694878,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "de227d83-77e9-4c87-bb47-4a73d4577921",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist",
+            "short": "hist"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist",
+            "short": "hist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -704433,6 +705536,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e891392a-24f5-4c96-8a42-6ddd16afe74c",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_no_selfloop",
+            "short": "hist_no_selfloop"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_no_selfloop",
+            "short": "hist_no_selfloop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e8955f8b-4a89-40c5-a736-603b2046e99f",
           "new": {
             "file": "ZeroParadox/Information/VoterDial.lean",
@@ -711144,6 +712284,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ee865d75-1d3e-43a8-ba65-0c3414ecb91a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.commonPrefix_prefix_left",
+            "short": "commonPrefix_prefix_left"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.commonPrefix_prefix_left",
+            "short": "commonPrefix_prefix_left",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ee8eb041-0422-402f-b42b-7b22e74abf8c",
           "new": {
             "file": "ZeroParadox/Computability/GapDecoder.lean",
@@ -714646,6 +715823,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f29bbdc4-dcfa-436a-ba56-47c8126f7739",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pointHalt",
+            "short": "pointHalt"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.pointHalt",
+            "short": "pointHalt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f2ac7a5b-4d4c-475d-a371-a5f3695e4e75",
           "new": {
             "file": "ZeroParadox/State/QubitSign.lean",
@@ -714783,6 +715997,43 @@
             ]
           },
           "reason": "Sibling faces of the diagonal fixed point, built 2026-07-16: Tarski (truth/wall), Curry (explosion/wall), Rice (computability undecidability, cites Mathlib), Löb (provability, from-scratch ProvabilityLogic typeclass + Gödel 2). Each wired to the bottom element via the family's μ/ν structure.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f2d5ab25-10cc-469c-9fe8-072051efad63",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.commonPrefix_prefix_right",
+            "short": "commonPrefix_prefix_right"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.commonPrefix_prefix_right",
+            "short": "commonPrefix_prefix_right",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -721198,6 +722449,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f9f5951a-1e70-453b-b64c-a0baf927127a",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_unit_eq_ofFun",
+            "short": "hist_unit_eq_ofFun"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_unit_eq_ofFun",
+            "short": "hist_unit_eq_ofFun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f9f93d88-0cae-4682-9408-1ef4c824b479",
           "new": {
             "file": "ZeroParadox/Information/RoundedNorm.lean",
@@ -723278,6 +724566,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "fbd01abd-be00-4924-9ba1-587a59294d28",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.flatten_transGen",
+            "short": "flatten_transGen"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.flatten_transGen",
+            "short": "flatten_transGen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "fbd01efb-73b0-4b48-8d50-6c7360477ac9",
           "new": {
             "file": "ZeroParadox/Category/IgnoranceSeam.lean",
@@ -724380,6 +725705,80 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd016be1-04d2-4722-bdac-1873081308ca",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_collapse_bisim",
+            "short": "hist_collapse_bisim"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_collapse_bisim",
+            "short": "hist_collapse_bisim",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd028a83-30bb-424d-bd8d-4387f30879a7",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.transGen_hist_irrefl",
+            "short": "transGen_hist_irrefl"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.transGen_hist_irrefl",
+            "short": "transGen_hist_irrefl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -725598,6 +726997,43 @@
             "role": []
           },
           "reason": "ninf-retraction-1030: the round trip through ofOption: a left inverse is a right inverse (Escardó's density lemma), hence LPO; LPO data gives NInf ≃ Option ℕ; ofOption onto iff LPO; the round trip as a motion on Option ℕ ⊕ NInf (Die § XXIII); Tim ruling 2026-10-30",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fe60869d-69ad-434f-b8b1-8735ff126656",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.prefix_commonPrefix",
+            "short": "prefix_commonPrefix"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.prefix_commonPrefix",
+            "short": "prefix_commonPrefix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -727304,6 +728740,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fff4dbab-da92-4df6-a9a0-42671cfa4145",
+          "new": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "namespace": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_functional_iff",
+            "short": "hist_functional_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/HistoryTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HistoryTree",
+            "qualified": "ZeroParadox.HistoryTree.hist_functional_iff",
+            "short": "hist_functional_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
           "verify": {
             "axioms": null,
             "sorry_free": null
