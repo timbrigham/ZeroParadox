@@ -48,6 +48,7 @@ import ZeroParadox.Category.Node4Generation
 import ZeroParadox.Multihomed.TwoFacesBot
 import ZeroParadox.Computability.SelfCopyReference
 import ZeroParadox.Multihomed.BoundaryOrder
+import ZeroParadox.Order.HistoryTree
 import ZeroParadox.Valuation.InfinitudeFloor
 import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Multihomed.LimitMotion
@@ -1293,5 +1294,16 @@ example : ⇑(ZeroParadox.xorOffset ⊤) = fun (w : ℕ → Bool) n => !(w n) :=
 -- Reading: CARRIER, departure is supplied by another chart: a run leaves `c₀`, ⊥ of `MachinePhase`
 -- (`machine_leavesByRun`, `ZeroParadox/Givens.lean` § V).
 #check @ZeroParadox.q2_not_leavesByRun_zero
+
+/-! ### The history tree: ⊥ of the prefix order unfolds, the one-point loop is its collapse -/
+
+-- Statement: no word of `hist β`, the empty word (⊥ of the prefix order) included, steps to itself only
+-- (`ZeroParadox/Order/HistoryTree.lean` § II).
+#check @ZeroParadox.HistoryTree.hist_quine_role_unoccupied
+-- Statement: given a letter, the constant map onto `pointLoop` carries steps to steps and has the back
+-- clause, and the point of `pointLoop` steps to itself only; `List.length` onto `Motion.ofFun Nat.succ`
+-- does the same with no such point (`hist_length_bisim`, `succ_no_quine`).
+-- Reading: CARRIER, the role is occupied in the quotient and not in the tree; the map is not one-to-one.
+#check @ZeroParadox.HistoryTree.collapse_creates_role
 
 end CannotBeIndex

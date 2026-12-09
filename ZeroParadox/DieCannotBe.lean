@@ -91,6 +91,7 @@ import ZeroParadox.Category.RoundingDie
 import ZeroParadox.Order.DieAdjoinedSymmetry
 import ZeroParadox.Computability.OmegaRole
 import ZeroParadox.Information.AgreementPoint
+import ZeroParadox.Order.HistoryTree
 
 set_option maxHeartbeats 400000
 
@@ -5668,5 +5669,19 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.isPrincipal_veblen_gamma   -- Statement: every `Γ_ o` is principal under `veblen`; Γ₀ is the least positive one (`gamma_zero_le_of_isPrincipal_veblen`); CONTROL ε₀ is not
 #check @ZeroParadox.exists_level_not_generated -- Statement: for countable atom and rule index types, some `o < ω₁` has `veblen o` the value of no `OpTerm`; with `deriv` adjoined as a rule the miss stays (`finite_levels_and_miss`)
 #check @ZeroParadox.normal_closed_not_countably_generated -- Statement: the normal maps are closed under `deriv` and composition, and some normal map is the value of no `OpTerm` (unary and binary rules, countable index types); term values are closed under every unary rule (`generated_closed_un`)
+
+/-! ### § XLI. The history tree: words in the prefix order, one-letter extension as the step -/
+-- Reading: CARRIER, `List β` with the empty word as ⊥ of the prefix order; each result beside its
+-- control in `ZeroParadox/Order/HistoryTree.lean`, prior art and fences in its ride-along `.md`. The
+-- one-letter extension is a cover there (`prefixHist_append_covBy`, `ZeroParadox/Computability/OffsetReader.lean`).
+#check @ZeroParadox.HistoryTree.hist_quine_role_unoccupied -- Statement: no word of `hist β` steps to itself only; `hist_reverse_wf` with `wf_no_selfloop` is a second route
+#check @ZeroParadox.HistoryTree.hist_length_bisim -- Statement: given a letter, `List.length` carries steps to steps of `Motion.ofFun Nat.succ` and has the back clause; no point there steps to itself only (`succ_no_quine`)
+#check @ZeroParadox.HistoryTree.hist_collapse_bisim -- Statement: given a letter, the constant map carries steps to steps of `pointLoop` and has the back clause; CONTROL `Empty` has it onto `pointHalt` and not `pointLoop` (`hist_empty_collapse`)
+#check @ZeroParadox.HistoryTree.collapse_creates_role -- Statement: no word of `hist β` steps to itself only, the point of `pointLoop` does; the constant map is not one-to-one, the hypothesis of `Motion.LaxHom.selfOnlyAt_of_image`
+#check @ZeroParadox.HistoryTree.hist_functional_iff -- Statement: the step of `hist β` is single-valued iff `Subsingleton β`
+#check @ZeroParadox.HistoryTree.isPrefix_commonPrefix_iff -- Statement: the longest common prefix is the greatest lower bound in the prefix order; CONTROL `bowtie_no_meet`, an order on `Fin 5` with no meet of `3` and `4`
+#check @ZeroParadox.HistoryTree.no_upper_bound -- Statement: two words neither a prefix of the other have no common upper bound
+#check @ZeroParadox.HistoryTree.transGen_hist_irrefl -- Statement: the transitive closure of the step has no self-loop; `List.flatten` carries block appends onto it, forth and back (`flatten_transGen`, `flatten_transGen_back`)
+#check @ZeroParadox.HistoryTree.restore_edge_new -- Statement: appending a truncation event gives a word equal to no prefix of the old one; `dp2_tree`, two distinct words with one `replay`
 
 end DieCannotBeIndex
