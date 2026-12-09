@@ -49,6 +49,7 @@ import ZeroParadox.Multihomed.TwoFacesBot
 import ZeroParadox.Computability.SelfCopyReference
 import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Order.HistoryTree
+import ZeroParadox.Order.HistoryAlphabet
 import ZeroParadox.Valuation.InfinitudeFloor
 import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Multihomed.LimitMotion
@@ -1307,5 +1308,7 @@ example : ⇑(ZeroParadox.xorOffset ⊤) = fun (w : ℕ → Bool) n => !(w n) :=
 -- `Motion.ofFun Nat.succ` does (`succ_no_quine`).
 -- Reading: CARRIER, the role is occupied in the collapse and not in the tree.
 #check @ZeroParadox.HistoryTree.collapse_creates_role
+-- Statement: for finite `β`, the step of `hist β` is single-valued iff `β` has at most one element (`ZeroParadox/Order/HistoryAlphabet.lean`).
+#check @ZeroParadox.HistoryTree.hist_functional_iff_card_le_one
 
 end CannotBeIndex
