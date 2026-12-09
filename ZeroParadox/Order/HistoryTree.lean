@@ -1,10 +1,10 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the history tree, words in the prefix order with one-letter extension as the step; no word steps only to itself, length carries it onto ℕ with successor, collapsing the length too gives the one-point loop; meets are longest common prefixes, incomparable words have no upper bound. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the history tree, words in the prefix order with one-letter extension as the step; no word steps only to itself; given a letter, length carries it onto ℕ with successor and the constant map onto the one-point loop; meets are longest common prefixes, incomparable words have no upper bound. Curated results indexed in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Die
 import ZeroParadox.Settheory.Wall
 import Mathlib.Tactic
 
 /-!
-# The history tree: its unfolding, its collapse to the one-point loop, and meets in the prefix order
+# The history tree: its collapse to the one-point loop, and meets in the prefix order
 
 ## Engineer's Take
 
@@ -178,8 +178,9 @@ example : ¬ ∀ w v v', (hist Bool).step w v → (hist Bool).step w v' → v = 
 
 -- Statement: CONTROL, with the always-true relation as OVER, `[]` steps to itself and not only to
 -- itself.
-example : ¬ (Motion.ofTotal (id : List Unit → _) (fun _ => rfl) (fun _ _ => True)).SelfOnlyAt [] :=
-  fun h => by have := h.2 [()] trivial; simp at this
+example : (Motion.ofTotal (id : List Unit → _) (fun _ => rfl) (fun _ _ => True)).step [] [] ∧
+    ¬ (Motion.ofTotal (id : List Unit → _) (fun _ => rfl) (fun _ _ => True)).SelfOnlyAt [] :=
+  ⟨trivial, fun h => by have := h.2 [()] trivial; simp at this⟩
 
 -- Statement: CONTROL, with the constant map `_ ↦ []` as OVER, `[]` steps to itself only.
 example {β : Type} : (Motion.ofFun (fun _ : List β => ([] : List β))).SelfOnlyAt [] :=
@@ -370,8 +371,8 @@ theorem flatten_transGen_back {β : Type} (W : List (List β)) {v : List β}
 -- Statement: `List.flatten` is not one-to-one: `[[true], [false]]` and `[[true, false]]`.
 example : ([[true], [false]] : List (List Bool)).flatten = [[true, false]].flatten ∧
     ([[true], [false]] : List (List Bool)) ≠ [[true, false]] := by decide
--- Reading: `List.flatten` identifies distinct block histories and still creates no self-loop
---   (`transGen_hist_irrefl`): it forgets intermediate words, never the length.
+-- Reading: `List.flatten` identifies distinct block histories (the `example` above), and its target,
+--   the transitive closure, has no self-loop (`transGen_hist_irrefl`).
 
 /-! ### § XI. Idempotent self-maps of words, and which way each moves in the prefix order -/
 
@@ -441,9 +442,20 @@ def ffMotion {β : Type} (d : List β) : Motion (List β) where
 theorem ff_isLanding_iff {β : Type} (d w : List β) : (ffMotion d).IsLanding w ↔ w = d :=
   ⟨fun ⟨_, h⟩ => h.symm, fun h => h ▸ ⟨List.prefix_refl _, rfl⟩⟩
 
-/-- `Statement:` for inhabited `β`, UP of `ffMotion []` is not total. -/
-theorem ff_not_total {β : Type} (b : β) : ¬ (ffMotion ([] : List β)).UpTotal := fun h => by
-  have := h [b]; simp [ffMotion] at this
+/-- `Statement:` given a letter `b : β`, UP of `ffMotion d` is not total, for every `d`. -/
+theorem ff_not_total {β : Type} (d : List β) (b : β) : ¬ (ffMotion d).UpTotal := fun h => by
+  have h1 : d ++ [b] <+: d := h (d ++ [b])
+  have := h1.length_le
+  rw [List.length_append, List.length_singleton] at this; omega
+
+-- Statement: CONTROL `Empty`: UP of `ffMotion []` is total.
+example : (ffMotion ([] : List Empty)).UpTotal := fun x => by
+  show x <+: []
+  cases x with | nil => exact List.prefix_refl _ | cons a _ => exact a.elim
+
+/-- `Statement:` UP of `ffMotion d` raises in the prefix order (`Motion.UpRaises`). -/
+theorem ff_upRaises {β : Type} (d : List β) : @Motion.UpRaises (List β) (ffMotion d) (pfx β) :=
+  fun _ _ ⟨hx, hy⟩ => hy ▸ hx
 
 /-- `Statement:` over a monoid, keep the first `k` letters and replace the rest, if any, by their
 product. -/
@@ -495,16 +507,22 @@ theorem root_not_upRaises : ¬ @Motion.UpRaises (List Bool) (rootMotion Bool) (p
     have h1 : [true] <+: [] := h [true] [] (Part.mem_some _)
     exact absurd h1.length_le (by simp)
 
-/-- `Statement:` UP of `sqMotion 0` over `Multiplicative ℕ` does not raise in the prefix order. -/
-theorem sq_not_upRaises : ¬ @Motion.UpRaises (List (Multiplicative ℕ)) (sqMotion 0) (pfx _) :=
-  fun h => by
-    have h1 : [Multiplicative.ofAdd 1, Multiplicative.ofAdd 1] <+: _ :=
-      h [Multiplicative.ofAdd (1 : ℕ), Multiplicative.ofAdd 1] _ (Part.mem_some _)
-    exact absurd h1.length_le (by decide)
+/-- `Statement:` over every monoid and for every `k`, UP of `sqMotion k` does not raise in the
+prefix order. -/
+theorem sq_not_upRaises {β : Type} [Monoid β] (k : ℕ) :
+    ¬ @Motion.UpRaises (List β) (sqMotion k) (pfx β) := fun h => by
+  have h1 : List.replicate (k + 2) (1 : β) <+: sq k (List.replicate (k + 2) 1) :=
+    h _ _ (Part.mem_some _)
+  have hlt : k < k + 2 := by omega
+  have := h1.length_le
+  simp only [ZeroParadox.HistoryTree.sq, List.length_replicate, hlt, ite_true, List.length_append,
+    List.length_take, List.length_singleton] at this
+  omega
 -- Reading: `tip` (the branch end under a policy), `ffMotion` (fast-forward to `d`) and `sq` (squash
---   past depth `k`) are idempotent; so is the constant map to `[]` (checkout of the root), which
---   lowers. Idempotence carries no git content; the direction in the prefix order
---   (`Motion.UpRaises` against `Motion.UpLowers`) does.
+--   past depth `k`) are idempotent; so is the constant map to `[]` (checkout of the root). Idempotence
+--   carries no git content; the direction in the prefix order does: `tip` and fast-forward raise
+--   (`tip_agree`, `ff_upRaises`), `sq` does not raise (`sq_not_upRaises`), checkout of the root
+--   lowers (`root_upLowers`).
 
 /-! ### § XII. Two maps of motions -/
 
@@ -549,6 +567,10 @@ theorem squash_stepBack (β : Type) :
 theorem squash_not_injective : ¬ Function.Injective (squashHom Bool).toFun := fun h => by
   have := @h [[true], [false]] [[true, false]] (by decide)
   revert this; decide
+
+-- Statement: over every `β`, `squashHom β` is not one-to-one: `[[]]` and `[]` have one `List.flatten`.
+example (β : Type) : ¬ Function.Injective (squashHom β).toFun := fun h => by
+  have := @h [[]] [] rfl; simp at this
 -- Reading: squash as a map; `squashHom` repackages `flatten_transGen` and `flatten_transGen_back`
 --   of § X as a functional bisimulation.
 
@@ -590,7 +612,8 @@ theorem bowtie_fanIn : bowtieMotion.FanIn 3 ∧ bowtieMotion.FanIn 4 ∧ ¬ bowt
   · show ¬ ∃ a b : Fin 5, a ≠ b ∧ (bowtieLE a 1 = true ∧ a ≠ 1) ∧ (bowtieLE b 1 = true ∧ b ≠ 1)
     decide
 -- Reading: a merge commit is a point of fan-in; `hist_no_fanIn` says the tree has none, and
---   `bowtieMotion` is the commit graph of two criss-cross merges.
+--   `bowtieMotion` is the ancestry order of two criss-cross merges: its step relates every ancestor
+--   to every descendant (`0` steps to `3`), not only parent to child.
 
 end ZeroParadox.HistoryTree
 
@@ -644,6 +667,7 @@ open ZeroParadox.HistoryTree
 #print axioms ffMotion
 #print axioms ff_isLanding_iff
 #print axioms ff_not_total
+#print axioms ff_upRaises
 #print axioms sq
 #print axioms sq_idem
 #print axioms sqMotion

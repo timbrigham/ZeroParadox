@@ -302,7 +302,7 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Order/DieBranches.lean` - If f carries L as the prefix order on Bool words, the map from s to its branch n ↦ f (first n bits of s) is injective, each branch is L-increasing, branches are L-incomparable past the first difference, and every L-increasing length-indexed node sequence is exactly one branch; under tree_of_square's hypotheses such f exists
 - `ZeroParadox/Order/DieJoints.lean` - Joints and dual joints: cut points approached from one side and not reached there
 - `ZeroParadox/Order/HistorySplit.lean` - The history tree as the splitting of the play-from-the-cut idempotent
-- `ZeroParadox/Order/HistoryTree.lean` - The history tree: its unfolding, its collapse to the one-point loop, and meets in the prefix order
+- `ZeroParadox/Order/HistoryTree.lean` - The history tree: its collapse to the one-point loop, and meets in the prefix order
   - ride-along docs: `ZeroParadox/Order/HistoryTree.md` - The history tree: prior art, directions and fences
 - `ZeroParadox/Order/MarkovContractionDual.lean` - The dual contraction dichotomy on the Markov ν-side (#2)
 - `ZeroParadox/Order/MarkovPlacement.lean` - The unplaced node: does the Markov attractor (#2) admit ANY order-extremal or categorical placement?

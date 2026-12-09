@@ -1295,15 +1295,17 @@ example : ⇑(ZeroParadox.xorOffset ⊤) = fun (w : ℕ → Bool) n => !(w n) :=
 -- (`machine_leavesByRun`, `ZeroParadox/Givens.lean` § V).
 #check @ZeroParadox.q2_not_leavesByRun_zero
 
-/-! ### The history tree: ⊥ of the prefix order unfolds, the one-point loop is its collapse -/
+/-! ### The history tree: rooted at ⊥ of the prefix order, collapsing onto the one-point loop -/
 
 -- Statement: no word of `hist β`, the empty word (⊥ of the prefix order) included, steps to itself only
 -- (`ZeroParadox/Order/HistoryTree.lean` § II).
 #check @ZeroParadox.HistoryTree.hist_quine_role_unoccupied
 -- Statement: given a letter, the constant map onto `pointLoop` carries steps to steps and has the back
--- clause, and the point of `pointLoop` steps to itself only; `List.length` onto `Motion.ofFun Nat.succ`
--- does the same with no such point (`hist_length_bisim`, `succ_no_quine`).
--- Reading: CARRIER, the role is occupied in the quotient and not in the tree; the map is not one-to-one.
+-- clause; `List.length` onto `Motion.ofFun Nat.succ` does the same (`hist_length_bisim`).
+#check @ZeroParadox.HistoryTree.hist_collapse_bisim
+-- Statement: no word of `hist β` steps to itself only, and the point of `pointLoop` does; no point of
+-- `Motion.ofFun Nat.succ` does (`succ_no_quine`).
+-- Reading: CARRIER, the role is occupied in the collapse and not in the tree.
 #check @ZeroParadox.HistoryTree.collapse_creates_role
 
 end CannotBeIndex
