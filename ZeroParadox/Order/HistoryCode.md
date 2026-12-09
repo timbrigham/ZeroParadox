@@ -13,6 +13,26 @@ fences.
 - Lengthening and shortening are the standard constructions. The inequality
   `A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w)` (`maxConstWeightCode_succ_le`) is proved here by splitting a code on its
   first coordinate.
+- Prior Lean for `A(n,d,w)`: `google-deepmind/formal-papers`, commit `49b5d41e`,
+  `PaperLib/InformationTheory/Coding/ConstantWeight.lean`. It defines `Coding.IsConstantWeightCode` (weight by
+  `hammingNorm`, pairwise distance at least `d`) and `Coding.maxConstantWeightCodeCard q n d w`, the `Finset.sup`
+  of `Finset.card` over the codes in `Fin n → Fin q`, with `Coding.binaryMaxConstantWeightCodeCard n d w` its
+  `q = 2` case. That is the construction of `maxConstWeightCode` here, over `Fin n → Fin 2` where ours is over
+  `Fin n → Bool`, and defined `noncomputable` where ours evaluates by `decide` on small cells (§ Controls). It
+  proves the bound `IsConstantWeightCode.card_le_maxConstantWeightCodeCard_fin` (our
+  `card_le_maxConstWeightCode`), attainment, monotonicity in `d` and in `q`, the identity with packing numbers,
+  Johnson-type upper bounds, and the exact values `A(4,4,2) = 2` and `A(7,4,3) = 7`. The first-coordinate
+  recursion `maxConstWeightCode_succ_le` is not in that file, and `A(24,10,8)` does not appear in it.
+- Prior Lean record certificates: `drakestapleton/omega-principia`, commit `f481af0e`,
+  `proofs/BrouwerCwcWorldRecords.lean` (Apache-2.0 WITH LLVM-exception). Without Mathlib, it encodes words as
+  natural-number bitmasks, defines its own `IsConstantWeightCode n d w` on `List Nat`, and proves
+  `A(30,12,15) ≥ 304`, `A(32,12,13) ≥ 435` and `A(32,12,15) ≥ 630` as the existence of a code list of that
+  length. Each code is built from a coset of the `[32, 11, 12]` extended dual BCH code, shortened to length
+  `n`, plus extra words; boolean checkers, proved
+  sound, are evaluated by `rfl` in the kernel, with no `native_decide`. Its header states that the three bounds
+  beat Brouwer's table as of 1 December 2026; that is its claim, not checked here. It defines no maximum
+  `A(n,d,w)` and does not treat `A(24,10,8)`. The certificate here instead lists the 39 words and checks them
+  by `decide` on lists, then bridges to Mathlib's `hammingDist` and to `maxConstWeightCode`.
 - Adjacent Lean: FormalConjectures `Erdos835.johnsonBound` (`google-deepmind/formal-conjectures`, commit
   `3bddd318`, `FormalConjectures/ErdosProblems/835.lean`) defines Johnson's upper-bound function for `A(n,d,w)`;
   that file does not define `A(n,d,w)` itself. TauCeti `Finset.exists_powersetCard_pairwise_lt_card_sdiff`
@@ -29,8 +49,11 @@ fences.
   `ZeroParadox/Order/HistoryReverse.lean`). This one is free of `Classical.choice`.
 - Reading: the two first-letter branches of a code (`firstLetterBranch`, `lengthen_firstLetterBranch`) are the
   root's two subtrees in the stack tree, and the recursion on `A` is the size split over them.
-- Hamming distance is not the prefix-agreement metric of the history tree: prepending one letter to both words
-  lengthens their common prefix by one and keeps their Hamming distance (`hammingDist_cons_same`).
+- Prepending is the stack tree's step, and the stack tree is ordered by the suffix order (`reversePrefixSuffix`).
+  Prepending the same letter to two distinct words of equal length keeps their common suffixes, so their meeting
+  point in the stack tree stays put (the first `example` after `cons_is_pushHist_step`), and keeps their Hamming
+  distance (`hammingDist_cons_same`). Hamming distance is still not the stack tree's agreement measure: two pairs
+  at Hamming distance 2, one sharing the suffix `[false]` and one not, are the second `example` there.
 
 ## Which direction each implication runs
 
@@ -56,12 +79,12 @@ fences.
 - `echolsCode_spec`: 39 distinct words, each of weight 8, pairwise Hamming distance at least 10; hence
   `A(24,10,8) ≥ 39` (`le_maxConstWeightCode_24_10_8`). The finite checks are plain `decide` on lists
   (`echolsLists_ofFn`, `echolsLists_count`, `echolsLists_dist`), with no `native_decide`, bridged to Mathlib's
-  `hammingDist` by `hammingDist_eq_listHammingDist` and `weight_eq_count`. The file compiles in about 22 s
-  including imports. Direct `decide` through Mathlib's `hammingDist` did not finish in over 10 minutes in the
+  `hammingDist` by `hammingDist_eq_listHammingDist` and `weight_eq_count`. Direct `decide` through Mathlib's `hammingDist` did not finish in over 10 minutes in the
   probe (a measurement of that route in that time, nothing more).
 - Not checked here: that 39 improves on the published table. The repository README states that the codes in
-  `codes/` establish new lower bounds on `A(n,d,w)`, against the bounds table at `aeb.win.tue.nl/codes/Andw.html`;
-  it does not name `A(24,10,8)` individually.
+  `codes/` establish new lower bounds on `A(n,d,w)`, found by warm-starting the bit-swap tabu search from
+  existing codes, and links the bounds table at `aeb.win.tue.nl/codes/Andw.html` as the source of those
+  existing codes; it does not name `A(24,10,8)` individually.
 
 ## Bit-swap tabu search
 
@@ -70,10 +93,11 @@ was found by warm-starting it. The details below are read from the search code `
 Echols repository at the commit above, as text, not run; its header credits Rosin's CWBC and lists its changes
 (seeded start, restart limit, retry loop removed).
 
-- Each iteration draws a conflicting pair (distance below `d`) at random. For each of the two words it scans
-  swaps that clear a position where both words have `1` and set a position where both have `0`, skips a swap
-  marked tabu unless it beats the best penalty seen (aspiration), and applies the swap of least penalty to that
-  one word. Tenures are drawn at random from 5 to 15.
+- Each iteration draws a conflicting pair (distance below `d`) at random. In each of the two words it scans
+  swaps that clear a position where both words have `1` and set a position where both have `0`, skipping a
+  swap marked tabu unless it beats the best penalty seen (aspiration). It then applies one swap, the least
+  penalty over the candidates of both words, to the word it belongs to. Tenures are drawn at random from 5
+  to 15.
 - Reading: this is no policy `List β → β` in the sense of `cylResolve`
   (`ZeroParadox/Information/AgreementPoint.lean`). The first unjustified step is reading the tabu rule as one: the
   rule filters candidates; the choice is a minimum over a randomly drawn pair. With every random draw fixed as part
@@ -85,9 +109,12 @@ Echols repository at the commit above, as text, not run; its header credits Rosi
 
 `Classical.choice` is in the definitions, before any proof. `#print axioms` on Mathlib's `hammingDist`, on
 `Finset.univ : Finset (Fin n)` (through the instance `Fin.fintype`), and on this file's `weight`,
-`IsConstWeightCode` and `maxConstWeightCode` lists `[propext, Classical.choice, Quot.sound]`, and a theorem proved
-by `rfl` whose statement mentions any one of them carries the same list. So every theorem whose statement mentions
-`weight`, `hammingDist`, `IsConstWeightCode` or `maxConstWeightCode` carries choice, whatever its proof. Free of
+`IsConstWeightCode`, `lengthen`, `firstLetterBranch`, `maxConstWeightCode` and `echolsCode` lists
+`[propext, Classical.choice, Quot.sound]`. `#print axioms` counts the constants in a theorem's statement as well
+as its proof, so every theorem whose statement mentions one of these carries choice, whatever its proof; theorems
+proved by `rfl` whose statements mention `weight`, `hammingDist`, `IsConstWeightCode`, `maxConstWeightCode` or
+`lengthen` print the same list. `disjoint_lengthen` carries it too, although
+its statement names none of them (it uses `consEmb`, which is free of choice). Free of
 `Classical.choice`: the prepend step (`cons_is_pushHist_step`), `consEmb`, `complEmb`, `complWord`, and the list
 side of the certificate (`listHammingDist`, `listToWord`, and the `decide` checks on lists). The bridges
 `hammingDist_eq_listHammingDist` and `weight_eq_count` mention `hammingDist` and `weight`, so they carry it.
@@ -105,8 +132,14 @@ side of the certificate (`listHammingDist`, `listToWord`, and the `decide` check
   linear-code sense), not constant-weight codes. TauCeti is not a dependency here; `hammingDist_cons_cons` is reproduced
   at `Bool`, `weight_cons` is the `weight` analogue of `hammingNorm_cons`, and both cite TauCeti at their
   declarations (TauCeti is under Apache 2.0, as is the code here).
-- Web search and GitHub code search (`"constant weight" extension:lean`) in the parent survey: no Lean
-  formalization of constant-weight code records located, as of 2026-12-09.
+- GitHub code search `"A(n, d, w)" extension:lean` returns the formal-papers and omega-principia files of
+  § Standard framing, both read at the commits named there.
+- A Lean certificate of `A(24,10,8) ≥ 39` other than this one: not located as of 2026-12-09, searched as
+  follows. GitHub code search, all repositories: `"24, 10, 8" extension:lean` (117 hits reported; the 114 returned
+  over three pages were read by path, none about codes), `24_10_8 extension:lean` (4 hits, none about codes), `"24 10 8" constant weight
+  extension:lean` (0 hits), and `"A(24,10,8)"` in any language (3 hits; one, in
+  `alexlegeartis/KissingNumbers`, is a text table listing `A(24,10,8): 38 -> 39`, not Lean). The formal-papers
+  and omega-principia files above were read whole and do not treat this cell.
 
 Status: standard coding theory over Mathlib's Hamming API, plus one record certified by `decide`. No novelty is
 claimed for the coding theory.

@@ -43,6 +43,12 @@ Third-party material, covered by neither licence above:
     Apache License, Version 2.0. Full text in LICENSE. Its NOTICE opens with:
       Pure-Kernel Lean 4 Formalization Archive (Exported Software & Proof Bundle)
       Copyright 2025-2026 Degui Qian
+  ZeroParadox/Order/HistoryCode.lean, hammingDist_cons_cons
+    Copyright 2026 The Tau Ceti contributors (authors: The Tau Ceti
+    contributors, Wentao Li). Reproduces the proof of hammingDist_cons in
+    TauCeti/InformationTheory/Hamming.lean from TauCetiProject/TauCeti,
+    commit f98bd9c3, stated here at Bool; credited in its docstring.
+    Apache License, Version 2.0. Full text in LICENSE.
 
 Arguments followed, not code included:
   ZeroParadox/Order/PataraiaChoiceFree.lean
