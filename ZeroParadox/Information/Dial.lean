@@ -1195,6 +1195,12 @@ theorem trials_support_null (p : NNReal) (hp : p ≤ 1) (hp0 : 0 < p) (hp1 : p <
 example : trials 0 zero_le_one {(⊥ : ℕ → Bool)} = 1 := by
   rw [trials_zero_eq_dirac]; exact Measure.dirac_apply_of_mem (Set.mem_singleton _)
 
+-- Statement: CONTROL `p = 0`: the all-`true` tape fires, so "some stage fires" is nonempty, and its
+-- `trials 0` mass is 0 (`dial_fire_jump`); almost every tape never fires (`never_fires_ae_zero`).
+example : (fun _ => true : ℕ → Bool) ∈ {w : ℕ → Bool | ∃ k, w k = true} ∧
+    trials 0 zero_le_one {w : ℕ → Bool | ∃ k, w k = true} = 0 :=
+  ⟨⟨0, rfl⟩, by rw [dial_fire_jump]; simp⟩
+
 /-- `Statement:` if `binEntropy p > 0`, "some stage fires" has `trials p hp` mass 1
 (`dial_fire_jump`), and every tape, ⊥ of `ℕ → Bool` among them, is in the support and null
 (`trials_support_null`). No conjunct singles out ⊥ of `ℕ → Bool`; the `example` after the
