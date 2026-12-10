@@ -165,9 +165,9 @@ theorem acc_root_iff_of_same {A : MemGraph m} {B : MemGraph n} (h : Same A B) :
 
 /-- `Statement:` `wfPart` preserves `Same`, by the same relation. `Reading:` collapse direction:
 many graphs to one set, and `wfPart` is many-to-one (`wfPart_not_recoverable`). Aczel 1988,
-Prop. 1.4, p. 7 (an accessible pointed graph, apg, pictures Ω iff every node has a child) is not
-formalized here; its consequence for the two drawings of Ω, up to `Same`, is
-`omegaLoop_same_omegaPair`. -/
+Prop. 1.4, p. 7 (an accessible pointed graph, apg, pictures Ω iff every node has a child), for the
+part of a graph below its root, is `same_omegaLoop_iff` (`ZeroParadox/Settheory/HypersetOrder.lean`
+§ VIII). -/
 theorem wfPart_same {A : MemGraph m} {B : MemGraph n} (h : Same A B) :
     Same A.wfPart B.wfPart := by
   obtain ⟨R, hR, hr⟩ := h
