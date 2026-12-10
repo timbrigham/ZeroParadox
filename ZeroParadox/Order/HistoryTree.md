@@ -13,20 +13,22 @@ and a `Statement:` per declaration; this file holds the standard framing, the se
   coalgebra", TCS 249 (2000), p. 13, as `Motion.StepBack` already cites it in `ZeroParadox/Die.lean`).
   Their kernels are bisimulations by `Motion.isBisim_ker`.
 - **Tree unraveling** (Blackburn and van Benthem, *Modal Logic: A Semantic Perspective*, § 3, p. 12 of the
-  copy consulted, a 2005 preprint of a handbook chapter, the source `Motion.StepBack` cites in
+  copy consulted, a preprint of a handbook chapter, the source `Motion.StepBack` cites in
   `ZeroParadox/Die.lean`): the finite R-sequences from a point, with one-step extension as the successor,
   and "Projection from a sequence to its last element is a bisimulation onto the original M". For
   `β = Unit`, `hist Unit` (step `w ⟶ w ++ [()]`, `hist_unit_eq_ofFun`) is that unraveling of the one-point
   loop, the word of `n` letters standing for the sequence of `n + 1` visits, and the constant map of
   `hist_collapse_bisim` is the last-point projection. For two or more letters `hist β` is not that
   unraveling (its step is not single-valued, `hist_functional_iff`); `hist_collapse_bisim` is then a
-  functional bisimulation onto the loop and no more.
+  functional bisimulation onto the loop, not the last-point projection of an unraveling.
 - `commonPrefix` is the **longest common prefix**, and `isPrefix_commonPrefix_iff` says it is the greatest
   lower bound (meet) in the prefix order. Mathlib `RootedTree` (`Mathlib/Order/SuccPred/Tree.lean`, read at
   the pin) packages a rooted tree as a `SemilatticeInf` "where `inf` is the least common ancestor", with
   `OrderBot` the root, `PredOrder` the parent and `IsPredArchimedean`: there the meet is a field the
-  structure assumes; here, for the prefix order on `List β`, it is proved. No `RootedTree` instance on
-  `List β` is built here.
+  structure assumes; here, for the prefix order on `List β` with `[DecidableEq β]`, it is proved. The same
+  contrast is linglib's implementation note (`Linglib/Core/Data/List/Infix.lean`, below): "mathlib's
+  `RootedTree` takes its meet as a `SemilatticeInf` instance rather than deriving it". No `RootedTree`
+  structure on `List β` is built here.
 - § XI: `tip`, `sq` and the UP of `ffMotion` are **idempotent** maps. UP of `ffMotion d` is partial, defined
   exactly on the prefixes of `d`; given a letter it is not total, for every `d` (`ff_not_total`), and over
   `Empty` it is total (the `example` after it). In the prefix order (`Motion.UpRaises`, `Motion.UpLowers`):
@@ -48,7 +50,8 @@ and a `Statement:` per declaration; this file holds the standard framing, the se
   onto the loop fails (`hist_empty_collapse`).
 - `collapse_creates_role`: the source has no point stepping to itself only, the target has one; it is a
   conjunction and names no map. Given a letter the constant map has the back clause (`hist_collapse_bisim`),
-  so the role is not reflected backwards along it. `Motion.LaxHom.selfOnlyAt_of_image` reflects it along a
+  and still the role is not reflected backwards along it: the target has the role and the source does not
+  (`collapse_creates_role`). `Motion.LaxHom.selfOnlyAt_of_image` reflects it along a
   ONE-TO-ONE map with the back clause, and on `List Unit` the constant map is not one-to-one (the `example`
   after `collapse_creates_role`).
 - `hist_functional_iff`: both directions, single-valued step iff `Subsingleton β`.
@@ -75,8 +78,8 @@ the direction. `Unit` under `cylResolve`: one play for every policy (`cylResolve
 ## Readings
 
 - Reading: for `β = Unit` the history tree is the unraveling of the one-point loop; for any inhabited `β`
-  it collapses onto that loop by a functional bisimulation (`hist_collapse_bisim`), which is not an
-  unraveling once `β` has two letters. Forgetting the letters gives ℕ with
+  it collapses onto that loop by a functional bisimulation (`hist_collapse_bisim`), and once `β` has two
+  letters the history tree is not an unraveling of the loop. Forgetting the letters gives ℕ with
   successor (`hist_length_bisim`, `hist_unit_length_bij`), where no point steps to itself only
   (`succ_no_quine`); the loop needs the step count forgotten as well (`hist_collapse_bisim`).
 - Reading: git operations, each as the order-theoretic fact named. Merge base: the meet `commonPrefix`
@@ -96,11 +99,12 @@ the direction. `Unit` under `cylResolve`: one play for every policy (`cylResolve
   (`rebaseHom`, `squashHom`). The count six matches nothing built here.
 - Reading: the history tree is where the policy play from a cut is split: a commit is the cut, and the play
   from it is recovered by `padPlay` (`padPlay_cutWord`).
-- The step recorded here as first unjustified, the map between `tipMotion` and the play, is built in
-  `ZeroParadox/Order/HistoryTip.lean`: the horizon `N` is matched by `deepen`, the reading order by
-  `σ ∘ List.reverse` (`cutWord_deepen`, `cutWordTipHom`, `padPlayTipHom`; with `σ` on both sides it fails, the
-  `decide` control there), and the carrier is route × depth (`deepMotion`), not one `cylResolveMotion`. The
-  change of reading order itself is `ZeroParadox/Order/HistoryReverse.lean` (`reverseTipIso`).
+- Reading: the maps between `tipMotion` and the play are in `ZeroParadox/Order/HistoryTip.lean`: the horizon
+  `N` is matched by `deepen`, the reading order by `σ ∘ List.reverse` (`cutWord_deepen`, `cutWordTipHom`,
+  `padPlayTipHom`, the last under `[Inhabited β]`; with `σ` on both sides it fails for some `σ`, the `decide`
+  control there), and their other end is route × depth (`deepMotion`). A map of motions into or out of one
+  `cylResolveMotion` is not located as of 2026-12-09 (grep of `cylResolveMotion` over `ZeroParadox/**/*.lean`).
+  The change of reading order itself is `ZeroParadox/Order/HistoryReverse.lean` (`reverseTipIso`).
 - Reading: what this model does not see. Letters are context-free, so a diff that changes or conflicts on a
   new base, and a revert that conflicts, are outside it.
 - Reading: restoring to an earlier state, counted as an edge, lands on a new word (`restore_edge_new`) whose
@@ -140,6 +144,12 @@ Code search (GitHub), read where marked:
   `commonPrefix_append_left`.
 - **TauCeti `List.commonPrefixLength`** (LeanExplore, source read): length of the longest common prefix,
   with `le_commonPrefixLength_iff` and `take_commonPrefixLength_eq`; no prefix-order meet statement.
+- **TauCeti `RelationalConfiguration.unravelTreeRel`** (LeanExplore, module
+  `TauCeti.ModelTheory.RelationalConfiguration.UnravelTree`, source read for `unravelTreeRel` and
+  `isTreeOrder_unravelTreeRel` only): a tagged tree order on `List ℚ × Option ℕ` for a colouring
+  `χ : List ℚ → ℕ`, proved a tree order with least element `([], none)`, the down-set of `(x, none)` being the
+  chain of prefixes of `x`. The two declarations read state no bisimulation and no last-point projection;
+  `unravelTreeCode` and `exists_perm_of_unravelTreeRel` were not read.
 
 Leads, NOT retrieved: Bruse and Lange, arXiv 2601.19641, Prop. 2 (a graph bisimilar to its unfolding);
 Gorazd, arXiv 2303.05673, Lemma 3; Ballus Santacana, arXiv 2505.22931, Thm. 4.3 (meet as greatest common

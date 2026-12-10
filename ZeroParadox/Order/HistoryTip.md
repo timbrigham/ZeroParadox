@@ -27,8 +27,9 @@ Ride-along for `ZeroParadox/Order/HistoryTip.lean`. The Lean file holds the decl
 
 The same policy on both sides fails (over `Bool`, `σ` the first letter, `N = 3`, at `[true, false]`; by
 `decide`). Constant policies and policies of the length alone are unchanged by precomposition with
-`List.reverse`. Over `Unit` any two following routes are equal. A policy supplies the letter `σ []`, so
-`[Inhabited β]` adds no premise once a policy exists; over `Empty` there is no policy.
+`List.reverse`. Over `Unit` any two following routes are equal. A policy supplies the letter `σ []`, from which
+an `Inhabited β` instance `⟨σ []⟩` can be built; the `example` in the Lean file proves the weaker `Nonempty β`.
+Over `Empty` there is no policy.
 
 ## Readings
 
@@ -41,10 +42,13 @@ The same policy on both sides fails (over `Bool`, `σ` the first letter, `N = 3`
 Corpus: grep of `ZeroParadox/` for each new identifier, no hit before this file. Pinned Mathlib: `PiNat.res`,
 `res_succ`, `res_length` (no reverse lemma in `PiNat.lean`). `exact?` at the pin on
 `(res z m).reverse = (List.range m).map z` and on its `List.ofFn` form: no result.
-Code search (GitHub): `"PiNat.res" "reverse" extension:lean` (38 hits on 2026-12-09, `incomplete_results` false): the
-google-deepmind/formal-papers PaperLib uses a lemma `PiNat.reverse_res` with right side `List.ofFn` (snippets
-only, `PaperLib/SetTheory/Descriptive/PrunedTree.lean` and others, not read whole); it is not in the pinned
-Mathlib. The name `reverse_res` is adopted from it. `"cylinder" "prefix" "Equiv" "strategy" extension:lean`
+`PiNat.reverse_res` is defined in TauCetiProject/TauCeti @ a76c352b,
+`TauCeti/Topology/Instances/CantorSpace.lean` (LeanExplore, source read, not elaborated):
+`(res x n).reverse = List.ofFn fun i : Fin n => x i`, by induction on `n` through `List.ofFn_succ'`. It is not in
+the pinned Mathlib. The name `reverse_res` is adopted from TauCeti; the statement here is the
+`(List.range m).map z` form, with its own proof. Code search (GitHub): `"PiNat.res" "reverse" extension:lean`
+(38 hits on 2026-12-09, `incomplete_results` false): google-deepmind/formal-papers PaperLib uses
+`PiNat.reverse_res` (snippets only, `PaperLib/SetTheory/Descriptive/PrunedTree.lean` and others, not read whole). `"cylinder" "prefix" "Equiv" "strategy" extension:lean`
 (86 hits, first ten read as snippets: game and measure-theory cylinders, none matching `wordsEquivFollows`).
 Not located as of 2026-12-09, searched as above.
 
