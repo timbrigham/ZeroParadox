@@ -462368,6 +462368,266 @@
           "signature": "No declaration in PadicHaar.lean (whose only theorem is haarZp_ball) or in this module states that haarZp {x} = 0."
         },
         {
+          "decl": "-",
+          "diff_kind": "wrong_statement",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "dded4fab235b29248cd550510acc4413d0a6e1860e7c052edb592292daf7975f",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "839db644ad3c6dc19ab383ae88f46b20477ddd48",
+          "id": "rc-code-r1-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "the footprint follows the STATEMENTS (the definitions weight, IsConstWeightCode and Mathlib's hammingDist carry Classical.choice), not the proof lemmas named; 'rewrites were not attempted' implies a proof-level remedy that cannot remove it from any theorem whose type mentions weight or hammingDist.",
+          "line": 76,
+          "line_sha256": "dded4fab235b29248cd550510acc4413d0a6e1860e7c052edb592292daf7975f",
+          "path": "ZeroParadox/Order/HistoryCode.md",
+          "prose": "Every Finset-level result carries it, inherited from Mathlib's `Finset` API (`Finset.card_filter`, `Fin.sum_univ_succ`, `Finset.card_union_of_disjoint`, `hammingDist_comp`). Choice-free rewrites were not attempted.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose line in a ride-along page.",
+          "run_id": "rc-code-r1-opus",
+          "signature": "build.log L8942-8983 #print axioms; reader probe: #print axioms hammingDist = [propext, Classical.choice, Quot.sound], weight and IsConstWeightCode likewise, Finset.card and Finset.filter = [propext, Quot.sound]"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "missing_chart",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "dcf6a274fec0b3a6b0acf62c969d9c81f5fd3ab842f710993c754715bc424c36",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "3d185e7a9770235b8ef86f37b8a0704cb8644093",
+          "id": "rc-code-r2-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "missing chart: prepending is the step of the stack tree, but the contrast is drawn against the prefix tree's common-prefix meet; in the stack tree a common push leaves the meet unchanged, exactly the invariance hammingDist_cons_same shows. True literally, one-chart in reading.",
+          "line": 77,
+          "line_sha256": "dcf6a274fec0b3a6b0acf62c969d9c81f5fd3ab842f710993c754715bc424c36",
+          "path": "ZeroParadox/Order/HistoryCode.lean",
+          "prose": "-- Reading: prepend is the push of the stack tree (`ZeroParadox/Order/HistoryReverse.lean`). Hamming -- distance is not the prefix-agreement metric of the history tree: `hammingDist_cons_same` keeps the -- distance where prepending one letter to both words lengthens their common prefix by one.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r2-opus",
+          "signature": "the stack tree (pushHist, prepend) carries the suffix order via reverseHistIso; reader scratch: commonPrefix [true,false] [true,true] = [true] vs commonPrefix [false] [true] = [] (prefix-tree meet grows), and commonPrefix (a::x).reverse (a::y).reverse = commonPrefix x.reverse y.reverse for all distinct length-2 x, y (stack-tree meet unchanged)"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "missing_chart",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "815b8ebeeb0d24c24c9197a50ef2cef5efe0dfde02a120b213daeefa02a77512",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "2fa48b2101ff0ce04392244be3d998895b31255f",
+          "id": "rc-code-r2-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "missing chart: prepending is the step of the stack tree, but the contrast is drawn against the prefix tree's common-prefix meet; in the stack tree a common push leaves the meet unchanged, exactly the invariance hammingDist_cons_same shows. True literally, one-chart in reading.",
+          "line": 32,
+          "line_sha256": "815b8ebeeb0d24c24c9197a50ef2cef5efe0dfde02a120b213daeefa02a77512",
+          "path": "ZeroParadox/Order/HistoryCode.md",
+          "prose": "- Hamming distance is not the prefix-agreement metric of the history tree: prepending one letter to both words lengthens their common prefix by one and keeps their Hamming distance (`hammingDist_cons_same`).",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r2-opus",
+          "signature": "the stack tree (pushHist, prepend) carries the suffix order via reverseHistIso; reader scratch: commonPrefix [true,false] [true,true] = [true] vs commonPrefix [false] [true] = [] (prefix-tree meet grows), and commonPrefix (a::x).reverse (a::y).reverse = commonPrefix x.reverse y.reverse for all distinct length-2 x, y (stack-tree meet unchanged)"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "wording",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "bb973f91478721e8b3ca5ebedd15eb78829f8f45edc95a95392c7d0d808a62ac",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "3d185e7a9770235b8ef86f37b8a0704cb8644093",
+          "id": "rc-code-r2-opus#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "distance is kept only when the SAME letter is prepended to both words; 'a letter' reads as a single word and the different-letter case adds one",
+          "line": 1,
+          "line_sha256": "bb973f91478721e8b3ca5ebedd15eb78829f8f45edc95a95392c7d0d808a62ac",
+          "path": "ZeroParadox/Order/HistoryCode.lean",
+          "prose": "prepending a letter is the step of `pushHist Bool`, keeps Hamming distance",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r2-opus",
+          "signature": "hammingDist_cons_cons : hammingDist (Fin.cons a x) (Fin.cons b y) = hammingDist x y + if a = b then 0 else 1; hammingDist_cons_true_false : ... = hammingDist x y + 1"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "wording",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "b5a8272a415acd3a652108367e01eca4e549ed3bc93841c5437972175d6d3fe8",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "eb23481268515fdff99fdabd2e570e03f9f9225c",
+          "id": "rc-code-r2-opus#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "as above: invariance holds only for a common letter prepended to both words",
+          "line": 5702,
+          "line_sha256": "b5a8272a415acd3a652108367e01eca4e549ed3bc93841c5437972175d6d3fe8",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "prepending a letter to a binary word is a step of `pushHist Bool`; it keeps Hamming distance (`hammingDist_cons_same`)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r2-opus",
+          "signature": "hammingDist_cons_cons; hammingDist_cons_true_false (+1 when letters differ)"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "wording",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "b3e7b9c7bc4d55388798e3ff616f5958d5df36e9bd88c6d05747d993ba6d8860",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "b881dabc6e7c5417823e122404efb7c2a4c7d3d5",
+          "id": "rc-code-r3-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "'by decide' overstates: decide checks the list-level facts; the step to A is a short proof term (HistoryCode.md L80-82 states this correctly)",
+          "line": 5702,
+          "line_sha256": "b3e7b9c7bc4d55388798e3ff616f5958d5df36e9bd88c6d05747d993ba6d8860",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "`A(24,10,8) ≥ 39` by `decide` (`le_maxConstWeightCode_24_10_8`, `ZeroParadox/Order/HistoryCode.lean`)",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r3-opus",
+          "signature": "le_maxConstWeightCode_24_10_8 : 39 ≤ maxConstWeightCode 24 10 8 := echolsCode_spec.1 ▸ card_le_maxConstWeightCode echolsCode_spec.2; decide proves only echolsLists_ofFn, echolsLists_count, echolsLists_dist"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "wording",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "aa34443e10f479d60c3f679206dfb293fc7d016e852b45d3879bc16485159cca",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "2b5cb67eb44f364fd997921531a991668a1631c5",
+          "id": "rc-code-r3-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "as #1",
+          "line": 1,
+          "line_sha256": "aa34443e10f479d60c3f679206dfb293fc7d016e852b45d3879bc16485159cca",
+          "path": "ZeroParadox/Order/HistoryCode.lean",
+          "prose": "and the Echols certificate A(24,10,8) ≥ 39 by `decide`.",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r3-opus",
+          "signature": "le_maxConstWeightCode_24_10_8 proved by term echolsCode_spec.1 ▸ card_le_maxConstWeightCode echolsCode_spec.2"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "wording",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9663462565fc881d0f2404600eff3c58ce1bd1fbc72c7d19c7089dee80a7179d",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "2b5cb67eb44f364fd997921531a991668a1631c5",
+          "id": "rc-code-r3-opus#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "two defects at one site: 'checked by decide' overstates the method (as #1), and 'record' asserts an external claim without the .md's fence",
+          "line": 20,
+          "line_sha256": "9663462565fc881d0f2404600eff3c58ce1bd1fbc72c7d19c7089dee80a7179d",
+          "path": "ZeroParadox/Order/HistoryCode.lean",
+          "prose": "split, shortening, `A(n,d,w)`, complement, and a record checked by `decide` (§ I–VI).",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r3-opus",
+          "signature": "le_maxConstWeightCode_24_10_8 proved by term; no declaration states that 39 improves a published table (HistoryCode.md L84: 'Not checked here: that 39 improves on the published table')"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "unfenced_claim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "8ee2371aa2cb796a4e0fb812a2baf2fbf97d2b1f5b97e92a58636020fc28d89d",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "2b5cb67eb44f364fd997921531a991668a1631c5",
+          "id": "rc-code-r3-opus#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "external record status asserted in a section header without the fence its ride-along carries; route to /prior-art-review",
+          "line": 365,
+          "line_sha256": "8ee2371aa2cb796a4e0fb812a2baf2fbf97d2b1f5b97e92a58636020fc28d89d",
+          "path": "ZeroParadox/Order/HistoryCode.lean",
+          "prose": "/-! ### § VI. A record certificate: A(24,10,8) ≥ 39 -/",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r3-opus",
+          "signature": "no declaration can back 'record'; HistoryCode.md L84 fences it as not checked"
+        },
+        {
+          "decl": "-",
+          "diff_kind": "missing_chart",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "26bbf49f3b7c3541c8196ef5dbfebb2198f7ebf08e8252634e6760e306f2f31e",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "2b5cb67eb44f364fd997921531a991668a1631c5",
+          "id": "rc-code-r3-opus#5",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "the Lean Reading gives one chart (not a policy); the .md carries the other (a policy on the enlarged alphabet), dropped here",
+          "line": 102,
+          "line_sha256": "26bbf49f3b7c3541c8196ef5dbfebb2198f7ebf08e8252634e6760e306f2f31e",
+          "path": "ZeroParadox/Order/HistoryCode.lean",
+          "prose": "-- Reading: bit-swap tabu search (Echols's `src/bit_swap_tabu.c`, derived from Rosin's CWBC) is no --   policy `List β → β` (`cylResolve`, `ZeroParadox/Information/AgreementPoint.lean`).",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a prose or comment line.",
+          "run_id": "rc-code-r3-opus",
+          "signature": "HistoryCode.md L103-104: 'With every random draw fixed as part of the letter or of an input tape, the search is a policy on that larger alphabet.'"
+        },
+        {
           "decl": "section header L372",
           "diff_kind": "modality_upgraded",
           "dispositions": [
@@ -483841,6 +484101,102 @@
           "run_id": "rc-alpha-r2-opus",
           "skipped": [],
           "started_utc": "2026-12-09T13:21:07+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "25abd1adfa3bf1703fa8bfd3e68c62c3c360267c",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "f9b573b5acb4c11058bfd4c89ac80d4a66003e9d",
+              "path": "ZeroParadox/Order/HistoryCode.lean"
+            },
+            {
+              "git_blob_id": "eb23481268515fdff99fdabd2e570e03f9f9225c",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "839db644ad3c6dc19ab383ae88f46b20477ddd48",
+              "path": "ZeroParadox/Order/HistoryCode.md"
+            }
+          ],
+          "finished_utc": "2026-12-09T15:45:00+00:00",
+          "line_sha256": "2995f7a624175f20ed0b5baaf7bea26502cb5409354e59ea570822b2bf0196af",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "229084276313075008c44fefd803492756d0f4e5",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/229084276313075008c44fefd803492756d0f4e5.md"
+          },
+          "run_id": "rc-code-r1-opus",
+          "skipped": [],
+          "started_utc": "2026-12-09T15:22:30+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "5eff7d37a426883cd655ccd637b067ee142e5773",
+          "diff1_count": 4,
+          "examined": [
+            {
+              "git_blob_id": "3d185e7a9770235b8ef86f37b8a0704cb8644093",
+              "path": "ZeroParadox/Order/HistoryCode.lean"
+            },
+            {
+              "git_blob_id": "2fa48b2101ff0ce04392244be3d998895b31255f",
+              "path": "ZeroParadox/Order/HistoryCode.md"
+            },
+            {
+              "git_blob_id": "eb23481268515fdff99fdabd2e570e03f9f9225c",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-09T15:58:40+00:00",
+          "line_sha256": "d9d7c8a2d15a4d24eb84aab7bb2c8a74e0cdd64fda039d358e674a3f66a522f2",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "6b2b7d394c49b7d11657102ac8255a0cffb99991",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/6b2b7d394c49b7d11657102ac8255a0cffb99991.md"
+          },
+          "run_id": "rc-code-r2-opus",
+          "skipped": [],
+          "started_utc": "2026-12-09T15:51:40+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "d5590dd5929cea87341c11a37a9c832e271371d5",
+          "diff1_count": 5,
+          "examined": [
+            {
+              "git_blob_id": "2b5cb67eb44f364fd997921531a991668a1631c5",
+              "path": "ZeroParadox/Order/HistoryCode.lean"
+            },
+            {
+              "git_blob_id": "c1ca65affe6cacaa6f2721ad603c619446b12ad0",
+              "path": "ZeroParadox/Order/HistoryCode.md"
+            },
+            {
+              "git_blob_id": "b881dabc6e7c5417823e122404efb7c2a4c7d3d5",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-09T16:43:00+00:00",
+          "line_sha256": "6b33e23beb3c148e3c7139e9ad8e63e0fe2254ec8c31b2218f034ff9237d9ddc",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "33e7c89efdaf0da19b482810aefd33163df54d11",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/33e7c89efdaf0da19b482810aefd33163df54d11.md"
+          },
+          "run_id": "rc-code-r3-opus",
+          "skipped": [],
+          "started_utc": "2026-12-09T16:37:40+00:00"
         }
       ],
       "schema_version": "1"
@@ -484521,7 +484877,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6763,
+        "declarations": 6775,
         "files": 304
       },
       "entries": [
@@ -492602,6 +492958,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/Disjunctive.lean: disjunctive (rich) sequences; all-false control; choice-free primitive recursive Champernowne-style witness; fair-coin tape disjunctive a.s. (infinite monkey, 2nd Borel-Cantelli); hypothesis-form presence of every Code's word. PRESENCE only, no execution.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0878236a-c094-4e7b-832a-1372346fdc9e",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_not_same",
+            "short": "flipLoops_not_same"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_not_same",
+            "short": "flipLoops_not_same",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -501275,6 +501668,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "10cf5e83-e541-422c-917b-7999101cf6bd",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops",
+            "short": "flipLoops"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops",
+            "short": "flipLoops",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -551589,6 +552019,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "45cb559b-6a8a-4ef6-aee6-b0b39b9bca74",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds_empty",
+            "short": "loopDeadEnds_empty"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds_empty",
+            "short": "loopDeadEnds_empty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -616836,6 +617303,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "89b4967a-cf0c-43a4-91bf-1e096aba65d2",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_omegaLoop",
+            "short": "flipLoops_omegaLoop"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_omegaLoop",
+            "short": "flipLoops_omegaLoop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "89cf7cd4-f822-4c8e-8b05-d953e9cb135d",
           "new": {
             "file": "ZeroParadox/Computability/IterateComplexity.lean",
@@ -632834,6 +633338,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9a205236-d546-4203-8d0f-d2c137caf2a7",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds_const_wfPart_not",
+            "short": "loopDeadEnds_const_wfPart_not"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds_const_wfPart_not",
+            "short": "loopDeadEnds_const_wfPart_not",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -658538,6 +659079,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b4572465-e64c-4103-91c5-3ab89e01d168",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_flipLoops",
+            "short": "flipLoops_flipLoops"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_flipLoops",
+            "short": "flipLoops_flipLoops",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b45faaec-9af0-4b39-ae4b-39042b601410",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -659308,6 +659886,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b529322b-b81c-4836-bbcc-e0cf4a74faef",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_omegaPair",
+            "short": "flipLoops_omegaPair"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_omegaPair",
+            "short": "flipLoops_omegaPair",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -667939,6 +668554,43 @@
             ]
           },
           "reason": "Occurrence link (2026-11-03): CrossingTrials § VIII — a tape that fired at least once gives t_snap_given's hcc1/hocc by dropping the stutter prefix; firing at least once has measure one; typicality gives firing at least once. hw is the occurrence commitment as an explicit hypothesis.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bdbe7e75-103b-4592-a70e-96461874a2b7",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.funGraph_same_omegaLoop",
+            "short": "funGraph_same_omegaLoop"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.funGraph_same_omegaLoop",
+            "short": "funGraph_same_omegaLoop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -677413,6 +678065,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c70cd9f6-6778-45a2-a7bd-ae1619c2c721",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds",
+            "short": "loopDeadEnds"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds",
+            "short": "loopDeadEnds",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -688907,6 +689596,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d2af5fce-762c-484e-ba80-83cbfefdb608",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop",
+            "short": "loopDeadEnds_same_omegaLoop"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop",
+            "short": "loopDeadEnds_same_omegaLoop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -701759,6 +702485,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "df117798-0559-43d0-9423-dc0daa398360",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.empty_not_same_omegaLoop",
+            "short": "empty_not_same_omegaLoop"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.empty_not_same_omegaLoop",
+            "short": "empty_not_same_omegaLoop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "df173c25-9e1f-4559-b8b1-d6ea105e3303",
           "new": {
@@ -714088,6 +714851,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "eaaeca7e-1593-471c-977d-5ddacf06e89e",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.same_omegaLoop_iff",
+            "short": "same_omegaLoop_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.same_omegaLoop_iff",
+            "short": "same_omegaLoop_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "HypersetOrder § VIII: dead end (empty) against self-loop (Omega); Aczel Prop 1.4 below the root; loopDeadEnds constant on sets; flipLoops involution not Same-preserving",
           "verify": {
             "axioms": null,
             "sorry_free": null

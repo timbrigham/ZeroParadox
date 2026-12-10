@@ -177,7 +177,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/Settheory/ForkSchema.lean` - ZP-P: the fork schema, initial algebra against terminal coalgebra
   - ride-along docs: `ZeroParadox/Settheory/ForkSchema.md` - The fork schema: sources and prior art
 - `ZeroParadox/Settheory/GraphBisim.lean` - Membership graphs up to bisimulation: what is well defined on sets
-- `ZeroParadox/Settheory/HypersetOrder.lean` - Hypersets ordered by subset: pruning as a kernel operator, and the wrap-once step
+- `ZeroParadox/Settheory/HypersetOrder.lean` - Hypersets ordered by subset: pruning as a kernel operator, the wrap-once step, and ∅ against Ω (dead end against self-loop)
 - `ZeroParadox/Settheory/Loeb.lean` - Löb's theorem — the diagonal family's PROVABILITY-modal face (probe, from scratch)
   - ride-along docs: `ZeroParadox/Settheory/Loeb.md` - Building an abstract provability logic, and Gödel's second as a corollary
 - `ZeroParadox/Settheory/Model.lean` - ZPJ — Concrete ValuationStructure Instance: (ℕ∞, min, ⊤)

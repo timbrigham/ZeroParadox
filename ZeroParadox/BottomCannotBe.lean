@@ -619,6 +619,11 @@ example (k : ℕ) : ∀ n, Nat.Partrec.Code.eval (Nat.Partrec.Code.const k) n =
 -- `ZeroParadox/` for `MemGraph.` and `omegaLoop` (four files, no declaration in them taking both a
 -- `MemGraph` and a `QuineAtomHost`) and of `QuineHost.lean` for `MemGraph`, `omegaLoop`, `omegaPair`
 -- (no hit).
+-- Statement: `Same A omegaLoop` iff every node below the root has a member (Aczel 1988, Prop. 1.4).
+#check @ZeroParadox.MemGraph.same_omegaLoop_iff
+-- Statement: CONTROL: `flipLoops`, an involution exchanging no-member and self-only-member nodes,
+-- does not preserve `Same`. Reading: INVERSION of ∅ and Ω, defined on drawings, not on sets.
+#check @ZeroParadox.MemGraph.flipLoops_not_same
 -- Statement: every quiver has exactly one decoration into every `DecorationUniverse U`.
 -- Reading: existence and uniqueness for an abstract `U`, not an AFA model (`APG.lean` header).
 #check @ZeroParadox.existsUnique_decoration
