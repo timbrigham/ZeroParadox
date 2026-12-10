@@ -28,9 +28,9 @@ fences.
   natural-number bitmasks, defines its own `IsConstantWeightCode n d w` on `List Nat`, and proves
   `A(30,12,15) ≥ 304`, `A(32,12,13) ≥ 435` and `A(32,12,15) ≥ 630` as the existence of a code list of that
   length. Each code is built from a coset of the `[32, 11, 12]` extended dual BCH code, shortened to length
-  `n`, plus extra words; boolean checkers, proved
-  sound, are evaluated by `rfl` in the kernel, with no `native_decide`. Its header states that the three bounds
-  beat Brouwer's table as of 1 December 2026; that is its claim, not checked here. It defines no maximum
+  30 for the `A(30,12,15)` cell and unshortened for the two length-32 cells, plus extra words; boolean
+  checkers, proved sound, are evaluated by `rfl` in the kernel, with no `native_decide`. Its header states
+  that the three bounds beat Brouwer's table as of 1 December 2026; that is its claim, not checked here. It defines no maximum
   `A(n,d,w)` and does not treat `A(24,10,8)`. The certificate here instead lists the 39 words and checks them
   by `decide` on lists, then bridges to Mathlib's `hammingDist` and to `maxConstWeightCode`.
 - Adjacent Lean: FormalConjectures `Erdos835.johnsonBound` (`google-deepmind/formal-conjectures`, commit
@@ -47,8 +47,10 @@ fences.
 - Under `List.ofFn`, prepending a letter (`Fin.cons`) is a step of `pushHist Bool`
   (`cons_is_pushHist_step`, through Mathlib's `List.ofFn_cons`; `pushHist` is in
   `ZeroParadox/Order/HistoryReverse.lean`). This one is free of `Classical.choice`.
-- Reading: the two first-letter branches of a code (`firstLetterBranch`, `lengthen_firstLetterBranch`) are the
-  root's two subtrees in the stack tree, and the recursion on `A` is the size split over them.
+- Reading: the two first-letter branches of a code (`firstLetterBranch`, `lengthen_firstLetterBranch`) split on
+  coordinate 0, the head of `List.ofFn` of a word. That is the root's split into two subtrees in the prefix tree
+  (`hist Bool`, `ZeroParadox/Order/HistoryTree.lean`), where a word grows by appending, and the recursion on `A`
+  is the size split over them. In the stack tree coordinate 0 is the letter pushed last.
 - Prepending is the stack tree's step, and the stack tree is ordered by the suffix order (`reversePrefixSuffix`).
   Prepending the same letter to two distinct words of equal length keeps their common suffixes, so their meeting
   point in the stack tree stays put (the first `example` after `cons_is_pushHist_step`), and keeps their Hamming
@@ -79,8 +81,9 @@ fences.
 - `echolsCode_spec`: 39 distinct words, each of weight 8, pairwise Hamming distance at least 10; hence
   `A(24,10,8) ≥ 39` (`le_maxConstWeightCode_24_10_8`). The finite checks are plain `decide` on lists
   (`echolsLists_ofFn`, `echolsLists_count`, `echolsLists_dist`), with no `native_decide`, bridged to Mathlib's
-  `hammingDist` by `hammingDist_eq_listHammingDist` and `weight_eq_count`. Direct `decide` through Mathlib's `hammingDist` did not finish in over 10 minutes in the
-  probe (a measurement of that route in that time, nothing more).
+  `hammingDist` by `hammingDist_eq_listHammingDist` and `weight_eq_count`. Direct `decide` through Mathlib's
+  `hammingDist` did not finish in over 10 minutes in the probe (a measurement of that route in that time,
+  nothing more).
 - Not checked here: that 39 improves on the published table. The repository README states that the codes in
   `codes/` establish new lower bounds on `A(n,d,w)`, found by warm-starting the bit-swap tabu search from
   existing codes, and links the bounds table at `aeb.win.tue.nl/codes/Andw.html` as the source of those
@@ -132,8 +135,15 @@ side of the certificate (`listHammingDist`, `listToWord`, and the `decide` check
   linear-code sense), not constant-weight codes. TauCeti is not a dependency here; `hammingDist_cons_cons` is reproduced
   at `Bool`, `weight_cons` is the `weight` analogue of `hammingNorm_cons`, and both cite TauCeti at their
   declarations (TauCeti is under Apache 2.0, as is the code here).
-- GitHub code search `"A(n, d, w)" extension:lean` returns the formal-papers and omega-principia files of
-  § Standard framing, both read at the commits named there.
+- GitHub code search `"A(n, d, w)" extension:lean` (36 hits on 2026-12-09, `incomplete_results` false, read as
+  snippets) includes the formal-papers and omega-principia files of § Standard framing, both read at the commits
+  named there. Leads among the hits, snippets only, not read: `Shilun-Allan-Li/tcslib` (`A_q_w`,
+  `TCSlib/ErrorCorrectingCodes/Elias_Bassalygo_bound.lean`); `daniel-munro/leaps-in-bounds` (`IsCWCode`,
+  `CWUpperBound`, `formal/LeapsInBounds/Proofs/BinaryCode/KrawtchoukDelsarte.lean`);
+  `drakestapleton/omega-principia` `proofs/AndwNineCwcRecords/` (a further set of lower-bound statements);
+  `google-deepmind/formal-papers-2022` `ConstantWeightCodes.lean` (a bridge to
+  `TauCeti.maxHammingConstWeightCodeCard`). This list of leads is a selection, not every hit.
+- The recursion `maxConstWeightCode_succ_le`: no literature source for it was read, and none is cited.
 - A Lean certificate of `A(24,10,8) ≥ 39` other than this one: not located as of 2026-12-09, searched as
   follows. GitHub code search, all repositories: `"24, 10, 8" extension:lean` (117 hits reported; the 114 returned
   over three pages were read by path, none about codes), `24_10_8 extension:lean` (4 hits, none about codes), `"24 10 8" constant weight

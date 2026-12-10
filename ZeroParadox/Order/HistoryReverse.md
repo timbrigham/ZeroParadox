@@ -11,7 +11,7 @@ and a `Statement:` per declaration; this file holds the standard framing, the se
 - `pushHist β` is the same tree of words with a step that pushes a letter on the left, as on a stack;
   `reverseHistIso` and `reverseTipIso` are strict isomorphisms of motions (`Motion.StrictIso`, `ZeroParadox/Die.lean`).
 - `tipMotionIso` relabels letters node by node: at each node it swaps the letter `σ` picks with the letter `σ'`
-  picks (`swapL`, a transposition of two letters).
+  picks (`swapL`, which exchanges two letters and is the identity when they are equal, `swapL_self`).
 - Not `Motion.reverse` (`ZeroParadox/Die.lean`), which keeps UP and flips the step.
 
 ## Which direction each implication runs
@@ -36,7 +36,8 @@ precomposition with `List.reverse`.
 
 ## Readings
 
-- Reading: (ruling 49) reversal is a change of encoding, a NOT on the ruler and none in the object.
+- Reading: reversal is an involution (`List.reverse_involutive`) that changes the encoding of a word and negates
+  nothing; it is no NOT, on the ruler or in the object.
 - Reading: the routes of `σ` and `σ ∘ List.reverse` differ only for an observer holding the letter labels fixed;
   the shape of `map_complement_trials` (`ZeroParadox/Information/EnsembleTape.lean`).
 - The empty word, ⊥ of the prefix order and of the suffix order, is fixed by `List.reverse` and by every
@@ -45,8 +46,8 @@ precomposition with `List.reverse`.
 ## Search record (2026-12-09)
 
 Corpus: grep of `ZeroParadox/` for each new identifier, no hit before this file. Pinned Mathlib: grep for a
-`RelIso`, `OrderIso` or `≃r` involving `reverse`, no hit; `IsSuffix` occurs in 18 files, none an isomorphism
-with the prefix order. `exact?` at the pin: `l₁.reverse <:+ l₂.reverse ↔ l₁ <+: l₂` returns `List.reverse_suffix`;
+`RelIso`, `OrderIso` or `≃r` involving `reverse`, no hit; the identifier `IsSuffix` occurs 12 times in 5 files
+under `Mathlib/` (grep 2026-12-09), none an isomorphism with the prefix order. `exact?` at the pin: `l₁.reverse <:+ l₂.reverse ↔ l₁ <+: l₂` returns `List.reverse_suffix`;
 `Function.Involutive List.reverse` returns `List.reverse_involutive`; the existence of an equivalence carrying the
 prefix order to the suffix order: no result. Code search (GitHub): `"reverse_suffix" "≃r" extension:lean` (0 hits);
 `"reverse_prefix" "IsSuffix" "RelIso" extension:lean` (0); `"prefix" "suffix" "rev" "order isomorphism"

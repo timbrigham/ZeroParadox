@@ -5,8 +5,8 @@ and a `Statement:` per declaration; this file holds the standard framing, the se
 
 ## Standard framing
 
-- `hist β` is the tree of prefixes over `β` (for finite `β`, the full `|β|`-ary rooted tree: each word has one
-  child per letter), as `ZeroParadox/Order/HistoryTree.md` frames it. This file is the remark that its out-degree
+- `hist β` is the prefix tree over `β`, as `ZeroParadox/Order/HistoryTree.md` frames it; for finite `β` it is the
+  full `|β|`-ary rooted tree, each word having one child per letter. This file is the remark that its out-degree
   is at most one iff `|β| ≤ 1`.
 - `HistFunctional β` is Mathlib `Relator.RightUnique` (`Mathlib/Logic/Relator.lean`, read at the pin) of the step
   of `hist β`, the one-letter extension in the prefix tree; the `example` after the definition proves the two agree.
@@ -53,18 +53,18 @@ premise); `Fin 4` (branches, and 4 is not prime).
 - Reading: both thresholds equal 2 because both reduce to a two-element type; MP-1's prime condition does no work
   for the tree (`Fin 4`), and the branching threshold does not see primality. The embedding form holds for every
   two-element type (`hist_branches_iff_embed_of_card_two`), so it sees `OntologicalStates` only through its count.
-
-The least alphabet size at which the step is not single-valued: `hist_branch_threshold_eq_states`.
+- Statement: the least alphabet size at which the step is not single-valued is `Fintype.card OntologicalStates`
+  (`hist_branch_threshold_eq_states`).
 
 ## Search record (2026-12-09)
 
 Corpus: grep of `ZeroParadox/Order/` for `MP-1|mp1|OntologicalStates|card_eq_two|one_lt_card`, no hit before this
 file; grep of the tree for `HistFunctional|hist_branch|hist_fin_|branch_threshold|mp1_base`, no hit. Pinned Mathlib:
 the card lemmas above, used as found, and `Relator.RightUnique`. Code search (GitHub), not located as of
-2026-12-09, searched as follows, re-run with `extension:lean`: `"RightUnique" "List" "++ [" extension:lean` (72
-hits, `incomplete_results` false; first ten read: determinism lemmas for machines and circuits, none on a prefix
-tree's step); `"prefix tree" "Subsingleton" extension:lean` (9 hits, `incomplete_results` false; none on the
-out-degree of a prefix tree). The earlier `language:Lean` runs (5 and 2 hits) are superseded.
+2026-12-09, searched as follows: `"RightUnique" "List" "++ [" extension:lean` (72 to 74 hits across runs on
+2026-12-09, `incomplete_results` false; first ten read: determinism lemmas for machines and circuits, none on a
+prefix tree's step); `"prefix tree" "Subsingleton" extension:lean` (9 hits, `incomplete_results` false; none on
+the out-degree of a prefix tree).
 
 Status: the card forms are elementary consequences of Mathlib's cardinality lemmas over `hist_functional_iff`; the
 embedding forms rest on a pair of distinct elements (`exists_pair_ne`) and, for any two-element `γ`, on
