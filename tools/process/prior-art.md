@@ -83,7 +83,7 @@ paragraph and widened past Lean, because that is where the misses below came fro
 
    | repository | assistant | overlaps on | added |
    |---|---|---|---|
-   | `zariuq/MeTTapedia` | Lean | initial algebras / final coalgebras, `lfp` as an initial algebra, uniform-QPF recursion, well-founded and recursive coalgebras | 2026-11-28 |
+   | `zariuq/MeTTapedia` | Lean | initial algebras / final coalgebras, `lfp` as an initial algebra, uniform-QPF recursion, well-founded and recursive coalgebras; hypersets and AFA decorations, Ω characterized by sinkless graphs (`UltrainfiniteSinkless.lean`, 2026-12-10) | 2026-11-28 |
    | `agda/agda-categories` | Agda | F-algebras and F-coalgebras, initial/terminal transport under the opposite category, Lambek's lemma and its dual | 2026-11-28 |
    | `martinescardo/TypeTopology` | Agda | the conatural numbers, constructive taboos, choice-free proofs (Escardó's `not-finite-is-∞'`, § 1) | 2026-07-27 |
    | `corpetty/information-book` | Lean | Kolmogorov complexity of iterates (`Conditional.K_iterate_le`, unconditional prefix form), `condK_map_le`, `iterate_computable`, information dynamics | 2026-12-01 |
