@@ -781,7 +781,11 @@ theorem eq_omegaLoop_of_wrapMotion_step_self {X : Quotient sameSetoid}
 /-- `Statement:` `Same A omegaLoop` iff every node reached from the root by stepping to members has
     a member; both directions. `Reading:` Aczel 1988, Prop. 1.4, p. 7, "An apg is a picture of Ω if
     and only if every node of the apg has a child", for the part of `A` below its root; in modal
-    logic, a serial frame (CSLib's `Relation.Serial`) against one reflexive point. -/
+    logic, a serial frame (CSLib's `Relation.Serial`) against one reflexive point. Prior Lean:
+    zariuq/MeTTapedia@c25804cf `lean/mettapedia/Mettapedia/Logic/Metaphysics/UltrainfiniteSinkless.lean`
+    (`decorate_eq_quineAtom_iff_sinkless`, controls `sink_plurality`), the decoration form under AFA,
+    which is a theorem for its hyperset type `HSet` (`existsUnique_isDecoration`); here the
+    bisimulation form on finite membership graphs, with no AFA and no hyperset universe. -/
 theorem same_omegaLoop_iff (A : MemGraph n) :
     Same A omegaLoop ↔
       ∀ a, Relation.ReflTransGen (fun x y => A.edge y x) A.root a → ∃ a', A.edge a' a := by
@@ -805,7 +809,8 @@ theorem same_omegaLoop_iff (A : MemGraph n) :
     exact ⟨a', h', ha.tail h'⟩
 
 /-- `Statement:` `empty` and `omegaLoop` are not `Same`. `Reading:` the dead end and the self-loop
-    are two sets, ∅ and Ω. -/
+    are two sets, ∅ and Ω. Under AFA: MeTTapedia's `HSet.empty_ne_quineAtom`
+    (`lean/mettapedia/Mettapedia/TypeTheory/MaterialSets/Hypersets/AntiFoundation.lean`, same commit). -/
 theorem empty_not_same_omegaLoop : ¬ Same empty omegaLoop := fun h => by
   obtain ⟨_, h⟩ := (same_omegaLoop_iff empty).1 h 0 Relation.ReflTransGen.refl
   exact h
