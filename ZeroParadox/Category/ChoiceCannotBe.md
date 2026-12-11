@@ -83,7 +83,7 @@ every Heyting algebra Boolean; the scope is `Prop`).
 
 **`ChoiceCannotBe.lean` and this long form state no figure for how many declarations carry
 `Classical.choice`, and none should be added
-to it.** Three reasons, in order of importance.
+to it.** Three reasons follow, in order of importance.
 
 **A count mostly measures Mathlib, not this framework.** Most choice footprints traced so far come from
 a Mathlib construction — the `Ordinal` order instance and operations (`Ordinal.instLinearOrder`, `nfp`,
@@ -105,10 +105,9 @@ ESSENTIAL on the same premise (cases 3 to 5), with a per-instance escape beside 
 statements of case 8, `exists_startBit_iff`, `tapeIso_fires_iff`, `exists_first_nonzero` and
 `shift_of_not_eventuallyConst`; `Motion.three_of_not_runClose`; `MemGraph.flipLoops_flipLoops`;
 `Motion.not_acc_iff_reaches_cycle`; `orbit_dichotomy`; `bot_covBy_top_two`). Four of those proofs
-also reach `Classical.choice` through a library lemma: `shift_of_not_eventuallyConst` through
+also reach `Classical.choice` through library lemmas: `shift_of_not_eventuallyConst` through
 `Classical.not_not._simp_2`, declared in `Mathlib.Tactic.Push` as the equation form of Lean core's
-`Classical.not_not`, by the proof's `push Not` (an auto-generated name, measured 2026-12-11; the
-PROVENANCE comment in `ZeroParadox/AxiomProfile.lean` § 0); `Motion.not_acc_iff_reaches_cycle` through
+`Classical.not_not`, by the proof's `push Not` (an auto-generated name, measured 2026-12-11); `Motion.not_acc_iff_reaches_cycle` through
 Mathlib's `Finite.wellFounded_of_trans_of_irrefl`; `orbit_dichotomy` through Mathlib's
 `Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`; and
 `bot_covBy_top_two` through Mathlib's `eq_or_ne` (`ZeroParadox/AxiomProfile.lean` § 0). So a corpus-wide
@@ -245,7 +244,7 @@ CS 6 (2006) 43-59 (named; not retrieved). Joint chapter: Hannes Diener and Hajim
 Analysis*, Theory and Applications of Computability (Springer, 2021) 347-365,
 doi:10.1007/978-3-030-59234-9_10 (bibliographic record checked at Crossref 2026-10-04; text not
 retrieved).
-Cited, not claimed.
+These are cited, not claimed.
 
 ### What this index does NOT do
 
