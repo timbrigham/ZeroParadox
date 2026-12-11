@@ -665,16 +665,24 @@ example : ∀ (σ : Type) (f : σ → Option σ) (s : σ),
 #check @ZeroParadox.machine_trichotomy_of_decidableEq
 -- Reading: halted or not is a match on `f s` and costs nothing; the reduction spends the next split,
 -- looping in place or moving elsewhere, which is an equality test on states.
+-- Reading (cited, not claimed): PRIOR ART for that equality test, Escardó, TypeTopology
+-- `source/MGS/Choice.lagda` (martinescardo/TypeTopology@83a186e9), `choice-gives-EM`, whose step
+-- `δ : (ω : Ω 𝓤) → decidable (⊤ ＝ ω)` gets excluded middle from deciding equality with ⊤ among
+-- truth values; the reduction decides `p = True` in `Prop`, the same step.
 
 -- Statement: ESSENTIAL CASE 8 — Markov's principle: each of four statements on bit tapes, if it holds
 -- for every tape, gives `∀ r : ℕ → Bool, ¬¬ (∃ n, r n = true) → ∃ n, r n = true`, which is
 -- `MarkovPrinciple` (`ZeroParadox/Category/LawvereTaboo.lean` § V; next `example`), and whose place in
--- the LPO ladder is § II. The four: `exists_startBit_iff` (`ZeroParadox/Information/StartBit.lean`),
--- measured `[propext]`; `tapeIso_fires_iff` (`ZeroParadox/Valuation/TowerTapeSnap.lean`),
+-- the LPO ladder is § II; Markov's principle gives each statement back, so each is EQUIVALENT to it.
+-- The four, with the footprints of the reduction and of its converse: `exists_startBit_iff`
+-- (`ZeroParadox/Information/StartBit.lean`), measured `[propext]` and `[propext, Quot.sound]`;
+-- `tapeIso_fires_iff` (`ZeroParadox/Valuation/TowerTapeSnap.lean`), `[propext, Quot.sound]` and
 -- `[propext, Quot.sound]`; `exists_first_nonzero` (`ZeroParadox/Valuation/CellsJoint.lean`),
--- `[propext]`; `shift_of_not_eventuallyConst` (`ZeroParadox/Information/TwoRequirements.lean`),
--- `[propext, Quot.sound]`. Each hypothesis is the ∀-closure of that theorem, whose `by_contra` or
--- `Classical.byContradiction` is written in framework source, and each theorem instantiates to it
+-- `[propext]` and `[propext, Quot.sound]`; `shift_of_not_eventuallyConst`
+-- (`ZeroParadox/Information/TwoRequirements.lean`), `[propext, Quot.sound]` and `[propext]`. Each
+-- hypothesis is the ∀-closure of that theorem, whose `by_contra` or `Classical.byContradiction` is
+-- written in framework source (`shift_of_not_eventuallyConst` also reaches `Classical.choice` through
+-- Lean core's `Classical.not_not`, by a simplifier rewrite), and each theorem instantiates to it
 -- (next `example`s); so their `Classical.choice` is essential in the sense of the header above, on
 -- its premise for Markov's principle. The hypotheses alone measure `[propext]`,
 -- `[propext, Quot.sound]`, `[propext]` and `[propext]` (statement controls, 2026-12-10).
@@ -683,6 +691,26 @@ example : ∀ (σ : Type) (f : σ → Option σ) (s : σ),
 #check @ZeroParadox.mp_of_exists_first_nonzero -- Statement: from `exists_first_nonzero` to Markov's principle
 -- Statement: from `shift_of_not_eventuallyConst` to Markov's principle
 #check @ZeroParadox.mp_of_shift_of_not_eventuallyConst
+-- Statement: the converses, from Markov's principle to each of the four.
+#check @ZeroParadox.exists_startBit_iff_of_mp
+#check @ZeroParadox.tapeIso_fires_iff_of_mp -- Statement: from Markov's principle to `tapeIso_fires_iff`
+-- Statement: from Markov's principle to `exists_first_nonzero`
+#check @ZeroParadox.exists_first_nonzero_of_mp
+-- Statement: from Markov's principle to `shift_of_not_eventuallyConst`
+#check @ZeroParadox.shift_of_not_eventuallyConst_of_mp
+-- Statement: so each of the four, quantified over every tape, is equivalent to `MarkovPrinciple`.
+example : ZeroParadox.MarkovPrinciple ↔ ∀ w : ℕ → Bool, (∃ k, w k = true) ↔ w ≠ ⊥ :=
+  ⟨ZeroParadox.exists_startBit_iff_of_mp, ZeroParadox.mp_of_exists_startBit_iff⟩
+example : ZeroParadox.MarkovPrinciple ↔
+    ∀ y : ZeroParadox.End, (∃ k, ZeroParadox.tapeIso y k = true) ↔ y ≠ ZeroParadox.botEnd :=
+  ⟨ZeroParadox.tapeIso_fires_iff_of_mp, ZeroParadox.mp_of_tapeIso_fires_iff⟩
+example : ZeroParadox.MarkovPrinciple ↔
+    ∀ x : ZeroParadox.End, x ≠ ZeroParadox.botEnd → ∃ m, x m ≠ 0 ∧ ∀ i < m, x i = 0 :=
+  ⟨ZeroParadox.exists_first_nonzero_of_mp, ZeroParadox.mp_of_exists_first_nonzero⟩
+example : ZeroParadox.MarkovPrinciple ↔ ∀ w : ℕ → Bool, ¬ ZeroParadox.EventuallyConstTape w →
+    ∀ n : ℕ, (∃ i, ZeroParadox.bitDigit (w (i + n)) ≠ 0) ∧ (∃ i, ZeroParadox.bitDigit (w (i + n)) = 0) :=
+  ⟨fun h _ hw n => ZeroParadox.shift_of_not_eventuallyConst_of_mp h hw n,
+    ZeroParadox.mp_of_shift_of_not_eventuallyConst⟩
 -- Statement: the conclusion is the corpus's `MarkovPrinciple`, by definition.
 example : ZeroParadox.MarkovPrinciple ↔
     ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true := Iff.rfl
@@ -734,9 +762,14 @@ example : ∀ (n : ℕ) (A : ZeroParadox.MemGraph n), A.flipLoops.flipLoops = A 
 -- iff reached from a cycle) holds for every relation on every finite `α : Type`, excluded middle
 -- holds; measured `[propext, Quot.sound]`. Its hypothesis is the ∀-closure of
 -- `ZeroParadox/Die.lean`'s `Motion.not_acc_iff_reaches_cycle`, whose `by_contra` is written in
--- framework source, and which instantiates to it (next `example`); so that theorem's
+-- framework source and which also calls Mathlib's `Finite.wellFounded_of_trans_of_irrefl`, itself
+-- carrying `Classical.choice`, and which instantiates to it (next `example`); so that theorem's
 -- `Classical.choice` is essential in the sense of the header above, and on its premise. The hypothesis
 -- alone measures no axioms (statement control, 2026-12-10).
+-- Reading (cited, not claimed): nLab, "well-founded relation", § Examples (retrieved 2026-12-10), for a
+-- finite set S: "any relation on S whose transitive closure is irreflexive is well-founded". The
+-- Mathlib lemma above is its transitive-relation form; the reduction uses the forward half of
+-- `Motion.not_acc_iff_reaches_cycle`, from not accessible to a cycle.
 #check @ZeroParadox.Motion.em_of_not_acc_iff_reaches_cycle
 -- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
 example : ∀ (α : Type) (r : α → α → Prop) [Finite α] (a : α),
@@ -747,7 +780,9 @@ example : ∀ (α : Type) (r : α → α → Prop) [Finite α] (a : α),
 -- Statement: ESSENTIAL CASE 12 — if `orbit_dichotomy` (an invariant set is a subsingleton or
 -- infinite) holds over every `X : Type`, weak excluded middle holds; measured `[propext, Quot.sound]`.
 -- Its hypothesis is the ∀-closure of `ZeroParadox/Order/OrbitDichotomy.lean`'s `orbit_dichotomy`,
--- whose `by_cases` is written in framework source, and which instantiates to it (next `example`); so
+-- whose `by_cases` is written in framework source and which also calls Mathlib's
+-- `Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`, each
+-- carrying `Classical.choice`, and which instantiates to it (next `example`); so
 -- that theorem's `Classical.choice` is essential in the sense of the header above, and on its premise
 -- for weak excluded middle. The hypothesis alone measures no axioms (statement control, 2026-12-10).
 #check @ZeroParadox.wem_of_orbit_dichotomy
@@ -757,15 +792,16 @@ example : ∀ (X : Type) (s : X → X), Function.Injective s → ∀ p : X, s p 
     ∀ S : Set X, (∀ x ∈ S, s x ∈ S) → S.Subsingleton ∨ S.Infinite :=
   fun _ s hs p hp hper _ hS => ZeroParadox.orbit_dichotomy s hs p hp hper hS
 #check @ZeroParadox.orbit_dichotomy -- Statement: the orbit dichotomy, proved with `by_cases`
--- Reading: both disjuncts are negative (`Set.Infinite` is `¬ Set.Finite`), so the taboo reached is the
--- weak one.
+-- Reading: `Set.Infinite` is a negation (`¬ Set.Finite`), and the reduction reaches only the weak
+-- taboo: the subsingleton disjunct gives `¬ q`, the infinite one only `¬ ¬ q`.
 
 -- Statement: ESSENTIAL CASE 13 — if `bot_covBy_top_two` (`⊥ ⋖ ⊤` makes every point ⊥ or ⊤) holds in
 -- every bounded partial order on a `Type`, excluded middle holds; measured `[propext]`. The reduction
 -- runs at `Prop` ordered by implication, with that order and its bounds passed explicitly (§ III's
 -- instance hazard). Its hypothesis is the ∀-closure of `ZeroParadox/Settheory/ForkDuality.lean`'s
--- `bot_covBy_top_two`, whose `eq_or_ne` and `Classical.byContradiction` are written in framework
--- source, and which instantiates to it (next `example`); so that theorem's `Classical.choice` is
+-- `bot_covBy_top_two`, whose `Classical.byContradiction` is written in framework source and whose
+-- `eq_or_ne`, also written there, is Mathlib's and carries `Classical.choice`, and which instantiates
+-- to it (next `example`); so that theorem's `Classical.choice` is
 -- essential in the sense of the header above, and on its premise. The hypothesis alone measures no
 -- axioms (statement control, 2026-12-10). `em_of_covBy_Icc_eq`, beside case 3, runs the same
 -- reduction at `False ⋖ True` for Mathlib's `CovBy.Icc_eq`.

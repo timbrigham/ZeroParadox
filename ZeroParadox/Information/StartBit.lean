@@ -48,6 +48,19 @@ theorem mp_of_exists_startBit_iff
   fun r hnn => (h r).2 fun e => hnn fun ⟨n, hn⟩ => by
     rw [show r n = false from congrFun e n] at hn; cases hn
 
+/-- `Statement:` the converse of `mp_of_exists_startBit_iff`: Markov's principle gives
+    `exists_startBit_iff` at every `w : ℕ → Bool`, so the two are equivalent. -/
+theorem exists_startBit_iff_of_mp
+    (hmp : ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true) (w : ℕ → Bool) :
+    (∃ k, w k = true) ↔ w ≠ ⊥ := by
+  refine ⟨fun ⟨k, hk⟩ e => ?_, fun hw => hmp w fun hn => hw (funext fun k => ?_)⟩
+  · have h0 : (⊥ : ℕ → Bool) k = false := rfl
+    rw [e, h0] at hk
+    cases hk
+  · cases hk : w k
+    · rfl
+    · exact absurd ⟨k, hk⟩ hn
+
 /-- `Statement:` CONTROL, bounded search: if not every `w k` with `k < N` is `false`, some `k < N`
     has `w k = true`. -/
 theorem exists_true_of_not_forall_lt_false (w : ℕ → Bool) (N : ℕ)
@@ -244,6 +257,7 @@ section PurityCheck
 open ZeroParadox
 #print axioms exists_startBit_iff
 #print axioms mp_of_exists_startBit_iff
+#print axioms exists_startBit_iff_of_mp
 #print axioms exists_true_of_not_forall_lt_false
 #print axioms eventuallyFalse
 #print axioms silentFrom_eq_shift_preimage

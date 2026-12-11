@@ -917,6 +917,29 @@ theorem mp_of_shift_of_not_eventuallyConst
   obtain ⟨k, -, hk⟩ := (fired_iff i).1 hfi
   exact ⟨k, hk⟩
 
+/-- `Statement:` the converse of `mp_of_shift_of_not_eventuallyConst`: Markov's principle gives
+    `shift_of_not_eventuallyConst` at every `w : ℕ → Bool` and every `n`, so the two are
+    equivalent. -/
+theorem shift_of_not_eventuallyConst_of_mp
+    (hmp : ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true) {w : ℕ → Bool}
+    (h : ¬ EventuallyConstTape w) (n : ℕ) :
+    (∃ i, bitDigit (w (i + n)) ≠ 0) ∧ (∃ i, bitDigit (w (i + n)) = 0) := by
+  have key : ∀ b : Bool, ¬ ¬ ∃ i, w (i + n) = !b := fun b hno => h ⟨n, b, fun k hk => by
+    have hne : ¬ w (k - n + n) = !b := fun e => hno ⟨k - n, e⟩
+    rw [Nat.sub_add_cancel hk] at hne
+    revert hne
+    generalize w k = c
+    cases c <;> cases b <;> decide⟩
+  constructor
+  · obtain ⟨i, hi⟩ := hmp (fun i => w (i + n)) (key false)
+    exact ⟨i, by rw [hi]; decide⟩
+  · obtain ⟨i, hi⟩ := hmp (fun i => !w (i + n)) fun hno => key true fun ⟨i, hi⟩ =>
+      hno ⟨i, by rw [hi]; rfl⟩
+    refine ⟨i, ?_⟩
+    revert hi
+    generalize w (i + n) = c
+    cases c <;> decide
+
 /-- `Statement:` a tape that is not eventually constant lands strictly inside (0, 1) at no dyadic
 rational. The converse direction is `dyadic_of_eventuallyConst`. -/
 theorem interior_of_not_eventuallyConst {w : ℕ → Bool} (h : ¬ EventuallyConstTape w) :
@@ -1193,6 +1216,7 @@ open ZeroParadox
 #print axioms ofDigits_two_partial_nat
 #print axioms shift_of_not_eventuallyConst
 #print axioms mp_of_shift_of_not_eventuallyConst
+#print axioms shift_of_not_eventuallyConst_of_mp
 #print axioms interior_of_not_eventuallyConst
 #print axioms dyadic_of_eventuallyConst
 #print axioms not_eventuallyConst_iff_not_dyadic
