@@ -646,8 +646,10 @@ theorem klLE_toBelnap_iff (g h : Pole → Pole) :
 
 -- Reading (cited, not claimed): a value as the subset of {1, 0} a formula is related to is Dunn's
 -- two-valued semantics, Omori and Wansing, "40 years of FDE: An Introductory Overview", Studia Logica
--- 105 (2017) 1021-1049, § 2.1, Definition 3, p. 1023 (Dunn, Philosophical Studies 29 (1976), and
--- Belnap 1977, as cited there); `klLE` is inclusion of those subsets, here of the sets of fixed points.
+-- 105 (2017) 1021-1049, § 2.1, Def. 3 and Remark 5, p. 1023 (Dunn, Philosophical Studies 29 (1976),
+-- as cited there; they cite Belnap 1977 for FDE itself, p. 1021); `klLE` is inclusion of those
+-- subsets, here of the sets of fixed points, with 1 for `zero` fixed and 0 for `infty` fixed
+-- (`toBoolPair_toBelnap`).
 
 /-- `Statement:` `trLE (toBelnap g) (toBelnap h)` iff `g` fixing `zero` gives `h` fixing it and `h`
     fixing `infty` gives `g` fixing it. -/
@@ -691,6 +693,9 @@ theorem fixedSet_surj_iff_em :
         exacts [⟨fun h => absurd h h0, fun h => nomatch h⟩, ⟨fun h => absurd h h1, fun h => nomatch h⟩]⟩
 
 -- Statement: `trLE` is reflexive, transitive and antisymmetric, with `f` least and `t` greatest.
+-- Reading (cited, not claimed): formal counterpart `BelnapFour.instDistribLattice` (`le := trLE`) and
+-- `BelnapFour.instBoundedOrder` of google-deepmind/formal-papers
+-- (`PaperLib/Order/Lattice/BelnapBilattice.lean`, commit `73c76b4`).
 example : (∀ x, BelnapFour.trLE x x) ∧
     (∀ x y z, BelnapFour.trLE x y → BelnapFour.trLE y z → BelnapFour.trLE x z) ∧
     (∀ x y, BelnapFour.trLE x y → BelnapFour.trLE y x → x = y) ∧

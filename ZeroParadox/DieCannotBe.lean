@@ -3830,7 +3830,7 @@ example : (fun i : Fin 3 => i + 1) ≠ (fun i => i + 2) ∧
 -- An Introductory Overview", Studia Logica 105 (2017) 1021-1049, § 2.1, pp. 1022-1023, and Cantú and
 -- Figallo, arXiv:2304.11626, Remark 3.1, p. 6. The four corners are the four unary truth functions of `Bool`.
 -- Reading: `fixedSet_surj_iff_em` has the standard Brouwerian shape, every subset of a two-point set
--- decidable iff excluded middle, quantified over `Prop` as in § XIII's framing from Diener § 0.3.
+-- decidable iff excluded middle, quantified over `Prop`, the contrast § XIII draws with Diener § 0.3.
 #check @ZeroParadox.pole_corner_kolmogorov        -- Statement: letterwise on bit strings, every corner's plain complexity bound runs forward; the bound back holds iff the corner is bijective (`ZeroParadox/Computability/IterateComplexity.lean` § IV)
 #check @ZeroParadox.towerToZp2Hom                -- Statement: `cnfToZp2` maps the steps of `ofFun omegaPowNote` on `NONote` to those of `ofFun towerImageStep` on ℤ_[2]
 #check @ZeroParadox.towerToOrdHom                -- Statement: `NONote.repr` maps the same steps to those of `ofFun (ω^·)` on `Ordinal`
