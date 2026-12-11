@@ -192,6 +192,7 @@ example (σ : Type) : ZeroParadox.TriStep σ ≃ Option (Option σ) where
 #check @ZeroParadox.withTop_top_isBot_and_isTop_iff -- Statement: ⊤ of `WithTop σ` is also least iff `σ` is empty
 #check @ZeroParadox.inter_subset_of_mem_lowerBounds_upperBounds -- Statement: in a partial order, if `a` is a lower bound of `A` and an upper bound of `B`, every point of `A ∩ B` is `a`
 #check @Set.subsingleton_of_isLUB_le_isGLB       -- Statement: Mathlib, a greatest lower bound `a` and a least upper bound `b ≤ a` of one set make it a subsingleton
+#check @lowerBounds_le_upperBounds_of_nonempty_inter -- Statement: Mathlib, if `s ∩ s'` is nonempty, a lower bound `a` of `s` and an upper bound `b` of `s'` satisfy `a ≤ b`
 #check @ZeroParadox.epsilon0_faces_disjoint      -- Statement: no tower stage is fixed by `α ↦ ω^α`, ε₀ is not a stage, and neither set is a subsingleton
 -- Reading: INVARIANT under the order dual, which exchanges lower and upper bounds and keeps `A ∩ B`.
 -- One set least and greatest, or least and least upper bound, collapses to a point; two sets collapse
@@ -199,6 +200,9 @@ example (σ : Type) : ZeroParadox.TriStep σ ≃ Option (Option σ) where
 -- collapses there.
 #check @ZeroParadox.eq_of_antitone_involutive_isBot -- Statement: in a partial order, an antitone involution fixing a least point leaves one point
 #check @ZeroParadox.eq_of_antitone_involutive_isTop -- Statement: the same at a greatest point; CONTROLS on `Bool` in the home file (`not`, `id`)
+-- Reading (cited, not claimed): an antitone involution sends a least point to a greatest one
+-- (Clavier, Guo, Paycha and Zhang, SIGMA 17 (2021) 027, Lemma 4.11, pp. 11-12); the unordered
+-- sibling is `fixed_pole_forces_collapse` (`ZeroParadox/Algebra/WheelFrac.lean`).
 -- Statement: two adjoined points give, on any `σ`, a ⊥ and a ⊤ that differ: in `WithBot (WithTop σ)`
 -- the outer `none` and `some none`.
 example (σ : Type) [LE σ] :
@@ -3821,8 +3825,12 @@ example : (fun i : Fin 3 => i + 1) ≠ (fun i => i + 2) ∧
 #check @ZeroParadox.Pole.toBelnap_swap_conj      -- Statement: conjugating by `swap` is Belnap negation, which fixes exactly `b` and `n` (`neg_fixed_iff`)
 #check @ZeroParadox.Pole.fixedSet_surj_iff_em    -- Statement: every `Prop`-valued predicate on `Pole` is some corner's fixed-point predicate iff excluded middle (no axioms)
 -- Reading (cited, not claimed): the encoding is `BelnapFour.toBoolPair` of google-deepmind/formal-papers
--- (`PaperLib/Order/Lattice/BelnapBilattice.lean`, commit `73c76b4`); the negation is Cantú and Figallo,
--- arXiv:2304.11626, Remark 3.1, p. 6. The four corners are the four unary truth functions of `Bool`.
+-- (`PaperLib/Order/Lattice/BelnapBilattice.lean`, commit `73c76b4`), whose `isKleeneFixedPoint_iff` is
+-- the formal counterpart of `neg_fixed_iff`; the negation table is Omori and Wansing, "40 years of FDE:
+-- An Introductory Overview", Studia Logica 105 (2017) 1021-1049, § 2.1, pp. 1022-1023, and Cantú and
+-- Figallo, arXiv:2304.11626, Remark 3.1, p. 6. The four corners are the four unary truth functions of `Bool`.
+-- Reading: `fixedSet_surj_iff_em` has the standard Brouwerian shape, every subset of a two-point set
+-- decidable iff excluded middle, quantified over `Prop` as in § XIII's framing from Diener § 0.3.
 #check @ZeroParadox.pole_corner_kolmogorov        -- Statement: letterwise on bit strings, every corner's plain complexity bound runs forward; the bound back holds iff the corner is bijective (`ZeroParadox/Computability/IterateComplexity.lean` § IV)
 #check @ZeroParadox.towerToZp2Hom                -- Statement: `cnfToZp2` maps the steps of `ofFun omegaPowNote` on `NONote` to those of `ofFun towerImageStep` on ℤ_[2]
 #check @ZeroParadox.towerToOrdHom                -- Statement: `NONote.repr` maps the same steps to those of `ofFun (ω^·)` on `Ordinal`
