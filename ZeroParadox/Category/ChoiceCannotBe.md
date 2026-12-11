@@ -105,8 +105,9 @@ ESSENTIAL on the same premise (cases 3 to 5), with a per-instance escape beside 
 statements of case 8, `exists_startBit_iff`, `tapeIso_fires_iff`, `exists_first_nonzero` and
 `shift_of_not_eventuallyConst`; `Motion.three_of_not_runClose`; `MemGraph.flipLoops_flipLoops`;
 `Motion.not_acc_iff_reaches_cycle`; `orbit_dichotomy`; `bot_covBy_top_two`). Four of those proofs
-also reach `Classical.choice` through a library lemma: `shift_of_not_eventuallyConst` through Lean
-core's `Classical.not_not`, by a simplifier rewrite; `Motion.not_acc_iff_reaches_cycle` through
+also reach `Classical.choice` through a library lemma: `shift_of_not_eventuallyConst` through
+`Classical.not_not._simp_2`, the equation form of Lean core's `Classical.not_not` declared in
+`Mathlib.Tactic.Push`, by its `push Not`; `Motion.not_acc_iff_reaches_cycle` through
 Mathlib's `Finite.wellFounded_of_trans_of_irrefl`; `orbit_dichotomy` through Mathlib's
 `Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`; and
 `bot_covBy_top_two` through Mathlib's `eq_or_ne` (`ZeroParadox/AxiomProfile.lean` § 0). So a corpus-wide
