@@ -484,6 +484,48 @@ theorem four_of_not_runClose (ht : M.UpTotal) {s : ℕ → α} (hint : ∀ n, ¬
     fun e => hint n (e ▸ hzl), fun e => hint 0 (e ▸ hyl), fun e => hint 0 (e ▸ hzl), fun e => hne ?_⟩
   rw [Part.eq_some_iff.2 hy, Part.eq_some_iff.2 hz, e]
 
+/-- `Statement:` if `three_of_not_runClose` holds for every motion on every `α : Type`, excluded
+    middle holds; the reduction gives `¬¬ q → q` on `Bool ⊕ PLift q`, where UP at `inl false` is
+    defined exactly when `q` holds. -/
+theorem em_of_three_of_not_runClose
+    (h : ∀ (α : Type) (M : Motion α) (s : ℕ → α), (∀ n, ¬ M.IsLanding (s n)) → ∀ n : ℕ,
+      M.up (s n) ≠ M.up (s 0) → ∃ a b c : α, a ≠ b ∧ b ≠ c ∧ a ≠ c) :
+    ∀ p : Prop, p ∨ ¬ p := by
+  have dne : ∀ q : Prop, ¬ ¬ q → q := by
+    intro q hnn
+    let u : Sum Bool (PLift q) → Part (Sum Bool (PLift q)) := fun x => match x with
+      | Sum.inl false => ⟨q, fun h => Sum.inr ⟨h⟩⟩
+      | Sum.inl true => Part.none
+      | Sum.inr h => Part.some (Sum.inr h)
+    have hu : ∀ x y, y ∈ u x → y ∈ u y := by
+      intro x y hy
+      match x, hy with
+      | Sum.inl false, ⟨_, e⟩ => subst e; exact Part.mem_some _
+      | Sum.inl true, ⟨h, _⟩ => exact h.elim
+      | Sum.inr _, hy => rw [Part.mem_some_iff.1 hy]; exact Part.mem_some _
+    let M : Motion (Sum Bool (PLift q)) := ⟨u, hu, fun _ _ => True⟩
+    let s : ℕ → Sum Bool (PLift q) := fun n => match n with
+      | 0 => Sum.inl false
+      | _ + 1 => Sum.inl true
+    have hint : ∀ n, ¬ M.IsLanding (s n) := by
+      intro n hl
+      match n, hl with
+      | 0, ⟨_, e⟩ => cases e
+      | _ + 1, ⟨h, _⟩ => exact h.elim
+    have hne : M.up (s 1) ≠ M.up (s 0) := fun e => hnn fun hq => by
+      have hd : (M.up (s 1)).Dom := e ▸ (show (M.up (s 0)).Dom from hq)
+      exact hd.elim
+    obtain ⟨a, b, c, hab, hbc, hac⟩ := h _ M s hint 1 hne
+    match a, b, c, hab, hbc, hac with
+    | Sum.inr h, _, _, _, _, _ => exact h.down
+    | _, Sum.inr h, _, _, _, _ => exact h.down
+    | _, _, Sum.inr h, _, _, _ => exact h.down
+    | Sum.inl x, Sum.inl y, Sum.inl z, hab, hbc, hac =>
+      exfalso
+      cases x <;> cases y <;> cases z <;>
+        first | exact hab rfl | exact hbc rfl | exact hac rfl
+  exact fun p => dne _ fun hn => hn (Or.inr fun hp => hn (Or.inl hp))
+
 /-! ### § VII. The registration switch: is closure-definedness data? -/
 
 variable (M)
@@ -1159,6 +1201,27 @@ theorem not_acc_iff_reaches_cycle (r : α → α → Prop) [Finite α] {a : α} 
     exact hna (key a Relation.ReflTransGen.refl)
   · rintro ⟨c, hca, hcc⟩ ha
     exact not_acc_of_cycle r hcc (acc_of_reflTransGen r hca ha)
+
+/-- `Statement:` if `not_acc_iff_reaches_cycle` holds for every relation on every finite `α : Type`,
+    excluded middle holds; the reduction gives `¬¬ q → q` on `Unit` with `r _ _ := q`, whose `Finite`
+    instance is built by hand from `Unit ≃ Fin 1`. -/
+theorem em_of_not_acc_iff_reaches_cycle
+    (h : ∀ (α : Type) (r : α → α → Prop) [Finite α] (a : α),
+      ¬ Acc r a ↔ ∃ c, Relation.ReflTransGen r c a ∧ Relation.TransGen r c c) :
+    ∀ p : Prop, p ∨ ¬ p := by
+  have dne : ∀ q : Prop, ¬ ¬ q → q := by
+    intro q hnn
+    have hacc : ∀ x : Unit, Acc (fun _ _ => q) x → ¬ q := by
+      intro x hx
+      induction hx with
+      | intro x _ ih => exact fun hq => ih () hq hq
+    have hfin : Finite Unit := Finite.intro (α := Unit) (n := 1)
+      ⟨fun _ => 0, fun _ => (), fun _ => rfl, fun x => Fin.ext (by have := x.2; omega)⟩
+    obtain ⟨_, _, hcc⟩ := (@h Unit (fun _ _ => q) hfin ()).1 fun ha => hnn (hacc () ha)
+    cases hcc with
+    | single h => exact h
+    | tail _ h => exact h
+  exact fun p => dne _ fun hn => hn (Or.inr fun hp => hn (Or.inl hp))
 
 /-- `Statement:` for any relation `r` (`r x a` read as a step from `a` to `x`), if a rank
     `v : α → ℕ∞` drops by at least one along every step and `v a ≠ ⊤`, then `a` is accessible. -/
@@ -6512,6 +6575,7 @@ open ZeroParadox
 #print axioms Motion.not_acc_of_cycle
 #print axioms Motion.acc_of_reflTransGen
 #print axioms Motion.not_acc_iff_reaches_cycle
+#print axioms Motion.em_of_not_acc_iff_reaches_cycle
 #print axioms Motion.acc_of_rank_ne_top
 #print axioms Motion.rank_eq_top_of_not_acc
 #print axioms Motion.accHeight
@@ -6580,6 +6644,7 @@ open ZeroParadox
 #print axioms botCovered_of_finite
 #print axioms Motion.three_of_not_runClose
 #print axioms Motion.four_of_not_runClose
+#print axioms Motion.em_of_three_of_not_runClose
 #print axioms Motion.lpo_of_selectedTotal_nat_boolStep
 #print axioms Motion.lpo_of_trichotomy_nat_boolStep
 #print axioms Motion.exists_fanIn_bool

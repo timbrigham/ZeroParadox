@@ -39,6 +39,31 @@ theorem exists_startBit_iff (w : ℕ → Bool) : (∃ k, w k = true) ↔ w ≠ �
   · intro h; by_contra hc; push Not at hc
     exact h (funext fun k => by simpa using hc k)
 
+/-- `Statement:` if `exists_startBit_iff` holds for every `w : ℕ → Bool`, then for every
+    `r : ℕ → Bool`, `¬¬ (∃ n, r n = true)` gives `∃ n, r n = true` (Markov's principle); its right-to-left
+    half at `w = r` is that principle. -/
+theorem mp_of_exists_startBit_iff
+    (h : ∀ w : ℕ → Bool, (∃ k, w k = true) ↔ w ≠ ⊥) :
+    ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true :=
+  fun r hnn => (h r).2 fun e => hnn fun ⟨n, hn⟩ => by
+    rw [show r n = false from congrFun e n] at hn; cases hn
+
+/-- `Statement:` CONTROL, bounded search: if not every `w k` with `k < N` is `false`, some `k < N`
+    has `w k = true`. -/
+theorem exists_true_of_not_forall_lt_false (w : ℕ → Bool) (N : ℕ)
+    (h : ¬ ∀ k, k < N → w k = false) : ∃ k, k < N ∧ w k = true := by
+  induction N with
+  | zero => exact absurd (fun k hk => absurd hk (Nat.not_lt_zero k)) h
+  | succ N ih =>
+    cases hw : w N with
+    | true => exact ⟨N, Nat.lt_succ_self N, hw⟩
+    | false =>
+      obtain ⟨k, hk, hk'⟩ := ih fun h' => h fun k hk => by
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hk with hk | rfl
+        · exact h' k hk
+        · exact hw
+      exact ⟨k, Nat.lt_succ_of_lt hk, hk'⟩
+
 /-- `Statement:` the tapes that are eventually `false`. -/
 def eventuallyFalse : Set (ℕ → Bool) := {w | ∀ᶠ n in atTop, w n = false}
 
@@ -218,6 +243,8 @@ end ZeroParadox
 section PurityCheck
 open ZeroParadox
 #print axioms exists_startBit_iff
+#print axioms mp_of_exists_startBit_iff
+#print axioms exists_true_of_not_forall_lt_false
 #print axioms eventuallyFalse
 #print axioms silentFrom_eq_shift_preimage
 #print axioms eventuallyFalse_eq_iUnion_silentFrom

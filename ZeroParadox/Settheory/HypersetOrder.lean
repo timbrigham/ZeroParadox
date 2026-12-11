@@ -7,7 +7,7 @@ import Mathlib.Tactic
 set_option maxHeartbeats 400000
 
 /-!
-# Hypersets ordered by subset: pruning as a kernel operator, and the wrap-once step
+# Hypersets ordered by subset: pruning as a kernel operator, the wrap-once step, member motion and quotients by sameness, and ∅ against Ω (dead end against self-loop)
 
 ## Engineer's Take
 
@@ -781,7 +781,9 @@ theorem eq_omegaLoop_of_wrapMotion_step_self {X : Quotient sameSetoid}
 /-- `Statement:` `Same A omegaLoop` iff every node reached from the root by stepping to members has
     a member; both directions. `Reading:` Aczel 1988, Prop. 1.4, p. 7, "An apg is a picture of Ω if
     and only if every node of the apg has a child", for the part of `A` below its root; in modal
-    logic, a serial frame (CSLib's `Relation.Serial`) against one reflexive point. Prior Lean:
+    logic, the part of the frame reachable from the root is serial (CSLib's `Relation.Serial`,
+    `Cslib/Foundations/Relation/Defs.lean` in leanprover/cslib, over Mathlib's `Relator.LeftTotal`),
+    against one reflexive point. Prior Lean:
     zariuq/MeTTapedia@c25804cf `lean/mettapedia/Mettapedia/Logic/Metaphysics/UltrainfiniteSinkless.lean`
     (`decorate_eq_quineAtom_iff_sinkless`, controls `sink_plurality`), the decoration form under AFA,
     which is a theorem for its hyperset type `HSet` (`existsUnique_isDecoration`); here the
@@ -816,11 +818,30 @@ theorem empty_not_same_omegaLoop : ¬ Same empty omegaLoop := fun h => by
   exact h
 
 /-- `Statement:` for every `f : Fin n → Fin n`, the graph whose only member of `b` is `f b` is
-    `Same` as `omegaLoop`. `Reading:` under a step FUNCTION no node is a dead end, so the two
-    one-node drawings collapse to Ω (`machine_trichotomy`, `ZeroParadox/Computability/Occurrence.lean`). -/
+    `Same` as `omegaLoop`. `Reading:` a TOTAL step leaves no dead end, so one node draws only Ω;
+    the dead end is excluded, not merged (`empty_not_same_omegaLoop`), and by totality, not by
+    single-valuedness: a partial step brings it back as its halted case (examples below). -/
 theorem funGraph_same_omegaLoop (f : Fin n → Fin n) (r : Fin n) :
     Same (⟨fun a b => a = f b, r⟩ : MemGraph n) omegaLoop :=
   (same_omegaLoop_iff _).2 fun a _ => ⟨f a, rfl⟩
+
+-- Statement: on one node, every function graph is `omegaLoop` itself, as graphs.
+example (f : Fin 1 → Fin 1) : (⟨fun a b => a = f b, 0⟩ : MemGraph 1) = omegaLoop := by
+  show MemGraph.mk _ _ = MemGraph.mk _ _
+  congr 1; funext a b; apply propext
+  exact ⟨fun _ => trivial, fun _ => Subsingleton.elim _ _⟩
+
+-- Statement: the total relation on two nodes, two members per node, is `Same` as `omegaLoop`.
+example : Same (⟨fun _ _ => True, 0⟩ : MemGraph 2) omegaLoop :=
+  (same_omegaLoop_iff _).2 fun a _ => ⟨a, trivial⟩
+
+-- Statement: the one-node partial step that halts (`none`), as in `machine_trichotomy`
+-- (`ZeroParadox/Computability/Occurrence.lean`), draws a graph not `Same` as `omegaLoop`.
+example :
+    ¬ Same (⟨fun a b => (fun _ => none : Fin 1 → Option (Fin 1)) b = some a, 0⟩ : MemGraph 1)
+      omegaLoop := fun h => by
+  obtain ⟨_, h⟩ := (same_omegaLoop_iff _).1 h 0 Relation.ReflTransGen.refl
+  simp at h
 
 /-- `Statement:` add a self-loop at every node with no member. -/
 def loopDeadEnds (A : MemGraph n) : MemGraph n :=
@@ -841,9 +862,25 @@ theorem loopDeadEnds_same_omegaLoop (A : MemGraph n) : Same A.loopDeadEnds omega
   · obtain ⟨x, hx⟩ := h; exact ⟨x, Or.inl hx⟩
   · exact ⟨b, Or.inr ⟨rfl, fun x hx => h ⟨x, hx⟩⟩⟩
 
+/-- `Statement:` if `loopDeadEnds A` is `Same` as `omegaLoop` for every `A : MemGraph n` and every
+    `n`, excluded middle holds; the reduction runs on one node that is a member of itself exactly
+    when `p` holds. -/
+theorem em_of_loopDeadEnds_same_omegaLoop
+    (h : ∀ (n : ℕ) (A : MemGraph n), Same A.loopDeadEnds omegaLoop) :
+    ∀ p : Prop, p ∨ ¬ p := by
+  intro p
+  obtain ⟨_, h | ⟨-, h⟩⟩ := (same_omegaLoop_iff _).1 (h 1 ⟨fun _ _ => p, 0⟩) 0
+    Relation.ReflTransGen.refl
+  · exact Or.inl h
+  · exact Or.inr (h 0)
+
 /-- `Statement:` `loopDeadEnds` sends any two graphs to `Same` graphs, while `wfPart zeroStar` is
     `Same` as `one` and not as `empty`. `Reading:` ∅ to Ω is well defined on sets and forgets
-    everything; Ω to ∅ by pruning keeps the well-founded part. -/
+    everything; Ω to ∅ by pruning keeps the well-founded part. `loopDeadEnds` is the totalization
+    that adds "a self-loop to every deadlock state", after which CTL*-X "cannot see the difference
+    between a state without outgoing transitions (a deadlock) and one whose only outgoing transition
+    constitutes a self-loop" (van Glabbeek, Luttik & Trčka, "Computation Tree Logic with Deadlock
+    Detection", LMCS 5(4:5), 2009, arXiv:0912.2109, p. 2). -/
 theorem loopDeadEnds_const_wfPart_not :
     (∀ (A : MemGraph m) (B : MemGraph n), Same A.loopDeadEnds B.loopDeadEnds) ∧
       Same zeroStar.wfPart one ∧ ¬ Same zeroStar.wfPart empty := by
@@ -859,6 +896,67 @@ def flipLoops (A : MemGraph n) : MemGraph n :=
 
 /-- `Statement:` `flipLoops` is an involution, as an equation of graphs. -/
 theorem flipLoops_flipLoops (A : MemGraph n) : A.flipLoops.flipLoops = A := by
+  obtain ⟨e, r⟩ := A
+  show MemGraph.mk _ _ = MemGraph.mk _ _
+  congr 1
+  funext a b
+  apply propext
+  by_cases h1 : ∀ x, e x b ↔ x = b
+  · have hn : ∀ x, ¬ ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)) := by
+      rintro x (⟨_, h⟩ | ⟨_, h⟩)
+      · exact h h1
+      · exact h b ((h1 b).2 rfl)
+    constructor
+    · rintro (⟨h, _⟩ | ⟨rfl, _⟩)
+      · exact absurd h (hn a)
+      · exact (h1 a).2 rfl
+    · intro h
+      exact Or.inr ⟨(h1 a).1 h, hn⟩
+  · by_cases h0 : ∀ x, ¬ e x b
+    · have hb : ∀ x, ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)) ↔ x = b :=
+        fun x => ⟨fun h => h.elim (fun h => absurd h.1 (h0 x)) And.left,
+          fun h => Or.inr ⟨h, h0⟩⟩
+      constructor
+      · rintro (⟨_, hn⟩ | ⟨rfl, h⟩)
+        · exact absurd hb hn
+        · exact absurd ((hb a).2 rfl) (h a)
+      · intro h; exact absurd h (h0 a)
+    · have hb : ∀ x, ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)) ↔ e x b :=
+        fun x => ⟨fun h => h.elim And.left (fun h => absurd h.2 h0), fun h => Or.inl ⟨h, h1⟩⟩
+      have hsame : (∀ x, ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)) ↔ x = b)
+          ↔ ∀ x, e x b ↔ x = b := forall_congr' fun x => by rw [hb x]
+      have hnone : (∀ x, ¬ ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)))
+          ↔ ∀ x, ¬ e x b := forall_congr' fun x => by rw [hb x]
+      constructor
+      · rintro (⟨h, _⟩ | ⟨_, h⟩)
+        · exact (hb a).1 h
+        · exact absurd (hnone.1 h) h0
+      · intro h
+        exact Or.inl ⟨(hb a).2 h, fun h' => h1 (hsame.1 h')⟩
+
+/-- `Statement:` if `flipLoops` is an involution on every `MemGraph n` and every `n`, excluded middle
+    holds; the reduction gives `¬¬ q → q` on one node that is a member of itself exactly when `q`
+    holds, which `flipLoops` twice makes a member of itself exactly when `¬¬ q` holds. -/
+theorem em_of_flipLoops_flipLoops
+    (h : ∀ (n : ℕ) (A : MemGraph n), A.flipLoops.flipLoops = A) :
+    ∀ p : Prop, p ∨ ¬ p := by
+  have dne : ∀ q : Prop, ¬ ¬ q → q := by
+    intro q hnn
+    have e : (MemGraph.flipLoops (MemGraph.flipLoops ⟨fun _ _ => q, 0⟩ : MemGraph 1)).edge 0 0 =
+        q := congrArg (fun B : MemGraph 1 => B.edge 0 0) (h 1 ⟨fun _ _ => q, 0⟩)
+    refine e ▸ Or.inr ⟨rfl, fun x hx => ?_⟩
+    rcases hx with ⟨hq, hn⟩ | ⟨_, hall⟩
+    · exact hn fun _ => ⟨fun _ => Subsingleton.elim _ _, fun _ => hq⟩
+    · exact hnn (hall 0)
+  exact fun p => dne _ fun hn => hn (Or.inr fun hp => hn (Or.inl hp))
+
+-- The `DecidableRel` binder is kept in the type on purpose: the proof's `by_cases` uses it, and the
+-- PurityCheck prints the footprint that binder buys.
+set_option linter.unusedDecidableInType false in
+/-- `Statement:` with `DecidableRel A.edge`, `flipLoops` is an involution on `A`; the proof is
+    `flipLoops_flipLoops`'s. -/
+theorem flipLoops_flipLoops_of_decidableRel (A : MemGraph n) [DecidableRel A.edge] :
+    A.flipLoops.flipLoops = A := by
   obtain ⟨e, r⟩ := A
   show MemGraph.mk _ _ = MemGraph.mk _ _
   congr 1
@@ -1031,9 +1129,12 @@ open ZeroParadox MemGraph
 #print axioms loopDeadEnds
 #print axioms loopDeadEnds_empty
 #print axioms loopDeadEnds_same_omegaLoop
+#print axioms em_of_loopDeadEnds_same_omegaLoop
 #print axioms loopDeadEnds_const_wfPart_not
 #print axioms flipLoops
 #print axioms flipLoops_flipLoops
+#print axioms em_of_flipLoops_flipLoops
+#print axioms flipLoops_flipLoops_of_decidableRel
 #print axioms flipLoops_omegaLoop
 #print axioms flipLoops_omegaPair
 #print axioms flipLoops_not_same

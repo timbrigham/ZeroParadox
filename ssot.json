@@ -4483,6 +4483,22 @@
           "run_id": "rc-59b3cce5-WD2-BottomCannotBe-2026-11-26"
         },
         {
+          "blind_reading": "Looping dead ends is constant up to bisimilarity (so trivially descends to sets), while the well-founded-part pruning is not constant: on zeroStar it gives {∅}, not ∅.",
+          "decl": "ZeroParadox.MemGraph.loopDeadEnds_const_wfPart_not",
+          "elaborated_type": "∀ {m n : ℕ}, (∀ (A : MemGraph m) (B : MemGraph n), A.loopDeadEnds.Same B.loopDeadEnds) ∧ MemGraph.zeroStar.wfPart.Same MemGraph.one ∧ ¬MemGraph.zeroStar.wfPart.Same MemGraph.empty",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "02b5d891-f43c-5257-bbd2-3c39e702a35b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "5588df1278a884a607936d606e6c28f2f56791a95c1cc9bfc7432fbe1aeb0575",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "9a205236-d546-4203-8d0f-d2c137caf2a7",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
+        },
+        {
           "blind_reading": "toPart after ofOption equals Mathlib's coercion Option N -> Part N.",
           "decl": "example@L4882",
           "elaborated_type": "∀ (o : Option ℕ), (ZeroParadox.NInf.ofOption o).toPart = ↑o",
@@ -16849,6 +16865,22 @@
           "registry_id": "8b44720a-bdcc-453e-820b-23be30116460",
           "registry_id_reason": null,
           "run_id": "rc-26e2ba68-DXII-Dial-2026-11-27"
+        },
+        {
+          "blind_reading": "flipLoops does not respect bisimilarity: two drawings of Omega go to a drawing of ∅ and a drawing of Omega. So the exchange is an operation on drawings that does not descend to sets.",
+          "decl": "ZeroParadox.MemGraph.flipLoops_not_same",
+          "elaborated_type": "MemGraph.omegaLoop.Same MemGraph.omegaPair ∧ ¬MemGraph.omegaLoop.flipLoops.Same MemGraph.omegaPair.flipLoops",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "0a02942e-0ddc-5bf9-a16b-3db0fb574e6f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "754fbf7d40d9849af389d294628df8063c87e56c8c36449e6b22662ffd7272ae",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "0878236a-c094-4e7b-832a-1372346fdc9e",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
         },
         {
           "blind_reading": "The map cZero on the Miniature pole type has fan-in at zero.",
@@ -31137,6 +31169,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "The one-node graph with no edge (the empty set) is not bisimilar to the one-node self-loop (Omega). propext only.",
+          "decl": "ZeroParadox.MemGraph.empty_not_same_omegaLoop",
+          "elaborated_type": "¬MemGraph.empty.Same MemGraph.omegaLoop",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "12a7a212-1794-5abd-855e-7847fc3fcddc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e1f1c8cfa4b105cde01f772d17df6448a7a5b162123a809e97e03de116e14b18",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "df117798-0559-43d0-9423-dc0daa398360",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
         },
         {
           "blind_reading": "c semiconjugates A to B iff c underlies a relation homomorphism between the graphs of A and B.",
@@ -85331,6 +85379,22 @@
           "run_id": "bd-B03a-2026-11-16"
         },
         {
+          "blind_reading": "Every graph in which each node b has exactly one member f b, for a total function f, is bisimilar to Omega. Instance of same_omegaLoop_iff; what it uses is that every node has a member (totality), not that it has only one.",
+          "decl": "ZeroParadox.MemGraph.funGraph_same_omegaLoop",
+          "elaborated_type": "∀ {n : ℕ} (f : Fin n → Fin n) (r : Fin n), { edge := fun a b => a = f b, root := r }.Same MemGraph.omegaLoop",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "337ecc3f-04e4-5930-b6d0-75dd29c9100f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7c5035d573d0acc72356f7418dfd2b23a069ea70e6d66362c5d7c3e636272fb5",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "bdbe7e75-103b-4592-a70e-96461874a2b7",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
+        },
+        {
           "blind_reading": "On Bool with the always-true step, false is reachable from true, yet true does not arrive at false.",
           "decl": "example@L3136",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True;\nRelation.ReflTransGen M.step true false ∧ ¬M.Arrives false true",
@@ -112659,6 +112723,22 @@
           "run_id": "bd-B16-2026-11-16"
         },
         {
+          "blind_reading": "Graph operation: keep every edge, and add a self-loop at each node with no member. Axiom-free.",
+          "decl": "ZeroParadox.MemGraph.loopDeadEnds",
+          "elaborated_type": "{n : ℕ} → MemGraph n → MemGraph n",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "437865e3-e776-5abf-8b09-71befc8d8942",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "313aff171ba44c4c32d8fe22561aa07579f94ee23c59238e0a6a43aa586f3a60",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "c70cd9f6-6778-45a2-a7bd-ae1619c2c721",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
+        },
+        {
           "blind_reading": "There is no point of NInf that is neither infinity nor any finite stage.",
           "decl": "example@L4845",
           "elaborated_type": "¬∃ x, x ≠ ZeroParadox.NInf.infty ∧ ∀ (n : ℕ), x ≠ ZeroParadox.NInf.ofNat n",
@@ -117729,6 +117809,22 @@
           "registry_id": "b1c236d5-c121-4b42-a016-7679da9d815f",
           "registry_id_reason": null,
           "run_id": "bd-B02c-2026-11-16"
+        },
+        {
+          "blind_reading": "Adding self-loops at dead ends turns the empty-set drawing into the self-loop drawing, as an equation of graphs. Concrete carrier.",
+          "decl": "ZeroParadox.MemGraph.loopDeadEnds_empty",
+          "elaborated_type": "MemGraph.empty.loopDeadEnds = MemGraph.omegaLoop",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "465fd96b-1f76-5a97-ab44-01124f6a301e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0f2f257aeba8a87bbc12aa2e0eb597bf098e4525b9cab952e7daeca6e650dd74",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "45cb559b-6a8a-4ef6-aee6-b0b39b9bca74",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
         },
         {
           "blind_reading": "That Fin 4 DAG has source {0} and sink {3}.",
@@ -162867,6 +162963,22 @@
           "run_id": "w8r1-reconstruct-2026-11-15"
         },
         {
+          "blind_reading": "flipLoops is an involution on all finite pointed graphs, as an equation of graphs. Carries Classical.choice (case split on Prop-valued edge predicates).",
+          "decl": "ZeroParadox.MemGraph.flipLoops_flipLoops",
+          "elaborated_type": "∀ {n : ℕ} (A : MemGraph n), A.flipLoops.flipLoops = A",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "60b63e7f-ef80-5a85-a940-b391ce365ef0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "be238ffe830170cb60f131f6d413739cd959df300fec085f5b5f779984a42c97",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "b4572465-e64c-4103-91c5-3ab89e01d168",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
+        },
+        {
           "blind_reading": "Function-level form of translation invariance: D^α commutes with composition by any translation of Z_p.",
           "decl": "ZeroParadox.vladimirov_koopman_commute",
           "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (α : ℝ) (c : ℤ_[p]) (f : ℤ_[p] → ℂ),\n  (fun z => ZeroParadox.vladimirov α (fun x => f (c + x)) z) = fun z => ZeroParadox.vladimirov α f (c + z)",
@@ -197793,6 +197905,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-59b3cce5-WD2-DCBP2-2026-11-26"
+        },
+        {
+          "blind_reading": "Graph operation: a node whose only member is itself loses that edge, a node with no member gains a self-loop, every other node keeps its edges. Axiom-free.",
+          "decl": "ZeroParadox.MemGraph.flipLoops",
+          "elaborated_type": "{n : ℕ} → MemGraph n → MemGraph n",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "763c992b-289c-5d3e-93f8-93a6a81c9b0e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0b9043743ddaaef15b6f60564e38d404949f43ed039afb6e2886d497e8c3b11b",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "10cf5e83-e541-422c-917b-7999101cf6bd",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
         },
         {
           "blind_reading": "No c>0 has c*2^(-n) <= floor(a0/2^n) for all n (floor halving reaches 0).",
@@ -243265,6 +243393,22 @@
           "registry_id": "a48a0079-1709-4968-9458-2053242a37be",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP7-2026-11-20"
+        },
+        {
+          "blind_reading": "A finite pointed membership graph is bisimilar to the one-node self-loop (Omega, x = {x}) iff every node reachable from the root by descending membership, the root included, has at least one member (the generated subframe is serial). Both directions; footprint propext only.",
+          "decl": "ZeroParadox.MemGraph.same_omegaLoop_iff",
+          "elaborated_type": "∀ {n : ℕ} (A : MemGraph n), A.Same omegaLoop ↔ ∀ (a : Fin n), Relation.ReflTransGen (fun x y => A.edge y x) A.root a → ∃ a', A.edge a' a",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "917099cc-5562-5da2-a5bc-bc5e402a39e8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "d5d3c388e1bab41a7e68b917708c78805edee2a033a4aa3c55f1f538f97e62a0",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "eaaeca7e-1593-471c-977d-5ddacf06e89e",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
         },
         {
           "blind_reading": "The ordinal motion (step = successor, up = next fixed point of omega-power) satisfies GDiscrete in the usual ordinal order, at universe 0.",
@@ -293313,6 +293457,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-dcb55a0b-DX-Dial-2026-11-26"
+        },
+        {
+          "blind_reading": "flipLoops fixes the 2-cycle drawing (neither node is memberless or self-only). Concrete.",
+          "decl": "ZeroParadox.MemGraph.flipLoops_omegaPair",
+          "elaborated_type": "MemGraph.omegaPair.flipLoops = MemGraph.omegaPair",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "aeb1f1b5-7f41-5940-acc7-c5c130af54a2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "511a3a16c83467678b7c5bc365565882fbc589fb04ec320c67cb70cc8ccd560b",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "b529322b-b81c-4836-bbcc-e0cf4a74faef",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
         },
         {
           "blind_reading": "On the two-point MachinePhase, the always-true predicate holds at ⊥ but is not subsingleton: the uniqueness field is independent of the bot field.",
@@ -389598,6 +389758,22 @@
           "run_id": "rc-27b90a3d-r2-DCBP4-2026-11-22"
         },
         {
+          "blind_reading": "After looping every dead end, every graph is bisimilar to Omega. Carries Classical.choice, and the footprint is ESSENTIAL to the statement: reader probe zp_em_of_loopDeadEnds derives P ∨ ¬P for arbitrary P from this statement at n = 1 (edge := fun _ _ => P) with footprint [propext] only.",
+          "decl": "ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop",
+          "elaborated_type": "∀ {n : ℕ} (A : MemGraph n), A.loopDeadEnds.Same MemGraph.omegaLoop",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "df63a5a2-8f0b-5372-ad3f-5f34fafbebbe",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e7139ea9cf6312525cf5d7e672f9a8fd729e90d218b0b5ebfd21c6bc8f707853",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "d2af5fce-762c-484e-ba80-83cbfefdb608",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
+        },
+        {
           "blind_reading": "Auto-generated structure machinery for StrictIso (recursor/injectivity/sizeOf/noConfusion); no mathematical content.",
           "decl": "ZeroParadox.Motion.StrictIso.rec",
           "elaborated_type": "{α β : Type u} →\n  {M : ZeroParadox.Motion α} →\n    {N : ZeroParadox.Motion β} →\n      {motive : M.StrictIso N → Sort u_1} →\n        ((hom : M.Hom N) →\n            (inv : N.Hom M) →\n              (left_inv : ∀ (x : α), inv.toFun (hom.toFun x) = x) →\n                (right_inv : ∀ (y : β), hom.toFun (inv.toFun y) = y) →\n                  motive { hom := hom, inv := inv, left_inv := left_inv, right_inv := right_inv }) →\n          (t : M.StrictIso N) → motive t",
@@ -392284,6 +392460,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-RiemannSphere-2026-11-22"
+        },
+        {
+          "blind_reading": "flipLoops sends the self-loop drawing exactly to the empty drawing. Concrete.",
+          "decl": "ZeroParadox.MemGraph.flipLoops_omegaLoop",
+          "elaborated_type": "MemGraph.omegaLoop.flipLoops = MemGraph.empty",
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "e0d9908c-0e94-543b-a35d-cdb489bc3de5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "6900aa939a24acca76ce6dbdf78f0454152cb4734798390b29a8105e8309e9fc",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "registry_id": "89b4967a-cf0c-43a4-91bf-1e096aba65d2",
+          "registry_id_reason": null,
+          "run_id": "rc-hso8-r2-opus"
         },
         {
           "blind_reading": "Every relation homomorphism from the constant-to-zero graph on Pole to the successor graph on extended naturals sends both points to ⊤ of ℕ∞.",
@@ -465263,6 +465455,32 @@
           "signature": "elaborated types in scratchpad recon2/HistoryTree_enum.log, HistorySplit_enum.log, HistoryTree_ex.log, HistorySplit_ex.log, index_checks.log; reader probes gen_probe.lean, fanin_probe.lean"
         },
         {
+          "decl": "ZeroParadox.MemGraph.funGraph_same_omegaLoop",
+          "diff_kind": "wrong_statement",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0830d4b8c016cd8af32e841c774c012b426ba17e580f606d41654043ba03ea1c",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+          "id": "rc-hso8-r2-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "(a) 'the two one-node drawings collapse to Ω' is refuted two declarations up: the other one-node drawing, empty, is not a function graph and is provably NOT Same omegaLoop (empty_not_same_omegaLoop, L814); the only one-node function graph EQUALS omegaLoop (reader probe), so nothing collapses, the dead end is unrepresentable. (b) the cause is misattributed: what excludes the dead end is TOTALITY (every node has a member), not single-valuedness. Probes: a total multi-valued relation (Fin 2, edge := True) is Same omegaLoop; a single-valued PARTIAL step that halts (σ → Option σ, the very setting of the cited machine_trichotomy, where halting is a case) draws a dead end that is not Same omegaLoop. Pointer that would carry it: same_omegaLoop_iff (the theorem's reach is every serial graph).",
+          "line": 819,
+          "line_sha256": "0830d4b8c016cd8af32e841c774c012b426ba17e580f606d41654043ba03ea1c",
+          "path": "ZeroParadox/Settheory/HypersetOrder.lean",
+          "prose": "`Reading:` under a step FUNCTION no node is a dead end, so the two one-node drawings collapse to Ω (`machine_trichotomy`, `ZeroParadox/Computability/Occurrence.lean`).",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): the item is a docstring Reading line; the declaration it glosses is registry entry bdbe7e75-103b-4592-a70e-96461874a2b7 (its decl line above).",
+          "run_id": "rc-hso8-r2-opus",
+          "signature": "funGraph_same_omegaLoop : ∀ {n} (f : Fin n → Fin n) (r : Fin n), { edge := fun a b => a = f b, root := r }.Same omegaLoop; empty_not_same_omegaLoop : ¬ empty.Same omegaLoop (L814)"
+        },
+        {
           "decl": "diagonal_grid_assignment (docstring)",
           "diff_kind": "wrong_witness",
           "dispositions": [
@@ -484197,6 +484415,126 @@
           "run_id": "rc-code-r3-opus",
           "skipped": [],
           "started_utc": "2026-12-09T16:37:40+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "0e5a37b38e02eb83673e0497453844ea374002b5",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "3b13c189879d06ce238d0978272a468c60798e6c",
+              "path": "ZeroParadox/Settheory/HypersetOrder.lean"
+            }
+          ],
+          "finished_utc": "2026-12-10T23:54:42+00:00",
+          "line_sha256": "0db425dd7d10825bd731c1193b8fff6a359a7fc82838abff017cb5a06ea42f3d",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "3851acd5cae6892707645137b20d26c19e32b5ed",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/3851acd5cae6892707645137b20d26c19e32b5ed.md"
+          },
+          "run_id": "rc-hso8-r2-opus",
+          "skipped": [
+            {
+              "module": "ZeroParadox.Settheory.HypersetOrder",
+              "names": [
+                "ZeroParadox.MemGraph.forcedTop_bisim",
+                "ZeroParadox.MemGraph.pruneMotion_upLowers",
+                "ZeroParadox.MemGraph.mixed3",
+                "ZeroParadox.MemGraph.wrap_omegaLoop",
+                "ZeroParadox.MemGraph.wrapMotion_omegaLoop_selfOnlyAt",
+                "ZeroParadox.MemGraph.instPreorder",
+                "ZeroParadox.MemGraph.zeroStar_empty_forcedTop",
+                "ZeroParadox.MemGraph.same_iff_sub_sub",
+                "ZeroParadox.MemGraph.pruneMotion_one_oppose",
+                "ZeroParadox.MemGraph.pruneMotion_one_loop",
+                "ZeroParadox.MemGraph.selfOnlyAt_root_not_same_invariant",
+                "ZeroParadox.MemGraph.sub_refl",
+                "ZeroParadox.MemGraph.same_wfPart_iff_acc",
+                "ZeroParadox.MemGraph.sub_one_of_between",
+                "ZeroParadox.MemGraph.HSet",
+                "ZeroParadox.MemGraph.fork_stay",
+                "ZeroParadox.MemGraph.graphMotion_stepCompat",
+                "ZeroParadox.MemGraph.at'",
+                "ZeroParadox.MemGraph.wfPart_sub_mono",
+                "ZeroParadox.MemGraph.sub_of_same",
+                "ZeroParadox.MemGraph.same_refl",
+                "ZeroParadox.MemGraph.junkLoop_control",
+                "ZeroParadox.MemGraph.sameSetoid",
+                "ZeroParadox.MemGraph.wfPart_acc_all",
+                "ZeroParadox.MemGraph.bare2_sub",
+                "ZeroParadox.MemGraph.wrap_same_of_same",
+                "ZeroParadox.MemGraph.eq_omegaLoop_of_wrapMotion_step_self",
+                "ZeroParadox.MemGraph.wrap",
+                "ZeroParadox.MemGraph.wfPart_wfPart",
+                "ZeroParadox.MemGraph.forcedTop_same",
+                "ZeroParadox.MemGraph.wrap_mem_zero",
+                "ZeroParadox.MemGraph.Sub",
+                "ZeroParadox.MemGraph.same_at_of",
+                "ZeroParadox.MemGraph.memberMotion",
+                "ZeroParadox.MemGraph.wrap_zeroStar_not_same",
+                "ZeroParadox.MemGraph.one_sub_zeroStar",
+                "ZeroParadox.MemGraph.pruneHom",
+                "ZeroParadox.MemGraph.nonempty_upAndOver_hset2",
+                "ZeroParadox.MemGraph.zeroStar_cells",
+                "ZeroParadox.MemGraph.wrapMotion",
+                "ZeroParadox.MemGraph.omega_forcedTop",
+                "ZeroParadox.MemGraph.omegaIn",
+                "ZeroParadox.MemGraph.pruneMotion",
+                "ZeroParadox.MemGraph.fork_loop",
+                "ZeroParadox.MemGraph.wrapMotion_quot_selfOnlyAt_iff",
+                "ZeroParadox.MemGraph.pruneKernel",
+                "ZeroParadox.MemGraph.pruneMotion_one_stepRaises",
+                "ZeroParadox.MemGraph.wrapMotion_stepCompat",
+                "ZeroParadox.MemGraph.zeroStar_reaches_not_arrives",
+                "ZeroParadox.MemGraph.no_upAndOver_prune",
+                "ZeroParadox.MemGraph.junkLoop",
+                "ZeroParadox.MemGraph.graphMotion_omegaLoop_step_self",
+                "ZeroParadox.MemGraph.le_not_sub",
+                "ZeroParadox.MemGraph.same_of_sub_sub",
+                "ZeroParadox.MemGraph.prune",
+                "ZeroParadox.MemGraph.ForcedTop",
+                "ZeroParadox.MemGraph.one_not_sub_bare2",
+                "ZeroParadox.MemGraph.omegaPair_no_step_self",
+                "ZeroParadox.MemGraph.sub_trans",
+                "ZeroParadox.MemGraph.pruneMotion_not_stepRaises",
+                "ZeroParadox.MemGraph.same_omegaLoop_of_wrap_same",
+                "ZeroParadox.MemGraph.wfPart_not_monotone",
+                "ZeroParadox.MemGraph.graphMotion",
+                "ZeroParadox.MemGraph.pruneMotion_loop",
+                "ZeroParadox.MemGraph.forcedTop_iff_reaches_cycle",
+                "ZeroParadox.MemGraph.empty_cell_has_omega_not_one",
+                "ZeroParadox.MemGraph.wfPart_at_same",
+                "ZeroParadox.MemGraph.landing_down",
+                "ZeroParadox.MemGraph.wfPart_root_mem",
+                "ZeroParadox.MemGraph.antisymmRel_iff_same",
+                "ZeroParadox.MemGraph.wfPart_same_empty_of_one_node",
+                "ZeroParadox.MemGraph.prune_const_of_between",
+                "ZeroParadox.MemGraph.omegaPair_at_same",
+                "ZeroParadox.MemGraph.wfPart_sub",
+                "ZeroParadox.MemGraph.same_of_no_members",
+                "ZeroParadox.MemGraph.forcedTop_iff_not_acc",
+                "ZeroParadox.MemGraph.pruneMotion_two_neither",
+                "ZeroParadox.MemGraph.sub_congr",
+                "ZeroParadox.MemGraph.same_zeroStar_one_at_one",
+                "ZeroParadox.MemGraph.wrap_at_succ",
+                "ZeroParadox.MemGraph.omegaLoop_selfOnlyAt",
+                "ZeroParadox.MemGraph.Grow",
+                "ZeroParadox.MemGraph.wrap_mem_succ",
+                "ZeroParadox.MemGraph.bare2",
+                "ZeroParadox.MemGraph.pruneMotion_climb",
+                "ZeroParadox.MemGraph.drawing_vs_set",
+                "example@L262",
+                "example@L691",
+                "example@L746"
+              ],
+              "reason": "outside this run's scope (§ I-§ VII context, read for orientation only, not reconstructed): 86 non-internal declarations and 3 anonymous examples received by name"
+            }
+          ],
+          "started_utc": "2026-12-10T23:48:21+00:00"
         }
       ],
       "schema_version": "1"
@@ -484877,8 +485215,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6775,
-        "files": 304
+        "declarations": 6789,
+        "files": 305
       },
       "entries": [
         {
@@ -503325,6 +503663,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "129af03d-ba72-4d4f-83c5-7066cf201a98",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.em_of_not_acc_iff_reaches_cycle",
+            "short": "em_of_not_acc_iff_reaches_cycle"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.em_of_not_acc_iff_reaches_cycle",
+            "short": "em_of_not_acc_iff_reaches_cycle",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "129f1850-0262-40fb-b39e-a6d4d334a758",
           "new": {
             "file": "ZeroParadox/State/QubitMotion.lean",
@@ -505905,6 +506280,43 @@
             ]
           },
           "reason": "Bridge 2: W.dest and M.dest are fixed points in AMM's sense (structure map invertible)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "150101b5-a019-4c27-8877-5ff38b112995",
+          "new": {
+            "file": "ZeroParadox/Valuation/CellsJoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_exists_first_nonzero",
+            "short": "mp_of_exists_first_nonzero"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/CellsJoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_exists_first_nonzero",
+            "short": "mp_of_exists_first_nonzero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -530188,6 +530600,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2ea60d1f-cc7f-4aa0-aa00-7db7a9681304",
+          "new": {
+            "file": "ZeroParadox/Computability/Occurrence.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_machine_trichotomy",
+            "short": "em_of_machine_trichotomy"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/Occurrence.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_machine_trichotomy",
+            "short": "em_of_machine_trichotomy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2ebc6d22-edcb-4ba4-93c9-b719c24b783d",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -546906,6 +547355,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "407976d8-f5b6-4a81-9524-e75c39d63a1d",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.em_of_loopDeadEnds_same_omegaLoop",
+            "short": "em_of_loopDeadEnds_same_omegaLoop"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.em_of_loopDeadEnds_same_omegaLoop",
+            "short": "em_of_loopDeadEnds_same_omegaLoop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASE 6 (ChoiceCannotBe § IV): the forall-closure of loopDeadEnds_same_omegaLoop implies excluded middle, [propext] (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4083e79f-d4f6-4f6c-ac9b-17fca6c69fc4",
           "new": {
             "file": "ZeroParadox/Order/LeastFixedPoint.lean",
@@ -554134,6 +554620,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4806404c-27fc-4309-98bb-fe0dc8f8d2e3",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.em_of_three_of_not_runClose",
+            "short": "em_of_three_of_not_runClose"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.em_of_three_of_not_runClose",
+            "short": "em_of_three_of_not_runClose",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -613521,6 +614044,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8587cd27-046f-4311-8cc2-68d167c5669d",
+          "new": {
+            "file": "ZeroParadox/Order/OrbitDichotomy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wem_of_orbit_dichotomy",
+            "short": "wem_of_orbit_dichotomy"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/OrbitDichotomy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wem_of_orbit_dichotomy",
+            "short": "wem_of_orbit_dichotomy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8597f855-6063-4772-b46f-5608b97724d8",
           "new": {
             "file": "ZeroParadox/Computability/IterateComplexity.lean",
@@ -615294,6 +615854,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "876c1845-6cc7-4179-8a52-a89029ade7bd",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.em_of_flipLoops_flipLoops",
+            "short": "em_of_flipLoops_flipLoops"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.em_of_flipLoops_flipLoops",
+            "short": "em_of_flipLoops_flipLoops",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -621781,6 +622378,43 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8f1cb78f-1fb7-4e68-949e-49e1c5a6ba28",
+          "new": {
+            "file": "ZeroParadox/Information/TwoRequirements.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_shift_of_not_eventuallyConst",
+            "short": "mp_of_shift_of_not_eventuallyConst"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TwoRequirements.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_shift_of_not_eventuallyConst",
+            "short": "mp_of_shift_of_not_eventuallyConst",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -636747,6 +637381,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9dbe2fad-321c-4196-98c6-2f0053394aab",
+          "new": {
+            "file": "ZeroParadox/Information/StartBit.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_true_of_not_forall_lt_false",
+            "short": "exists_true_of_not_forall_lt_false"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/StartBit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_true_of_not_forall_lt_false",
+            "short": "exists_true_of_not_forall_lt_false",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -658860,6 +659531,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b4094c9c-1e3c-481e-8732-f5be9dbf5e34",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_bot_covBy_top_two",
+            "short": "em_of_bot_covBy_top_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_bot_covBy_top_two",
+            "short": "em_of_bot_covBy_top_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b41f664a-ea09-4d22-aae4-8e5ca84d1644",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -666794,6 +667502,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bbd9ea36-6cd1-4dc5-87f4-66937406ecd5",
+          "new": {
+            "file": "ZeroParadox/Valuation/TowerTapeSnap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_tapeIso_fires_iff",
+            "short": "mp_of_tapeIso_fires_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/TowerTapeSnap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_tapeIso_fires_iff",
+            "short": "mp_of_tapeIso_fires_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bbdff335-45a2-4fc5-8686-85112340b0c9",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -674616,6 +675361,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c400e37e-fead-4dd4-abd6-5b406e56f561",
+          "new": {
+            "file": "ZeroParadox/Computability/Occurrence.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_of_decidableEq",
+            "short": "machine_trichotomy_of_decidableEq"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/Occurrence.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_of_decidableEq",
+            "short": "machine_trichotomy_of_decidableEq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c40bca88-06d3-4fd2-a341-f0bee2e009cf",
           "new": {
             "file": "ZeroParadox/Information/ConservationRandomInput.lean",
@@ -679409,6 +680191,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c8bc8e33-bd4d-4cb5-b1f1-914362a56fb0",
+          "new": {
+            "file": "ZeroParadox/Information/StartBit.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_exists_startBit_iff",
+            "short": "mp_of_exists_startBit_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/StartBit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_exists_startBit_iff",
+            "short": "mp_of_exists_startBit_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -687815,6 +688634,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d0f68295-f6b8-49e7-9d49-0ffa7837f1fa",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_flipLoops_of_decidableRel",
+            "short": "flipLoops_flipLoops_of_decidableRel"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_flipLoops_of_decidableRel",
+            "short": "flipLoops_flipLoops_of_decidableRel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null

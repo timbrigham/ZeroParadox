@@ -246,6 +246,22 @@ theorem exists_first_nonzero (x : End) (hx : x ≠ botEnd) :
   exact ⟨Nat.find hex, Nat.find_spec hex, fun i hi =>
     Decidable.byContradiction fun h => Nat.find_min hex hi h⟩
 
+/-- `Statement:` if `exists_first_nonzero` holds for every `x : End`, Markov's principle holds, as in
+    `mp_of_exists_startBit_iff` (`ZeroParadox/Information/StartBit.lean`); the reduction runs at the
+    end whose digit `n` is `1` exactly when `r n = true`. -/
+theorem mp_of_exists_first_nonzero
+    (h : ∀ x : End, x ≠ botEnd → ∃ m, x m ≠ 0 ∧ ∀ i < m, x i = 0) :
+    ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true := by
+  intro r hnn
+  obtain ⟨m, hm, -⟩ := h (fun n => cond (r n) 1 0) fun e => hnn fun ⟨n, hn⟩ => by
+    have h0 : cond (r n) (1 : Fin 2) 0 = 0 := congrFun e n
+    rw [hn] at h0
+    cases h0
+  refine ⟨m, ?_⟩
+  cases hr : r m with
+  | true => rfl
+  | false => exact absurd (by rw [hr]; rfl) hm
+
 /-- `Statement:` `endVal (boundaryDouble x) = endVal x + 1`. -/
 theorem endVal_boundaryDouble (x : End) : endVal (boundaryDouble x) = endVal x + 1 := by
   by_cases hx : x = botEnd
@@ -581,6 +597,7 @@ open ZeroParadox
 #print axioms endVal_eq_of_first
 #print axioms endVal_unitEnd
 #print axioms exists_first_nonzero
+#print axioms mp_of_exists_first_nonzero
 #print axioms endVal_boundaryDouble
 #print axioms cellsFloor
 #print axioms cellsFloor_cx_unitEnd
