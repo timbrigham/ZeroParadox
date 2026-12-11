@@ -152,6 +152,38 @@ example : PinnedLimit (fun α : Ordinal.{u} => Ordinal.omega0 ^ α) fundamentalS
   rw [Ordinal.bot_eq_zero] at this
   exact this
 
+/-! ### § IV. The two faces sit on disjoint sets
+
+`Statement:` the least face is taken over the fixed points of `α ↦ ω^α`, the least-upper-bound face
+over the tower stages; `inter_subset_of_mem_lowerBounds_upperBounds` (`ZeroParadox/Die.lean` § XV)
+collapses only their overlap, and the overlap is empty. -/
+
+/-- `Statement:` no tower stage is fixed by `α ↦ ω^α`, ε₀ is not a stage, and neither the stages nor
+    the fixed points form a subsingleton. -/
+theorem epsilon0_faces_disjoint :
+    Set.range fundamentalSeq.{u} ∩ {o : Ordinal.{u} | Ordinal.omega0 ^ o = o} = ∅ ∧
+    epsilonZero.{u} ∉ Set.range fundamentalSeq.{u} ∧
+    ¬ (Set.range fundamentalSeq.{u}).Subsingleton ∧
+    ¬ {o : Ordinal.{u} | Ordinal.omega0 ^ o = o}.Subsingleton := by
+  refine ⟨Set.eq_empty_of_forall_notMem fun x ⟨⟨n, hn⟩, hx⟩ => ?_,
+    fun ⟨n, hn⟩ => (epsilonZero_tower_lt n).ne hn, fun h => ?_, fun h => ?_⟩
+  · have hs : fundamentalSeq (n + 1) = Ordinal.omega0 ^ fundamentalSeq n := by
+      simp only [fundamentalSeq, Function.iterate_succ_apply']
+    have := fundamentalSeq_strictMono n
+    rw [hs, hn, hx, ← hn] at this
+    exact lt_irrefl _ this
+  · exact (fundamentalSeq_strictMono 0).ne (h ⟨0, rfl⟩ ⟨1, rfl⟩)
+  · exact (Ordinal.veblen_right_strictMono 1 (show (0 : Ordinal) < 1 from zero_lt_one)).ne
+      (h (Ordinal.omega0_opow_epsilon 0) (Ordinal.omega0_opow_epsilon 1))
+
+-- Statement: the collapse lemma at ε₀: the fixed points meet the stages inside `{ε₀}`; with ε₀ not a
+-- stage, the overlap is empty.
+example : {o : Ordinal.{u} | Ordinal.omega0 ^ o = o} ∩ Set.range fundamentalSeq.{u} ⊆
+    {epsilonZero.{u}} := by
+  refine inter_subset_of_mem_lowerBounds_upperBounds epsilon0_min_eq_max.{u, u}.2.2 ?_
+  rw [epsilon0_min_eq_max.{u, u}.1]
+  exact (isLUB_ciSup ⟨epsilonZero, fun _ ⟨n, hn⟩ => hn ▸ (epsilonZero_tower_lt n).le⟩).1
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check
@@ -175,4 +207,5 @@ open ZeroParadox
 #print axioms epsilon0_pinnedLimit
 #print axioms epsilon0_not_pinnedLimitUnique
 #print axioms pinnedLimit_opow_eq_epsilon0
+#print axioms epsilon0_faces_disjoint
 end PurityCheck

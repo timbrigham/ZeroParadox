@@ -20131,6 +20131,22 @@
           "run_id": "rc-8edea4ab-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "shift_of_not_eventuallyConst, over every tape and n, is equivalent to Markov's principle. Both halves choice-free.",
+          "decl": "example@L710",
+          "elaborated_type": "MarkovPrinciple ↔ ∀ w : ℕ → Bool, ¬ EventuallyConstTape w → ∀ n, (∃ i, bitDigit (w (i + n)) ≠ 0) ∧ (∃ i, bitDigit (w (i + n)) = 0) (source statement; elaborates in the build)",
+          "git_blob_id": "272d76b0e8a08638e8bc76ffe735c75abe24577c",
+          "id": "0be5f1dd-379b-5de8-90a0-bd846ff04803",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 710,
+          "line_sha256": "93d70fc3355934c710d1d7c138d85916fa88961760fe156e929a7131e2e400c7",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-ess-r2-opus"
+        },
+        {
           "blind_reading": "With identity UP and the single step false→true, {false} is closed under UP but not under the step.",
           "decl": "example@L3999",
           "elaborated_type": "(ZeroParadox.Motion.ofTotal id ⋯ fun a b => a = false ∧ b = true).UpClosed {false} ∧\n  ¬(ZeroParadox.Motion.ofTotal id ⋯ fun a b => a = false ∧ b = true).Closed {false}",
@@ -58835,6 +58851,22 @@
           "run_id": "rc-cfdfd529-Surprisal-2026-11-21"
         },
         {
+          "blind_reading": "Markov's principle implies every nonzero End has a least nonzero coordinate (search then Nat.find). [propext, Quot.sound], choice-free.",
+          "decl": "ZeroParadox.exists_first_nonzero_of_mp",
+          "elaborated_type": "(∀ (r : ℕ → Bool), (¬¬∃ n, r n = true) → ∃ n, r n = true) → ∀ (x : ZeroParadox.End), x ≠ ZeroParadox.botEnd → ∃ m, x m ≠ 0 ∧ ∀ i < m, x i = 0",
+          "git_blob_id": "87d0570dd98b61d8a5d04c6ecd7bfe5086e4ddc0",
+          "id": "231fbaef-29da-5e02-b893-7ff064ca83f5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "490dfc5b12e32745fd5c33ee73a1928ee15bc9b53f99d3623773b0e4adb51cad",
+          "path": "ZeroParadox/Valuation/CellsJoint.lean",
+          "registry_id": "766d3431-f0b9-4333-9979-d8238e3da5c8",
+          "registry_id_reason": null,
+          "run_id": "rc-ess-r2-opus"
+        },
+        {
           "blind_reading": "Under step-compatibility, [a] steps to Y iff a steps to some b in class Y.",
           "decl": "ZeroParadox.Motion.quot_step_mk_iff",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {s : Setoid α},\n  M.StepCompat s → ∀ (a : α) (Y : Quotient s), (M.quot s).step ⟦a⟧ Y ↔ ∃ b, M.step a b ∧ ⟦b⟧ = Y",
@@ -76707,6 +76739,22 @@
           "run_id": "rc-6749c34a-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "Markov's principle implies a not-eventually-constant bit sequence has both a 1 and a 0 in every tail. [propext], choice-free.",
+          "decl": "ZeroParadox.shift_of_not_eventuallyConst_of_mp",
+          "elaborated_type": "(∀ (r : ℕ → Bool), (¬¬∃ n, r n = true) → ∃ n, r n = true) → ∀ {w : ℕ → Bool}, ¬ZeroParadox.EventuallyConstTape w → ∀ (n : ℕ), (∃ i, ZeroParadox.bitDigit (w (i + n)) ≠ 0) ∧ ∃ i, ZeroParadox.bitDigit (w (i + n)) = 0",
+          "git_blob_id": "dcebf1e3ebc3dd605497cfa7acea1127664fac26",
+          "id": "2e665ee4-d1c0-5f31-9107-7bdacadf9e35",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8626709e67db53852b5cff4f7e789435b75f9126b015edd479ac20fae812cf43",
+          "path": "ZeroParadox/Information/TwoRequirements.lean",
+          "registry_id": "4b551bc7-537e-4dc2-bfa6-ecac52f42e1d",
+          "registry_id_reason": null,
+          "run_id": "rc-ess-r2-opus"
+        },
+        {
           "blind_reading": "Halving on ℕ as a relation: a steps to any b ≤ a/2.",
           "decl": "ZeroParadox.odHalveNat",
           "elaborated_type": "ZeroParadox.Motion ℕ",
@@ -82673,6 +82721,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP1-2026-11-18"
+        },
+        {
+          "blind_reading": "exists_first_nonzero, over every End, is equivalent to Markov's principle. Both halves choice-free.",
+          "decl": "example@L707",
+          "elaborated_type": "MarkovPrinciple ↔ ∀ x : End, x ≠ botEnd → ∃ m, x m ≠ 0 ∧ ∀ i < m, x i = 0 (source statement; elaborates in the build)",
+          "git_blob_id": "272d76b0e8a08638e8bc76ffe735c75abe24577c",
+          "id": "31eea6ec-e4b1-5a3b-a691-6ca2374de0e2",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 707,
+          "line_sha256": "83edf94911ee6544d1dd8d1212a9669c75a47d82cc613c382b734f25b8ce5779",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-ess-r2-opus"
         },
         {
           "blind_reading": "In the trivial semilattice on the one-point type, every element is below the bottom (bottom is also top).",
@@ -154993,6 +155057,22 @@
           "registry_id": "4bba4118-445e-4ff0-ab2c-8b81f91bc346",
           "registry_id_reason": null,
           "run_id": "rc-3930d36c-DieBranches-2026-11-20"
+        },
+        {
+          "blind_reading": "tapeIso_fires_iff, over every End, is equivalent to Markov's principle. Both halves choice-free.",
+          "decl": "example@L704",
+          "elaborated_type": "MarkovPrinciple ↔ ∀ y : End, (∃ k, tapeIso y k = true) ↔ y ≠ botEnd (source statement; elaborates in the build)",
+          "git_blob_id": "272d76b0e8a08638e8bc76ffe735c75abe24577c",
+          "id": "5c01d3da-ec4b-5bb1-92cc-e292c66c3261",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 704,
+          "line_sha256": "ab2e1a028c7d1a1cfc607c533d85993a201af50bf38787af515821ddd7c07b04",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-ess-r2-opus"
         },
         {
           "blind_reading": "auto-generated: equal structure values have heterogeneously equal fields (strict map structure).",
@@ -268403,6 +268483,22 @@
           "run_id": "rc-8edea4ab-DieSameness-2026-11-19"
         },
         {
+          "blind_reading": "Markov's principle implies: a bit sequence has a 1 iff it is not identically 0. Footprint [propext, Quot.sound], choice-free; the converse of mp_of_exists_startBit_iff.",
+          "decl": "ZeroParadox.exists_startBit_iff_of_mp",
+          "elaborated_type": "(∀ (r : ℕ → Bool), (¬¬∃ n, r n = true) → ∃ n, r n = true) → ∀ (w : ℕ → Bool), (∃ k, w k = true) ↔ w ≠ ⊥",
+          "git_blob_id": "335b6241b71fe43199568aa6944f91c1e7ec3737",
+          "id": "a0402061-7827-5029-93d5-3ad5d3920347",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "83363c45064fc00aff8bb9aeb30a2b7439965586b94d2d19878f13b198247243",
+          "path": "ZeroParadox/Information/StartBit.lean",
+          "registry_id": "0ad16346-bf96-4e4f-871b-04d43c28162e",
+          "registry_id_reason": null,
+          "run_id": "rc-ess-r2-opus"
+        },
+        {
           "blind_reading": "Single edge 0 -> infinity on N-with-infinity: the sources with an out-edge are {0}, the sinks with an in-edge are {infinity}, and 1 is isolated (no step in either direction).",
           "decl": "example@L2206",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun a b => a = ↑0 ∧ b = OnePoint.infty;\n{y | M.reverse.NoStepAt y ∧ ∃ b, M.step y b} = {↑0} ∧\n  {y | M.NoStepAt y ∧ ∃ a, M.step a y} = {OnePoint.infty} ∧ M.reverse.NoStepAt ↑1 ∧ M.NoStepAt ↑1",
@@ -274899,6 +274995,22 @@
           "run_id": "bd-B19-2026-11-16"
         },
         {
+          "blind_reading": "exists_startBit_iff, over every tape, is equivalent to Markov's principle. Both halves choice-free.",
+          "decl": "example@L702",
+          "elaborated_type": "MarkovPrinciple ↔ ∀ w : ℕ → Bool, (∃ k, w k = true) ↔ w ≠ ⊥ (source statement; elaborates in the build)",
+          "git_blob_id": "272d76b0e8a08638e8bc76ffe735c75abe24577c",
+          "id": "a40058da-975a-58df-a55c-96ddb25f2c33",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 702,
+          "line_sha256": "b62d550df642e0f8f3423dba2a98c819bb54f85f5dff601a9ad6686be2e1c880",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-ess-r2-opus"
+        },
+        {
           "blind_reading": "Cells are nested decreasing.",
           "decl": "ZeroParadox.boundaryCell_succ_subset",
           "elaborated_type": "∀ (k : ℕ), ZeroParadox.boundaryCell (k + 1) ⊆ ZeroParadox.boundaryCell k",
@@ -280369,6 +280481,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8edea4ab-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "Markov's principle implies the tape image of y fires somewhere iff y is not the bottom End. [propext, Quot.sound], choice-free.",
+          "decl": "ZeroParadox.tapeIso_fires_iff_of_mp",
+          "elaborated_type": "(∀ (r : ℕ → Bool), (¬¬∃ n, r n = true) → ∃ n, r n = true) → ∀ (y : ZeroParadox.End), (∃ k, ZeroParadox.tapeIso y k = true) ↔ y ≠ ZeroParadox.botEnd",
+          "git_blob_id": "a6ca1709b617682194d536f497303b4c7aeeeafe",
+          "id": "a72876da-90eb-5799-a141-222df8df3ae7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "961dbf09d685005d63847156d1315cbbc793d192a7e24342c1026d95a8b4e718",
+          "path": "ZeroParadox/Valuation/TowerTapeSnap.lean",
+          "registry_id": "b484dfb1-0267-4c35-b332-13ab05b432e4",
+          "registry_id_reason": null,
+          "run_id": "rc-ess-r2-opus"
         },
         {
           "blind_reading": "Unit and NNReal have no two-point initial interval.",
@@ -465280,6 +465408,13 @@
               "line_sha256": "661d5ea2567c35e2874f0d8ff9da6b4716e7643fd63974bf3247a49254675e05",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "Round-2 reader (rc-ess-r2-opus), 2026-12-10, verified at the artifact by elaboration. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "5467b027f11b856b5b66da26194114a2a8924a5ca60d53633afa7a6f30cfea5d",
+              "reason": "fixed in a newer blob: commit 6edb2012 (AxiomProfile.lean blob 78a9121f) replaces 'not inherited' with a provenance list naming the four proofs that also call a choice-carrying library lemma (shift_of_not_eventuallyConst, Motion.not_acc_iff_reaches_cycle, orbit_dichotomy, bot_covBy_top_two) and the lemmas; verified by the round-2 reader (rc-ess-r2-opus) with a frontier probe over all fifteen proofs, which returns exactly those library lemmas for those four and only tactic-level Classical primitives for the other eleven. Ordinary.",
+              "utc": "2026-12-11T02:33:42+00:00"
             }
           ],
           "git_blob_id": "ba9b5c0e259eb5e9898f9d8d98cb12606150448e",
@@ -486353,6 +486488,50 @@
             }
           ],
           "started_utc": "2026-12-11T01:33:26+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "6edb2012a8446a96a6ee3aeeb2a8c80fccac874a",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "78a9121f9de07f7c3076cfed27f6b0d662aa8bae",
+              "path": "ZeroParadox/AxiomProfile.lean"
+            },
+            {
+              "git_blob_id": "272d76b0e8a08638e8bc76ffe735c75abe24577c",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "335b6241b71fe43199568aa6944f91c1e7ec3737",
+              "path": "ZeroParadox/Information/StartBit.lean"
+            },
+            {
+              "git_blob_id": "dcebf1e3ebc3dd605497cfa7acea1127664fac26",
+              "path": "ZeroParadox/Information/TwoRequirements.lean"
+            },
+            {
+              "git_blob_id": "87d0570dd98b61d8a5d04c6ecd7bfe5086e4ddc0",
+              "path": "ZeroParadox/Valuation/CellsJoint.lean"
+            },
+            {
+              "git_blob_id": "a6ca1709b617682194d536f497303b4c7aeeeafe",
+              "path": "ZeroParadox/Valuation/TowerTapeSnap.lean"
+            }
+          ],
+          "finished_utc": "2026-12-11T02:33:42+00:00",
+          "line_sha256": "0f058289b66e37b1c81b6576888ec63feaf5eb9b1e3ed94a9905553c7659e875",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "c76308560c56f14335b9e8e1583d8f8e7af97e03",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/c76308560c56f14335b9e8e1583d8f8e7af97e03.md"
+          },
+          "run_id": "rc-ess-r2-opus",
+          "skipped": [],
+          "started_utc": "2026-12-11T02:31:11+00:00"
         }
       ],
       "schema_version": "1"
@@ -487033,7 +487212,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6793,
+        "declarations": 6814,
         "files": 305
       },
       "entries": [
@@ -487998,6 +488177,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "012298a5-563b-4784-9edf-a0cda93490a0",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.klLE_neg_iff",
+            "short": "klLE_neg_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.klLE_neg_iff",
+            "short": "klLE_neg_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -493455,6 +493671,43 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "06b4e33b-3bc6-4168-8990-4e436dc10615",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.trLE_toBelnap_iff",
+            "short": "trLE_toBelnap_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.trLE_toBelnap_iff",
+            "short": "trLE_toBelnap_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -510185,6 +510438,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1701e8b1-ede3-432f-82bc-617af5bef1df",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.inter_subset_of_mem_lowerBounds_upperBounds",
+            "short": "inter_subset_of_mem_lowerBounds_upperBounds"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.inter_subset_of_mem_lowerBounds_upperBounds",
+            "short": "inter_subset_of_mem_lowerBounds_upperBounds",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "170f45c7-ed3d-4fd6-9ef9-8f44319fffef",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -521111,6 +521401,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "22f98dca-f080-40ea-9c4c-b1704f03d565",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.klLE_extremes",
+            "short": "klLE_extremes"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.klLE_extremes",
+            "short": "klLE_extremes",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -537477,6 +537804,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "33c54725-60ed-4a68-8a68-015a8173bf77",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.toBelnap_swap_conj",
+            "short": "toBelnap_swap_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.toBelnap_swap_conj",
+            "short": "toBelnap_swap_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "33e33b44-3b7b-4e8e-a9c5-4eef6715e724",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -540307,6 +540671,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3739716f-c86c-49ad-a401-6f4fa464941f",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.klLE",
+            "short": "klLE"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.klLE",
+            "short": "klLE",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "374a8001-34a9-4d31-bd78-858138b6449e",
           "new": {
             "file": "ZeroParadox/Ordinal/SyntacticCollapse.lean",
@@ -540958,6 +541359,43 @@
           "verify": {
             "axioms": "[propext, Classical.choice, Quot.sound]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "37e5d6b3-3040-45f2-a05b-a5ec43394ee1",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.ofBelnap",
+            "short": "ofBelnap"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.ofBelnap",
+            "short": "ofBelnap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -545337,6 +545775,43 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3c3a9d56-7a40-462a-a803-82cb990ba9d5",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.trLE_neg_iff",
+            "short": "trLE_neg_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.trLE_neg_iff",
+            "short": "trLE_neg_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -555192,6 +555667,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "46954e0c-ea62-4990-aecd-dcdbcc2e58a5",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_of_antitone_involutive_isBot",
+            "short": "eq_of_antitone_involutive_isBot"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_of_antitone_involutive_isBot",
+            "short": "eq_of_antitone_involutive_isBot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "46991e6b-60b9-46bd-a5d0-eaaca2042181",
           "new": {
             "file": "ZeroParadox/Information/FairCoinLadder.lean",
@@ -558416,6 +558928,43 @@
             ]
           },
           "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "49d1ab77-d379-4381-870e-7307c841c687",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.fixedSet_surj_iff_em",
+            "short": "fixedSet_surj_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.fixedSet_surj_iff_em",
+            "short": "fixedSet_surj_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -561791,6 +562340,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4d3ff325-1224-4969-a55b-5cb6ae5466e7",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.klLE_toBelnap_iff",
+            "short": "klLE_toBelnap_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.klLE_toBelnap_iff",
+            "short": "klLE_toBelnap_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -595293,6 +595879,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6fd6790e-18b0-4256-aa7f-26345e55ea58",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.toBelnap",
+            "short": "toBelnap"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.toBelnap",
+            "short": "toBelnap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6fe192e0-4bdd-4d8f-8767-0df114214f90",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -610563,6 +611186,43 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7fe0269c-81a7-4610-8283-12e847251f90",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.trLE",
+            "short": "trLE"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.trLE",
+            "short": "trLE",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -633985,6 +634645,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9879140f-9b32-4254-8778-3236781475fe",
+          "new": {
+            "file": "ZeroParadox/Ordinal/Epsilon0MinMax.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilon0_faces_disjoint",
+            "short": "epsilon0_faces_disjoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/Epsilon0MinMax.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.epsilon0_faces_disjoint",
+            "short": "epsilon0_faces_disjoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [
+              "ceiling"
+            ],
+            "role": [
+              "core"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "987a3772-0db3-47ad-9d89-4608a1ccb6b9",
           "new": {
             "file": "ZeroParadox/Category/DiagonalWitness.lean",
@@ -650360,6 +651059,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a95ae840-098a-4fd4-b9ac-926aaeeba0c4",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.neg_fixed_iff",
+            "short": "neg_fixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.neg_fixed_iff",
+            "short": "neg_fixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -678660,6 +679396,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c54b98b7-a080-4d3c-a619-b8d6ef0cc1d2",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_of_antitone_involutive_isTop",
+            "short": "eq_of_antitone_involutive_isTop"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.eq_of_antitone_involutive_isTop",
+            "short": "eq_of_antitone_involutive_isTop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c552df76-87a3-49d5-ac2e-d041476a08df",
           "new": {
             "file": "ZeroParadox/Valuation/PadicVladimirov.lean",
@@ -692095,6 +692868,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d275b324-29ab-419a-8f58-e4a86bf6cb9a",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.belnapEquiv",
+            "short": "belnapEquiv"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.belnapEquiv",
+            "short": "belnapEquiv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d281f1e0-1948-4cdb-b411-e2a497d7bb29",
           "new": {
             "file": "ZeroParadox/Valuation/PadicTree.lean",
@@ -696486,6 +697296,43 @@
             ]
           },
           "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d67d9acb-241a-4d6e-b049-ceca6cc36f61",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.neg",
+            "short": "neg"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.neg",
+            "short": "neg",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -712505,6 +713352,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e647abff-a660-468a-ade6-935afe0cdab5",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.toBoolPair_toBelnap",
+            "short": "toBoolPair_toBelnap"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.toBoolPair_toBelnap",
+            "short": "toBoolPair_toBelnap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e65f41bb-5987-485c-9015-debc2ade0f18",
           "new": {
             "file": "ZeroParadox/Computability/OmegaRole.lean",
@@ -715165,6 +716049,43 @@
             ]
           },
           "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8971ae6-f3d8-40fc-83d6-e8f314c8531f",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.toBelnap_corners",
+            "short": "toBelnap_corners"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Pole",
+            "qualified": "ZeroParadox.Pole.toBelnap_corners",
+            "short": "toBelnap_corners",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -738713,6 +739634,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ffc2e9cf-952f-4170-a1f5-4908efea5c7e",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.toBoolPair",
+            "short": "toBoolPair"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.BelnapFour",
+            "qualified": "ZeroParadox.BelnapFour.toBoolPair",
+            "short": "toBoolPair",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
           "verify": {
             "axioms": null,
             "sorry_free": null

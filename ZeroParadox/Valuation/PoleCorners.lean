@@ -537,6 +537,161 @@ example : @Monotone Pole Pole poleView poleView cornerZero ∧
 -- and `NInf` a CARRIER change; on the two poles of each, `swap`'s shape.
 
 end Pole
+
+/-! ### § VIII. The four corners as the Belnap–Dunn values
+
+`BelnapFour`, its support pair `toBoolPair` (told true, told false), the knowledge order `klLE`, the
+truth order `trLE` and the negation `neg` follow `BelnapFour` in google-deepmind/formal-papers,
+`PaperLib/Order/Lattice/BelnapBilattice.lean` at commit `73c76b4`. A corner's value is its pair
+(`zero` fixed, `infty` fixed). -/
+
+-- [ZP port] Lean 4.35: Mathlib's `Fintype` deriving handler needs the pre-4.35 defeq transparency.
+set_option backward.isDefEq.respectTransparency false in
+/-- `Statement:` the four Belnap–Dunn values: `f` told false only, `n` neither, `b` both, `t` true
+    only. -/
+inductive BelnapFour where
+  | f
+  | n
+  | b
+  | t
+deriving DecidableEq, Fintype, Repr
+
+namespace BelnapFour
+
+/-- `Statement:` the support pair (told true, told false). -/
+def toBoolPair : BelnapFour → Bool × Bool
+  | f => (false, true)
+  | n => (false, false)
+  | b => (true, true)
+  | t => (true, false)
+
+/-- `Statement:` the knowledge order: both supports grow. -/
+def klLE (x y : BelnapFour) : Prop :=
+  ((toBoolPair x).1 → (toBoolPair y).1) ∧ ((toBoolPair x).2 → (toBoolPair y).2)
+
+/-- `Statement:` the truth order: told-true grows, told-false shrinks. -/
+def trLE (x y : BelnapFour) : Prop :=
+  ((toBoolPair x).1 → (toBoolPair y).1) ∧ ((toBoolPair y).2 → (toBoolPair x).2)
+
+instance : DecidableRel klLE := fun _ _ => inferInstanceAs (Decidable (_ ∧ _))
+instance : DecidableRel trLE := fun _ _ => inferInstanceAs (Decidable (_ ∧ _))
+
+/-- `Statement:` negation: exchanges `t` and `f`, fixes `b` and `n`. -/
+def neg : BelnapFour → BelnapFour
+  | f => t
+  | n => n
+  | b => b
+  | t => f
+
+/-- `Statement:` `neg x = x` iff `x` is `b` or `n`. -/
+theorem neg_fixed_iff (x : BelnapFour) : neg x = x ↔ x = b ∨ x = n := by cases x <;> decide
+
+/-- `Statement:` `n` is least and `b` greatest in the knowledge order. -/
+theorem klLE_extremes (x : BelnapFour) : klLE n x ∧ klLE x b := by cases x <;> decide
+
+/-- `Statement:` negation preserves and reflects the knowledge order. -/
+theorem klLE_neg_iff (x y : BelnapFour) : klLE (neg x) (neg y) ↔ klLE x y := by
+  cases x <;> cases y <;> decide
+
+/-- `Statement:` negation reverses the truth order. -/
+theorem trLE_neg_iff (x y : BelnapFour) : trLE (neg x) (neg y) ↔ trLE y x := by
+  cases x <;> cases y <;> decide
+
+end BelnapFour
+
+namespace Pole
+
+/-- `Statement:` a self-map of `Pole` to the value whose support pair is (`zero` fixed, `infty`
+    fixed). -/
+def toBelnap (g : Pole → Pole) : BelnapFour :=
+  match decide (g zero = zero), decide (g infty = infty) with
+  | true, false => .t
+  | true, true => .b
+  | false, false => .n
+  | false, true => .f
+
+/-- `Statement:` `cornerZero ↦ t`, `cornerInfty ↦ f`, `cornerId ↦ b`, `swap ↦ n`. -/
+theorem toBelnap_corners :
+    toBelnap cornerZero = .t ∧ toBelnap cornerInfty = .f ∧ toBelnap cornerId = .b ∧
+      toBelnap swap = .n := ⟨rfl, rfl, rfl, rfl⟩
+
+/-- `Statement:` the support pair of `toBelnap g` is (`g zero = zero`, `g infty = infty`), decided. -/
+theorem toBoolPair_toBelnap (g : Pole → Pole) :
+    (toBelnap g).toBoolPair = (decide (g zero = zero), decide (g infty = infty)) := by
+  rcases four_corners_exhaustive g with rfl | rfl | rfl | rfl <;> rfl
+
+/-- `Statement:` `t ↦ cornerZero`, `f ↦ cornerInfty`, `b ↦ cornerId`, `n ↦ swap`. -/
+def ofBelnap : BelnapFour → Pole → Pole
+  | .t => cornerZero
+  | .f => cornerInfty
+  | .b => cornerId
+  | .n => swap
+
+/-- `Statement:` `toBelnap` is an equivalence with inverse `ofBelnap`. -/
+def belnapEquiv : (Pole → Pole) ≃ BelnapFour where
+  toFun := toBelnap
+  invFun := ofBelnap
+  left_inv g := by rcases four_corners_exhaustive g with rfl | rfl | rfl | rfl <;> rfl
+  right_inv x := by cases x <;> rfl
+
+/-- `Statement:` `klLE (toBelnap g) (toBelnap h)` iff every point `g` fixes, `h` fixes. -/
+theorem klLE_toBelnap_iff (g h : Pole → Pole) :
+    BelnapFour.klLE (toBelnap g) (toBelnap h) ↔ ∀ p, g p = p → h p = p := by
+  have e : (∀ p, g p = p → h p = p) ↔
+      (g zero = zero → h zero = zero) ∧ (g infty = infty → h infty = infty) :=
+    ⟨fun H => ⟨H zero, H infty⟩, fun H p => by cases p; exacts [H.1, H.2]⟩
+  rw [e]
+  rcases four_corners_exhaustive g with rfl | rfl | rfl | rfl <;>
+    rcases four_corners_exhaustive h with rfl | rfl | rfl | rfl <;> decide
+
+/-- `Statement:` `trLE (toBelnap g) (toBelnap h)` iff `g` fixing `zero` gives `h` fixing it and `h`
+    fixing `infty` gives `g` fixing it. -/
+theorem trLE_toBelnap_iff (g h : Pole → Pole) :
+    BelnapFour.trLE (toBelnap g) (toBelnap h) ↔
+      (g zero = zero → h zero = zero) ∧ (h infty = infty → g infty = infty) := by
+  rcases four_corners_exhaustive g with rfl | rfl | rfl | rfl <;>
+    rcases four_corners_exhaustive h with rfl | rfl | rfl | rfl <;> decide
+
+/-- `Statement:` conjugating by `swap` is negation: `toBelnap (swap ∘ g ∘ swap) = neg (toBelnap g)`. -/
+theorem toBelnap_swap_conj (g : Pole → Pole) :
+    toBelnap (swap ∘ g ∘ swap) = BelnapFour.neg (toBelnap g) := by
+  rcases four_corners_exhaustive g with rfl | rfl | rfl | rfl <;> rfl
+
+/-- `Statement:` every `Prop`-valued predicate on `Pole` is the fixed-point predicate of some corner
+    iff excluded middle holds. -/
+theorem fixedSet_surj_iff_em :
+    (∀ P : Pole → Prop, ∃ g : Pole → Pole, ∀ p, P p ↔ g p = p) ↔ ∀ Q : Prop, Q ∨ ¬ Q := by
+  constructor
+  · intro h Q
+    obtain ⟨g, hg⟩ := h fun p => match p with
+      | zero => Q
+      | infty => False
+    have hz := hg zero
+    by_cases hq : g zero = zero
+    · exact Or.inl (hz.2 hq)
+    · exact Or.inr fun q => hq (hz.1 q)
+  · intro em P
+    rcases em (P zero) with h0 | h0 <;> rcases em (P infty) with h1 | h1
+    · exact ⟨cornerId, fun p => by
+        cases p
+        exacts [⟨fun _ => rfl, fun _ => h0⟩, ⟨fun _ => rfl, fun _ => h1⟩]⟩
+    · exact ⟨cornerZero, fun p => by
+        cases p
+        exacts [⟨fun _ => rfl, fun _ => h0⟩, ⟨fun h => absurd h h1, fun h => nomatch h⟩]⟩
+    · exact ⟨cornerInfty, fun p => by
+        cases p
+        exacts [⟨fun h => absurd h h0, fun h => nomatch h⟩, ⟨fun _ => rfl, fun _ => h1⟩]⟩
+    · exact ⟨swap, fun p => by
+        cases p
+        exacts [⟨fun h => absurd h h0, fun h => nomatch h⟩, ⟨fun h => absurd h h1, fun h => nomatch h⟩]⟩
+
+-- Statement: negation moves `f` and `t` and fixes `n` and `b`. Reading: `trLE_neg_iff` reverses the
+-- truth order, where a fixed end would leave one point (`eq_of_antitone_involutive_isBot`,
+-- `ZeroParadox/Die.lean` § XV); `klLE_neg_iff` keeps the knowledge order, whose ends it fixes.
+example : BelnapFour.neg .f ≠ .f ∧ BelnapFour.neg .t ≠ .t ∧
+    BelnapFour.neg .n = .n ∧ BelnapFour.neg .b = .b := by decide
+
+end Pole
 end ZeroParadox
 
 section PurityCheck
@@ -574,4 +729,22 @@ open ZeroParadox.Pole
 #print axioms not_not_dnegLayer_iff
 #print axioms eq_cornerId_of_monotone_bijective
 #print axioms eq_swap_of_antitone_bijective
+#print axioms ZeroParadox.BelnapFour
+#print axioms ZeroParadox.BelnapFour.toBoolPair
+#print axioms ZeroParadox.BelnapFour.klLE
+#print axioms ZeroParadox.BelnapFour.trLE
+#print axioms ZeroParadox.BelnapFour.neg
+#print axioms ZeroParadox.BelnapFour.neg_fixed_iff
+#print axioms ZeroParadox.BelnapFour.klLE_extremes
+#print axioms ZeroParadox.BelnapFour.klLE_neg_iff
+#print axioms ZeroParadox.BelnapFour.trLE_neg_iff
+#print axioms toBelnap
+#print axioms toBelnap_corners
+#print axioms toBoolPair_toBelnap
+#print axioms ofBelnap
+#print axioms belnapEquiv
+#print axioms klLE_toBelnap_iff
+#print axioms trLE_toBelnap_iff
+#print axioms toBelnap_swap_conj
+#print axioms fixedSet_surj_iff_em
 end PurityCheck

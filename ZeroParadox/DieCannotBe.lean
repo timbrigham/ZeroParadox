@@ -190,6 +190,15 @@ example (σ : Type) : ZeroParadox.TriStep σ ≃ Option (Option σ) where
 #check @ZeroParadox.isBot_and_isTop_iff          -- Statement: in a partial order, `x` is least and greatest iff every point is `x`
 #check @ZeroParadox.withBot_bot_isBot_and_isTop_iff -- Statement: ⊥ of `WithBot σ` is also greatest iff `σ` is empty
 #check @ZeroParadox.withTop_top_isBot_and_isTop_iff -- Statement: ⊤ of `WithTop σ` is also least iff `σ` is empty
+#check @ZeroParadox.inter_subset_of_mem_lowerBounds_upperBounds -- Statement: in a partial order, if `a` is a lower bound of `A` and an upper bound of `B`, every point of `A ∩ B` is `a`
+#check @Set.subsingleton_of_isLUB_le_isGLB       -- Statement: Mathlib, a greatest lower bound `a` and a least upper bound `b ≤ a` of one set make it a subsingleton
+#check @ZeroParadox.epsilon0_faces_disjoint      -- Statement: no tower stage is fixed by `α ↦ ω^α`, ε₀ is not a stage, and neither set is a subsingleton
+-- Reading: INVARIANT under the order dual, which exchanges lower and upper bounds and keeps `A ∩ B`.
+-- One set least and greatest, or least and least upper bound, collapses to a point; two sets collapse
+-- only on their overlap. ε₀'s two faces (`epsilon0_min_eq_max`) sit on disjoint sets, so nothing
+-- collapses there.
+#check @ZeroParadox.eq_of_antitone_involutive_isBot -- Statement: in a partial order, an antitone involution fixing a least point leaves one point
+#check @ZeroParadox.eq_of_antitone_involutive_isTop -- Statement: the same at a greatest point; CONTROLS on `Bool` in the home file (`not`, `id`)
 -- Statement: two adjoined points give, on any `σ`, a ⊥ and a ⊤ that differ: in `WithBot (WithTop σ)`
 -- the outer `none` and `some none`.
 example (σ : Type) [LE σ] :
@@ -3804,6 +3813,16 @@ example : (fun i : Fin 3 => i + 1) ≠ (fun i => i + 2) ∧
 #check @ZeroParadox.Pole.pole_polarity_swap      -- Statement: for every motion on `Pole`, raising under `poleViewSwap` is lowering under `poleView`
 #check @ZeroParadox.Pole.eq_cornerId_of_monotone_bijective -- Statement: a bijection of `Pole` monotone for `poleView` is `cornerId`
 #check @ZeroParadox.Pole.eq_swap_of_antitone_bijective -- Statement: a bijection of `Pole` antitone for `poleView` is `swap`; CONTROL in the home file: both collapses are monotone and antitone
+#check @ZeroParadox.Pole.toBelnap_corners        -- Statement: by the points each fixes, `cornerZero ↦ t`, `cornerInfty ↦ f`, `cornerId ↦ b` (both), `swap ↦ n` (neither) of `BelnapFour`
+#check @ZeroParadox.Pole.belnapEquiv             -- Statement: that map is an equivalence `(Pole → Pole) ≃ BelnapFour`
+#check @ZeroParadox.Pole.klLE_toBelnap_iff       -- Statement: the knowledge order between values is inclusion of the sets of fixed points
+#check @ZeroParadox.BelnapFour.klLE_extremes     -- Statement: `n` is least and `b` greatest in the knowledge order
+#check @ZeroParadox.Pole.trLE_toBelnap_iff       -- Statement: the truth order: fixing `zero` passes up, fixing `infty` passes down
+#check @ZeroParadox.Pole.toBelnap_swap_conj      -- Statement: conjugating by `swap` is Belnap negation, which fixes exactly `b` and `n` (`neg_fixed_iff`)
+#check @ZeroParadox.Pole.fixedSet_surj_iff_em    -- Statement: every `Prop`-valued predicate on `Pole` is some corner's fixed-point predicate iff excluded middle (no axioms)
+-- Reading (cited, not claimed): the encoding is `BelnapFour.toBoolPair` of google-deepmind/formal-papers
+-- (`PaperLib/Order/Lattice/BelnapBilattice.lean`, commit `73c76b4`); the negation is Cantú and Figallo,
+-- arXiv:2304.11626, Remark 3.1, p. 6. The four corners are the four unary truth functions of `Bool`.
 #check @ZeroParadox.pole_corner_kolmogorov        -- Statement: letterwise on bit strings, every corner's plain complexity bound runs forward; the bound back holds iff the corner is bijective (`ZeroParadox/Computability/IterateComplexity.lean` § IV)
 #check @ZeroParadox.towerToZp2Hom                -- Statement: `cnfToZp2` maps the steps of `ofFun omegaPowNote` on `NONote` to those of `ofFun towerImageStep` on ℤ_[2]
 #check @ZeroParadox.towerToOrdHom                -- Statement: `NONote.repr` maps the same steps to those of `ofFun (ω^·)` on `Ordinal`
