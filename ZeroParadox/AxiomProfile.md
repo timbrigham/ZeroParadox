@@ -83,8 +83,8 @@ member, also written in framework source; and so do the theorems of cases 7 to 1
 `MemGraph.flipLoops_flipLoops`, `Motion.not_acc_iff_reaches_cycle`, `orbit_dichotomy`,
 `bot_covBy_top_two`). Four of those are inherited as well, through library lemmas their proofs call
 that carry `Classical.choice`: `shift_of_not_eventuallyConst` through
-`Classical.not_not._simp_2` (declared in `Mathlib.Tactic.Push`, the equation form of Lean core's
-`Classical.not_not`, reached by the proof's `push Not`; an auto-generated name, measured 2026-12-11), `Motion.not_acc_iff_reaches_cycle` through Mathlib's
+`Classical.not_not._simp_2` (an auto-generated name, declared in `Mathlib.Tactic.Push`, the equation
+form of Lean core's `Classical.not_not`, reached by the proof's `push Not`; measured 2026-12-11), `Motion.not_acc_iff_reaches_cycle` through Mathlib's
 `Finite.wellFounded_of_trans_of_irrefl`, `orbit_dichotomy` through Mathlib's
 `Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`, and
 `bot_covBy_top_two` through Mathlib's `eq_or_ne` (measured 2026-12-10, as the PROVENANCE comment in

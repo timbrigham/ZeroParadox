@@ -14,10 +14,11 @@ nothing of its own and only `#check`s already-proved results, so building it rec
 cites; it is a curated map of what is established, not a source of new claims.
 
 **On the central claim (read this first).** The organizing thesis is that one structural role, the diagonal
-fixed point, recurs across several domains, and which point fills it is settled domain by domain (in
-well-founded set theory none does, `zfset_quine_role_unoccupied`); the faces proved are indexed in
-`BottomCannotBe.lean` and the other `*CannotBe.lean` indexes. What is **proved** is the *membership* and the *recurrence of
-the slot structure*. The reading that the various bottoms are *one object* is retired as ill-typed (object
+fixed point (after Lawvere 1969), recurs across several domains, and which point fills it is settled domain
+by domain (in well-founded set theory none does, `zfset_quine_role_unoccupied`); the faces proved are indexed
+in `ZeroParadox/BottomCannotBe.lean`, `ZeroParadox/DiagonalFixedPoint.lean` and the other
+`ZeroParadox/**/*CannotBe.lean` indexes. What is **proved** is the *membership* and the *recurrence of
+the slot structure*. The reading that the occupants of that role, the various bottoms, are *one object* is retired as ill-typed (object
 equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
 principle see Ahrens and North, "Univalent foundations and the equivalence principle", arXiv:2202.01892,
 § 2, as `CLAIMS.md` cites it); what separates the members
