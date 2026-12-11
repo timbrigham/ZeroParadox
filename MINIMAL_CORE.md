@@ -28,7 +28,7 @@ Nothing is left unproven (0 `sorry`). And you do not have to take anyone's word 
 
 ## What it shows
 
-The framework's central claim is that one structure - a **diagonal fixed point** (the point that is its own image under a self-map; the home of the classical self-reference arguments, after Lawvere 1969) - sits at the bottom of several mathematical fields, and that a forced one-way transition off it - the **snap**, this project's shorthand - is a theorem. The minimal core puts that structure on minimal witnesses:
+The framework's central claim is that one structure - a **diagonal fixed point** (the point that is its own image under a self-map; the home of the classical self-reference arguments, after Lawvere 1969) - recurs as a role in several mathematical fields, filled field by field and in well-founded set theory by nothing (`zfset_quine_role_unoccupied`), with the faces proved indexed in [`ZeroParadox/BottomCannotBe.lean`](ZeroParadox/BottomCannotBe.lean) and [`ZeroParadox/DiagonalFixedPoint.lean`](ZeroParadox/DiagonalFixedPoint.lean), and that a forced one-way transition off it - the **snap**, this project's shorthand - is a theorem. The minimal core puts that structure on minimal witnesses:
 
 - **The engine** - Lawvere's diagonal: self-reference, once it closes, forces a fixed point (formally, a point-surjection forces every self-map to have one). Its seed - that negation has no fixed point - is the wall side, the same argument failing to close.
 - **The wall and the floor** - a classifier, relative to whichever class of self-maps you admit, that sorts the two: where self-reference *cannot* close (the **wall** - Cantor, Russell, Turing, Tarski) and where it *does*, landing on a self-referential bottom element (the **floor**).

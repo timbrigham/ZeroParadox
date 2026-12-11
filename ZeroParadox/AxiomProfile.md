@@ -81,10 +81,10 @@ member, also written in framework source; and so do the theorems of cases 7 to 1
 `Classical.byContradiction` each (`machine_trichotomy`, `exists_startBit_iff`, `tapeIso_fires_iff`,
 `exists_first_nonzero`, `shift_of_not_eventuallyConst`, `Motion.three_of_not_runClose`,
 `MemGraph.flipLoops_flipLoops`, `Motion.not_acc_iff_reaches_cycle`, `orbit_dichotomy`,
-`bot_covBy_top_two`). Four of those are inherited as well, through a library lemma the proof calls
-that carries `Classical.choice`: `shift_of_not_eventuallyConst` through
+`bot_covBy_top_two`). Four of those are inherited as well, through library lemmas their proofs call
+that carry `Classical.choice`: `shift_of_not_eventuallyConst` through
 `Classical.not_not._simp_2` (declared in `Mathlib.Tactic.Push`, the equation form of Lean core's
-`Classical.not_not`, reached by the proof's `push Not`, measured 2026-12-11), `Motion.not_acc_iff_reaches_cycle` through Mathlib's
+`Classical.not_not`, reached by the proof's `push Not`; an auto-generated name, measured 2026-12-11), `Motion.not_acc_iff_reaches_cycle` through Mathlib's
 `Finite.wellFounded_of_trans_of_irrefl`, `orbit_dichotomy` through Mathlib's
 `Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`, and
 `bot_covBy_top_two` through Mathlib's `eq_or_ne` (measured 2026-12-10, as the PROVENANCE comment in
@@ -120,7 +120,7 @@ provenance: `fixedPointFree_of_nontrivial` and the die's `botCovered_botInterval
 framework's own bare `classical` (the last also `Classical.choose`, directly), and
 `MemGraph.loopDeadEnds_same_omegaLoop` a `by_cases` written in framework source, and the theorems of
 cases 7 to 13 a `by_cases`, `by_contra` or `Classical.byContradiction` written there, four of them
-also a library lemma's (above), while well-order comparability spends **Mathlib's**, in
+also library lemmas' (above), while well-order comparability spends **Mathlib's**, in
 `InitialSeg.total`. **So, on § IV's premise, an
 inherited dependence can be essential**, and *inherited* is not a synonym for *removable*.
 
@@ -133,7 +133,7 @@ inherited dependence can be essential**, and *inherited* is not a synonym for *r
 The row answers necessity: **essential** means that the principle a theorem proves needs
 `Classical.choice` at all, on § IV's premise. The column answers provenance: where the proof in hand
 takes its choice from. In the essential row neither column names a route that is itself shown
-necessary: for the four theorems in both columns of that row, the library lemma is one route their
+necessary: for the four theorems in both columns of that row, the library lemmas are one route their
 proofs take, and the framework's own `by_cases`, `by_contra` or `Classical.byContradiction` is another,
 and the reduction says only that, on that premise, every proof of the principle reaches
 `Classical.choice` by some route. In the statement-carried row the inherited dependence is forced by
