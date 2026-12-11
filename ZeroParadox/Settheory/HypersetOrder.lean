@@ -841,6 +841,18 @@ theorem loopDeadEnds_same_omegaLoop (A : MemGraph n) : Same A.loopDeadEnds omega
   · obtain ⟨x, hx⟩ := h; exact ⟨x, Or.inl hx⟩
   · exact ⟨b, Or.inr ⟨rfl, fun x hx => h ⟨x, hx⟩⟩⟩
 
+/-- `Statement:` if `loopDeadEnds A` is `Same` as `omegaLoop` for every `A : MemGraph n` and every
+    `n`, excluded middle holds; the reduction runs on one node that is a member of itself exactly
+    when `p` holds. -/
+theorem em_of_loopDeadEnds_same_omegaLoop
+    (h : ∀ (n : ℕ) (A : MemGraph n), Same A.loopDeadEnds omegaLoop) :
+    ∀ p : Prop, p ∨ ¬ p := by
+  intro p
+  obtain ⟨_, h | ⟨-, h⟩⟩ := (same_omegaLoop_iff _).1 (h 1 ⟨fun _ _ => p, 0⟩) 0
+    Relation.ReflTransGen.refl
+  · exact Or.inl h
+  · exact Or.inr (h 0)
+
 /-- `Statement:` `loopDeadEnds` sends any two graphs to `Same` graphs, while `wfPart zeroStar` is
     `Same` as `one` and not as `empty`. `Reading:` ∅ to Ω is well defined on sets and forgets
     everything; Ω to ∅ by pruning keeps the well-founded part. -/
@@ -1031,6 +1043,7 @@ open ZeroParadox MemGraph
 #print axioms loopDeadEnds
 #print axioms loopDeadEnds_empty
 #print axioms loopDeadEnds_same_omegaLoop
+#print axioms em_of_loopDeadEnds_same_omegaLoop
 #print axioms loopDeadEnds_const_wfPart_not
 #print axioms flipLoops
 #print axioms flipLoops_flipLoops

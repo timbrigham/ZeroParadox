@@ -36,6 +36,7 @@ import ZeroParadox.Settheory.QuineDichotomy
 import ZeroParadox.Category.LawvereTaboo
 import ZeroParadox.Ordinal.OrdinalChoiceEssential
 import ZeroParadox.Die
+import ZeroParadox.Settheory.HypersetOrder
 
 
 /-!
@@ -64,17 +65,19 @@ than measurements. Full argument: `ZeroParadox/AxiomProfile.md`. -/
 section FrameworkOwnChoice
 
 -- PROVENANCE: bare `classical`s written in framework source (`ZeroParadox/Category/Lawvere.lean`,
--- `ZeroParadox/Die.lean`), not inherited.
+-- `ZeroParadox/Die.lean`), and a `by_cases` (`ZeroParadox/Settheory/HypersetOrder.lean`), not inherited.
 #print axioms ZeroParadox.fixedPointFree_of_nontrivial   -- [propext, Classical.choice, Quot.sound]
 #print axioms ZeroParadox.botCovered_botIntervalTwo_classical -- [propext, Classical.choice, Quot.sound]
 #print axioms ZeroParadox.Motion.registeredDecidable_of_classical -- [propext, Classical.choice, Quot.sound]
 #print axioms ZeroParadox.Motion.selectedTotal_of_classical -- [propext, Classical.choice, Quot.sound]
+#print axioms ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop -- [propext, Classical.choice, Quot.sound]
 -- NECESSITY: one reduction to a taboo per principle, each CHOICE-FREE, about the ∀-closed principle
 -- that each declaration above proves, in the same order.
 #print axioms ZeroParadox.wem_of_fixedPointFree          -- [propext, Quot.sound]
 #print axioms ZeroParadox.wem_of_botCovered_botIntervalTwo -- [propext]
 #print axioms ZeroParadox.Motion.em_of_registeredDecidable -- does not depend on any axioms
 #print axioms ZeroParadox.Motion.em_of_selectedData      -- [propext, Quot.sound]
+#print axioms ZeroParadox.MemGraph.em_of_loopDeadEnds_same_omegaLoop -- [propext]
 -- NECESSITY for well-order comparability, whose choice is MATHLIB's, so an INHERITED dependence can
 -- be essential too, on § IV's premise.
 #print axioms ZeroParadox.em_of_wellOrder_comparable     -- [propext, Quot.sound]

@@ -23,6 +23,7 @@ import ZeroParadox.Valuation.TowerTape
 import ZeroParadox.Information.PoleWithinEnsemble
 import ZeroParadox.Settheory.ForkSchema
 import ZeroParadox.Category.WellFoundedCoalgebra
+import ZeroParadox.Settheory.HypersetOrder
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
@@ -451,7 +452,7 @@ example {σ : Type} [PartialOrder σ] [OrderBot σ] [NoMaxOrder σ] :
 
 /-! ## § IV. The ESSENTIAL cases — reductions to taboos, and the premise they rest on
 
-The arrow runs from each principle (cases 1 to 5 below) to its taboo, so each theorem speaks of the
+The arrow runs from each principle (cases 1 to 6 below) to its taboo, so each theorem speaks of the
 principle, not of any one proof of it. ESSENTIAL, in the sense of § "Accidental versus essential" of
 `ZeroParadox/Category/ChoiceCannotBe.md`, means that no proof of the principle in Lean's choice-free
 fragment (the kernel with `propext` and `Quot.sound` as its only axioms) exists, GIVEN that the taboo
@@ -461,15 +462,16 @@ taboo. No case is an independence result, and none says the framework's overall 
 is essential. -/
 
 -- Each case is a reduction proved without `Classical.choice` (at most `[propext, Quot.sound]`), from a
--- classical principle the framework uses (cases 1 and 2) or states and proves (cases 3 to 5) to a
+-- classical principle the framework uses (cases 1 and 2) or states and proves (cases 3 to 6) to a
 -- constructive taboo. For cases 3 to 5 the classical theorem is a class-level witness that no other
 -- framework proof names (name grep over `ZeroParadox/**/*.lean`, 2026-10-18: purity, index,
 -- non-vacuity and `ZeroParadox/AxiomProfile.lean` sites only). Case 1 from comparability of
 -- well-orders to excluded middle, case 2 from the fixed-point-free principle over arbitrary `Type` to
 -- weak excluded middle, case 3 from the die's cut-to-piece at ⊥ of `α`, over every partial order `α`
 -- with a least element on a `Type`, to weak excluded middle, case 4 from a decision of where UP is
--- defined on every motion on a `Type` to excluded middle, and case 5 from a data selector of OVER on
--- every such motion to excluded middle.
+-- defined on every motion on a `Type` to excluded middle, case 5 from a data selector of OVER on
+-- every such motion to excluded middle, and case 6 from every membership graph with a self-loop added at
+-- each node without a member being `Same` as `omegaLoop` to excluded middle.
 
 -- ESSENTIAL CASE 1 — comparability of well-orders implies EXCLUDED MIDDLE. Mathlib's `le_total` on
 -- `Ordinal` has exactly this shape, which is what puts it in the framework's path.
@@ -614,6 +616,23 @@ example : ∀ (β : Type) (M : ZeroParadox.Motion β), M.SelectedData :=
 #check @ZeroParadox.Motion.selectedTotal_of_fun
 -- Statement: and one given by an `Option`-valued function, with `[propext]`
 #check @ZeroParadox.Motion.selectedTotal_of_option
+
+-- Statement: ESSENTIAL CASE 6 — if `loopDeadEnds A` (a self-loop added at each node without a member)
+-- is `Same` as `omegaLoop` for every `A : MemGraph n` and every `n`, excluded middle holds; measured
+-- `[propext]`. Its hypothesis is the ∀-closure of `ZeroParadox/Settheory/HypersetOrder.lean`'s
+-- `MemGraph.loopDeadEnds_same_omegaLoop`, whose `by_cases` on whether a node has a member is written in
+-- framework source, and which instantiates to it (next `example`); so that theorem's `Classical.choice`
+-- is essential in the sense of the header above, and on its premise. Unlike cases 3 to 5, that theorem
+-- is named by another framework proof, `MemGraph.loopDeadEnds_const_wfPart_not`. The hypothesis alone
+-- measures `[propext]` (statement control, 2026-12-10), so its `Classical.choice` is not
+-- STATEMENT-CARRIED.
+#check @ZeroParadox.MemGraph.em_of_loopDeadEnds_same_omegaLoop
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (n : ℕ) (A : ZeroParadox.MemGraph n),
+    ZeroParadox.MemGraph.Same A.loopDeadEnds ZeroParadox.MemGraph.omegaLoop :=
+  fun _ A => ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop A
+-- Statement: every `loopDeadEnds A` is `Same` as `omegaLoop`, proved with `by_cases`
+#check @ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop
 
 /-! ## § V. Per instance free, uniform a taboo — pointers
 
