@@ -934,6 +934,67 @@ theorem flipLoops_flipLoops (A : MemGraph n) : A.flipLoops.flipLoops = A := by
       · intro h
         exact Or.inl ⟨(hb a).2 h, fun h' => h1 (hsame.1 h')⟩
 
+/-- `Statement:` if `flipLoops` is an involution on every `MemGraph n` and every `n`, excluded middle
+    holds; the reduction gives `¬¬ q → q` on one node that is a member of itself exactly when `q`
+    holds, which `flipLoops` twice makes a member of itself exactly when `¬¬ q` holds. -/
+theorem em_of_flipLoops_flipLoops
+    (h : ∀ (n : ℕ) (A : MemGraph n), A.flipLoops.flipLoops = A) :
+    ∀ p : Prop, p ∨ ¬ p := by
+  have dne : ∀ q : Prop, ¬ ¬ q → q := by
+    intro q hnn
+    have e : (MemGraph.flipLoops (MemGraph.flipLoops ⟨fun _ _ => q, 0⟩ : MemGraph 1)).edge 0 0 =
+        q := congrArg (fun B : MemGraph 1 => B.edge 0 0) (h 1 ⟨fun _ _ => q, 0⟩)
+    refine e ▸ Or.inr ⟨rfl, fun x hx => ?_⟩
+    rcases hx with ⟨hq, hn⟩ | ⟨_, hall⟩
+    · exact hn fun _ => ⟨fun _ => Subsingleton.elim _ _, fun _ => hq⟩
+    · exact hnn (hall 0)
+  exact fun p => dne _ fun hn => hn (Or.inr fun hp => hn (Or.inl hp))
+
+-- The `DecidableRel` binder is kept in the type on purpose: the proof's `by_cases` uses it, and the
+-- PurityCheck prints the footprint that binder buys.
+set_option linter.unusedDecidableInType false in
+/-- `Statement:` with `DecidableRel A.edge`, `flipLoops` is an involution on `A`; the proof is
+    `flipLoops_flipLoops`'s. -/
+theorem flipLoops_flipLoops_of_decidableRel (A : MemGraph n) [DecidableRel A.edge] :
+    A.flipLoops.flipLoops = A := by
+  obtain ⟨e, r⟩ := A
+  show MemGraph.mk _ _ = MemGraph.mk _ _
+  congr 1
+  funext a b
+  apply propext
+  by_cases h1 : ∀ x, e x b ↔ x = b
+  · have hn : ∀ x, ¬ ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)) := by
+      rintro x (⟨_, h⟩ | ⟨_, h⟩)
+      · exact h h1
+      · exact h b ((h1 b).2 rfl)
+    constructor
+    · rintro (⟨h, _⟩ | ⟨rfl, _⟩)
+      · exact absurd h (hn a)
+      · exact (h1 a).2 rfl
+    · intro h
+      exact Or.inr ⟨(h1 a).1 h, hn⟩
+  · by_cases h0 : ∀ x, ¬ e x b
+    · have hb : ∀ x, ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)) ↔ x = b :=
+        fun x => ⟨fun h => h.elim (fun h => absurd h.1 (h0 x)) And.left,
+          fun h => Or.inr ⟨h, h0⟩⟩
+      constructor
+      · rintro (⟨_, hn⟩ | ⟨rfl, h⟩)
+        · exact absurd hb hn
+        · exact absurd ((hb a).2 rfl) (h a)
+      · intro h; exact absurd h (h0 a)
+    · have hb : ∀ x, ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)) ↔ e x b :=
+        fun x => ⟨fun h => h.elim And.left (fun h => absurd h.2 h0), fun h => Or.inl ⟨h, h1⟩⟩
+      have hsame : (∀ x, ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)) ↔ x = b)
+          ↔ ∀ x, e x b ↔ x = b := forall_congr' fun x => by rw [hb x]
+      have hnone : (∀ x, ¬ ((e x b ∧ ¬ ∀ x, e x b ↔ x = b) ∨ (x = b ∧ ∀ y, ¬ e y b)))
+          ↔ ∀ x, ¬ e x b := forall_congr' fun x => by rw [hb x]
+      constructor
+      · rintro (⟨h, _⟩ | ⟨_, h⟩)
+        · exact (hb a).1 h
+        · exact absurd (hnone.1 h) h0
+      · intro h
+        exact Or.inl ⟨(hb a).2 h, fun h' => h1 (hsame.1 h')⟩
+
 /-- `Statement:` `flipLoops omegaLoop = empty`, as graphs. -/
 theorem flipLoops_omegaLoop : omegaLoop.flipLoops = empty := by
   show MemGraph.mk _ _ = MemGraph.mk _ _
@@ -1072,6 +1133,8 @@ open ZeroParadox MemGraph
 #print axioms loopDeadEnds_const_wfPart_not
 #print axioms flipLoops
 #print axioms flipLoops_flipLoops
+#print axioms em_of_flipLoops_flipLoops
+#print axioms flipLoops_flipLoops_of_decidableRel
 #print axioms flipLoops_omegaLoop
 #print axioms flipLoops_omegaPair
 #print axioms flipLoops_not_same

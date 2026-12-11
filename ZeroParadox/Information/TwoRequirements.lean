@@ -865,6 +865,58 @@ theorem shift_of_not_eventuallyConst {w : ℕ → Bool} (h : ¬ EventuallyConstT
     rw [Nat.sub_add_cancel hk] at this
     cases hw : w k <;> simp_all [bitDigit]
 
+/-- `Statement:` if `shift_of_not_eventuallyConst` holds for every `w : ℕ → Bool` and every `n`,
+    Markov's principle holds, as in `mp_of_exists_startBit_iff`
+    (`ZeroParadox/Information/StartBit.lean`); the reduction runs on the tape that is `true` at odd
+    `k` once `r` has been `true` at or below `k`, and `false` everywhere else. -/
+theorem mp_of_shift_of_not_eventuallyConst
+    (h : ∀ w : ℕ → Bool, ¬ EventuallyConstTape w → ∀ n : ℕ,
+      (∃ i, bitDigit (w (i + n)) ≠ 0) ∧ (∃ i, bitDigit (w (i + n)) = 0)) :
+    ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true := by
+  intro r hnn
+  obtain ⟨fired, hf0, hfs⟩ : ∃ f : ℕ → Bool, f 0 = r 0 ∧ ∀ m, f (m + 1) = (f m || r (m + 1)) :=
+    ⟨fun n => Nat.rec (motive := fun _ => Bool) (r 0) (fun m acc => acc || r (m + 1)) n, rfl,
+      fun _ => rfl⟩
+  have fired_iff : ∀ n, fired n = true ↔ ∃ k, k ≤ n ∧ r k = true := by
+    intro n
+    induction n with
+    | zero =>
+      rw [hf0]
+      refine ⟨fun h => ⟨0, le_rfl, h⟩, fun ⟨k, hk, h⟩ => ?_⟩
+      obtain rfl : k = 0 := Nat.le_zero.1 hk
+      exact h
+    | succ m ih =>
+      rw [hfs, Bool.or_eq_true]
+      constructor
+      · rintro (h | h)
+        · obtain ⟨k, hk, hr⟩ := ih.1 h; exact ⟨k, Nat.le_succ_of_le hk, hr⟩
+        · exact ⟨m + 1, le_rfl, h⟩
+      · rintro ⟨k, hk, hr⟩
+        rcases Nat.lt_or_ge k (m + 1) with hlt | hge
+        · exact Or.inl (ih.2 ⟨k, Nat.le_of_lt_succ hlt, hr⟩)
+        · obtain rfl : k = m + 1 := Nat.le_antisymm hk hge
+          exact Or.inr hr
+  have hnec : ¬ EventuallyConstTape (fun k => fired k && Nat.bodd k) := by
+    rintro ⟨N, b, hb⟩
+    apply hnn
+    rintro ⟨j, hj⟩
+    have e1 : fired (N + j) = true := (fired_iff _).2 ⟨j, Nat.le_add_left _ _, hj⟩
+    have e2 : fired (N + j + 1) = true :=
+      (fired_iff _).2 ⟨j, Nat.le_succ_of_le (Nat.le_add_left _ _), hj⟩
+    have h1 := hb (N + j) (Nat.le_add_right _ _)
+    have h2 := hb (N + j + 1) (Nat.le_succ_of_le (Nat.le_add_right _ _))
+    simp only [e1, e2, Bool.true_and, Nat.bodd_succ] at h1 h2
+    rw [← h1] at h2
+    cases hbo : Nat.bodd (N + j) <;> rw [hbo] at h2 <;> cases h2
+  obtain ⟨⟨i, hi⟩, -⟩ := h _ hnec 0
+  rw [Nat.add_zero] at hi
+  have hfi : fired i = true := by
+    cases hf : fired i with
+    | true => rfl
+    | false => exact absurd (by simp only [hf, Bool.false_and]; rfl) hi
+  obtain ⟨k, -, hk⟩ := (fired_iff i).1 hfi
+  exact ⟨k, hk⟩
+
 /-- `Statement:` a tape that is not eventually constant lands strictly inside (0, 1) at no dyadic
 rational. The converse direction is `dyadic_of_eventuallyConst`. -/
 theorem interior_of_not_eventuallyConst {w : ℕ → Bool} (h : ¬ EventuallyConstTape w) :
@@ -1140,6 +1192,7 @@ open ZeroParadox
 #print axioms ofDigits_two_lt_one
 #print axioms ofDigits_two_partial_nat
 #print axioms shift_of_not_eventuallyConst
+#print axioms mp_of_shift_of_not_eventuallyConst
 #print axioms interior_of_not_eventuallyConst
 #print axioms dyadic_of_eventuallyConst
 #print axioms not_eventuallyConst_iff_not_dyadic

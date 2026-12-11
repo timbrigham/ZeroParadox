@@ -24,6 +24,12 @@ import ZeroParadox.Information.PoleWithinEnsemble
 import ZeroParadox.Settheory.ForkSchema
 import ZeroParadox.Category.WellFoundedCoalgebra
 import ZeroParadox.Settheory.HypersetOrder
+import ZeroParadox.Computability.Occurrence
+import ZeroParadox.Information.StartBit
+import ZeroParadox.Valuation.TowerTapeSnap
+import ZeroParadox.Valuation.CellsJoint
+import ZeroParadox.Order.OrbitDichotomy
+import ZeroParadox.Settheory.ForkDuality
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
@@ -452,7 +458,7 @@ example {σ : Type} [PartialOrder σ] [OrderBot σ] [NoMaxOrder σ] :
 
 /-! ## § IV. The ESSENTIAL cases — reductions to taboos, and the premise they rest on
 
-The arrow runs from each principle (cases 1 to 6 below) to its taboo, so each theorem speaks of the
+The arrow runs from each principle (cases 1 to 13 below) to its taboo, so each theorem speaks of the
 principle, not of any one proof of it. ESSENTIAL, in the sense of § "Accidental versus essential" of
 `ZeroParadox/Category/ChoiceCannotBe.md`, means that no proof of the principle in Lean's choice-free
 fragment (the kernel with `propext` and `Quot.sound` as its only axioms) exists, GIVEN that the taboo
@@ -462,7 +468,7 @@ taboo. No case is an independence result, and none says the framework's overall 
 is essential. -/
 
 -- Each case is a reduction proved without `Classical.choice` (at most `[propext, Quot.sound]`), from a
--- classical principle the framework uses (cases 1 and 2) or states and proves (cases 3 to 6) to a
+-- classical principle the framework uses (cases 1 and 2) or states and proves (cases 3 to 13) to a
 -- constructive taboo. For cases 3 to 5 the classical theorem is a class-level witness that no other
 -- framework proof names (name grep over `ZeroParadox/**/*.lean`, 2026-10-18: purity, index,
 -- non-vacuity and `ZeroParadox/AxiomProfile.lean` sites only). Case 1 from comparability of
@@ -470,8 +476,14 @@ is essential. -/
 -- weak excluded middle, case 3 from the die's cut-to-piece at ⊥ of `α`, over every partial order `α`
 -- with a least element on a `Type`, to weak excluded middle, case 4 from a decision of where UP is
 -- defined on every motion on a `Type` to excluded middle, case 5 from a data selector of OVER on
--- every such motion to excluded middle, and case 6 from every membership graph with a self-loop added at
--- each node without a member being `Same` as `omegaLoop` to excluded middle.
+-- every such motion to excluded middle, case 6 from every membership graph with a self-loop added at
+-- each node without a member being `Same` as `omegaLoop` to excluded middle, case 7 from the
+-- halted / looping-in-place / stepping-onward trichotomy of every `σ → Option σ` to excluded middle,
+-- case 8 from four statements on bit tapes to Markov's principle, case 9 from three distinct points
+-- off every run with no landing to excluded middle, case 10 from `flipLoops` being an involution to
+-- excluded middle, case 11 from "not accessible iff reached from a cycle" on every finite carrier to
+-- excluded middle, case 12 from the orbit dichotomy to weak excluded middle, and case 13 from
+-- `⊥ ⋖ ⊤` making every point of a bounded order ⊥ or ⊤ to excluded middle.
 
 -- ESSENTIAL CASE 1 — comparability of well-orders implies EXCLUDED MIDDLE. Mathlib's `le_total` on
 -- `Ordinal` has exactly this shape, which is what puts it in the framework's path.
@@ -564,6 +576,8 @@ example : ∀ (β : Type) [PartialOrder β] [OrderBot β],
 -- runs at `Prop`, where ⊥ of `Prop` (`False`) is covered by `True` (`ZeroParadox/Reals/OrderedField.lean`
 -- § 0, which cites the prior art for that `Prop` case).
 #check @ZeroParadox.em_of_covBy_Icc_eq
+-- Statement: the framework-source twin, at ⊥ ⋖ ⊤ of a bounded order, is counted: case 13.
+#check @ZeroParadox.em_of_bot_covBy_top_two
 -- Statement: non-vacuity: Mathlib's `CovBy.Icc_eq` supplies the hypothesis; its footprint is printed next.
 example : ∀ (α : Type) [PartialOrder α] (a b : α), a ⋖ b → Set.Icc a b = {a, b} :=
   fun _ _ _ _ h => h.Icc_eq
@@ -633,6 +647,135 @@ example : ∀ (n : ℕ) (A : ZeroParadox.MemGraph n),
   fun _ A => ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop A
 -- Statement: every `loopDeadEnds A` is `Same` as `omegaLoop`, proved with `by_cases`
 #check @ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop
+
+-- Statement: ESSENTIAL CASE 7 — if `machine_trichotomy` (halted, looping in place, or stepping to
+-- another state) holds for every `f : σ → Option σ` and every `s`, over every `σ : Type`, excluded
+-- middle holds; measured `[propext]`. Its hypothesis is the ∀-closure of
+-- `ZeroParadox/Computability/Occurrence.lean`'s `machine_trichotomy`, whose `by_cases` on `s' = s` is
+-- written in framework source, and which instantiates to it (next `example`); so that theorem's
+-- `Classical.choice` is essential in the sense of the header above, and on its premise. The
+-- hypothesis alone measures no axioms (statement control, 2026-12-10).
+#check @ZeroParadox.em_of_machine_trichotomy
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (σ : Type) (f : σ → Option σ) (s : σ),
+    f s = none ∨ ZeroParadox.LoopsInPlace f s ∨ ∃ s', f s = some s' ∧ s' ≠ s :=
+  fun _ f s => ZeroParadox.machine_trichotomy f s
+#check @ZeroParadox.machine_trichotomy -- Statement: the trichotomy, proved with `by_cases`
+-- Statement: the escape: with `DecidableEq σ` the trichotomy holds with no axioms.
+#check @ZeroParadox.machine_trichotomy_of_decidableEq
+-- Reading: halted or not is a match on `f s` and costs nothing; the reduction spends the next split,
+-- looping in place or moving elsewhere, which is an equality test on states.
+
+-- Statement: ESSENTIAL CASE 8 — Markov's principle: each of four statements on bit tapes, if it holds
+-- for every tape, gives `∀ r : ℕ → Bool, ¬¬ (∃ n, r n = true) → ∃ n, r n = true`, which is
+-- `MarkovPrinciple` (`ZeroParadox/Category/LawvereTaboo.lean` § V; next `example`), and whose place in
+-- the LPO ladder is § II. The four: `exists_startBit_iff` (`ZeroParadox/Information/StartBit.lean`),
+-- measured `[propext]`; `tapeIso_fires_iff` (`ZeroParadox/Valuation/TowerTapeSnap.lean`),
+-- `[propext, Quot.sound]`; `exists_first_nonzero` (`ZeroParadox/Valuation/CellsJoint.lean`),
+-- `[propext]`; `shift_of_not_eventuallyConst` (`ZeroParadox/Information/TwoRequirements.lean`),
+-- `[propext, Quot.sound]`. Each hypothesis is the ∀-closure of that theorem, whose `by_contra` or
+-- `Classical.byContradiction` is written in framework source, and each theorem instantiates to it
+-- (next `example`s); so their `Classical.choice` is essential in the sense of the header above, on
+-- its premise for Markov's principle. The hypotheses alone measure `[propext]`,
+-- `[propext, Quot.sound]`, `[propext]` and `[propext]` (statement controls, 2026-12-10).
+#check @ZeroParadox.mp_of_exists_startBit_iff
+#check @ZeroParadox.mp_of_tapeIso_fires_iff -- Statement: from `tapeIso_fires_iff` to Markov's principle
+#check @ZeroParadox.mp_of_exists_first_nonzero -- Statement: from `exists_first_nonzero` to Markov's principle
+-- Statement: from `shift_of_not_eventuallyConst` to Markov's principle
+#check @ZeroParadox.mp_of_shift_of_not_eventuallyConst
+-- Statement: the conclusion is the corpus's `MarkovPrinciple`, by definition.
+example : ZeroParadox.MarkovPrinciple ↔
+    ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true := Iff.rfl
+-- Statement: non-vacuity: the framework's classical proofs supply the four hypotheses.
+example : ∀ w : ℕ → Bool, (∃ k, w k = true) ↔ w ≠ ⊥ := ZeroParadox.exists_startBit_iff
+example : ∀ y : ZeroParadox.End, (∃ k, ZeroParadox.tapeIso y k = true) ↔ y ≠ ZeroParadox.botEnd :=
+  ZeroParadox.tapeIso_fires_iff
+example : ∀ x : ZeroParadox.End, x ≠ ZeroParadox.botEnd → ∃ m, x m ≠ 0 ∧ ∀ i < m, x i = 0 :=
+  ZeroParadox.exists_first_nonzero
+example : ∀ w : ℕ → Bool, ¬ ZeroParadox.EventuallyConstTape w → ∀ n : ℕ,
+    (∃ i, ZeroParadox.bitDigit (w (i + n)) ≠ 0) ∧ (∃ i, ZeroParadox.bitDigit (w (i + n)) = 0) :=
+  fun _ h n => ZeroParadox.shift_of_not_eventuallyConst h n
+-- Statement: CONTROL, bounded search: below a bound `N`, a tape not `false` everywhere has a witnessed
+-- `true`, with no axioms.
+#check @ZeroParadox.exists_true_of_not_forall_lt_false
+-- Reading: the cost is the unbounded search, not the reading of a bit.
+
+-- Statement: ESSENTIAL CASE 9 — if `three_of_not_runClose` (a run with no landing whose UP values
+-- differ gives three distinct points) holds for every motion on every `α : Type`, excluded middle
+-- holds; measured no axioms. Its hypothesis is the ∀-closure of `ZeroParadox/Die.lean`'s
+-- `Motion.three_of_not_runClose`, whose `by_cases` on where UP is defined is written in framework
+-- source, and which instantiates to it (next `example`); so that theorem's `Classical.choice` is
+-- essential in the sense of the header above, and on its premise. The hypothesis alone measures no
+-- axioms (statement control, 2026-12-10).
+#check @ZeroParadox.Motion.em_of_three_of_not_runClose
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (α : Type) (M : ZeroParadox.Motion α) (s : ℕ → α), (∀ n, ¬ M.IsLanding (s n)) →
+    ∀ n : ℕ, M.up (s n) ≠ M.up (s 0) → ∃ a b c : α, a ≠ b ∧ b ≠ c ∧ a ≠ c :=
+  fun _ _ _ hint _ hne => ZeroParadox.Motion.three_of_not_runClose hint hne
+#check @ZeroParadox.Motion.three_of_not_runClose -- Statement: three points, proved with `by_cases`
+-- Statement: the escape: with UP total, four distinct points, at `[propext, Quot.sound]`.
+#check @ZeroParadox.Motion.four_of_not_runClose
+
+-- Statement: ESSENTIAL CASE 10 — if `flipLoops` is an involution on every `A : MemGraph n` and every
+-- `n`, excluded middle holds; measured `[propext]`. Its hypothesis is the ∀-closure of
+-- `ZeroParadox/Settheory/HypersetOrder.lean`'s `MemGraph.flipLoops_flipLoops`, whose `by_cases` are
+-- written in framework source, and which instantiates to it (next `example`); so that theorem's
+-- `Classical.choice` is essential in the sense of the header above, and on its premise. The hypothesis
+-- alone measures no axioms (statement control, 2026-12-10).
+#check @ZeroParadox.MemGraph.em_of_flipLoops_flipLoops
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (n : ℕ) (A : ZeroParadox.MemGraph n), A.flipLoops.flipLoops = A :=
+  fun _ A => ZeroParadox.MemGraph.flipLoops_flipLoops A
+#check @ZeroParadox.MemGraph.flipLoops_flipLoops -- Statement: the involution, proved with `by_cases`
+-- Statement: the escape: with `DecidableRel A.edge`, the involution at `[propext, Quot.sound]`.
+#check @ZeroParadox.MemGraph.flipLoops_flipLoops_of_decidableRel
+
+-- Statement: ESSENTIAL CASE 11 — if `not_acc_iff_reaches_cycle` (on a finite carrier, not accessible
+-- iff reached from a cycle) holds for every relation on every finite `α : Type`, excluded middle
+-- holds; measured `[propext, Quot.sound]`. Its hypothesis is the ∀-closure of
+-- `ZeroParadox/Die.lean`'s `Motion.not_acc_iff_reaches_cycle`, whose `by_contra` is written in
+-- framework source, and which instantiates to it (next `example`); so that theorem's
+-- `Classical.choice` is essential in the sense of the header above, and on its premise. The hypothesis
+-- alone measures no axioms (statement control, 2026-12-10).
+#check @ZeroParadox.Motion.em_of_not_acc_iff_reaches_cycle
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (α : Type) (r : α → α → Prop) [Finite α] (a : α),
+    ¬ Acc r a ↔ ∃ c, Relation.ReflTransGen r c a ∧ Relation.TransGen r c c :=
+  fun _ r _ _ => ZeroParadox.Motion.not_acc_iff_reaches_cycle r
+#check @ZeroParadox.Motion.not_acc_iff_reaches_cycle -- Statement: the cycle form, proved with `by_contra`
+
+-- Statement: ESSENTIAL CASE 12 — if `orbit_dichotomy` (an invariant set is a subsingleton or
+-- infinite) holds over every `X : Type`, weak excluded middle holds; measured `[propext, Quot.sound]`.
+-- Its hypothesis is the ∀-closure of `ZeroParadox/Order/OrbitDichotomy.lean`'s `orbit_dichotomy`,
+-- whose `by_cases` is written in framework source, and which instantiates to it (next `example`); so
+-- that theorem's `Classical.choice` is essential in the sense of the header above, and on its premise
+-- for weak excluded middle. The hypothesis alone measures no axioms (statement control, 2026-12-10).
+#check @ZeroParadox.wem_of_orbit_dichotomy
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (X : Type) (s : X → X), Function.Injective s → ∀ p : X, s p = p →
+    (∀ (x : X) (n : ℕ), 0 < n → s^[n] x = x → x = p) →
+    ∀ S : Set X, (∀ x ∈ S, s x ∈ S) → S.Subsingleton ∨ S.Infinite :=
+  fun _ s hs p hp hper _ hS => ZeroParadox.orbit_dichotomy s hs p hp hper hS
+#check @ZeroParadox.orbit_dichotomy -- Statement: the orbit dichotomy, proved with `by_cases`
+-- Reading: both disjuncts are negative (`Set.Infinite` is `¬ Set.Finite`), so the taboo reached is the
+-- weak one.
+
+-- Statement: ESSENTIAL CASE 13 — if `bot_covBy_top_two` (`⊥ ⋖ ⊤` makes every point ⊥ or ⊤) holds in
+-- every bounded partial order on a `Type`, excluded middle holds; measured `[propext]`. The reduction
+-- runs at `Prop` ordered by implication, with that order and its bounds passed explicitly (§ III's
+-- instance hazard). Its hypothesis is the ∀-closure of `ZeroParadox/Settheory/ForkDuality.lean`'s
+-- `bot_covBy_top_two`, whose `eq_or_ne` and `Classical.byContradiction` are written in framework
+-- source, and which instantiates to it (next `example`); so that theorem's `Classical.choice` is
+-- essential in the sense of the header above, and on its premise. The hypothesis alone measures no
+-- axioms (statement control, 2026-12-10). `em_of_covBy_Icc_eq`, beside case 3, runs the same
+-- reduction at `False ⋖ True` for Mathlib's `CovBy.Icc_eq`.
+#check @ZeroParadox.em_of_bot_covBy_top_two
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (β : Type) [PartialOrder β] [BoundedOrder β], (⊥ : β) ⋖ ⊤ → ∀ x : β, x = ⊥ ∨ x = ⊤ :=
+  fun _ _ _ h x => ZeroParadox.bot_covBy_top_two h x
+#check @ZeroParadox.bot_covBy_top_two -- Statement: two points, proved with `eq_or_ne`
+-- Statement: the escape: with `DecidableEq`, a cover `a ⋖ b` puts every point of `[a, b]` at `a` or
+-- `b` (the `DecidableEq` `example` in `ZeroParadox/Reals/OrderedField.lean`, before `em_of_covBy_Icc_eq`).
 
 /-! ## § V. Per instance free, uniform a taboo — pointers
 

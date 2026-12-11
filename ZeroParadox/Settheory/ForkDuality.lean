@@ -209,6 +209,27 @@ theorem bot_covBy_top_two {β : Type u} [PartialOrder β] [BoundedOrder β] (h :
   (eq_or_ne x ⊥).imp_right fun h1 =>
     Classical.byContradiction fun h2 => bot_covBy_top_no_middle h x ⟨h1, h2⟩
 
+/-- `Statement:` if `bot_covBy_top_two` holds in every bounded partial order on a `Type`, excluded
+    middle holds; the reduction runs at `Prop` ordered by implication, `False ⋖ True`, with the order
+    and its bounds built in the proof and passed explicitly (the instance hazard of
+    `ZeroParadox/Category/ChoiceCannotBe.lean` § III). -/
+theorem em_of_bot_covBy_top_two
+    (h : ∀ (β : Type) [PartialOrder β] [BoundedOrder β], (⊥ : β) ⋖ ⊤ → ∀ x : β, x = ⊥ ∨ x = ⊤) :
+    ∀ p : Prop, p ∨ ¬ p := by
+  intro p
+  let po : PartialOrder Prop :=
+    { le := fun a b => a → b
+      le_refl := fun _ => id
+      le_trans := fun _ _ _ f g => g ∘ f
+      le_antisymm := fun _ _ f g => propext ⟨f, g⟩ }
+  let bo : @BoundedOrder Prop po.toLE :=
+    { top := True, le_top := fun _ _ => trivial, bot := False, bot_le := fun _ h => h.elim }
+  have hcov : @CovBy Prop po.toLT False True :=
+    ⟨⟨fun h => h.elim, fun h => h trivial⟩, fun c h1 h2 => h1.2 fun hc => h2.2 fun _ => hc⟩
+  rcases @h Prop po bo hcov p with h0 | h1
+  · exact Or.inr fun hp => (cast h0 hp : False)
+  · exact Or.inl (cast h1.symm trivial)
+
 -- `Statement:` the standard name: in a bounded partial order, `⊥ ⋖ ⊤` iff `β` is a simple order
 -- (`bot_covBy_iff`, `isSimpleOrder_iff_isAtom_top`).
 example {β : Type u} [PartialOrder β] [BoundedOrder β] : (⊥ : β) ⋖ ⊤ ↔ IsSimpleOrder β :=
@@ -273,4 +294,5 @@ open ZeroParadox
 #print axioms clamp_collapses_iff
 #print axioms bot_covBy_top_no_middle
 #print axioms bot_covBy_top_two
+#print axioms em_of_bot_covBy_top_two
 end PurityCheck

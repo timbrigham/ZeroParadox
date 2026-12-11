@@ -111,6 +111,33 @@ theorem machine_trichotomy (s : σ) :
     · subst hs; exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr ⟨s', h, hs⟩)
 
+/-- `Statement:` if `machine_trichotomy` holds for every `f : σ → Option σ` and every `s : σ`, over
+    every `σ : Type`, excluded middle holds; the reduction runs on `σ = Prop`, the constant step to
+    `p`, at `s = True`. -/
+theorem em_of_machine_trichotomy
+    (h : ∀ (σ : Type) (f : σ → Option σ) (s : σ),
+      f s = none ∨ LoopsInPlace f s ∨ ∃ s', f s = some s' ∧ s' ≠ s) :
+    ∀ p : Prop, p ∨ ¬ p := by
+  intro p
+  rcases h Prop (fun _ => some p) True with h | h | ⟨s', h, hne⟩
+  · cases h
+  · exact Or.inl ((Option.some_inj.mp h).symm ▸ trivial)
+  · obtain rfl : p = s' := Option.some_inj.mp h
+    exact Or.inr fun hp => hne (eq_true hp)
+
+-- The `DecidableEq` binder is kept in the type on purpose: the proof cases on `decEq`, and the
+-- PurityCheck prints the footprint that binder buys.
+set_option linter.unusedDecidableInType false in
+/-- `Statement:` with `DecidableEq σ`, the same trichotomy, with no `by_cases` on `s' = s`. -/
+theorem machine_trichotomy_of_decidableEq [DecidableEq σ] (s : σ) :
+    f s = none ∨ LoopsInPlace f s ∨ ∃ s', f s = some s' ∧ s' ≠ s := by
+  cases hf : f s with
+  | none => exact Or.inl rfl
+  | some s' =>
+    cases decEq s' s with
+    | isTrue h => exact Or.inr (Or.inl (show f s = some s by rw [hf, h]))
+    | isFalse h => exact Or.inr (Or.inr ⟨s', rfl, h⟩)
+
 /-! ## § III. The loop is a trap — and the NO-GO that follows -/
 
 /-- A self-looping configuration can never be left: everything reachable from it is it. -/
@@ -947,6 +974,8 @@ open ZeroParadox
 #print axioms not_halted_means_stepping
 #print axioms no_unstarted_state
 #print axioms machine_trichotomy
+#print axioms em_of_machine_trichotomy
+#print axioms machine_trichotomy_of_decidableEq
 #print axioms loop_is_a_trap
 #print axioms machine_snap_impossible
 #print axioms the_live_bottom_is_coherent

@@ -485215,8 +485215,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6776,
-        "files": 304
+        "declarations": 6789,
+        "files": 305
       },
       "entries": [
         {
@@ -503663,6 +503663,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "129af03d-ba72-4d4f-83c5-7066cf201a98",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.em_of_not_acc_iff_reaches_cycle",
+            "short": "em_of_not_acc_iff_reaches_cycle"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.em_of_not_acc_iff_reaches_cycle",
+            "short": "em_of_not_acc_iff_reaches_cycle",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "129f1850-0262-40fb-b39e-a6d4d334a758",
           "new": {
             "file": "ZeroParadox/State/QubitMotion.lean",
@@ -506243,6 +506280,43 @@
             ]
           },
           "reason": "Bridge 2: W.dest and M.dest are fixed points in AMM's sense (structure map invertible)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "150101b5-a019-4c27-8877-5ff38b112995",
+          "new": {
+            "file": "ZeroParadox/Valuation/CellsJoint.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_exists_first_nonzero",
+            "short": "mp_of_exists_first_nonzero"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/CellsJoint.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_exists_first_nonzero",
+            "short": "mp_of_exists_first_nonzero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -530526,6 +530600,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2ea60d1f-cc7f-4aa0-aa00-7db7a9681304",
+          "new": {
+            "file": "ZeroParadox/Computability/Occurrence.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_machine_trichotomy",
+            "short": "em_of_machine_trichotomy"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/Occurrence.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_machine_trichotomy",
+            "short": "em_of_machine_trichotomy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2ebc6d22-edcb-4ba4-93c9-b719c24b783d",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -554509,6 +554620,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4806404c-27fc-4309-98bb-fe0dc8f8d2e3",
+          "new": {
+            "file": "ZeroParadox/Die.lean",
+            "namespace": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.em_of_three_of_not_runClose",
+            "short": "em_of_three_of_not_runClose"
+          },
+          "old": {
+            "file": "ZeroParadox/Die.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.Motion",
+            "qualified": "ZeroParadox.Motion.em_of_three_of_not_runClose",
+            "short": "em_of_three_of_not_runClose",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -613896,6 +614044,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8587cd27-046f-4311-8cc2-68d167c5669d",
+          "new": {
+            "file": "ZeroParadox/Order/OrbitDichotomy.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.wem_of_orbit_dichotomy",
+            "short": "wem_of_orbit_dichotomy"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/OrbitDichotomy.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.wem_of_orbit_dichotomy",
+            "short": "wem_of_orbit_dichotomy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8597f855-6063-4772-b46f-5608b97724d8",
           "new": {
             "file": "ZeroParadox/Computability/IterateComplexity.lean",
@@ -615669,6 +615854,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "876c1845-6cc7-4179-8a52-a89029ade7bd",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.em_of_flipLoops_flipLoops",
+            "short": "em_of_flipLoops_flipLoops"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.em_of_flipLoops_flipLoops",
+            "short": "em_of_flipLoops_flipLoops",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -622156,6 +622378,43 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8f1cb78f-1fb7-4e68-949e-49e1c5a6ba28",
+          "new": {
+            "file": "ZeroParadox/Information/TwoRequirements.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_shift_of_not_eventuallyConst",
+            "short": "mp_of_shift_of_not_eventuallyConst"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/TwoRequirements.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_shift_of_not_eventuallyConst",
+            "short": "mp_of_shift_of_not_eventuallyConst",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637122,6 +637381,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9dbe2fad-321c-4196-98c6-2f0053394aab",
+          "new": {
+            "file": "ZeroParadox/Information/StartBit.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_true_of_not_forall_lt_false",
+            "short": "exists_true_of_not_forall_lt_false"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/StartBit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_true_of_not_forall_lt_false",
+            "short": "exists_true_of_not_forall_lt_false",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -659235,6 +659531,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b4094c9c-1e3c-481e-8732-f5be9dbf5e34",
+          "new": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_bot_covBy_top_two",
+            "short": "em_of_bot_covBy_top_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/ForkDuality.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_bot_covBy_top_two",
+            "short": "em_of_bot_covBy_top_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b41f664a-ea09-4d22-aae4-8e5ca84d1644",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -667169,6 +667502,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bbd9ea36-6cd1-4dc5-87f4-66937406ecd5",
+          "new": {
+            "file": "ZeroParadox/Valuation/TowerTapeSnap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_tapeIso_fires_iff",
+            "short": "mp_of_tapeIso_fires_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/TowerTapeSnap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_tapeIso_fires_iff",
+            "short": "mp_of_tapeIso_fires_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bbdff335-45a2-4fc5-8686-85112340b0c9",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -674991,6 +675361,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c400e37e-fead-4dd4-abd6-5b406e56f561",
+          "new": {
+            "file": "ZeroParadox/Computability/Occurrence.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_of_decidableEq",
+            "short": "machine_trichotomy_of_decidableEq"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/Occurrence.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_of_decidableEq",
+            "short": "machine_trichotomy_of_decidableEq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c40bca88-06d3-4fd2-a341-f0bee2e009cf",
           "new": {
             "file": "ZeroParadox/Information/ConservationRandomInput.lean",
@@ -679784,6 +680191,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c8bc8e33-bd4d-4cb5-b1f1-914362a56fb0",
+          "new": {
+            "file": "ZeroParadox/Information/StartBit.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_exists_startBit_iff",
+            "short": "mp_of_exists_startBit_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/StartBit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mp_of_exists_startBit_iff",
+            "short": "mp_of_exists_startBit_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -688190,6 +688634,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d0f68295-f6b8-49e7-9d49-0ffa7837f1fa",
+          "new": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "namespace": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_flipLoops_of_decidableRel",
+            "short": "flipLoops_flipLoops_of_decidableRel"
+          },
+          "old": {
+            "file": "ZeroParadox/Settheory/HypersetOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.MemGraph",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_flipLoops_of_decidableRel",
+            "short": "flipLoops_flipLoops_of_decidableRel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "set-theory"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
           "verify": {
             "axioms": null,
             "sorry_free": null
