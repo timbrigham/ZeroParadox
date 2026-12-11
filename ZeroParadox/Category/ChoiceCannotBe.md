@@ -106,8 +106,9 @@ statements of case 8, `exists_startBit_iff`, `tapeIso_fires_iff`, `exists_first_
 `shift_of_not_eventuallyConst`; `Motion.three_of_not_runClose`; `MemGraph.flipLoops_flipLoops`;
 `Motion.not_acc_iff_reaches_cycle`; `orbit_dichotomy`; `bot_covBy_top_two`). Four of those proofs
 also reach `Classical.choice` through a library lemma: `shift_of_not_eventuallyConst` through
-`Classical.not_not._simp_2`, the equation form of Lean core's `Classical.not_not` declared in
-`Mathlib.Tactic.Push`, by its `push Not`; `Motion.not_acc_iff_reaches_cycle` through
+`Classical.not_not._simp_2`, declared in `Mathlib.Tactic.Push` as the equation form of Lean core's
+`Classical.not_not`, by the proof's `push Not` (an auto-generated name, measured 2026-12-11; the
+PROVENANCE comment in `ZeroParadox/AxiomProfile.lean` § 0); `Motion.not_acc_iff_reaches_cycle` through
 Mathlib's `Finite.wellFounded_of_trans_of_irrefl`; `orbit_dichotomy` through Mathlib's
 `Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`; and
 `bot_covBy_top_two` through Mathlib's `eq_or_ne` (`ZeroParadox/AxiomProfile.lean` § 0). So a corpus-wide

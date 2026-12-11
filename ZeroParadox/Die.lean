@@ -1494,6 +1494,13 @@ theorem eq_of_antitone_involutive_isTop {X : Type u} [PartialOrder X] {g : X →
   have h2 : g y = a := le_antisymm (ha _) (hfix ▸ hg (ha y))
   rw [← hi y, h2, hfix]
 
+-- Reading (cited, not claimed): an antitone involution `Ψ` on a poset with least point 0 makes `Ψ(0)`
+-- greatest (Clavier, Guo, Paycha and Zhang, "From Orthocomplementations to Locality", SIGMA 17 (2021)
+-- 027, Lemma 4.11, pp. 11-12, citing Cattaneo and Manià 1974, Prop. 1.3(iii), as cited there); with
+-- `g a = a` that greatest point is `a`, and `isBot_and_isTop_iff` gives the collapse. Without an order,
+-- a fixed pole collapses only the two poles an involution swaps (`fixed_pole_forces_collapse`,
+-- `ZeroParadox/Algebra/WheelFrac.lean`).
+
 -- Statement: CONTROLS on `Bool`: `not` is an antitone involution fixing no point; `id` is an involution
 -- fixing ⊥ of `Bool` and is not antitone.
 example : Antitone not ∧ Function.Involutive not ∧ ∀ x, not x ≠ x := by

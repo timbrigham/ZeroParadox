@@ -644,6 +644,11 @@ theorem klLE_toBelnap_iff (g h : Pole → Pole) :
   rcases four_corners_exhaustive g with rfl | rfl | rfl | rfl <;>
     rcases four_corners_exhaustive h with rfl | rfl | rfl | rfl <;> decide
 
+-- Reading (cited, not claimed): a value as the subset of {1, 0} a formula is related to is Dunn's
+-- two-valued semantics, Omori and Wansing, "40 years of FDE: An Introductory Overview", Studia Logica
+-- 105 (2017) 1021-1049, § 2.1, Definition 3, p. 1023 (Dunn, Philosophical Studies 29 (1976), and
+-- Belnap 1977, as cited there); `klLE` is inclusion of those subsets, here of the sets of fixed points.
+
 /-- `Statement:` `trLE (toBelnap g) (toBelnap h)` iff `g` fixing `zero` gives `h` fixing it and `h`
     fixing `infty` gives `g` fixing it. -/
 theorem trLE_toBelnap_iff (g h : Pole → Pole) :
@@ -685,9 +690,16 @@ theorem fixedSet_surj_iff_em :
         cases p
         exacts [⟨fun h => absurd h h0, fun h => nomatch h⟩, ⟨fun h => absurd h h1, fun h => nomatch h⟩]⟩
 
+-- Statement: `trLE` is reflexive, transitive and antisymmetric, with `f` least and `t` greatest.
+example : (∀ x, BelnapFour.trLE x x) ∧
+    (∀ x y z, BelnapFour.trLE x y → BelnapFour.trLE y z → BelnapFour.trLE x z) ∧
+    (∀ x y, BelnapFour.trLE x y → BelnapFour.trLE y x → x = y) ∧
+    (∀ x, BelnapFour.trLE .f x ∧ BelnapFour.trLE x .t) := by decide
+
 -- Statement: negation moves `f` and `t` and fixes `n` and `b`. Reading: `trLE_neg_iff` reverses the
--- truth order, where a fixed end would leave one point (`eq_of_antitone_involutive_isBot`,
--- `ZeroParadox/Die.lean` § XV); `klLE_neg_iff` keeps the knowledge order, whose ends it fixes.
+-- truth order; read as the partial order of the `example` above, a fixed end would leave one point
+-- (`eq_of_antitone_involutive_isBot`, `ZeroParadox/Die.lean` § XV). `klLE_neg_iff` keeps the knowledge
+-- order, whose ends it fixes.
 example : BelnapFour.neg .f ≠ .f ∧ BelnapFour.neg .t ≠ .t ∧
     BelnapFour.neg .n = .n ∧ BelnapFour.neg .b = .b := by decide
 

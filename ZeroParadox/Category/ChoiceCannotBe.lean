@@ -682,8 +682,8 @@ example : ∀ (σ : Type) (f : σ → Option σ) (s : σ),
 -- (`ZeroParadox/Information/TwoRequirements.lean`), `[propext, Quot.sound]` and `[propext]`. Each
 -- hypothesis is the ∀-closure of that theorem, whose `by_contra` or `Classical.byContradiction` is
 -- written in framework source (`shift_of_not_eventuallyConst` also reaches `Classical.choice` through
--- `Classical.not_not._simp_2`, the equation form of Lean core's `Classical.not_not` declared in
--- `Mathlib.Tactic.Push`, by its `push Not`), and each theorem instantiates to it
+-- `Classical.not_not._simp_2`, declared in `Mathlib.Tactic.Push` as the equation form of Lean core's
+-- `Classical.not_not`, by the proof's `push Not`), and each theorem instantiates to it
 -- (next `example`s); so their `Classical.choice` is essential in the sense of the header above, on
 -- its premise for Markov's principle. The hypotheses alone measure `[propext]`,
 -- `[propext, Quot.sound]`, `[propext]` and `[propext]` (statement controls, 2026-12-10).

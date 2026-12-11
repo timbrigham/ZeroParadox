@@ -102,9 +102,10 @@ the direction. `Unit` under `cylResolve`: one play for every policy (`cylResolve
 - Statement: the maps between `tipMotion` and the play are in `ZeroParadox/Order/HistoryTip.lean`: the horizon
   `N` is matched by `deepen`, the reading order by `σ ∘ List.reverse` (`cutWord_deepen`, `cutWordTipHom`,
   `padPlayTipHom`, the last under `[Inhabited β]`; with `σ` on both sides it fails for some `σ`, the `decide`
-  control there), and their other end is route × depth (`deepMotion`). A map of motions into or out of one
-  `cylResolveMotion` is not located as of 2026-12-09 (grep of `cylResolveMotion` over `ZeroParadox/**/*.lean`).
-  The change of reading order itself is `ZeroParadox/Order/HistoryReverse.lean` (`reverseTipIso`).
+  control there), and their other end is route × depth (`deepMotion`).
+- Reading: a map of motions into or out of one `cylResolveMotion` is not located as of 2026-12-09 (grep of
+  `cylResolveMotion` over `ZeroParadox/**/*.lean`). The change of reading order itself is
+  `ZeroParadox/Order/HistoryReverse.lean` (`reverseTipIso`).
 - Reading: what this model does not see. Letters are context-free, so a diff that changes or conflicts on a
   new base, and a revert that conflicts, are outside it.
 - Reading: restoring to an earlier state, counted as an edge, lands on a new word (`restore_edge_new`) whose
