@@ -72,8 +72,16 @@ section FrameworkOwnChoice
 
 -- PROVENANCE: bare `classical`s written in framework source (`ZeroParadox/Category/Lawvere.lean`,
 -- `ZeroParadox/Die.lean`), and `by_cases`, `by_contra` and `Classical.byContradiction` written there
--- and in the home files of cases 6 to 13 of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV, not
--- inherited.
+-- and in the home files of cases 6 to 13 of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV. Four of
+-- the proofs below also call a library lemma that carries `Classical.choice`, so their dependence is
+-- both own and inherited: `shift_of_not_eventuallyConst` Lean core's `Classical.not_not`, through a
+-- simplifier rewrite; `Motion.not_acc_iff_reaches_cycle` Mathlib's
+-- `Finite.wellFounded_of_trans_of_irrefl`; `orbit_dichotomy` Mathlib's `Set.not_subsingleton_iff`,
+-- `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`; `bot_covBy_top_two` Mathlib's
+-- `eq_or_ne`. The other eleven reach `Classical.choice` only through what is written in their source,
+-- `Motion.selectedTotal_of_classical` also through a direct `Classical.choose` (measured 2026-12-10:
+-- every constant each proof reaches through framework source, each one outside it tested with
+-- `#print axioms`).
 #print axioms ZeroParadox.fixedPointFree_of_nontrivial   -- [propext, Classical.choice, Quot.sound]
 #print axioms ZeroParadox.botCovered_botIntervalTwo_classical -- [propext, Classical.choice, Quot.sound]
 #print axioms ZeroParadox.Motion.registeredDecidable_of_classical -- [propext, Classical.choice, Quot.sound]

@@ -262,6 +262,17 @@ theorem mp_of_exists_first_nonzero
   | true => rfl
   | false => exact absurd (by rw [hr]; rfl) hm
 
+/-- `Statement:` the converse of `mp_of_exists_first_nonzero`: Markov's principle gives
+    `exists_first_nonzero` at every `x : End`, so the two are equivalent. -/
+theorem exists_first_nonzero_of_mp
+    (hmp : ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true) (x : End) (hx : x ≠ botEnd) :
+    ∃ m, x m ≠ 0 ∧ ∀ i < m, x i = 0 := by
+  obtain ⟨n, hn⟩ := hmp (fun n => decide (x n ≠ 0)) fun h => hx (funext fun n =>
+    Decidable.byContradiction fun hne => h ⟨n, decide_eq_true hne⟩)
+  have hex : ∃ n, x n ≠ 0 := ⟨n, of_decide_eq_true hn⟩
+  exact ⟨Nat.find hex, Nat.find_spec hex, fun i hi =>
+    Decidable.byContradiction fun h => Nat.find_min hex hi h⟩
+
 /-- `Statement:` `endVal (boundaryDouble x) = endVal x + 1`. -/
 theorem endVal_boundaryDouble (x : End) : endVal (boundaryDouble x) = endVal x + 1 := by
   by_cases hx : x = botEnd
@@ -598,6 +609,7 @@ open ZeroParadox
 #print axioms endVal_unitEnd
 #print axioms exists_first_nonzero
 #print axioms mp_of_exists_first_nonzero
+#print axioms exists_first_nonzero_of_mp
 #print axioms endVal_boundaryDouble
 #print axioms cellsFloor
 #print axioms cellsFloor_cx_unitEnd

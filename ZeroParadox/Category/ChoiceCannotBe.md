@@ -104,7 +104,12 @@ ESSENTIAL on the same premise (cases 3 to 5), with a per-instance escape beside 
 `Classical.byContradiction` in the theorems of cases 7 to 13 (`machine_trichotomy`; the four bit-tape
 statements of case 8, `exists_startBit_iff`, `tapeIso_fires_iff`, `exists_first_nonzero` and
 `shift_of_not_eventuallyConst`; `Motion.three_of_not_runClose`; `MemGraph.flipLoops_flipLoops`;
-`Motion.not_acc_iff_reaches_cycle`; `orbit_dichotomy`; `bot_covBy_top_two`). So a corpus-wide
+`Motion.not_acc_iff_reaches_cycle`; `orbit_dichotomy`; `bot_covBy_top_two`). Four of those proofs
+also reach `Classical.choice` through a library lemma: `shift_of_not_eventuallyConst` through Lean
+core's `Classical.not_not`, by a simplifier rewrite; `Motion.not_acc_iff_reaches_cycle` through
+Mathlib's `Finite.wellFounded_of_trans_of_irrefl`; `orbit_dichotomy` through Mathlib's
+`Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`; and
+`bot_covBy_top_two` through Mathlib's `eq_or_ne` (`ZeroParadox/AxiomProfile.lean` § 0). So a corpus-wide
 total still mixes the two sources and still reads as a property of this project, which is reason enough
 not to record one; but it is not true that the framework contributes none.
 
@@ -189,7 +194,11 @@ the examined fraction either**; it moves with every commit.
   excluded middle intuitionistically (Jankov 1968, "The calculus of the weak law of excluded middle",
   Math. USSR-Izv. 2(5) 997-1004; checked through a secondary source, not read); or Markov's
   principle, which the limited principle of omniscience implies (`markovPrinciple_of_lpo`,
-  `ZeroParadox/Category/LawvereTaboo.lean` § V; § II's ladder). Lean's choice-free
+  `ZeroParadox/Category/LawvereTaboo.lean` § V; § II's ladder) and which is not provable
+  intuitionistically: "there is a Kripke Model showing that MP is not constructively derivable"
+  (D. Bridges, E. Palmgren and H. Ishihara, "Constructive Mathematics", Stanford Encyclopedia of
+  Philosophy, revision of 2022-08-25, § 2, citing Bridges and Richman 1987, pp. 137-138, not read).
+  Lean's choice-free
   fragment is not plain intuitionistic logic, so the § IV premise is what carries that non-provability
   over to it. Reaching a weaker taboo is a weaker implication and needs a stronger premise. **The
   located cases, and the premise, are in § IV** (`em_of_wellOrder_comparable`, `wem_of_fixedPointFree`,
