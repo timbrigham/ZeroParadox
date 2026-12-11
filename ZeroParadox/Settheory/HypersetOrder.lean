@@ -7,7 +7,7 @@ import Mathlib.Tactic
 set_option maxHeartbeats 400000
 
 /-!
-# Hypersets ordered by subset: pruning as a kernel operator, and the wrap-once step
+# Hypersets ordered by subset: pruning as a kernel operator, the wrap-once step, member motion and quotients by sameness, and ∅ against Ω (dead end against self-loop)
 
 ## Engineer's Take
 
@@ -781,7 +781,9 @@ theorem eq_omegaLoop_of_wrapMotion_step_self {X : Quotient sameSetoid}
 /-- `Statement:` `Same A omegaLoop` iff every node reached from the root by stepping to members has
     a member; both directions. `Reading:` Aczel 1988, Prop. 1.4, p. 7, "An apg is a picture of Ω if
     and only if every node of the apg has a child", for the part of `A` below its root; in modal
-    logic, a serial frame (CSLib's `Relation.Serial`) against one reflexive point. Prior Lean:
+    logic, the part of the frame reachable from the root is serial (CSLib's `Relation.Serial`,
+    `Cslib/Foundations/Relation/Defs.lean` in leanprover/cslib, over Mathlib's `Relator.LeftTotal`),
+    against one reflexive point. Prior Lean:
     zariuq/MeTTapedia@c25804cf `lean/mettapedia/Mettapedia/Logic/Metaphysics/UltrainfiniteSinkless.lean`
     (`decorate_eq_quineAtom_iff_sinkless`, controls `sink_plurality`), the decoration form under AFA,
     which is a theorem for its hyperset type `HSet` (`existsUnique_isDecoration`); here the
@@ -816,11 +818,30 @@ theorem empty_not_same_omegaLoop : ¬ Same empty omegaLoop := fun h => by
   exact h
 
 /-- `Statement:` for every `f : Fin n → Fin n`, the graph whose only member of `b` is `f b` is
-    `Same` as `omegaLoop`. `Reading:` under a step FUNCTION no node is a dead end, so the two
-    one-node drawings collapse to Ω (`machine_trichotomy`, `ZeroParadox/Computability/Occurrence.lean`). -/
+    `Same` as `omegaLoop`. `Reading:` a TOTAL step leaves no dead end, so one node draws only Ω;
+    the dead end is excluded, not merged (`empty_not_same_omegaLoop`), and by totality, not by
+    single-valuedness: a partial step brings it back as its halted case (examples below). -/
 theorem funGraph_same_omegaLoop (f : Fin n → Fin n) (r : Fin n) :
     Same (⟨fun a b => a = f b, r⟩ : MemGraph n) omegaLoop :=
   (same_omegaLoop_iff _).2 fun a _ => ⟨f a, rfl⟩
+
+-- Statement: on one node, every function graph is `omegaLoop` itself, as graphs.
+example (f : Fin 1 → Fin 1) : (⟨fun a b => a = f b, 0⟩ : MemGraph 1) = omegaLoop := by
+  show MemGraph.mk _ _ = MemGraph.mk _ _
+  congr 1; funext a b; apply propext
+  exact ⟨fun _ => trivial, fun _ => Subsingleton.elim _ _⟩
+
+-- Statement: the total relation on two nodes, two members per node, is `Same` as `omegaLoop`.
+example : Same (⟨fun _ _ => True, 0⟩ : MemGraph 2) omegaLoop :=
+  (same_omegaLoop_iff _).2 fun a _ => ⟨a, trivial⟩
+
+-- Statement: the one-node partial step that halts (`none`), as in `machine_trichotomy`
+-- (`ZeroParadox/Computability/Occurrence.lean`), draws a graph not `Same` as `omegaLoop`.
+example :
+    ¬ Same (⟨fun a b => (fun _ => none : Fin 1 → Option (Fin 1)) b = some a, 0⟩ : MemGraph 1)
+      omegaLoop := fun h => by
+  obtain ⟨_, h⟩ := (same_omegaLoop_iff _).1 h 0 Relation.ReflTransGen.refl
+  simp at h
 
 /-- `Statement:` add a self-loop at every node with no member. -/
 def loopDeadEnds (A : MemGraph n) : MemGraph n :=
@@ -855,7 +876,11 @@ theorem em_of_loopDeadEnds_same_omegaLoop
 
 /-- `Statement:` `loopDeadEnds` sends any two graphs to `Same` graphs, while `wfPart zeroStar` is
     `Same` as `one` and not as `empty`. `Reading:` ∅ to Ω is well defined on sets and forgets
-    everything; Ω to ∅ by pruning keeps the well-founded part. -/
+    everything; Ω to ∅ by pruning keeps the well-founded part. `loopDeadEnds` is the totalization
+    that adds "a self-loop to every deadlock state", after which CTL*-X "cannot see the difference
+    between a state without outgoing transitions (a deadlock) and one whose only outgoing transition
+    constitutes a self-loop" (van Glabbeek, Luttik & Trčka, "Computation Tree Logic with Deadlock
+    Detection", LMCS 5(4:5), 2009, arXiv:0912.2109, p. 2). -/
 theorem loopDeadEnds_const_wfPart_not :
     (∀ (A : MemGraph m) (B : MemGraph n), Same A.loopDeadEnds B.loopDeadEnds) ∧
       Same zeroStar.wfPart one ∧ ¬ Same zeroStar.wfPart empty := by
