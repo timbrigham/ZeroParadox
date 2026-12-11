@@ -99,7 +99,7 @@ the direction. `Unit` under `cylResolve`: one play for every policy (`cylResolve
   (`rebaseHom`, `squashHom`). The count six matches nothing built here.
 - Reading: the history tree is where the policy play from a cut is split: a commit is the cut, and the play
   from it is recovered by `padPlay` (`padPlay_cutWord`).
-- Reading: the maps between `tipMotion` and the play are in `ZeroParadox/Order/HistoryTip.lean`: the horizon
+- Statement: the maps between `tipMotion` and the play are in `ZeroParadox/Order/HistoryTip.lean`: the horizon
   `N` is matched by `deepen`, the reading order by `σ ∘ List.reverse` (`cutWord_deepen`, `cutWordTipHom`,
   `padPlayTipHom`, the last under `[Inhabited β]`; with `σ` on both sides it fails for some `σ`, the `decide`
   control there), and their other end is route × depth (`deepMotion`). A map of motions into or out of one

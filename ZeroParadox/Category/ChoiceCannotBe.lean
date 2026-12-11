@@ -682,7 +682,8 @@ example : ∀ (σ : Type) (f : σ → Option σ) (s : σ),
 -- (`ZeroParadox/Information/TwoRequirements.lean`), `[propext, Quot.sound]` and `[propext]`. Each
 -- hypothesis is the ∀-closure of that theorem, whose `by_contra` or `Classical.byContradiction` is
 -- written in framework source (`shift_of_not_eventuallyConst` also reaches `Classical.choice` through
--- Lean core's `Classical.not_not`, by a simplifier rewrite), and each theorem instantiates to it
+-- `Classical.not_not._simp_2`, the equation form of Lean core's `Classical.not_not` declared in
+-- `Mathlib.Tactic.Push`, by its `push Not`), and each theorem instantiates to it
 -- (next `example`s); so their `Classical.choice` is essential in the sense of the header above, on
 -- its premise for Markov's principle. The hypotheses alone measure `[propext]`,
 -- `[propext, Quot.sound]`, `[propext]` and `[propext]` (statement controls, 2026-12-10).
@@ -711,6 +712,16 @@ example : ZeroParadox.MarkovPrinciple ↔ ∀ w : ℕ → Bool, ¬ ZeroParadox.E
     ∀ n : ℕ, (∃ i, ZeroParadox.bitDigit (w (i + n)) ≠ 0) ∧ (∃ i, ZeroParadox.bitDigit (w (i + n)) = 0) :=
   ⟨fun h _ hw n => ZeroParadox.shift_of_not_eventuallyConst_of_mp h hw n,
     ZeroParadox.mp_of_shift_of_not_eventuallyConst⟩
+-- Reading (cited, not claimed): PRIOR ART for the first equivalence. Diener, *Constructive Reverse
+-- Mathematics*, arXiv:1804.05495v3, § 2.1, Prop 2.1.1 item 1, p. 40 (PDF page 41): Markov's principle
+-- is equivalent to "If (a_n)_{n≥1} is a binary sequence such that ¬(∀n ∈ N : a_n = 0), then
+-- ∃n ∈ N : a_n = 1", which is the right-to-left half of `exists_startBit_iff` with `w ≠ ⊥` for ¬∀n, a_n = 0.
+-- In Lean, google-deepmind/formal-papers@7308d778,
+-- `PaperLib/Logic/Constructive/Omniscience/Principles.lean`,
+-- `PaperLib.ConstructiveLogic.mp_iff_forall_cantor_apart_of_ne`: Markov's principle iff every
+-- `a : ℕ → Bool` with `a ≠ fun _ ↦ false` has some `n` with `a n ≠ false` (source read, not
+-- elaborated here). The other three statements carry the first through `tapeIso`, to a least witness,
+-- and onto tails.
 -- Statement: the conclusion is the corpus's `MarkovPrinciple`, by definition.
 example : ZeroParadox.MarkovPrinciple ↔
     ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true := Iff.rfl

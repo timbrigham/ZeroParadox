@@ -82,8 +82,9 @@ member, also written in framework source; and so do the theorems of cases 7 to 1
 `exists_first_nonzero`, `shift_of_not_eventuallyConst`, `Motion.three_of_not_runClose`,
 `MemGraph.flipLoops_flipLoops`, `Motion.not_acc_iff_reaches_cycle`, `orbit_dichotomy`,
 `bot_covBy_top_two`). Four of those are inherited as well, through a library lemma the proof calls
-that carries `Classical.choice`: `shift_of_not_eventuallyConst` through Lean core's
-`Classical.not_not` (a simplifier rewrite), `Motion.not_acc_iff_reaches_cycle` through Mathlib's
+that carries `Classical.choice`: `shift_of_not_eventuallyConst` through
+`Classical.not_not._simp_2` (the equation form of Lean core's `Classical.not_not` declared in
+`Mathlib.Tactic.Push`, reached by the proof's `push Not`, measured 2026-12-11), `Motion.not_acc_iff_reaches_cycle` through Mathlib's
 `Finite.wellFounded_of_trans_of_irrefl`, `orbit_dichotomy` through Mathlib's
 `Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`, and
 `bot_covBy_top_two` through Mathlib's `eq_or_ne` (measured 2026-12-10, as the PROVENANCE comment in
@@ -129,12 +130,19 @@ inherited dependence can be essential**, and *inherited* is not a synonym for *r
 | **statement-carried** (statement control, measured 2026-10-08; for `Motion.RegisteredComputable`, its printed footprint in `ZeroParadox/Die.lean`) | — | `c3_irreversible`, `t4_snap_orthogonal`, `fD_functor`, `fC_functor`, `snap_dichotomy`, `quine_dichotomy`; in the die, `Motion.RegisteredComputable` |
 | **open** | — | the remaining analytic layers (e.g. `fB_functor`, whose statement is choice-free) |
 
+The row answers necessity: **essential** means that the principle a theorem proves needs
+`Classical.choice` at all, on § IV's premise. The column answers provenance: where the proof in hand
+takes its choice from. Neither column names a route that is itself shown necessary: for the four
+theorems in both columns of the essential row, the library lemma is the route their proofs take, as the
+framework's own `by_cases`, `by_contra` or `Classical.byContradiction` is, and the reduction says only
+that, on that premise, every proof of the principle reaches `Classical.choice` by some route.
+
 ⚠ **A proof's footprint never establishes a principle's necessity.** `#print axioms` on a proof
 reports what that proof used, not what a proof must use. (The statement control is a different
 measurement: it establishes that no proof of a statement as written can drop the choice,
 STATEMENT-CARRIED.) The accidental side needs an **exhibited clean proof**; the essential
 side needs a **reduction**. So the reductions are the evidence on the necessity side, which
-becomes "not removable" only on § IV's premise. Provenance ("not inherited") is a separate question,
+becomes "not removable" only on § IV's premise. Provenance (own versus inherited) is a separate question,
 settled by the footprint table above read against the source.
 
 For the statement-carried row no proof can drop the choice (`ZeroParadox/Category/ChoiceCannotBe.md`,
