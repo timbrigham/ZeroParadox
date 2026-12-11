@@ -89,6 +89,14 @@ import ZeroParadox.Order.AdjointTemplate
 import ZeroParadox.Ordinal.CnfLogFibres
 import ZeroParadox.Category.RoundingDie
 import ZeroParadox.Order.DieAdjoinedSymmetry
+import ZeroParadox.Computability.OmegaRole
+import ZeroParadox.Information.AgreementPoint
+import ZeroParadox.Order.HistoryTree
+import ZeroParadox.Order.HistorySplit
+import ZeroParadox.Order.HistoryAlphabet
+import ZeroParadox.Order.HistoryTip
+import ZeroParadox.Order.HistoryReverse
+import ZeroParadox.Order.HistoryCode
 
 set_option maxHeartbeats 400000
 
@@ -2740,6 +2748,9 @@ example {L : Type} [ZeroParadox.QuineAtomHost L] :
       (fun a b => ZeroParadox.QuineAtomHost.mem b a)).SelfOnlyAt ZeroParadox.QuineAtomHost.bot :=
   ⟨(ZeroParadox.QuineAtomHost.bot_mem_iff _).2 rfl,
     fun b hb => (ZeroParadox.QuineAtomHost.bot_mem_iff b).1 hb⟩
+#check @ZeroParadox.Lam.Omega_selfOnly_head      -- Statement: untyped lambda terms, OVER head beta: `Ω = (λx. x x)(λx. x x)` steps to itself only (`Omega_selfOnly_beta`: also under full beta; `ZeroParadox/Computability/OmegaRole.lean`)
+#check @ZeroParadox.Lam.xOmega_selfOnly_beta     -- Statement: CONTROL: the head normal form `λx. x Ω` steps to itself only under full beta and has no head step (`xOmega_no_head`)
+#check @ZeroParadox.Lam.no_hnf_of_selfOnly_head  -- Statement: under head beta, stepping to itself only excludes reaching a head normal form; one way: `W3` reaches none (`W3_no_hnf`) and does not step to itself only (`W3_not_selfOnly_head`)
 -- Reading: CARRIER — the seam role is exactly one point stepping to itself only (on a complete lattice,
 -- `lfp = gfp`, the `fork_collapse_iff` entry above); each chart below occupies it or not by its own
 -- theorem, and no equation across the charts is stated.
@@ -5498,6 +5509,12 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.wordBranch_injective       -- Statement: if `f` carries `L` as the prefix order on `Bool` words, `s ↦ wordBranch f s` is one-to-one
 #check @ZeroParadox.wordBranch_surj            -- Statement: if `f` carries `L` as the prefix order on `Bool` words, every `L`-increasing `f (w n)` with `w n` of length `n` is the branch of exactly one `s : ℕ → Bool`
 #check @ZeroParadox.wordBranch_near            -- Statement: if `f` carries `L` as the prefix order on `Bool` words, for every `s` and `n` some `t ≠ s` has a different branch agreeing with that of `s` at depths `0..n`
+#check @ZeroParadox.cylinder_agree_and_branch  -- Statement: in Cantor space `ℕ → Bool`, at every `x` and depth `n`, every route in the cylinder set `PiNat.cylinder x n` agrees with `x` below `n` (that half is `PiNat.mem_cylinder_iff`, for any letter type), and there exist two of them that differ at position `n`; `cylinder_next_forced` is the `ℕ → Unit` control (`ZeroParadox/Information/AgreementPoint.lean`)
+#check @ZeroParadox.range_cylResolve           -- Statement: the plays `cylResolve σ y n` over all policies `σ : List β → β` from the depth-`n` node of `y` are exactly `PiNat.cylinder y n`; a route there following `σ` from `n` is the play (`eq_cylResolve_of_followsFrom`)
+#check @ZeroParadox.cylResolveMotion_isLanding_iff -- Statement: `y ↦ cylResolve σ y n` is idempotent, the UP leg of a die (`Motion.ofTotal`), whose landings are the routes following `σ` from depth `n`; two routes have the same play iff they share the depth-`n` node (`cylResolve_eq_iff`)
+#check @ZeroParadox.cylSquare_iff              -- Statement: one level deeper along the letter `a`, then playing `σ`, equals playing `σ` from the node iff `a` is `σ`'s letter there; off it the play lands in a sibling cylinder set (`cylSquare_off_choice_sibling`)
+#check @ZeroParadox.cylResolve_not_injective   -- Statement: for nontrivial `β`, policy to play is not injective; child to parent is not injective either (`cylinder_children_ne`), and each child is a strict subset of its parent (`cylinder_child_strict`)
+#check @ZeroParadox.missed_propagates          -- Statement: if no path begins with the first `n` letters of a depth-`m` word `w`, no path begins with `w`; the pigeonhole bound is Mathlib's `Fintype.card_le_of_surjective`
 #check @ZeroParadox.sqWord_branch_semiconj_cons -- Statement: the `Motion.sqWord` branch map sends prepend-`b` (`tapeCons b`) on tapes to `sqLayer b` on branches (`Function.Semiconj`)
 #check @ZeroParadox.wordBranch_isClosedEmbedding -- Statement: if `f` carries `L` as the prefix order, for any T2 topology on `α`, `wordBranch f` is a closed embedding into `ℕ → α`
 #check @ZeroParadox.dist_wordBranch            -- Statement: if `f` carries `L` as the prefix order, `dist (wordBranch f s) (wordBranch f t) = dist s t / 2` for `PiNat.dist`
@@ -5628,15 +5645,60 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 
 /-! ### § XL. Operators on `Ordinal`: normal functions, their derivatives, and where the Veblen ladder's closure from below stops -/
 -- Reading: CARRIER — one carrier, `Ordinal`; UP for a normal map `f` is `nfp f`, its landings the values of
--- `deriv f`; each result beside its control in `ZeroParadox/Ordinal/NormalBand.lean`. "Complete" has two
--- readings there, closure and generation, and the second fails at ω for finitely many derivative steps, and at Γ₀ for closure from below.
+-- `deriv f` (the `example` after `exists_unique_nfp_eq_deriv`); each result beside its control in
+-- `ZeroParadox/Ordinal/NormalBand.lean`. "Complete" has two
+-- readings there, closure and generation, and the second fails at ω for finitely many derivative steps, at Γ₀ for closure from below,
+-- and below ω₁ for terms built from unary and binary rules over countable index types (`OpTerm`).
 #check @ZeroParadox.nfp_eq_deriv_add_one_of_band -- Statement: for normal `f`, `deriv f o < a ≤ deriv f (o + 1)` gives `nfp f a = deriv f (o + 1)`; the successor map and a map discontinuous at ω are the controls
 #check @ZeroParadox.exists_unique_nfp_eq_deriv -- Statement: for normal `f`, every seed lands at `deriv f o` for exactly one `o`
+-- Statement: for normal `f`, `nfp f` is idempotent, and in the motion it gives (`Motion.ofTotal`, any step
+-- relation) the landings are exactly the values of `deriv f`.
+example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
+    (st : Ordinal.{u} → Ordinal.{u} → Prop) :
+    ∃ hr : ∀ x, Ordinal.nfp f (Ordinal.nfp f x) = Ordinal.nfp f x,
+      ∀ y, (ZeroParadox.Motion.ofTotal (Ordinal.nfp f) hr st).IsLanding y ↔
+        y ∈ Set.range (Ordinal.deriv f) :=
+  ⟨fun x => Ordinal.nfp_eq_self (Ordinal.nfp_fp hf x), fun y => by
+    rw [ZeroParadox.Motion.isLanding_ofTotal_iff]
+    constructor
+    · intro h
+      obtain ⟨o, ho, -⟩ := ZeroParadox.exists_unique_nfp_eq_deriv hf y
+      exact ⟨o, ho.symm.trans h⟩
+    · rintro ⟨o, rfl⟩
+      exact Ordinal.nfp_eq_self (Ordinal.deriv_fp hf o)⟩
 #check @ZeroParadox.nfp_veblen_band            -- Statement: the same band for every level `veblen β`, between consecutive values of `veblen (β + 1)`
-#check @ZeroParadox.nfp_op_band                -- Statement: for `op` monotone in each argument, a floor base climbing to `q` and `q` absorbing every base below it, every base in `[p, q)` lands at `q`; `band_add`, `band_mul`, `band_opow` are addition, multiplication and exponentiation
+#check @ZeroParadox.nfp_op_band                -- Statement: for `op` monotone in each argument, a floor base `p` whose climb from the seed `a` reaches `q` (`q ≤ nfp (op p) a`), `q` absorbing every base below it, and the seed at or below `q` (`a ≤ q`): every base in `[p, q)` lands at `q` from `a`; `band_add` (addition) is an instance; `band_mul` (multiplication) and `band_opow` (exponentiation, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`) are proved from `nfp_eq_of_sandwich` directly
 #check @ZeroParadox.deriv_iterate_one_add      -- Statement: `n` derivative steps from `1 + ·` give `ω ^ n + ·`; `ω ^ ·` is no translation (`opow_ne_add`)
 #check @ZeroParadox.veblen_omega0_ne_deriv_iterate -- Statement: `veblen ω` is no finite derivative iterate of `ω ^ ·`, while `veblen n` is the `n`-th (`veblen_natCast_eq_deriv_iterate`)
 #check @ZeroParadox.diagonal_ne_veblen         -- Statement: the normal diagonal `x ↦ veblen x 0` is no level `veblen o`
 #check @ZeroParadox.isPrincipal_veblen_gamma   -- Statement: every `Γ_ o` is principal under `veblen`; Γ₀ is the least positive one (`gamma_zero_le_of_isPrincipal_veblen`); CONTROL ε₀ is not
+#check @ZeroParadox.exists_level_not_generated -- Statement: for countable atom and rule index types, some `o < ω₁` has `veblen o` the value of no `OpTerm`; with `deriv` adjoined as a rule the miss stays (`finite_levels_and_miss`)
+#check @ZeroParadox.normal_closed_not_countably_generated -- Statement: the normal maps are closed under `deriv` and composition, and some normal map is the value of no `OpTerm` (unary and binary rules, countable index types); term values are closed under every unary rule (`generated_closed_un`)
+
+/-! ### § XLI. The history tree: words in the prefix order, one-letter extension as the step -/
+-- Reading: CARRIER, `List β` with the empty word as ⊥ of the prefix order; each result beside its
+-- control in `ZeroParadox/Order/HistoryTree.lean`, prior art and fences in its ride-along `.md`. The
+-- one-letter extension is a cover there (`prefixHist_append_covBy`, `ZeroParadox/Computability/OffsetReader.lean`).
+#check @ZeroParadox.HistoryTree.hist_quine_role_unoccupied -- Statement: no word of `hist β` steps to itself only; `hist_reverse_wf` with `wf_no_selfloop` is a second route
+#check @ZeroParadox.HistoryTree.hist_length_bisim -- Statement: given a letter, `List.length` carries steps to steps of `Motion.ofFun Nat.succ` and has the back clause; no point there steps to itself only (`succ_no_quine`)
+#check @ZeroParadox.HistoryTree.hist_collapse_bisim -- Statement: given a letter, the constant map carries steps to steps of `pointLoop` and has the back clause; CONTROL `Empty` has it onto `pointHalt` and not `pointLoop` (`hist_empty_collapse`)
+#check @ZeroParadox.HistoryTree.collapse_creates_role -- Statement: no word of `hist β` steps to itself only, and the point of `pointLoop` does
+#check @ZeroParadox.HistoryTree.hist_functional_iff -- Statement: the step of `hist β` is single-valued iff `Subsingleton β`
+#check @ZeroParadox.HistoryTree.isPrefix_commonPrefix_iff -- Statement: the longest common prefix is the greatest lower bound in the prefix order; CONTROL `bowtie_no_meet`, an order on `Fin 5` with no meet of `3` and `4`
+#check @ZeroParadox.HistoryTree.no_upper_bound -- Statement: two words neither a prefix of the other have no common upper bound
+#check @ZeroParadox.HistoryTree.transGen_hist_irrefl -- Statement: the transitive closure of the step has no self-loop; `List.flatten` carries block appends onto it, forth and back (`flatten_transGen`, `flatten_transGen_back`)
+#check @ZeroParadox.HistoryTree.restore_edge_new -- Statement: appending a truncation event gives a word equal to no prefix of the old one; `dp2_tree`, two distinct words with one `replay`
+#check @ZeroParadox.HistoryTree.tip_agree -- Statement: UP `tip σ N` (idempotent, `tip_idem`) and the step both raise in the prefix order; landings: length at least `N` (`tip_isLanding_iff`)
+#check @ZeroParadox.HistoryTree.ff_isLanding_iff -- Statement: UP defined exactly on the prefixes of `d`, sending each to `d`, has `d` as its only landing and raises (`ff_upRaises`); given a letter, not total, for every `d` (`ff_not_total`)
+#check @ZeroParadox.HistoryTree.sq_not_upRaises -- Statement: over every monoid and for every `k`, `sq k` is idempotent (`sq_idem`) and does not raise in the prefix order; CONTROL the constant map to `[]` is idempotent and lowers (`root_upLowers`)
+#check @ZeroParadox.HistoryTree.rebase_stepBack -- Statement: `s ↦ q ++ s` is a one-to-one strict map of `hist β` to itself with the back clause (`rebaseHom`, `rebase_injective`)
+#check @ZeroParadox.HistoryTree.squash_stepBack -- Statement: `List.flatten` is a strict map from `blocks β` to `histPlus β` with the back clause, not one-to-one (`squash_not_injective` over `Bool`, the `example` after it over every `β`)
+#check @ZeroParadox.HistoryTree.hist_no_fanIn -- Statement: no word has two distinct predecessors; no fan-in iff predecessors unique (`noFanIn_iff_parent_unique`); CONTROL `bowtie_fanIn`
+#check @ZeroParadox.HistoryTree.padPlay_cutWord -- Statement: `padPlay σ ∘ cutWord` is UP of `playMotion σ` and `cutWord ∘ padPlay σ` is the identity (`cutWord_padPlay`); at each depth UP is that of `cylResolveMotion` (`playMotion_up`)
+#check @ZeroParadox.HistoryTree.cutWord_stepBack -- Statement: `cutWord` is a strict map to `hist β` with the back clause, one-to-one iff `Subsingleton β` (`cutWord_injective_iff`); `padPlayHom σ` has the back clause iff `Subsingleton β`, for every `σ` (`padPlay_stepBack_iff`)
+#check @ZeroParadox.HistoryTree.hist_branches_iff_ontStates_embed -- Statement: the step of `hist β` is not single-valued iff `OntologicalStates` embeds in `β`, and likewise for every two-element type (`hist_branches_iff_embed_of_card_two`); MP-1's least prime is the least branching size (`branch_threshold_is_mp1_base`, `ZeroParadox/Order/HistoryAlphabet.lean`)
+#check @ZeroParadox.HistoryTree.cutWord_deepen -- Statement: `cutWord` after `deepen (σ ∘ List.reverse) N` is `tip σ N` after `cutWord`; `cutWordTipHom` and `padPlayTipHom` are strict maps with words to routes to words the identity (`cutWordTip_comp_padPlayTip`); CONTROL the same `σ` on both sides fails (`ZeroParadox/Order/HistoryTip.lean` § V)
+#check @ZeroParadox.HistoryTree.reverseTipIso -- Statement: `List.reverse` is a strict isomorphism from `tipMotion σ N` to the stack tree with `σ ∘ List.reverse`, and a relation isomorphism from the prefix order to the suffix order (`reversePrefixSuffix`); any two policies give strictly isomorphic `tipMotion`s (`tipMotionIso`, `ZeroParadox/Order/HistoryReverse.lean`)
+#check @ZeroParadox.HistoryCode.cons_is_pushHist_step -- Statement: under `List.ofFn`, prepending a letter to a binary word is a step of `pushHist Bool`; prepending the same bit to both words keeps Hamming distance (`hammingDist_cons_same`), and the first-letter split gives `A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w)` (`maxConstWeightCode_succ_le`); `A(24,10,8) ≥ 39` by `decide` (`le_maxConstWeightCode_24_10_8`, `ZeroParadox/Order/HistoryCode.lean`)
 
 end DieCannotBeIndex

@@ -48,6 +48,10 @@ import ZeroParadox.Category.Node4Generation
 import ZeroParadox.Multihomed.TwoFacesBot
 import ZeroParadox.Computability.SelfCopyReference
 import ZeroParadox.Multihomed.BoundaryOrder
+import ZeroParadox.Order.HistoryTree
+import ZeroParadox.Order.HistoryAlphabet
+import ZeroParadox.Order.HistoryTip
+import ZeroParadox.Order.HistoryReverse
 import ZeroParadox.Valuation.InfinitudeFloor
 import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Multihomed.LimitMotion
@@ -615,6 +619,12 @@ example (k : ℕ) : ∀ n, Nat.Partrec.Code.eval (Nat.Partrec.Code.const k) n =
 -- `ZeroParadox/` for `MemGraph.` and `omegaLoop` (four files, no declaration in them taking both a
 -- `MemGraph` and a `QuineAtomHost`) and of `QuineHost.lean` for `MemGraph`, `omegaLoop`, `omegaPair`
 -- (no hit).
+-- Statement: `Same A omegaLoop` iff every node reached from the root, the root included, has a
+-- member (Aczel 1988, Prop. 1.4).
+#check @ZeroParadox.MemGraph.same_omegaLoop_iff
+-- Statement: CONTROL: `flipLoops`, an involution exchanging no-member and self-only-member nodes,
+-- does not preserve `Same`. Reading: INVERSION of ∅ and Ω, defined on drawings, not on sets.
+#check @ZeroParadox.MemGraph.flipLoops_not_same
 -- Statement: every quiver has exactly one decoration into every `DecorationUniverse U`.
 -- Reading: existence and uniqueness for an abstract `U`, not an AFA model (`APG.lean` header).
 #check @ZeroParadox.existsUnique_decoration
@@ -1293,5 +1303,26 @@ example : ⇑(ZeroParadox.xorOffset ⊤) = fun (w : ℕ → Bool) n => !(w n) :=
 -- Reading: CARRIER, departure is supplied by another chart: a run leaves `c₀`, ⊥ of `MachinePhase`
 -- (`machine_leavesByRun`, `ZeroParadox/Givens.lean` § V).
 #check @ZeroParadox.q2_not_leavesByRun_zero
+
+/-! ### The history tree: rooted at ⊥ of the prefix order, collapsing, given a letter, onto the one-point loop -/
+
+-- Statement: no word of `hist β`, the empty word (⊥ of the prefix order) included, steps to itself only
+-- (`ZeroParadox/Order/HistoryTree.lean` § II).
+#check @ZeroParadox.HistoryTree.hist_quine_role_unoccupied
+-- Statement: given a letter, the constant map onto `pointLoop` carries steps to steps and has the back
+-- clause; `List.length` onto `Motion.ofFun Nat.succ` does the same (`hist_length_bisim`).
+#check @ZeroParadox.HistoryTree.hist_collapse_bisim
+-- Statement: no word of `hist β` steps to itself only, and the point of `pointLoop` does; no point of
+-- `Motion.ofFun Nat.succ` does (`succ_no_quine`).
+-- Reading: CARRIER, the role is occupied in the collapse and not in the tree.
+#check @ZeroParadox.HistoryTree.collapse_creates_role
+-- Statement: for finite `β`, the step of `hist β` is single-valued iff `β` has at most one element (`ZeroParadox/Order/HistoryAlphabet.lean`).
+#check @ZeroParadox.HistoryTree.hist_functional_iff_card_le_one
+-- Statement: words of length `n` correspond one to one with the routes following `σ ∘ List.reverse` from
+-- depth `n` (`ZeroParadox/Order/HistoryTip.lean`).
+#check @ZeroParadox.HistoryTree.wordsEquivFollows
+-- Statement: `List.reverse` is a relation isomorphism from the prefix order to the suffix order; the empty
+-- word, ⊥ of both, is its own reverse (`ZeroParadox/Order/HistoryReverse.lean`).
+#check @ZeroParadox.HistoryTree.reversePrefixSuffix
 
 end CannotBeIndex

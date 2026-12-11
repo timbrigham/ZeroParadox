@@ -82,6 +82,50 @@ theorem orbit_dichotomy {X : Type*} (s : X → X) (hs : Function.Injective s) (p
       · omega
       · exact absurd (hper x k hk hx) hxp
 
+/-- `Statement:` if `orbit_dichotomy` holds for every `X : Type`, then `¬ q ∨ ¬¬ q` for every `q`
+    (weak excluded middle); the reduction runs on `Option ℕ` under `Option.map Nat.succ`, whose only
+    periodic point is `none`, with `S = {x | x = none ∨ q}`. -/
+theorem wem_of_orbit_dichotomy
+    (h : ∀ (X : Type) (s : X → X), Function.Injective s → ∀ p : X, s p = p →
+      (∀ (x : X) (n : ℕ), 0 < n → s^[n] x = x → x = p) →
+      ∀ S : Set X, (∀ x ∈ S, s x ∈ S) → S.Subsingleton ∨ S.Infinite) :
+    ∀ q : Prop, ¬ q ∨ ¬ ¬ q := by
+  intro q
+  have iter : ∀ n k : ℕ, (Option.map Nat.succ)^[n] (some k) = some (k + n) := by
+    intro n
+    induction n with
+    | zero => intro k; rfl
+    | succ n ih => intro k; rw [Function.iterate_succ_apply', ih]; rfl
+  have hinj : Function.Injective (Option.map Nat.succ) := by
+    intro x y hxy
+    cases x <;> cases y
+    · rfl
+    · cases hxy
+    · cases hxy
+    · exact congrArg some (Nat.succ_injective (Option.some_inj.mp hxy))
+  have hper : ∀ (x : Option ℕ) (n : ℕ), 0 < n → (Option.map Nat.succ)^[n] x = x → x = none := by
+    intro x n hn hx
+    cases x with
+    | none => rfl
+    | some k =>
+      rw [iter] at hx
+      have : k + n = k := Option.some_inj.mp hx
+      omega
+  have hS : ∀ x ∈ {x : Option ℕ | x = none ∨ q},
+      Option.map Nat.succ x ∈ {x : Option ℕ | x = none ∨ q} := by
+    rintro x (rfl | hq)
+    · exact Or.inl rfl
+    · exact Or.inr hq
+  rcases h _ _ hinj none rfl hper _ hS with hs | hi
+  · exact Or.inl fun hq => by
+      cases hs (show (none : Option ℕ) ∈ {x : Option ℕ | x = none ∨ q} from Or.inl rfl)
+        (show some 0 ∈ {x : Option ℕ | x = none ∨ q} from Or.inr hq)
+  · refine Or.inr fun hnq => hi ?_
+    exact Finite.intro (α := {x : Option ℕ | x = none ∨ q}) (n := 1)
+      ⟨fun _ => 0, fun _ => ⟨none, Or.inl rfl⟩,
+        fun ⟨x, hx⟩ => Subtype.ext (hx.elim id fun hq => absurd hq hnq).symm,
+        fun x => Fin.ext (by have := x.2; omega)⟩
+
 /-- Iterating scalar multiplication: `(c • ·)^[n] x = c^n • x`. -/
 theorem iterate_smul {k V : Type*} [Monoid k] [MulAction k V] (c : k) (n : ℕ) (x : V) :
     (fun v => c • v)^[n] x = c ^ n • x := by
@@ -141,6 +185,7 @@ end ZeroParadox
 section PurityCheck
 open ZeroParadox
 #print axioms orbit_dichotomy
+#print axioms wem_of_orbit_dichotomy
 #print axioms linear_fix_dichotomy
 #print axioms linear_fix_finite_subsingleton
 end PurityCheck

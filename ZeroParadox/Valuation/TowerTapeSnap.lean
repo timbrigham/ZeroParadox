@@ -40,6 +40,32 @@ theorem tapeIso_fires_iff (y : End) : (∃ k, tapeIso y k = true) ↔ y ≠ botE
     show y k = 0
     simpa using hk
 
+/-- `Statement:` if `tapeIso_fires_iff` holds for every `y : End`, Markov's principle holds, as in
+    `mp_of_exists_startBit_iff`; the reduction runs at `y = tapeIso.symm r`. -/
+theorem mp_of_tapeIso_fires_iff
+    (h : ∀ y : End, (∃ k, tapeIso y k = true) ↔ y ≠ botEnd) :
+    ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true := by
+  intro r hnn
+  have hne : tapeIso.symm r ≠ botEnd := fun e => hnn fun ⟨n, hn⟩ => by
+    have h0 : tapeIso.symm r n = 0 := congrFun e n
+    rw [show tapeIso.symm r n = cond (r n) 1 0 from rfl, hn] at h0
+    cases h0
+  obtain ⟨k, hk⟩ := (h _).2 hne
+  exact ⟨k, by rwa [OrderIso.apply_symm_apply] at hk⟩
+
+/-- `Statement:` the converse of `mp_of_tapeIso_fires_iff`: Markov's principle gives
+    `tapeIso_fires_iff` at every `y : End`, so the two are equivalent. -/
+theorem tapeIso_fires_iff_of_mp
+    (hmp : ∀ r : ℕ → Bool, ¬ ¬ (∃ n, r n = true) → ∃ n, r n = true) (y : End) :
+    (∃ k, tapeIso y k = true) ↔ y ≠ botEnd := by
+  refine ⟨fun ⟨k, hk⟩ e => ?_, fun hy => hmp _ fun hn => hy (funext fun k => ?_)⟩
+  · have h0 : tapeIso botEnd k = false := rfl
+    rw [e, h0] at hk
+    cases hk
+  · show y k = 0
+    exact Decidable.byContradiction fun hne =>
+      hn ⟨k, by rw [tapeIso_apply]; exact decide_eq_true hne⟩
+
 /-- `Statement:` the tape `tapeIso (towerTape [] x)` fires somewhere iff `x ≠ botEnd`. -/
 theorem towerTape_fires_iff (x : End) :
     (∃ k, tapeIso (towerTape [] x) k = true) ↔ x ≠ botEnd := by
@@ -121,6 +147,8 @@ end ZeroParadox
 section PurityCheck
 open ZeroParadox
 #print axioms tapeIso_fires_iff
+#print axioms mp_of_tapeIso_fires_iff
+#print axioms tapeIso_fires_iff_of_mp
 #print axioms towerTape_fires_iff
 #print axioms towerTape_floor_allFalse
 #print axioms towerTape_snap_pointwise

@@ -1,8 +1,10 @@
 import Mathlib.SetTheory.Ordinal.Veblen
+import Mathlib.SetTheory.Cardinal.Aleph
+import Mathlib.Tactic.DeriveCountable
 import ZeroParadox.Order.AdjointTemplate
 
 /-!
-# The band theorem for any normal function, the base-indexed band, and where the Veblen ladder's closure from below stops
+# The band theorem for any normal function, the base-indexed band, where the Veblen ladder's closure from below stops, and what a countable term language misses
 
 ## Engineer's Take
 
@@ -14,8 +16,8 @@ operators... that might be a unifying force in and of itself for adding content 
 
 ## Formal Overview (AI-assisted)
 Where `nfp f` lands for a normal `f` (§ I), at every Veblen level (§ II) and for a base-indexed family
-(§ III); the derivative and operation kind (§ IV); where derivative steps stop (§ V). Prior art, the two
-readings of "complete" and the fences: `ZeroParadox/Ordinal/NormalBand.md`.
+(§ III); the derivative and operation kind (§ IV); where derivative steps stop (§ V); a countable term
+language misses a level below ω₁ (§ VI). Prior art and fences: `ZeroParadox/Ordinal/NormalBand.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -359,6 +361,125 @@ theorem gamma_zero_le_of_isPrincipal_veblen {c : Ordinal.{u}} (hc : 0 < c)
 example : IsPrincipal veblen (0 : Ordinal.{u}) ∧ ¬ (Γ₀ : Ordinal.{u}) ≤ 0 :=
   ⟨fun _ _ ha _ => absurd ha (not_lt.2 zero_le), not_le.2 gamma_pos⟩
 
+/-! ### § VI. Generation by a countable term language misses a Veblen level below ω₁ -/
+
+-- Reading: standard name: a cardinality argument; countably many terms denote countably many maps, and
+--   the levels `veblen o`, `o < ω₁`, are uncountably many distinct maps.
+
+universe v
+
+/-- `Statement:` terms with atoms indexed by `ι`, unary rules by `κ`, binary rules by `μ`. -/
+inductive OpTerm (ι κ μ : Type v) where
+  | atom : ι → OpTerm ι κ μ
+  | un : κ → OpTerm ι κ μ → OpTerm ι κ μ
+  | bin : μ → OpTerm ι κ μ → OpTerm ι κ μ → OpTerm ι κ μ
+  deriving Countable
+
+variable {ι κ μ : Type v}
+
+/-- `Statement:` a term evaluated to a map on `Ordinal`, given a basis `b` and rules `s`, `c`. -/
+def OpTerm.eval (b : ι → Ordinal.{u} → Ordinal.{u})
+    (s : κ → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u})
+    (c : μ → (Ordinal.{u} → Ordinal.{u}) → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u}) :
+    OpTerm ι κ μ → Ordinal.{u} → Ordinal.{u}
+  | .atom i => b i
+  | .un k t => s k (eval b s c t)
+  | .bin m t t' => c m (eval b s c t) (eval b s c t')
+
+/-- `Statement:` `o ↦ veblen o` is injective (from `Ordinal.veblen_zero_inj` at the argument 0). -/
+theorem veblen_level_injective :
+    Function.Injective (veblen : Ordinal.{u} → Ordinal.{u} → Ordinal.{u}) :=
+  fun _ _ h => veblen_zero_inj.1 (congrFun h 0)
+
+/-- `Statement:` `Set.Iio ω₁` is not countable. -/
+theorem not_countable_Iio_omega_one : ¬ (Set.Iio (ω₁ : Ordinal.{u})).Countable := by
+  intro h
+  have h1 := Cardinal.le_aleph0_iff_set_countable.2 h
+  rw [Cardinal.mk_Iio_ordinal, ← Cardinal.ord_aleph, Cardinal.card_ord,
+    Cardinal.lift_le_aleph0] at h1
+  exact absurd h1 (not_le.2 Cardinal.aleph0_lt_aleph_one)
+
+/-- `Statement:` a countable set of maps on `Ordinal` omits `veblen o` for some `o < ω₁`. -/
+theorem exists_lt_omega_one_veblen_not_mem {S : Set (Ordinal.{u} → Ordinal.{u})}
+    (hS : S.Countable) : ∃ o < (ω₁ : Ordinal.{u}), veblen o ∉ S := by
+  by_contra h
+  push Not at h
+  exact not_countable_Iio_omega_one
+    ((hS.preimage veblen_level_injective).mono fun o ho => h o ho)
+
+/-- `Statement:` for countable `ι`, `κ`, `μ`, some `o < ω₁` has `veblen o` the value of no term. -/
+theorem exists_level_not_generated [Countable ι] [Countable κ] [Countable μ]
+    (b : ι → Ordinal.{u} → Ordinal.{u})
+    (s : κ → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u})
+    (c : μ → (Ordinal.{u} → Ordinal.{u}) → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u}) :
+    ∃ o < (ω₁ : Ordinal.{u}), ∀ t : OpTerm ι κ μ, OpTerm.eval b s c t ≠ veblen o := by
+  obtain ⟨o, ho, hn⟩ := exists_lt_omega_one_veblen_not_mem (Set.countable_range (OpTerm.eval b s c))
+  exact ⟨o, ho, fun t ht => hn ⟨t, ht⟩⟩
+
+/-- `Statement:` every `Small.{u}` set of maps on `Ordinal.{u}` omits some level `veblen o`. -/
+theorem exists_veblen_not_mem_of_small (S : Set (Ordinal.{u} → Ordinal.{u})) [Small.{u} S] :
+    ∃ o, veblen o ∉ S := by
+  by_contra h
+  push Not at h
+  refine not_injective_of_ordinal (fun o => equivShrink S ⟨veblen o, h o⟩) ?_
+  intro a a' haa
+  exact veblen_level_injective (congrArg Subtype.val ((equivShrink S).injective haa))
+
+/-- `Statement:` the set of term values is closed under every unary rule. -/
+theorem generated_closed_un (b : ι → Ordinal.{u} → Ordinal.{u})
+    (s : κ → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u})
+    (c : μ → (Ordinal.{u} → Ordinal.{u}) → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u})
+    (k : κ) {f : Ordinal.{u} → Ordinal.{u}} (hf : f ∈ Set.range (OpTerm.eval b s c)) :
+    s k f ∈ Set.range (OpTerm.eval b s c) := by
+  obtain ⟨t, rfl⟩ := hf
+  exact ⟨.un k t, rfl⟩
+
+/-- `Statement:` the normal maps are closed under `deriv` and composition, and for countable `ι`, `κ`,
+`μ` some normal map is the value of no term. -/
+theorem normal_closed_not_countably_generated [Countable ι] [Countable κ] [Countable μ]
+    (b : ι → Ordinal.{u} → Ordinal.{u})
+    (s : κ → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u})
+    (c : μ → (Ordinal.{u} → Ordinal.{u}) → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u}) :
+    (∀ f : Ordinal.{u} → Ordinal.{u}, IsNormal (deriv f)) ∧
+    (∀ f g : Ordinal.{u} → Ordinal.{u}, IsNormal f → IsNormal g → IsNormal (g ∘ f)) ∧
+    ∃ f : Ordinal.{u} → Ordinal.{u}, IsNormal f ∧ f ∉ Set.range (OpTerm.eval b s c) := by
+  obtain ⟨o, -, hn⟩ := exists_level_not_generated b s c
+  exact ⟨isNormal_deriv, fun _ _ hf hg => hg.comp hf, veblen o, isNormal_veblen o,
+    fun ⟨t, ht⟩ => hn t ht⟩
+
+/-- `Statement:` the unary rules `s` with `deriv` adjoined as the rule `none`. -/
+noncomputable def withDeriv (s : κ → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u}) :
+    Option κ → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u}
+  | none => deriv
+  | some k => s k
+
+/-- `Statement:` with `deriv` adjoined and basis containing `ω ^ ·`, the terms reach `veblen n` for every
+`n : ℕ`, and for countable `ι`, `κ`, `μ` some `o < ω₁` has `veblen o` the value of no term. -/
+theorem finite_levels_and_miss [Countable ι] [Countable κ] [Countable μ]
+    (b : ι → Ordinal.{u} → Ordinal.{u})
+    (s : κ → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u})
+    (c : μ → (Ordinal.{u} → Ordinal.{u}) → (Ordinal.{u} → Ordinal.{u}) → Ordinal.{u} → Ordinal.{u})
+    (i₀ : ι) (hb : b i₀ = fun a => ω ^ a) :
+    (∀ n : ℕ, veblen (n : Ordinal.{u}) ∈ Set.range (OpTerm.eval b (withDeriv s) c)) ∧
+      ∃ o < (ω₁ : Ordinal.{u}), ∀ t, OpTerm.eval b (withDeriv s) c t ≠ veblen o := by
+  refine ⟨fun n => ?_, exists_level_not_generated b (withDeriv s) c⟩
+  induction n with
+  | zero => exact ⟨.atom i₀, by simp [OpTerm.eval, hb, veblen_zero]⟩
+  | succ n ih =>
+    rw [Nat.cast_succ, veblen_add_one]
+    exact generated_closed_un b (withDeriv s) c none ih
+
+-- `Statement:` CONTROL, countability of the atom index is load-bearing: atoms indexed by `Ordinal`
+-- reach every level, and `Ordinal` is not countable.
+example : (∀ o : Ordinal.{u}, veblen o ∈ Set.range (OpTerm.eval (κ := PEmpty.{u + 2})
+      (μ := PEmpty.{u + 2}) (fun o : Ordinal.{u} => veblen o) PEmpty.elim PEmpty.elim)) ∧
+    ¬ Countable Ordinal.{u} :=
+  ⟨fun o => ⟨.atom o, rfl⟩, not_countable⟩
+
+-- `Statement:` CONTROL, the identity is normal and is its own derivative, a member of the closure.
+example : IsNormal (id : Ordinal.{u} → Ordinal.{u}) ∧ deriv (id : Ordinal.{u} → Ordinal.{u}) = id :=
+  ⟨IsNormal.id, ((isNormal_deriv _).ext_iff .id).2 (by simp [nfp_id])⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -388,4 +509,15 @@ open ZeroParadox
 #print axioms diagonal_ne_veblen
 #print axioms isPrincipal_veblen_gamma
 #print axioms gamma_zero_le_of_isPrincipal_veblen
+#print axioms OpTerm
+#print axioms OpTerm.eval
+#print axioms veblen_level_injective
+#print axioms not_countable_Iio_omega_one
+#print axioms exists_lt_omega_one_veblen_not_mem
+#print axioms exists_level_not_generated
+#print axioms exists_veblen_not_mem_of_small
+#print axioms generated_closed_un
+#print axioms normal_closed_not_countably_generated
+#print axioms withDeriv
+#print axioms finite_levels_and_miss
 end PurityCheck

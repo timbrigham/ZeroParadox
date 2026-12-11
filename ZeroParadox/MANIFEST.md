@@ -177,7 +177,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/Settheory/ForkSchema.lean` - ZP-P: the fork schema, initial algebra against terminal coalgebra
   - ride-along docs: `ZeroParadox/Settheory/ForkSchema.md` - The fork schema: sources and prior art
 - `ZeroParadox/Settheory/GraphBisim.lean` - Membership graphs up to bisimulation: what is well defined on sets
-- `ZeroParadox/Settheory/HypersetOrder.lean` - Hypersets ordered by subset: pruning as a kernel operator, and the wrap-once step
+- `ZeroParadox/Settheory/HypersetOrder.lean` - Hypersets ordered by subset: pruning as a kernel operator, the wrap-once step, member motion and quotients by sameness, and ∅ against Ω (dead end against self-loop)
 - `ZeroParadox/Settheory/Loeb.lean` - Löb's theorem — the diagonal family's PROVABILITY-modal face (probe, from scratch)
   - ride-along docs: `ZeroParadox/Settheory/Loeb.md` - Building an abstract provability logic, and Gödel's second as a corollary
 - `ZeroParadox/Settheory/Model.lean` - ZPJ — Concrete ValuationStructure Instance: (ℕ∞, min, ⊤)
@@ -235,7 +235,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 - `ZeroParadox/Ordinal/Kruskal.lean` - Kruskal's Tree Theorem (labeled) — finite rose trees are well-quasi-ordered
   - ride-along docs: `ZeroParadox/Ordinal/Kruskal.md` - Where the choice comes from, and which half of the axiom-free proof transfers
 - `ZeroParadox/Ordinal/NaturalOpsPow.lean` - Natural sum on powers of ω — the deferred CNF characterization (ported)
-- `ZeroParadox/Ordinal/NormalBand.lean` - The band theorem for any normal function, the base-indexed band, and where the Veblen ladder's closure from below stops
+- `ZeroParadox/Ordinal/NormalBand.lean` - The band theorem for any normal function, the base-indexed band, where the Veblen ladder's closure from below stops, and what a countable term language misses
   - ride-along docs: `ZeroParadox/Ordinal/NormalBand.md` - The band theorem for any normal function, and two readings of "a complete set of operators"
 - `ZeroParadox/Ordinal/OrdinalChoiceEssential.lean` - Comparability of well-orders is a constructive taboo
   - ride-along docs: `ZeroParadox/Ordinal/OrdinalChoiceEssential.md` - Comparability of well-orders is a constructive taboo: result, prior art and fences
@@ -301,6 +301,17 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Order/DieAdjoinedSymmetry.lean` - One adjoined point: free or pinned
 - `ZeroParadox/Order/DieBranches.lean` - If f carries L as the prefix order on Bool words, the map from s to its branch n ↦ f (first n bits of s) is injective, each branch is L-increasing, branches are L-incomparable past the first difference, and every L-increasing length-indexed node sequence is exactly one branch; under tree_of_square's hypotheses such f exists
 - `ZeroParadox/Order/DieJoints.lean` - Joints and dual joints: cut points approached from one side and not reached there
+- `ZeroParadox/Order/HistoryAlphabet.lean` - The alphabet of the history tree: branching from two letters, and MP-1's least prime
+  - ride-along docs: `ZeroParadox/Order/HistoryAlphabet.md` - The alphabet of the history tree: prior art, directions and fences
+- `ZeroParadox/Order/HistoryCode.lean` - Constant-weight codes on the stack tree
+  - ride-along docs: `ZeroParadox/Order/HistoryCode.md` - Constant-weight codes on the stack tree: sources, prior art, directions and fences
+- `ZeroParadox/Order/HistoryReverse.lean` - Reversing the history: the prefix tree and the stack tree
+  - ride-along docs: `ZeroParadox/Order/HistoryReverse.md` - Reversing the history: prior art, directions and fences
+- `ZeroParadox/Order/HistorySplit.lean` - The history tree as the splitting of the play-from-the-cut idempotent
+- `ZeroParadox/Order/HistoryTip.lean` - The branch end under a policy, and the play from a cut
+  - ride-along docs: `ZeroParadox/Order/HistoryTip.md` - The branch end under a policy, and the play from a cut: prior art, directions and fences
+- `ZeroParadox/Order/HistoryTree.lean` - The history tree: its collapse, given a letter, to the one-point loop, and meets in the prefix order
+  - ride-along docs: `ZeroParadox/Order/HistoryTree.md` - The history tree: prior art, directions and fences
 - `ZeroParadox/Order/MarkovContractionDual.lean` - The dual contraction dichotomy on the Markov ν-side (#2)
 - `ZeroParadox/Order/MarkovPlacement.lean` - The unplaced node: does the Markov attractor (#2) admit ANY order-extremal or categorical placement?
 - `ZeroParadox/Order/MotionFlips.lean` - Which leg first, which way the legs point, which way time runs
@@ -390,6 +401,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 ### Information (ZP-C)
 
+- `ZeroParadox/Information/AgreementPoint.lean` - Cylinder sets: agreement below the node, a branch at the next position, and the play from a node following a policy
+  - ride-along docs: `ZeroParadox/Information/AgreementPoint.md` - Cylinder sets and plays from a node: prior art, directions and fences
 - `ZeroParadox/Information/BrudnoBridge.lean` - Brudno bridge: `trials` and `MLRandom` against `kolmogorov-complexity-lean`
 - `ZeroParadox/Information/ConservationRandomInput.lean` - Conservation of information under computable maps with random input
   - ride-along docs: `ZeroParadox/Information/ConservationRandomInput.md` - Conservation of information under computable maps with random input: directions, controls and prior art
@@ -423,6 +436,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 - `ZeroParadox/Reals/ConnectedNoFirstStep.lean` - Connectedness and the first step on a linear order with its order topology
 - `ZeroParadox/Reals/RateClassInvariant.lean` - Axis IV probe: termination separates these descents; convergence-rate class is not shown to separate them
+- `ZeroParadox/Reals/ResolutionFirstStep.lean` - A first step in the readout: the non-negative reals rounded at resolution `2⁻ⁿ`
+  - ride-along docs: `ZeroParadox/Reals/ResolutionFirstStep.md` - A first step in the readout: directions, prior art and fences
 
 ### Category theory (ZP-G, ZP-H)
 
@@ -523,6 +538,8 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 - `ZeroParadox/Computability/MarkovNuUniversal.lean` - Does the Markov node (#2) get a ν (terminal/unique-fixed-point) universal property?
 - `ZeroParadox/Computability/NatListRegime.lean` - The third root-cut regime: the nat/list functor (leaf + recursive position)
 - `ZeroParadox/Computability/OffsetReader.lean` - The offset reader: a program read off a tape at an offset, and the history order on its runs
+- `ZeroParadox/Computability/OmegaRole.lean` - Omega steps to itself only: the untyped lambda term `(λx. x x)(λx. x x)` in the Quine-atom role
+  - ride-along docs: `ZeroParadox/Computability/OmegaRole.md` - Omega in the Quine-atom role: directions, prior art and fences
 - `ZeroParadox/Computability/OutputSeparates.lean` - The head decides, the arity does not: two instances of Rutten's final-system formula
   - ride-along docs: `ZeroParadox/Computability/OutputSeparates.md` - Which Rutten example governs which family, and a discriminator that fails
 - `ZeroParadox/Computability/RootCutTrichotomy.lean` - The root cut is a TRICHOTOMY (leaf × recursive position)
@@ -537,4 +554,4 @@ These carry the `-- EXPERIMENTAL` header: the exploratory work the core results 
 
 ---
 
-*Generated by `build_manifest.py` from the Lean tree + each file's `-- EXPERIMENTAL` header. Rerun after adding, moving, or renaming a file. (157 core, 164 experimental.)*
+*Generated by `build_manifest.py` from the Lean tree + each file's `-- EXPERIMENTAL` header. Rerun after adding, moving, or renaming a file.*

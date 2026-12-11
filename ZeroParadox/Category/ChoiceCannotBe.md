@@ -98,7 +98,18 @@ generality, not Mathlib's. `ZeroParadox/Die.lean`'s bare `classical`s in
 `botCovered_botIntervalTwo_classical`, `Motion.registeredDecidable_of_classical` and
 `Motion.selectedTotal_of_classical` (the last also calling `Classical.choose` directly) are the
 framework's own as well, and § IV classifies each
-ESSENTIAL on the same premise (cases 3 to 5), with a per-instance escape beside each. So a corpus-wide
+ESSENTIAL on the same premise (cases 3 to 5), with a per-instance escape beside each; so is the
+`by_cases` in `ZeroParadox/Settheory/HypersetOrder.lean`'s `MemGraph.loopDeadEnds_same_omegaLoop`
+(case 6), beside which § IV records no escape, and the `by_cases`, `by_contra` and
+`Classical.byContradiction` in the theorems of cases 7 to 13 (`machine_trichotomy`; the four bit-tape
+statements of case 8, `exists_startBit_iff`, `tapeIso_fires_iff`, `exists_first_nonzero` and
+`shift_of_not_eventuallyConst`; `Motion.three_of_not_runClose`; `MemGraph.flipLoops_flipLoops`;
+`Motion.not_acc_iff_reaches_cycle`; `orbit_dichotomy`; `bot_covBy_top_two`). Four of those proofs
+also reach `Classical.choice` through a library lemma: `shift_of_not_eventuallyConst` through Lean
+core's `Classical.not_not`, by a simplifier rewrite; `Motion.not_acc_iff_reaches_cycle` through
+Mathlib's `Finite.wellFounded_of_trans_of_irrefl`; `orbit_dichotomy` through Mathlib's
+`Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`; and
+`bot_covBy_top_two` through Mathlib's `eq_or_ne` (`ZeroParadox/AxiomProfile.lean` § 0). So a corpus-wide
 total still mixes the two sources and still reads as a property of this project, which is reason enough
 not to record one; but it is not true that the framework contributes none.
 
@@ -109,7 +120,8 @@ is mixed and the categories are what matter, not a total: some footprints are *a
 re-proof exists — the entries labelled ACCIDENTAL in § I), the footprints of the proofs whose
 principles § IV's counted cases reduce to taboos (well-order comparability, spent in `InitialSeg.total`;
 `fixedPointFree_of_nontrivial`; `botCovered_botIntervalTwo_classical`;
-`Motion.registeredDecidable_of_classical`; `Motion.selectedTotal_of_classical`) are
+`Motion.registeredDecidable_of_classical`; `Motion.selectedTotal_of_classical`;
+`MemGraph.loopDeadEnds_same_omegaLoop`; and the theorems of cases 7 to 13) are
 **ESSENTIAL** on its premise, some are **STATEMENT-CARRIED** (the statement itself carries choice), and others are
 **UNCLASSIFIED**, meaning nobody has tried. A count collapses those four into one number and loses the
 only distinction that carries information.
@@ -158,8 +170,10 @@ fact about the build you just ran, not a fact to carry anywhere.
 **The survey is partial, and that is the honest caveat that matters.** Only some footprints have been
 traced to a source and classified; much of the corpus is unexamined. **Not every footprint is
 accidental** — § IV counts reductions to taboos (`em_of_wellOrder_comparable`, `wem_of_fixedPointFree`,
-`wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`, `Motion.em_of_selectedData`),
-which make the footprints of the proofs of those principles essential on the premise stated there. What
+`wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`, `Motion.em_of_selectedData`,
+`MemGraph.em_of_loopDeadEnds_same_omegaLoop`, `em_of_machine_trichotomy`, the four Markov reductions
+of case 8, `Motion.em_of_three_of_not_runClose`, `MemGraph.em_of_flipLoops_flipLoops`,
+`Motion.em_of_not_acc_iff_reaches_cycle`, `wem_of_orbit_dichotomy`, `em_of_bot_covBy_top_two`), which make the footprints of the proofs of those principles essential on the premise stated there. What
 survives is narrower and is a statement about method, not about the corpus: *where a footprint has been
 examined, it has been **assigned** a class* — accidental, essential, statement-carried, or unclassified.
 (Not "classifiable": with `unclassified` among the buckets, classifiability holds of everything and says
@@ -178,12 +192,18 @@ the examined fraction either**; it moves with every commit.
   a choice fragment, which implies it (`em_of_choiceFragment`); or a strictly weaker one such as weak
   excluded middle, which excluded middle implies (`wem_of_excludedMiddle`) and which does not imply
   excluded middle intuitionistically (Jankov 1968, "The calculus of the weak law of excluded middle",
-  Math. USSR-Izv. 2(5) 997-1004; checked through a secondary source, not read). Lean's choice-free
+  Math. USSR-Izv. 2(5) 997-1004; checked through a secondary source, not read); or Markov's
+  principle, which the limited principle of omniscience implies (`markovPrinciple_of_lpo`,
+  `ZeroParadox/Category/LawvereTaboo.lean` § V; § II's ladder) and which is not provable
+  intuitionistically: "there is a Kripke Model showing that MP is not constructively derivable"
+  (D. Bridges, E. Palmgren and H. Ishihara, "Constructive Mathematics", Stanford Encyclopedia of
+  Philosophy, revision of 2022-08-25, § 2, citing Bridges and Richman 1987, pp. 137-138, not read).
+  Lean's choice-free
   fragment is not plain intuitionistic logic, so the § IV premise is what carries that non-provability
   over to it. Reaching a weaker taboo is a weaker implication and needs a stronger premise. **The
   located cases, and the premise, are in § IV** (`em_of_wellOrder_comparable`, `wem_of_fixedPointFree`,
-  `wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`, `Motion.em_of_selectedData`).
-  Detected by *reducing* — deriving a taboo from the
+  `wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`, `Motion.em_of_selectedData`,
+  `MemGraph.em_of_loopDeadEnds_same_omegaLoop`, `em_of_machine_trichotomy`, the four Markov reductions of case 8, `Motion.em_of_three_of_not_runClose`, `MemGraph.em_of_flipLoops_flipLoops`, `Motion.em_of_not_acc_iff_reaches_cycle`, `wem_of_orbit_dichotomy`, `em_of_bot_covBy_top_two`). Detected by *reducing* — deriving a taboo from the
   principle — which is the mirror image of the accidental test: accidental is shown by re-proving
   without choice, essential by showing that re-proving without choice would prove a taboo. Note this is
   a statement about the PRINCIPLE, not about any one proof of it: `#print axioms` on a proof reports that
@@ -232,7 +252,8 @@ footprint is provably removable beyond the specific cases actually re-proved. **
 for the necessity of a PRINCIPLE, the non-removability results it claims, given § IV's premise, are
 the reductions to taboos that § IV counts as cases (`em_of_wellOrder_comparable`,
 `wem_of_fixedPointFree`, `wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`,
-`Motion.em_of_selectedData`), and none comes from a measurement**. § IV lists `em_of_covBy_Icc_eq`
+`Motion.em_of_selectedData`, `MemGraph.em_of_loopDeadEnds_same_omegaLoop`, `em_of_machine_trichotomy`, the four Markov reductions of case 8, `Motion.em_of_three_of_not_runClose`, `MemGraph.em_of_flipLoops_flipLoops`, `Motion.em_of_not_acc_iff_reaches_cycle`, `wem_of_orbit_dichotomy`, `em_of_bot_covBy_top_two`), and none comes from a
+measurement**. § IV lists `em_of_covBy_Icc_eq`
 beside them and does not count it: its `classical` is Mathlib's rather than written in framework
 source, and no framework proof names `CovBy.Icc_eq` (the search is recorded at that site). § V points
 at further reductions to taboos, which § IV does not count either. § IV's cases are **reductions**, and
