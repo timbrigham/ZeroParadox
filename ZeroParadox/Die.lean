@@ -1467,6 +1467,41 @@ theorem isBot_and_isTop_iff {X : Type u} [PartialOrder X] (x : X) :
   ⟨fun ⟨hb, ht⟩ y => le_antisymm (ht y) (hb y),
    fun h => ⟨fun y => (h y).symm ▸ le_rfl, fun y => (h y).symm ▸ le_rfl⟩⟩
 
+/-- `Statement:` in a partial order, if `a` is a lower bound of `A` and an upper bound of `B`, every
+    point of `A ∩ B` is `a`. -/
+theorem inter_subset_of_mem_lowerBounds_upperBounds {X : Type u} [PartialOrder X] {A B : Set X}
+    {a : X} (hA : a ∈ lowerBounds A) (hB : a ∈ upperBounds B) : A ∩ B ⊆ {a} :=
+  fun _ hx => le_antisymm (hB hx.2) (hA hx.1)
+
+-- Statement: at `A = B`, a least point that is also a least upper bound makes the set a subsingleton
+-- (Mathlib `Set.subsingleton_of_isLUB_le_isGLB`).
+example {X : Type u} [PartialOrder X] {S : Set X} {a : X} (h1 : IsLeast S a) (h2 : IsLUB S a) :
+    S.Subsingleton :=
+  Set.subsingleton_of_isLUB_le_isGLB h1.isGLB h2 le_rfl
+
+/-- `Statement:` in a partial order, an antitone involution fixing a least point `a` makes every
+    point `a`. -/
+theorem eq_of_antitone_involutive_isBot {X : Type u} [PartialOrder X] {g : X → X}
+    (hg : Antitone g) (hi : Function.Involutive g) {a : X} (ha : IsBot a) (hfix : g a = a) :
+    ∀ y, y = a := fun y => by
+  have h2 : g y = a := le_antisymm (hfix ▸ hg (ha y)) (ha _)
+  rw [← hi y, h2, hfix]
+
+/-- `Statement:` the same at a greatest point. -/
+theorem eq_of_antitone_involutive_isTop {X : Type u} [PartialOrder X] {g : X → X}
+    (hg : Antitone g) (hi : Function.Involutive g) {a : X} (ha : IsTop a) (hfix : g a = a) :
+    ∀ y, y = a := fun y => by
+  have h2 : g y = a := le_antisymm (ha _) (hfix ▸ hg (ha y))
+  rw [← hi y, h2, hfix]
+
+-- Statement: CONTROLS on `Bool`: `not` is an antitone involution fixing no point; `id` is an involution
+-- fixing ⊥ of `Bool` and is not antitone.
+example : Antitone not ∧ Function.Involutive not ∧ ∀ x, not x ≠ x := by
+  refine ⟨fun a b h => ?_, Bool.not_not, by decide⟩
+  revert a b; decide
+example : Function.Involutive (id : Bool → Bool) ∧ IsBot false ∧ ¬ Antitone (id : Bool → Bool) :=
+  ⟨fun _ => rfl, fun _ => Bool.false_le _, fun h => absurd (h (Bool.false_le true)) (by decide)⟩
+
 section
 -- [ZP port] Lean 4.35: Mathlib proves `WithBot`/`WithTop.le_def` by `grind`, so their `Preorder`
 -- carries `Classical.choice`; pin the bare `instLE` here and prove from its constructors.
@@ -6536,6 +6571,9 @@ open ZeroParadox
 #print axioms Motion.restrict_stepRaises_Ici
 #print axioms Motion.subsingleton_of_isEmpty
 #print axioms isBot_and_isTop_iff
+#print axioms inter_subset_of_mem_lowerBounds_upperBounds
+#print axioms eq_of_antitone_involutive_isBot
+#print axioms eq_of_antitone_involutive_isTop
 #print axioms withBot_bot_isBot_and_isTop_iff
 #print axioms withTop_top_isBot_and_isTop_iff
 #print axioms botCovered_withBot_iff
