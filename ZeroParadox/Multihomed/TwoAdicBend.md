@@ -2,8 +2,7 @@
 
 Ride-along companion to `ZeroParadox/Multihomed/TwoAdicBend.lean`, the 2-adic companion to
 `ZeroParadox/Multihomed/BendDie.lean`.
-Curated results are indexed in `ZeroParadox/MANIFEST.md` and
-`ZeroParadox/DieCannotBe.lean` § XXXVIII.
+Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVIII.
 
 ## Formal Overview (AI-assisted)
 

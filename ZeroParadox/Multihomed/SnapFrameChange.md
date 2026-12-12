@@ -1,8 +1,6 @@
 # SnapFrameChange — the tower limit's two chart-readings
 
 Ride-along companion to `ZeroParadox/Multihomed/SnapFrameChange.lean`.
-Curated results are indexed in
-`ZeroParadox/MANIFEST.md`.
 
 ## Formal Overview (AI-assisted)
 
