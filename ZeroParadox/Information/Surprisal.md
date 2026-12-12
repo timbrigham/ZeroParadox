@@ -34,8 +34,7 @@ the text `condK`, no hit, over `ZeroParadox/**/*.lean`). The pinned kolmogorov-c
 dimensions, the lim inf and lim sup of normalized precision complexity in a computable metric space
 (`Kolmogorov.PointToSet.staticPointDimensions`,
 `KolmogorovMathlib/PointToSet/ComputableMetric/StaticDimensions.lean`); the corpus does not use it (no
-hit for `staticPointDimensions` over `ZeroParadox/**/*.lean`, 2026-11-25). What is in the build, in
-experimental files:
+hit for `staticPointDimensions` over `ZeroParadox/**/*.lean`, 2026-11-25). What is in the build:
 
 - for each prefix-free decoder `D`, almost every fair-coin tape has a constant bounding how much `D` compresses
   any of its prefixes (`ae_incompressible`, `ZeroParadox/Information/MaxEntropy.lean`; conjunct 2 of

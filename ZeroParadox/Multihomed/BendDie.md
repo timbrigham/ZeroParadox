@@ -1,7 +1,7 @@
 # BendDie — the overlap condition, and complex scaling as a limit motion
 
-Ride-along companion to `ZeroParadox/Multihomed/BendDie.lean`. Experimental probe in the
-bottom-diagram mapping campaign, **not a finalized layer**. Curated results are indexed in
+Ride-along companion to `ZeroParadox/Multihomed/BendDie.lean`.
+Curated results are indexed in
 `ZeroParadox/MANIFEST.md` and `ZeroParadox/DieCannotBe.lean` § XXXVI.
 
 ## Formal Overview (AI-assisted)

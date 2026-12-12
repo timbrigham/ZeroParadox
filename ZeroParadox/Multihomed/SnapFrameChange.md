@@ -1,7 +1,7 @@
 # SnapFrameChange — the tower limit's two chart-readings
 
-Ride-along companion to `ZeroParadox/Multihomed/SnapFrameChange.lean`. Experimental probe in the
-bottom-diagram mapping campaign, **not a finalized layer**. Curated results are indexed in
+Ride-along companion to `ZeroParadox/Multihomed/SnapFrameChange.lean`.
+Curated results are indexed in
 `ZeroParadox/MANIFEST.md`.
 
 ## Formal Overview (AI-assisted)

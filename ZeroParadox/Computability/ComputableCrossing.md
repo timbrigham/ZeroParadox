@@ -3,9 +3,6 @@
 Argument, prior art and fence for `ZeroParadox/Computability/ComputableCrossing.lean`. The Lean file
 holds the declarations, the Engineer's Take and the per-declaration glosses.
 
-**Experimental probe** in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in `ZeroParadox/MANIFEST.md`.
-
 ## The setup
 
 Sourcing ⊥ as a genuine Lawvere fixed point needs a **reflexive object** — a point-surjection onto a

@@ -1,7 +1,7 @@
 # LimitMotion — the limit retraction as a die motion
 
-Ride-along companion to `ZeroParadox/Multihomed/LimitMotion.lean`. Experimental probe in the
-bottom-diagram mapping campaign, **not a finalized layer**. Curated results are indexed in
+Ride-along companion to `ZeroParadox/Multihomed/LimitMotion.lean`.
+Curated results are indexed in
 `ZeroParadox/MANIFEST.md` and `ZeroParadox/DieCannotBe.lean` § XXXV.
 
 ## Formal Overview (AI-assisted)

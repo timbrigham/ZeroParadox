@@ -454,29 +454,3 @@ this file holds what was already in the corpus, the prior art, and the fences.
   steps are different conditions: `absorb4` admits no reversing involution of its steps
   (`absorb4_not_sigma_reversible`) and its kernel is reversible w.r.t. every measure on its fixed points
   (`absorb4_reversible`).
-- EXPERIMENTAL dependence. `Dial.lean` imports modules marked EXPERIMENTAL; the theorems that use a declaration
-  of one are listed below. Uses, by section: `tape_never_fires_iff` (`exists_startBit_iff`, StartBit);
-  `dial_fire_within`, `fireWithin_continuous`, `fireWithin_mono`, `dial_not_uniform_witness`, `dial_not_uniform`
-  (`cylMass_eq`, `cylMass_continuous`, PoleWithinEnsemble); `dial_jump_into_L` (`never_fires_ae_zero`,
-  `ae_firesOnce`, PoleWithinEnsemble, and `tape_never_fires_iff`); all of § V (`fadingTrials`, StartBit);
-  `law_two_faces` (`tape_totality_two_faces`, in `BottomTotality.lean`, which uses `ZeroParadox/Information/MaxEntropy.lean`). § IV:
-  the `End` against `Bool` `example` after `zero_mass_two_causes` uses `end_botHasFirstStep` (CellsJoint) and
-  `instZPSemilatticeEnd` (PoleCompletion). § VII:
-  `trials_cyl`, `wait_bot`, `never_fires_ae_zero` (PoleWithinEnsemble), `waitENat` and
-  `natCast_le_waitENat_iff` (DepthIsWait). § VIII: the `example` after `unpack_apply` uses `tapeIso`
-  (DepthIsWait) and `natDirsOrderIso` (Interleave); `natDirs_bot_iff` (TowerTape) is a pointer only. § IX:
-  `bot_mem_support_iff`, `trials_support_univ`, `trials_cyl`, `trials_zero_eq_dirac` (PoleWithinEnsemble),
-  `wait_bot` and `waitENat` in the `example` naming what singles out ⊥ of `ℕ → Bool`, and `tape_never_fires_iff`
-  in the same `example`. § X: `xorHomeo`,
-  `xorWith_involutive` (UltrametricView), `det_eq_ofNat_iff` (TapeHalting), `waitENat` (DepthIsWait),
-  `tape_never_fires_iff`. § XI: `runLaw_stay_eq_trials`, `runLaw_leaves`, `ae_leaves_iff`,
-  `slot_stay_eq_trials`, `glauber_slot_leaves`, the `slotKernel 0` CONTROL `example` and the `ZPSemilattice`
-  `example` use `trials_cyl` (PoleWithinEnsemble); the converse CONTROL `example` (after the `slotKernel 0`
-  control) uses no EXPERIMENTAL declaration;
-  `glauber_slot_leaves` also `glauberExciteNN` (PoleWithinEnsemble); `leave_half_of_maxEntropy` uses
-  `eq_half_of_maxEntropy` (MaxEntropy); the rest of § XI uses none. § XII: `ae_obs_leaves_iff`,
-  `quot_leavesAt_of_ae`, `ae_landing_const` and the `Bool` converse CONTROL `example` use `trials_cyl`
-  (PoleWithinEnsemble), through `ae_leaves_iff` or `runLaw_leaves`; the rest of § XII uses none. `dial_fire_jump`, `fireMass`, `fireMass_eq`, `fireMass_not_continuousAt_zero`,
-  `fireWithin`, `dial_digital_limit`, `unpack`, `unpack_apply`, `unpack_measurePreserving`,
-  `pack_measurePreserving` and `dial_entropy_pos_iff` use no declaration of an EXPERIMENTAL module (theirs come from
-  `ZeroParadox/Information/CrossingTrials.lean` and Mathlib), though their module imports them.
