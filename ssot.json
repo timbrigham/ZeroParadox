@@ -1491,6 +1491,22 @@
           "run_id": "rc-c803ecb4-Surprisal-2026-11-21"
         },
         {
+          "blind_reading": "The collapse lemma instantiated at ε₀'s two faces.",
+          "decl": "example@L181",
+          "elaborated_type": "{o | ω^o = o} ∩ Set.range fundamentalSeq ⊆ {epsilonZero} (source statement; elaborates in the build)",
+          "git_blob_id": "f08cd4bf87367d1ac2e2624df3927813b0db942a",
+          "id": "00cd432e-4b90-58bd-a8fe-b17b24208dd8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 181,
+          "line_sha256": "4928eb9f1645567fdd7b11c67eda93f7a1bac09c2c8235f61b3612ae580a25d1",
+          "path": "ZeroParadox/Ordinal/Epsilon0MinMax.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "An isomorphism preserves and reflects reachability.",
           "decl": "ZeroParadox.Motion.StrictIso.rtg_iff",
           "elaborated_type": "∀ {α β : Type u} {M : ZeroParadox.Motion α} {N : ZeroParadox.Motion β}\n  (e : M.StrictIso N) (x y : α),\n  Relation.ReflTransGen M.step x y ↔ Relation.ReflTransGen N.step (e.hom.toFun x) (e.hom.toFun y)",
@@ -7795,6 +7811,22 @@
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "The Belnap value of a self-map is the pair (fixes zero, fixes infinity); with t = (true, false), 1 goes with zero fixed and 0 with infinity fixed. Backs the edited Dunn Reading.",
+          "decl": "ZeroParadox.Pole.toBoolPair_toBelnap",
+          "elaborated_type": "∀ (g : Pole → Pole), (toBelnap g).toBoolPair = (decide (g zero = zero), decide (g infty = infty))",
+          "git_blob_id": "3f4d93cd6091fa852924d4db35ad19c95c4bc1fa",
+          "id": "0498ac42-f03f-55fa-bf5e-c22a8bdf975e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "1d47f980542b82c34c7828d69e5376ea97cb9c535fd841a06a2e6f10fe021a97",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "e647abff-a660-468a-ade6-935afe0cdab5",
+          "registry_id_reason": null,
+          "run_id": "rc1211b-opus"
+        },
+        {
           "blind_reading": "From budget 0, the budgeted machine only ever changes the budget component.",
           "decl": "ZeroParadox.clock_reaches_form",
           "elaborated_type": "Reaches clockStep (c, n, 0) b → ∃ k, b = (c, n, k)",
@@ -11011,6 +11043,22 @@
           "run_id": "bd-B01-2026-11-16"
         },
         {
+          "blind_reading": "Knowledge order = inclusion of fixed-point sets. [propext, Quot.sound].",
+          "decl": "ZeroParadox.Pole.klLE_toBelnap_iff",
+          "elaborated_type": "∀ g h, (toBelnap g).klLE (toBelnap h) ↔ ∀ p, g p = p → h p = p",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "067b04ca-a20e-5452-83ca-9d95b5285b49",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ae561ead658055ab1c708d8efcab9bd0783cff9dee1b12185856b863b526e299",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "4d3ff325-1224-4969-a55b-5cb6ae5466e7",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "If c^n x tends to 0 in K, the scaling orbit of x tends to 0 in the compactification.",
           "decl": "ZeroParadox.lm_tendsto_zero_of_field",
           "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K} (hc : c ≠ 0) {x : K},\n  Filter.Tendsto (fun n => c ^ n * x) Filter.atTop (nhds 0) →\n    Filter.Tendsto (fun n => (⇑(ZeroParadox.lmScale c hc))^[n] ↑x) Filter.atTop (nhds ↑0)",
@@ -14209,6 +14257,22 @@
           "registry_id": "8edc9756-5141-4836-a7bd-413e83e50852",
           "registry_id_reason": null,
           "run_id": "bd-M3-2026-11-16"
+        },
+        {
+          "blind_reading": "Least point that is also the least upper bound collapses the set.",
+          "decl": "example@L1478",
+          "elaborated_type": "{S : Set X} {a} (h1 : IsLeast S a) (h2 : IsLUB S a) : S.Subsingleton (source statement; elaborates in the build)",
+          "git_blob_id": "28632b8ca366781b4ef1eb64a27ff04329a7e481",
+          "id": "085d6083-192c-5972-a6c3-607e7499226f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1478,
+          "line_sha256": "1066799d614c638d9203db2bbd195581d97b85f5e08ff9afc945452ebba047f7",
+          "path": "ZeroParadox/Die.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "If every decidable relation on ℕ gives a SelectedTotal identity-up Motion, LPO holds.",
@@ -63811,6 +63875,22 @@
           "run_id": "rc-8edea4ab-DIEP5-2026-11-19"
         },
         {
+          "blind_reading": "Order dual of the previous. No axioms.",
+          "decl": "ZeroParadox.eq_of_antitone_involutive_isTop",
+          "elaborated_type": "∀ {X} [PartialOrder X] {g : X → X}, Antitone g → Function.Involutive g → ∀ {a}, IsTop a → g a = a → ∀ y, y = a",
+          "git_blob_id": "28632b8ca366781b4ef1eb64a27ff04329a7e481",
+          "id": "2616be21-593a-5b5d-b175-181d3fac5f82",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e0db54831f1008206ed5903e1f332a341df7a942196d21565db2cef4ed0289cb",
+          "path": "ZeroParadox/Die.lean",
+          "registry_id": "c54b98b7-a080-4d3c-a619-b8d6ef0cc1d2",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "For p>0 they are Bernoulli(p)-null.",
           "decl": "ZeroParadox.trials_eventuallyFalse_null",
           "elaborated_type": "∀ (p : NNReal) (hp : p ≤ 1),\n  0 < p → (ZeroParadox.trials p hp) ZeroParadox.eventuallyFalse = 0",
@@ -67281,6 +67361,22 @@
           "registry_id": "f712142a-1baf-493a-b5ac-83f95e71f08e",
           "registry_id_reason": null,
           "run_id": "rc-c30f1d11-WD3-Dial-2026-11-26"
+        },
+        {
+          "blind_reading": "Negation moves the truth-order ends and fixes the knowledge-order ends.",
+          "decl": "example@L703",
+          "elaborated_type": "neg .f ≠ .f ∧ neg .t ≠ .t ∧ neg .n = .n ∧ neg .b = .b (source statement; elaborates in the build)",
+          "git_blob_id": "b1fd29af2ff92de486e3780e93ecbe5fe5125be6",
+          "id": "282de54a-70e6-5188-b678-50c5fc869877",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 703,
+          "line_sha256": "e3325f001bef3b00c0513b67d1471b8fe958fbd9dc05c91dc491403f99ca6e34",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-belnap-r2-opus"
         },
         {
           "blind_reading": "A newtype wrapping one natural number; no laws.",
@@ -70785,6 +70881,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d7091882-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "The four self-maps of a two-point type biject with the four Belnap values. [propext, Quot.sound] (funext).",
+          "decl": "ZeroParadox.Pole.belnapEquiv",
+          "elaborated_type": "(Pole → Pole) ≃ BelnapFour",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "2aa95315-4660-5deb-9ba5-030b345425d7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0baee58fd1affe78292c4ee364850ed9cdf3817538f0bd5c652e6b79ddf6e14d",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "d275b324-29ab-419a-8f58-e4a86bf6cb9a",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "On extended naturals, for any motion, raising in the reversed (min-join induced) order is the same as lowering in the native order, for each leg.",
@@ -82131,6 +82243,22 @@
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "Control: an antitone involution on Bool with no fixed point.",
+          "decl": "example@L1499",
+          "elaborated_type": "Antitone not ∧ Function.Involutive not ∧ ∀ x, not x ≠ x (source statement; elaborates in the build)",
+          "git_blob_id": "28632b8ca366781b4ef1eb64a27ff04329a7e481",
+          "id": "3196bc61-c626-5370-999d-d13679578609",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1499,
+          "line_sha256": "3d3df78b36064fc808d4e5fa06cea0aa6ceae5bb0c8f400a572f1feb93d67183",
+          "path": "ZeroParadox/Die.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "There is a motion on Nat.Partrec.Code whose UP is defined exactly where a code halts on its own index, and no computable Bool test decides its UP domain.",
           "decl": "example@L1217",
           "elaborated_type": "∃ M,\n  (∀ (c : Nat.Partrec.Code), M.up c = Part.map (fun x => c) (c.eval (Encodable.encode c))) ∧ ¬M.RegisteredComputable",
@@ -83537,6 +83665,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP2-2026-11-18"
+        },
+        {
+          "blind_reading": "The truth order on the four Belnap values is a partial order with f least and t greatest; not total (n, b incomparable).",
+          "decl": "example@L694",
+          "elaborated_type": "(∀ x, trLE x x) ∧ (∀ x y z, trLE x y → trLE y z → trLE x z) ∧ (∀ x y, trLE x y → trLE y x → x = y) ∧ (∀ x, trLE f x ∧ trLE x t) (re-elaborated as zpExample_L694; [propext, Classical.choice, Quot.sound])",
+          "git_blob_id": "b1fd29af2ff92de486e3780e93ecbe5fe5125be6",
+          "id": "326c0a03-16d2-574a-bbec-501fb5c83861",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 694,
+          "line_sha256": "a8595f73dbee274bfa88948a6c1acadbce3d18fffefcafc9ac808c174bd34c9b",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-belnap-r2-opus"
         },
         {
           "blind_reading": "Auto-generated sibling of an inductive type (recursor/no-confusion/ctor index/enumeration/sizeOf machinery); carries no claim.",
@@ -90833,6 +90977,22 @@
           "registry_id": "f1b22c6a-525a-42e1-beb1-bb1b5f19dc18",
           "registry_id_reason": null,
           "run_id": "rc-c2b3e465-Occurrence-2026-11-21"
+        },
+        {
+          "blind_reading": "The knowledge order on the four values is inclusion of fixed-point sets. Backs 'klLE is inclusion of those subsets, here of the sets of fixed points'.",
+          "decl": "ZeroParadox.Pole.klLE_toBelnap_iff",
+          "elaborated_type": "∀ (g h : Pole → Pole), (toBelnap g).klLE (toBelnap h) ↔ ∀ p, g p = p → h p = p",
+          "git_blob_id": "3f4d93cd6091fa852924d4db35ad19c95c4bc1fa",
+          "id": "36a7502c-7d00-59bc-a756-513161d0f29b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "50935497158156a6cf1bde81598b52097a5af4429ef874c9fe67590ed565cfc5",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "4d3ff325-1224-4969-a55b-5cb6ae5466e7",
+          "registry_id_reason": null,
+          "run_id": "rc1211b-opus"
         },
         {
           "blind_reading": "Two conaturals are equal iff their bits agree at every index.",
@@ -116227,6 +116387,22 @@
           "run_id": "rc-8edea4ab-DIEP5-2026-11-19"
         },
         {
+          "blind_reading": "Truth order: fixing zero is inherited upward, fixing infty downward. [propext, Quot.sound].",
+          "decl": "ZeroParadox.Pole.trLE_toBelnap_iff",
+          "elaborated_type": "∀ g h, (toBelnap g).trLE (toBelnap h) ↔ (g zero = zero → h zero = zero) ∧ (h infty = infty → g infty = infty)",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "453065e9-894e-5160-9e04-21787591f5e2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "de2db790766d8106a85d6931f2405eb1e66e4db9b49821c5cf17357353656c1c",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "06b4e33b-3bc6-4168-8990-4e436dc10615",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "In N bottom has a cover, yet the run 0, 2, 2, ... starts at bottom, moves, and its first step is not a cover.",
           "decl": "example@L4294",
           "elaborated_type": "have S := fun n =>\n  match n with\n  | 0 => 0\n  | n.succ => 2;\nZeroParadox.BotCovered ℕ ∧ S 0 = ZeroParadox.ZPSemilattice.bot ∧ S 1 ≠ S 0 ∧ ¬S 0 ⋖ S 1",
@@ -120195,6 +120371,22 @@
           "run_id": "rc-0823929e-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "Support-pair encoding f=(0,1), n=(0,0), b=(1,1), t=(1,0); identical to formal-papers@73c76b4.",
+          "decl": "ZeroParadox.BelnapFour.toBoolPair",
+          "elaborated_type": "BelnapFour → Bool × Bool",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "47775e1b-f76f-5e0b-8cf8-deac71d90371",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "1f2119733d5e1daf57092e5fd1a3877be06c3c76d2fcdca5e0f06d6a419e6f43",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "ffc2e9cf-952f-4170-a1f5-4908efea5c7e",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "The diagonal halting set K = {c | c halts on its own Goedel number} is not computable.",
           "decl": "ZeroParadox.self_halting_undecidable",
           "elaborated_type": "¬ComputablePred fun c => (c.eval (Encodable.encode c)).Dom",
@@ -121185,6 +121377,22 @@
           "registry_id": "d78f798c-9cff-46e5-8783-d1182ae43220",
           "registry_id_reason": null,
           "run_id": "rc-be7d3578-TwoAdicBend-2026-11-21"
+        },
+        {
+          "blind_reading": "Inverse table.",
+          "decl": "ZeroParadox.Pole.ofBelnap",
+          "elaborated_type": "BelnapFour → Pole → Pole",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "4810ea3f-fb40-54e8-b900-d3b822ecd318",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "728abebcdc0580dd71bca5b5c41e0bb9953ace0cdf407668f64606cd430a68dc",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "37e5d6b3-3040-45f2-a05b-a5ec43394ee1",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "For an isometry T that also preserves Haar measure, the Vladimirov operator applied to f∘T at z equals the operator applied to f at T z (the measure hypothesis is redundant given isometry_measurePreserving).",
@@ -126113,6 +126321,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-55e0da61-DCBP1-2026-11-20"
+        },
+        {
+          "blind_reading": "An order-reversing involution sends the bottom to the top; if it fixes the bottom, bottom = top and the order is a single point. No axioms.",
+          "decl": "ZeroParadox.eq_of_antitone_involutive_isBot",
+          "elaborated_type": "∀ {X} [PartialOrder X] {g : X → X}, Antitone g → Function.Involutive g → ∀ {a}, IsBot a → g a = a → ∀ y, y = a",
+          "git_blob_id": "28632b8ca366781b4ef1eb64a27ff04329a7e481",
+          "id": "4b3c7cec-de56-52d7-877a-a8bfed541e6e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "5bc90117126b88b0700c906799cfc561eb8ac8ad0fcf11b20f2e0573072ba84e",
+          "path": "ZeroParadox/Die.lean",
+          "registry_id": "46954e0c-ea62-4990-aecd-dcdbcc2e58a5",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "The Climb configuration is monotone in the motion order.",
@@ -163875,6 +164099,22 @@
           "run_id": "rc-6749c34a-DIEP4-2026-11-20"
         },
         {
+          "blind_reading": "The finite ω-tower 0, 1, ω, ω^ω, ... contains no fixed point of ω^·, does not contain ε₀, and both it and the fixed-point class have two or more members. [propext, Classical.choice, Quot.sound].",
+          "decl": "ZeroParadox.epsilon0_faces_disjoint",
+          "elaborated_type": "range fundamentalSeq ∩ {o | ω^o = o} = ∅ ∧ ε₀ ∉ range fundamentalSeq ∧ ¬(range fundamentalSeq).Subsingleton ∧ ¬{o | ω^o = o}.Subsingleton",
+          "git_blob_id": "f08cd4bf87367d1ac2e2624df3927813b0db942a",
+          "id": "61125dfe-9898-5108-aba8-723e4ca37780",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ca4a7ec20c87be965906fdd1691a2afee2859dc0db5368f7ad04913fd51fa45c",
+          "path": "ZeroParadox/Ordinal/Epsilon0MinMax.lean",
+          "registry_id": "9879140f-9b32-4254-8778-3236781475fe",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "det is not injective.",
           "decl": "ZeroParadox.NInf.det_not_injective",
           "elaborated_type": "¬Function.Injective ZeroParadox.NInf.det",
@@ -168097,6 +168337,22 @@
           "registry_id": "e8f2e413-c938-421e-82fe-b9efbd56e479",
           "registry_id_reason": null,
           "run_id": "bd-Q1-2026-11-16"
+        },
+        {
+          "blind_reading": "The truth order on the four Belnap values is a partial order with f least and t greatest. The formal-papers pointer now preceding it was NOT checked by this run.",
+          "decl": "example@L699",
+          "elaborated_type": "(∀ x, trLE x x) ∧ (∀ x y z, trLE x y → trLE y z → trLE x z) ∧ (∀ x y, trLE x y → trLE y x → x = y) ∧ ∀ x, trLE f x ∧ trLE x t (re-elaborated as zpExample_L699; footprint not measured this run)",
+          "git_blob_id": "3f4d93cd6091fa852924d4db35ad19c95c4bc1fa",
+          "id": "63b3ad26-8ba5-5b57-ab80-b57cbe78ed22",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 699,
+          "line_sha256": "8a6b7b5c1021ff7aae665c6dba57fe8e11593ae6bff3553b2b3edd5ee34a17ca",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc1211b-opus"
         },
         {
           "blind_reading": "On Bool with the total relation, true reaches false by a path but does not inevitably arrive at false.",
@@ -205619,6 +205875,22 @@
           "run_id": "bd-B29-2026-11-16"
         },
         {
+          "blind_reading": "A common lower bound of A and upper bound of B pins A ∩ B inside {a}; antisymmetry. Self-dual. No axioms.",
+          "decl": "ZeroParadox.inter_subset_of_mem_lowerBounds_upperBounds",
+          "elaborated_type": "∀ {X} [PartialOrder X] {A B : Set X} {a : X}, a ∈ lowerBounds A → a ∈ upperBounds B → A ∩ B ⊆ {a}",
+          "git_blob_id": "28632b8ca366781b4ef1eb64a27ff04329a7e481",
+          "id": "7a73a216-c71c-5666-93b5-c38b82700a07",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "f2e1678caed217d80fa38399dec4b73a4d514f8d6d7bc683e6c15a493c7bee0b",
+          "path": "ZeroParadox/Die.lean",
+          "registry_id": "1701e8b1-ede3-432f-82bc-617af5bef1df",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "The 'morphism exists' step on the opposite category is the reverse of that on C.",
           "decl": "example@L3037",
           "elaborated_type": "∀ {C : Type} [inst : CategoryTheory.Category.{u_1, 0} C] (X Y : C),\n  (ZeroParadox.Motion.ofTotal id ⋯ fun X Y => Nonempty (X ⟶ Y)).step (Opposite.op X) (Opposite.op Y) ↔\n    (ZeroParadox.Motion.ofTotal id ⋯ fun X Y => Nonempty (X ⟶ Y)).reverse.step X Y",
@@ -207233,6 +207505,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-8d5e325e-DIEP3-2026-11-19"
+        },
+        {
+          "blind_reading": "Swap of the support pair: t↔f, b and n fixed.",
+          "decl": "ZeroParadox.BelnapFour.neg",
+          "elaborated_type": "BelnapFour → BelnapFour",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "7b6dfce0-1727-59b5-b4de-e9b80885d8fc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "acf67e255fab40af06acb2a62128d53cf4765d4124384d1b3ee8144fdcf630c9",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "d67d9acb-241a-4d6e-b049-ceca6cc36f61",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "For p<=1, binary entropy positive iff 0<p<1.",
@@ -236611,6 +236899,22 @@
           "run_id": "rc-a346c837-GIVP2-2026-11-25"
         },
         {
+          "blind_reading": "Every Prop-valued predicate on the two-point set is a fixed-point set iff excluded middle; the forward half generalises to any inhabited decidable-equality type (DIFF 3, ordinary). The edited DieCannotBe Reading after it is consistent.",
+          "decl": "ZeroParadox.Pole.fixedSet_surj_iff_em",
+          "elaborated_type": "(∀ (P : Pole → Prop), ∃ g, ∀ p, P p ↔ g p = p) ↔ ∀ (Q : Prop), Q ∨ ¬Q (no axioms)",
+          "git_blob_id": "3f4d93cd6091fa852924d4db35ad19c95c4bc1fa",
+          "id": "8d73d4f9-c8cd-5a3d-bd9d-eb5568e6b839",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "6015635df88a081950cfd0eadf87598045cb566bf842ce5f78043af19f46e350",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "49d1ab77-d379-4381-870e-7307c841c687",
+          "registry_id_reason": null,
+          "run_id": "rc1211b-opus"
+        },
+        {
           "blind_reading": "For a monotone map on a complete lattice, it has exactly one fixed point iff its least and greatest fixed points coincide.",
           "decl": "example@L2576",
           "elaborated_type": "∀ {α : Type} [inst : CompleteLattice α] (f : α →o α),\n  (∃! y, (ZeroParadox.Motion.ofFun ⇑f).SelfOnlyAt y) ↔ OrderHom.lfp f = OrderHom.gfp f",
@@ -236977,6 +237281,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8edea4ab-DCBP5-2026-11-19"
+        },
+        {
+          "blind_reading": "An order-reversing involution fixing the top collapses the order to one point; the new Reading after it cites Clavier et al. Lemma 4.11 (verified). No axioms.",
+          "decl": "ZeroParadox.eq_of_antitone_involutive_isTop",
+          "elaborated_type": "∀ {X} [PartialOrder X] {g : X → X}, Antitone g → Function.Involutive g → ∀ {a}, IsTop a → g a = a → ∀ y, y = a",
+          "git_blob_id": "89ac5073a32ec76a029907a65c28247d4fd967f8",
+          "id": "8d9fbc5f-d3d0-5243-a1f9-ee642712e887",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "961a2fad59c5cbfd52de0669ac046a4e2c1032717584a8c973169e984e3208a4",
+          "path": "ZeroParadox/Die.lean",
+          "registry_id": "c54b98b7-a080-4d3c-a619-b8d6ef0cc1d2",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r2-opus"
         },
         {
           "blind_reading": "The functional graphs of the transposition and of a constant map are not isomorphic.",
@@ -238961,6 +239281,22 @@
           "registry_id": "23f053f1-6749-43d0-a99a-7194ecb4b5ec",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DepthIsWait-2026-11-20"
+        },
+        {
+          "blind_reading": "Classifies a self-map of the two-point type by which of its two points it fixes.",
+          "decl": "ZeroParadox.Pole.toBelnap",
+          "elaborated_type": "(Pole → Pole) → BelnapFour",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "8eb44fd1-9e27-5dfb-938e-fd3c643eae49",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "dc4a15cc71c4da7666d7820a3593080d0540f7acd7bcf05aa9a4132bfe87b765",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "6fd6790e-18b0-4256-aa7f-26345e55ea58",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "Predicate on a motion over a real inner product space: (from usage) every defined value y of up x leaves a residual x - y orthogonal to every landing (fixed point).",
@@ -253075,6 +253411,22 @@
           "run_id": "rc-d7091882-DCBP3-2026-11-21"
         },
         {
+          "blind_reading": "Knowledge order: both supports increase (product order on the pair).",
+          "decl": "ZeroParadox.BelnapFour.klLE",
+          "elaborated_type": "BelnapFour → BelnapFour → Prop",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "9715e1d3-93b8-50a6-971e-3e0d2ab9f26e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "957e86875ed6b8509ab1552e62cf6a3b2976160507a138e15e5f946101269158",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "3739716f-c86c-49ad-a401-6f4fa464941f",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "A nowhere-defined closure structure on the naturals has no fixed point.",
           "decl": "example@L455",
           "elaborated_type": "∃ M, (∀ (x : ℕ), M.up x = Part.none) ∧ ¬M.HasLanding",
@@ -254483,6 +254835,22 @@
           "run_id": "rc-55e0da61-DCBP3-2026-11-20"
         },
         {
+          "blind_reading": "Control: an involution fixing ⊥ of Bool that is not antitone.",
+          "decl": "example@L1502",
+          "elaborated_type": "Function.Involutive (id : Bool → Bool) ∧ IsBot false ∧ ¬ Antitone id (source statement; elaborates in the build)",
+          "git_blob_id": "28632b8ca366781b4ef1eb64a27ff04329a7e481",
+          "id": "97e5ba67-e6d8-59e2-b90a-b8f7328c2a45",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1502,
+          "line_sha256": "e21f0b2263ba7972b67491d39e1f0d9ed7425aecf449bcb18e6be878f047fe95",
+          "path": "ZeroParadox/Die.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "A function into a product is determined by its two projections (Prod.ext).",
           "decl": "ZeroParadox.Motion.pair_unique",
           "elaborated_type": "∀ {α β γ : Type u} (f : γ → α × β) (g₁ : γ → α) (g₂ : γ → β),\n  Prod.fst ∘ f = g₁ → Prod.snd ∘ f = g₂ → f = fun q => (g₁ q, g₂ q)",
@@ -255521,6 +255889,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a900a11d-DCBP5-2026-11-25"
+        },
+        {
+          "blind_reading": "Negation moves f and t, fixes n and b.",
+          "decl": "example@L691",
+          "elaborated_type": "neg .f ≠ .f ∧ neg .t ≠ .t ∧ neg .n = .n ∧ neg .b = .b (source statement; elaborates in the build)",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "9883b672-33a7-51de-aac9-d2cc24a10d57",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 691,
+          "line_sha256": "b2a7c0fa22468d2c4b67ba46bd6801dbc7f2f29e4b77d796647614f065abb771",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "If the up-map takes equal values along every step, the \"climb\" pattern (landing, step, up to a third point distinct from both) cannot occur.",
@@ -273155,6 +273539,22 @@
           "run_id": "rc-8d5e325e-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "n least, b greatest in the knowledge order. No axioms.",
+          "decl": "ZeroParadox.BelnapFour.klLE_extremes",
+          "elaborated_type": "∀ x, n.klLE x ∧ x.klLE b",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "a2ec5031-a061-5705-a683-b07dc5c23e47",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8d05526daa90735de3afe241ef541680d11a8bbc72e23ea247c289b39178bb8f",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "22f98dca-f080-40ea-9c4c-b1704f03d565",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "For inhabited X, selectors for all Boolean relations give pointwise searchability.",
           "decl": "ZeroParadox.pointwiseSearchable_of_boolStepSelected",
           "elaborated_type": "∀ {X : Type u},\n  Nonempty X → ZeroParadox.BoolStepSelected X → ZeroParadox.PointwiseSearchable X",
@@ -274193,6 +274593,22 @@
           "registry_id": "5d85b37f-e54a-4091-80eb-c67d5e759102",
           "registry_id_reason": null,
           "run_id": "bd-B02b-2026-11-16"
+        },
+        {
+          "blind_reading": "Truth order: first support increases, second decreases.",
+          "decl": "ZeroParadox.BelnapFour.trLE",
+          "elaborated_type": "BelnapFour → BelnapFour → Prop",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "a3859aed-5c92-5482-adf7-8e873012167d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "18d92e154ce844ba1eef45d54b5f0ae02cf8b668b87c83f8700c724d6e79d3ca",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "7fe0269c-81a7-4610-8283-12e847251f90",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "Each atom covers the bottom.",
@@ -296963,6 +297379,22 @@
           "run_id": "rc-c2b3e465-Occurrence-2026-11-21"
         },
         {
+          "blind_reading": "Negation is a truth-order anti-automorphism. No axioms.",
+          "decl": "ZeroParadox.BelnapFour.trLE_neg_iff",
+          "elaborated_type": "∀ x y, x.neg.trLE y.neg ↔ y.trLE x",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "b06d4e8d-c6ed-5a27-8f9b-bfca8b6f19d8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "2e30c02e6910c4d2b8204b1da84d527030d183af3537cd9dc0115aed2e9e691a",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "3c3a9d56-7a40-462a-a803-82cb990ba9d5",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "A well-founded polynomial-functor coalgebra in which every point has a child is empty.",
           "decl": "example@L1590",
           "elaborated_type": "∀ {X : Type} {P : PFunctor.{0, 0}} (α : X → ↑P X),\n  ZeroParadox.IsWellFoundedCoalg α →\n    (∀ (x : X), ¬(ZeroParadox.Motion.ofTotal id ⋯ fun x y => ∃ b, (α x).snd b = y).NoStepAt x) → IsEmpty X",
@@ -298993,6 +299425,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "The support pair is the fixed-point indicator pair. [propext, Quot.sound].",
+          "decl": "ZeroParadox.Pole.toBoolPair_toBelnap",
+          "elaborated_type": "∀ g, (toBelnap g).toBoolPair = (decide (g zero = zero), decide (g infty = infty))",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "b189451a-ea75-5c63-b619-7d1acaec5375",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ab5cf6c7c8412ee2ee7832ab67268cbc7656bfe70dd1aca061c1c78712e539aa",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "e647abff-a660-468a-ade6-935afe0cdab5",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "The lazyPairs matrix satisfies P x y = P (flip y) (flip x) for the reflection flip4 x = 3 - x.",
@@ -308353,6 +308801,22 @@
           "registry_id": "52824fa1-7e35-47cd-9322-e1430df5a99e",
           "registry_id_reason": null,
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "const-zero ↦ t, const-infty ↦ f, id ↦ b, swap ↦ n. No axioms.",
+          "decl": "ZeroParadox.Pole.toBelnap_corners",
+          "elaborated_type": "toBelnap cornerZero = t ∧ toBelnap cornerInfty = f ∧ toBelnap cornerId = b ∧ toBelnap swap = n",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "b722e308-1849-56b9-a619-484efce1a4ae",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "f34cfd31b65210c5e910bb9149ddb17d768df48ced09241ed0b6deda685a3763",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "e8971ae6-f3d8-40fc-83d6-e8f314c8531f",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "In a ZPSemilattice with an AbstractSelfApp operator, the fixed points of selfApp are exactly the least element.",
@@ -353390,6 +353854,22 @@
           "run_id": "rc-d172aa5d-DCBP4-2026-11-22"
         },
         {
+          "blind_reading": "Conjugation by the swap is Belnap negation. [propext, Quot.sound].",
+          "decl": "ZeroParadox.Pole.toBelnap_swap_conj",
+          "elaborated_type": "∀ g, toBelnap (swap ∘ g ∘ swap) = (toBelnap g).neg",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "ca940176-5faf-5da8-9604-1fbce69f873f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "3c9e9f44264385c965c30f141c3ae2b7bc322a60df0aabf83fb9c1431a2515b4",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "33c54725-60ed-4a68-8a68-015a8173bf77",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "A specific non-injective map on Nat (0->1,1->0,n+2->n) has fan-in at 0 yet every point has an entry from another point and every point leaves (no point is only-self-entered or only-self-exiting).",
           "decl": "example@L1709",
           "elaborated_type": "have g := fun n =>\n  match n with\n  | 0 => 1\n  | 1 => 0\n  | n.succ.succ => n;\n(ZeroParadox.Motion.ofFun g).FanIn 0 ∧\n  (∀ (y : ℕ), ¬∀ (a : ℕ), (ZeroParadox.Motion.ofFun g).step a y → a = y) ∧\n    ∀ (y : ℕ), ¬∀ (b : ℕ), (ZeroParadox.Motion.ofFun g).step y b → b = y",
@@ -381470,6 +381950,22 @@
           "run_id": "rc-aae9308c-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "Fixed points of negation are b and n. No axioms.",
+          "decl": "ZeroParadox.BelnapFour.neg_fixed_iff",
+          "elaborated_type": "∀ x, x.neg = x ↔ x = b ∨ x = n",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "da9da84b-606f-57f4-a4dc-afbbc4bebd3d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "c8c6581a329ea9e86142788125ff3904a6217088fa18bd29c5e329e3fad36f2f",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "a95ae840-098a-4fd4-b9ac-926aaeeba0c4",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
+        },
+        {
           "blind_reading": "Maps a binary sequence to the conatural recording the first index where it is true (or infinity).",
           "decl": "ZeroParadox.NInf.det",
           "elaborated_type": "(ℕ → Bool) → ZeroParadox.NInf",
@@ -396300,6 +396796,22 @@
           "registry_id": "49afe06d-6bba-484d-bcb0-38615979d4e0",
           "registry_id_reason": null,
           "run_id": "bd-B31-2026-11-16"
+        },
+        {
+          "blind_reading": "Negation is a knowledge-order automorphism. No axioms.",
+          "decl": "ZeroParadox.BelnapFour.klLE_neg_iff",
+          "elaborated_type": "∀ x y, x.neg.klLE y.neg ↔ x.klLE y",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "e2f0a2e9-699c-5f90-a0fd-2310b1c91780",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ad084f238766655ade90ce491f39fe2105a1bd70907b69a4f9f337f800e31049",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "012298a5-563b-4784-9edf-a0cda93490a0",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "Data selectors for all Option-presented motions imply data selectors for all motions.",
@@ -427788,6 +428300,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8ef2632b-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "Every predicate on a two-point type is the fixed-point predicate of a self-map iff excluded middle. No axioms.",
+          "decl": "ZeroParadox.Pole.fixedSet_surj_iff_em",
+          "elaborated_type": "(∀ P : Pole → Prop, ∃ g, ∀ p, P p ↔ g p = p) ↔ ∀ Q : Prop, Q ∨ ¬Q",
+          "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+          "id": "f5cea7a7-27cb-5770-8c40-c9d8b41bce4f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "3b6718513240d672d8b7dd816b27160104f04b91c4c5130028f9b2edff46b1d4",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "49d1ab77-d379-4381-870e-7307c841c687",
+          "registry_id_reason": null,
+          "run_id": "rc-belnap-r1-opus"
         },
         {
           "blind_reading": "Every C-module maps linearly to fD(0). (Holds for every target in ModuleCat C via the zero map; see example@L122.)",
@@ -486532,6 +487060,134 @@
           "run_id": "rc-ess-r2-opus",
           "skipped": [],
           "started_utc": "2026-12-11T02:31:11+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "4cdae5fe8ff8d9ef5aef4d64dbe7e96cc204f99b",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "8b8ecff03539ef1c7a0bf12bb72f784ea13deb29",
+              "path": "ZeroParadox/AxiomProfile.lean"
+            },
+            {
+              "git_blob_id": "c4a8c2fc17d4803f9d42dbcf05f0390fa9fb70de",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "28632b8ca366781b4ef1eb64a27ff04329a7e481",
+              "path": "ZeroParadox/Die.lean"
+            },
+            {
+              "git_blob_id": "8ba6d8cc2ccb832d58ab72b565a8f5fc3721fb5e",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "f8357477bd58d9a92a6cfbda3827cddb118cc357",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "f08cd4bf87367d1ac2e2624df3927813b0db942a",
+              "path": "ZeroParadox/Ordinal/Epsilon0MinMax.lean"
+            },
+            {
+              "git_blob_id": "e279d89e307bdf1f5ec1060b76dc830b34d42255",
+              "path": "ZeroParadox/Valuation/PoleCorners.lean"
+            }
+          ],
+          "finished_utc": "2026-12-11T12:04:07+00:00",
+          "line_sha256": "d87121d7c2b9dd643a108b1893667099133d65cbdb2177b8335476718b2301e8",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "6c77ad13730cd375bc8f41692b30c70c8874b60a",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/6c77ad13730cd375bc8f41692b30c70c8874b60a.md"
+          },
+          "run_id": "rc-belnap-r1-opus",
+          "skipped": [
+            {
+              "module": "ZeroParadox.Valuation.PoleCorners",
+              "names": [
+                "ZeroParadox.BelnapFour"
+              ],
+              "reason": "inductive type BelnapFour (four constructors, no axioms) has no registry entry (sjv find new.qualified returned 0 on 2026-12-11), so it cannot be keyed by registry_id; read and checked against formal-papers@73c76b4, nothing to reconstruct beyond its constructors"
+            }
+          ],
+          "started_utc": "2026-12-11T12:00:19+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "ca9d4e28324dab4846d9f9c750931d14b9052280",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "aa94c7cc104e76c1c15e57d6e01d8b1675572ab8",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "89ac5073a32ec76a029907a65c28247d4fd967f8",
+              "path": "ZeroParadox/Die.lean"
+            },
+            {
+              "git_blob_id": "dfd34bb9f13cc010762097aa1f7acf872fcda7c2",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "614e9d4e5e6f529fb23c1bf60dc523f0319424b9",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "b1fd29af2ff92de486e3780e93ecbe5fe5125be6",
+              "path": "ZeroParadox/Valuation/PoleCorners.lean"
+            }
+          ],
+          "finished_utc": "2026-12-11T13:13:31+00:00",
+          "line_sha256": "b22e9d396a08d1235d7ff0bd330a5d4b2d88b0baafa71ac6fad0ec43a934144a",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "d8c6ce2eee5894d407902f2c4335c2e4b475e3a3",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/d8c6ce2eee5894d407902f2c4335c2e4b475e3a3.md"
+          },
+          "run_id": "rc-belnap-r2-opus",
+          "skipped": [],
+          "started_utc": "2026-12-11T13:12:07+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "f5dde93ac13595e976f68ef6c1bf0991d2a6eb52",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "05baafa023efc8d10d2d3887c52471913ece7249",
+              "path": "ZeroParadox/AxiomProfile.lean"
+            },
+            {
+              "git_blob_id": "086a3402fb2fc1711f3b195e7b3e23e5f80da04f",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "3f4d93cd6091fa852924d4db35ad19c95c4bc1fa",
+              "path": "ZeroParadox/Valuation/PoleCorners.lean"
+            }
+          ],
+          "finished_utc": "2026-12-11T19:33:17+00:00",
+          "line_sha256": "4e5219894f5035f84f7233ed4b0abb260b0bcc071f2e944d5fac4de8e0a01e26",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "b19e0769d690ae6aedfdb83cd6b862667e14ebe9",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/b19e0769d690ae6aedfdb83cd6b862667e14ebe9.md"
+          },
+          "run_id": "rc1211b-opus",
+          "skipped": [],
+          "started_utc": "2026-12-11T19:26:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -487212,7 +487868,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6814,
+        "declarations": 6815,
         "files": 305
       },
       "entries": [
@@ -708014,6 +708670,43 @@
             ]
           },
           "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e10fd0dd-7ef3-423a-ae49-ba942bd253b5",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedSet_surj_imp_em",
+            "short": "fixedSet_surj_imp_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleCorners.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedSet_surj_imp_em",
+            "short": "fixedSet_surj_imp_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "D-1211-3 item 8a: forward direction of fixedSet_surj_iff_em on any inhabited type with decidable equality, axiom-free (2026-12-11).",
           "verify": {
             "axioms": null,
             "sorry_free": null

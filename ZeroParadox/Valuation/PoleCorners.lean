@@ -97,8 +97,10 @@ theorem four_corners_exhaustive (f : Pole → Pole) :
 /-- The four corners are pairwise distinct — four genuinely different representations. -/
 theorem four_corners_distinct :
     cornerZero ≠ cornerInfty ∧ cornerZero ≠ cornerId ∧ cornerZero ≠ swap ∧
-      cornerInfty ≠ cornerId ∧ cornerInfty ≠ swap ∧ cornerId ≠ swap := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+      cornerInfty ≠ cornerId ∧ cornerInfty ≠ swap ∧ cornerId ≠ swap :=
+  ⟨fun h => Pole.noConfusion (congrFun h zero), fun h => Pole.noConfusion (congrFun h infty),
+    fun h => Pole.noConfusion (congrFun h zero), fun h => Pole.noConfusion (congrFun h zero),
+    fun h => Pole.noConfusion (congrFun h infty), fun h => Pole.noConfusion (congrFun h zero)⟩
 
 /-! ### § III. The inversion as the ℤ/2 symmetry (finite shadow of `rInv`) -/
 
@@ -647,9 +649,9 @@ theorem klLE_toBelnap_iff (g h : Pole → Pole) :
 -- Reading (cited, not claimed): a value as the subset of {1, 0} a formula is related to is Dunn's
 -- two-valued semantics, Omori and Wansing, "40 years of FDE: An Introductory Overview", Studia Logica
 -- 105 (2017) 1021-1049, § 2.1, Def. 3 and Remark 5, p. 1023 (Dunn, Philosophical Studies 29 (1976),
--- as cited there; they cite Belnap 1977 for FDE itself, p. 1021); `klLE` is inclusion of those
--- subsets, here of the sets of fixed points, with 1 for `zero` fixed and 0 for `infty` fixed
--- (`toBoolPair_toBelnap`).
+-- as cited there; for FDE itself p. 1021 cites Belnap and Dunn together, [6,7,10]); `klLE` is
+-- inclusion of those subsets, here of the sets of fixed points, with 1 for `zero` fixed and 0 for
+-- `infty` fixed (`toBoolPair_toBelnap`).
 
 /-- `Statement:` `trLE (toBelnap g) (toBelnap h)` iff `g` fixing `zero` gives `h` fixing it and `h`
     fixing `infty` gives `g` fixing it. -/
@@ -709,6 +711,28 @@ example : BelnapFour.neg .f ≠ .f ∧ BelnapFour.neg .t ≠ .t ∧
     BelnapFour.neg .n = .n ∧ BelnapFour.neg .b = .b := by decide
 
 end Pole
+
+-- The `DecidableEq` binder is kept on purpose: it decides `g a = a` with no axioms.
+set_option linter.unusedDecidableInType false in
+/-- `Statement:` the forward direction of `Pole.fixedSet_surj_iff_em` on any inhabited type with
+    decidable equality: if every `Prop`-valued predicate is some self-map's fixed-point predicate,
+    excluded middle holds. -/
+theorem fixedSet_surj_imp_em {α : Type*} [DecidableEq α] [Nonempty α] :
+    (∀ P : α → Prop, ∃ g : α → α, ∀ p, P p ↔ g p = p) → ∀ Q : Prop, Q ∨ ¬ Q := by
+  intro h Q
+  obtain ⟨a⟩ := ‹Nonempty α›
+  obtain ⟨g, hg⟩ := h fun _ => Q
+  exact if hq : g a = a then Or.inl ((hg a).2 hq) else Or.inr fun q => hq ((hg a).1 q)
+
+-- Statement: CONTROL: on `Unit` the hypothesis fails: `fun _ => False` is no fixed-point set.
+example : ¬ ∀ P : Unit → Prop, ∃ g : Unit → Unit, ∀ p, P p ↔ g p = p := fun h => by
+  obtain ⟨g, hg⟩ := h fun _ => False
+  exact (hg ()).2 rfl
+
+-- Statement: CONTROL: on `Empty` the hypothesis holds vacuously, so the point is needed.
+example : ∀ P : Empty → Prop, ∃ g : Empty → Empty, ∀ p, P p ↔ g p = p :=
+  fun _ => ⟨id, fun p => p.elim⟩
+
 end ZeroParadox
 
 section PurityCheck
@@ -764,4 +788,5 @@ open ZeroParadox.Pole
 #print axioms trLE_toBelnap_iff
 #print axioms toBelnap_swap_conj
 #print axioms fixedSet_surj_iff_em
+#print axioms ZeroParadox.fixedSet_surj_imp_em
 end PurityCheck
