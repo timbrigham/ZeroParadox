@@ -118,21 +118,26 @@ particular proof term used. It is silent about what some other proof of the same
 choice-free ℕ carrier (`v2_scale_nat`, `[propext, Quot.sound]`), which shows the *arithmetic* does
 not require choice; whether the statement over `ℚ_[2]` does is not settled here, in either direction.
 
-Note also that `hx : x ≠ 0` in `rScale_valuation` comes from the ℤ-valued `Padic.valuation`, which has
-no value at `0`. `Padic.addValuation` is `WithTop ℤ`-valued and carries an unguarded `map_mul` with
+Note also that `hx : x ≠ 0` in `rScale_valuation` comes from the ℤ-valued `Padic.valuation`, which
+takes the value `0` at `0` (`Padic.valuation_zero`), so at `x = 0` the shift `n + v` fails for `n ≠ 0`. `Padic.addValuation` is `WithTop ℤ`-valued and carries an unguarded `map_mul` with
 `v 0 = ⊤`, so the guard is a consequence of the codomain rather than of the mathematics.
 
-## § XI, translation (the parabolic element; "the gap"): prior art, and what is new
+## § XI, translation (the parabolic element; "the gap"): prior art, and what § XI formalizes
 
 Translation `x ↦ x + d` is the action of the upper unipotent matrix `!![1, d; 0, 1]`, a parabolic
 element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at source:
 
 - **p-adic dynamics.** A. Fan, S. Fan, L. Liao and Y. Wang, "On minimal decomposition of p-adic
-  homographic dynamical systems", arXiv:1305.0762v2 (2013), who assume lower-left entry `c ≠ 0`: p. 2,
-  Case I, a homographic map of `P¹(ℚ_p)` with discriminant `0` has one fixed point and is conjugate
-  to a translation `x ↦ x + α`; p. 12, Theorem 3.1, for such a map the complement of a disk about its unique fixed point is a
-  minimal component; pp. 15–16, § 4.2, for `x ↦ x + 1` on a finite extension of `ℚ_p` each closed
-  disk of radius `1` is invariant. Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1
+  homographic dynamical systems", arXiv:1305.0762v2 (2013). Under their assumption that the
+  lower-left entry is `c ≠ 0`: p. 2, Case I, a homographic map of `P¹(ℚ_p)` with discriminant `0` has
+  one fixed point and is conjugate to a translation `x ↦ x + α`; p. 12, Theorem 3.1, for such a map
+  the complement of a disk about its unique fixed point is a minimal component. For the affine map
+  `x ↦ x + 1` (`c = 0`), pp. 15–16, § 4.2, on a finite extension of `ℚ_p` each closed disk of
+  radius `1` is invariant. D. Samaniego and X. Xarles, "Schottky groups over complete valued fields
+  and Bruhat–Tits Λ-trees", arXiv:1609.07800v2 (2017), p. 16, Remark 4.9: over a complete, algebraically closed
+  field `K` (the setting of their Theorem 4.8) of characteristic `0` with residue characteristic `p`,
+  the closure of the orbit of `0` under
+  `t ↦ t + 1` is `ℤ_p`, and every orbit closure in `P¹(K)` is a translate of `ℤ_p`, hence compact. Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1
   (2015): p. 10, § 3, the classification of non-identity elements of `PSL(2, ℂ_p)` as parabolic,
   loxodromic or elliptic, with elliptic split into tame and wild; p. 11, Proposition 3.3(1), a p-adic
   Möbius map is parabolic if it is conjugate to `z ↦ z + 1`; p. 2, Theorem 1.1, the elements of
@@ -143,13 +148,17 @@ element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at
   (`LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean`), whose `AddChar` law is "translations add";
   `IsParabolic` (non-scalar, discriminant `0`) in the same file; and `parabolicFixedPoint` with
   `IsParabolic.smul_eq_self_iff` in `Topology/Compactification/OnePoint/ProjectiveLine.lean`. The
-  `upperRightHom` identification `example` of § XI and its `IsParabolic` `example` (for `d ≠ 0`)
-  elaborate them.
+  `upperRightHom` identification `example` of § XI elaborates `upperRightHom`, and its `IsParabolic`
+  `example` (for `d ≠ 0`) elaborates `IsParabolic` and `parabolicFixedPoint`.
 - **TauCeti** (github.com/TauCetiProject/TauCeti, commit 9f9b83d), read at source:
   `Matrix.ProjectiveSpecialLinearGroup.upperRightHom_smul_coe`, `k ↦ k + x` on `OnePoint K` for
   TauCeti's `upperRightHom` into `PSL(2, K)`, under `[DecidableEq K]`
   (`TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean`), the analogous identification in
-  `PSL(2, K)`, where § XI's is in `GL (Fin 2) ℚ_[2]`; and, in
+  `PSL(2, K)`, where § XI's is in `GL (Fin 2) ℚ_[2]`; in the same file,
+  `Matrix.ProjectiveSpecialLinearGroup.isParabolic_iff_exists_eq_upperRightHom` (an element of
+  `PSL(2, K)` fixing `∞` is parabolic exactly when it is a nonzero translation) and
+  `isParabolic_iff_exists_conj_upperRightHom` (for `2 ≠ 0` in `K`, the parabolic elements are exactly
+  the conjugates of nonzero translations), a field-generic counterpart of Wang–Yang Proposition 3.3(1); and, in
   `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Bruhat.lean`, the Bruhat decomposition
   `GL₂ = B ∪ B w B`, its covering half `TauCeti.GL2Borel.union_doubleCoset_weyl_eq_univ` and its
   disjointness half `TauCeti.GL2Borel.disjoint_doubleCoset_weyl`, with
@@ -169,30 +178,39 @@ element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at
   matrix at `t = f`.
 - **The Möbius types on `OnePoint ℂ`:** Rybalkina–Sergeichuk, arXiv:1308.4224 (full citation in
   `ZeroParadox/Multihomed/BendDie.md`), p. 3, defines hyperbolic, loxodromic, elliptic, and parabolic,
-  "conjugate to `z ↦ z + 1`". On the p-adic carrier the classification is Wang–Yang § 3 (above).
-  `spiral_not_mobius_conj_scale` (`ZeroParadox/Multihomed/BendDie.lean`) shows that no matrix in
-  `GL (Fin 2) ℂ` conjugates `diag(2i, 1)` to a scalar multiple of `diag(2, 1)`, while
-  `bend_conj_of_norm_ne_one` conjugates the scalings `z ↦ 2iz` and `z ↦ 2z` by a homeomorphism.
-  `Reading:` a Möbius map determines its matrix up to a nonzero scalar (Rybalkina–Sergeichuk p. 1), so,
-  read as maps, no Möbius map conjugates `z ↦ 2iz` to `z ↦ 2z`; the corpus proves the matrix form.
+  "conjugate to `z ↦ z + 1`". The p-adic classification is Wang–Yang § 3 (above), for
+  `PSL(2, ℂ_p)`. `spiral_not_mobius_conj_scale` (`ZeroParadox/Multihomed/BendDie.lean`) shows that
+  no matrix in `GL (Fin 2) ℂ` conjugates `diag(2i, 1)` to a scalar multiple of `diag(2, 1)`, and
+  `spiral_not_mobius_map_conj_scale` that no Möbius map on `OnePoint ℂ` conjugates `z ↦ 2iz` to
+  `z ↦ 2z`, while `bend_conj_of_norm_ne_one` conjugates the two scalings by a homeomorphism.
 
 What § XI does on `ℚ_[2]` is formalize known p-adic facts over `OnePoint ℚ_[2]`, identify them with
-Mathlib's `upperRightHom` and `IsParabolic`, and set each beside an `ℝ` control. None of it is a new
-dynamical fact.
+Mathlib's `upperRightHom` and `IsParabolic`, and set two of them beside an `ℝ` control: the orbit
+results and the determinant-one result. None of it is a new dynamical fact.
 
-- **No translation orbit in `OnePoint ℚ_[2]` runs to `∞`.** On `OnePoint ℝ` the orbit of `0` under
+- **No translation orbit from a point of `ℚ_[2]` runs to `∞`.** (`∞` itself is fixed, `rShift_infty`.) On `OnePoint ℝ` the orbit of `0` under
   `x ↦ x + 1` tends to `∞`, and so does the orbit of `0` under `x ↦ x - 1` (the `ℝ` control
   `example`). On `OnePoint ℚ_[2]` the orbit of `0` under `x ↦ x + 1` does not
   (`q2_shift_orbit_not_to_infty`), and neither does the orbit of any `x` of `ℚ_[2]` under any `rShift d`:
-  it stays in the closed ball of radius `max ‖x‖ ‖d‖` (`q2_shift_orbit_bounded_not_to_infty`). `∞`, a
+  it stays in the closed ball of radius `max ‖x‖ ‖d‖` (`q2_shift_orbit_bounded_not_to_infty`, and the
+  radius-bound `example` beside it). `∞`, a
   point of `OnePoint ℚ_[2]`, is the only fixed point of `rShift d` for `d ≠ 0` (`rShift_fixed_iff`),
   and these orbits do not converge to it: the `ℝ` control uses that the naturals are unbounded, which
-  fails for the 2-adic norm. In the literature, for `x ↦ x + 1`, this is the invariance of each
-  closed disk of radius `1` (Fan–Fan–Liao–Wang § 4.2, above).
+  fails for the 2-adic norm. In the literature, for `x ↦ x + 1`, this follows from the invariance of
+  each closed disk of radius `1` (Fan–Fan–Liao–Wang § 4.2, above), and from the compact orbit
+  closures of Samaniego–Xarles Remark 4.9 (above).
 - **The orbit of `0` under `x ↦ x + 1` returns toward `0`.** Along the steps `2 ^ k` it tends to `0`
-  of `ℚ_[2]` (`q2_shift_orbit_pow_two_tendsto_zero`), since `‖2 ^ k‖ → 0`. It is the corpus's odometer
-  orbit, dense in `ℤ_[2]` (`denseRange_odometer_orbit`, `ZeroParadox/Valuation/PadicErgodic.lean`). On
-  `OnePoint ℝ` the same orbit tends to `∞` instead (the `ℝ` control `example`).
+  of `ℚ_[2]` (`q2_shift_orbit_pow_two_tendsto_zero`), since `‖2 ^ k‖ → 0`; for every `d` and every `x`
+  of `ℚ_[2]`, the orbit of `x` under `rShift d` tends to `x` along the same steps
+  (`q2_shift_orbit_pow_two_tendsto_start`). It is the corpus's odometer orbit, dense in `ℤ_[2]`
+  (`denseRange_odometer_orbit`, `ZeroParadox/Valuation/PadicErgodic.lean`). On `OnePoint ℝ` the same
+  orbit tends to `∞` instead (the `ℝ` control `example`). The closest Lean prior art located is in
+  SauersML/group-approximation (commit b4cbab6,
+  `GroupApproximation/Manuscript/NonMF/Full/ClopenShrink/Sharpness.lean`, read at source):
+  `GroupApproximation.Full.NM11.exists_natCast_mem_of_mem_nhds`, every neighbourhood of `0` in `ℤ_[2]`
+  contains a nonzero natural number, a power of `2`, and `not_isWandering_of_mem_nhds`, no
+  neighbourhood of `0` is wandering for the odometer `x ↦ x + 1` on `ℤ_[2]`. Outside this project's
+  dependency closure, so not elaborated here.
 - **Translation does not move the valuation the way a scaling does.** For nonzero `x`,
   `rScale_valuation` is `v' = n + v`. For nonzero `x` and `d` with `v(x) ≠ v(d)`, the valuation of
   `x + d` is the smaller of the two (`shift_val_far`, `shift_val_near`); the guards come from the

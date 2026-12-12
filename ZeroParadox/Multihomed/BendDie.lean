@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.EMetricSpace.BoundedVariation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 import Mathlib.Tactic
 
 /-!
@@ -477,11 +478,7 @@ example : Nonempty (Motion.StrictIso
 
 /-- `Statement:` no `g` in `GL (Fin 2) ℂ` conjugates `diag(2i, 1)` to a scalar multiple of `diag(2, 1)`
     (trace and determinant). Against `bend_conj_of_norm_ne_one` at `c = 2i`, `d = 2`, a homeomorphism
-    of `OnePoint ℂ` conjugates the two scalings.
-    `Reading:` as Möbius maps on `OnePoint ℂ`, a map determines its matrix up to a nonzero scalar
-    (Rybalkina–Sergeichuk, arXiv:1308.4224, p. 1, up to sign at determinant one), so no Möbius map
-    conjugates `z ↦ 2iz` to `z ↦ 2z`. That step is cited, not proved here; this theorem is the
-    matrix form. -/
+    of `OnePoint ℂ` conjugates the two scalings. The map form is `spiral_not_mobius_map_conj_scale`. -/
 theorem spiral_not_mobius_conj_scale :
     ¬ ∃ (g : GL (Fin 2) ℂ) (t : ℂ), (g : Matrix (Fin 2) (Fin 2) ℂ) * !![2 * Complex.I, 0; 0, 1] *
       (g⁻¹ : GL (Fin 2) ℂ) = t • !![(2 : ℂ), 0; 0, 1] := by
@@ -499,6 +496,77 @@ theorem spiral_not_mobius_conj_scale :
   have := congrArg Complex.re key
   simp [sq] at this
   norm_num at this
+
+/-- `Statement:` a `g` in `GL (Fin 2) F` fixing every point of `OnePoint F` is a scalar matrix: the
+    kernel of the Möbius action is the scalars. Fixing `∞`, `0` and `1` suffices, the argument of
+    TauCeti's `TauCeti.mem_center_of_smul_zero_one_infty_eq_self`. -/
+theorem gl2_eq_smul_one_of_forall_smul_eq_self {F : Type*} [Field F] [DecidableEq F]
+    {g : GL (Fin 2) F} (h : ∀ x : OnePoint F, g • x = x) :
+    ∃ t : F, (g : Matrix (Fin 2) (Fin 2) F) = t • (1 : Matrix (Fin 2) (Fin 2) F) := by
+  have h10 : g 1 0 = 0 := OnePoint.smul_infty_eq_self_iff.mp (h OnePoint.infty)
+  have h11 : g 1 1 ≠ 0 := by
+    have hdet := g.det_ne_zero
+    rw [Matrix.det_fin_two] at hdet
+    exact (mul_ne_zero_iff.mp (by simpa [h10] using hdet)).2
+  have h0 := h ((0 : F) : OnePoint F)
+  have h1 := h ((1 : F) : OnePoint F)
+  have h01 : g 0 1 = 0 := by
+    rw [OnePoint.smul_some_eq_ite] at h0
+    simpa [h10, h11, div_eq_zero_iff] using h0
+  have h00 : g 0 0 = g 1 1 := by
+    rw [OnePoint.smul_some_eq_ite] at h1
+    simpa [h10, h01, h11, div_eq_one_iff_eq h11] using h1
+  refine ⟨g 1 1, ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [h10, h01, h00]
+
+-- Statement: control, the non-scalar `diag(2, 1)` moves `1` of `ℂ`.
+example : ¬ ∀ x : OnePoint ℂ, (Matrix.GeneralLinearGroup.mkOfDetNeZero !![(2 : ℂ), 0; 0, 1]
+    (by simp [Matrix.det_fin_two_of])) • x = x := by
+  intro h
+  have := h ((1 : ℂ) : OnePoint ℂ)
+  rw [OnePoint.smul_some_eq_ite] at this
+  simp [Matrix.GeneralLinearGroup.mkOfDetNeZero] at this
+
+/-- `Statement:` no `g` in `GL (Fin 2) ℂ`, acting on `OnePoint ℂ`, conjugates `lmScale (2i)` to
+    `lmScale 2`: no Möbius map conjugates `z ↦ 2iz` to `z ↦ 2z`. `diag(c, 1)` acts as `lmScale c`, so
+    `diag(2, 1)⁻¹ · g diag(2i, 1) g⁻¹` would fix every point, hence be scalar
+    (`gl2_eq_smul_one_of_forall_smul_eq_self`), against `spiral_not_mobius_conj_scale`. -/
+theorem spiral_not_mobius_map_conj_scale :
+    ¬ ∃ g : GL (Fin 2) ℂ, ∀ z : OnePoint ℂ,
+      g • lmScale (2 * Complex.I) (mul_ne_zero two_ne_zero Complex.I_ne_zero) z =
+        lmScale 2 two_ne_zero (g • z) := by
+  rintro ⟨g, hg⟩
+  have hdiag : ∀ (c : ℂ) (hc : c ≠ 0) (z : OnePoint ℂ), (Matrix.GeneralLinearGroup.mkOfDetNeZero
+      !![c, 0; 0, 1] (by simp [Matrix.det_fin_two_of, hc])) • z = lmScale c hc z := by
+    intro c hc z
+    induction z using OnePoint.rec with
+    | infty =>
+      rw [OnePoint.smul_infty_eq_ite]
+      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, lm_scale_infty]
+    | coe x =>
+      rw [OnePoint.smul_some_eq_ite]
+      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, lm_scale_some]
+  set D1 := Matrix.GeneralLinearGroup.mkOfDetNeZero !![2 * Complex.I, 0; 0, 1]
+    (by simp [Matrix.det_fin_two_of, Complex.I_ne_zero]) with hD1
+  set D2 := Matrix.GeneralLinearGroup.mkOfDetNeZero !![(2 : ℂ), 0; 0, 1]
+    (by simp [Matrix.det_fin_two_of]) with hD2
+  have hk : ∀ y : OnePoint ℂ, (D2⁻¹ * (g * D1 * g⁻¹)) • y = y := by
+    intro y
+    rw [mul_smul, mul_smul, mul_smul,
+      hdiag (2 * Complex.I) (mul_ne_zero two_ne_zero Complex.I_ne_zero), hg, smul_inv_smul,
+      ← hdiag 2 two_ne_zero, inv_smul_smul]
+  obtain ⟨t, ht⟩ := gl2_eq_smul_one_of_forall_smul_eq_self hk
+  apply spiral_not_mobius_conj_scale
+  refine ⟨g, t, ?_⟩
+  have hm : ((g * D1 * g⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) =
+      (D2 : Matrix (Fin 2) (Fin 2) ℂ) * (t • 1) := by
+    rw [← ht, ← Units.val_mul, mul_inv_cancel_left]
+  rw [Units.val_mul, Units.val_mul] at hm
+  rw [show ((g : Matrix (Fin 2) (Fin 2) ℂ) * !![2 * Complex.I, 0; 0, 1] * (g⁻¹ : GL (Fin 2) ℂ)) =
+      (g : Matrix (Fin 2) (Fin 2) ℂ) * (D1 : Matrix (Fin 2) (Fin 2) ℂ) * (g⁻¹ : GL (Fin 2) ℂ)
+      from rfl, hm, Matrix.mul_smul, Matrix.mul_one]
+  rfl
 
 /-! ## § V. `c` against `conj c` for every `c ≠ 0`, the case `‖c‖ = 1`, and two negative controls -/
 
@@ -1046,6 +1114,8 @@ open ZeroParadox
 #print axioms bend_conj_of_norm_ne_one
 #print axioms bend_iso_of_norm_ne_one
 #print axioms spiral_not_mobius_conj_scale
+#print axioms gl2_eq_smul_one_of_forall_smul_eq_self
+#print axioms spiral_not_mobius_map_conj_scale
 #print axioms bend_conj_conj
 #print axioms bendConjIso
 #print axioms bend_iso_I_negI

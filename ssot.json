@@ -2211,6 +2211,22 @@
           "run_id": "rc-9a9c98fc-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "For f nonzero the composite exchanges 0 and infinity.",
+          "decl": "ZeroParadox.ffSys_swaps",
+          "elaborated_type": "∀ (f : ℚ_[2]), f ≠ 0 → ZeroParadox.ffSys f ↑0 = OnePoint.infty ∧ ZeroParadox.ffSys f OnePoint.infty = ↑0 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "014d5091-2ddd-5432-b39b-cda0c65045a4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "95e2c5e1784a0f1447280aa7d9d5eb482e3fd72a6b2108c776f26cf3760ddece",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "76f31264-ec1d-4d60-af77-2ea1ad4fe6e6",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "ofOption is surjective iff LPO.",
           "decl": "example@L4894",
           "elaborated_type": "Function.Surjective ZeroParadox.NInf.ofOption ↔ ZeroParadox.LPO",
@@ -6049,6 +6065,22 @@
           "registry_id": "bcf8a5e5-8804-4686-86a8-e65eb55db187",
           "registry_id_reason": null,
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "Control: ffSys 1 differs from rInv at 1.",
+          "decl": "example@L1431",
+          "elaborated_type": "ZeroParadox.ffSys 1 ↑1 ≠ ZeroParadox.rInv ↑1 (re-elaborated as zpExample_L1431)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "0388bfff-c9cb-5a09-b00a-9cfd1b6b6580",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1431,
+          "line_sha256": "dde7e10e5681d9b82502fb8c95a5100acc64f14ccce11857519c049dfc4e4bb8",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "Doubling on R raises by absolute value, only 0 steps into 0, and 0 is a pure self-loop.",
@@ -17825,6 +17857,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "Along the subsequence of times 2^k the orbit of 0 under x to x + 1 converges to 0 (2^k to 0 in Q2). Reach: the same holds for every start x and every d (reader probe gen_recur, elaborated): every translation orbit recurs to its start along 2^k.",
+          "decl": "ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero",
+          "elaborated_type": "Filter.Tendsto (fun k => (ZeroParadox.rShift 1)^[2 ^ k] ↑0) Filter.atTop (nhds ↑0) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "0a839ec7-ac29-5ba3-8e6a-767b704445c0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9d4e5627a03ae310eae7e3ad1468952f9250320d9b55e637e5d749b6a646a727",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "724b837d-fc61-4069-815f-990813724f95",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "Under successor-step and nfp(ω^·)-closure, the ordinal 0 does not step to itself, does step elsewhere, and is not a fixed point.",
@@ -34099,6 +34147,22 @@
           "run_id": "rc-da18102f-DCBP2-2026-11-25"
         },
         {
+          "blind_reading": "rLens P is the action of w * upperRightHom(-P) * w, which is the matrix !![1,0;-P,1].",
+          "decl": "example@L1225",
+          "elaborated_type": "∀ (P : ℚ_[2]) (z : ZeroParadox.Sphere), (Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 1; 1, 0] ⋯ * Matrix.GeneralLinearGroup.upperRightHom (-P) * Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 1; 1, 0] ⋯) • z = ZeroParadox.rLens P z ∧ ↑(Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 1; 1, 0] ⋯ * Matrix.GeneralLinearGroup.upperRightHom (-P) * Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 1; 1, 0] ⋯) = !![1, 0; -P, 1] (re-elaborated as zpExample_L1225)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "146c7085-5bf4-5bef-be44-46fab3c41be3",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1225,
+          "line_sha256": "f2e450c9891a620cc49b164251b9993a083d7948b9e6d753b3e6ec5e1872c8d1",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "On Unit, the always-true step gives a self-only point and the empty step gives none.",
           "decl": "example@L2653",
           "elaborated_type": "(ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True).SelfOnlyAt () ∧\n  ¬∃ y, (ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => False).SelfOnlyAt y",
@@ -44945,6 +45009,22 @@
           "registry_id": "01af6356-d803-41f1-b5b1-850788ed580e",
           "registry_id_reason": null,
           "run_id": "rc-8edea4ab-DIEP1-2026-11-19"
+        },
+        {
+          "blind_reading": "For every d and x in Q2, the forward orbit of x under translation by d does not converge to infinity. Generic over nonarchimedean fields with norm(n) <= 1; non-instance: the reals (zpExample_L1304). The ball bound max(|x|,|d|) is an internal step of the proof, not part of the type (DIFF-1 item #1/#2).",
+          "decl": "ZeroParadox.q2_shift_orbit_bounded_not_to_infty",
+          "elaborated_type": "∀ (d x : ℚ_[2]), ¬Filter.Tendsto (fun n => (ZeroParadox.rShift d)^[n] ↑x) Filter.atTop (nhds OnePoint.infty) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "1acf6c65-34b3-57c5-94b1-624cdaff155f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8043f374799a0f680ffa5c2e7c2e7ec91c07106f2db96393334bf168ae7cde6e",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "83728bd4-65ad-4494-9ca9-950daaae9285",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "Same, derived from the pointwise theorem at Unit.",
@@ -76819,6 +76899,22 @@
           "run_id": "rc-46e18639-DepthIsWait-2026-11-21"
         },
         {
+          "blind_reading": "The conjugated translations also compose additively.",
+          "decl": "ZeroParadox.rLens_add",
+          "elaborated_type": "∀ (P Q : ℚ_[2]) (z : ZeroParadox.Sphere), ZeroParadox.rLens P (ZeroParadox.rLens Q z) = ZeroParadox.rLens (P + Q) z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "2e5455a8-4b01-524d-af84-7e53943aa4f4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "55ef4420d05a5c5d39f6d8b4547b7bfe92be60339625b378a0cc897c523dcd57",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "388d0f0f-55a1-4c80-922b-9a153eada7e8",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "If every non-injective self-map of Nat has a point with two distinct preimages, Markov's principle holds.",
           "decl": "example@L1673",
           "elaborated_type": "(∀ (g : ℕ → ℕ), ¬Function.Injective g → ∃ y, (ZeroParadox.Motion.ofFun g).FanIn y) →\n  ZeroParadox.MarkovPrinciple",
@@ -89251,6 +89347,22 @@
           "run_id": "rc-ccf2f870-DCBP5b-2026-11-19"
         },
         {
+          "blind_reading": "Control on the reals: the orbit of 0 under x to x+1 and under x to x-1 tends to infinity.",
+          "decl": "example@L1304",
+          "elaborated_type": "Filter.Tendsto (fun n => (OnePoint.map fun x => x + 1)^[n] ↑0) Filter.atTop (nhds OnePoint.infty) ∧ Filter.Tendsto (fun n => (OnePoint.map fun x => x + -1)^[n] ↑0) Filter.atTop (nhds OnePoint.infty) (re-elaborated as zpExample_L1304)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "3594c5f5-c2ce-52c4-857e-04bf913209c0",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1304,
+          "line_sha256": "10d0d53f5132dd17509d3cfae99e1bd913c865868105d16266783f0f807c9f0a",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "Infinity is the greatest element.",
           "decl": "ZeroParadox.NInf.instOrderTop",
           "elaborated_type": "OrderTop ZeroParadox.NInf",
@@ -95907,6 +96019,22 @@
           "run_id": "rc-d7091882-DCBP4-2026-11-21"
         },
         {
+          "blind_reading": "For P nonzero, 0 of Q2 is the only fixed point of the conjugated translation (conjugate of rShift_fixed_iff).",
+          "decl": "ZeroParadox.rLens_fixed_iff",
+          "elaborated_type": "∀ (P : ℚ_[2]), P ≠ 0 → ∀ (z : ZeroParadox.Sphere), ZeroParadox.rLens P z = z ↔ z = ↑0 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "39896b49-f1e3-5ddb-853e-08143a56ce9f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "084ecce0037b9cd0b14b0eb774a31dfcf39846399dce0b4cb06fa741d317f9b9",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "a1a265a8-9bcb-469e-bea9-7dce9b981ac7",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "On Bool with the total relation, true reaches false along a path but does not inevitably arrive at false.",
           "decl": "example@L3133",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True;\nRelation.ReflTransGen M.step true false ∧ ¬M.Arrives false true",
@@ -101537,6 +101665,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-B13-2026-11-16"
+        },
+        {
+          "blind_reading": "Control on the reals: diag(sqrt 2, 1/sqrt 2) has determinant one and acts as x to 2x.",
+          "decl": "example@L1475",
+          "elaborated_type": "∃ g, (↑g).det = 1 ∧ ∀ (z : OnePoint ℝ), g • z = OnePoint.map (fun x => 2 * x) z (re-elaborated as zpExample_L1475)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "3ce554e6-4021-516b-9aca-684bab0eec22",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1475,
+          "line_sha256": "6b404d99f3f6f5e7d417b065b31e84eae7c7f38ee2c2ed3912b327ec308836c6",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "There a self-step implies self-only (behaviour determines a self-printing code).",
@@ -139139,6 +139283,22 @@
           "run_id": "rc-9a9c98fc-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "No matrix in GL2(C) conjugates diag(2i,1) to a scalar multiple of diag(2,1): trace/determinant (multiplier) invariant. The map-level reading is cited (Rybalkina-Sergeichuk), not proved, and the docstring says so.",
+          "decl": "ZeroParadox.spiral_not_mobius_conj_scale",
+          "elaborated_type": "¬∃ g t, ↑g * !![2 * Complex.I, 0; 0, 1] * ↑g⁻¹ = t • !![2, 0; 0, 1] (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bee8d8a59c20371db36cf82a429da00638339d7e",
+          "id": "52dc7d2b-6b4f-5e54-a76b-9b2f6dd0bddd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "fb7391c0e7bbf66c5ae1056903ebb075fd8d85588f45ec4fdb38829de0bcae6f",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "cb43eba8-0ae0-4f72-965c-d7ae2017cd92",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "The least element of L lies on a floorRel cycle (it is related to itself).",
           "decl": "ZeroParadox.floor_has_cycle",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L]\n  [inst_1 : ZeroParadox.AbstractSelfApp L],\n  Relation.TransGen ZeroParadox.floorRel ZeroParadox.ZPSemilattice.bot ZeroParadox.ZPSemilattice.bot",
@@ -144321,6 +144481,22 @@
           "registry_id": "8f52f1be-bddf-48ea-bc5b-dceeda5276b3",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP3-2026-11-22"
+        },
+        {
+          "blind_reading": "Strict ultrametric law, valuation form: for x nonzero with v(x) < v(d), v(x + d) = v(x). Valuation form of Mathlib Padic.add_eq_max_of_ne (cited).",
+          "decl": "ZeroParadox.shift_val_far",
+          "elaborated_type": "∀ {x d : ℚ_[2]}, x ≠ 0 → x.valuation < d.valuation → (x + d).valuation = x.valuation (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "561b6c5c-94ba-5546-b7b0-5cdf8b856595",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "df2e2ecd2996e74b268330ee2023f9c011bf63b34b04ad7a3b7bb2bbe4a648af",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "e07d6c27-2b9a-4b81-b972-b2e15202ba85",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "For alpha >= 0: D^alpha kills constants and each primitive level-n character is an eigenfunction with eigenvalue lambda_n >= 1, a spectral gap of at least 1 above the zero eigenvalue on these characters.",
@@ -163571,6 +163747,22 @@
           "run_id": "rc-aae9308c-BendDie-2026-11-19"
         },
         {
+          "blind_reading": "For f and x nonzero the composite is x to -f^2/x: the Mobius form of the SL2 Weyl-element relation w(t) = x(t) y(-1/t) x(t) (zpExample_L1389).",
+          "decl": "ZeroParadox.ffSys_coe",
+          "elaborated_type": "∀ (f : ℚ_[2]), f ≠ 0 → ∀ (x : ℚ_[2]), x ≠ 0 → ZeroParadox.ffSys f ↑x = ↑(-f ^ 2 * x⁻¹) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "60ae24e2-8863-5825-aa6b-08f2f325df54",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0893dd73343fb1f3c41aeaa969e0d234780c0d304d2cfc2df9638613393772e5",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "a2d79c61-6cab-4ada-9c94-3a4a31782fb5",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "Auto-generated: equality of structures is equal (as a Prop) to equality of map and relation.",
           "decl": "ZeroParadox.Motion.mk.injEq",
           "elaborated_type": "∀ {α : Type u} (up : α →. α) (up_idem : ∀ (x y : α), y ∈ up x → y ∈ up y)\n  (step : α → α → Prop) (up_1 : α →. α) (up_idem_1 : ∀ (x y : α), y ∈ up_1 x → y ∈ up_1 y) (step_1 : α → α → Prop),\n  ({ up := up, up_idem := up_idem, step := step } = { up := up_1, up_idem := up_idem_1, step := step_1 }) =\n    (up = up_1 ∧ step = step_1)",
@@ -165795,6 +165987,22 @@
           "run_id": "rc-8edea4ab-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "Mirror: for d nonzero with v(d) < v(x), v(x + d) = v(d).",
+          "decl": "ZeroParadox.shift_val_near",
+          "elaborated_type": "∀ {x d : ℚ_[2]}, d ≠ 0 → d.valuation < x.valuation → (x + d).valuation = d.valuation (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "61f2eab7-30d6-5144-b2b6-648b965e01d2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "72a4faf06bd6f79caa87a990499eb93159537dbb06e061665c9b63d0695a6cb4",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "c2e049bd-3776-4b54-bcd8-a926c6697892",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "The constant-zero map has a fixed point (existence only).",
           "decl": "ZeroParadox.Miniature.Pole.cZero_has_fp",
           "elaborated_type": "∃ b, b.cZero = b",
@@ -166323,6 +166531,22 @@
           "run_id": "rc-a346c837-DCBP2-2026-11-25"
         },
         {
+          "blind_reading": "Control: rShift 0 is the identity.",
+          "decl": "example@L1203",
+          "elaborated_type": "∀ (z : ZeroParadox.Sphere), ZeroParadox.rShift 0 z = z (re-elaborated as zpExample_L1203)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "625db002-8fad-5439-b18f-107519e4eb93",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1203,
+          "line_sha256": "c1c2b84a4b35c72965f4331e7a94723e43ac809c3c97d94029a4a2a949a54f41",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "The word \"low N bits of j followed by n copies of b\" is primitive recursive in (N, n, j).",
           "decl": "ZeroParadox.blockWord_primrec",
           "elaborated_type": "∀ (b : Bool), Primrec fun q => ZeroParadox.blockWord b q.1 q.2.1 q.2.2",
@@ -166801,6 +167025,22 @@
           "registry_id": "40407abf-62a9-49a6-af56-b9c5b8b15ddc",
           "registry_id_reason": null,
           "run_id": "rc-197f20e6-LimitMotion-2026-11-19"
+        },
+        {
+          "blind_reading": "simp lemma: translation acts on finite points by adding d.",
+          "decl": "ZeroParadox.rShift_coe",
+          "elaborated_type": "∀ (d x : ℚ_[2]), ZeroParadox.rShift d ↑x = ↑(x + d) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "62a23f90-05b9-5913-9c70-25fd6415552b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a76759fe482e871e72716162551338c5043b5897e69687668f3b30673eb5df18",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "103c8623-fea5-4b89-b1c8-b22fc83b7bb5",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "A choice function on inhabited Bool-predicates makes UP-definedness decidable as data for every motion on every Type.",
@@ -189491,6 +189731,22 @@
           "run_id": "rc-27b90a3d-r2-Kleene-2026-11-22"
         },
         {
+          "blind_reading": "rShift d is the Mathlib action of upperRightHom d.",
+          "decl": "example@L1186",
+          "elaborated_type": "∀ (d : ℚ_[2]) (z : ZeroParadox.Sphere), Matrix.GeneralLinearGroup.upperRightHom d • z = ZeroParadox.rShift d z (re-elaborated as zpExample_L1186)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "707d865d-0577-5c1a-b21b-05799bb1edbf",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1186,
+          "line_sha256": "f551e54e13d8164b80d43520b57f2a9ec055d4f649f8415db8e7561eefd3a043",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "(1 - 2^-k)^(2^k) is at most 1/2 for every k, from (1 - 1/n)^n <= e^-1 < 1/2.",
           "decl": "ZeroParadox.one_sub_pow_le_half",
           "elaborated_type": "∀ (k : ℕ), (1 - (1 / 2) ^ k) ^ 2 ^ k ≤ 2⁻¹",
@@ -207251,6 +207507,22 @@
           "run_id": "rc-d172aa5d-Epsilon0LeastFP-2026-11-22"
         },
         {
+          "blind_reading": "The composite translation by f, then the conjugated translation of power 1/f, then translation by f.",
+          "decl": "ZeroParadox.ffSys",
+          "elaborated_type": "ℚ_[2] → ZeroParadox.Sphere → ZeroParadox.Sphere (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "7b2e132a-a48d-5772-a455-27f93eb15b35",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "22896641f14f7a73b10c0348a402dc05cb23c251237fa7acadb12c660f47f9f4",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "4792fc8b-660e-4bc7-91b6-e1916bd1b32f",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "Xor with a fixed mask is its own inverse (choice-free: propext, Quot.sound).",
           "decl": "ZeroParadox.xorWith_involutive",
           "elaborated_type": "∀ (m : ℕ → Bool), Function.Involutive (ZeroParadox.xorWith m)",
@@ -216211,6 +216483,22 @@
           "run_id": "rc-c1855ce6-P-TWRP2-2026-11-25"
         },
         {
+          "blind_reading": "The conjugate of translation by -P under inversion: z to z/(1 - Pz) in Mobius form, the lower unipotent !![1,0;-P,1] (zpExample_L1225).",
+          "decl": "ZeroParadox.rLens",
+          "elaborated_type": "ℚ_[2] → ZeroParadox.Sphere → ZeroParadox.Sphere (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "80679ad3-58fe-5c87-a555-378d50b6e688",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a9b1c7325f162d8e8591172212c36bd78b66815f6538aef3003d35028bf2780f",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "d98f6c8f-0798-4d7c-9697-827267da7229",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "Translation by the sequence true-only-at-0 does not preserve i.i.d. Bernoulli(1/4).",
           "decl": "example@L639",
           "elaborated_type": "¬MeasureTheory.MeasurePreserving (⇑(ZeroParadox.xorOffset fun k => decide (k = 0)))\n    (ZeroParadox.trials (1 / 4) ⋯) (ZeroParadox.trials (1 / 4) ⋯)",
@@ -216289,6 +216577,22 @@
           "registry_id": "708151fc-dd8e-4d36-916e-60cfaa3c8fed",
           "registry_id_reason": null,
           "run_id": "rc-46e18639-PoleWithinEnsemble-2026-11-21"
+        },
+        {
+          "blind_reading": "The forward orbit of 0 under x to x + 1 on the 2-adic projective line does not converge to infinity (the orbit is the naturals, which are 2-adically bounded). Now the special case d = 1, x = 0 of q2_shift_orbit_bounded_not_to_infty.",
+          "decl": "ZeroParadox.q2_shift_orbit_not_to_infty",
+          "elaborated_type": "¬Filter.Tendsto (fun n => (ZeroParadox.rShift 1)^[n] ↑0) Filter.atTop (nhds OnePoint.infty) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "80722218-7e5b-5a69-978e-c155091a24a4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "6a75ef75441e3daf4bdb2bcfb44bab2570fc4ee1ffdb55a614e0f7c0f41b79a0",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "9921530c-7b9b-422c-8968-c0c4256de2d5",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "Local push orbits converge to the local floor.",
@@ -223763,6 +224067,22 @@
           "run_id": "rc-b49b3bb1-DieBranches-2026-11-20"
         },
         {
+          "blind_reading": "simp lemma: translation fixes the point at infinity.",
+          "decl": "ZeroParadox.rShift_infty",
+          "elaborated_type": "∀ (d : ℚ_[2]), ZeroParadox.rShift d OnePoint.infty = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "85106a3a-5948-5daf-b4a9-b96882dd376b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "34204a56293313c07b6f5f6b13a9551ec86196bdc68c111b1db8f13685f66e01",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "75f830bf-d5be-4297-a1b0-7a1f6b853643",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "The edge false→true is reversed by negation.",
           "decl": "example@L2168",
           "elaborated_type": "∀ (a b : Bool), a = false ∧ b = true ↔ (!b) = false ∧ (!a) = true",
@@ -231155,6 +231475,22 @@
           "run_id": "rc-a346c837-GIVP1-2026-11-25"
         },
         {
+          "blind_reading": "Over any field, with c = 0 and d nonzero: translation * diagonal (Borel factorization).",
+          "decl": "example@L1381",
+          "elaborated_type": "∀ {K : Type u_1} [inst : Field K] (a b d : K), d ≠ 0 → !![a, b; 0, d] = !![1, b / d; 0, 1] * !![a, 0; 0, d] (re-elaborated as zpExample_L1381)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "898e9bcd-30c5-52e8-ad38-e9e89127b5c0",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1381,
+          "line_sha256": "666b55dc95e3115b92832891a627f80ac9042d364352aec71d04a41ec2245493",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "2^n -> 0 in the 2-adic integers.",
           "decl": "ZeroParadox.two_pow_tendsto_zero",
           "elaborated_type": "Filter.Tendsto (fun n => 2 ^ n) Filter.atTop (nhds 0)",
@@ -233873,6 +234209,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "Translations compose additively (an action of the additive group); holds over any additive group.",
+          "decl": "ZeroParadox.rShift_add",
+          "elaborated_type": "∀ (d e : ℚ_[2]) (z : ZeroParadox.Sphere), ZeroParadox.rShift d (ZeroParadox.rShift e z) = ZeroParadox.rShift (e + d) z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "8b575ca0-fee6-5c7a-af1e-284c5c8717da",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "001c032b5e4ceacea4fa2a0c9a98d585b7611f6e0423af9b8d51de855c5c494c",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "e1970d38-858e-47c3-ad43-f3373ebc0134",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "With constant-1 UP and step != on the reals, negation underlies no strict self-map.",
@@ -245891,6 +246243,22 @@
           "run_id": "rc-8d5e325e-DIEP4-2026-11-19"
         },
         {
+          "blind_reading": "Translation by d on the projective line over Q2: infinity fixed, x to x + d.",
+          "decl": "ZeroParadox.rShift",
+          "elaborated_type": "ℚ_[2] → ZeroParadox.Sphere → ZeroParadox.Sphere (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "9248e608-e924-505d-a55b-40999832903a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9c0a42abbb2a9d27211a1e0c8eb809cab442ed0076c36341de5d793b3b5b2117",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "8093c308-e3dc-4ae7-98cb-a540c894bc29",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "On the 2-adic sphere, 0 and infinity fail GJoined.",
           "decl": "ZeroParadox.q2_not_GJoined",
           "elaborated_type": "¬ZeroParadox.GJoined ↑0 ∞",
@@ -249089,6 +249457,22 @@
           "registry_id": "8a16f519-12cc-4f15-8efd-6d5f0fc37ea8",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP7-2026-11-19"
+        },
+        {
+          "blind_reading": "No determinant-one matrix over Q2 acts as z to 2z on the projective line: would force 2c^2 = 1, impossible by valuation parity (2 is not a square in Q2).",
+          "decl": "ZeroParadox.no_det_one_rScale_one",
+          "elaborated_type": "¬∃ g, (↑g).det = 1 ∧ ∀ (z : ZeroParadox.Sphere), g • z = ZeroParadox.rScale 1 z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "9460a82a-2838-54c6-96cf-6c717b5e3ae8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "652f6f133831435844529a4a8c95dd811e05778fda99c362fbd708c65d8af23d",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "e85468a9-5b41-45e3-a036-e8076bb00b12",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "Decidable equality on NInf yields WLPO.",
@@ -252801,6 +253185,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-26e2ba68-DXII-DCBP4-2026-11-27"
+        },
+        {
+          "blind_reading": "Over any field, for t nonzero: x(t) y(-1/t) x(t) = !![0,t;-1/t,0], the SL2 Weyl-element relation.",
+          "decl": "example@L1389",
+          "elaborated_type": "∀ {K : Type u_1} [inst : Field K] (t : K), t ≠ 0 → !![1, t; 0, 1] * !![1, 0; -t⁻¹, 1] * !![1, t; 0, 1] = !![0, t; -t⁻¹, 0] (re-elaborated as zpExample_L1389)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "96947804-a78f-5b2b-9fc0-c0b7b64dced8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1389,
+          "line_sha256": "b4c03b056cb32f3eef1543eb4b4a16a455297e76307475f3ca8e189817953dcc",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "No involution of the ordinals reverses <.",
@@ -262737,6 +263137,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP3-2026-11-18"
+        },
+        {
+          "blind_reading": "For d nonzero the point at infinity is the only fixed point of translation. Generic: true in any additive group (round-1 AddGroup probe).",
+          "decl": "ZeroParadox.rShift_fixed_iff",
+          "elaborated_type": "∀ (d : ℚ_[2]), d ≠ 0 → ∀ (z : ZeroParadox.Sphere), ZeroParadox.rShift d z = z ↔ z = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "9cba1e5c-e169-52f0-acf2-be4fe4dee97f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "373f3a65cc29b2f5d8ce2834531719a3953241e612df58c87ea5de5595fb8680",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "9c8a0add-bae2-417f-8b6a-125e65d3a677",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "In a linear order, an element has at most one upper cover (Mathlib CovBy.unique_right), proved at footprint [propext].",
@@ -295619,6 +296035,22 @@
           "run_id": "rc-d172aa5d-DCBP3-2026-11-22"
         },
         {
+          "blind_reading": "No function F of the two input valuations gives v(x + d) on nonzero x, d, x + d (1+1 vs 1+3).",
+          "decl": "ZeroParadox.shift_val_not_function",
+          "elaborated_type": "¬∃ F, ∀ (x d : ℚ_[2]), x ≠ 0 → d ≠ 0 → x + d ≠ 0 → (x + d).valuation = F x.valuation d.valuation (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "af5f6046-7503-59a4-96d4-cfa5e5fdac2d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0635581865ace68200c65f60de1c62aa901d7b63d1efcf28f967f63a27999eea",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "e2a2c9f9-0ec1-4a0f-84de-5e0916a4f157",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "Z as a preorder carries no ZPCategory (an initial object would be a least integer).",
           "decl": "ZeroParadox.no_zpcat_int",
           "elaborated_type": "IsEmpty (ZeroParadox.ZPCategory ℤ)",
@@ -307921,6 +308353,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "For d nonzero, upperRightHom d is IsParabolic with parabolicFixedPoint infinity.",
+          "decl": "example@L1209",
+          "elaborated_type": "∀ (d : ℚ_[2]), d ≠ 0 → (Matrix.GeneralLinearGroup.upperRightHom d).IsParabolic ∧ (Matrix.GeneralLinearGroup.upperRightHom d).parabolicFixedPoint = OnePoint.infty (re-elaborated as zpExample_L1209)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "b66d473e-8e83-54fa-836f-eb4c4e547472",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1209,
+          "line_sha256": "3ab83e1ba9836f4f1e4de560bad5f954a92e93d712b1072945e357800429c148",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "Under step-compatibility, steps from a class are exactly the classes of a fixed representative steps.",
@@ -353198,6 +353646,22 @@
           "run_id": "rc-0070f2e0-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "For P nonzero, the conjugated translation sends infinity to -1/P.",
+          "decl": "ZeroParadox.rLens_infty",
+          "elaborated_type": "∀ (P : ℚ_[2]), P ≠ 0 → ZeroParadox.rLens P OnePoint.infty = ↑(-P⁻¹) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "ca128a38-7e60-5440-b12f-3c156fed6b6d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9913845e68b3c23bea97b5a7aa5008ca09a0e24495cd2e7d1e268cdfb2e0bee3",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "beeafac9-4284-4d2d-acd6-a84713f86684",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
+        },
+        {
           "blind_reading": "In some preorder two distinct points, 1 and -1, are both least, so a least element need not be unique without antisymmetry.",
           "decl": "example@L103",
           "elaborated_type": "IsBot 1 ∧ IsBot (-1) ∧ 1 ≠ -1",
@@ -366236,6 +366700,22 @@
           "registry_id": "4915eedf-915f-4075-a3d6-84a6b719cc5d",
           "registry_id_reason": null,
           "run_id": "bd-B08-2026-11-16"
+        },
+        {
+          "blind_reading": "Control: diag(2, 1/2) has determinant one and acts as z to 4z.",
+          "decl": "ZeroParadox.det_one_rScale_two",
+          "elaborated_type": "∃ g, (↑g).det = 1 ∧ ∀ (z : ZeroParadox.Sphere), g • z = ZeroParadox.rScale 2 z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "d19823b3-9359-583b-8bb8-f96bfb6e9906",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "3e63e0cee9e0b3b9f467f985bb5f101b8463fd47ce4c1067ab64ba8efa700957",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "7fe7c132-e8bd-4ad6-ac55-66b47a33f2bf",
+          "registry_id_reason": null,
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "Every continuous complex additive character of Z_p factors through reduction mod p^j for some j (the continuous dual of Z_p is the union of the duals of Z/p^j).",
@@ -399020,6 +399500,22 @@
           "registry_id": "a5ee3af5-0a90-4437-9194-53c8245610a8",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-Kleene-2026-11-22"
+        },
+        {
+          "blind_reading": "Over any field, a 2x2 matrix with c nonzero factors as translation * diagonal * Weyl * translation (Bruhat big-cell factorization, covering half only; matrix identity, no invertibility hypothesis).",
+          "decl": "example@L1374",
+          "elaborated_type": "∀ {K : Type u_1} [inst : Field K] (a b c d : K), c ≠ 0 → !![a, b; c, d] = !![1, a / c; 0, 1] * !![(b * c - a * d) / c, 0; 0, c] * !![0, 1; 1, 0] * !![1, d / c; 0, 1] (re-elaborated as zpExample_L1374)",
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "e419e713-fa75-505d-b2c1-de06b801dcc7",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1374,
+          "line_sha256": "d81f31203ada973e856e99efd8f52678b9aa27678ba4aabf4db1f97c0cfce2bf",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap2-opus"
         },
         {
           "blind_reading": "On Bool with flip step, true leaves and is neither stepless nor self-only.",
@@ -466531,6 +467027,58 @@
           "signature": "see the elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\f800153db889b496\\df830dce-1a65-464d-93cd-5891c94da9e4\\scratchpad\\overnight\\rc_sigs4"
         },
         {
+          "decl": "q2_shift_orbit_bounded_not_to_infty",
+          "diff_kind": "overreach_statement",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "26af9d84bea2f20e8d919f834e519e2bd888b1d00545efd8c838890e6a7c0fe3",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+          "id": "rc-gap2-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The elaborated type is only ¬Tendsto (fun n => (rShift d)^[n] ↑x) atTop (nhds ∞). The ball bound ‖x + n*d‖ ≤ max ‖x‖ ‖d‖ is true (reader probe ball_bound, elaborated) but appears only inside the proof (calc at L1352-1353), so no declaration states it. Fix: an `example` or lemma after the theorem (R-TOLEAN step 2), or reword as 'the proof bounds it in ...' under Reading. Same sentence at DieCannotBe L5740 (#2) and RiemannSphere.md L187 (out of reconstruct scope).",
+          "line": 1329,
+          "line_sha256": "26af9d84bea2f20e8d919f834e519e2bd888b1d00545efd8c838890e6a7c0fe3",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "prose": "/-- `Statement:` for every `d` and every `x` of `ℚ_[2]`, the orbit of `x` under `rShift d` does not tend to `∞`: it stays in the closed ball of radius `max ‖x‖ ‖d‖` (`Padic.nonarchimedean`). -/",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): a docstring line.",
+          "run_id": "rc-gap2-opus",
+          "signature": "elaborated types in scratchpad rc_gap2/enum2.log, RiemannSphere_ex.log, BendDie_ex.log; reader probe rc_gap2/probe.lean (gen_recur, ball_bound; exit 0)"
+        },
+        {
+          "decl": "q2_shift_orbit_bounded_not_to_infty",
+          "diff_kind": "overreach_statement",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "af79c403b80d36230900010057e7b274feb30a7753bd3fb5f7851646785774da",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "662858162b0b726f19bb47175579e8a10214bdd8",
+          "id": "rc-gap2-opus#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Index Statement carries a second clause (the ball bound) that the #check'd type does not state; same claim as item #1.",
+          "line": 5740,
+          "line_sha256": "af79c403b80d36230900010057e7b274feb30a7753bd3fb5f7851646785774da",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "#check @ZeroParadox.q2_shift_orbit_bounded_not_to_infty -- Statement: for every `d` and `x` of `ℚ_[2]`, the orbit of `x` under `rShift d` does not tend to `∞`; it stays in the closed ball of radius `max ‖x‖ ‖d‖`",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): an index comment line.",
+          "run_id": "rc-gap2-opus",
+          "signature": "elaborated types in scratchpad rc_gap2/enum2.log, RiemannSphere_ex.log, BendDie_ex.log; reader probe rc_gap2/probe.lean (gen_recur, ball_bound; exit 0)"
+        },
+        {
           "decl": "cutWord_stepBack",
           "diff_kind": "overreach_scope",
           "dispositions": [
@@ -487472,6 +488020,46 @@
           "run_id": "rc1212e-opus",
           "skipped": [],
           "started_utc": "2026-12-12T14:15:33+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "73f6f8fae024b06cb7f988e4e0262fc07cccdb54",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
+              "path": "ZeroParadox/Valuation/RiemannSphere.lean"
+            },
+            {
+              "git_blob_id": "bee8d8a59c20371db36cf82a429da00638339d7e",
+              "path": "ZeroParadox/Multihomed/BendDie.lean"
+            },
+            {
+              "git_blob_id": "662858162b0b726f19bb47175579e8a10214bdd8",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-12T20:05:00+00:00",
+          "line_sha256": "f6bed7968a641021d3a5cd8df256f558e1231561657779a37f1f6e08d43cda78",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "b3f90ece8176f9cc09846ddb1d6b7a63b9e1594a",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/b3f90ece8176f9cc09846ddb1d6b7a63b9e1594a.md"
+          },
+          "run_id": "rc-gap2-opus",
+          "skipped": [
+            {
+              "module": "ZeroParadox.Valuation.RiemannSphere",
+              "names": [
+                "invertibleOfNonzero.congr_simp"
+              ],
+              "reason": "generated congr lemma, not claimable content"
+            }
+          ],
+          "started_utc": "2026-12-12T19:37:42+00:00"
         }
       ],
       "schema_version": "1"
@@ -488152,7 +488740,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6836,
+        "declarations": 6839,
         "files": 305
       },
       "entries": [
@@ -522935,6 +523523,43 @@
             ]
           },
           "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "238e56a8-e007-449f-9950-bb4066c6ca30",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BendDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.spiral_not_mobius_map_conj_scale",
+            "short": "spiral_not_mobius_map_conj_scale"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BendDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.spiral_not_mobius_map_conj_scale",
+            "short": "spiral_not_mobius_map_conj_scale",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "gap round 2 (Tim D-1212-7): every translation orbit of Q_2 recurs to its start along 2^k; a GL(2,F) element fixing every point of OnePoint F is scalar; no Mobius map on OnePoint C conjugates z -> 2iz to z -> 2z",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -574231,6 +574856,45 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5881b05d-bb91-4f26-a448-233880582dab",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_shift_orbit_pow_two_tendsto_start",
+            "short": "q2_shift_orbit_pow_two_tendsto_start"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_shift_orbit_pow_two_tendsto_start",
+            "short": "q2_shift_orbit_pow_two_tendsto_start",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "gap round 2 (Tim D-1212-7): every translation orbit of Q_2 recurs to its start along 2^k; a GL(2,F) element fixing every point of OnePoint F is scalar; no Mobius map on OnePoint C conjugates z -> 2iz to z -> 2z",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -633109,6 +633773,43 @@
               "probe": "lean #print axioms"
             },
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "95bd418c-acce-4a9e-92e9-f1205886c177",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BendDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.gl2_eq_smul_one_of_forall_smul_eq_self",
+            "short": "gl2_eq_smul_one_of_forall_smul_eq_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BendDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.gl2_eq_smul_one_of_forall_smul_eq_self",
+            "short": "gl2_eq_smul_one_of_forall_smul_eq_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "gap round 2 (Tim D-1212-7): every translation orbit of Q_2 recurs to its start along 2^k; a GL(2,F) element fixing every point of OnePoint F is scalar; no Mobius map on OnePoint C conjugates z -> 2iz to z -> 2z",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {

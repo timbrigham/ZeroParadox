@@ -24,7 +24,8 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVI.
   (ZP shorthand: the die isomorphism; see § VI). On one side of the unit circle the radial
   power `bendRadial` matches the moduli and the twist `bendTwist`, `z ↦ z · exp(iα log ‖z‖)`, matches
   the angles; across it, `onePointInvHomeo` comes first. The twist alone gives `bendIso` and
-  `bend_iso_abs`.
+  `bend_iso_abs`. Against `bend_conj_of_norm_ne_one` at `c = 2i`, `d = 2`, no Möbius map conjugates
+  `z ↦ 2iz` to `z ↦ 2z` (`spiral_not_mobius_map_conj_scale`; matrix form `spiral_not_mobius_conj_scale`).
 - § V. For every `c ≠ 0`, complex conjugation, extended to `OnePoint ℂ`, makes `lmScale c` and
   `lmScale (conj c)` strictly isomorphic (`bendConjIso`); `bend_iso_I_negI` is the case `c = i`.
   The negative controls are `bend_rotation_ne_identity` (a scaling `c ≠ 1` against the identity) and
@@ -83,6 +84,14 @@ Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
   `CircleDeg1Lift.translationNumber_conj_eq`, for lifts of orientation-preserving circle maps.
   Complex conjugation, the map in `bendConjIso`, reverses orientation, so those statements do not
   cover it.
+- That a matrix fixing every point of the projective line is scalar
+  (`gl2_eq_smul_one_of_forall_smul_eq_self`) is the argument of TauCeti's
+  `TauCeti.mem_center_of_smul_zero_one_infty_eq_self` and `TauCeti.ker_toPermHom_onePoint_eq_center`
+  (github.com/TauCetiProject/TauCeti, commit 9f9b83d,
+  `TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean`, read at source), outside this
+  project's dependency closure. Rybalkina–Sergeichuk p. 1 state the same fact for Möbius maps: the
+  matrix is determined up to a nonzero scalar. `exact?` at the pin did not close either statement
+  (2026-12-12); the null is uninformative.
 - The negative controls of § V concern an isomorphism without continuity, so they are not
   consequences of the classification; their proofs use a fixed point, and that the half turn
   squares to the identity and the quarter turn does not (`i · (i · 1) ≠ 1`).

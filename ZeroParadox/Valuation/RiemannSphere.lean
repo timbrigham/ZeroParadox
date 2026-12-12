@@ -1181,8 +1181,9 @@ theorem rShift_add (d e : ℚ_[2]) (z : Sphere) : rShift d (rShift e z) = rShift
   | infty => rfl
   | coe x => simp [add_assoc]
 
--- Statement: `rShift d` is the Mathlib action of `upperRightHom d = !![1, d; 0, 1]`; `rShift_add` is
--- `AddChar.map_add_eq_mul` transported along it, as `rScale_add` is `mul_smul`.
+-- Statement: `rShift d` is the Mathlib action of `upperRightHom d = !![1, d; 0, 1]`.
+-- Reading: `rShift_add` is `AddChar.map_add_eq_mul` transported along it, as `rScale_add` rests on
+-- `zpow_add₀`.
 example (d : ℚ_[2]) (z : Sphere) :
     (Matrix.GeneralLinearGroup.upperRightHom d) • z = rShift d z := by
   induction z using OnePoint.rec with
@@ -1327,7 +1328,7 @@ example :
     exact OnePoint.tendsto_coe_infty.comp this
 
 /-- `Statement:` for every `d` and every `x` of `ℚ_[2]`, the orbit of `x` under `rShift d` does not
-    tend to `∞`: it stays in the closed ball of radius `max ‖x‖ ‖d‖` (`Padic.nonarchimedean`). -/
+    tend to `∞`: it stays in the closed ball of radius `max ‖x‖ ‖d‖` (the `example` below). -/
 theorem q2_shift_orbit_bounded_not_to_infty (d x : ℚ_[2]) :
     ¬ Tendsto (fun n : ℕ => (rShift d)^[n] (OnePoint.some x)) atTop (𝓝 (∞ : Sphere)) := by
   have hit : ∀ n : ℕ, (rShift d)^[n] (OnePoint.some x) = OnePoint.some (x + n * d) := by
@@ -1352,6 +1353,21 @@ theorem q2_shift_orbit_bounded_not_to_infty (d x : ℚ_[2]) :
   calc ‖x + (n : ℚ_[2]) * d‖ ≤ max ‖x‖ ‖(n : ℚ_[2]) * d‖ := Padic.nonarchimedean _ _
     _ ≤ max ‖x‖ ‖d‖ := max_le_max le_rfl h1
 
+-- Statement: the `n`-th point of the orbit of `x` under `rShift d` is a point of `ℚ_[2]` of norm at
+-- most `max ‖x‖ ‖d‖` (`Padic.nonarchimedean`).
+example (d x : ℚ_[2]) (n : ℕ) : ∃ y : ℚ_[2], (rShift d)^[n] (OnePoint.some x) = OnePoint.some y ∧
+    ‖y‖ ≤ max ‖x‖ ‖d‖ := by
+  have hit : (rShift d)^[n] (OnePoint.some x) = OnePoint.some (x + n * d) := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Function.iterate_succ_apply', ih]; simp; ring
+  have h1 : ‖(n : ℚ_[2]) * d‖ ≤ ‖d‖ := by
+    rw [norm_mul]
+    have := Padic.norm_int_le_one (p := 2) (n : ℤ)
+    simp only [Int.cast_natCast] at this
+    nlinarith [norm_nonneg d]
+  exact ⟨x + n * d, hit, (Padic.nonarchimedean _ _).trans (max_le_max le_rfl h1)⟩
+
 /-- `Statement:` along the steps `2 ^ k`, the orbit of `0` of `ℚ_[2]` under `rShift 1` tends to `0`
     of `ℚ_[2]`: `(rShift 1)^[2 ^ k] 0 = 2 ^ k`, and `‖2‖ < 1`. -/
 theorem q2_shift_orbit_pow_two_tendsto_zero :
@@ -1367,6 +1383,23 @@ theorem q2_shift_orbit_pow_two_tendsto_zero :
   have : Tendsto (fun k : ℕ => (2 : ℚ_[2]) ^ k) atTop (𝓝 0) := by
     apply tendsto_pow_atTop_nhds_zero_of_norm_lt_one
     exact_mod_cast Padic.norm_p_lt_one (p := 2)
+  simpa using this
+
+/-- `Statement:` for every `d` and every `x` of `ℚ_[2]`, along the steps `2 ^ k` the orbit of `x` under
+    `rShift d` tends to `x`: `(rShift d)^[2 ^ k] x = x + 2 ^ k * d`, and `‖2‖ < 1`. -/
+theorem q2_shift_orbit_pow_two_tendsto_start (d x : ℚ_[2]) :
+    Tendsto (fun k : ℕ => (rShift d)^[2 ^ k] (OnePoint.some x)) atTop (𝓝 (OnePoint.some x)) := by
+  have hit : ∀ n : ℕ, (rShift d)^[n] (OnePoint.some x) = OnePoint.some (x + n * d) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Function.iterate_succ_apply', ih]; simp; ring
+  simp only [hit]
+  apply (OnePoint.continuous_coe).continuousAt.tendsto.comp
+  have h2 : Tendsto (fun k : ℕ => (2 : ℚ_[2]) ^ k) atTop (𝓝 0) :=
+    tendsto_pow_atTop_nhds_zero_of_norm_lt_one (by exact_mod_cast Padic.norm_p_lt_one (p := 2))
+  have : Tendsto (fun k : ℕ => x + (2 : ℚ_[2]) ^ k * d) atTop (𝓝 (x + 0 * d)) :=
+    tendsto_const_nhds.add (h2.mul tendsto_const_nhds)
   simpa using this
 
 -- Statement: over any field, a matrix with `c ≠ 0` is translation · diagonal · Weyl · translation, and
@@ -1638,6 +1671,7 @@ open ZeroParadox
 #print axioms q2_shift_orbit_not_to_infty
 #print axioms q2_shift_orbit_bounded_not_to_infty
 #print axioms q2_shift_orbit_pow_two_tendsto_zero
+#print axioms q2_shift_orbit_pow_two_tendsto_start
 #print axioms ffSys
 #print axioms ffSys_swaps
 #print axioms ffSys_coe
