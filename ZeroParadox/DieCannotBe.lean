@@ -5615,6 +5615,7 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.bend_AD_obstructed_iff     -- Statement: the (A)-(D) obstruction fires iff `⟪th3E0, v⟫ ≠ 1`; it does not separate `-th3E0`, `i • th3E0` and `th3E1` (`bend_no_separation`)
 #check @ZeroParadox.bend_conj_of_norm_ne_one   -- Statement: if `‖c‖ ≠ 1` and `‖d‖ ≠ 1`, a homeomorphism of `OnePoint ℂ` conjugates `lmScale c` to `lmScale d`
 #check @ZeroParadox.bend_iso_of_norm_ne_one    -- Statement: if `‖c‖ ≠ 1` and `‖d‖ ≠ 1`, the limit motions of `lmScale c` and `lmScale d` are strictly isomorphic
+#check @ZeroParadox.spiral_not_mobius_conj_scale -- Statement: no `g` in `GL (Fin 2) ℂ` conjugates `diag(2i, 1)` to a scalar multiple of `diag(2, 1)`; `bend_conj_of_norm_ne_one` conjugates the two scalings by a homeomorphism
 #check @ZeroParadox.bendConjIso                -- Statement: the limit motions of `lmScale c` and `lmScale (conj c)` are strictly isomorphic; `bend_iso_I_negI` is `c = i`
 #check @ZeroParadox.bend_halfturn_ne_quarterturn -- Statement: the half turn and the quarter turn are not strictly isomorphic; the proof uses that the half turn squares to the identity and the quarter turn does not
 #check @ZeroParadox.bend_strictIso_iff_conj_of_periodic -- Statement: for continuous `g`, `h` on Hausdorff spaces with `g^[n] = id`, `h^[m] = id` (`0 < n`, `0 < m`), the limit motions are strictly isomorphic iff some bijection conjugates `g` to `h`
@@ -5728,5 +5729,16 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HistoryTree.cutWord_deepen -- Statement: `cutWord` after `deepen (σ ∘ List.reverse) N` is `tip σ N` after `cutWord`; `cutWordTipHom` and `padPlayTipHom` are strict maps with words to routes to words the identity (`cutWordTip_comp_padPlayTip`); CONTROL the same `σ` on both sides fails (`ZeroParadox/Order/HistoryTip.lean` § V)
 #check @ZeroParadox.HistoryTree.reverseTipIso -- Statement: `List.reverse` is a strict isomorphism from `tipMotion σ N` to the stack tree with `σ ∘ List.reverse`, and a relation isomorphism from the prefix order to the suffix order (`reversePrefixSuffix`); any two policies give strictly isomorphic `tipMotion`s (`tipMotionIso`, `ZeroParadox/Order/HistoryReverse.lean`)
 #check @ZeroParadox.HistoryCode.cons_is_pushHist_step -- Statement: under `List.ofFn`, prepending a letter to a binary word is a step of `pushHist Bool`; prepending the same bit to both words keeps Hamming distance (`hammingDist_cons_same`), and the first-letter split gives `A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w)` (`maxConstWeightCode_succ_le`); `A(24,10,8) ≥ 39` by `decide` (`le_maxConstWeightCode_24_10_8`, `ZeroParadox/Order/HistoryCode.lean`)
+
+/-! ### § XLII. The gap: translation on `OnePoint ℚ_[2]`, the parabolic element -/
+-- Reading: CARRIER — each result beside its control in `ZeroParadox/Valuation/RiemannSphere.lean` § XI;
+-- ℝ and `ℚ_[2]` are two carriers, and no equation across them is stated.
+#check @ZeroParadox.rShift_add                 -- Statement: translations compose by adding; `rShift d` is the action of Mathlib's `upperRightHom d` (the `example` after it)
+#check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; Mathlib's `IsParabolic` holds for `upperRightHom d` (the `example` after it)
+#check @ZeroParadox.rLens_fixed_iff            -- Statement: for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`, `rShift (-P)` conjugated by `rInv`; lens powers add (`rLens_add`)
+#check @ZeroParadox.q2_shift_orbit_not_to_infty -- Statement: on `OnePoint ℚ_[2]` the orbit of `0` under `rShift 1` does not tend to `∞`; on `OnePoint ℝ` it does, in both time directions (the `example` after it)
+#check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; off the diagonal shell `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)
+#check @ZeroParadox.ffSys_swaps                -- Statement: for `f ≠ 0`, `rShift f ∘ rLens f⁻¹ ∘ rShift f` exchanges `0` of `ℚ_[2]` and `∞`, and is `x ↦ -f² · x⁻¹` on nonzero `x` (`ffSys_coe`)
+#check @ZeroParadox.no_det_one_rScale_one      -- Statement: no determinant-one `g` acts as `rScale 1`; CONTROL `det_one_rScale_two`
 
 end DieCannotBeIndex

@@ -1,5 +1,6 @@
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 import Mathlib.NumberTheory.Padics.ProperSpace
 import ZeroParadox.Die
 import ZeroParadox.Algebra.WheelFrac
@@ -1156,6 +1157,321 @@ example : (∀ x y : ℤ_[2], q2Val x ≤ q2Val y ↔ ‖y‖ ≤ ‖x‖) ∧
     (∀ a b : Sphere, sVal b ≤ sVal a ↔ sNorm a ≤ sNorm b) :=
   ⟨q2Val_le_iff_norm_le, sVal_le_iff_sNorm_le⟩
 
+/-! ### § XI. The gap: translation, the parabolic element
+
+`rShift d` is Mathlib's `upperRightHom d = !![1, d; 0, 1]` acting (first `example` below); `rLens P` is
+`rShift (-P)` conjugated by `rInv`. Prior art and the optics vocabulary:
+`ZeroParadox/Valuation/RiemannSphere.md`. -/
+
+/-- `Statement:` translation by `d` on the sphere: `∞ ↦ ∞` and `x ↦ x + d`. -/
+noncomputable def rShift (d : ℚ_[2]) : Sphere → Sphere
+  | (∞ : Sphere) => (∞ : Sphere)
+  | OnePoint.some x => OnePoint.some (x + d)
+
+/-- `Statement:` `rShift d ∞ = ∞`. -/
+@[simp] theorem rShift_infty (d : ℚ_[2]) : rShift d ∞ = ∞ := rfl
+
+/-- `Statement:` `rShift d x = x + d` at every point `x` of `ℚ_[2]`. -/
+@[simp] theorem rShift_coe (d x : ℚ_[2]) :
+    rShift d (OnePoint.some x) = OnePoint.some (x + d) := rfl
+
+/-- `Statement:` translations compose by adding: `rShift d (rShift e z) = rShift (e + d) z`. -/
+theorem rShift_add (d e : ℚ_[2]) (z : Sphere) : rShift d (rShift e z) = rShift (e + d) z := by
+  induction z using OnePoint.rec with
+  | infty => rfl
+  | coe x => simp [add_assoc]
+
+-- Statement: `rShift d` is the Mathlib action of `upperRightHom d = !![1, d; 0, 1]`; `rShift_add` is
+-- `AddChar.map_add_eq_mul` transported along it, as `rScale_add` is `mul_smul`.
+example (d : ℚ_[2]) (z : Sphere) :
+    (Matrix.GeneralLinearGroup.upperRightHom d) • z = rShift d z := by
+  induction z using OnePoint.rec with
+  | infty => rw [OnePoint.smul_infty_eq_ite]; simp
+  | coe x => rw [OnePoint.smul_some_eq_ite]; simp [add_comm]
+
+/-- `Statement:` for `d ≠ 0`, `∞` is the only fixed point of `rShift d`. -/
+theorem rShift_fixed_iff (d : ℚ_[2]) (hd : d ≠ 0) (z : Sphere) : rShift d z = z ↔ z = ∞ := by
+  induction z using OnePoint.rec with
+  | infty => simp
+  | coe x =>
+    constructor
+    · intro h
+      exact absurd (by simpa using OnePoint.coe_injective h) hd
+    · intro h; exact absurd h (OnePoint.coe_ne_infty x)
+
+-- Statement: control, `rShift 0` fixes every point.
+example (z : Sphere) : rShift 0 z = z := by
+  induction z using OnePoint.rec with
+  | infty => rfl
+  | coe x => simp
+
+-- Statement: for `d ≠ 0`, `upperRightHom d` is `IsParabolic` and its `parabolicFixedPoint` is `∞`.
+example (d : ℚ_[2]) (hd : d ≠ 0) :
+    (Matrix.GeneralLinearGroup.upperRightHom d).IsParabolic ∧
+    Matrix.GeneralLinearGroup.parabolicFixedPoint (Matrix.GeneralLinearGroup.upperRightHom d) =
+      (∞ : OnePoint ℚ_[2]) :=
+  ⟨(Matrix.GeneralLinearGroup.isParabolic_iff_of_upperTriangular (by simp)).2
+    ⟨by simp, by simpa using hd⟩, by simp [Matrix.GeneralLinearGroup.parabolicFixedPoint]⟩
+
+/-- `Statement:` the thin lens of power `P`: `rInv ∘ rShift (-P) ∘ rInv`. -/
+noncomputable def rLens (P : ℚ_[2]) (z : Sphere) : Sphere := rInv (rShift (-P) (rInv z))
+
+/-- `Statement:` lens powers add: `rLens P (rLens Q z) = rLens (P + Q) z`. -/
+theorem rLens_add (P Q : ℚ_[2]) (z : Sphere) : rLens P (rLens Q z) = rLens (P + Q) z := by
+  simp only [rLens, rInv_involutive (rShift (-Q) (rInv z)), rShift_add, neg_add_rev]
+
+-- Statement: with `w` the Weyl element `!![0, 1; 1, 0]`, `rLens P` is the Mathlib action of
+-- `w * upperRightHom (-P) * w`, and that matrix is `!![1, 0; -P, 1]`.
+example (P : ℚ_[2]) (z : Sphere) :
+    (Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : ℚ_[2]), 1; 1, 0]
+        (by simp [Matrix.det_fin_two_of]) * Matrix.GeneralLinearGroup.upperRightHom (-P) *
+      Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : ℚ_[2]), 1; 1, 0]
+        (by simp [Matrix.det_fin_two_of])) • z = rLens P z ∧
+    ((Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : ℚ_[2]), 1; 1, 0]
+        (by simp [Matrix.det_fin_two_of]) * Matrix.GeneralLinearGroup.upperRightHom (-P) *
+      Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : ℚ_[2]), 1; 1, 0]
+        (by simp [Matrix.det_fin_two_of]) : GL (Fin 2) ℚ_[2]) :
+      Matrix (Fin 2) (Fin 2) ℚ_[2]) = !![1, 0; -P, 1] := by
+  have hW : ∀ y : Sphere, (Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : ℚ_[2]), 1; 1, 0]
+      (by simp [Matrix.det_fin_two_of])) • y = rInv y := by
+    intro y
+    induction y using OnePoint.rec with
+    | infty =>
+        rw [OnePoint.smul_infty_eq_ite]
+        simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, rInv]
+    | coe x =>
+        rw [OnePoint.smul_some_eq_ite]
+        by_cases hx : x = 0
+        · subst hx; simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, rInv]
+        · rw [rInv_coe_ne hx]
+          simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, hx, one_div]
+  have hU : ∀ y : Sphere, (Matrix.GeneralLinearGroup.upperRightHom (-P)) • y = rShift (-P) y := by
+    intro y
+    induction y using OnePoint.rec with
+    | infty => rw [OnePoint.smul_infty_eq_ite]; simp
+    | coe x => rw [OnePoint.smul_some_eq_ite]; simp
+  refine ⟨?_, ?_⟩
+  · rw [mul_smul, mul_smul, hW, hU, hW]; rfl
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- `Statement:` for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`. `rShift` fixes
+    `∞` only (`rShift_fixed_iff`), and `rInv` exchanges the two distinct points (`rInv_swaps`). -/
+theorem rLens_fixed_iff (P : ℚ_[2]) (hP : P ≠ 0) (z : Sphere) :
+    rLens P z = z ↔ z = OnePoint.some 0 := by
+  unfold rLens
+  constructor
+  · intro h
+    have h2 : rShift (-P) (rInv z) = rInv z := by
+      have := congrArg rInv h; rwa [rInv_involutive] at this
+    have h3 := (rShift_fixed_iff (-P) (neg_ne_zero.mpr hP) _).1 h2
+    have := congrArg rInv h3; rwa [rInv_involutive, rInv_infty] at this
+  · rintro rfl; simp
+
+/-- `Statement:` for `P ≠ 0`, `rLens P ∞ = -P⁻¹`.
+    `Reading:` in optics vocabulary, the parallel bundle goes to the focal point. -/
+theorem rLens_infty (P : ℚ_[2]) (hP : P ≠ 0) : rLens P ∞ = OnePoint.some (-P⁻¹) := by
+  simp only [rLens, rInv_infty, rShift_coe, zero_add]
+  rw [rInv_coe_ne (neg_ne_zero.mpr hP), inv_neg]
+
+/-- `Statement:` the orbit of `0` of `ℚ_[2]` under `rShift 1` does not tend to `∞`: it is the
+    naturals, inside the closed unit ball (`Padic.norm_int_le_one`).
+    `Reading:` CARRIER — on `ℝ` it does, in both time directions (the `example` below). The orbit is
+    the odometer's (`denseRange_odometer_orbit`, `ZeroParadox/Valuation/PadicErgodic.lean`). -/
+theorem q2_shift_orbit_not_to_infty :
+    ¬ Tendsto (fun n : ℕ => (rShift 1)^[n] (OnePoint.some (0 : ℚ_[2]))) atTop
+      (𝓝 (∞ : Sphere)) := by
+  have hit : ∀ n : ℕ, (rShift 1)^[n] (OnePoint.some (0 : ℚ_[2])) = OnePoint.some (n : ℚ_[2]) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Function.iterate_succ_apply', ih]; simp
+  intro h
+  simp only [hit] at h
+  have h' : Tendsto (fun n : ℕ => (n : ℚ_[2])) atTop (coclosedCompact ℚ_[2]) := by
+    rw [← OnePoint.comap_coe_nhds_infty, tendsto_comap_iff]; exact h
+  have hmem : (Metric.closedBall (0 : ℚ_[2]) 1)ᶜ ∈ coclosedCompact ℚ_[2] :=
+    hasBasis_coclosedCompact.mem_of_mem ⟨Metric.isClosed_closedBall, isCompact_closedBall 0 1⟩
+  obtain ⟨n, hn⟩ := (h'.eventually hmem).exists
+  apply hn
+  rw [Metric.mem_closedBall, dist_zero_right]
+  simpa using Padic.norm_int_le_one (p := 2) (n : ℤ)
+
+-- Statement: control, on `OnePoint ℝ` the orbit of `0` under `x ↦ x + 1`, and under `x ↦ x - 1`,
+-- tends to `∞`.
+example :
+    Tendsto (fun n : ℕ => (OnePoint.map (· + (1 : ℝ)))^[n] (OnePoint.some (0 : ℝ))) atTop
+      (𝓝 (∞ : OnePoint ℝ)) ∧
+    Tendsto (fun n : ℕ => (OnePoint.map (· + (-1 : ℝ)))^[n] (OnePoint.some (0 : ℝ))) atTop
+      (𝓝 (∞ : OnePoint ℝ)) := by
+  have hit : ∀ (d : ℝ) (n : ℕ),
+      (OnePoint.map (· + d))^[n] (OnePoint.some (0 : ℝ)) = OnePoint.some ((n : ℝ) * d) := by
+    intro d n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Function.iterate_succ_apply', ih, OnePoint.map_some]
+      push_cast; ring_nf
+  refine ⟨?_, ?_⟩
+  · simp only [hit, mul_one]
+    have : Tendsto (fun n : ℕ => (n : ℝ)) atTop (coclosedCompact ℝ) := by
+      rw [coclosedCompact_eq_cocompact, cocompact_eq_atBot_atTop]
+      exact tendsto_natCast_atTop_atTop.mono_right le_sup_right
+    exact OnePoint.tendsto_coe_infty.comp this
+  · simp only [hit, mul_neg_one]
+    have : Tendsto (fun n : ℕ => -(n : ℝ)) atTop (coclosedCompact ℝ) := by
+      rw [coclosedCompact_eq_cocompact, cocompact_eq_atBot_atTop]
+      exact (tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop).mono_right le_sup_left
+    exact OnePoint.tendsto_coe_infty.comp this
+
+-- Statement: over any field, a matrix with `c ≠ 0` is translation · diagonal · Weyl · translation, and
+-- with `c = 0`, `d ≠ 0`, translation · diagonal (the Bruhat decomposition, in Möbius form).
+example {K : Type*} [Field K] (a b c d : K) (hc : c ≠ 0) :
+    !![a, b; c, d] = !![1, a / c; 0, 1] * !![(b * c - a * d) / c, 0; 0, c] * !![0, 1; 1, 0] *
+      !![1, d / c; 0, 1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+  ring
+
+example {K : Type*} [Field K] (a b d : K) (hd : d ≠ 0) :
+    !![a, b; 0, d] = !![1, b / d; 0, 1] * !![a, 0; 0, d] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hd]
+
+/-- `Statement:` the composite `rShift f ∘ rLens f⁻¹ ∘ rShift f`. -/
+noncomputable def ffSys (f : ℚ_[2]) (z : Sphere) : Sphere := rShift f (rLens f⁻¹ (rShift f z))
+
+/-- `Statement:` for `f ≠ 0`, `ffSys f` sends `0` of `ℚ_[2]` to `∞` and `∞` to `0`. -/
+theorem ffSys_swaps (f : ℚ_[2]) (hf : f ≠ 0) :
+    ffSys f (OnePoint.some 0) = ∞ ∧ ffSys f ∞ = OnePoint.some 0 := by
+  constructor
+  · simp only [ffSys, rLens, rShift_coe, zero_add]
+    rw [rInv_coe_ne hf]
+    simp
+  · simp only [ffSys, rShift_infty]
+    rw [rLens_infty _ (inv_ne_zero hf)]
+    simp
+
+/-- `Statement:` for `f ≠ 0` and nonzero `x`, `ffSys f x = -f² · x⁻¹`. -/
+theorem ffSys_coe (f : ℚ_[2]) (hf : f ≠ 0) (x : ℚ_[2]) (hx : x ≠ 0) :
+    ffSys f (OnePoint.some x) = OnePoint.some (-(f ^ 2) * x⁻¹) := by
+  simp only [ffSys, rLens, rShift_coe]
+  by_cases hxf : x + f = 0
+  · have hx' : x = -f := by linear_combination hxf
+    rw [hxf, rInv_zero, rShift_infty, rInv_infty, rShift_coe, hx']
+    congr 1; field_simp; ring
+  · rw [rInv_coe_ne hxf, rShift_coe]
+    have hne : (x + f)⁻¹ + -f⁻¹ ≠ 0 := by
+      intro h
+      apply hx
+      field_simp at h
+      linear_combination -h
+    rw [rInv_coe_ne hne, rShift_coe]
+    congr 1
+    field_simp
+    rw [show f + -(x + f) = -x by ring]
+    field_simp
+    try ring
+
+-- Statement: control, `ffSys 1` is not `rInv`: they differ at `1`.
+example : ffSys 1 (OnePoint.some 1) ≠ rInv (OnePoint.some 1) := by
+  rw [ffSys_coe 1 one_ne_zero 1 one_ne_zero, rInv_coe_ne one_ne_zero]
+  intro h
+  have := OnePoint.coe_injective h
+  norm_num at this
+
+/-- `Statement:` no `g` in `GL (Fin 2) ℚ_[2]` of determinant `1` acts on the sphere as `rScale 1`. -/
+theorem no_det_one_rScale_one :
+    ¬ ∃ g : GL (Fin 2) ℚ_[2], (g : Matrix (Fin 2) (Fin 2) ℚ_[2]).det = 1 ∧
+      ∀ z : Sphere, g • z = rScale 1 z := by
+  rintro ⟨g, hdet, hg⟩
+  have h10 : (g : Matrix (Fin 2) (Fin 2) ℚ_[2]) 1 0 = 0 :=
+    OnePoint.smul_infty_eq_self_iff.1 (hg ∞)
+  have h0 := hg (OnePoint.some 0)
+  rw [OnePoint.smul_some_eq_ite] at h0
+  simp only [h10, zero_add, mul_zero, rScale_coe] at h0
+  by_cases h11 : (g : Matrix (Fin 2) (Fin 2) ℚ_[2]) 1 1 = 0
+  · rw [ite_eq_left h11] at h0; exact OnePoint.coe_ne_infty _ h0.symm
+  rw [ite_eq_right h11] at h0
+  have h01 : (g : Matrix (Fin 2) (Fin 2) ℚ_[2]) 0 1 = 0 := by
+    have := OnePoint.coe_injective h0
+    simpa [h11] using this
+  have h1 := hg (OnePoint.some 1)
+  rw [OnePoint.smul_some_eq_ite] at h1
+  simp only [h10, h01, zero_add, mul_one, add_zero, rScale_coe, ite_eq_right h11] at h1
+  have h1' : (g : Matrix (Fin 2) (Fin 2) ℚ_[2]) 0 0 = 2 * (g : Matrix (Fin 2) (Fin 2) ℚ_[2]) 1 1 := by
+    have := OnePoint.coe_injective h1
+    rw [zpow_one, div_eq_iff h11] at this
+    exact this
+  rw [Matrix.det_fin_two, h10, h01, h1'] at hdet
+  have hprod : (2 : ℚ_[2]) * ((g : Matrix (Fin 2) (Fin 2) ℚ_[2]) 1 1 *
+      (g : Matrix (Fin 2) (Fin 2) ℚ_[2]) 1 1) = 1 := by linear_combination hdet
+  have hv := congrArg Padic.valuation hprod
+  rw [Padic.valuation_mul two_ne_zero (mul_ne_zero h11 h11), Padic.valuation_mul h11 h11,
+    Padic.valuation_one] at hv
+  have hv2 : (2 : ℚ_[2]).valuation = 1 := by
+    have := Padic.valuation_p (p := 2); exact_mod_cast this
+  omega
+
+/-- `Statement:` control, `diag(2, 2⁻¹)`, of determinant `1`, acts on the sphere as `rScale 2`. -/
+theorem det_one_rScale_two :
+    ∃ g : GL (Fin 2) ℚ_[2], (g : Matrix (Fin 2) (Fin 2) ℚ_[2]).det = 1 ∧
+      ∀ z : Sphere, g • z = rScale 2 z := by
+  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![(2 : ℚ_[2]), 0; 0, 2⁻¹]
+    (by simp [Matrix.det_fin_two_of]), by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero,
+      Matrix.det_fin_two_of], fun z => ?_⟩
+  induction z using OnePoint.rec with
+  | infty => rw [OnePoint.smul_infty_eq_ite]; simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  | coe x =>
+    rw [OnePoint.smul_some_eq_ite]
+    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    ring
+
+/-- `Statement:` for nonzero `x` with `v(x) < v(d)`, `v(x + d) = v(x)`: a point farther from `0` of
+    `ℚ_[2]` than the translation length keeps its valuation. -/
+theorem shift_val_far {x d : ℚ_[2]} (hx : x ≠ 0) (h : x.valuation < d.valuation) :
+    (x + d).valuation = x.valuation := by
+  have hneg : ∀ y : ℚ_[2], (-y).valuation = y.valuation := fun y => by
+    by_cases hy : y = 0
+    · simp [hy]
+    · rw [neg_eq_neg_one_mul, Padic.valuation_mul (by norm_num) hy]
+      have : ((-1 : ℚ_[2])).valuation = 0 := by
+        have h2 := Padic.valuation_mul (p := 2) (x := -1) (y := -1) (by norm_num) (by norm_num)
+        norm_num at h2; omega
+      omega
+  have hxd : x + d ≠ 0 := by
+    intro h0
+    have : d = -x := by linear_combination h0
+    rw [this, hneg] at h; exact lt_irrefl _ h
+  have h1 := Padic.le_valuation_add hxd
+  have h2 := Padic.le_valuation_add (x := x + d) (y := -d) (by simpa using hx)
+  rw [add_neg_cancel_right, hneg] at h2
+  omega
+
+/-- `Statement:` for nonzero `d` with `v(d) < v(x)`, `v(x + d) = v(d)`: a point nearer to `0` of
+    `ℚ_[2]` than the translation length lands on the shell of `d`. -/
+theorem shift_val_near {x d : ℚ_[2]} (hd : d ≠ 0) (h : d.valuation < x.valuation) :
+    (x + d).valuation = d.valuation := by
+  rw [add_comm]; exact shift_val_far hd h
+
+/-- `Statement:` no `F : ℤ → ℤ → ℤ` has `v(x + d) = F (v x) (v d)` for all nonzero `x`, `d`, `x + d`:
+    `1 + 1` and `1 + 3` have input valuations `(0, 0)` and outputs `1` and `2`. Compare
+    `rScale_valuation`, where `v' = n + v`. -/
+theorem shift_val_not_function :
+    ¬ ∃ F : ℤ → ℤ → ℤ, ∀ x d : ℚ_[2], x ≠ 0 → d ≠ 0 → x + d ≠ 0 →
+      (x + d).valuation = F x.valuation d.valuation := by
+  rintro ⟨F, hF⟩
+  have h4 : padicValNat 2 4 = 2 := by
+    have := padicValNat.prime_pow (p := 2) 2; simpa using this
+  have h3 : padicValNat 2 3 = 0 := padicValNat.eq_zero_of_not_dvd (by norm_num)
+  have e1 := hF 1 1 one_ne_zero one_ne_zero (by norm_num)
+  have e2 := hF 1 3 one_ne_zero (by norm_num) (by norm_num)
+  norm_num at e1 e2
+  rw [h4, h3] at e2
+  push_cast at e2
+  omega
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check (enable per theorem once proved) -/
@@ -1236,4 +1552,23 @@ open ZeroParadox
 #print axioms sVal_le_iff_sNorm_le
 #print axioms rInv_reverses_sVal
 #print axioms no_total_mirror_on_field
+-- § XI: the gap (translation), the lens, and the gap against the valuation.
+#print axioms rShift
+#print axioms rShift_infty
+#print axioms rShift_coe
+#print axioms rShift_add
+#print axioms rShift_fixed_iff
+#print axioms rLens
+#print axioms rLens_add
+#print axioms rLens_fixed_iff
+#print axioms rLens_infty
+#print axioms q2_shift_orbit_not_to_infty
+#print axioms ffSys
+#print axioms ffSys_swaps
+#print axioms ffSys_coe
+#print axioms no_det_one_rScale_one
+#print axioms det_one_rScale_two
+#print axioms shift_val_far
+#print axioms shift_val_near
+#print axioms shift_val_not_function
 end PurityCheck

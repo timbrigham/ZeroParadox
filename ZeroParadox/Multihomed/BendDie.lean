@@ -6,6 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.EMetricSpace.BoundedVariation
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic
 
 /-!
@@ -472,6 +474,27 @@ example : Nonempty (Motion.StrictIso
     (limitMotion (lmScale (1 / 2 : ℂ) (by norm_num)) (lmScale _ _).continuous)
     (limitMotion (lmScale (3 : ℂ) (by norm_num)) (lmScale _ _).continuous)) :=
   bend_iso_of_norm_ne_one _ _ (by norm_num) (by norm_num)
+
+/-- `Statement:` no `g` in `GL (Fin 2) ℂ` conjugates `diag(2i, 1)` to a scalar multiple of `diag(2, 1)`
+    (trace and determinant). Against `bend_conj_of_norm_ne_one` at `c = 2i`, `d = 2`: a homeomorphism
+    of `OnePoint ℂ` conjugates the two scalings, a Möbius map does not. -/
+theorem spiral_not_mobius_conj_scale :
+    ¬ ∃ (g : GL (Fin 2) ℂ) (t : ℂ), (g : Matrix (Fin 2) (Fin 2) ℂ) * !![2 * Complex.I, 0; 0, 1] *
+      (g⁻¹ : GL (Fin 2) ℂ) = t • !![(2 : ℂ), 0; 0, 1] := by
+  rintro ⟨g, t, h⟩
+  rw [show t • !![(2 : ℂ), 0; 0, 1] = !![t * 2, t * 0; t * 0, t * 1] by
+    ext i j; fin_cases i <;> fin_cases j <;> rfl] at h
+  have htr := congrArg Matrix.trace h
+  have hdet := congrArg Matrix.det h
+  rw [Matrix.trace_units_conj, Matrix.trace_fin_two_of, Matrix.trace_fin_two_of] at htr
+  rw [Matrix.det_units_conj, Matrix.det_fin_two_of, Matrix.det_fin_two_of] at hdet
+  have key : (9 : ℂ) * (2 * Complex.I) = 2 * (2 * Complex.I + 1) ^ 2 := by
+    have ht : t = (2 * Complex.I + 1) / 3 := by linear_combination -htr / 3
+    rw [ht] at hdet
+    linear_combination (9 : ℂ) * hdet
+  have := congrArg Complex.re key
+  simp [sq] at this
+  norm_num at this
 
 /-! ## § V. `c` against `conj c` for every `c ≠ 0`, the case `‖c‖ = 1`, and two negative controls -/
 
@@ -1018,6 +1041,7 @@ open ZeroParadox
 #print axioms bend_onePointCongr_conj
 #print axioms bend_conj_of_norm_ne_one
 #print axioms bend_iso_of_norm_ne_one
+#print axioms spiral_not_mobius_conj_scale
 #print axioms bend_conj_conj
 #print axioms bendConjIso
 #print axioms bend_iso_I_negI

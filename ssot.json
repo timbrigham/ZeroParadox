@@ -46595,6 +46595,22 @@
           "run_id": "bd-B14-2026-11-16"
         },
         {
+          "blind_reading": "CONTROL: on a one-point type not every predicate is a fixed-point set (the constantly-false one is not). Matches its Statement. Was L734 at rc1211d.",
+          "decl": "example@L735",
+          "elaborated_type": "¬∀ (P : Unit → Prop), ∃ g, ∀ (p : Unit), P p ↔ g p = p (re-elaborated as zpExample_L735)",
+          "git_blob_id": "fd57b7f818408a041ef302ce7d2e8c8c07c13b40",
+          "id": "1bd3fe83-6d14-5151-8af7-d30b77a9288e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 735,
+          "line_sha256": "e0dfd79a949389c4aba3292d5065f8a585d1a414f6f9d01e66751b6f3eb56386",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc1212e-opus"
+        },
+        {
           "blind_reading": "On Bool with the total relation, only false arrives at false, yet true steps into false.",
           "decl": "example@L3150",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True;\n(∀ (x : Bool), M.Arrives false x → x = false) ∧ ¬∀ (a : Bool), M.step a false → a = false",
@@ -69251,6 +69267,22 @@
           "run_id": "bd-B14-2026-11-16"
         },
         {
+          "blind_reading": "On any inhabited type with decidable equality, if every Prop-valued predicate is some self-map's fixed-point predicate, excluded middle holds (constant predicate Q, decide g a = a). The reworded Reading discloses the differing hypotheses correctly; 'the same argument' / 'proof shape shared' overstates (O1'): the source's proof case-splits on A ∪ B ∈ 2, ours on one decided equality.",
+          "decl": "ZeroParadox.fixedSet_surj_imp_em",
+          "elaborated_type": "∀ {α : Type u_1} [DecidableEq α] [Nonempty α], (∀ (P : α → Prop), ∃ g, ∀ (p : α), P p ↔ g p = p) → ∀ (Q : Prop), Q ∨ ¬Q (no axioms)",
+          "git_blob_id": "fd57b7f818408a041ef302ce7d2e8c8c07c13b40",
+          "id": "2986d709-5ec0-58b4-acea-24b63848c494",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7f0917a117b87e791361b27df560c70cfbe069fa25c5c15d52c9e3fa7383979b",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "e10fd0dd-7ef3-423a-ae49-ba942bd253b5",
+          "registry_id_reason": null,
+          "run_id": "rc1212e-opus"
+        },
+        {
           "blind_reading": "padId has no fixed code but fixes every eval-class (isolated self-step on the quotient).",
           "decl": "ZeroParadox.padId_drawing_vs_set",
           "elaborated_type": "(∀ (c : Nat.Partrec.Code), ¬(ZeroParadox.Motion.ofFun ZeroParadox.padId).step c c) ∧ ∀ (X : Quotient ZeroParadox.evalSetoid), ((ZeroParadox.Motion.ofFun ZeroParadox.padId).quot ZeroParadox.evalSetoid).SelfOnlyAt X",
@@ -91891,6 +91923,22 @@
           "run_id": "rc-a346c837-DCBP1-2026-11-25"
         },
         {
+          "blind_reading": "On the two-point set the hypothesis is equivalent to excluded middle. Unchanged since rc1211c.",
+          "decl": "ZeroParadox.Pole.fixedSet_surj_iff_em",
+          "elaborated_type": "(∀ (P : Pole → Prop), ∃ g, ∀ (p : Pole), P p ↔ g p = p) ↔ ∀ (Q : Prop), Q ∨ ¬Q (no axioms)",
+          "git_blob_id": "93cd3a71641a077b168a971a4b61bdc85a96cd48",
+          "id": "37091452-5209-5290-8ff5-24941dcb7624",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "c4402554b80c8938d810ef371ea6976967720e705674be6b0eecbb199e65aa34",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "49d1ab77-d379-4381-870e-7307c841c687",
+          "registry_id_reason": null,
+          "run_id": "rc1211d-opus"
+        },
+        {
           "blind_reading": "Unit and the nonnegative reals have no atom.",
           "decl": "example@L622",
           "elaborated_type": "¬ZeroParadox.BotCovered Unit ∧ ¬ZeroParadox.BotCovered NNReal",
@@ -91969,6 +92017,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-59b3cce5-WD2-DCBP4-2026-11-26"
+        },
+        {
+          "blind_reading": "On any inhabited type with decidable equality, if every Prop-valued predicate is some self-map's fixed-point predicate, excluded middle holds (constant predicate Q, decide g a = a). The new Reading citing Constable-Moczydlowski Lemma 3.1 is accurate to the source; 'known as' overstates identity (O1): their hypothesis is about subsets of 1, ours fails at Unit.",
+          "decl": "ZeroParadox.fixedSet_surj_imp_em",
+          "elaborated_type": "∀ {α : Type u_1} [DecidableEq α] [Nonempty α], (∀ (P : α → Prop), ∃ g, ∀ (p : α), P p ↔ g p = p) → ∀ (Q : Prop), Q ∨ ¬Q (no axioms)",
+          "git_blob_id": "93cd3a71641a077b168a971a4b61bdc85a96cd48",
+          "id": "371cd99e-8728-5c4a-ae1e-65f2047f2da2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0e3d465737c2d7203753efd1d7cb5927450e83b78cced023c86268015f086833",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "e10fd0dd-7ef3-423a-ae49-ba942bd253b5",
+          "registry_id_reason": null,
+          "run_id": "rc1211d-opus"
         },
         {
           "blind_reading": "UniversalCF and UniversalEnc agree code by code; choice-free.",
@@ -106915,6 +106979,22 @@
           "run_id": "bd-B20-2026-11-16"
         },
         {
+          "blind_reading": "CONTROL: on the empty type the hypothesis holds vacuously; matches its Statement. The new Reading is measured (probe_no_nonempty needs Classical.choice; probe_empty_inst no axioms); wording nit O2' ('excluded middle on Empty'). Was L740 at rc1211d.",
+          "decl": "example@L741",
+          "elaborated_type": "∀ (P : Empty → Prop), ∃ g, ∀ (p : Empty), P p ↔ g p = p (re-elaborated as zpExample_L741)",
+          "git_blob_id": "fd57b7f818408a041ef302ce7d2e8c8c07c13b40",
+          "id": "3ff69415-d33f-5f67-999f-234f473ae215",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 741,
+          "line_sha256": "23fb71aec55e038adf726b1149404a71a049cabca657d17e3983c27a38334a65",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc1212e-opus"
+        },
+        {
           "blind_reading": "On N the identity step raises, steps 0 to 0, and only 0 steps into 0.",
           "decl": "example@L2950",
           "elaborated_type": "(ZeroParadox.Motion.ofFun id).StepRaises ∧\n  (ZeroParadox.Motion.ofFun id).step 0 0 ∧ ∀ (a : ℕ), (ZeroParadox.Motion.ofFun id).step a 0 → a = 0",
@@ -108449,6 +108529,22 @@
           "registry_id": "6dd36955-32af-470c-bd93-2f5c8809926d",
           "registry_id_reason": null,
           "run_id": "bd-B19-2026-11-16"
+        },
+        {
+          "blind_reading": "The two constant maps, the identity and the transposition of a two-point set are pairwise distinct; statement unchanged, footprint now empty. Closes rc1211b's footprint observation.",
+          "decl": "ZeroParadox.Pole.four_corners_distinct",
+          "elaborated_type": "cornerZero ≠ cornerInfty ∧ cornerZero ≠ cornerId ∧ cornerZero ≠ swap ∧ cornerInfty ≠ cornerId ∧ cornerInfty ≠ swap ∧ cornerId ≠ swap (no axioms)",
+          "git_blob_id": "bc8cdcb65475cda0c0edc9c0a17a92be6f787c7e",
+          "id": "40db5b83-d793-5c31-937c-ed462c59d6ab",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "fb275efff83a7c2f5c02bcfcefabeb84852b9ecafb11e9da3937833bc7901b4d",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "no declarations-collection row located by sjv find on new.qualified, new.short or old.short (2026-12-11)",
+          "run_id": "rc1211c-opus"
         },
         {
           "blind_reading": "Auto-generated no-confusion type for the first two-constructor type.",
@@ -135891,6 +135987,22 @@
           "run_id": "rc-197f20e6-LimitMotion-2026-11-19"
         },
         {
+          "blind_reading": "CONTROL: on the empty type the hypothesis holds vacuously; matches its Statement. The split-off Reading 'so the Nonempty premise is needed' is exact only for the axiom-free statement (O2: with Classical.choice the premise-free version is provable). Was L733 at rc1211c.",
+          "decl": "example@L740",
+          "elaborated_type": "∀ (P : Empty → Prop), ∃ g, ∀ (p : Empty), P p ↔ g p = p (re-elaborated as zpExample_L740)",
+          "git_blob_id": "93cd3a71641a077b168a971a4b61bdc85a96cd48",
+          "id": "511ad606-106d-5a14-a3a1-0764837eb534",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 740,
+          "line_sha256": "c5aeba6551b122091c782358ef2a830200dde1ec59f75b0f45f91dbf4684d560",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc1211d-opus"
+        },
+        {
           "blind_reading": "In a bounded-below partial order, universal covering without an atom holds iff the order is a single point.",
           "decl": "example@L729",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] [inst_1 : OrderBot α],\n  ZeroParadox.EveryStepCovered α ∧ ¬ZeroParadox.BotCovered α ↔ ∀ (a : α), a = ⊥",
@@ -148337,6 +148449,22 @@
           "registry_id": "993a3194-81a5-4b4f-ad94-5902d98e389c",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP6-2026-11-19"
+        },
+        {
+          "blind_reading": "On the two-point set the hypothesis is equivalent to excluded middle. Unchanged since rc1211d.",
+          "decl": "ZeroParadox.Pole.fixedSet_surj_iff_em",
+          "elaborated_type": "(∀ (P : Pole → Prop), ∃ g, ∀ (p : Pole), P p ↔ g p = p) ↔ ∀ (Q : Prop), Q ∨ ¬Q (no axioms)",
+          "git_blob_id": "fd57b7f818408a041ef302ce7d2e8c8c07c13b40",
+          "id": "5846f57a-35b3-5b75-a3bf-fb27914b17cd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "4161ccf78162f034c96f053bf9e377c4556f1c1e29121c38e6906ea29a465711",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "49d1ab77-d379-4381-870e-7307c841c687",
+          "registry_id_reason": null,
+          "run_id": "rc1212e-opus"
         },
         {
           "blind_reading": "The conatural numbers NInf are omniscient away from every point: every Boolean predicate is true at a point other than y or true nowhere except possibly y.",
@@ -166945,6 +167073,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP5-2026-11-20"
+        },
+        {
+          "blind_reading": "CONTROL: on a one-point type not every predicate is a fixed-point set (the constantly-false one is not). Matches its Statement.",
+          "decl": "example@L728",
+          "elaborated_type": "¬∀ (P : Unit → Prop), ∃ g, ∀ (p : Unit), P p ↔ g p = p (re-elaborated as zpExample_L728)",
+          "git_blob_id": "bc8cdcb65475cda0c0edc9c0a17a92be6f787c7e",
+          "id": "62c05d33-65e5-5052-91bc-c7a3c3bae70b",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 728,
+          "line_sha256": "932a1ef4f83e178288b034444c31dc0ee2affb4b7d7169f6f932de15515f7c42",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc1211c-opus"
         },
         {
           "blind_reading": "If every Boolean-valued relation on the naturals admits a total selector, the limited principle of omniscience holds.",
@@ -196689,6 +196833,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B12-2026-11-16"
+        },
+        {
+          "blind_reading": "On any inhabited type with decidable equality, if every Prop-valued predicate is the fixed-point predicate of some self-map then excluded middle holds; take the constant predicate Q and decide g a = a. Backs the new docstring and the DieCannotBe L3827 pointer; closes rc1211b's DIFF 3.",
+          "decl": "ZeroParadox.fixedSet_surj_imp_em",
+          "elaborated_type": "∀ {α : Type u_1} [DecidableEq α] [Nonempty α], (∀ (P : α → Prop), ∃ g, ∀ (p : α), P p ↔ g p = p) → ∀ (Q : Prop), Q ∨ ¬Q (no axioms)",
+          "git_blob_id": "bc8cdcb65475cda0c0edc9c0a17a92be6f787c7e",
+          "id": "7526f315-dcf7-583c-be2c-6e195ef0b899",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7acd3549b7a0d133561e80e646e77ab78d5e29733caaa1625ab41efc96f74270",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "e10fd0dd-7ef3-423a-ae49-ba942bd253b5",
+          "registry_id_reason": null,
+          "run_id": "rc1211c-opus"
         },
         {
           "blind_reading": "In a join-semilattice with top, the join step from top reaches only top.",
@@ -238689,6 +238849,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-8ef2632b-UpAndOver-2026-11-21"
+        },
+        {
+          "blind_reading": "CONTROL: on the empty type the hypothesis holds vacuously, so the Nonempty binder is load-bearing. Matches its Statement.",
+          "decl": "example@L733",
+          "elaborated_type": "∀ (P : Empty → Prop), ∃ g, ∀ (p : Empty), P p ↔ g p = p (re-elaborated as zpExample_L733)",
+          "git_blob_id": "bc8cdcb65475cda0c0edc9c0a17a92be6f787c7e",
+          "id": "8e48e3d4-306f-50ab-ad4e-a7ef6f295f34",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 733,
+          "line_sha256": "99a9d47793030d3b59ffbd78b6a85bab0666ee0d1e923a508dfa3dc3152924d2",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc1211c-opus"
         },
         {
           "blind_reading": "For natural k, |k|_2 < 1 iff 2 divides k.",
@@ -425566,6 +425742,22 @@
           "run_id": "rc-9a9c98fc-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "CONTROL: on a one-point type not every predicate is a fixed-point set (the constantly-false one is not). Matches its Statement. Was L728 at rc1211c.",
+          "decl": "example@L734",
+          "elaborated_type": "¬∀ (P : Unit → Prop), ∃ g, ∀ (p : Unit), P p ↔ g p = p (re-elaborated as zpExample_L734)",
+          "git_blob_id": "93cd3a71641a077b168a971a4b61bdc85a96cd48",
+          "id": "f415eea9-35d8-5963-adee-4f10983292c7",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 734,
+          "line_sha256": "0138694970e947dd49d46be6b4c2f6d1b01bca32ff30224a02c07ba43e1448ba",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc1211d-opus"
+        },
+        {
           "blind_reading": "No involution reverses the strict order on ℤ with a bottom adjoined.",
           "decl": "example@L2116",
           "elaborated_type": "¬∃ σ,\n    Function.Involutive σ ∧\n      ∀ (a b : WithBot ℤ),\n        (ZeroParadox.Motion.ofTotal id ⋯ fun x1 x2 => x1 < x2).step a b ↔\n          (ZeroParadox.Motion.ofTotal id ⋯ fun x1 x2 => x1 < x2).step (σ b) (σ a)",
@@ -441132,6 +441324,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-140aea6e-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "On the two-point set the hypothesis is equivalent to excluded middle; its forward half is now the general theorem above. The edited Reading (Brouwerian shape, 'standard' dropped) is consistent.",
+          "decl": "ZeroParadox.Pole.fixedSet_surj_iff_em",
+          "elaborated_type": "(∀ (P : Pole → Prop), ∃ g, ∀ (p : Pole), P p ↔ g p = p) ↔ ∀ (Q : Prop), Q ∨ ¬Q (no axioms)",
+          "git_blob_id": "bc8cdcb65475cda0c0edc9c0a17a92be6f787c7e",
+          "id": "fd647304-656b-5699-b230-79cac08af315",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "64ead1d4134e5a3aea2949ebe83c56647d696cb8835ba0de6d4acb00426d0058",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "49d1ab77-d379-4381-870e-7307c841c687",
+          "registry_id_reason": null,
+          "run_id": "rc1211c-opus"
         },
         {
           "blind_reading": "Right shift inserting a 0 (multiplication by 2 on 2-adic digits).",
@@ -487188,6 +487396,82 @@
           "run_id": "rc1211b-opus",
           "skipped": [],
           "started_utc": "2026-12-11T19:26:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "4360f692bd845b630de914ae13e7ea19269ac834",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "aa3d4ef0710c9b25677f4b1bda3667b99bba6754",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "bc8cdcb65475cda0c0edc9c0a17a92be6f787c7e",
+              "path": "ZeroParadox/Valuation/PoleCorners.lean"
+            }
+          ],
+          "finished_utc": "2026-12-12T05:05:00+00:00",
+          "line_sha256": "8085f4b5a86efa01828b7f9c767e9d1795620af2f41a50c3f257068134c0c42e",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "9e979cc8393e55aa764bfb717d81d9aeee9b66ea",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/9e979cc8393e55aa764bfb717d81d9aeee9b66ea.md"
+          },
+          "run_id": "rc1211c-opus",
+          "skipped": [],
+          "started_utc": "2026-12-12T04:46:55+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "959792d8785be3fdd5f8eb9fb84e764947813813",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "93cd3a71641a077b168a971a4b61bdc85a96cd48",
+              "path": "ZeroParadox/Valuation/PoleCorners.lean"
+            }
+          ],
+          "finished_utc": "2026-12-12T13:50:00+00:00",
+          "line_sha256": "51216be55b94ace1e68eb9d3f110fd417c13976ebc19303bfa2df622a75e3aa9",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "017e60bd70a694ab86b585851419657190957daa",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/017e60bd70a694ab86b585851419657190957daa.md"
+          },
+          "run_id": "rc1211d-opus",
+          "skipped": [],
+          "started_utc": "2026-12-12T13:38:11+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "ead57a190d703fda4e1d224524a63cb2f3cc0c80",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "fd57b7f818408a041ef302ce7d2e8c8c07c13b40",
+              "path": "ZeroParadox/Valuation/PoleCorners.lean"
+            }
+          ],
+          "finished_utc": "2026-12-12T14:25:00+00:00",
+          "line_sha256": "f6aad3ddf2f657799f0396a7c7ec8b2036926f84132703203c6e6623441af943",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "eac26f9e852aeb74df183cbf1197a9650463e05e",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/eac26f9e852aeb74df183cbf1197a9650463e05e.md"
+          },
+          "run_id": "rc1212e-opus",
+          "skipped": [],
+          "started_utc": "2026-12-12T14:15:33+00:00"
         }
       ],
       "schema_version": "1"
@@ -487868,7 +488152,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6815,
+        "declarations": 6834,
         "files": 305
       },
       "entries": [
@@ -504147,6 +504431,45 @@
             ]
           },
           "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "103c8623-fea5-4b89-b1c8-b22fc83b7bb5",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_coe",
+            "short": "rShift_coe"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_coe",
+            "short": "rShift_coe",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -542837,6 +543160,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "388d0f0f-55a1-4c80-922b-9a153eada7e8",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_add",
+            "short": "rLens_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_add",
+            "short": "rLens_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3890ea00-7e89-4833-903a-742fcebefa0b",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -557388,6 +557750,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4792fc8b-660e-4bc7-91b6-e1916bd1b32f",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ffSys",
+            "short": "ffSys"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ffSys",
+            "short": "ffSys",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -602361,6 +602762,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "75f830bf-d5be-4297-a1b0-7a1f6b853643",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_infty",
+            "short": "rShift_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_infty",
+            "short": "rShift_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "75fc8e6b-68d5-409e-8c2e-a48b3175b0ce",
           "new": {
@@ -603062,6 +603502,45 @@
             ]
           },
           "reason": "entropy-williamson: depth-law surprisal n+1 bits and entropy 2 bits (Shannon 1948 Thm 2); Haar halving on Z_[2] gives haarZp {0} = 0 (Williamson 2007 eqs 4-7) (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "76f31264-ec1d-4d60-af77-2ea1ad4fe6e6",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ffSys_swaps",
+            "short": "ffSys_swaps"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ffSys_swaps",
+            "short": "ffSys_swaps",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611890,6 +612369,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7fe7c132-e8bd-4ad6-ac55-66b47a33f2bf",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.det_one_rScale_two",
+            "short": "det_one_rScale_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.det_one_rScale_two",
+            "short": "det_one_rScale_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7ffe204b-8d3a-4a56-a7d1-903a3d12d1f0",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -612600,6 +613118,45 @@
             ]
           },
           "reason": "RiemannSphere § IX (UPDOWN-R2-1c): UP packaged as a ClosureOperator on the reverse sNorm preorder, with the nonzero-point sNorm/valuation comparison it uses",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8093c308-e3dc-4ae7-98cb-a540c894bc29",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift",
+            "short": "rShift"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift",
+            "short": "rShift",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -636159,6 +636716,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "9921530c-7b9b-422c-8968-c0c4256de2d5",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_shift_orbit_not_to_infty",
+            "short": "q2_shift_orbit_not_to_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_shift_orbit_not_to_infty",
+            "short": "q2_shift_orbit_not_to_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "992f65f7-e261-47d2-9e53-09772550f1ac",
           "new": {
@@ -639444,6 +640040,45 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9c8a0add-bae2-417f-8b6a-125e65d3a677",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_fixed_iff",
+            "short": "rShift_fixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_fixed_iff",
+            "short": "rShift_fixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644906,6 +645541,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "a1a265a8-9bcb-469e-bea9-7dce9b981ac7",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_fixed_iff",
+            "short": "rLens_fixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_fixed_iff",
+            "short": "rLens_fixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "a1acd227-2386-49ca-904c-f8f58ff50719",
           "new": {
@@ -645821,6 +646495,45 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a2d79c61-6cab-4ada-9c94-3a4a31782fb5",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ffSys_coe",
+            "short": "ffSys_coe"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ffSys_coe",
+            "short": "ffSys_coe",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -673718,6 +674431,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "beeafac9-4284-4d2d-acd6-a84713f86684",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_infty",
+            "short": "rLens_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_infty",
+            "short": "rLens_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "beebd212-492b-4fa4-9d24-98dea48076b5",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTapeSnap.lean",
@@ -677672,6 +678424,45 @@
             ]
           },
           "reason": "Dial § IV (ruling 125 Q3): N2, the norm image of Z_2 in NNReal; e2 : N-inf order dual =o N2; normN2 = e2 after q2Val; the both-faces bottom carried onto Bool x N2 by transport from boolNInfL_bot_cover_and_limit.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c2e049bd-3776-4b54-bcd8-a926c6697892",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.shift_val_near",
+            "short": "shift_val_near"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.shift_val_near",
+            "short": "shift_val_near",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -685701,6 +686492,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cb43eba8-0ae0-4f72-965c-d7ae2017cd92",
+          "new": {
+            "file": "ZeroParadox/Multihomed/BendDie.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.spiral_not_mobius_conj_scale",
+            "short": "spiral_not_mobius_conj_scale"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/BendDie.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.spiral_not_mobius_conj_scale",
+            "short": "spiral_not_mobius_conj_scale",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "BendDie: no Mobius (GL(2,C)) conjugacy takes diag(2i,1) to a scalar multiple of diag(2,1) (trace and determinant), against bend_conj_of_norm_ne_one, where a homeomorphism of OnePoint C conjugates the two scalings",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -700857,6 +701685,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d98f6c8f-0798-4d7c-9697-827267da7229",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens",
+            "short": "rLens"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens",
+            "short": "rLens",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d998a132-56df-4aa0-aba5-0f36a67ba7d8",
           "new": {
             "file": "ZeroParadox/Category/DiagonalWitness.lean",
@@ -708170,6 +709037,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e07d6c27-2b9a-4b81-b972-b2e15202ba85",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.shift_val_far",
+            "short": "shift_val_far"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.shift_val_far",
+            "short": "shift_val_far",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e08e733b-594c-49b8-aa8e-74cd3a8d9f87",
           "new": {
             "file": "ZeroParadox/Valuation/PadicVladimirov.lean",
@@ -709454,6 +710360,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e1970d38-858e-47c3-ad43-f3373ebc0134",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_add",
+            "short": "rShift_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_add",
+            "short": "rShift_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e19aaa90-372b-4a93-8931-edce08fdc4ba",
           "new": {
@@ -710225,6 +711170,45 @@
             ]
           },
           "reason": "DieBranches § IV-V: branch-map shift square, closed embedding, PiNat metric (x1/2), Z_2 composite, not-relabelling, complement x -> -1 - x (2026-11-21).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e2a2c9f9-0ec1-4a0f-84de-5e0916a4f157",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.shift_val_not_function",
+            "short": "shift_val_not_function"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.shift_val_not_function",
+            "short": "shift_val_not_function",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -716407,6 +717391,45 @@
             ]
           },
           "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e85468a9-5b41-45e3-a036-e8076bb00b12",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.no_det_one_rScale_one",
+            "short": "no_det_one_rScale_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.no_det_one_rScale_one",
+            "short": "no_det_one_rScale_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: translation x -> x + d on OnePoint Q_2 (Mathlib upperRightHom, a parabolic element), the thin lens as its conjugate by rInv, the Q_2-vs-R orbit split, the gap against the valuation, and determinant-one realizations of rScale",
           "verify": {
             "axioms": null,
             "sorry_free": null
