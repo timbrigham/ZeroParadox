@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the branch end under a policy in the history tree against the play from a cut on route × depth; cutting commutes with the two UPs when the play reads the policy precomposed with list reversal, the tree is a retract of route × depth, and depth-n words correspond one to one with the routes following the policy from depth n. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the branch end under a policy in the history tree against the play from a cut on route × depth; cutting commutes with the two UPs when the play reads the policy precomposed with list reversal, the tree is a retract of route × depth, and depth-n words correspond one to one with the routes following the policy from depth n.
 import ZeroParadox.Order.HistorySplit
 import Mathlib.Tactic
 

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): conservation of information under computable maps with random input: a computable map of a coin's bits and a start adds, beyond the start, at most the bits' complexity; copying a Martin-Löf random fair tape's bits breaks every bound `K(t) + c`, while firing a computable step once per success stays within the binary length of `t`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- conservation of information under computable maps with random input: a computable map of a coin's bits and a start adds, beyond the start, at most the bits' complexity; copying a Martin-Löf random fair tape's bits breaks every bound `K(t) + c`, while firing a computable step once per success stays within the binary length of `t`.
 import ZeroParadox.Computability.IterateComplexity
 import ZeroParadox.Information.EnsembleTape
 import ZeroParadox.Valuation.KolmogorovComputableBounds

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): rounding the reals onto the integers and free-group word reduction as die UP legs; nearest rounding is an UP outside the nucleus class, floor and nearest rounding share landings with different collapses, and non-idempotent controls are no UP at all. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- rounding the reals onto the integers and free-group word reduction as die UP legs; nearest rounding is an UP outside the nucleus class, floor and nearest rounding share landings with different collapses, and non-idempotent controls are no UP at all.
 import ZeroParadox.Die
 import ZeroParadox.Category.DieNucleus
 import Mathlib.Algebra.Order.Round

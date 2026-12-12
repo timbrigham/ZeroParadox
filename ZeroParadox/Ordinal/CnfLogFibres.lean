@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the fibres of B6's log-depth `cnfLogDepth` below ε₀ are the half-open tower intervals; it is P8's tower rank minus one, so `cnf_log_encode` is half of `cnf_encode`, is not injective, and has no left inverse; § IV relativizes the descent to every ordinal floor; § V: one `log ω` step is infinite-to-one, and each of its fixed points absorbs exactly its cell. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the fibres of B6's log-depth `cnfLogDepth` below ε₀ are the half-open tower intervals; it is P8's tower rank minus one, so `cnf_log_encode` is half of `cnf_encode`, is not injective, and has no left inverse; § IV relativizes the descent to every ordinal floor; § V: one `log ω` step is infinite-to-one, and each of its fixed points absorbs exactly its cell.
 import ZeroParadox.Ordinal.B6_CanonicalCNF
 import Mathlib.Tactic
 import ZeroParadox.Order.AdjointTemplate

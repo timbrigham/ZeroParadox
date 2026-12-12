@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the ORDER-THEORETIC form of the POLE EXCHANGE (the snap-as-instance reading is ZP-Q's conjecture, not established here) — over any complete lattice, the frame-change (order-duality) swaps the fork's two closures (lfp ↔ gfp), and the two coincide exactly when the map has a unique fixed point (fork_collapse_iff). Not an instance-of relation with snap_is_frameflip, whose statement contains no snap; choice-free. The CATEGORICAL universal is a proven wall (category-relative, Cantor — see Category/Lawvere.lean); this is the order-level universal that does hold. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the ORDER-THEORETIC form of the POLE EXCHANGE (the snap-as-instance reading is ZP-Q's conjecture, not established here) — over any complete lattice, the frame-change (order-duality) swaps the fork's two closures (lfp ↔ gfp), and the two coincide exactly when the map has a unique fixed point (fork_collapse_iff). Not an instance-of relation with snap_is_frameflip, whose statement contains no snap; choice-free. The CATEGORICAL universal is a proven wall (category-relative, Cantor — see Category/Lawvere.lean); this is the order-level universal that does hold.
 import ZeroParadox.Settheory.FixedPointFork
 import Mathlib.Tactic
 
@@ -7,8 +7,7 @@ set_option maxHeartbeats 400000
 /-!
 # The order-theoretic universal frame-change: duality swaps the fork's ends
 
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md. Order-duality swaps the fork's two closures, and the fork collapses
+Order-duality swaps the fork's two closures, and the fork collapses
 exactly when the map has a unique fixed point; the overview and its fences: `ZeroParadox/Settheory/ForkFrameChange.md`.
 
 ## Engineer's Take

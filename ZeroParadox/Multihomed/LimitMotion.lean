@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the limit retraction (Abate–Bedford) restricted to convergent orbits, for a continuous self-map of a Hausdorff space, as the UP leg of a die `Motion` whose OVER is one step of the map; orbit convergence is exactly finite arrival at a landing or a stage closure, with controls, conjugacy by field inversion (a strict isomorphism on `OnePoint K`; no strict map given by inversion inside `K` when `c ^ n → 0` and `1 < ‖d‖`) and the reverse direction through the ε₀ tower. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the limit retraction (Abate–Bedford) restricted to convergent orbits, for a continuous self-map of a Hausdorff space, as the UP leg of a die `Motion` whose OVER is one step of the map; orbit convergence is exactly finite arrival at a landing or a stage closure, with controls, conjugacy by field inversion (a strict isomorphism on `OnePoint K`; no strict map given by inversion inside `K` when `c ^ n → 0` and `1 < ‖d‖`) and the reverse direction through the ε₀ tower.
 import ZeroParadox.Die
 import ZeroParadox.DieSameness
 import ZeroParadox.Valuation.RiemannSphere
@@ -16,8 +16,6 @@ import Mathlib.Tactic
 
 /-!
 # The limit retraction as a die motion: convergence is arrival at a landing or a stage closure
-
-Experimental probe, not a finalized layer; results are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

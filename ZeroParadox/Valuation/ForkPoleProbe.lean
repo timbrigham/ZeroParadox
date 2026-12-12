@@ -1,11 +1,10 @@
--- EXPERIMENTAL (branch scaffolding): bottom-as-boundary pivot, worked through from the ground up; mostly re-derivation of existing framework results, kept for transparency. Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean and classified in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Valuation.PoleCorners
 import Mathlib.Tactic
 
 set_option maxHeartbeats 400000
 
 /-!
-# Experimental probe: is the μ/ν fork independent of the pole?
+# Probe: is the μ/ν fork independent of the pole?
 
 ## Engineer's Take
 

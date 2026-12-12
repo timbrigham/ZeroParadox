@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the covers of ⊥ of `End` and the depth cells of `boundaryDouble`, one index. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the covers of ⊥ of `End` and the depth cells of `boundaryDouble`, one index.
 import ZeroParadox.Valuation.PoleCompletion
 import ZeroParadox.Valuation.InfinitudeFloor
 import ZeroParadox.Information.TwoRequirements

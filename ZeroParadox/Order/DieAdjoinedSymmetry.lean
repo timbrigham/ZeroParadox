@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the symmetries of a carrier with one adjoined point, `Option α`: free, the adjoined point moves; pinned by an order or a step relation, the symmetries are exactly those of `α`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the symmetries of a carrier with one adjoined point, `Option α`: free, the adjoined point moves; pinned by an order or a step relation, the symmetries are exactly those of `α`.
 
 import Mathlib.Logic.Equiv.Option
 import Mathlib.Data.Fintype.Perm

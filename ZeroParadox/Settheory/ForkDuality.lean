@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the fork schema under the opposite category: a terminal F-coalgebra is an initial F.op-algebra and an initial F-algebra a terminal F.op-coalgebra, the F.op comparison is the F comparison read in Cᵒᵖ, so collapse (algebraic compactness at F) is self-dual; lattice corollary and triviality gauges. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the fork schema under the opposite category: a terminal F-coalgebra is an initial F.op-algebra and an initial F-algebra a terminal F.op-coalgebra, the F.op comparison is the F comparison read in Cᵒᵖ, so collapse (algebraic compactness at F) is self-dual; lattice corollary and triviality gauges.
 import ZeroParadox.Settheory.ForkSchema
 import Mathlib.Order.Atoms
 import Mathlib.Tactic

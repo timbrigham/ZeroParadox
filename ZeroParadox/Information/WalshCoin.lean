@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): Walsh products `∏ i ∈ S, (-1) ^ (w i)` on the tape `ℕ → Bool` under the coin `trials p hp`: inner products `(1 - 2p) ^ |S ∆ T|`, orthonormal iff `p = 1/2`, a `p`-biased orthonormal family at every `0 < p < 1`, linearly independent with no measure. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- Walsh products `∏ i ∈ S, (-1) ^ (w i)` on the tape `ℕ → Bool` under the coin `trials p hp`: inner products `(1 - 2p) ^ |S ∆ T|`, orthonormal iff `p = 1/2`, a `p`-biased orthonormal family at every `0 < p < 1`, linearly independent with no measure.
 import ZeroParadox.Information.FairCoinLadder
 
 /-!

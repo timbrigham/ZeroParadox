@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the complexity half of the refuted valuation-complexity bridge, for the scale chain `2 ^ n`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the complexity half of the refuted valuation-complexity bridge, for the scale chain `2 ^ n`.
 
 import ZeroParadox.Valuation.ScaleDepthWitness
 import KolmogorovMathlib.Complexity.Properties

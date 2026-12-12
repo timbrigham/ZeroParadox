@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Generator for ZeroParadox/MANIFEST.md — the Lean-sources manifest.
 
-Ground truth is the tree itself: every `ZeroParadox/**/*.lean` file is classified
-**core** vs **experimental** by whether it carries the in-file `-- EXPERIMENTAL`
-header (the same header the manifest documents), grouped by its domain folder, and
-titled from its `# ...` module-docstring header. The editorial preamble (the
+Ground truth is the tree itself: every `ZeroParadox/**/*.lean` file is grouped by
+its domain folder and titled from its `# ...` module-docstring header. The editorial preamble (the
 central-claim framing) is a fixed string, carried verbatim from the hand-written
 original with only the reorg-dead filenames corrected.
 
@@ -23,12 +21,9 @@ OUT = os.path.join(SRC, "MANIFEST.md")
 
 PREAMBLE = """# ZeroParadox Lean sources - manifest
 
-This folder holds the Lean 4 formalization for the Zero Paradox framework. It contains two kinds of file,
-and this manifest says which is which so a reader knows what to read. Files in the **experimental** class
-also carry a one-line `-- EXPERIMENTAL (branch scaffolding)` header at the top.
+This folder holds the Lean 4 formalization for the Zero Paradox framework.
 
-This material grew out of a broader exploratory arc that is kept privately; only the rigorous, review-cleared
-Lean is surfaced here. The speculative interpretation behind it is deliberately not part of this repository.
+This material grew out of a broader exploratory arc that is kept privately. The speculative interpretation behind it is deliberately not part of this repository.
 
 The single best entry point is **`ZeroParadox/BottomCannotBe.lean`**: a machine-checked index that
 gathers the established results about the bottom role (in its § ROLE: "⊥ is a position in a structure (a
@@ -55,8 +50,8 @@ retired as ill-typed (object
 equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
 principle see Ahrens and North, "Univalent foundations and the equivalence principle", arXiv:2202.01892,
 § 2, as `CLAIMS.md` cites it); what separates the members
-is proved property by property (`seam_unique_among_named`, `ZeroParadox/Category/SeamUniqueness.lean`
-(experimental): for a `ZPSemilattice` `L` with `HasNoTop L`, the `ModuleCat ℂ` object `fD_functor.obj 0` is a zero object; the Kleisli object `fC_functor.obj 0`, the
+is proved property by property (`seam_unique_among_named`, `ZeroParadox/Category/SeamUniqueness.lean`:
+for a `ZPSemilattice` `L` with `HasNoTop L`, the `ModuleCat ℂ` object `fD_functor.obj 0` is a zero object; the Kleisli object `fC_functor.obj 0`, the
 point set `{0}` of `Q₂` in `TopCat`, and `forkZPCategory.zpInitial` are not; and ⊥ of `L` is least and
 not greatest).
 The index above is where the precise line between proved and conjectural is kept.
@@ -65,7 +60,7 @@ The index above is where the precise line between proved and conjectural is kept
 TITLE_RE = re.compile(r"^#\s+(.+?)\s*$")
 
 def scan():
-    """Return {folder: [(relpath, title, experimental_bool)]}."""
+    """Return {folder: [(relpath, title, ride)]}."""
     out = {}
     for dp, _, files in os.walk(SRC):
         for fn in sorted(files):
@@ -77,7 +72,6 @@ def scan():
             folder = parts[1] if len(parts) >= 3 else "(root)"
             with open(full, encoding="utf-8") as f:
                 lines = [ln.rstrip("\n") for ln in f]   # whole file: Meta files put the docstring after a ~140-line import block
-            exp = any(ln.startswith("-- EXPERIMENTAL") for ln in lines[:3])
             title = None
             for i, ln in enumerate(lines):         # 1st choice: a markdown `# Title` (the common `/-! # ...` style)
                 m = TITLE_RE.match(ln)
@@ -122,14 +116,14 @@ def scan():
                             mtitle = m.group(1)
                             break
                 ride = (mrel, mtitle or os.path.basename(md))
-            out.setdefault(folder, []).append((rel, title or fn, exp, ride))
+            out.setdefault(folder, []).append((rel, title or fn, ride))
     return out
 
 # folder -> human domain label
 DOMAIN = {
     "Order": "Order / lattice (ZP-A, ZP-E)", "Valuation": "Valuation / number theory (ZP-B, ZP-F)",
     "Information": "Information (ZP-C)", "State": "State / Hilbert (ZP-D)",
-    "Reals": "Reals (counterexamples)", "Category": "Category theory (ZP-G, ZP-H)",
+    "Reals": "Reals", "Category": "Category theory (ZP-G, ZP-H)",
     "Multihomed": "Multi-homed bridges (ZP-H)", "Settheory": "Set theory / AFA (ZP-J)",
     "Computability": "Computability (ZP-K, ZP-J)", "Ordinal": "Ordinals / proof theory (ZP-L, ZP-M, ZP-N)",
     "Algebra": "Algebra / wheel (ZP-J)", "Meta": "Meta / tooling (not framework content)",
@@ -138,14 +132,14 @@ DOMAIN = {
 ORDER = ["Order","Valuation","Information","State","Reals","Category","Multihomed","Settheory",
          "Computability","Ordinal","Algebra","(root)","Meta","Vendored"]
 
-def section(data, want_exp):
+def section(data):
     lines = []
     for folder in ORDER + [f for f in sorted(data) if f not in ORDER]:
-        items = [t for t in data.get(folder, []) if t[2] == want_exp]
+        items = data.get(folder, [])
         if not items:
             continue
-        lines.append(f"\n### {DOMAIN.get(folder, folder)}\n")
-        for rel, title, _, ride in sorted(items):
+        lines.append(f"\n## {DOMAIN.get(folder, folder)}\n")
+        for rel, title, ride in sorted(items):
             lines.append(f"- `{rel}` - {title}")
             if ride:
                 lines.append(f"  - ride-along docs: `{ride[0]}` - {ride[1]}")
@@ -153,21 +147,11 @@ def section(data, want_exp):
 
 def main():
     data = scan()
-    core = section(data, False)
-    exp = section(data, True)
-    ncore = sum(1 for v in data.values() for t in v if not t[2])
-    nexp = sum(1 for v in data.values() for t in v if t[2])
+    listing = section(data)
+    nfiles = sum(len(v) for v in data.values())
     page = (PREAMBLE
-            + f"\n## Core (finalized results - read these)\n"
-            + "\nThe framework's reviewed, load-bearing Lean, organized by domain folder. "
-            + "The formal layers live here; `ZeroParadox/BottomCannotBe.lean` (Bottom-Meta) is the curated index over them.\n"
-            + core
-            + f"\n\n## Experimental (branch scaffolding - the lab notebook)\n"
-            + "\nThese carry the `-- EXPERIMENTAL` header: the exploratory work the core results were distilled from, "
-            + "kept for transparency. The load-bearing results among them are cited by `ZeroParadox/BottomCannotBe.lean`; "
-            + "the rest are probes, dead ends, and honest negatives.\n"
-            + exp
-            + f"\n\n---\n\n*Generated by `build_manifest.py` from the Lean tree + each file's `-- EXPERIMENTAL` header. "
+            + listing
+            + f"\n\n---\n\n*Generated by `build_manifest.py` from the Lean tree. "
             + "Rerun after adding, moving, or renaming a file.*\n")
     # No file counts on the page: a public page carries no exact count unless dated, and a
     # date would make every regeneration differ. The counts stay on stdout below.
@@ -175,7 +159,7 @@ def main():
     # regeneration then trips git's CRLF warning against the repo's `* text=auto eol=lf`.
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         f.write(page)
-    print(f"wrote {OUT}  ({ncore} core, {nexp} experimental, {ncore+nexp} files)")
+    print(f"wrote {OUT}  ({nfiles} files)")
 
 if __name__ == "__main__":
     main()

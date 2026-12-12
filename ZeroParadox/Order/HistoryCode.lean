@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): binary constant-weight codes on the stack tree; prepending a letter is the step of `pushHist Bool`; prepending the same bit to both words keeps Hamming distance, and prepending a letter adds one to the weight iff the letter is `true`; lengthening, the first-letter split, shortening, the recursion A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w), complement, and the Echols certificate A(24,10,8) ≥ 39 by `decide`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- binary constant-weight codes on the stack tree; prepending a letter is the step of `pushHist Bool`; prepending the same bit to both words keeps Hamming distance, and prepending a letter adds one to the weight iff the letter is `true`; lengthening, the first-letter split, shortening, the recursion A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w), complement, and the Echols certificate A(24,10,8) ≥ 39 by `decide`.
 import ZeroParadox.Order.HistoryReverse
 import Mathlib.InformationTheory.Hamming
 import Mathlib.Tactic

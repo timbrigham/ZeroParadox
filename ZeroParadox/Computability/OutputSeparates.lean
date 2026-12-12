@@ -1,6 +1,6 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): two Lean instances of Rutten's final-system
+-- two Lean instances of Rutten's final-system
 -- formula for CONSTANT-ARITY polynomial functors - for those the HEAD type decides whether the final coalgebra
--- is a single point, and the arity does not. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- is a single point, and the arity does not.
 
 import ZeroParadox.Computability.GroundZero
 import ZeroParadox.Category.RootCutBinary

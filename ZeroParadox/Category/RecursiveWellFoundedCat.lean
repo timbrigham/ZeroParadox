@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): Taylor's theorem (Adámek–Milius–Moss Thm 8.6) that a recursive coalgebra is well-founded, in any category with pullbacks and a subobject classifier, for an endofunctor preserving inverse images. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- Taylor's theorem (Adámek–Milius–Moss Thm 8.6) that a recursive coalgebra is well-founded, in any category with pullbacks and a subobject classifier, for an endofunctor preserving inverse images.
 import ZeroParadox.Category.NextTimeCategorical
 import Mathlib.CategoryTheory.Subobject.Classifier.Defs
 import Mathlib.CategoryTheory.Limits.EpiMono

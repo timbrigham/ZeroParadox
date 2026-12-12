@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): if L is carried as the prefix order on Bool words by some f, then sending each s : ℕ → Bool to its branch of nodes is injective, L-increasing in depth, and L-incomparable past the first difference; composed with tree_of_square. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- if L is carried as the prefix order on Bool words by some f, then sending each s : ℕ → Bool to its branch of nodes is injective, L-increasing in depth, and L-incomparable past the first difference; composed with tree_of_square.
 import ZeroParadox.Die
 import ZeroParadox.Valuation.DepthIsWait
 import Mathlib.Topology.MetricSpace.PiNat

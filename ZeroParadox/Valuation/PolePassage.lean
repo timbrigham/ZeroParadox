@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the snap arc on the 2-adic sphere `OnePoint ℚ_[2]`, its inversion, and its valuation reading. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the snap arc on the 2-adic sphere `OnePoint ℚ_[2]`, its inversion, and its valuation reading.
 import ZeroParadox.Valuation.PoleCornersBridge
 import ZeroParadox.Reals.OrderedField
 import Mathlib.RingTheory.HahnSeries.Valuation

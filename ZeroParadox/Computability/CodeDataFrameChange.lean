@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): a computability-frame reading of the POLE EXCHANGE (an interpretation: code and data are not shown to be poles; the snap-as-instance reading is ZP-Q's conjecture, not established here) — the code↔data (Gödel) involution swaps a configuration's program-role and data-role (both Gödel-numbered as ℕ); its fixed locus is the self-application diagonal (code = data), on which every code's self-configuration lies, the Kleene/Rogers quine's included. The computability analog of RiemannSphere's rInv (0↔∞) and Category's op (initial↔terminal). Curated results indexed in ZeroParadox/MANIFEST.md.
+-- a computability-frame reading of the POLE EXCHANGE (an interpretation: code and data are not shown to be poles; the snap-as-instance reading is ZP-Q's conjecture, not established here) — the code↔data (Gödel) involution swaps a configuration's program-role and data-role (both Gödel-numbered as ℕ); its fixed locus is the self-application diagonal (code = data), on which every code's self-configuration lies, the Kleene/Rogers quine's included. The computability analog of RiemannSphere's rInv (0↔∞) and Category's op (initial↔terminal).
 
 import ZeroParadox.Computability.Kleene
 import Mathlib.Tactic
@@ -7,9 +7,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The frame-change in the computability frame: the code↔data involution, whose fixed locus holds every code's self-application
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

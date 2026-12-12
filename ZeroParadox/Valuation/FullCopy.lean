@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): every closed ball about 0 of `ℚ_[2]` is a scaled copy of the unit ball, and inversion carries those balls onto the neighbourhoods of ∞ of the 2-adic sphere. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- every closed ball about 0 of `ℚ_[2]` is a scaled copy of the unit ball, and inversion carries those balls onto the neighbourhoods of ∞ of the 2-adic sphere.
 import ZeroParadox.Valuation.BallLine
 import ZeroParadox.Valuation.RiemannSphere
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise

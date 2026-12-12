@@ -1,4 +1,4 @@
--- EXPERIMENTAL (branch scaffolding): order-theoretic template for a self-map and its adjoints, Mathlib only. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- order-theoretic template for a self-map and its adjoints, Mathlib only.
 import Mathlib.Order.GaloisConnection.Basic
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Order.WellFounded

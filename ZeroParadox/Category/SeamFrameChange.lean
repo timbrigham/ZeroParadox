@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the category-frame realization of the POLE EXCHANGE (the snap-as-instance reading is ZP-Q's conjecture, not established here - see the declaration docstring) — the zero-object seam is the μ-bottom (initial) in one chart and the ν-top (terminal) in the other, and the op-duality frame-change exchanges the two characterisations (initial ↔ terminal) the zero object carries at once; its opposite is again a zero object, as every zero object's is (IsZero.op). On the sphere, RiemannSphere's rInv instead exchanges two distinct points 0 ↔ ∞. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the category-frame realization of the POLE EXCHANGE (the snap-as-instance reading is ZP-Q's conjecture, not established here - see the declaration docstring) — the zero-object seam is the μ-bottom (initial) in one chart and the ν-top (terminal) in the other, and the op-duality frame-change exchanges the two characterisations (initial ↔ terminal) the zero object carries at once; its opposite is again a zero object, as every zero object's is (IsZero.op). On the sphere, RiemannSphere's rInv instead exchanges two distinct points 0 ↔ ∞.
 import ZeroParadox.State.HilbFunctor
 import ZeroParadox.Category.TreeSeam
 import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
@@ -8,9 +8,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The frame-change in the category frame: `op`-duality swaps initial ↔ terminal at the seam
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

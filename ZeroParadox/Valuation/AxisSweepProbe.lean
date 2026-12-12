@@ -1,4 +1,3 @@
--- EXPERIMENTAL (branch scaffolding): bottom-as-boundary pivot, worked through from the ground up; mostly re-derivation of existing framework results, kept for transparency. Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean and classified in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Valuation.PoleCorners
 import ZeroParadox.Order.Lattice
 import Mathlib.Tactic
@@ -6,7 +5,7 @@ import Mathlib.Tactic
 set_option maxHeartbeats 400000
 
 /-!
-# Experimental probes: the fork is trivially satisfiable, and the pole vs chain / branching pairs
+# Probes: the fork is trivially satisfiable, and the pole vs chain / branching pairs
 
 ## Engineer's Take
 

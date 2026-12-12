@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the p-adic norm-ball indicator as an element of L²(ℤ_p) and its L² norm. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the p-adic norm-ball indicator as an element of L²(ℤ_p) and its L² norm.
 import ZeroParadox.Valuation.PadicHaar
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
@@ -8,9 +8,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The p-adic ball indicator in L²(ℤ_p)
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

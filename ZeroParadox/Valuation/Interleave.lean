@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): Morton (Z-order) interleaving of `End` with its square, and the seed count of a push as an order-conjugacy invariant. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- Morton (Z-order) interleaving of `End` with its square, and the seed count of a push as an order-conjugacy invariant.
 import ZeroParadox.Valuation.CellsJoint
 import ZeroParadox.Valuation.DepthIsWait
 import Mathlib.Data.Stream.Init

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): conditional Kolmogorov complexity of the `n`-th iterate of a computable step given its start, bounded by the complexity of `n`; and the four pole corners acting letterwise on bit strings, where the bound back holds exactly for the two bijective corners. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- conditional Kolmogorov complexity of the `n`-th iterate of a computable step given its start, bounded by the complexity of `n`; and the four pole corners acting letterwise on bit strings, where the bound back holds exactly for the two bijective corners.
 import ZeroParadox.Valuation.KolmogorovValuation
 import ZeroParadox.Valuation.PoleCorners
 import KolmogorovMathlib.Complexity.Properties

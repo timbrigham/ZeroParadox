@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): readings of DA-3-C1 as predicates on a partial order with a least element (cardinal shrink of up-sets; no order-copy of the carrier in an up-set), with finite, ℕ, Ordinal and two infinite-lattice witnesses. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- readings of DA-3-C1 as predicates on a partial order with a least element (cardinal shrink of up-sets; no order-copy of the carrier in an up-set), with finite, ℕ, Ordinal and two infinite-lattice witnesses.
 import ZeroParadox.Order.Snap
 import Mathlib.SetTheory.Ordinal.Arithmetic
 import Mathlib.SetTheory.Cardinal.Basic

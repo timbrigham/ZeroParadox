@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the Lawvere bridge CROSSED in the computability face — the universal machine `eval` is the reflexive object Set refutes, and Rogers/Kleene's recursion theorem is Lawvere firing there. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the Lawvere bridge CROSSED in the computability face — the universal machine `eval` is the reflexive object Set refutes, and Rogers/Kleene's recursion theorem is Lawvere firing there.
 
 import ZeroParadox.Settheory.LawvereBridge
 import Mathlib.Computability.PartrecCode

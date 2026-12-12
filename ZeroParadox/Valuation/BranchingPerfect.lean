@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): branch spaces of nonempty discrete levels are perfect exactly when infinitely many levels branch. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- branch spaces of nonempty discrete levels are perfect exactly when infinitely many levels branch.
 import ZeroParadox.Valuation.BranchingSnapChain
 import ZeroParadox.Valuation.PadicPerfect
 import Mathlib.Topology.Perfect

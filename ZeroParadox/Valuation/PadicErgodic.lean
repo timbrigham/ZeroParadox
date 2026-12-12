@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): ergodicity of the p-adic odometer (the add-1 / adding-machine map) for the Haar measure — "start almost anywhere, get the same shape." Curated results indexed in ZeroParadox/MANIFEST.md.
+-- ergodicity of the p-adic odometer (the add-1 / adding-machine map) for the Haar measure — "start almost anywhere, get the same shape."
 import ZeroParadox.Valuation.PadicKoopman
 import Mathlib.Dynamics.Ergodic.Ergodic
 import Mathlib.Dynamics.Ergodic.Action.OfMinimal
@@ -9,9 +9,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # Ergodicity of the p-adic odometer
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

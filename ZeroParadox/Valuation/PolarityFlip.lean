@@ -1,4 +1,3 @@
--- EXPERIMENTAL (branch scaffolding): bottom-diagram probe campaign, not a finalized layer. Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean and classified in ZeroParadox/MANIFEST.md.
 import Mathlib.NumberTheory.Padics.PadicNumbers
 
 set_option maxHeartbeats 400000

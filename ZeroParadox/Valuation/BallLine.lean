@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the line of closed balls about 0 of `ℚ_[2]`, indexed by `ℤ`, its covers, its two ends, and the radius chart. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the line of closed balls about 0 of `ℚ_[2]`, indexed by `ℤ`, its covers, its two ends, and the radius chart.
 import ZeroParadox.Valuation.PoleCornersBridge
 import ZeroParadox.Valuation.TopFunctor
 import ZeroParadox.Valuation.InversionValuation

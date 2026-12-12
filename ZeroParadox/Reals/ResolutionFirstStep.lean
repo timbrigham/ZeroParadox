@@ -1,6 +1,5 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): reading the non-negative reals at a finite
--- dyadic resolution; the readout's carrier has a first step at 0 and the carrier does not. Curated
--- results indexed in ZeroParadox/MANIFEST.md.
+-- reading the non-negative reals at a finite
+-- dyadic resolution; the readout's carrier has a first step at 0 and the carrier does not.
 import ZeroParadox.Information.Dial
 import ZeroParadox.Multihomed.CategoricalBridge
 

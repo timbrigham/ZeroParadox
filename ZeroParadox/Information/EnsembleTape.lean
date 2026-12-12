@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): plain Kolmogorov complexity of the full cube of length-`n` bit strings (the ensemble at depth `n`) against that of `n`, both directions, beside the prefix map of one fair-coin tape: a Martin-Löf random tape breaks the bound, the constant tapes keep it, and an `InfinitudeFloor ℕ` carrying a tape's prefixes inherits the tape's side. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- plain Kolmogorov complexity of the full cube of length-`n` bit strings (the ensemble at depth `n`) against that of `n`, both directions, beside the prefix map of one fair-coin tape: a Martin-Löf random tape breaks the bound, the constant tapes keep it, and an `InfinitudeFloor ℕ` carrying a tape's prefixes inherits the tape's side.
 import ZeroParadox.Information.BrudnoBridge
 import ZeroParadox.Information.BottomTotality
 import ZeroParadox.Valuation.KolmogorovValuation

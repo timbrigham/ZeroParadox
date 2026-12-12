@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): on ℤ_p, every additive character integrates over the closed ball of radius p^(-j) about 0 to p^(-j) if it is 1 on that ball and to 0 otherwise; for paChar n φ, and for every continuous character (each is some paChar), that condition is level ≤ j. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- on ℤ_p, every additive character integrates over the closed ball of radius p^(-j) about 0 to p^(-j) if it is 1 on that ball and to 0 otherwise; for paChar n φ, and for every continuous character (each is some paChar), that condition is level ≤ j.
 import ZeroParadox.Valuation.PadicStillPoint
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle

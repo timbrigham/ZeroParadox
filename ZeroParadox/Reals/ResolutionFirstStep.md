@@ -3,8 +3,6 @@
 Ride-along for `ZeroParadox/Reals/ResolutionFirstStep.lean`. The Lean file holds the declarations, the
 Engineer's Take and the per-declaration glosses.
 
-**Experimental probe** in the bottom-diagram mapping campaign, not a finalized layer.
-
 ## What the file states
 
 - `carrier_vs_readout`: 0 of `NNReal` has no first step (`NNReal` is densely ordered,

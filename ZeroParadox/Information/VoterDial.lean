@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the lazy two-site voter model with coupling `κ`: agreement absorbing, reached from either disagreeing start with probability 1 iff `κ ≠ 0`, with stay sum `κ⁻¹` (`voter_tsum_stay`), and one step read through the agreement bit is the dial's `slotKernel κ`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the lazy two-site voter model with coupling `κ`: agreement absorbing, reached from either disagreeing start with probability 1 iff `κ ≠ 0`, with stay sum `κ⁻¹` (`voter_tsum_stay`), and one step read through the agreement bit is the dial's `slotKernel κ`.
 import ZeroParadox.Information.Dial
 import Mathlib.Tactic
 

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): `snap_of_firstStep_MLRandom` instantiated on two carriers, the corner on `WithBot Ordinal` and the cover at ε₀ on `{0} ∪ {fixed points of ω^·}`, with an order isomorphism relating them. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- `snap_of_firstStep_MLRandom` instantiated on two carriers, the corner on `WithBot Ordinal` and the cover at ε₀ on `{0} ∪ {fixed points of ω^·}`, with an order isomorphism relating them.
 import ZeroParadox.Information.TwoRequirements
 import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Ordinal.Epsilon0MinMax

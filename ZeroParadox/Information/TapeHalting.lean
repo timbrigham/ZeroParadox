@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the first hitting time `det` of a tape read as a `Computation Unit`, which halts exactly at the first `true`, and almost surely under `trials p hp` with `0 < p`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the first hitting time `det` of a tape read as a `Computation Unit`, which halts exactly at the first `true`, and almost surely under `trials p hp` with `0 < p`.
 import ZeroParadox.Information.TwoRequirements
 import ZeroParadox.Valuation.DepthIsWait
 import Mathlib.Tactic

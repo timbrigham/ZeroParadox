@@ -3,8 +3,6 @@
 Argument, prior art and fences for `ZeroParadox/Computability/OutputSeparates.lean`. The Lean file holds
 the declarations, the Engineer's Take and the per-declaration glosses.
 
-**Experimental probe** in the bottom-diagram mapping campaign — not a finalized layer.
-
 ## What is claimed
 
 **No new mathematics.** Two Lean-checked instances of a published formula, plus a cross-link to a third

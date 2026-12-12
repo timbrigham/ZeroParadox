@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): connectedness and the first step on a linear order with its order topology. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- connectedness and the first step on a linear order with its order topology.
 import ZeroParadox.Reals.OrderedField
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Instances.RatLemmas

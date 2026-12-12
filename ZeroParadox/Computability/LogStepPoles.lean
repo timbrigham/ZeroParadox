@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): one `Ordinal.log ω` step as a step function `Ordinal → Option Ordinal`; its staying configurations are 0 of `Ordinal` and the epsilon numbers, and each one's basin is its cell. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- one `Ordinal.log ω` step as a step function `Ordinal → Option Ordinal`; its staying configurations are 0 of `Ordinal` and the epsilon numbers, and each one's basin is its cell.
 import ZeroParadox.Ordinal.CnfLogFibres
 import ZeroParadox.Computability.ExecutionPoles
 import Mathlib.Tactic

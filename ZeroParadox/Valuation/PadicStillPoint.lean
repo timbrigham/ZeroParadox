@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the ⊥-contact of the p-adic dynamics bridge — the trivial character (the 0 of the Pontryagin dual) is the joint STILL-POINT: fixed by every odometer Koopman operator and annihilated by the Vladimirov operator D^α, and it is the FLOOR of the D^α spectrum on characters (eigenvalue 0, while every primitive character has strictly positive eigenvalue λ_n). Operator-level; a fixed-point = zero identification, not an analytic limit. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the ⊥-contact of the p-adic dynamics bridge — the trivial character (the 0 of the Pontryagin dual) is the joint STILL-POINT: fixed by every odometer Koopman operator and annihilated by the Vladimirov operator D^α, and it is the FLOOR of the D^α spectrum on characters (eigenvalue 0, while every primitive character has strictly positive eigenvalue λ_n). Operator-level; a fixed-point = zero identification, not an analytic limit.
 import ZeroParadox.Valuation.PadicKozyrev
 import Mathlib.Tactic
 
@@ -6,8 +6,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The still-point: the trivial character is the joint fixed/annihilated bottom
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

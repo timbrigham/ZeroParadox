@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): p-adic additive characters on ℤ_p built through the finite quotient ℤ_p → ZMod(pⁿ), and the orthogonality integral ∫ χ dHaar = 0 for a nontrivial character — the Fourier-free "crane" that underlies the Kozyrev-wavelet eigenfunctions of the Vladimirov operator. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- p-adic additive characters on ℤ_p built through the finite quotient ℤ_p → ZMod(pⁿ), and the orthogonality integral ∫ χ dHaar = 0 for a nontrivial character — the Fourier-free "crane" that underlies the Kozyrev-wavelet eigenfunctions of the Vladimirov operator.
 import ZeroParadox.Valuation.PadicHaar
 import Mathlib.Algebra.Group.AddChar
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -10,9 +10,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # p-adic additive characters and their orthogonality on ℤ_p
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

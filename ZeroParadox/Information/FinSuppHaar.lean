@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): a probability measure on `ℕ → Bool` preserved by every finitely supported `xor` translation, or by every one-coordinate flip, is `fairTape`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- a probability measure on `ℕ → Bool` preserved by every finitely supported `xor` translation, or by every one-coordinate flip, is `fairTape`.
 import ZeroParadox.Information.Dial
 import Mathlib.Tactic
 

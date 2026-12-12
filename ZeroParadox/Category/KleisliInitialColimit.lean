@@ -1,4 +1,3 @@
--- EXPERIMENTAL (branch scaffolding): bottom-diagram probe campaign, not a finalized layer. Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean and classified in ZeroParadox/MANIFEST.md.
 import ZeroParadox.Multihomed.InfoFunctor
 import ZeroParadox.Order.PadicLimitCone
 import Mathlib.CategoryTheory.Limits.Shapes.Terminal

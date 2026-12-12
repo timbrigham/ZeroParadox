@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the play-from-the-cut idempotent on route × cut depth splits through the history tree; the retraction keeps the first n letters and has the back clause; the section pads and plays, and has the back clause iff the alphabet is a subsingleton. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the play-from-the-cut idempotent on route × cut depth splits through the history tree; the retraction keeps the first n letters and has the back clause; the section pads and plays, and has the back clause iff the alphabet is a subsingleton.
 import ZeroParadox.Order.HistoryTree
 import ZeroParadox.Information.AgreementPoint
 import Mathlib.Tactic

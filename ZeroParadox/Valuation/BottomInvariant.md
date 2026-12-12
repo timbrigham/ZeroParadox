@@ -3,9 +3,6 @@
 Argument, scope and fences for `ZeroParadox/Valuation/BottomInvariant.lean`. The Lean file holds the
 declarations, the Engineer's Take and the per-declaration glosses.
 
-**Experimental probe** in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in `ZeroParadox/MANIFEST.md`.
-
 ## The conjecture being probed
 
 That the *weaker invariant* — an invariant measure, "same shape from anywhere" — rather than a Lawvere

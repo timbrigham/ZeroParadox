@@ -1,6 +1,5 @@
--- EXPERIMENTAL (branch scaffolding): the next-time operator and intrinsic well-foundedness for
--- polynomial-functor coalgebras. Curated/load-bearing results are indexed in
--- ZeroParadox/Computability/ComputationCannotBe.lean and classified in ZeroParadox/MANIFEST.md.
+-- the next-time operator and intrinsic well-foundedness for
+-- polynomial-functor coalgebras.
 import ZeroParadox.Settheory.Coalgebra
 import ZeroParadox.Computability.NatListRegime
 import Mathlib.Data.PFunctor.Univariate.M

@@ -3,9 +3,6 @@
 Argument, fence and the located bridge for `ZeroParadox/Settheory/LawvereBridge.lean`. The Lean file
 holds the declarations, the Engineer's Take and the per-declaration glosses.
 
-**Experimental probe** in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in `ZeroParadox/MANIFEST.md`.
-
 ## The dereference
 
 The whole arc has been one pattern recurring at deeper and deeper dereferences: a *specific* object is

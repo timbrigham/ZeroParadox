@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the Koopman (composition) operator of a measure-preserving self-map of ℤ_p, as a linear isometry on L²(ℤ_p), with the odometer x ↦ c + x as the first witness. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the Koopman (composition) operator of a measure-preserving self-map of ℤ_p, as a linear isometry on L²(ℤ_p), with the odometer x ↦ c + x as the first witness.
 import ZeroParadox.Valuation.PadicHaar
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
@@ -9,9 +9,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The Koopman operator on L²(ℤ_p)
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

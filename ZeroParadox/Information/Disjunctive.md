@@ -83,7 +83,7 @@ block (`#print axioms`, 2026-10-04):
    `ZeroParadox/Information/TwoRequirements.lean` § II-b; Landsman, arXiv:2306.09226v2, Thm 4.2, states
    the fact and itself cites Calude 2002 Thm 6.50 for it), and the converse fails, `champ` is not Martin-Löf random
    for `fairTape` (the control `example` after `code_occurs_of_MLRandom`, same section). Proved in
-   the EXPERIMENTAL bridge `ZeroParadox/Information/BrudnoBridge.lean`, for the fair coin: a tape is
+   the bridge `ZeroParadox/Information/BrudnoBridge.lean`, for the fair coin: a tape is
    `MLRandom fairTape` exactly when its prefixes are incompressible in PREFIX-FREE Kolmogorov
    complexity, `n ≤ K(x↾n) + c` for some constant `c` (`MLRandom_fair_iff_le_KPPlain`, the
    Levin–Schnorr criterion in the form of SUV Thm 94(d)). Cited, not proved here: with PLAIN
@@ -92,7 +92,7 @@ block (`#print axioms`, 2026-10-04):
 3. **The commitment is separate.** `Reading:` Tim's commitment concerns the framework's ⊥ role, ⊥ of
    a `ZPSemilattice`: read as a tape, its occupant is maximally complex, in the prefix-free sense of
    fence 2. From that sense to disjunctive is proved, for the fair coin: prefix-free incompressible
-   implies `MLRandom fairTape` (`MLRandom_fair_iff_le_KPPlain`, EXPERIMENTAL, fence 2), which implies
+   implies `MLRandom fairTape` (`MLRandom_fair_iff_le_KPPlain`, fence 2), which implies
    `Disjunctive` (`disjunctive_of_MLRandom`). Not in Lean is the commitment itself. No map from a `ZPSemilattice`
    to `ℕ → Bool` is claimed or constructed, and no order on tapes in which a maximally complex tape is
    least: the reading is a commitment, not a chart. In `ℕ → Bool` under the pointwise order, ⊥ is the
