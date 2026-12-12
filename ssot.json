@@ -488152,7 +488152,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6834,
+        "declarations": 6836,
         "files": 305
       },
       "entries": [
@@ -598785,6 +598785,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "724b837d-fc61-4069-815f-990813724f95",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero",
+            "short": "q2_shift_orbit_pow_two_tendsto_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero",
+            "short": "q2_shift_orbit_pow_two_tendsto_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: every translation orbit of OnePoint Q_2 stays bounded and does not tend to infinity; the orbit of 0 under +1 tends to 0 along 2^k (gap round 1 fixes)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7254ccde-f3d1-45d2-b083-18d45010aa6b",
           "new": {
             "file": "ZeroParadox/Category/DieNucleus.lean",
@@ -615908,6 +615947,45 @@
             ]
           },
           "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "83728bd4-65ad-4494-9ca9-950daaae9285",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_shift_orbit_bounded_not_to_infty",
+            "short": "q2_shift_orbit_bounded_not_to_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_shift_orbit_bounded_not_to_infty",
+            "short": "q2_shift_orbit_bounded_not_to_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "RiemannSphere § XI: every translation orbit of OnePoint Q_2 stays bounded and does not tend to infinity; the orbit of 0 under +1 tends to 0 along 2^k (gap round 1 fixes)",
           "verify": {
             "axioms": null,
             "sorry_free": null

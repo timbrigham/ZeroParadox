@@ -5730,15 +5730,17 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HistoryTree.reverseTipIso -- Statement: `List.reverse` is a strict isomorphism from `tipMotion σ N` to the stack tree with `σ ∘ List.reverse`, and a relation isomorphism from the prefix order to the suffix order (`reversePrefixSuffix`); any two policies give strictly isomorphic `tipMotion`s (`tipMotionIso`, `ZeroParadox/Order/HistoryReverse.lean`)
 #check @ZeroParadox.HistoryCode.cons_is_pushHist_step -- Statement: under `List.ofFn`, prepending a letter to a binary word is a step of `pushHist Bool`; prepending the same bit to both words keeps Hamming distance (`hammingDist_cons_same`), and the first-letter split gives `A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w)` (`maxConstWeightCode_succ_le`); `A(24,10,8) ≥ 39` by `decide` (`le_maxConstWeightCode_24_10_8`, `ZeroParadox/Order/HistoryCode.lean`)
 
-/-! ### § XLII. The gap: translation on `OnePoint ℚ_[2]`, the parabolic element -/
+/-! ### § XLII. Translation on `OnePoint ℚ_[2]`, the parabolic element ("the gap") -/
 -- Reading: CARRIER — each result beside its control in `ZeroParadox/Valuation/RiemannSphere.lean` § XI;
 -- ℝ and `ℚ_[2]` are two carriers, and no equation across them is stated.
-#check @ZeroParadox.rShift_add                 -- Statement: translations compose by adding; `rShift d` is the action of Mathlib's `upperRightHom d` (the `example` after it)
-#check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; Mathlib's `IsParabolic` holds for `upperRightHom d` (the `example` after it)
+#check @ZeroParadox.rShift_add                 -- Statement: translations compose by adding; `rShift d` is the action of Mathlib's `upperRightHom d` (the `upperRightHom` identification `example`)
+#check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; for `d ≠ 0`, Mathlib's `IsParabolic` holds for `upperRightHom d` (the `IsParabolic` `example`)
 #check @ZeroParadox.rLens_fixed_iff            -- Statement: for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`, `rShift (-P)` conjugated by `rInv`; lens powers add (`rLens_add`)
-#check @ZeroParadox.q2_shift_orbit_not_to_infty -- Statement: on `OnePoint ℚ_[2]` the orbit of `0` under `rShift 1` does not tend to `∞`; on `OnePoint ℝ` it does, in both time directions (the `example` after it)
-#check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; off the diagonal shell `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)
+#check @ZeroParadox.q2_shift_orbit_not_to_infty -- Statement: on `OnePoint ℚ_[2]` the orbit of `0` under `rShift 1` does not tend to `∞`; on `OnePoint ℝ` the orbit of `0` under `x ↦ x + 1`, and under `x ↦ x - 1`, does (the `ℝ` control `example`)
+#check @ZeroParadox.q2_shift_orbit_bounded_not_to_infty -- Statement: for every `d` and `x` of `ℚ_[2]`, the orbit of `x` under `rShift d` does not tend to `∞`; it stays in the closed ball of radius `max ‖x‖ ‖d‖`
+#check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero -- Statement: along the steps `2 ^ k`, the orbit of `0` of `ℚ_[2]` under `rShift 1` tends to `0` of `ℚ_[2]`
+#check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; for nonzero `x`, `d` with `v(x) ≠ v(d)`, `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)
 #check @ZeroParadox.ffSys_swaps                -- Statement: for `f ≠ 0`, `rShift f ∘ rLens f⁻¹ ∘ rShift f` exchanges `0` of `ℚ_[2]` and `∞`, and is `x ↦ -f² · x⁻¹` on nonzero `x` (`ffSys_coe`)
-#check @ZeroParadox.no_det_one_rScale_one      -- Statement: no determinant-one `g` acts as `rScale 1`; CONTROL `det_one_rScale_two`
+#check @ZeroParadox.no_det_one_rScale_one      -- Statement: no determinant-one `g` in `GL (Fin 2) ℚ_[2]` acts as `rScale 1`, the obstruction being that `2` is not a square in `ℚ_[2]`; over `ℝ`, the determinant-one `diag(√2, √2⁻¹)` acts as `x ↦ 2 * x` (the `ℝ` control `example`); CONTROL `det_one_rScale_two`
 
 end DieCannotBeIndex
