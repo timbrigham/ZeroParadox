@@ -14,8 +14,9 @@ may have several; a category's are unique up to isomorphism" (a category's occup
 objects), since "in a category any two initial objects
 are isomorphic") across every layer and organizes them
 by a classification schema. Within this repository the shorthand for it is "Bottom-Meta". It declares
-no named theorem or definition of its own: it `#check`s already-proved results, so building it fails if
-any result it cites is renamed, removed or broken, and it adds anonymous `example`s that state supporting facts or test the strength or
+no named theorem or definition of its own: it `#check`s already-proved results ("An INDEXED name is
+`#check`ed, so deleting or renaming its declaration breaks this build; a name only inside a gloss is
+not."), and it adds anonymous `example`s that state supporting facts or test the strength or
 scope of a reading; it is a curated map of what is established, not a source of new named results.
 
 **On the central claim (read this first).** The organizing thesis is that one structural role, the diagonal
@@ -26,9 +27,7 @@ it is filled in well-founded set theory by nothing: `zfset_quine_role_unoccupied
 in `ZeroParadox/BottomCannotBe.lean`, `ZeroParadox/DiagonalFixedPoint.lean` and the
 `ZeroParadox/**/*CannotBe.lean` indexes. What is **proved** is the *membership* and the *recurrence of
 the slot structure*. The reading that the occupants of that role
-are *one object* (the
-two charts in which an occupant is read, and which of their faces are proved and which are Tim's
-commitment: `ZeroParadox/BottomCannotBe.lean` § The infinitude in two charts: content and self) is
+are *one object* is
 retired as ill-typed (object
 equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
 principle see Ahrens and North, "Univalent foundations and the equivalence principle", arXiv:2202.01892,
