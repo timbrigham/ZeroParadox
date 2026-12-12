@@ -1,8 +1,6 @@
 # Prior art for the sphere's group action, the loxodromic vocabulary, and the stabiliser fence
 
-Long-form prior art and fences for `ZeroParadox/Valuation/RiemannSphere.lean`. Written 2026-09-04,
-in response to a prior-art gate that found §§ V–VI restating Mathlib. Everything below was
-elaborated, not recalled.
+Long-form prior art and fences for `ZeroParadox/Valuation/RiemannSphere.lean`.
 
 ## § V is an INSTANTIATION of Mathlib, not an extension of it
 
@@ -76,7 +74,7 @@ The pointwise stabiliser of `{0, ∞}` in the fractional-linear action is the fu
 `n ↦ 2 ^ n`, an infinite cyclic subgroup isomorphic to `ℤ`. `stabiliser_is_bigger` is the NO-GO gauge
 for exactly this misreading, stated over an arbitrary nonzero multiplier rather than one witness.
 
-⚠ Relatedly, an earlier draft attributed `rScale_add` to "the diagonal subgroup is one-parameter".
+`rScale_add` is not a one-parameter-subgroup fact either.
 
 `Statement:` `rScale_add` is `2 ^ (m + n) = 2 ^ m * 2 ^ n` — that `n ↦ 2 ^ n` is a group homomorphism
 `ℤ → ℚ₂ˣ`, whose image is infinite cyclic.
@@ -135,10 +133,11 @@ element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at
   `x ↦ x + 1` (`c = 0`), pp. 15–16, § 4.2, on a finite extension of `ℚ_p` each closed disk of
   radius `1` is invariant. D. Samaniego and X. Xarles, "Schottky groups over complete valued fields
   and Bruhat–Tits Λ-trees", arXiv:1609.07800v2 (2017), p. 16, Remark 4.9: over a complete, algebraically closed
-  field `K` (the setting of their Theorem 4.8) of characteristic `0` with residue characteristic `p`,
-  the closure of the orbit of `0` under
+  field `K` of characteristic `0` with residue characteristic `p > 0`, the mixed-characteristic case
+  their Theorem 4.8 excludes, the closure of the orbit of `0` under
   `t ↦ t + 1` is `ℤ_p`, and the orbit closure of every point of `K` is a translate of `ℤ_p`, hence
-  compact (they write "for any `p ∈ P¹(K)`"; the orbit of `∞` is `{∞}`). Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1
+  compact (they write "for any `x ∈ P¹(K)`", their bound point renamed here from `p` to `x`; the
+  orbit of `∞` is `{∞}`). Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1
   (2015): p. 10, § 3, the classification of non-identity elements of `PSL(2, ℂ_p)` as parabolic,
   loxodromic or elliptic, with elliptic split into tame and wild; p. 11, Proposition 3.3(1), a p-adic
   Möbius map is parabolic if it is conjugate to `z ↦ z + 1`; p. 2, Theorem 1.1, the elements of
@@ -188,7 +187,9 @@ element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at
 What § XI does on `ℚ_[2]` is formalize known p-adic facts over `OnePoint ℚ_[2]` and identify them
 with Mathlib's `upperRightHom` and `IsParabolic`. It has three `ℝ` control `example`s: the orbit of
 `0` under `x ↦ x + 1` and under `x ↦ x - 1`, set beside the orbit results; a nonzero translation
-moving every closed ball about `0`, set beside the ball-fixing result; and `diag(√2, √2⁻¹)`, set
+moving every closed ball about `0` of radius `r ≥ 0`, set against the ball-fixing results
+`add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI) and `shift_fixes_axis_iff`
+(`ZeroParadox/Valuation/BallTree.lean` § XVI); and `diag(√2, √2⁻¹)`, set
 beside the determinant-one result. None of it is a new dynamical fact.
 
 - **No translation orbit from a point of `ℚ_[2]` runs to `∞`.** (`∞` itself is fixed, `rShift_infty`.) On `OnePoint ℝ` the orbit of `0` under
@@ -209,8 +210,10 @@ beside the determinant-one result. None of it is a new dynamical fact.
   to `∞` instead (the `ℝ` control `example`). More generally, for every `d` and every `x` of `ℚ_[2]`,
   the orbit of `x` under `rShift d` tends to `x` along the steps `2 ^ k`
   (`q2_shift_orbit_pow_two_tendsto_start`). The closest Lean prior art located as of 2026-12-12 (the
-  prior-art gate of that date: GitHub code search for Lean with the phrasings "OnePoint Padic Tendsto
-  iterate" and "odometer padic recurrent", two LeanExplore phrasings, three theoremsearch phrasings) is in
+  two prior-art gates of that date, for § XI: Reservoir with "padic", "dynamics" and "matrix"; GitHub
+  code search in Agda, Coq and Isabelle; GitHub code search for Lean with the phrasings "upperRightHom
+  OnePoint smul", "Bruhat GL2 Weyl doubleCoset", "OnePoint Padic Tendsto iterate" and "odometer padic
+  recurrent"; five LeanExplore phrasings; six theoremsearch phrasings) is in
   SauersML/group-approximation (commit b4cbab6,
   `GroupApproximation/Manuscript/NonMF/Full/ClopenShrink/Sharpness.lean`, read at source):
   `GroupApproximation.Full.NM11.exists_natCast_mem_of_mem_nhds`, every neighbourhood of `0` in `ℤ_[2]`
@@ -240,10 +243,16 @@ beside the determinant-one result. None of it is a new dynamical fact.
   `0` of `ℚ_[2]` onto itself iff `d` lies in it (`add_image_ballLine_iff`,
   `ZeroParadox/Valuation/BallLine.lean` § VI); on the tree of balls, `shift_fixes_axis_iff`
   (`ZeroParadox/Valuation/BallTree.lean` § XVI). Against it, the `ℝ` control `example` in § XI: a
-  nonzero translation of `ℝ` moves every closed ball about `0`. Compare Casselman's Proposition 8.1(a),
-  as summarised above. So a translation fixes a vertex of the tree, which is TauCeti's
-  `TauCeti.GTree.IsElliptic`, and on `OnePoint ℚ_[2]`, for `d ≠ 0`, it fixes `∞` only
-  (`rShift_fixed_iff`). The tree-side prior art is in the § XVI header of `BallTree.lean`.
+  nonzero translation of `ℝ` moves every closed ball about `0` of radius `r ≥ 0`. Compare Casselman's
+  Proposition 8.1(a), as summarised above. A translation fixes a vertex of the tree
+  (`aff_fixes_vertex_iff` at `c = 1`, `m = 0`), and on `OnePoint ℚ_[2]`, for `d ≠ 0`, it fixes `∞`
+  only (`rShift_fixed_iff`). `Reading:` CARRIER — the same map is elliptic in TauCeti's sense on the
+  tree (`TauCeti.GTree.IsElliptic`: fixes a vertex; the ball tree is not built as a TauCeti `GTree`)
+  and parabolic on the sphere. Wang–Yang (above), p. 17, Proposition 5.2(4), is the Berkovich form
+  over `ℂ_p`: "If g is a parabolic element, then the fixed points of g is an open disc with its
+  boundary with respect to the Berkovich topology"; their proof, for `g = z + 1`, shows that a fixed
+  point given by the disc `D(a, r)` has `r ≥ 1`. The tree-side prior art is in § XVI of
+  `ZeroParadox/Valuation/BallTree.lean`, in its header and on each declaration.
 
 `Reading:` the names "gap", "lens" (`rLens`, with "power `P`"), "focal point" and "2f" (`ffSys`) are
 optics vocabulary only.

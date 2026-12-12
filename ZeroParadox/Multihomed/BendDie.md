@@ -26,7 +26,8 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVI.
   the angles; across it, `onePointInvHomeo` comes first. The twist alone gives `bendIso` and
   `bend_iso_abs`. Against `bend_conj_of_norm_ne_one` at `c = 2i`, `d = 2`, no Möbius map conjugates
   `z ↦ 2iz` to `z ↦ 2z` (`spiral_not_mobius_map_conj_scale`; matrix form `spiral_not_mobius_conj_scale`;
-  the `example` after it states that `diag(c, 1)` acts as `lmScale c` for `c ≠ 0`).
+  the `example` after `spiral_not_mobius_map_conj_scale` states that `diag(c, 1)` acts as
+  `lmScale c` for `c ≠ 0`).
 - § V. For every `c ≠ 0`, complex conjugation, extended to `OnePoint ℂ`, makes `lmScale c` and
   `lmScale (conj c)` strictly isomorphic (`bendConjIso`); `bend_iso_I_negI` is the case `c = i`.
   The negative controls are `bend_rotation_ne_identity` (a scaling `c ≠ 1` against the identity) and
@@ -93,8 +94,9 @@ Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
   project's dependency closure; the three-point form (fixing `∞`, `0` and `1`) is the `example` after
   it. In Mathlib at the pin, two neighbours that are not this statement:
   `Projectivization.SL_mulAction_ker` (the kernel of `SL` acting on the projective space `ℙ K (ι → K)`
-  is the centre of `SL`) and `LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent` (a linear
-  map with `v` and `f v` dependent for every `v` is a scalar). Rybalkina–Sergeichuk p. 1: "the numbers
+  is the centre of `SL`) and `LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent` (for a
+  commutative ring `R` that is a domain and a free `R`-module `V`, an endomorphism `f` of `V` such that
+  `v` and `f v` are not linearly independent for every `v` is `a • 1` for some `a : R`). Rybalkina–Sergeichuk p. 1: "the numbers
   `a, b, c, d` can be simultaneously multiplied by any nonzero number without changing `f`", and the
   determinant-one matrix `M_f` "is determined by `f` uniquely up to multiplication by `−1`". On
   2026-12-12 `exact?` at the pin closed neither the statement of
