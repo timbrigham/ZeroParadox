@@ -7,12 +7,13 @@ also carry a one-line `-- EXPERIMENTAL (branch scaffolding)` header at the top.
 This material grew out of a broader exploratory arc that is kept privately; only the rigorous, review-cleared
 Lean is surfaced here. The speculative interpretation behind it is deliberately not part of this repository.
 
-The single best entry point is **`ZeroParadox/BottomCannotBe.lean`**: a machine-checked (`#check`-only) index that
-gathers the established results about the bottom role, the least element ⊥ of each carrier and its occupant or absence
-per structure, across every layer and organizes them
+The single best entry point is **`ZeroParadox/BottomCannotBe.lean`**: a machine-checked index that
+gathers the established results about the bottom role (a position in each structure, filled by a least
+element ⊥ of that structure where one exists and empty where none does) across every layer and organizes them
 by a classification schema. Within this repository the shorthand for it is "Bottom-Meta". It declares
-nothing of its own and only `#check`s already-proved results, so building it recompiles every result it
-cites; it is a curated map of what is established, not a source of new claims.
+no named theorem or definition of its own: it `#check`s already-proved results, so building it recompiles
+every result it cites, and it adds anonymous `example`s, each proved in place, that check the strength or
+scope of a reading; it is a curated map of what is established, not a source of new named results.
 
 **On the central claim (read this first).** The organizing thesis is that one structural role, the diagonal
 fixed point (after Lawvere 1969 and Yanofsky 2003), recurs across several domains, and which point fills it is settled domain
@@ -22,12 +23,16 @@ it is filled in well-founded set theory by nothing: `zfset_quine_role_unoccupied
 in `ZeroParadox/BottomCannotBe.lean`, `ZeroParadox/DiagonalFixedPoint.lean` and the
 `ZeroParadox/**/*CannotBe.lean` indexes. What is **proved** is the *membership* and the *recurrence of
 the slot structure*. The reading that the occupants of that role, read in one chart as each carrier's least
-element and in the other as the pole where the complexity is ⊤ of `ℕ∞` (a chart claim, not a point identity:
-`ZeroParadox/BottomCannotBe.lean` § INVERSION), are *one object* is retired as ill-typed (object
+element and in the other, for a carrier with an `InfinitudeFloor` instance, as the pole where the complexity
+is ⊤ of `ℕ∞` (a chart claim, not a point identity: `infinitude_forces_infinite_complexity`, which states
+`I.cx I.floor = ⊤`, in `ZeroParadox/Valuation/InfinitudeFloor.lean`), are *one object* is retired as ill-typed (object
 equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
 principle see Ahrens and North, "Univalent foundations and the equivalence principle", arXiv:2202.01892,
 § 2, as `CLAIMS.md` cites it); what separates the members
-is proved property by property (seam_unique_among_named, for the named bottoms, in a lattice with no top).
+is proved property by property (`seam_unique_among_named`: for a `ZPSemilattice` `L` with `HasNoTop L`,
+the Hilbert-space object `fD_functor.obj 0` is a zero object; the Kleisli object `fC_functor.obj 0`, the
+point set `{0}` of `Q₂` in `TopCat`, and `forkZPCategory.zpInitial` are not; and ⊥ of `L` is least and
+not greatest).
 The index above is where the precise line between proved and conjectural is kept.
 
 ## Core (finalized results - read these)
