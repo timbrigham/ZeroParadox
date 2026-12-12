@@ -7,20 +7,23 @@ also carry a one-line `-- EXPERIMENTAL (branch scaffolding)` header at the top.
 This material grew out of a broader exploratory arc that is kept privately; only the rigorous, review-cleared
 Lean is surfaced here. The speculative interpretation behind it is deliberately not part of this repository.
 
-The single best entry point is **`BottomCannotBe.lean`**: a machine-checked (`#check`-only) index that
-gathers the established results about the framework's bottom element across every layer and organizes them
+The single best entry point is **`ZeroParadox/BottomCannotBe.lean`**: a machine-checked (`#check`-only) index that
+gathers the established results about the bottom role, the least element ⊥ of each carrier and its occupant or absence
+per structure, across every layer and organizes them
 by a classification schema. Within this repository the shorthand for it is "Bottom-Meta". It declares
 nothing of its own and only `#check`s already-proved results, so building it recompiles every result it
 cites; it is a curated map of what is established, not a source of new claims.
 
 **On the central claim (read this first).** The organizing thesis is that one structural role, the diagonal
-fixed point (after Lawvere 1969), recurs across several domains, and which point fills it is settled domain
+fixed point (after Lawvere 1969 and Yanofsky 2003), recurs across several domains, and which point fills it is settled domain
 by domain (read as a point the framework's step sends to itself and to nothing else, the Quine-atom role,
 it is filled in well-founded set theory by nothing: `zfset_quine_role_unoccupied`, indexed in
 `ZeroParadox/DieCannotBe.lean`); the faces proved are indexed
-in `ZeroParadox/BottomCannotBe.lean`, `ZeroParadox/DiagonalFixedPoint.lean` and the other
+in `ZeroParadox/BottomCannotBe.lean`, `ZeroParadox/DiagonalFixedPoint.lean` and the
 `ZeroParadox/**/*CannotBe.lean` indexes. What is **proved** is the *membership* and the *recurrence of
-the slot structure*. The reading that the occupants of that role, the various bottoms, are *one object* is retired as ill-typed (object
+the slot structure*. The reading that the occupants of that role, read in one chart as each carrier's least
+element and in the other as the pole where the complexity is ⊤ of `ℕ∞` (a chart claim, not a point identity:
+`ZeroParadox/BottomCannotBe.lean` § INVERSION), are *one object* is retired as ill-typed (object
 equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
 principle see Ahrens and North, "Univalent foundations and the equivalence principle", arXiv:2202.01892,
 § 2, as `CLAIMS.md` cites it); what separates the members
@@ -29,7 +32,7 @@ The index above is where the precise line between proved and conjectural is kept
 
 ## Core (finalized results - read these)
 
-The framework's reviewed, load-bearing Lean, organized by domain folder. The formal layers ZP-A through ZP-P live here; `BottomCannotBe.lean` (Bottom-Meta) is the curated index over them.
+The framework's reviewed, load-bearing Lean, organized by domain folder. The formal layers live here; `ZeroParadox/BottomCannotBe.lean` (Bottom-Meta) is the curated index over them.
 
 ### Order / lattice (ZP-A, ZP-E)
 
@@ -295,7 +298,7 @@ The framework's reviewed, load-bearing Lean, organized by domain folder. The for
 
 ## Experimental (branch scaffolding - the lab notebook)
 
-These carry the `-- EXPERIMENTAL` header: the exploratory work the core results were distilled from, kept for transparency. The load-bearing results among them are cited by `BottomCannotBe.lean`; the rest are probes, dead ends, and honest negatives.
+These carry the `-- EXPERIMENTAL` header: the exploratory work the core results were distilled from, kept for transparency. The load-bearing results among them are cited by `ZeroParadox/BottomCannotBe.lean`; the rest are probes, dead ends, and honest negatives.
 
 ### Order / lattice (ZP-A, ZP-E)
 
