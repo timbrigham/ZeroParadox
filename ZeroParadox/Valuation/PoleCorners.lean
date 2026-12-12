@@ -724,12 +724,19 @@ theorem fixedSet_surj_imp_em {α : Type*} [DecidableEq α] [Nonempty α] :
   obtain ⟨g, hg⟩ := h fun _ => Q
   exact if hq : g a = a then Or.inl ((hg a).2 hq) else Or.inr fun q => hq ((hg a).1 q)
 
+-- Reading (cited, not claimed): known as Constable and Moczydlowski, "Extracting Programs from
+-- Constructive HOL Proofs via IZF Set-Theoretic Semantics", LMCS 4(3:5) (2008), arXiv:0806.1281,
+-- Lemma 3.1 ("If P(1) = 2, then for any φ, φ or ¬φ"); theirs assumes every subset of 1 is 0 or 1,
+-- ours, on an inhabited type with decidable equality, that every predicate is some self-map's
+-- fixed-point set.
+
 -- Statement: CONTROL: on `Unit` the hypothesis fails: `fun _ => False` is no fixed-point set.
 example : ¬ ∀ P : Unit → Prop, ∃ g : Unit → Unit, ∀ p, P p ↔ g p = p := fun h => by
   obtain ⟨g, hg⟩ := h fun _ => False
   exact (hg ()).2 rfl
 
--- Statement: CONTROL: on `Empty` the hypothesis holds vacuously, so the point is needed.
+-- Statement: CONTROL: on `Empty` the hypothesis holds vacuously.
+-- Reading: so the `Nonempty` premise is needed.
 example : ∀ P : Empty → Prop, ∃ g : Empty → Empty, ∀ p, P p ↔ g p = p :=
   fun _ => ⟨id, fun p => p.elim⟩
 
