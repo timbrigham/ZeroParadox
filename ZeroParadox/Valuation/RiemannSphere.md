@@ -121,3 +121,55 @@ not require choice; whether the statement over `ℚ_[2]` does is not settled her
 Note also that `hx : x ≠ 0` in `rScale_valuation` comes from the ℤ-valued `Padic.valuation`, which has
 no value at `0`. `Padic.addValuation` is `WithTop ℤ`-valued and carries an unguarded `map_mul` with
 `v 0 = ⊤`, so the guard is a consequence of the codomain rather than of the mathematics.
+
+## § XI, the gap: prior art, and what is new
+
+Translation `x ↦ x + d` is the action of the upper unipotent matrix `!![1, d; 0, 1]`, a parabolic
+element. Prior art, read at source:
+
+- **Mathlib at the pin:** `Matrix.GeneralLinearGroup.upperRightHom : AddChar R (GL (Fin 2) R)`
+  (`LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean`), whose `AddChar` law is "translations add";
+  `IsParabolic` (non-scalar, discriminant `0`) in the same file; and `parabolicFixedPoint` with
+  `IsParabolic.smul_eq_self_iff` in `Topology/Compactification/OnePoint/ProjectiveLine.lean`. The
+  first and third `example`s of § XI are the identification and the classification, elaborated.
+- **TauCeti** (`C:\lean-reference`, commit 9f9b83d): `upperRightHom_smul_coe`, `k ↦ k + x` on
+  `OnePoint K` (`TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean`), the same
+  identification over a general field; and `TauCeti.GL2Borel.union_doubleCoset_weyl_eq_univ` (the
+  Bruhat decomposition `GL₂ = B ⊔ B w B`) with `closure_insert_gl2WeylElement_eq_top` (the upper
+  triangular group and the Weyl element generate `GL₂`), in
+  `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Bruhat.lean`. Outside this project's dependency
+  closure, so not elaborated here.
+- **The Bruhat decomposition, Möbius form:** the two `example`s over an arbitrary field factor every
+  invertible `2 × 2` matrix as translation, diagonal, Weyl element, translation (or translation and
+  diagonal when the lower-left entry is `0`). So upper unipotents, diagonal matrices and the Weyl
+  element generate `GL₂`; with the diagonal restricted to `rScale`, powers of `2`, nothing is claimed.
+- **The four Möbius types** on `OnePoint ℂ`: Rybalkina–Sergeichuk, as quoted in
+  `ZeroParadox/Multihomed/BendDie.md` (loxodromic and elliptic, p. 3; Corollary 1.1, p. 4).
+  `spiral_not_mobius_conj_scale` there separates `×2i` from `×2` by Möbius conjugacy, while
+  `bend_conj_of_norm_ne_one` conjugates them by a homeomorphism.
+
+What § XI adds, on `ℚ_[2]`:
+
+- **The 2-adic orbit never runs to infinity.** On `OnePoint ℝ` the orbit of `0` under `x ↦ x + 1`
+  tends to `∞`, and so does the orbit under `x ↦ x - 1` (the control `example`). On `OnePoint ℚ_[2]` it
+  does not (`q2_shift_orbit_not_to_infty`): the orbit is the natural numbers, which stay in the closed
+  unit ball, and is the corpus's odometer orbit, dense in ℤ_[2] (`denseRange_odometer_orbit`,
+  `ZeroParadox/Valuation/PadicErgodic.lean`). On `ℚ_[2]`, `∞` is the only fixed point of `rShift 1`
+  (`rShift_fixed_iff`) and that orbit still does not converge to it: the ℝ control uses that the
+  naturals are unbounded, which fails for the 2-adic norm.
+- **The gap does not move the valuation the way a scaling does.** `rScale_valuation` is `v' = n + v`.
+  For translation the valuation of `x + d` is the smaller of the two off the diagonal shell
+  (`shift_val_far`, `shift_val_near`), and no function of the two input valuations gives it
+  (`shift_val_not_function`).
+- **The lens is the gap seen through the flip.** `rLens P` is `rShift (-P)` conjugated by `rInv`, so its
+  powers add (`rLens_add`), its only fixed point is `0` of `ℚ_[2]` (`rLens_fixed_iff`), and its matrix is
+  the lower unipotent `!![1, 0; -P, 1]` (second `example`). `rInv` exchanges the two fixed points,
+  which are distinct (`rInv_swaps`).
+- **Determinant one.** No determinant-one matrix acts as `rScale 1` (`no_det_one_rScale_one`);
+  `diag(2, 2⁻¹)` acts as `rScale 2` (`det_one_rScale_two`).
+
+`Reading:` the names "gap", "lens", "focal point" and "2f" (`ffSys`) are optics vocabulary only; no
+optical or physical claim is made. Two poles: under scaling every other point runs to one fixed point
+forward and the other backward. Under translation on `ℝ` both time directions run to the one fixed
+point `∞`, and the second pole appears only through `rInv`, which carries the gap to the lens. On
+`ℚ_[2]` the orbit of `0` under `rShift 1` does not run to `∞`; other orbits are not treated here.
