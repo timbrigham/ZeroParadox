@@ -5616,6 +5616,7 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.bend_conj_of_norm_ne_one   -- Statement: if `‖c‖ ≠ 1` and `‖d‖ ≠ 1`, a homeomorphism of `OnePoint ℂ` conjugates `lmScale c` to `lmScale d`
 #check @ZeroParadox.bend_iso_of_norm_ne_one    -- Statement: if `‖c‖ ≠ 1` and `‖d‖ ≠ 1`, the limit motions of `lmScale c` and `lmScale d` are strictly isomorphic
 #check @ZeroParadox.spiral_not_mobius_conj_scale -- Statement: no `g` in `GL (Fin 2) ℂ` conjugates `diag(2i, 1)` to a scalar multiple of `diag(2, 1)`; `bend_conj_of_norm_ne_one` conjugates the two scalings by a homeomorphism
+#check @ZeroParadox.spiral_not_mobius_map_conj_scale -- Statement: no `g` in `GL (Fin 2) ℂ` acting on `OnePoint ℂ` conjugates `z ↦ 2iz` to `z ↦ 2z`; a matrix fixing every point is scalar (`gl2_eq_smul_one_of_forall_smul_eq_self`)
 #check @ZeroParadox.bendConjIso                -- Statement: the limit motions of `lmScale c` and `lmScale (conj c)` are strictly isomorphic; `bend_iso_I_negI` is `c = i`
 #check @ZeroParadox.bend_halfturn_ne_quarterturn -- Statement: the half turn and the quarter turn are not strictly isomorphic; the proof uses that the half turn squares to the identity and the quarter turn does not
 #check @ZeroParadox.bend_strictIso_iff_conj_of_periodic -- Statement: for continuous `g`, `h` on Hausdorff spaces with `g^[n] = id`, `h^[m] = id` (`0 < n`, `0 < m`), the limit motions are strictly isomorphic iff some bijection conjugates `g` to `h`
@@ -5737,8 +5738,9 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; for `d ≠ 0`, Mathlib's `IsParabolic` holds for `upperRightHom d` (the `IsParabolic` `example`)
 #check @ZeroParadox.rLens_fixed_iff            -- Statement: for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`, `rShift (-P)` conjugated by `rInv`; lens powers add (`rLens_add`)
 #check @ZeroParadox.q2_shift_orbit_not_to_infty -- Statement: on `OnePoint ℚ_[2]` the orbit of `0` under `rShift 1` does not tend to `∞`; on `OnePoint ℝ` the orbit of `0` under `x ↦ x + 1`, and under `x ↦ x - 1`, does (the `ℝ` control `example`)
-#check @ZeroParadox.q2_shift_orbit_bounded_not_to_infty -- Statement: for every `d` and `x` of `ℚ_[2]`, the orbit of `x` under `rShift d` does not tend to `∞`; it stays in the closed ball of radius `max ‖x‖ ‖d‖`
+#check @ZeroParadox.q2_shift_orbit_bounded_not_to_infty -- Statement: for every `d` and `x` of `ℚ_[2]`, the orbit of `x` under `rShift d` does not tend to `∞`; it stays in the closed ball of radius `max ‖x‖ ‖d‖` (the `example` beside it)
 #check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero -- Statement: along the steps `2 ^ k`, the orbit of `0` of `ℚ_[2]` under `rShift 1` tends to `0` of `ℚ_[2]`
+#check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_start -- Statement: for every `d` and `x` of `ℚ_[2]`, along the steps `2 ^ k` the orbit of `x` under `rShift d` tends to `x`
 #check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; for nonzero `x`, `d` with `v(x) ≠ v(d)`, `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)
 #check @ZeroParadox.ffSys_swaps                -- Statement: for `f ≠ 0`, `rShift f ∘ rLens f⁻¹ ∘ rShift f` exchanges `0` of `ℚ_[2]` and `∞`, and is `x ↦ -f² · x⁻¹` on nonzero `x` (`ffSys_coe`)
 #check @ZeroParadox.no_det_one_rScale_one      -- Statement: no determinant-one `g` in `GL (Fin 2) ℚ_[2]` acts as `rScale 1`, the obstruction being that `2` is not a square in `ℚ_[2]`; over `ℝ`, the determinant-one `diag(√2, √2⁻¹)` acts as `x ↦ 2 * x` (the `ℝ` control `example`); CONTROL `det_one_rScale_two`
