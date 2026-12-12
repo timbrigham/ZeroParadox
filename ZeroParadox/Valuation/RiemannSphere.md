@@ -122,54 +122,96 @@ Note also that `hx : x ≠ 0` in `rScale_valuation` comes from the ℤ-valued `P
 no value at `0`. `Padic.addValuation` is `WithTop ℤ`-valued and carries an unguarded `map_mul` with
 `v 0 = ⊤`, so the guard is a consequence of the codomain rather than of the mathematics.
 
-## § XI, the gap: prior art, and what is new
+## § XI, translation (the parabolic element; "the gap"): prior art, and what is new
 
 Translation `x ↦ x + d` is the action of the upper unipotent matrix `!![1, d; 0, 1]`, a parabolic
-element. Prior art, read at source:
+element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at source:
 
+- **p-adic dynamics.** A. Fan, S. Fan, L. Liao and Y. Wang, "On minimal decomposition of p-adic
+  homographic dynamical systems", arXiv:1305.0762v2 (2013), who assume lower-left entry `c ≠ 0`: p. 2,
+  Case I, a homographic map of `P¹(ℚ_p)` with discriminant `0` has one fixed point and is conjugate
+  to a translation `x ↦ x + α`; p. 12, Theorem 3.1, for such a map the complement of a disk about its unique fixed point is a
+  minimal component; pp. 15–16, § 4.2, for `x ↦ x + 1` on a finite extension of `ℚ_p` each closed
+  disk of radius `1` is invariant. Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1
+  (2015): p. 10, § 3, the classification of non-identity elements of `PSL(2, ℂ_p)` as parabolic,
+  loxodromic or elliptic, with elliptic split into tame and wild; p. 11, Proposition 3.3(1), a p-adic
+  Möbius map is parabolic if it is conjugate to `z ↦ z + 1`; p. 2, Theorem 1.1, the elements of
+  `PSL(2, O_p)` are exactly the chordal isometries. W. Casselman, "Essays in harmonic analysis on
+  p-adic SL(2): Geometry of the tree" (2019): p. 19, Proposition 8.1(a), upper unipotent elements of
+  `N(p^{-m})` fix the tree nodes `ν_{-k}` for `k ≥ m`.
 - **Mathlib at the pin:** `Matrix.GeneralLinearGroup.upperRightHom : AddChar R (GL (Fin 2) R)`
   (`LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean`), whose `AddChar` law is "translations add";
   `IsParabolic` (non-scalar, discriminant `0`) in the same file; and `parabolicFixedPoint` with
   `IsParabolic.smul_eq_self_iff` in `Topology/Compactification/OnePoint/ProjectiveLine.lean`. The
-  first and third `example`s of § XI are the identification and the classification, elaborated.
-- **TauCeti** (`C:\lean-reference`, commit 9f9b83d): `upperRightHom_smul_coe`, `k ↦ k + x` on
-  `OnePoint K` (`TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean`), the same
-  identification over a general field; and `TauCeti.GL2Borel.union_doubleCoset_weyl_eq_univ` (the
-  Bruhat decomposition `GL₂ = B ⊔ B w B`) with `closure_insert_gl2WeylElement_eq_top` (the upper
-  triangular group and the Weyl element generate `GL₂`), in
-  `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Bruhat.lean`. Outside this project's dependency
-  closure, so not elaborated here.
-- **The Bruhat decomposition, Möbius form:** the two `example`s over an arbitrary field factor every
-  invertible `2 × 2` matrix as translation, diagonal, Weyl element, translation (or translation and
-  diagonal when the lower-left entry is `0`). So upper unipotents, diagonal matrices and the Weyl
-  element generate `GL₂`; with the diagonal restricted to `rScale`, powers of `2`, nothing is claimed.
-- **The four Möbius types** on `OnePoint ℂ`: Rybalkina–Sergeichuk, as quoted in
-  `ZeroParadox/Multihomed/BendDie.md` (loxodromic and elliptic, p. 3; Corollary 1.1, p. 4).
-  `spiral_not_mobius_conj_scale` there separates `×2i` from `×2` by Möbius conjugacy, while
-  `bend_conj_of_norm_ne_one` conjugates them by a homeomorphism.
+  `upperRightHom` identification `example` of § XI and its `IsParabolic` `example` (for `d ≠ 0`)
+  elaborate them.
+- **TauCeti** (github.com/TauCetiProject/TauCeti, commit 9f9b83d), read at source:
+  `Matrix.ProjectiveSpecialLinearGroup.upperRightHom_smul_coe`, `k ↦ k + x` on `OnePoint K` for
+  TauCeti's `upperRightHom` into `PSL(2, K)`, under `[DecidableEq K]`
+  (`TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean`), the analogous identification in
+  `PSL(2, K)`, where § XI's is in `GL (Fin 2) ℚ_[2]`; and, in
+  `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Bruhat.lean`, the Bruhat decomposition
+  `GL₂ = B ∪ B w B`, its covering half `TauCeti.GL2Borel.union_doubleCoset_weyl_eq_univ` and its
+  disjointness half `TauCeti.GL2Borel.disjoint_doubleCoset_weyl`, with
+  `TauCeti.GL2Borel.closure_insert_gl2WeylElement_eq_top` (the upper triangular group and the Weyl
+  element generate `GL₂`). Outside this project's dependency closure, so not elaborated here.
+- **The Bruhat decomposition, Möbius form:** the two `example`s over an arbitrary field factor a
+  `2 × 2` matrix with lower-left entry `c ≠ 0` as translation, diagonal, Weyl element, translation, and
+  one with `c = 0` and `d ≠ 0` as translation and diagonal. They are matrix identities and carry no
+  invertibility hypothesis. Casselman (above), p. 5, Lemma 2.1 ("Bruhat factorization"), gives the
+  `c ≠ 0` factorization with the Weyl representative `!![0, -1; 1, 0]`. That these factors generate
+  `GL₂` is TauCeti's `closure_insert_gl2WeylElement_eq_top`; with the diagonal restricted to `rScale`,
+  powers of `2`, nothing is claimed.
+- **The SL₂ Weyl-element relation** `w(t) = x(t) y(-t⁻¹) x(t)`, with `x` and `y` the upper and lower
+  unipotents, often called a Steinberg relation: the `example` before `ffSys` is the matrix identity
+  over any field, `!![0, t; -t⁻¹, 0]` for `t ≠ 0`. For `f ≠ 0`, `ffSys f` exchanges `0` of `ℚ_[2]` and
+  `∞` (`ffSys_swaps`) and is `x ↦ -f² · x⁻¹` on nonzero `x` (`ffSys_coe`), the Möbius formula of that
+  matrix at `t = f`.
+- **The Möbius types on `OnePoint ℂ`:** Rybalkina–Sergeichuk, arXiv:1308.4224 (full citation in
+  `ZeroParadox/Multihomed/BendDie.md`), p. 3, defines hyperbolic, loxodromic, elliptic, and parabolic,
+  "conjugate to `z ↦ z + 1`". On the p-adic carrier the classification is Wang–Yang § 3 (above).
+  `spiral_not_mobius_conj_scale` (`ZeroParadox/Multihomed/BendDie.lean`) shows that no matrix in
+  `GL (Fin 2) ℂ` conjugates `diag(2i, 1)` to a scalar multiple of `diag(2, 1)`, while
+  `bend_conj_of_norm_ne_one` conjugates the scalings `z ↦ 2iz` and `z ↦ 2z` by a homeomorphism.
+  `Reading:` a Möbius map determines its matrix up to a nonzero scalar (Rybalkina–Sergeichuk p. 1), so,
+  read as maps, no Möbius map conjugates `z ↦ 2iz` to `z ↦ 2z`; the corpus proves the matrix form.
 
-What § XI adds, on `ℚ_[2]`:
+What § XI does on `ℚ_[2]` is formalize known p-adic facts over `OnePoint ℚ_[2]`, identify them with
+Mathlib's `upperRightHom` and `IsParabolic`, and set each beside an `ℝ` control. None of it is a new
+dynamical fact.
 
-- **The 2-adic orbit never runs to infinity.** On `OnePoint ℝ` the orbit of `0` under `x ↦ x + 1`
-  tends to `∞`, and so does the orbit under `x ↦ x - 1` (the control `example`). On `OnePoint ℚ_[2]` it
-  does not (`q2_shift_orbit_not_to_infty`): the orbit is the natural numbers, which stay in the closed
-  unit ball, and is the corpus's odometer orbit, dense in ℤ_[2] (`denseRange_odometer_orbit`,
-  `ZeroParadox/Valuation/PadicErgodic.lean`). On `ℚ_[2]`, `∞` is the only fixed point of `rShift 1`
-  (`rShift_fixed_iff`) and that orbit still does not converge to it: the ℝ control uses that the
-  naturals are unbounded, which fails for the 2-adic norm.
-- **The gap does not move the valuation the way a scaling does.** `rScale_valuation` is `v' = n + v`.
-  For translation the valuation of `x + d` is the smaller of the two off the diagonal shell
-  (`shift_val_far`, `shift_val_near`), and no function of the two input valuations gives it
-  (`shift_val_not_function`).
-- **The lens is the gap seen through the flip.** `rLens P` is `rShift (-P)` conjugated by `rInv`, so its
-  powers add (`rLens_add`), its only fixed point is `0` of `ℚ_[2]` (`rLens_fixed_iff`), and its matrix is
-  the lower unipotent `!![1, 0; -P, 1]` (second `example`). `rInv` exchanges the two fixed points,
-  which are distinct (`rInv_swaps`).
-- **Determinant one.** No determinant-one matrix acts as `rScale 1` (`no_det_one_rScale_one`);
-  `diag(2, 2⁻¹)` acts as `rScale 2` (`det_one_rScale_two`).
+- **No translation orbit in `OnePoint ℚ_[2]` runs to `∞`.** On `OnePoint ℝ` the orbit of `0` under
+  `x ↦ x + 1` tends to `∞`, and so does the orbit of `0` under `x ↦ x - 1` (the `ℝ` control
+  `example`). On `OnePoint ℚ_[2]` the orbit of `0` under `x ↦ x + 1` does not
+  (`q2_shift_orbit_not_to_infty`), and neither does the orbit of any `x` of `ℚ_[2]` under any `rShift d`:
+  it stays in the closed ball of radius `max ‖x‖ ‖d‖` (`q2_shift_orbit_bounded_not_to_infty`). `∞`, a
+  point of `OnePoint ℚ_[2]`, is the only fixed point of `rShift d` for `d ≠ 0` (`rShift_fixed_iff`),
+  and these orbits do not converge to it: the `ℝ` control uses that the naturals are unbounded, which
+  fails for the 2-adic norm. In the literature, for `x ↦ x + 1`, this is the invariance of each
+  closed disk of radius `1` (Fan–Fan–Liao–Wang § 4.2, above).
+- **The orbit of `0` under `x ↦ x + 1` returns toward `0`.** Along the steps `2 ^ k` it tends to `0`
+  of `ℚ_[2]` (`q2_shift_orbit_pow_two_tendsto_zero`), since `‖2 ^ k‖ → 0`. It is the corpus's odometer
+  orbit, dense in `ℤ_[2]` (`denseRange_odometer_orbit`, `ZeroParadox/Valuation/PadicErgodic.lean`). On
+  `OnePoint ℝ` the same orbit tends to `∞` instead (the `ℝ` control `example`).
+- **Translation does not move the valuation the way a scaling does.** For nonzero `x`,
+  `rScale_valuation` is `v' = n + v`. For nonzero `x` and `d` with `v(x) ≠ v(d)`, the valuation of
+  `x + d` is the smaller of the two (`shift_val_far`, `shift_val_near`); the guards come from the
+  ℤ-valued `Padic.valuation`, as noted in the previous section. This is the strict ultrametric
+  inequality, whose norm form is Mathlib's `Padic.add_eq_max_of_ne`. No function of the two input
+  valuations gives `v(x + d)` (`shift_val_not_function`).
+- **Translation conjugated by inversion (the lower unipotent; "the lens").** `rLens P` is
+  `rShift (-P)` conjugated by `rInv`, so its powers add (`rLens_add`); for `P ≠ 0` its only fixed point
+  is `0` of `ℚ_[2]` (`rLens_fixed_iff`); and its matrix is the lower unipotent `!![1, 0; -P, 1]` (the
+  `example` writing `rLens P` as the Weyl conjugate of `upperRightHom (-P)`). `rInv` exchanges `0` of
+  `ℚ_[2]` and `∞` (`rInv_swaps`), and the two are distinct (`OnePoint.coe_ne_infty`).
+- **Determinant one.** No determinant-one matrix in `GL (Fin 2) ℚ_[2]` acts as `rScale 1`
+  (`no_det_one_rScale_one`): its proof reduces to `2 * (c * c) = 1` in `ℚ_[2]`, which valuation parity
+  rules out, so the obstruction is that `2` is not a square in `ℚ_[2]`. Over `ℝ`, the determinant-one
+  `diag(√2, √2⁻¹)` acts on `OnePoint ℝ` as `x ↦ 2 * x` (the `ℝ` control `example` beside it). On
+  `ℚ_[2]`, `diag(2, 2⁻¹)` acts as `rScale 2` (`det_one_rScale_two`). The same square-class
+  obstruction is TauCeti's `Matrix.ProjectiveSpecialLinearGroup.exists_conj_upperRightHom_of_smul_infty`
+  (`ProjectiveLine.lean`, commit 9f9b83d, read at source): conjugation by an element of `PSL(2, K)`
+  fixing `∞` rescales every translation by the same nonzero square.
 
-`Reading:` the names "gap", "lens", "focal point" and "2f" (`ffSys`) are optics vocabulary only; no
-optical or physical claim is made. Two poles: under scaling every other point runs to one fixed point
-forward and the other backward. Under translation on `ℝ` both time directions run to the one fixed
-point `∞`, and the second pole appears only through `rInv`, which carries the gap to the lens. On
-`ℚ_[2]` the orbit of `0` under `rShift 1` does not run to `∞`; other orbits are not treated here.
+`Reading:` the names "gap", "lens" (`rLens`, with "power `P`"), "focal point" and "2f" (`ffSys`) are
+optics vocabulary only.

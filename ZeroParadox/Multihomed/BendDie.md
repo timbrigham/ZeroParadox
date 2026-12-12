@@ -94,4 +94,7 @@ Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
 - Search, 2026-11-19 (theoremsearch, informal and formal; LeanExplore, six phrasings; GitHub
   `extension:lean`; the open web): no topological-conjugacy classification of linear maps and no
   loxodromic or elliptic classification of Möbius maps was located in Mathlib as of that date; the
-  null is uninformative.
+  null is uninformative. As of 2026-12-12 the pinned Mathlib has, in
+  `LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean`, `Matrix.IsParabolic` (non-scalar, discriminant
+  `0`) and `Matrix.IsHyperbolic` and `Matrix.IsElliptic` (discriminant positive or negative, over a
+  preordered ring); the last two are order-based, not the loxodromic and elliptic senses quoted above.

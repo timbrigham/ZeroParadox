@@ -476,8 +476,12 @@ example : Nonempty (Motion.StrictIso
   bend_iso_of_norm_ne_one _ _ (by norm_num) (by norm_num)
 
 /-- `Statement:` no `g` in `GL (Fin 2) ℂ` conjugates `diag(2i, 1)` to a scalar multiple of `diag(2, 1)`
-    (trace and determinant). Against `bend_conj_of_norm_ne_one` at `c = 2i`, `d = 2`: a homeomorphism
-    of `OnePoint ℂ` conjugates the two scalings, a Möbius map does not. -/
+    (trace and determinant). Against `bend_conj_of_norm_ne_one` at `c = 2i`, `d = 2`, a homeomorphism
+    of `OnePoint ℂ` conjugates the two scalings.
+    `Reading:` as Möbius maps on `OnePoint ℂ`, a map determines its matrix up to a nonzero scalar
+    (Rybalkina–Sergeichuk, arXiv:1308.4224, p. 1, up to sign at determinant one), so no Möbius map
+    conjugates `z ↦ 2iz` to `z ↦ 2z`. That step is cited, not proved here; this theorem is the
+    matrix form. -/
 theorem spiral_not_mobius_conj_scale :
     ¬ ∃ (g : GL (Fin 2) ℂ) (t : ℂ), (g : Matrix (Fin 2) (Fin 2) ℂ) * !![2 * Complex.I, 0; 0, 1] *
       (g⁻¹ : GL (Fin 2) ℂ) = t • !![(2 : ℂ), 0; 0, 1] := by
