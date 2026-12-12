@@ -896,6 +896,22 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 #check @ZeroParadox.BallTree.parent_unique
 -- Statement: inversion does not commute with that parent map at `ball 0 0` (same file, § XV).
 #check @ZeroParadox.BallTree.invIso_breaks_parent
+-- Statement: `ball n a` and `ball (n + m) a` are at distance `m.natAbs` (same file, § XVI; the lower
+-- bound is `level_diff_le_dist`, from `level_diff_le_length`; the upper is the walk `upWalk`).
+#check @ZeroParadox.BallTree.dist_ball_ball
+-- Statement: for `‖c‖ = 2 ^ (-m)`, `z ↦ c z` moves every vertex at least `m.natAbs` and moves each
+-- `ball n 0` exactly that far, to `ball (n + m) 0` (same file, § XVI; `level_aff`).
+#check @ZeroParadox.BallTree.aff_translation_length
+-- Statement: for `‖c‖ = 2 ^ (-m)`, `z ↦ c z + b` fixes some vertex iff `m = 0` (same file, § XVI).
+#check @ZeroParadox.BallTree.aff_fixes_vertex_iff
+-- Statement: `z ↦ z + d` fixes `ball k 0` iff `‖d‖ ≤ 2 ^ (-k)` (same file, § XVI).
+#check @ZeroParadox.BallTree.shift_fixes_axis_iff
+-- Statement: for `c ≠ 0`, `x ↦ c x` maps `ballLine n` onto `ballLine (n + c.valuation)`
+-- (`ZeroParadox/Valuation/BallLine.lean` § VI).
+#check @ZeroParadox.mul_image_ballLine
+-- Statement: `x ↦ x + d` maps `ballLine n` onto itself iff `d ∈ ballLine n` (same § VI); the ℝ control,
+-- a nonzero translation moving every closed ball about 0 of ℝ, is in `ZeroParadox/Valuation/RiemannSphere.lean` § XI.
+#check @ZeroParadox.add_image_ballLine_iff
 -- Statement: ⊥ of `End` goes to ⊥ of `ℕ → Bool`, waiting time ⊤ of `NInf`, depth ⊤ of `ℕ∞`.
 -- Statement: ⊤ of `End` goes to ⊤ of `ℕ → Bool`, waiting time ⊥ of `NInf`, depth `0`.
 #check @ZeroParadox.depth_wait_poles

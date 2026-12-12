@@ -1402,6 +1402,22 @@ theorem q2_shift_orbit_pow_two_tendsto_start (d x : ℚ_[2]) :
     tendsto_const_nhds.add (h2.mul tendsto_const_nhds)
   simpa using this
 
+-- Statement: control, on `ℝ` a nonzero translation moves every closed ball about `0`. On `ℚ_[2]`,
+-- `x ↦ x + d` maps a closed ball about `0` onto itself iff `d` lies in it (`add_image_ballLine_iff`,
+-- `ZeroParadox/Valuation/BallLine.lean` § VI; the tree form, `ZeroParadox/Valuation/BallTree.lean` § XVI).
+example (d r : ℝ) (hd : d ≠ 0) (hr : 0 ≤ r) :
+    (fun x : ℝ => x + d) '' Metric.closedBall 0 r ≠ Metric.closedBall 0 r := by
+  have h : (fun x : ℝ => x + d) '' Metric.closedBall 0 r = Metric.closedBall d r := by
+    ext y
+    simp only [Set.mem_image, Metric.mem_closedBall, Real.dist_eq]
+    constructor
+    · rintro ⟨x, hx, rfl⟩; simpa using hx
+    · intro h; exact ⟨y - d, by simpa using h, by ring⟩
+  rw [h, Real.closedBall_eq_Icc, Real.closedBall_eq_Icc]
+  intro he
+  rw [Set.Icc_eq_Icc_iff (by linarith)] at he
+  exact hd (by linarith [he.1])
+
 -- Statement: over any field, a matrix with `c ≠ 0` is translation · diagonal · Weyl · translation, and
 -- with `c = 0`, `d ≠ 0`, translation · diagonal (the Bruhat decomposition, in Möbius form).
 example {K : Type*} [Field K] (a b c d : K) (hc : c ≠ 0) :

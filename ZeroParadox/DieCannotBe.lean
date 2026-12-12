@@ -5732,8 +5732,12 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HistoryCode.cons_is_pushHist_step -- Statement: under `List.ofFn`, prepending a letter to a binary word is a step of `pushHist Bool`; prepending the same bit to both words keeps Hamming distance (`hammingDist_cons_same`), and the first-letter split gives `A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w)` (`maxConstWeightCode_succ_le`); `A(24,10,8) ≥ 39` by `decide` (`le_maxConstWeightCode_24_10_8`, `ZeroParadox/Order/HistoryCode.lean`)
 
 /-! ### § XLII. Translation on `OnePoint ℚ_[2]`, the parabolic element ("the gap") -/
--- Reading: CARRIER — each result beside its control in `ZeroParadox/Valuation/RiemannSphere.lean` § XI;
--- ℝ and `ℚ_[2]` are two carriers, and no equation across them is stated.
+-- Reading: CARRIER — the results are in `ZeroParadox/Valuation/RiemannSphere.lean` § XI, where the orbit
+-- results and the determinant-one result sit beside an ℝ control, as does the ℝ control for
+-- `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI); ℝ and `ℚ_[2]` are two carriers,
+-- and no equation across them is stated. The tree-of-balls side (`BallTree.shift_fixes_axis_iff`,
+-- `BallTree.aff_fixes_vertex_iff`) is indexed in `ZeroParadox/BottomCannotBe.lean` beside
+-- `BallTree.parent_unique`.
 #check @ZeroParadox.rShift_add                 -- Statement: translations compose by adding; `rShift d` is the action of Mathlib's `upperRightHom d` (the `upperRightHom` identification `example`)
 #check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; for `d ≠ 0`, Mathlib's `IsParabolic` holds for `upperRightHom d` (the `IsParabolic` `example`)
 #check @ZeroParadox.rLens_fixed_iff            -- Statement: for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`, `rShift (-P)` conjugated by `rInv`; lens powers add (`rLens_add`)

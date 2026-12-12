@@ -22,8 +22,8 @@ set_option maxHeartbeats 400000
 ## Formal Overview (AI-assisted)
 § 0–VIII balls `BT`, the 3-regular tree `BTgraph`, `emb : tree ↪g BTgraph`, affine maps (`z ↦ 2 z` moves the
 root, `z ↦ -1 - z` fixes it); § IX–XV neighbours as the projective line over the two-element field,
-inversion, the stabiliser's 6 permutations against the rooted tree's 2, parents. Standard object: the
-Bruhat–Tits tree of ℚ₂, ball model (Serre, *Trees*, II.1); PGL(2, ℚ₂) NOT built. Prior art: chrisflav/bruhat-tits.
+inversion, the stabiliser's 6 permutations against the rooted tree's 2, parents; § XVI the axis, translation
+length, fixed vertices. Standard object: Bruhat–Tits tree of ℚ₂, ball model (Serre, *Trees*, II.1); PGL(2, ℚ₂) NOT built. Prior art: chrisflav/bruhat-tits.
 -/
 
 namespace ZeroParadox.BallTree
@@ -1194,6 +1194,105 @@ an end (`parent_unique`, kept by `scale_parent_moves`, lost by `invIso_breaks_pa
 (`scale_moves_root`, `invIso_fixes_root_moves_cut`). Tim's unifying-thread claim in the
 Engineer's Take is NOT measured here. -/
 
+/-! ### § XVI. The axis between the ends 0 and ∞: distance, translation length, fixed vertices
+
+Standard objects (Serre, *Trees*, I.6.4, Props 24–25, as cited by TauCeti commit 9f9b83d,
+`TauCeti/GroupTheory/GTree/Axis.lean`, read at source; Serre not retrieved): `GTree.IsElliptic` (fixes a
+vertex), `IsHyperbolic` (fixes none), `translationLength`, `axis`. Lattice-class tree: TauCeti
+`BruhatTits/LatticeClass.lean`; LeanPool commit 1e218c5 (Ludwig–Merten) `BruhatTits.BTtree`,
+`btgraph_regular` (code search there for axis/translation/elliptic/hyperbolic: null, 2026-12-12). Conder,
+arXiv:1908.11114 (abstract read): translation lengths on the Bruhat–Tits tree of `SL₂` over a
+non-archimedean local field. None is a dependency; the ball tree is not identified with the lattice-class
+tree. The corpus's coarse-graining is `zoom n` (`ZeroParadox/Information/Dial.lean` § XIV), not `aff c 0 m hc`. -/
+
+/-- `Statement:` `level (aff c b m hc v) = level v + m`. -/
+theorem level_aff (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ) ^ (-m)) (v : BT) :
+    level (aff c b m hc v) = level v + m := by
+  obtain ⟨k, a, rfl⟩ := exists_ball v
+  rw [aff_ball]; rfl
+
+/-- `Statement:` for a walk `p` from `u` to `v`, `|level v - level u| ≤ p.length`. -/
+theorem level_diff_le_length {u v : BT} (p : BTgraph.Walk u v) :
+    |level v - level u| ≤ p.length := by
+  induction p with
+  | nil => simp
+  | cons h p ih =>
+    simp only [Walk.length_cons]
+    rcases adj_level h with h1 | h1 <;> push_cast <;>
+      (rw [abs_le] at ih ⊢; constructor <;> omega)
+
+/-- `Statement:` `|level v - level u| ≤ BTgraph.dist u v`. -/
+theorem level_diff_le_dist (u v : BT) : |level v - level u| ≤ BTgraph.dist u v := by
+  obtain ⟨p, hp⟩ := (bt_isTree.1.preconnected u v).exists_walk_length_eq_dist
+  rw [← hp]; exact level_diff_le_length p
+
+/-- the walk `ball n a`, `ball (n + 1) a`, …, `ball (n + k) a`. -/
+def upWalk (n : ℤ) (a : ℚ_[2]) : (k : ℕ) → BTgraph.Walk (ball n a) (ball (n + k) a)
+  | 0 => (Walk.nil).copy rfl (by simp)
+  | k + 1 => ((upWalk n a k).concat (show BTgraph.Adj (ball (n + k) a) (ball (n + k + 1) a) from
+      Or.inl ⟨rfl, by rw [sub_self]; exact N_zero _⟩)).copy rfl (by push_cast; ring_nf)
+
+/-- `Statement:` `(upWalk n a k).length = k`. -/
+theorem upWalk_length (n : ℤ) (a : ℚ_[2]) (k : ℕ) : (upWalk n a k).length = k := by
+  induction k with
+  | zero => simp [upWalk]
+  | succ k ih => simp [upWalk, Walk.length_concat, ih]
+
+/-- `Statement:` `BTgraph.dist (ball n a) (ball (n + m) a) = m.natAbs`. -/
+theorem dist_ball_ball (n : ℤ) (a : ℚ_[2]) (m : ℤ) :
+    BTgraph.dist (ball n a) (ball (n + m) a) = m.natAbs := by
+  apply le_antisymm
+  · rcases Int.natAbs_eq m with hm | hm
+    · have := dist_le (upWalk n a m.natAbs)
+      rw [upWalk_length] at this
+      rw [← hm] at this; exact this
+    · have := dist_le (upWalk (n + m) a m.natAbs)
+      rw [upWalk_length] at this
+      have he : n + m + (m.natAbs : ℤ) = n := by omega
+      rw [he, dist_comm] at this; exact this
+  · have := level_diff_le_dist (ball n a) (ball (n + m) a)
+    simp only [level_ball, add_sub_cancel_left] at this
+    rw [Int.abs_eq_natAbs] at this; exact_mod_cast this
+
+/-- `Statement:` for `‖c‖ = 2 ^ (-m)`, `z ↦ c z` moves every vertex at least `m.natAbs`, and sends
+    `ball n 0` to `ball (n + m) 0`, at distance exactly `m.natAbs`. -/
+theorem aff_translation_length (c : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ) ^ (-m)) :
+    (∀ v, m.natAbs ≤ BTgraph.dist v (aff c 0 m hc v)) ∧
+    (∀ n, aff c 0 m hc (ball n 0) = ball (n + m) 0 ∧
+      BTgraph.dist (ball n 0) (aff c 0 m hc (ball n 0)) = m.natAbs) := by
+  refine ⟨fun v => ?_, fun n => ?_⟩
+  · have := level_diff_le_dist v (aff c 0 m hc v)
+    rw [level_aff, add_sub_cancel_left, Int.abs_eq_natAbs] at this
+    exact_mod_cast this
+  · have h : aff c 0 m hc (ball n 0) = ball (n + m) 0 := by rw [aff_ball]; simp
+    exact ⟨h, by rw [h, dist_ball_ball]⟩
+
+/-- `Statement:` for `‖c‖ = 2 ^ (-m)`, `z ↦ c z + b` fixes some vertex iff `m = 0`.
+    `Reading:` CARRIER — at `c = 1` the translation `z ↦ z + b` fixes a vertex of the tree
+    (`shift_fixes_axis_iff`), so it is elliptic there in TauCeti's sense, while on `OnePoint ℚ_[2]`
+    for `b ≠ 0` it fixes `∞` only and is parabolic (`rShift_fixed_iff`, the `IsParabolic` `example`,
+    `ZeroParadox/Valuation/RiemannSphere.lean` § XI). -/
+theorem aff_fixes_vertex_iff (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ) ^ (-m)) :
+    (∃ v, aff c b m hc v = v) ↔ m = 0 := by
+  constructor
+  · rintro ⟨v, hv⟩
+    have := congrArg level hv; rw [level_aff] at this; omega
+  · rintro rfl
+    obtain ⟨k, hk⟩ := exists_N b
+    exact ⟨ball k 0, by rw [aff_ball, ball_eq_iff]; exact ⟨by ring, by simpa using hk⟩⟩
+
+/-- `Statement:` `z ↦ z + d` fixes `ball k 0` iff `‖d‖ ≤ 2 ^ (-k)`. The set form is
+    `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI). -/
+theorem shift_fixes_axis_iff (d : ℚ_[2]) (k : ℤ) :
+    aff 1 d 0 (by simp) (ball k 0) = ball k 0 ↔ ‖d‖ ≤ (2 : ℝ) ^ (-k) := by
+  rw [aff_ball, ball_eq_iff]
+  simp [N]
+
+-- Statement: the same, as `d ∈ ballLine k`.
+example (d : ℚ_[2]) (k : ℤ) :
+    aff 1 d 0 (by simp) (ball k 0) = ball k 0 ↔ d ∈ ballLine k :=
+  (shift_fixes_axis_iff d k).trans (N_iff_mem_ballLine k d)
+
 end
 
 end ZeroParadox.BallTree
@@ -1330,4 +1429,13 @@ open ZeroParadox.BallTree
 #print axioms ZeroParadox.BallTree.affIso_parent
 #print axioms ZeroParadox.BallTree.scale_parent_moves
 #print axioms ZeroParadox.BallTree.invIso_breaks_parent
+#print axioms ZeroParadox.BallTree.level_aff
+#print axioms ZeroParadox.BallTree.level_diff_le_length
+#print axioms ZeroParadox.BallTree.level_diff_le_dist
+#print axioms ZeroParadox.BallTree.upWalk
+#print axioms ZeroParadox.BallTree.upWalk_length
+#print axioms ZeroParadox.BallTree.dist_ball_ball
+#print axioms ZeroParadox.BallTree.aff_translation_length
+#print axioms ZeroParadox.BallTree.aff_fixes_vertex_iff
+#print axioms ZeroParadox.BallTree.shift_fixes_axis_iff
 end PurityCheck
