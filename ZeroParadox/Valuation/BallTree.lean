@@ -1196,14 +1196,14 @@ Engineer's Take is NOT measured here. -/
 
 /-! ### § XVI. The axis between the ends 0 and ∞: distance, translation length, fixed vertices
 
-Standard objects (Serre, *Trees*, I.6.4, Props 24–25, as cited by TauCeti commit 9f9b83d,
-`TauCeti/GroupTheory/GTree/Axis.lean`, read at source; Serre not retrieved): `GTree.IsElliptic` (fixes a
-vertex), `IsHyperbolic` (fixes none), `translationLength`, `axis`. Lattice-class tree: TauCeti
-`BruhatTits/LatticeClass.lean`; LeanPool commit 1e218c5 (Ludwig–Merten) `BruhatTits.BTtree`,
-`btgraph_regular` (code search there for axis/translation/elliptic/hyperbolic: null, 2026-12-12). Conder,
-arXiv:1908.11114 (abstract read): translation lengths on the Bruhat–Tits tree of `SL₂` over a
-non-archimedean local field. None is a dependency; the ball tree is not identified with the lattice-class
-tree. The corpus's coarse-graining is `zoom n` (`ZeroParadox/Information/Dial.lean` § XIV), not `aff c 0 m hc`. -/
+Serre, *Trees*, I.6.4, Props 24–25, as cited by TauCeti 9f9b83d (not retrieved). TauCeti 9f9b83d, read
+at source: `TauCeti.GTree.IsElliptic` (fixes a vertex), `IsHyperbolic` (fixes none) and `translationLength`
+in `GTree/Basic.lean`, `axis` in `GTree/Axis.lean`; lattice classes in `BruhatTits/LatticeClass.lean`.
+LeanPool 1e218c5 (Ludwig–Merten), read at source: `BruhatTits.BTtree`, `btgraph_regular`. Conder,
+arXiv:1908.11114 (abstract read): an algorithm, by Ping Pong on the Bruhat–Tits tree of `SL₂` over a
+non-archimedean local field, deciding whether two elements generate a discrete free group; translation-
+length formulae only in its appendix with Paulin. Per-result prior art sits on each declaration. None is
+a dependency. The coarse-graining `zoom n` (`ZeroParadox/Information/Dial.lean` § XIV) is not `aff`. -/
 
 /-- `Statement:` `level (aff c b m hc v) = level v + m`. -/
 theorem level_aff (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ) ^ (-m)) (v : BT) :
@@ -1238,7 +1238,10 @@ theorem upWalk_length (n : ℤ) (a : ℚ_[2]) (k : ℕ) : (upWalk n a k).length 
   | zero => simp [upWalk]
   | succ k ih => simp [upWalk, Walk.length_concat, ih]
 
-/-- `Statement:` `BTgraph.dist (ball n a) (ball (n + m) a) = m.natAbs`. -/
+/-- `Statement:` `BTgraph.dist (ball n a) (ball (n + m) a) = m.natAbs`.
+    Prior art, lattice model (LeanPool 1e218c5, read at source): `BruhatTits.dist_twist₂`, the lattice
+    distance from `b.toLattice` to `b.twist₂ hϖ n m` is `|n - m|`, with `BruhatTits.dist_BTgraph_eq_inv`,
+    graph distance equals that lattice distance. -/
 theorem dist_ball_ball (n : ℤ) (a : ℚ_[2]) (m : ℤ) :
     BTgraph.dist (ball n a) (ball (n + m) a) = m.natAbs := by
   apply le_antisymm
@@ -1255,7 +1258,13 @@ theorem dist_ball_ball (n : ℤ) (a : ℚ_[2]) (m : ℤ) :
     rw [Int.abs_eq_natAbs] at this; exact_mod_cast this
 
 /-- `Statement:` for `‖c‖ = 2 ^ (-m)`, `z ↦ c z` moves every vertex at least `m.natAbs`, and sends
-    `ball n 0` to `ball (n + m) 0`, at distance exactly `m.natAbs`. -/
+    `ball n 0` to `ball (n + m) 0`, at distance exactly `m.natAbs`.
+    Prior art: TauCeti 9f9b83d `TauCeti.GTree.translationLength_eq_natAbs_of_smul_eq_add`, an element
+    translating a geodesic line by `t` has translation length `t.natAbs`. Theirs implies ours: on a
+    TauCeti `GTree`, `dist_ball_ball` at `a = 0` and the shift clause here are its hypotheses; the ball
+    tree is not built as one, so the proof is direct. Casselman (2019), p. 17, Cor 7.2: `diag(ϖ, 1)`
+    translates `ν_m` to `ν_{m+1}`; LeanPool `BruhatTits.cartanDiag_smul_standard`, a diagonal matrix
+    carries the standard lattice to its twist. -/
 theorem aff_translation_length (c : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ) ^ (-m)) :
     (∀ v, m.natAbs ≤ BTgraph.dist v (aff c 0 m hc v)) ∧
     (∀ n, aff c 0 m hc (ball n 0) = ball (n + m) 0 ∧
@@ -1271,7 +1280,9 @@ theorem aff_translation_length (c : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ)
     `Reading:` CARRIER — at `c = 1` the translation `z ↦ z + b` fixes a vertex of the tree
     (`shift_fixes_axis_iff`), so it is elliptic there in TauCeti's sense, while on `OnePoint ℚ_[2]`
     for `b ≠ 0` it fixes `∞` only and is parabolic (`rShift_fixed_iff`, the `IsParabolic` `example`,
-    `ZeroParadox/Valuation/RiemannSphere.lean` § XI). -/
+    `ZeroParadox/Valuation/RiemannSphere.lean` § XI).
+    Prior art: TauCeti 9f9b83d `isHyperbolic_of_smul_eq_add` and `axis_eq_range_of_smul_eq_add`, for a
+    nonzero shift `t` of a geodesic line: the element is hyperbolic and the line is its axis. -/
 theorem aff_fixes_vertex_iff (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ) ^ (-m)) :
     (∃ v, aff c b m hc v = v) ↔ m = 0 := by
   constructor
@@ -1282,7 +1293,9 @@ theorem aff_fixes_vertex_iff (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ)
     exact ⟨ball k 0, by rw [aff_ball, ball_eq_iff]; exact ⟨by ring, by simpa using hk⟩⟩
 
 /-- `Statement:` `z ↦ z + d` fixes `ball k 0` iff `‖d‖ ≤ 2 ^ (-k)`. The set form is
-    `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI). -/
+    `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI). "Axis" in the name is the
+    line of balls about `0`, the axis of `z ↦ 2 z`, not the translation's own fixed set: that set
+    also contains balls off this line (the `example` after the next). -/
 theorem shift_fixes_axis_iff (d : ℚ_[2]) (k : ℤ) :
     aff 1 d 0 (by simp) (ball k 0) = ball k 0 ↔ ‖d‖ ≤ (2 : ℝ) ^ (-k) := by
   rw [aff_ball, ball_eq_iff]
@@ -1292,6 +1305,14 @@ theorem shift_fixes_axis_iff (d : ℚ_[2]) (k : ℤ) :
 example (d : ℚ_[2]) (k : ℤ) :
     aff 1 d 0 (by simp) (ball k 0) = ball k 0 ↔ d ∈ ballLine k :=
   (shift_fixes_axis_iff d k).trans (N_iff_mem_ballLine k d)
+
+-- Statement: `z ↦ z + 1` fixes `ball 0 (1/2)`, which is not `ball 0 0`.
+example : aff 1 (1 : ℚ_[2]) 0 (by simp) (ball 0 (1/2)) = ball 0 (1/2) ∧
+    ball 0 (1/2 : ℚ_[2]) ≠ ball 0 0 := by
+  refine ⟨?_, ?_⟩
+  · rw [aff_ball, ball_eq_iff]; simp [N]
+  · have h2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by exact_mod_cast Padic.norm_p (p := 2)
+    rw [Ne, ball_eq_iff]; simp [N, h2]
 
 end
 

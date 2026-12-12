@@ -929,7 +929,8 @@ example (z : Sphere) :
   show rInv (upV (rInv z)) = downV z
   exact rInv_conj_upV z
 
-/-- `Statement:` UP commutes with `rScale 2`, a zoom by one full cell. -/
+/-- `Statement:` UP commutes with `rScale 2`, the scaling `x ↦ 2 ^ 2 * x`, a valuation shift of one
+    full cell (`rScale_valuation`). -/
 theorem upV_rScale_two (z : Sphere) : upV (rScale 2 z) = rScale 2 (upV z) := by
   induction z using OnePoint.rec with
   | infty => rfl
@@ -1402,7 +1403,8 @@ theorem q2_shift_orbit_pow_two_tendsto_start (d x : ℚ_[2]) :
     tendsto_const_nhds.add (h2.mul tendsto_const_nhds)
   simpa using this
 
--- Statement: control, on `ℝ` a nonzero translation moves every closed ball about `0`. On `ℚ_[2]`,
+-- Statement: control, on `ℝ` a nonzero translation moves every closed ball about `0` of radius
+-- `r ≥ 0`. On `ℚ_[2]`,
 -- `x ↦ x + d` maps a closed ball about `0` onto itself iff `d` lies in it (`add_image_ballLine_iff`,
 -- `ZeroParadox/Valuation/BallLine.lean` § VI; the tree form, `ZeroParadox/Valuation/BallTree.lean` § XVI).
 example (d r : ℝ) (hd : d ≠ 0) (hr : 0 ≤ r) :
