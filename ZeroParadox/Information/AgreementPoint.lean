@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): for routes ℕ → β, two routes in the cylinder set of `x` at depth `n` that differ at position `n` exist iff β is nontrivial; in Cantor space ℕ → Bool, at every node every route of the cylinder set agrees with `x` below `n` and two of them differ at `n`; the plays following all policies from a node fill its cylinder set, and stepping one level deeper commutes with playing exactly along the policy's letter. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- for routes ℕ → β, two routes in the cylinder set of `x` at depth `n` that differ at position `n` exist iff β is nontrivial; in Cantor space ℕ → Bool, at every node every route of the cylinder set agrees with `x` below `n` and two of them differ at `n`; the plays following all policies from a node fill its cylinder set, and stepping one level deeper commutes with playing exactly along the policy's letter.
 import ZeroParadox.Order.DieBranches
 import ZeroParadox.Computability.OffsetReader
 import ZeroParadox.Category.IgnoranceSeam

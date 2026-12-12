@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the intertwining of the odometer's Koopman (composition) operator with the Taibleson–Vladimirov operator D^α on ℤ_p — the two operators commute, so D^α is equivariant under the odometer dynamics. The operator-level bridge; the orbit level is separately walled. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the intertwining of the odometer's Koopman (composition) operator with the Taibleson–Vladimirov operator D^α on ℤ_p — the two operators commute, so D^α is equivariant under the odometer dynamics. The operator-level bridge; the orbit level is separately walled.
 import ZeroParadox.Valuation.PadicVladimirov
 import ZeroParadox.Valuation.PadicKoopman
 import ZeroParadox.Valuation.PadicCharacter
@@ -8,9 +8,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # Koopman ⋈ Vladimirov: the odometer intertwines with D^α
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

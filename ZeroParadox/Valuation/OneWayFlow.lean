@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): `boundaryDouble` attracts every end to ⊥ of `End` forward, and only ⊥ of `End` has an infinite backward orbit. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- `boundaryDouble` attracts every end to ⊥ of `End` forward, and only ⊥ of `End` has an infinite backward orbit.
 import ZeroParadox.Valuation.LocalTowers
 import Mathlib.Topology.Constructions
 import Mathlib.Tactic

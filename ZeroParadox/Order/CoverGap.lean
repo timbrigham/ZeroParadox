@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): covers in an order lifted along a map are the gaps in its value set; the 2-adic norm order, the real absolute-value order, and ℝ with one point adjoined just above 0. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- covers in an order lifted along a map are the gaps in its value set; the 2-adic norm order, the real absolute-value order, and ℝ with one point adjoined just above 0.
 import ZeroParadox.Givens
 import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Tactic

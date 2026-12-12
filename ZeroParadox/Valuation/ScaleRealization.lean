@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the realization map carrying an abstract scale step to 2-adic doubling, and the valuation law derived from it. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the realization map carrying an abstract scale step to 2-adic doubling, and the valuation law derived from it.
 
 import ZeroParadox.Valuation.InfinitudeFloor
 import ZeroParadox.Valuation.PadicAttractor

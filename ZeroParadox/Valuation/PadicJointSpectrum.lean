@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the p-adic additive characters (the functions Kozyrev wavelets are built from) are simultaneous eigenfunctions of BOTH the odometer's Koopman (composition) operator and the Taibleson–Vladimirov operator D^α on ℤ_p — one eigenbasis diagonalizes both operators. Operator-level only; no dynamical or physical claim; no claim of mathematical novelty. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the p-adic additive characters (the functions Kozyrev wavelets are built from) are simultaneous eigenfunctions of BOTH the odometer's Koopman (composition) operator and the Taibleson–Vladimirov operator D^α on ℤ_p — one eigenbasis diagonalizes both operators. Operator-level only; no dynamical or physical claim; no claim of mathematical novelty.
 import ZeroParadox.Valuation.PadicKozyrev
 import ZeroParadox.Valuation.PadicKoopman
 import ZeroParadox.Valuation.PadicKoopmanVladimirov
@@ -8,9 +8,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The joint spectrum: Koopman ⋈ Vladimirov share the character eigenbasis
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

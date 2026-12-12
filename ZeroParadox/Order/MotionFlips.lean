@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the up-then-over loop against the corpus's over-then-up `Motion.Loop`, the 2-adic tower as a die `Motion` and its leg polarity, and time reversal as a non-invariant of `Loop`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the up-then-over loop against the corpus's over-then-up `Motion.Loop`, the 2-adic tower as a die `Motion` and its leg polarity, and time reversal as a non-invariant of `Loop`.
 import ZeroParadox.Die
 import ZeroParadox.Ordinal.CnfBridge
 import Mathlib.Dynamics.PeriodicPts.Defs

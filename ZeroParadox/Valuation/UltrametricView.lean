@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): in an ultrametric space, dist x c < dist y c implies dist x y = dist y c; on ℤ_[2], doubling halves distances with image the closed ball of radius 1/2 about 0; for any two points, some isometry of ℤ_[2] sends the first to the second, and likewise some involutive homeomorphism of ℕ → Bool. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- in an ultrametric space, dist x c < dist y c implies dist x y = dist y c; on ℤ_[2], doubling halves distances with image the closed ball of radius 1/2 about 0; for any two points, some isometry of ℤ_[2] sends the first to the second, and likewise some involutive homeomorphism of ℕ → Bool.
 import ZeroParadox.Valuation.Padic
 import ZeroParadox.Valuation.PadicStillPoint
 import ZeroParadox.Valuation.PadicErgodic

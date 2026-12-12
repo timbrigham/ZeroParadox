@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the Taibleson–Vladimirov singular-integral operator D^α on ℤ_p, its vanishing on constants, and the annulus (shell) measures that turn radial integrals into geometric series. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the Taibleson–Vladimirov singular-integral operator D^α on ℤ_p, its vanishing on constants, and the annulus (shell) measures that turn radial integrals into geometric series.
 import ZeroParadox.Valuation.PadicHaar
 import ZeroParadox.Valuation.PadicBallIndicator
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -8,9 +8,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The Taibleson–Vladimirov operator D^α on ℤ_p
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

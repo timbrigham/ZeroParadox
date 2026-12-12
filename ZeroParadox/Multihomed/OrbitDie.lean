@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): three "doubling never lands" results (`padic_nat_no_orbit_correspondence`, `doubling_place_dichotomy`, `padic_markov_no_orbit_correspondence`) read as facts about die `Motion`s, each fit beside a failing control, with obstructions (not identities) through step-carrying maps. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- three "doubling never lands" results (`padic_nat_no_orbit_correspondence`, `doubling_place_dichotomy`, `padic_markov_no_orbit_correspondence`) read as facts about die `Motion`s, each fit beside a failing control, with obstructions (not identities) through step-carrying maps.
 import ZeroParadox.Die
 import ZeroParadox.Valuation.RateTransport
 import ZeroParadox.Valuation.PlaceMetric
@@ -9,8 +9,6 @@ import Mathlib.Tactic
 
 /-!
 # The orbit family in the die: three "never lands" results as motions, with controls
-
-Experimental probe, not a finalized layer; results are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

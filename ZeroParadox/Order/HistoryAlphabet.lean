@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the alphabet of the history tree; its step is single-valued iff the alphabet has at most one letter, and fails iff a two-element type embeds, so the least branching alphabet size is 2, the size of `OntologicalStates` and MP-1's least prime. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the alphabet of the history tree; its step is single-valued iff the alphabet has at most one letter, and fails iff a two-element type embeds, so the least branching alphabet size is 2, the size of `OntologicalStates` and MP-1's least prime.
 import ZeroParadox.Valuation.Padic
 import ZeroParadox.Order.HistoryTree
 import Mathlib.Tactic

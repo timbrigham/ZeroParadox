@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the 3-regular tree of closed balls of `ℚ_[2]`, the corpus `tree` embedded below the ball `ℤ_[2]`, and affine maps that move or fix its root. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the 3-regular tree of closed balls of `ℚ_[2]`, the corpus `tree` embedded below the ball `ℤ_[2]`, and affine maps that move or fix its root.
 import ZeroParadox.Valuation.BoundaryGap
 import ZeroParadox.Valuation.BallLine
 import ZeroParadox.Valuation.RiemannSphere

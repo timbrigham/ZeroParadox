@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): for the coin `trials p hp` on `ℕ → Bool`, the first-step time read against a reference tape `t` has the same law for every `t` iff `p = 1/2`, firing against every `t` is almost sure iff `0 < p < 1`, and the coding bound on compressible tapes holds iff `p = 1/2`; the snap needs only `0 < p ≤ 1`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- for the coin `trials p hp` on `ℕ → Bool`, the first-step time read against a reference tape `t` has the same law for every `t` iff `p = 1/2`, firing against every `t` is almost sure iff `0 < p < 1`, and the coding bound on compressible tapes holds iff `p = 1/2`; the snap needs only `0 < p ≤ 1`.
 import ZeroParadox.Information.Dial
 import Mathlib.Probability.Moments.Covariance
 import Mathlib.Tactic

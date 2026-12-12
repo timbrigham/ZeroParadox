@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): each of the four conjuncts of T-H3 (`th3_snap_all_functors`) read as a fact about a die `Motion` on its own carrier, each fit beside a failing control and a second chart (a reversed motion for (A), (B), (C), trivially for (C) as its property reads only UP, which reversal keeps; an order dual for (A); a swap of summands for (C); a swap of basis vectors for (D)), and two obstructions (not identities) through maps of carriers: (A) into the path motion on `Q₂`, and (A) to (D). Curated results indexed in ZeroParadox/MANIFEST.md.
+-- each of the four conjuncts of T-H3 (`th3_snap_all_functors`) read as a fact about a die `Motion` on its own carrier, each fit beside a failing control and a second chart (a reversed motion for (A), (B), (C), trivially for (C) as its property reads only UP, which reversal keeps; an order dual for (A); a swap of summands for (C); a swap of basis vectors for (D)), and two obstructions (not identities) through maps of carriers: (A) into the path motion on `Q₂`, and (A) to (D).
 import ZeroParadox.Multihomed.CategoricalBridge
 import ZeroParadox.Ordinal.Incompleteness
 import ZeroParadox.Valuation.BranchingSnapChain
@@ -10,8 +10,6 @@ import Mathlib.Tactic
 
 /-!
 # T-H3 in the die: four conjuncts as facts about motions, with controls and two obstructions
-
-Experimental probe, not a finalized layer; results are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

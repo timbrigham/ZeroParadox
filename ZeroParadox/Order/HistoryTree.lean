@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the history tree, words in the prefix order with one-letter extension as the step; no word steps only to itself; given a letter, length carries it onto ℕ with successor and the constant map onto the one-point loop; meets are longest common prefixes, incomparable words have no upper bound. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the history tree, words in the prefix order with one-letter extension as the step; no word steps only to itself; given a letter, length carries it onto ℕ with successor and the constant map onto the one-point loop; meets are longest common prefixes, incomparable words have no upper bound.
 import ZeroParadox.Die
 import ZeroParadox.Settheory.Wall
 import Mathlib.Tactic

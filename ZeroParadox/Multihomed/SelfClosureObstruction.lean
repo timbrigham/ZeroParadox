@@ -1,5 +1,5 @@
 /-
-# Self-Closure Obstructions: the wall-side mirror of the diagonal fixed point (experimental probe)
+# Self-Closure Obstructions: the wall-side mirror of the diagonal fixed point
 
 `AbstractSelfApp` (`ZeroParadox/Computability/SelfApp.lean`) abstracts the FIXED POINT — the
 self-application that closes on ⊥. This file abstracts its OBSTRUCTION. `Reading:` the walls of the
@@ -20,7 +20,7 @@ it does NOT claim the walls are one object — that would be the very cross-fram
 blocks (MC-1). Shapes 1 and 2 are the walls of ⊥'s two faces (fixed point + limit); shape 3 is the
 wall of the seam.
 
-EXPERIMENTAL; physics-silent.
+physics-silent.
 -/
 import ZeroParadox.Settheory.Wall
 import ZeroParadox.Reals.OrderedField

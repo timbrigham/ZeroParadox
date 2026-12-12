@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): one collapse lemma in two forms (a step-carrying map is constant when every source point has a path of steps to one point whose image has no other entry, or one source point steps to every point and its image has at most one successor) and the loop obstruction, with six legacy results read through them, each beside a failing control. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- one collapse lemma in two forms (a step-carrying map is constant when every source point has a path of steps to one point whose image has no other entry, or one source point steps to every point and its image has at most one successor) and the loop obstruction, with six legacy results read through them, each beside a failing control.
 import ZeroParadox.Multihomed.OrbitDie
 import ZeroParadox.Valuation.ScaleRealization
 import ZeroParadox.Ordinal.Incompleteness
@@ -9,8 +9,6 @@ import Mathlib.Tactic
 
 /-!
 # The collapse family in the die: one lemma in two forms, six legacy results, with controls
-
-Experimental probe, not a finalized layer; results are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

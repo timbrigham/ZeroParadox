@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): in the execution chart, the two poles under a step function σ → Option σ, departing (stepping onward) and staying (halted or looping in place), also at MachinePhase with the step function free; in the halting chart, the dial-zero pole of the waiting computation toComp (det w), where halting is the step off and never halting the stay. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- in the execution chart, the two poles under a step function σ → Option σ, departing (stepping onward) and staying (halted or looping in place), also at MachinePhase with the step function free; in the halting chart, the dial-zero pole of the waiting computation toComp (det w), where halting is the step off and never halting the stay.
 import ZeroParadox.Order.Snap
 import ZeroParadox.Computability.Occurrence
 import ZeroParadox.Information.PoleWithinEnsemble

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bridge): our `trials` and `MLRandom` against Milovanov's `kolmogorov-complexity-lean` (commit 7e71116), to cite its entropy-rate theorems and its prefix-complexity Levin–Schnorr criterion. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- our `trials` and `MLRandom` against Milovanov's `kolmogorov-complexity-lean` (commit 7e71116), to cite its entropy-rate theorems and its prefix-complexity Levin–Schnorr criterion.
 import ZeroParadox.Information.TwoRequirements
 import KolmogorovMathlib.Entropy.Complexity.RandomSequences
 import KolmogorovMathlib.MonotoneComplexity.LevinSchnorr.Criteria

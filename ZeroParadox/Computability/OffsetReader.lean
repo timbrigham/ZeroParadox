@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the offset reader (decode a program from the tape at offset `k` with `gapDecode`, run it with `codeStep`), its law at every fixed offset, its run as a valid trace, and the prefix (history) order on machine runs. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the offset reader (decode a program from the tape at offset `k` with `gapDecode`, run it with `codeStep`), its law at every fixed offset, its run as a valid trace, and the prefix (history) order on machine runs.
 import ZeroParadox.Computability.GapDecoder
 import ZeroParadox.Computability.UniversalChoiceFree
 import ZeroParadox.Computability.Occurrence

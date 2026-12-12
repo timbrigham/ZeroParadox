@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the pointwise join of two tapes has the earlier first hitting time, and its run is Mathlib's race `Computation.orElse` of the two runs; on `End` the join has the minimum depth; the meet has no such law. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the pointwise join of two tapes has the earlier first hitting time, and its run is Mathlib's race `Computation.orElse` of the two runs; on `End` the join has the minimum depth; the meet has no such law.
 import ZeroParadox.Information.TapeHalting
 import Mathlib.Tactic
 

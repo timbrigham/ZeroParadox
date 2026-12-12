@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the depth `endVal` on `End` as the first hitting time `det` of its digit tape, read in `ℕ∞`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the depth `endVal` on `End` as the first hitting time `det` of its digit tape, read in `ℕ∞`.
 import ZeroParadox.Category.IgnoranceSeam
 import ZeroParadox.Valuation.CellsJoint
 import ZeroParadox.Valuation.Scale

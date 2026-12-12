@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): one tape-to-program decoder (the gap after the start bit, read as a code number) and the predicate "reaches every code" it witnesses. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- one tape-to-program decoder (the gap after the start bit, read as a code number) and the predicate "reaches every code" it witnesses.
 import ZeroParadox.Information.StartBit
 import ZeroParadox.Computability.Kleene
 import Mathlib.Tactic

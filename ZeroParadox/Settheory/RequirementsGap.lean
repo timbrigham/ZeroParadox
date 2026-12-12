@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the instance-vs-requirements gap ("can only characterize, never pin the instance") as an instance of the μ/ν fixed-point fork. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the instance-vs-requirements gap ("can only characterize, never pin the instance") as an instance of the μ/ν fixed-point fork.
 
 import ZeroParadox.Settheory.FixedPointFork
 import ZeroParadox.Settheory.ForkFrameChange
@@ -8,9 +8,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The instance-vs-requirements gap as a fork instance (probe)
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

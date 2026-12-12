@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the floor base-2 logarithm of the 2-adic norm is minus the 2-adic valuation, on all of ℤ_[2] with 0 sent to ⊥ of `WithBot ℤ`; it loses nothing on the 2-adic norm image and is lossy on ℝ. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the floor base-2 logarithm of the 2-adic norm is minus the 2-adic valuation, on all of ℤ_[2] with 0 sent to ⊥ of `WithBot ℤ`; it loses nothing on the 2-adic norm image and is lossy on ℝ.
 import ZeroParadox.Information.Dial
 import Mathlib.Tactic
 

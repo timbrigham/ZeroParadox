@@ -1,4 +1,4 @@
--- EXPERIMENTAL (branch scaffolding): functions on depth-`n` binary words as the `n`-fold tensor power of `Fin 2 → ℝ`; Walsh products and word indicators as pure tensors; the level-wise Hadamard as the `n`-fold Kronecker power. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- functions on depth-`n` binary words as the `n`-fold tensor power of `Fin 2 → ℝ`; Walsh products and word indicators as pure tensors; the level-wise Hadamard as the `n`-fold Kronecker power.
 import ZeroParadox.Information.WalshCoin
 import ZeroParadox.State.QubitCHSH
 import ZeroParadox.Valuation.PadicTree

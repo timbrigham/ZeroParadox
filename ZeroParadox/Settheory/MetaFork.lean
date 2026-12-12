@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the meta-level of the instance-vs-requirements fork — the "double dereference", the fork recurring on the space of a characterization's own witnesses. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the meta-level of the instance-vs-requirements fork — the "double dereference", the fork recurring on the space of a characterization's own witnesses.
 
 import ZeroParadox.Settheory.RequirementsGap
 import Mathlib.Tactic
@@ -7,9 +7,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # The meta-level fork — the double dereference (probe)
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

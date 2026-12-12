@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the start bit and end bit of a tape `ℕ → Bool`, and the tapes whose tail from some position on is ⊥ of `ℕ → Bool` as one countable set, the local floors read as tapes. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the start bit and end bit of a tape `ℕ → Bool`, and the tapes whose tail from some position on is ⊥ of `ℕ → Bool` as one countable set, the local floors read as tapes.
 import ZeroParadox.Valuation.TowerTape
 import Mathlib.Tactic
 

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): list reversal on the history tree; it is a relation isomorphism from the prefix order to the suffix order and a strict isomorphism of motions from the branch end under a policy to the stack tree under the policy precomposed with reversal; on one prefix tree any two policies give strictly isomorphic motions, by a per-node relabelling of letters. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- list reversal on the history tree; it is a relation isomorphism from the prefix order to the suffix order and a strict isomorphism of motions from the branch end under a policy to the stack tree under the policy precomposed with reversal; on one prefix tree any two policies give strictly isomorphic motions, by a per-node relabelling of letters.
 import ZeroParadox.Order.HistoryTree
 import Mathlib.Tactic
 

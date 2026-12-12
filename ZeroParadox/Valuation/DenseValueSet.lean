@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the value set of the 2-adic complex numbers ℂ_[2] is densely ordered, so total disconnectedness does not give a first step; ℚ_[2] is the discrete control. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the value set of the 2-adic complex numbers ℂ_[2] is densely ordered, so total disconnectedness does not give a first step; ℚ_[2] is the discrete control.
 import ZeroParadox.Order.CoverGap
 import Mathlib.NumberTheory.Padics.Complex
 import Mathlib.NumberTheory.Padics.LocalField

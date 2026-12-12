@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the local floor `localBotEnd v` as ⊥ of `ℕ → Bool` on its subtape, and a whole local tower packed into one end of `End` by `natDirsOrderIso`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the local floor `localBotEnd v` as ⊥ of `ℕ → Bool` on its subtape, and a whole local tower packed into one end of `End` by `natDirsOrderIso`.
 import ZeroParadox.Information.PoleWithinEnsemble
 import ZeroParadox.Valuation.OneWayFlow
 import ZeroParadox.Valuation.Interleave

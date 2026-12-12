@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): Adámek–Milius–Moss Example 8.8, a Set functor preserving monomorphisms but not inverse images, with a recursive coalgebra that is not well-founded. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- Adámek–Milius–Moss Example 8.8, a Set functor preserving monomorphisms but not inverse images, with a recursive coalgebra that is not well-founded.
 import ZeroParadox.Category.RecursiveWellFoundedCat
 import Mathlib.Tactic
 

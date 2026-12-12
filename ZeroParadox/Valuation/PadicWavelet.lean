@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): on ℤ_p, a primitive level-n character restricted to a ball of radius p^(-j) with j < n has integral zero and is an eigenfunction of D^α on ℤ_p (the `vladimirov` operator, not the ℚ_p one) with the level-n eigenvalue of the bare character, whatever the ball's centre; character-times-ball functions on disjoint balls are orthogonal. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- on ℤ_p, a primitive level-n character restricted to a ball of radius p^(-j) with j < n has integral zero and is an eigenfunction of D^α on ℤ_p (the `vladimirov` operator, not the ℚ_p one) with the level-n eigenvalue of the bare character, whatever the ball's centre; character-times-ball functions on disjoint balls are orthogonal.
 import ZeroParadox.Valuation.PadicBallWave
 import Mathlib.Tactic
 

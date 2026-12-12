@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the overlap condition of TH3Die's (A)-(D) obstruction, and complex scaling `z ↦ c z` on `OnePoint ℂ` as a limit motion, read against the topological classification of Möbius (linear) maps: modulus and angle invisible to conjugacy for `‖c‖ ≠ 1`; at `‖c‖ = 1`, `c` and `conj c` conjugate (that conjugacy separates the rest is Rybalkina–Sergeichuk Lemma 2.1, literature, not proved here); and, for periodic maps (`c` a root of unity), the strict isomorphism of motions (`Motion.StrictIso`, the die isomorphism) seeing exactly conjugacy by a bare bijection, irrational rotations not covered. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the overlap condition of TH3Die's (A)-(D) obstruction, and complex scaling `z ↦ c z` on `OnePoint ℂ` as a limit motion, read against the topological classification of Möbius (linear) maps: modulus and angle invisible to conjugacy for `‖c‖ ≠ 1`; at `‖c‖ = 1`, `c` and `conj c` conjugate (that conjugacy separates the rest is Rybalkina–Sergeichuk Lemma 2.1, literature, not proved here); and, for periodic maps (`c` a root of unity), the strict isomorphism of motions (`Motion.StrictIso`, the die isomorphism) seeing exactly conjugacy by a bare bijection, irrational rotations not covered.
 import ZeroParadox.Multihomed.TH3Die
 import ZeroParadox.Multihomed.LimitMotion
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
@@ -10,9 +10,6 @@ import Mathlib.Tactic
 
 /-!
 # The bend: the overlap condition, and complex scaling as a limit motion
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

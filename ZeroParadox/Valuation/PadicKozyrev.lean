@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): a genuine eigenfunction of the ℤ_p Taibleson–Vladimirov operator D^α — the level-1 p-adic additive character, with eigenvalue 1. Unlike the ball indicators of PadicVladimirov §IV, where D^α is evaluated at one point and no eigenvalue is claimed, this is a true eigenfunction, and the character orthogonality ∫χ=0 (the "crane") is exactly what closes the computation. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- a genuine eigenfunction of the ℤ_p Taibleson–Vladimirov operator D^α — the level-1 p-adic additive character, with eigenvalue 1. Unlike the ball indicators of PadicVladimirov §IV, where D^α is evaluated at one point and no eigenvalue is claimed, this is a true eigenfunction, and the character orthogonality ∫χ=0 (the "crane") is exactly what closes the computation.
 import ZeroParadox.Valuation.PadicVladimirov
 import ZeroParadox.Valuation.PadicCharacter
 import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
@@ -8,9 +8,6 @@ set_option maxHeartbeats 400000
 
 /-!
 # A genuine eigenfunction of D^α: the level-1 p-adic character
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

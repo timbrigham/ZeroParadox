@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): a concrete family satisfying ZP-I's `IsDepthChain`, and a gauge for what that does NOT buy. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- a concrete family satisfying ZP-I's `IsDepthChain`, and a gauge for what that does NOT buy.
 
 import ZeroParadox.Valuation.SemilatticeInstance
 import ZeroParadox.Valuation.InfinitudeFloor

@@ -1,5 +1,5 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the untyped lambda term Omega in the die's
--- Quine-atom role, under full beta and under head beta. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the untyped lambda term Omega in the die's
+-- Quine-atom role, under full beta and under head beta.
 
 import ZeroParadox.Die
 

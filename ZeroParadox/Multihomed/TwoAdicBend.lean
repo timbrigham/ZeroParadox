@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): multiplier maps `z ↦ c z` on `OnePoint ℚ_[2]` up to topological conjugacy, the 2-adic companion to BendDie: the discrete twist `u ^ v(z) * z`, every multiplier with `‖c‖ ≠ 1` conjugate to `×2`, four commuting flips, four multipliers on ℂ, and attracting and repelling fixed points of a multiplier map on `OnePoint K`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- multiplier maps `z ↦ c z` on `OnePoint ℚ_[2]` up to topological conjugacy, the 2-adic companion to BendDie: the discrete twist `u ^ v(z) * z`, every multiplier with `‖c‖ ≠ 1` conjugate to `×2`, four commuting flips, four multipliers on ℂ, and attracting and repelling fixed points of a multiplier map on `OnePoint K`.
 import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Valuation.RiemannSphere
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
@@ -6,9 +6,6 @@ import Mathlib.Tactic
 
 /-!
 # The 2-adic bend: multiplier maps on `OnePoint ℚ_[2]` up to topological conjugacy
-
-Experimental probe in the bottom-diagram mapping campaign — not a finalized layer. Curated results
-are indexed in ZeroParadox/MANIFEST.md.
 
 ## Engineer's Take
 

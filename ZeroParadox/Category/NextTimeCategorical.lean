@@ -1,6 +1,5 @@
--- EXPERIMENTAL (branch scaffolding): the categorical form of the next-time operator, and the bridge
--- to the concrete one. Curated/load-bearing results are indexed in ZeroParadox/BottomCannotBe.lean
--- and classified in ZeroParadox/MANIFEST.md.
+-- the categorical form of the next-time operator, and the bridge
+-- to the concrete one.
 import ZeroParadox.Category.WellFoundedCoalgebra
 import ZeroParadox.Settheory.ForkSchema
 import Mathlib.CategoryTheory.Subobject.Types

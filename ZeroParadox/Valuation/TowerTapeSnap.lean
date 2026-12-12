@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the tower tape `towerTape [] x`, read through `tapeIso` as a tape `ℕ → Bool`, fed to `t_snap_of_fires_once` tape by tape and for `trials p hp`-almost every seed; and the control that, if `0 < p ≤ 1`, the tower tapes themselves form a `trials p hp`-null set. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the tower tape `towerTape [] x`, read through `tapeIso` as a tape `ℕ → Bool`, fed to `t_snap_of_fires_once` tape by tape and for `trials p hp`-almost every seed; and the control that, if `0 < p ≤ 1`, the tower tapes themselves form a `trials p hp`-null set.
 import ZeroParadox.Valuation.TowerTape
 import Mathlib.Tactic
 

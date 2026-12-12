@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): each local tower of `LocalFloor` is the orbit of one local push, whose only fixed point is the local floor. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- each local tower of `LocalFloor` is the orbit of one local push, whose only fixed point is the local floor.
 import ZeroParadox.Valuation.Interleave
 import Mathlib.Data.List.GetD
 import Mathlib.Tactic

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): plain and conditional Kolmogorov complexity against an `InfinitudeFloor` complexity `cx` on ℕ, with computability of `cx` an explicit hypothesis; the bound from object to `cx` holds, the bound back fails on an infinite fibre of `cx`, and both hold along `2 ^ k`. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- plain and conditional Kolmogorov complexity against an `InfinitudeFloor` complexity `cx` on ℕ, with computability of `cx` an explicit hypothesis; the bound from object to `cx` holds, the bound back fails on an infinite fibre of `cx`, and both hold along `2 ^ k`.
 import ZeroParadox.Valuation.InfinitudeFloor
 import ZeroParadox.Valuation.PricedPadicInterface
 import ZeroParadox.Ordinal.DyadicCollapse

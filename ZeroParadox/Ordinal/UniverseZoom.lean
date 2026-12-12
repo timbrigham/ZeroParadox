@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): one universe of ordinals seen from the next, `Ordinal.univ` as a fixed point of `α ↦ ω^α`, and one construction giving ε₀ at the floor `{0}` and `Ordinal.univ` at the floor of all lifted ordinals. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- one universe of ordinals seen from the next, `Ordinal.univ` as a fixed point of `α ↦ ω^α`, and one construction giving ε₀ at the floor `{0}` and `Ordinal.univ` at the floor of all lifted ordinals.
 import ZeroParadox.Ordinal.Epsilon0LeastFP
 import ZeroParadox.Order.UpAndOver
 import Mathlib.SetTheory.Ordinal.Veblen

@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the join map x ↦ x ⊔ a as the closure operator whose closed points are the up-set of a, read as a position and as a motion. Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the join map x ↦ x ⊔ a as the closure operator whose closed points are the up-set of a, read as a position and as a motion.
 import ZeroParadox.Order.Snap
 import ZeroParadox.Ordinal.SnapNucleus
 import ZeroParadox.Die

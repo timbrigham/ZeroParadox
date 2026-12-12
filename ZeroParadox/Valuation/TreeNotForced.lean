@@ -1,4 +1,4 @@
--- EXPERIMENTAL (bottom-diagram probe, not a finalized layer): the glb, first-step and atom hypotheses at ⊥, with strong atomicity of the whole order, do not force a binary tree above it; depth at every element with strong atomicity does, one way (sufficient, not necessary). Curated results indexed in ZeroParadox/MANIFEST.md.
+-- the glb, first-step and atom hypotheses at ⊥, with strong atomicity of the whole order, do not force a binary tree above it; depth at every element with strong atomicity does, one way (sufficient, not necessary).
 import ZeroParadox.Valuation.CellsJoint
 import Mathlib.Order.WellQuasiOrder
 import Mathlib.Order.Atoms
