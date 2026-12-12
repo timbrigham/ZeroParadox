@@ -3,8 +3,7 @@
 
 Ground truth is the tree itself: every `ZeroParadox/**/*.lean` file is grouped by
 its domain folder and titled from its `# ...` module-docstring header. The editorial preamble (the
-central-claim framing) is a fixed string, carried verbatim from the hand-written
-original with only the reorg-dead filenames corrected.
+central-claim framing) is a fixed string.
 
 So the manifest can no longer drift on a file move/rename/add — rerun it.
 
@@ -23,7 +22,7 @@ PREAMBLE = """# ZeroParadox Lean sources - manifest
 
 This folder holds the Lean 4 formalization for the Zero Paradox framework.
 
-This material grew out of a broader exploratory arc that is kept privately. The speculative interpretation behind it is deliberately not part of this repository.
+This material grew out of a broader exploratory arc that is kept privately; only the rigorous, review-cleared Lean is surfaced here. The speculative interpretation behind it is deliberately not part of this repository.
 
 The single best entry point is **`ZeroParadox/BottomCannotBe.lean`**: a machine-checked index that
 gathers the established results about the bottom role (in its § ROLE: "⊥ is a position in a structure (a

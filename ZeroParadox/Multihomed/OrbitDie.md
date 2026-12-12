@@ -1,8 +1,7 @@
 # OrbitDie — the orbit family as die motions
 
 Ride-along companion to `ZeroParadox/Multihomed/OrbitDie.lean`.
-Curated results are indexed in
-`ZeroParadox/MANIFEST.md` and `ZeroParadox/DieCannotBe.lean` § XXXIII.
+Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXIII.
 
 ## Formal Overview (AI-assisted)
 

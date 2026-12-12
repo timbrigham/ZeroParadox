@@ -1,8 +1,7 @@
 # TH3Die — T-H3's four conjuncts as die motions
 
 Ride-along companion to `ZeroParadox/Multihomed/TH3Die.lean`.
-Curated results are indexed in
-`ZeroParadox/MANIFEST.md` and `ZeroParadox/DieCannotBe.lean` § XXXII.
+Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXII.
 
 ## Formal Overview (AI-assisted)
 
