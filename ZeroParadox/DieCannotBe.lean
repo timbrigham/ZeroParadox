@@ -3824,12 +3824,13 @@ example : (fun i : Fin 3 => i + 1) ≠ (fun i => i + 2) ∧
 #check @ZeroParadox.Pole.trLE_toBelnap_iff       -- Statement: the truth order: fixing `zero` passes up, fixing `infty` passes down
 #check @ZeroParadox.Pole.toBelnap_swap_conj      -- Statement: conjugating by `swap` is Belnap negation, which fixes exactly `b` and `n` (`neg_fixed_iff`)
 #check @ZeroParadox.Pole.fixedSet_surj_iff_em    -- Statement: every `Prop`-valued predicate on `Pole` is some corner's fixed-point predicate iff excluded middle (no axioms)
+#check @ZeroParadox.fixedSet_surj_imp_em        -- Statement: its forward direction on any inhabited type with decidable equality (no axioms)
 -- Reading (cited, not claimed): the encoding is `BelnapFour.toBoolPair` of google-deepmind/formal-papers
 -- (`PaperLib/Order/Lattice/BelnapBilattice.lean`, commit `73c76b4`), whose `isKleeneFixedPoint_iff` is
 -- the formal counterpart of `neg_fixed_iff`; the negation table is Omori and Wansing, "40 years of FDE:
 -- An Introductory Overview", Studia Logica 105 (2017) 1021-1049, § 2.1, pp. 1022-1023, and Cantú and
 -- Figallo, arXiv:2304.11626, Remark 3.1, p. 6. The four corners are the four unary truth functions of `Bool`.
--- Reading: `fixedSet_surj_iff_em` has the standard Brouwerian shape, every subset of a two-point set
+-- Reading: `fixedSet_surj_iff_em` has the Brouwerian shape, every subset of a two-point set
 -- decidable iff excluded middle, quantified over `Prop`, the contrast § XIII draws with Diener § 0.3.
 #check @ZeroParadox.pole_corner_kolmogorov        -- Statement: letterwise on bit strings, every corner's plain complexity bound runs forward; the bound back holds iff the corner is bijective (`ZeroParadox/Computability/IterateComplexity.lean` § IV)
 #check @ZeroParadox.towerToZp2Hom                -- Statement: `cnfToZp2` maps the steps of `ofFun omegaPowNote` on `NONote` to those of `ofFun towerImageStep` on ℤ_[2]
