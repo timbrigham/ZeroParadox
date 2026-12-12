@@ -137,7 +137,8 @@ element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at
   and Bruhat–Tits Λ-trees", arXiv:1609.07800v2 (2017), p. 16, Remark 4.9: over a complete, algebraically closed
   field `K` (the setting of their Theorem 4.8) of characteristic `0` with residue characteristic `p`,
   the closure of the orbit of `0` under
-  `t ↦ t + 1` is `ℤ_p`, and every orbit closure in `P¹(K)` is a translate of `ℤ_p`, hence compact. Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1
+  `t ↦ t + 1` is `ℤ_p`, and the orbit closure of every point of `K` is a translate of `ℤ_p`, hence
+  compact (they write "for any `p ∈ P¹(K)`"; the orbit of `∞` is `{∞}`). Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1
   (2015): p. 10, § 3, the classification of non-identity elements of `PSL(2, ℂ_p)` as parabolic,
   loxodromic or elliptic, with elliptic split into tame and wild; p. 11, Proposition 3.3(1), a p-adic
   Möbius map is parabolic if it is conjugate to `z ↦ z + 1`; p. 2, Theorem 1.1, the elements of
@@ -184,9 +185,11 @@ element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at
   `spiral_not_mobius_map_conj_scale` that no Möbius map on `OnePoint ℂ` conjugates `z ↦ 2iz` to
   `z ↦ 2z`, while `bend_conj_of_norm_ne_one` conjugates the two scalings by a homeomorphism.
 
-What § XI does on `ℚ_[2]` is formalize known p-adic facts over `OnePoint ℚ_[2]`, identify them with
-Mathlib's `upperRightHom` and `IsParabolic`, and set two of them beside an `ℝ` control: the orbit
-results and the determinant-one result. None of it is a new dynamical fact.
+What § XI does on `ℚ_[2]` is formalize known p-adic facts over `OnePoint ℚ_[2]` and identify them
+with Mathlib's `upperRightHom` and `IsParabolic`. It has three `ℝ` control `example`s: the orbit of
+`0` under `x ↦ x + 1` and under `x ↦ x - 1`, set beside the orbit results; a nonzero translation
+moving every closed ball about `0`, set beside the ball-fixing result; and `diag(√2, √2⁻¹)`, set
+beside the determinant-one result. None of it is a new dynamical fact.
 
 - **No translation orbit from a point of `ℚ_[2]` runs to `∞`.** (`∞` itself is fixed, `rShift_infty`.) On `OnePoint ℝ` the orbit of `0` under
   `x ↦ x + 1` tends to `∞`, and so does the orbit of `0` under `x ↦ x - 1` (the `ℝ` control
@@ -200,11 +203,14 @@ results and the determinant-one result. None of it is a new dynamical fact.
   each closed disk of radius `1` (Fan–Fan–Liao–Wang § 4.2, above), and from the compact orbit
   closures of Samaniego–Xarles Remark 4.9 (above).
 - **The orbit of `0` under `x ↦ x + 1` returns toward `0`.** Along the steps `2 ^ k` it tends to `0`
-  of `ℚ_[2]` (`q2_shift_orbit_pow_two_tendsto_zero`), since `‖2 ^ k‖ → 0`; for every `d` and every `x`
-  of `ℚ_[2]`, the orbit of `x` under `rShift d` tends to `x` along the same steps
-  (`q2_shift_orbit_pow_two_tendsto_start`). It is the corpus's odometer orbit, dense in `ℤ_[2]`
-  (`denseRange_odometer_orbit`, `ZeroParadox/Valuation/PadicErgodic.lean`). On `OnePoint ℝ` the same
-  orbit tends to `∞` instead (the `ℝ` control `example`). The closest Lean prior art located is in
+  of `ℚ_[2]` (`q2_shift_orbit_pow_two_tendsto_zero`), since `‖2 ^ k‖ → 0`. This orbit of `0` is the
+  corpus's odometer orbit, dense in `ℤ_[2]` (`denseRange_odometer_orbit`,
+  `ZeroParadox/Valuation/PadicErgodic.lean`); on `OnePoint ℝ` the orbit of `0` under `x ↦ x + 1` tends
+  to `∞` instead (the `ℝ` control `example`). More generally, for every `d` and every `x` of `ℚ_[2]`,
+  the orbit of `x` under `rShift d` tends to `x` along the steps `2 ^ k`
+  (`q2_shift_orbit_pow_two_tendsto_start`). The closest Lean prior art located as of 2026-12-12 (the
+  prior-art gate of that date: GitHub code search for Lean with the phrasings "OnePoint Padic Tendsto
+  iterate" and "odometer padic recurrent", two LeanExplore phrasings, three theoremsearch phrasings) is in
   SauersML/group-approximation (commit b4cbab6,
   `GroupApproximation/Manuscript/NonMF/Full/ClopenShrink/Sharpness.lean`, read at source):
   `GroupApproximation.Full.NM11.exists_natCast_mem_of_mem_nhds`, every neighbourhood of `0` in `ℤ_[2]`
@@ -230,6 +236,14 @@ results and the determinant-one result. None of it is a new dynamical fact.
   obstruction is TauCeti's `Matrix.ProjectiveSpecialLinearGroup.exists_conj_upperRightHom_of_smul_infty`
   (`ProjectiveLine.lean`, commit 9f9b83d, read at source): conjugation by an element of `PSL(2, K)`
   fixing `∞` rescales every translation by the same nonzero square.
+- **Translation and the balls about `0`.** `x ↦ x + d` maps the closed ball of radius `2 ^ (-n)` about
+  `0` of `ℚ_[2]` onto itself iff `d` lies in it (`add_image_ballLine_iff`,
+  `ZeroParadox/Valuation/BallLine.lean` § VI); on the tree of balls, `shift_fixes_axis_iff`
+  (`ZeroParadox/Valuation/BallTree.lean` § XVI). Against it, the `ℝ` control `example` in § XI: a
+  nonzero translation of `ℝ` moves every closed ball about `0`. Compare Casselman's Proposition 8.1(a),
+  as summarised above. So a translation fixes a vertex of the tree, which is TauCeti's
+  `TauCeti.GTree.IsElliptic`, and on `OnePoint ℚ_[2]`, for `d ≠ 0`, it fixes `∞` only
+  (`rShift_fixed_iff`). The tree-side prior art is in the § XVI header of `BallTree.lean`.
 
 `Reading:` the names "gap", "lens" (`rLens`, with "power `P`"), "focal point" and "2f" (`ffSys`) are
 optics vocabulary only.

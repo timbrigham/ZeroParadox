@@ -4851,6 +4851,22 @@
           "run_id": "rc-f53a7c9e-DCBP5-2026-11-19"
         },
         {
+          "blind_reading": "Borel factorization over any field.",
+          "decl": "example@L1414",
+          "elaborated_type": "∀ {K : Type u_1} [inst : Field K] (a b d : K), d ≠ 0 → !![a, b; 0, d] = !![1, b / d; 0, 1] * !![a, 0; 0, d] (re-elaborated as zpExample_L1414)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "02dd9085-5bc7-5c60-87b7-419616dc2de0",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1414,
+          "line_sha256": "6fcf64e748861d51719b45b5e2b56d1b4cd51389e4f0694afb42eb4607cb0b0f",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "On Finset Bool, an oscillating non-monotone run has univ as unattained sup and least fixed point, yet nothing is a unique pinned limit.",
           "decl": "example@L4884",
           "elaborated_type": "((ZeroParadox.Motion.ofFun fun x =>\n        if x = Finset.univ then Finset.univ else if x = {false} then {true} else {false}).IsRun\n    fun n => if n % 2 = 0 then {false} else {true}) ∧\n  (IsLUB (Set.range fun n => if n % 2 = 0 then {false} else {true}) Finset.univ ∧\n      (Finset.univ ∉ Set.range fun n => if n % 2 = 0 then {false} else {true}) ∧\n        IsLeast {x | (if x = Finset.univ then Finset.univ else if x = {false} then {true} else {false}) = x}\n          Finset.univ) ∧\n    (¬Monotone fun n => if n % 2 = 0 then {false} else {true}) ∧\n      ∀ (c : Finset Bool),\n        ¬ZeroParadox.PinnedLimitUnique\n            (fun x => if x = Finset.univ then Finset.univ else if x = {false} then {true} else {false})\n            (fun n => if n % 2 = 0 then {false} else {true}) c",
@@ -5475,6 +5491,22 @@
           "run_id": "rc-0070f2e0-UpAndOver-2026-11-21"
         },
         {
+          "blind_reading": "Big-cell Bruhat factorization over any field (matrix identity).",
+          "decl": "example@L1407",
+          "elaborated_type": "∀ {K : Type u_1} [inst : Field K] (a b c d : K), c ≠ 0 → !![a, b; c, d] = !![1, a / c; 0, 1] * !![(b * c - a * d) / c, 0; 0, c] * !![0, 1; 1, 0] * !![1, d / c; 0, 1] (re-elaborated as zpExample_L1407)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "03313d91-d22b-595f-8ef6-2af589345b87",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1407,
+          "line_sha256": "facc3849c2ecbfdaf4c1e1497cba6bda248a366ffc70409289fa108bc0812a1d",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "The pointwise order on binary sequences is inclusion of the sets of true positions.",
           "decl": "ZeroParadox.NInf.tape_le_iff",
           "elaborated_type": "∀ (r r' : ℕ → Bool), r ≤ r' ↔ ∀ (i : ℕ), r i = true → r' i = true",
@@ -6065,6 +6097,22 @@
           "registry_id": "bcf8a5e5-8804-4686-86a8-e65eb55db187",
           "registry_id_reason": null,
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "No determinant-one matrix over Q2 acts as z to 2z: 2 is not a square in Q2 (valuation parity). Control over the reals: example L1508.",
+          "decl": "ZeroParadox.no_det_one_rScale_one",
+          "elaborated_type": "¬∃ g, (↑g).det = 1 ∧ ∀ (z : ZeroParadox.Sphere), g • z = ZeroParadox.rScale 1 z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "03861cae-4c02-57a4-a414-b9fdc0d8362e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "f41a01e967bab000ceb30a4ba5cec600be129c4485f2c432027ca4f37770b241",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "e85468a9-5b41-45e3-a036-e8076bb00b12",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "Control: ffSys 1 differs from rInv at 1.",
@@ -47667,6 +47715,22 @@
           "run_id": "rc-27b90a3d-r2-DIEP3-2026-11-22"
         },
         {
+          "blind_reading": "No translation orbit converges to infinity in Q2. The ball bound max(|x|,|d|) is now stated by example L1358. Non-instance: the reals (example L1305). The proof is Q2-specific; the generalization to any nonarchimedean proper field is a new theorem, not reach of this one.",
+          "decl": "ZeroParadox.q2_shift_orbit_bounded_not_to_infty",
+          "elaborated_type": "∀ (d x : ℚ_[2]), ¬Filter.Tendsto (fun n => (ZeroParadox.rShift d)^[n] ↑x) Filter.atTop (nhds OnePoint.infty) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "1c6840b2-80e4-54b6-a58b-5cea482f719e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9f6da44cc5f2ffcc3725dc3044772e34b0f9534c23ab4a2b9c55eaceaacd1610",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "83728bd4-65ad-4494-9ca9-950daaae9285",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "N has no top under max/0, yet the constant-zero sequence is a state sequence that is not strict.",
           "decl": "example@L312",
           "elaborated_type": "ZeroParadox.ZPSemilattice.HasNoTop ℕ ∧\n  (ZeroParadox.ZPSemilattice.IsStateSequence fun x => 0) ∧ ¬ZeroParadox.ZPSemilattice.IsStrictStateSequence fun x => 0",
@@ -47713,6 +47777,22 @@
           "registry_id": "96975f40-4bc8-4d7a-9dfe-fd0645ca24ba",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP6-2026-11-19"
+        },
+        {
+          "blind_reading": "Strict ultrametric law in valuation form (norm form Padic.add_eq_max_of_ne).",
+          "decl": "ZeroParadox.shift_val_far",
+          "elaborated_type": "∀ {x d : ℚ_[2]}, x ≠ 0 → x.valuation < d.valuation → (x + d).valuation = x.valuation (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "1c7025cb-81a4-5dc6-a32f-ed2172ec5517",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "eba7a76701a24ef7072884ceda0ff2675d6d726f4e774f1b6723c6ced9f1762f",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "e07d6c27-2b9a-4b81-b972-b2e15202ba85",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "Recursion equation for the fuelled valuation.",
@@ -51873,6 +51953,22 @@
           "registry_id": "7c3aac42-8190-433b-ba4c-3efb1265713d",
           "registry_id_reason": null,
           "run_id": "bd-B21-2026-11-16"
+        },
+        {
+          "blind_reading": "Along times 2^k the orbit of 0 under +1 returns to 0; special case of _start.",
+          "decl": "ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero",
+          "elaborated_type": "Filter.Tendsto (fun k => (ZeroParadox.rShift 1)^[2 ^ k] ↑0) Filter.atTop (nhds ↑0) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "1ed26b01-63dd-5457-83c3-68ef87c7b829",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "112a8a3b648db6cf90f7026baa31be4fa74253e86170c8fa26d21f2f1ed37743",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "724b837d-fc61-4069-815f-990813724f95",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "Under the total relation on Unit the point steps only to itself; under the empty relation no point does.",
@@ -69011,6 +69107,22 @@
           "run_id": "rc-8ef2632b-DCBP1-2026-11-21"
         },
         {
+          "blind_reading": "SL2 Weyl-element relation over any field.",
+          "decl": "example@L1422",
+          "elaborated_type": "∀ {K : Type u_1} [inst : Field K] (t : K), t ≠ 0 → !![1, t; 0, 1] * !![1, 0; -t⁻¹, 1] * !![1, t; 0, 1] = !![0, t; -t⁻¹, 0] (re-elaborated as zpExample_L1422)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "294b8fa1-c488-5cba-9a39-2171968cba35",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1422,
+          "line_sha256": "a488ab4a4ab0be755fec238d1453769e3166a3d82abf2a4c05a947c2828de9c1",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "If g s is halted or idle in a three-valued step codomain, s has no step.",
           "decl": "example@L2355",
           "elaborated_type": "∀ {σ : Type} (g : σ → ZeroParadox.TriStep σ) (s : σ),\n  g s = ZeroParadox.TriStep.halted ∨ g s = ZeroParadox.TriStep.idle →\n    (ZeroParadox.Motion.ofTotal id ⋯ fun a b => g a = ZeroParadox.TriStep.step b).NoStepAt s",
@@ -70577,6 +70689,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-26e2ba68-DXII-DCBP3-2026-11-27"
+        },
+        {
+          "blind_reading": "No Moebius map conjugates z to 2iz to z to 2z, while bend_conj_of_norm_ne_one gives a homeomorphism that does. Matrix-plus-kernel implies map; the map form is now proved, not cited (round-2 note item 8 is superseded).",
+          "decl": "ZeroParadox.spiral_not_mobius_map_conj_scale",
+          "elaborated_type": "¬∃ g, ∀ (z : OnePoint ℂ), g • (ZeroParadox.lmScale (2 * Complex.I) ⋯) z = (ZeroParadox.lmScale 2 ⋯) (g • z) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6ad33f02ffac7e3dee98e688aee79d754a47dcc7",
+          "id": "2a666f99-19d8-555d-a296-fe0243854ca0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "62fafe0677c57a0221a32f84f1a97474ddf144d188d1acae744db290eede684d",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "238e56a8-e007-449f-9950-bb4066c6ca30",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "On Bool with the always-true step, only false arrives at false, yet true steps into false.",
@@ -76049,6 +76177,22 @@
           "registry_id": "018c6fe0-cbbc-43b9-8ffd-56ccb45b4665",
           "registry_id_reason": null,
           "run_id": "bd-M1-2026-11-16"
+        },
+        {
+          "blind_reading": "Translation x to x + d on the projective line over Q2, infinity fixed.",
+          "decl": "ZeroParadox.rShift",
+          "elaborated_type": "ℚ_[2] → ZeroParadox.Sphere → ZeroParadox.Sphere (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "2de3b098-79bb-5488-b544-74f8ccf10c09",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "3b2d4d7125b28553a7eca6bb057fbab811f94d8a62841a234ce9fa2550479303",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "8093c308-e3dc-4ae7-98cb-a540c894bc29",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "padId never fixes a code syntactically.",
@@ -110979,6 +111123,22 @@
           "run_id": "rc-d172aa5d-DIEP7-2026-11-22"
         },
         {
+          "blind_reading": "For P nonzero, 0 of Q2 is the unique fixed point (conjugate of rShift_fixed_iff).",
+          "decl": "ZeroParadox.rLens_fixed_iff",
+          "elaborated_type": "∀ (P : ℚ_[2]), P ≠ 0 → ∀ (z : ZeroParadox.Sphere), ZeroParadox.rLens P z = z ↔ z = ↑0 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "42478ca6-67f6-52fb-bed4-c4ad033c6cf6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "18ee5574be84383f23f992f3c669b442752c119e75533d0f3ab4b7b536bd2e7a",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "a1a265a8-9bcb-469e-bea9-7dce9b981ac7",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "On a nonempty S, the common value is unique.",
           "decl": "ZeroParadox.Motion.StageClosure.unique",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {S : Set α} {c d : Part α},\n  M.StageClosure S c → M.StageClosure S d → S.Nonempty → c = d",
@@ -144323,6 +144483,22 @@
           "run_id": "rc-140aea6e-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "Over any field, the kernel of the Moebius action on the projective line is the scalars. Field-generic. The proof consumes only the three points infinity, 0, 1 (reader probe rc3_probe.lean elaborates the three-point form with the same proof); that form is TauCeti.mem_center_of_smul_zero_one_infty_eq_self, which the docstring names. Non-instance: diag(2,1) moves 1 (example L524).",
+          "decl": "ZeroParadox.gl2_eq_smul_one_of_forall_smul_eq_self",
+          "elaborated_type": "∀ {F : Type u_1} [inst : Field F] [inst_1 : DecidableEq F] {g : GL (Fin 2) F}, (∀ (x : OnePoint F), g • x = x) → ∃ t, ↑g = t • 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6ad33f02ffac7e3dee98e688aee79d754a47dcc7",
+          "id": "55ec0adf-8a49-56da-848a-c8cc8fc11688",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8582fc4ec870131b69680efc38bb68ed7fd6dc6f3b9e231a666e84bc3750733f",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "95bd418c-acce-4a9e-92e9-f1205886c177",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "(a,b) ~ (c,d) iff ∃ s,s' ∈ S with s a = s' c and s b = s' d (unfolded in probe).",
           "decl": "ZeroParadox.rel",
           "elaborated_type": "{A : Type u_1} → [inst : CommRing A] → Submonoid A → A × A → A × A → Prop",
@@ -150419,6 +150595,22 @@
           "run_id": "rc-8edea4ab-DIEP1-2026-11-19"
         },
         {
+          "blind_reading": "For f nonzero the composite exchanges 0 of Q2 and infinity.",
+          "decl": "ZeroParadox.ffSys_swaps",
+          "elaborated_type": "∀ (f : ℚ_[2]), f ≠ 0 → ZeroParadox.ffSys f ↑0 = OnePoint.infty ∧ ZeroParadox.ffSys f OnePoint.infty = ↑0 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "59485be7-fd50-507f-849d-c2435227ef32",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "b0fafc2d84876da96d0c26e353f0fb234e5b2035bbad03127dc3d2186c2b3a47",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "76f31264-ec1d-4d60-af77-2ea1ad4fe6e6",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "Auto-generated recursor (major premise first).",
           "decl": "ZeroParadox.Motion.recOn",
           "elaborated_type": "{α : Type u} →\n  {motive : ZeroParadox.Motion α → Sort u_1} →\n    (t : ZeroParadox.Motion α) →\n      ((up : α →. α) →\n          (up_idem : ∀ (x y : α), y ∈ up x → y ∈ up y) →\n            (step : α → α → Prop) → motive { up := up, up_idem := up_idem, step := step }) →\n        motive t",
@@ -155025,6 +155217,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP5-2026-11-20"
+        },
+        {
+          "blind_reading": "Control: rShift 0 is the identity.",
+          "decl": "example@L1204",
+          "elaborated_type": "∀ (z : ZeroParadox.Sphere), ZeroParadox.rShift 0 z = z (re-elaborated as zpExample_L1204)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "5ba9daeb-b3b2-50d9-8ac4-60ae7c23ca5f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1204,
+          "line_sha256": "22bbcfd4bb52921d9dbb4b32f4b2ce4ca4fb9e23b1b249c6cdec9cfa07e90faa",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "Every neighbourhood of 0 in the one-point compactification contains the image of an open ball.",
@@ -166483,6 +166691,22 @@
           "run_id": "rc-d172aa5d-DIEP2-2026-11-22"
         },
         {
+          "blind_reading": "diag(2i,1) and diag(2,1) are not projectively conjugate in GL2(C) (trace^2/det invariant). Non-instance: diag(1/2,1), which is projectively conjugate to diag(2,1) via the Weyl element.",
+          "decl": "ZeroParadox.spiral_not_mobius_conj_scale",
+          "elaborated_type": "¬∃ g t, ↑g * !![2 * Complex.I, 0; 0, 1] * ↑g⁻¹ = t • !![2, 0; 0, 1] (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6ad33f02ffac7e3dee98e688aee79d754a47dcc7",
+          "id": "625375c6-a5d9-5739-b100-d9f361374621",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "1e6aeb81fec5f8e85cc2b7d316184bcbcf3a856864a6a07d9fe4c845eb260b6f",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "cb43eba8-0ae0-4f72-965c-d7ae2017cd92",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "In a partial order with a least element, if edges go down then every edge out of the least element is a self-loop.",
           "decl": "ZeroParadox.Motion.eq_bot_of_step_from_bot",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} [inst : PartialOrder α]\n  [inst_1 : OrderBot α], M.StepLowers → ∀ (b : α), M.step ⊥ b → b = ⊥",
@@ -171251,6 +171475,22 @@
           "run_id": "bd-B03c-2026-11-16"
         },
         {
+          "blind_reading": "rShift d is the action of Mathlib upperRightHom d; the AddChar transport now sits under Reading (round-2 O1 resolved).",
+          "decl": "example@L1187",
+          "elaborated_type": "∀ (d : ℚ_[2]) (z : ZeroParadox.Sphere), Matrix.GeneralLinearGroup.upperRightHom d • z = ZeroParadox.rShift d z (re-elaborated as zpExample_L1187)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "6519656c-f850-569e-9968-01759891dbdc",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1187,
+          "line_sha256": "220f5114746108bce7f3f698a9e5e5ab8733806c192bccbec066022dc5973de5",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "The real number 0.w0w1w2... read in base 2.",
           "decl": "ZeroParadox.tapeReal",
           "elaborated_type": "(ℕ → Bool) → ℝ",
@@ -171505,6 +171745,22 @@
           "registry_id": "caa20513-d37b-4a04-9c85-6ff5a1338103",
           "registry_id_reason": null,
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "The orbit of 0 under +1 does not converge to infinity in the 2-adic projective line; special case of the bounded theorem.",
+          "decl": "ZeroParadox.q2_shift_orbit_not_to_infty",
+          "elaborated_type": "¬Filter.Tendsto (fun n => (ZeroParadox.rShift 1)^[n] ↑0) Filter.atTop (nhds OnePoint.infty) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "65408181-0cdb-59b9-a5d0-c70223d091a1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ffe933d62229c5067ad3d5a91db867ff6d518005aa71d26c851fa147a3fdf6da",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "9921530c-7b9b-422c-8968-c0c4256de2d5",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "Under the Bernoulli(p) product measure a constant block of length n has measure p^n (b true) or (1-p)^n (b false).",
@@ -200403,6 +200659,22 @@
           "run_id": "rc-6749c34a-DIEP4-2026-11-20"
         },
         {
+          "blind_reading": "Moebius form x to -f^2/x of the SL2 Weyl relation (example L1422); an involution.",
+          "decl": "ZeroParadox.ffSys_coe",
+          "elaborated_type": "∀ (f : ℚ_[2]), f ≠ 0 → ∀ (x : ℚ_[2]), x ≠ 0 → ZeroParadox.ffSys f ↑x = ↑(-f ^ 2 * x⁻¹) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "77148e6d-fb1e-5378-8678-7c04faabe640",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0890a26d3193384354d1a4ae56d94a0b18dd262e27bd639f7b7c648c17460e7d",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "a2d79c61-6cab-4ada-9c94-3a4a31782fb5",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "Some code's computed function is periodic with period its own Gödel number.",
           "decl": "ZeroParadox.computational_quine_exists",
           "elaborated_type": "∃ c, ZeroParadox.IsComputationalQuine c",
@@ -222355,6 +222627,22 @@
           "run_id": "rc-d7091882-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "The valuation of a sum is not a function of the input valuations (1+1 vs 1+3). Non-instance: the trivial valuation, where it is.",
+          "decl": "ZeroParadox.shift_val_not_function",
+          "elaborated_type": "¬∃ F, ∀ (x d : ℚ_[2]), x ≠ 0 → d ≠ 0 → x + d ≠ 0 → (x + d).valuation = F x.valuation d.valuation (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "8407bcec-914d-59b7-b470-bdc8dcb797e1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "2b1e78d978f403cbbbe8ba1bd267a50d21d5f319b6d3ce525b9135a7b76bc1ef",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "e2a2c9f9-0ec1-4a0f-84de-5e0916a4f157",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "If every bounded-below partial order with an atom above bottom has a two-element initial interval, then WLPO and LLPO hold.",
           "decl": "example@L1933",
           "elaborated_type": "(∀ (β : Type) [inst : PartialOrder β] [inst_1 : OrderBot β],\n    ZeroParadox.BotCovered β → ZeroParadox.BotIntervalTwo β) →\n  ZeroParadox.WLPO ∧ ZeroParadox.LLPO",
@@ -224465,6 +224753,22 @@
           "registry_id": null,
           "registry_id_reason": "auto-generated congr_simp sibling; no registry entry",
           "run_id": "rc-27b90a3d-r2-DIEP1-2026-11-22"
+        },
+        {
+          "blind_reading": "The conjugated translations compose additively.",
+          "decl": "ZeroParadox.rLens_add",
+          "elaborated_type": "∀ (P Q : ℚ_[2]) (z : ZeroParadox.Sphere), ZeroParadox.rLens P (ZeroParadox.rLens Q z) = ZeroParadox.rLens (P + Q) z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "8556ea6a-0ae9-540a-84f2-d96eb864e28b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "979752b56bf7c508015bcba23aa56645cbbc6df01c7a1fac283db2578d8c8de0",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "388d0f0f-55a1-4c80-922b-9a153eada7e8",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "The oscillation control instantiated on the compactified 2-adic numbers.",
@@ -243795,6 +244099,22 @@
           "run_id": "bd-Q2-2026-11-16"
         },
         {
+          "blind_reading": "simp lemma: translation fixes infinity.",
+          "decl": "ZeroParadox.rShift_infty",
+          "elaborated_type": "∀ (d : ℚ_[2]), ZeroParadox.rShift d OnePoint.infty = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "910ad44e-17d5-5bde-9ed1-0c14082205ae",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "63276597115428d94dde0479f34ab2b6dffc54dfc7047f28f652f6451bae38ee",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "75f830bf-d5be-4297-a1b0-7a1f6b853643",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "Under the fair coin, the law of the first disagreement with a fixed t equals the law of the first success.",
           "decl": "ZeroParadox.fair_wait_offset",
           "elaborated_type": "∀ (t : ℕ → Bool) (S : Set ℕ∞),\n  ZeroParadox.fairTape {w | ZeroParadox.waitENat (ZeroParadox.NInf.det ((ZeroParadox.xorOffset t) w)) ∈ S} =\n    ZeroParadox.fairTape {w | ZeroParadox.waitENat (ZeroParadox.NInf.det w) ∈ S}",
@@ -252819,6 +253139,22 @@
           "run_id": "bd-B16-2026-11-16"
         },
         {
+          "blind_reading": "Translations form an action of the additive group; generic in any additive group.",
+          "decl": "ZeroParadox.rShift_add",
+          "elaborated_type": "∀ (d e : ℚ_[2]) (z : ZeroParadox.Sphere), ZeroParadox.rShift d (ZeroParadox.rShift e z) = ZeroParadox.rShift (e + d) z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "966d869d-740e-5558-a092-8206483268b6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "38cd41a02af915459125d4c6286f12ca22c116b4dd767228f68d0c1e15f46f2e",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "e1970d38-858e-47c3-ad43-f3373ebc0134",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "For n >= 1 the least element of the n-th restricted ordinal motion (an epsilon number) is a fixed point of the closure.",
           "decl": "ZeroParadox.ordinalView_bot_isLanding",
           "elaborated_type": "∀ (n : ℕ), (ZeroParadox.ordinalView (n + 1)).IsLanding ⊥",
@@ -253905,6 +254241,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-DCBP1-2026-11-22"
+        },
+        {
+          "blind_reading": "Control: the non-scalar diag(2,1) moves a point.",
+          "decl": "example@L524",
+          "elaborated_type": "¬∀ (x : OnePoint ℂ), Matrix.GeneralLinearGroup.mkOfDetNeZero !![2, 0; 0, 1] ⋯ • x = x (re-elaborated as zpExample_L524)",
+          "git_blob_id": "6ad33f02ffac7e3dee98e688aee79d754a47dcc7",
+          "id": "970453f8-0dbb-581b-af36-4a7476a8a2fd",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 524,
+          "line_sha256": "6a9ce6323143b69cb29bc3dc52d277a5d69ae991a0e90a95f6e6d1d1951aa7fc",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "A bounded-below partial order has a cover of bottom iff it has an atom.",
@@ -280947,6 +281299,22 @@
           "run_id": "rc-59b3cce5-WD2-DCBP4-2026-11-26"
         },
         {
+          "blind_reading": "simp lemma: translation adds d at finite points.",
+          "decl": "ZeroParadox.rShift_coe",
+          "elaborated_type": "∀ (d x : ℚ_[2]), ZeroParadox.rShift d ↑x = ↑(x + d) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "a6ce9790-a292-5725-8d73-5cbbed0196e8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "4171b322bf7b4dc1497719378da2795cb1f60ad3833844272952727f034d0f62",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "103c8623-fea5-4b89-b1c8-b22fc83b7bb5",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "epsilonZero (Ordinal.epsilon 0) is NOT a cut point between the omega-tower and the epsilon numbers >= epsilon 1.",
           "decl": "example@L340",
           "elaborated_type": "¬ZeroParadox.IsCutPoint (Set.range ZeroParadox.fundamentalSeq) {o | Ordinal.omega0 ^ o = o ∧ Ordinal.epsilon 1 ≤ o} (Ordinal.epsilon 0)",
@@ -289715,6 +290083,22 @@
           "run_id": "rc-d172aa5d-DCBP1-2026-11-22"
         },
         {
+          "blind_reading": "rLens P is the lower unipotent !![1,0;-P,1].",
+          "decl": "example@L1226",
+          "elaborated_type": "∀ (P : ℚ_[2]) (z : ZeroParadox.Sphere), (w * upperRightHom (-P) * w) • z = ZeroParadox.rLens P z ∧ ↑(w * upperRightHom (-P) * w) = !![1, 0; -P, 1]  [w = mkOfDetNeZero !![0,1;1,0]] (re-elaborated as zpExample_L1226)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "abbdb29c-ee0e-5229-9d00-a0fa02de1834",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1226,
+          "line_sha256": "a715378873256cd8ce0f9cdf8fdba490aa516134a054fca69522c5422cc61d15",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "Under zpwInv, bot is self-only, fin 0 and inf are exchanged and each steps elsewhere.",
           "decl": "example@L2393",
           "elaborated_type": "(ZeroParadox.Motion.ofFun ZeroParadox.zpwInv).SelfOnlyAt ZeroParadox.ZPWheelElem.bot ∧\n  ZeroParadox.zpwInv (ZeroParadox.ZPWheelElem.fin 0) = ZeroParadox.ZPWheelElem.inf ∧\n    ZeroParadox.zpwInv ZeroParadox.ZPWheelElem.inf = ZeroParadox.ZPWheelElem.fin 0 ∧\n      (ZeroParadox.Motion.ofFun ZeroParadox.zpwInv).LeavesAt (ZeroParadox.ZPWheelElem.fin 0) ∧\n        (ZeroParadox.Motion.ofFun ZeroParadox.zpwInv).LeavesAt ZeroParadox.ZPWheelElem.inf",
@@ -290833,6 +291217,22 @@
           "registry_id": "e862204b-e9b5-4b9a-9051-6e28108b629e",
           "registry_id_reason": null,
           "run_id": "rc-c1855ce6-P-TWRP3-2026-11-25"
+        },
+        {
+          "blind_reading": "Control: diag(2,1/2) acts as z to 4z.",
+          "decl": "ZeroParadox.det_one_rScale_two",
+          "elaborated_type": "∃ g, (↑g).det = 1 ∧ ∀ (z : ZeroParadox.Sphere), g • z = ZeroParadox.rScale 2 z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "ac5f1e2e-dcdc-5fa5-96eb-8c312d7f9a4d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "49ee6400d835038791364a738ef60193fb69d49bab8127ce0fd1500260d7cafd",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "7fe7c132-e8bd-4ad6-ac55-66b47a33f2bf",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "Epsilon-zero is the least fixed point of ω^· at or above itself (true of any fixed point).",
@@ -308979,6 +309379,22 @@
           "run_id": "rc-be7d3578-PoleWithinEnsemble-2026-11-21"
         },
         {
+          "blind_reading": "For d nonzero, infinity is the unique fixed point (parabolic). Generic over any field; Mathlib parabolicFixedPoint carries the general form (example L1210).",
+          "decl": "ZeroParadox.rShift_fixed_iff",
+          "elaborated_type": "∀ (d : ℚ_[2]), d ≠ 0 → ∀ (z : ZeroParadox.Sphere), ZeroParadox.rShift d z = z ↔ z = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "b6c7b71b-0a25-54e7-a4a4-18092505460f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "610889de20bdfa86df224afcbb72a76241ae7ff509022d25555e1f6fb1128683",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "9c8a0add-bae2-417f-8b6a-125e65d3a677",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "In a partial order, if UP and OVER both lower, there is no loop.",
           "decl": "example@L2886",
           "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] (M : ZeroParadox.Motion α),\n  M.UpLowers → M.StepLowers → ¬M.Loop",
@@ -309041,6 +309457,22 @@
           "registry_id": "b9255bf8-4c28-42c5-a36f-28931c812afa",
           "registry_id_reason": null,
           "run_id": "bd-B05-2026-11-16"
+        },
+        {
+          "blind_reading": "For P nonzero, infinity goes to -1/P.",
+          "decl": "ZeroParadox.rLens_infty",
+          "elaborated_type": "∀ (P : ℚ_[2]), P ≠ 0 → ZeroParadox.rLens P OnePoint.infty = ↑(-P⁻¹) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "b6d2c716-ede3-5d2e-85f0-350aeacb189d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9a4d3037ab83ccb3cce53c44c5c25d34b2775ab8ae3735e9b68582920d5bd4e2",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "beeafac9-4284-4d2d-acd6-a84713f86684",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "Pt with the empty relation is a well-order.",
@@ -348910,6 +349342,22 @@
           "run_id": "rc-6749c34a-DIEP4-2026-11-20"
         },
         {
+          "blind_reading": "Real control: diag(sqrt2, 1/sqrt2) acts as x to 2x.",
+          "decl": "example@L1508",
+          "elaborated_type": "∃ g, (↑g).det = 1 ∧ ∀ (z : OnePoint ℝ), g • z = OnePoint.map (fun x => 2 * x) z (re-elaborated as zpExample_L1508)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "c733bd9f-f944-5505-a144-2b90d2ce62f4",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1508,
+          "line_sha256": "a94a16967c12e464dbab98a906aeed1918b242104a074035288884e78606798d",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "A function respecting the setoid makes it step-compatible for its graph.",
           "decl": "ZeroParadox.Motion.stepCompat_ofFun",
           "elaborated_type": "∀ {α : Type u} {g : α → α} {s : Setoid α},\n  (∀ (a b : α), s a b → s (g a) (g b)) → (ZeroParadox.Motion.ofFun g).StepCompat s",
@@ -367198,6 +367646,22 @@
           "run_id": "rc-ccf2f870-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "Real control: orbits of 0 under +1 and -1 go to infinity.",
+          "decl": "example@L1305",
+          "elaborated_type": "Filter.Tendsto (fun n => (OnePoint.map fun x => x + 1)^[n] ↑0) Filter.atTop (nhds OnePoint.infty) ∧ Filter.Tendsto (fun n => (OnePoint.map fun x => x + -1)^[n] ↑0) Filter.atTop (nhds OnePoint.infty) (re-elaborated as zpExample_L1305)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "d1dcc585-2c04-5d7a-b6ac-c41db5e3aadc",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1305,
+          "line_sha256": "02e9d5bde93a0adecaa55361e76743197a64eb8998b8c10b79f0a62e9a4de061",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "On Bool with step \"differs\", true leaves, has a step, and is not self-only.",
           "decl": "example@L1539",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal (fun x => true) ⋯ fun a b => a ≠ b;\nM.LeavesAt true ∧ ¬M.NoStepAt true ∧ ¬M.SelfOnlyAt true",
@@ -375052,6 +375516,22 @@
           "registry_id": "67531dee-271d-4d86-893c-f2660fb5b548",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP7-2026-11-22"
+        },
+        {
+          "blind_reading": "Control: ffSys 1 is not rInv.",
+          "decl": "example@L1464",
+          "elaborated_type": "ZeroParadox.ffSys 1 ↑1 ≠ ZeroParadox.rInv ↑1 (re-elaborated as zpExample_L1464)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "d66d2dcb-bf1c-59e1-892a-3292695bd7e6",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1464,
+          "line_sha256": "97a604405146b3e0f7e5f777f50f03f4f71da49ff3d4aff8ed93f776df995e36",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "constantly-none partial map: no point of Bool has a step.",
@@ -390060,6 +390540,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "Mirror of shift_val_far.",
+          "decl": "ZeroParadox.shift_val_near",
+          "elaborated_type": "∀ {x d : ℚ_[2]}, d ≠ 0 → d.valuation < x.valuation → (x + d).valuation = d.valuation (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "de937f55-c459-569c-990a-9316cc7f2579",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "5c5c112ef885fd29336b9a9798f0c2939bdbfa96b8c0b95fdaa688ae613f0404",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "c2e049bd-3776-4b54-bcd8-a926c6697892",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "The implication connective of the system.",
@@ -405406,6 +405902,22 @@
           "run_id": "rc-8edea4ab-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "Inversion-conjugate of translation by -P: the lower unipotent !![1,0;-P,1] (example L1226).",
+          "decl": "ZeroParadox.rLens",
+          "elaborated_type": "ℚ_[2] → ZeroParadox.Sphere → ZeroParadox.Sphere (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "e7bf6fc3-f6d9-5c6f-9a75-1c6cf667303a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "1bccefdd2437e19e7d352c82664eac67f195cc593742a0e3e1def8c123c81842",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "d98f6c8f-0798-4d7c-9697-827267da7229",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "The binary digit sequence of -1-x is the bitwise complement of that of x (two's complement NOT in the 2-adic integers).",
           "decl": "ZeroParadox.padicTape_neg_one_sub",
           "elaborated_type": "∀ (x : ℤ_[2]),\n  ZeroParadox.padicTape (-1 - x) = fun n => !ZeroParadox.padicTape x n",
@@ -415470,6 +415982,22 @@
           "run_id": "rc-b49b3bb1-DCBP5-2026-11-20"
         },
         {
+          "blind_reading": "upperRightHom d is parabolic with fixed point infinity.",
+          "decl": "example@L1210",
+          "elaborated_type": "∀ (d : ℚ_[2]), d ≠ 0 → (Matrix.GeneralLinearGroup.upperRightHom d).IsParabolic ∧ (Matrix.GeneralLinearGroup.upperRightHom d).parabolicFixedPoint = OnePoint.infty (re-elaborated as zpExample_L1210)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "edb83559-cce3-57ba-bbdf-a6e9a13e7145",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1210,
+          "line_sha256": "93b4541b878fa6d0be8e1bc301bbc0bca5675c2b5646901cb1682dbcf3c789be",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "On Unit no sequence moves and no motion leaves the point.",
           "decl": "example@L4470",
           "elaborated_type": "(¬∃ S, S 1 ≠ S 0) ∧ ∀ (M : ZeroParadox.Motion Unit), ¬M.LeavesAt ()",
@@ -425134,6 +425662,22 @@
           "run_id": "bd-B02a-2026-11-16"
         },
         {
+          "blind_reading": "The radius bound: every orbit point lies in the closed ball of radius max(|x|,|d|). Resolves rc-gap2-opus#1 and #2.",
+          "decl": "example@L1358",
+          "elaborated_type": "∀ (d x : ℚ_[2]) (n : ℕ), ∃ y, (ZeroParadox.rShift d)^[n] ↑x = ↑y ∧ ‖y‖ ≤ max ‖x‖ ‖d‖ (re-elaborated as zpExample_L1358)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "f371f503-6348-5abe-ad59-122ff4c693a5",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1358,
+          "line_sha256": "fa04eb343ef86d009b3b285321e26aded0639e948cdbc821ec532c58458c625f",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "rc-gap3-opus"
+        },
+        {
           "blind_reading": "If r is antisymmetric, the least fixed point from a seed is unique. Axiom-free.",
           "decl": "ZeroParadox.IsLeastFixedPointFrom.unique",
           "elaborated_type": "∀ {α : Type u_1} {r : α → α → Prop} {f : α → α} {seed mu mu' : α}, (∀ (x y : α), r x y → r y x → x = y) → ZeroParadox.IsLeastFixedPointFrom r f seed mu → ZeroParadox.IsLeastFixedPointFrom r f seed mu' → mu = mu'",
@@ -426316,6 +426860,22 @@
           "registry_id": "8bdd9521-3f60-4645-99a1-a300c24e559e",
           "registry_id_reason": null,
           "run_id": "bd-B29-2026-11-16"
+        },
+        {
+          "blind_reading": "Every translation of Q2 is rigid along 2^k: every orbit recurs to its start. Non-instance: the reals with d nonzero. Resolves round-2 O2.",
+          "decl": "ZeroParadox.q2_shift_orbit_pow_two_tendsto_start",
+          "elaborated_type": "∀ (d x : ℚ_[2]), Filter.Tendsto (fun k => (ZeroParadox.rShift d)^[2 ^ k] ↑x) Filter.atTop (nhds ↑x) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "f41d6896-a805-567d-b4f2-8d697d9e639d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "3ff553fbd4671a2ed03e36d96113d8b5d9ef15a36e757fae7cd1c00cee2f1378",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "5881b05d-bb91-4f26-a448-233880582dab",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "A two-element set has 2^2 = 4 self-maps.",
@@ -429916,6 +430476,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-B21-2026-11-16"
+        },
+        {
+          "blind_reading": "Composite translation f, conjugated translation 1/f, translation f.",
+          "decl": "ZeroParadox.ffSys",
+          "elaborated_type": "ℚ_[2] → ZeroParadox.Sphere → ZeroParadox.Sphere (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+          "id": "f654cbac-b956-5f83-949f-a1335018088c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "74fd8a62f0437bcfdcc35483755c456a9bbc716495256ff6402770a638ad9864",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "4792fc8b-660e-4bc7-91b6-e1916bd1b32f",
+          "registry_id_reason": null,
+          "run_id": "rc-gap3-opus"
         },
         {
           "blind_reading": "For any relation, if b is the unique successor of y and b does not reach back to y, then b covers y in the reachability preorder.",
@@ -467036,6 +467612,13 @@
               "line_sha256": "26af9d84bea2f20e8d919f834e519e2bd888b1d00545efd8c838890e6a7c0fe3",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "orchestrator, 2026-12-12",
+              "disposition": "applied",
+              "line_sha256": "aee5329903c7c107a542ec65192dfb3c73b49d49b7e41316c0e2d9f9e200efbe",
+              "reason": "ordinary (overreach_statement): fixed in 92e9b4b3 under D-1212-7. The ball bound is now stated by the example after q2_shift_orbit_bounded_not_to_infty (RiemannSphere L1358 at blob bf4a97ad, type: exists y, orbit point = y and norm y <= max norm x norm d), and the RiemannSphere L1329-1330 docstring now points at that example. Verified by the round-3 reader rc-gap3-opus; this reading binds the pre-fix blob.",
+              "utc": "2026-12-12T20:35:53+00:00"
             }
           ],
           "git_blob_id": "6bf49b6901c4b99ad8bd84ea17b2e1dfdd78d8f5",
@@ -467062,6 +467645,13 @@
               "line_sha256": "af79c403b80d36230900010057e7b274feb30a7753bd3fb5f7851646785774da",
               "reason": null,
               "utc": null
+            },
+            {
+              "decided_by": "orchestrator, 2026-12-12",
+              "disposition": "applied",
+              "line_sha256": "2b93f10b55c9ac3ef8cdd224411fabbded4cba6aaff549a06e0eb04ba9ca25ab",
+              "reason": "ordinary (overreach_statement): fixed in 92e9b4b3 under D-1212-7. The ball bound is now stated by the example after q2_shift_orbit_bounded_not_to_infty (RiemannSphere L1358 at blob bf4a97ad, type: exists y, orbit point = y and norm y <= max norm x norm d), and the DieCannotBe index line now points at that example. Verified by the round-3 reader rc-gap3-opus; this reading binds the pre-fix blob.",
+              "utc": "2026-12-12T20:35:53+00:00"
             }
           ],
           "git_blob_id": "662858162b0b726f19bb47175579e8a10214bdd8",
@@ -467077,6 +467667,39 @@
           "registry_id_reason": "keyed by (path, blob, line): an index comment line.",
           "run_id": "rc-gap2-opus",
           "signature": "elaborated types in scratchpad rc_gap2/enum2.log, RiemannSphere_ex.log, BendDie_ex.log; reader probe rc_gap2/probe.lean (gen_recur, ball_bound; exit 0)"
+        },
+        {
+          "decl": "spiral_not_mobius_map_conj_scale",
+          "diff_kind": "overreach_statement",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5d985aaa594ecd5e925d4476c4b634a0c3b1cfa0a0878423c023b4bbcd42953c",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "orchestrator, 2026-12-12",
+              "disposition": "carried",
+              "line_sha256": "8d6c00c3bac775ef72bde884dc50bb8fcbdb15565299a17e7a29187e9d90abe7",
+              "reason": "carried at round-3 STOP-ORDINARY",
+              "utc": "2026-12-12T20:35:53+00:00"
+            }
+          ],
+          "git_blob_id": "6ad33f02ffac7e3dee98e688aee79d754a47dcc7",
+          "id": "rc-gap3-opus#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The Statement slot asserts 'diag(c, 1) acts as lmScale c'. The elaborated type is only the nonexistence of a conjugating g. The claim is true for every nonzero c (the internal `have hdiag` proves it) but no declaration or example states it. Fix (R-TOLEAN step 2): an example after the theorem, or move the proof sketch under Reading. Same class as rc-gap2-opus#1.",
+          "line": 532,
+          "line_sha256": "5d985aaa594ecd5e925d4476c4b634a0c3b1cfa0a0878423c023b4bbcd42953c",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "prose": "`lmScale 2`: no Möbius map conjugates `z ↦ 2iz` to `z ↦ 2z`. `diag(c, 1)` acts as `lmScale c`, so",
+          "registry_id": null,
+          "registry_id_reason": "keyed by (path, blob, line): a docstring line.",
+          "run_id": "rc-gap3-opus",
+          "signature": "elaborated types in scratchpad enum_bd.log, bd_ex.log; reader probe rc3_probe.lean/.log"
         },
         {
           "decl": "cutWord_stepBack",
@@ -488060,6 +488683,46 @@
             }
           ],
           "started_utc": "2026-12-12T19:37:42+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "553ea8ecf3cd3032b0454656627fc7e8b78cd0b4",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "bf4a97ade7d954eacdf9f9721a73e4819f74b3ba",
+              "path": "ZeroParadox/Valuation/RiemannSphere.lean"
+            },
+            {
+              "git_blob_id": "6ad33f02ffac7e3dee98e688aee79d754a47dcc7",
+              "path": "ZeroParadox/Multihomed/BendDie.lean"
+            },
+            {
+              "git_blob_id": "22bfe183d14444a70395a7fab28a86986b83d009",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-12T20:35:53+00:00",
+          "line_sha256": "19a35dc011cbedc2606f6438943ef4966e699c62a9cb0e50ee6829f651ea0b8d",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "96ff836e04d5068acdd4ff92edc1c40195a11f95",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/96ff836e04d5068acdd4ff92edc1c40195a11f95.md"
+          },
+          "run_id": "rc-gap3-opus",
+          "skipped": [
+            {
+              "module": "ZeroParadox.Valuation.RiemannSphere",
+              "names": [
+                "invertibleOfNonzero.congr_simp"
+              ],
+              "reason": "generated congr lemma, not claimable content"
+            }
+          ],
+          "started_utc": "2026-12-12T20:24:34+00:00"
         }
       ],
       "schema_version": "1"
@@ -488740,7 +489403,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6839,
+        "declarations": 6850,
         "files": 305
       },
       "entries": [
@@ -490221,6 +490884,43 @@
             ]
           },
           "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "019859ec-8280-4144-90b9-a9ada064e6c5",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallLine.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.mul_image_ballLine",
+            "short": "mul_image_ballLine"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallLine.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.mul_image_ballLine",
+            "short": "mul_image_ballLine",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -502769,6 +503469,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Valuation/PricedPadicInterface.lean — p-adic Group A priced carrier (29 decls)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0dee47c3-321c-421c-8ab1-91dd47726500",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.upWalk_length",
+            "short": "upWalk_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.upWalk_length",
+            "short": "upWalk_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -529367,6 +530104,43 @@
             ]
           },
           "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2922d834-3e3d-4680-9b1c-adbe010975c9",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff_fixes_vertex_iff",
+            "short": "aff_fixes_vertex_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff_fixes_vertex_iff",
+            "short": "aff_fixes_vertex_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -559657,6 +560431,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "490cdf19-d1af-4ee9-b014-8bb8920aa324",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallLine.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.add_image_ballLine_iff",
+            "short": "add_image_ballLine_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallLine.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.add_image_ballLine_iff",
+            "short": "add_image_ballLine_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "49144746-43c5-40be-948e-9dd74779f694",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -587598,6 +588409,43 @@
             ]
           },
           "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "65670892-13e9-4591-8732-a616ec5adaa1",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.shift_fixes_axis_iff",
+            "short": "shift_fixes_axis_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.shift_fixes_axis_iff",
+            "short": "shift_fixes_axis_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -670752,6 +671600,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ba3afa77-5498-42dd-ad34-4f7833702a54",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff_translation_length",
+            "short": "aff_translation_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.aff_translation_length",
+            "short": "aff_translation_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ba4277b5-06e2-49b4-8188-2fc946bb6c7f",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -692869,6 +693754,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d03a242e-a356-4bfb-b7e0-17fb7a14a20a",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.upWalk",
+            "short": "upWalk"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.upWalk",
+            "short": "upWalk",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d0401dd0-34cd-4b60-8ac6-6bb50727a136",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -709006,6 +709928,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "df8f1033-d338-4bf8-8b7e-4ac7ad934286",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_aff",
+            "short": "level_aff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_aff",
+            "short": "level_aff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dfa0184c-c4b5-4c9c-9f4a-af830b4967f3",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -710355,6 +711314,43 @@
             ]
           },
           "reason": "Landing 2026-12-09 (HistoryAlphabet.lean): the step of the history tree is single-valued iff the alphabet has at most one letter; it branches iff OntologicalStates embeds; least branching size 2 equals MP-1's least prime, both via card OntologicalStates = 2 (prime condition idle; Fin 3, Fin 4 controls).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e10c577e-8f22-4072-beb0-9184a427a942",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.dist_ball_ball",
+            "short": "dist_ball_ball"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.dist_ball_ball",
+            "short": "dist_ball_ball",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -718875,6 +719871,43 @@
             ]
           },
           "reason": "Die v2 final batch: the four corners as die motions and the tower as a span of motions (experimental PoleCorners / PoleCornersBridge)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8cc7462-d34d-47d2-93ce-915f80d3d537",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_diff_le_length",
+            "short": "level_diff_le_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_diff_le_length",
+            "short": "level_diff_le_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -730684,6 +731717,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f47ad7fd-4be3-4502-8735-6e58ebee879b",
+          "new": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_diff_le_dist",
+            "short": "level_diff_le_dist"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/BallTree.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BallTree.level_diff_le_dist",
+            "short": "level_diff_le_dist",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
           "verify": {
             "axioms": null,
             "sorry_free": null

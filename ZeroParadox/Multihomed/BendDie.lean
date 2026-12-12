@@ -498,8 +498,8 @@ theorem spiral_not_mobius_conj_scale :
   norm_num at this
 
 /-- `Statement:` a `g` in `GL (Fin 2) F` fixing every point of `OnePoint F` is a scalar matrix: the
-    kernel of the Möbius action is the scalars. Fixing `∞`, `0` and `1` suffices, the argument of
-    TauCeti's `TauCeti.mem_center_of_smul_zero_one_infty_eq_self`. -/
+    kernel of the Möbius action is the scalars. Proof adapted from TauCeti's
+    `TauCeti.mem_center_of_smul_zero_one_infty_eq_self`; the three-point form is the `example` below. -/
 theorem gl2_eq_smul_one_of_forall_smul_eq_self {F : Type*} [Field F] [DecidableEq F]
     {g : GL (Fin 2) F} (h : ∀ x : OnePoint F, g • x = x) :
     ∃ t : F, (g : Matrix (Fin 2) (Fin 2) F) = t • (1 : Matrix (Fin 2) (Fin 2) F) := by
@@ -520,6 +520,28 @@ theorem gl2_eq_smul_one_of_forall_smul_eq_self {F : Type*} [Field F] [DecidableE
   ext i j
   fin_cases i <;> fin_cases j <;> simp [h10, h01, h00]
 
+-- Statement: fixing `∞`, `0` and `1` of `OnePoint F` suffices (TauCeti's
+-- `TauCeti.mem_center_of_smul_zero_one_infty_eq_self` is this form, stated for the centre).
+example {F : Type*} [Field F] [DecidableEq F] {g : GL (Fin 2) F}
+    (hi : g • (OnePoint.infty : OnePoint F) = OnePoint.infty)
+    (h0 : g • ((0 : F) : OnePoint F) = ((0 : F) : OnePoint F))
+    (h1 : g • ((1 : F) : OnePoint F) = ((1 : F) : OnePoint F)) :
+    ∃ t : F, (g : Matrix (Fin 2) (Fin 2) F) = t • (1 : Matrix (Fin 2) (Fin 2) F) := by
+  have h10 : g 1 0 = 0 := OnePoint.smul_infty_eq_self_iff.mp hi
+  have h11 : g 1 1 ≠ 0 := by
+    have hdet := g.det_ne_zero
+    rw [Matrix.det_fin_two] at hdet
+    exact (mul_ne_zero_iff.mp (by simpa [h10] using hdet)).2
+  have h01 : g 0 1 = 0 := by
+    rw [OnePoint.smul_some_eq_ite] at h0
+    simpa [h10, h11, div_eq_zero_iff] using h0
+  have h00 : g 0 0 = g 1 1 := by
+    rw [OnePoint.smul_some_eq_ite] at h1
+    simpa [h10, h01, h11, div_eq_one_iff_eq h11] using h1
+  refine ⟨g 1 1, ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [h10, h01, h00]
+
 -- Statement: control, the non-scalar `diag(2, 1)` moves `1` of `ℂ`.
 example : ¬ ∀ x : OnePoint ℂ, (Matrix.GeneralLinearGroup.mkOfDetNeZero !![(2 : ℂ), 0; 0, 1]
     (by simp [Matrix.det_fin_two_of])) • x = x := by
@@ -529,7 +551,8 @@ example : ¬ ∀ x : OnePoint ℂ, (Matrix.GeneralLinearGroup.mkOfDetNeZero !![(
   simp [Matrix.GeneralLinearGroup.mkOfDetNeZero] at this
 
 /-- `Statement:` no `g` in `GL (Fin 2) ℂ`, acting on `OnePoint ℂ`, conjugates `lmScale (2i)` to
-    `lmScale 2`: no Möbius map conjugates `z ↦ 2iz` to `z ↦ 2z`. `diag(c, 1)` acts as `lmScale c`, so
+    `lmScale 2`: no Möbius map conjugates `z ↦ 2iz` to `z ↦ 2z`.
+    `Reading:` the proof: `diag(c, 1)` acts as `lmScale c` (the `example` below), so
     `diag(2, 1)⁻¹ · g diag(2i, 1) g⁻¹` would fix every point, hence be scalar
     (`gl2_eq_smul_one_of_forall_smul_eq_self`), against `spiral_not_mobius_conj_scale`. -/
 theorem spiral_not_mobius_map_conj_scale :
@@ -567,6 +590,17 @@ theorem spiral_not_mobius_map_conj_scale :
       (g : Matrix (Fin 2) (Fin 2) ℂ) * (D1 : Matrix (Fin 2) (Fin 2) ℂ) * (g⁻¹ : GL (Fin 2) ℂ)
       from rfl, hm, Matrix.mul_smul, Matrix.mul_one]
   rfl
+
+-- Statement: for `c ≠ 0` in `ℂ`, `diag(c, 1)` acts on `OnePoint ℂ` as `lmScale c`.
+example (c : ℂ) (hc : c ≠ 0) (z : OnePoint ℂ) : (Matrix.GeneralLinearGroup.mkOfDetNeZero
+    !![c, 0; 0, 1] (by simp [Matrix.det_fin_two_of, hc])) • z = lmScale c hc z := by
+  induction z using OnePoint.rec with
+  | infty =>
+    rw [OnePoint.smul_infty_eq_ite]
+    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, lm_scale_infty]
+  | coe x =>
+    rw [OnePoint.smul_some_eq_ite]
+    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, lm_scale_some]
 
 /-! ## § V. `c` against `conj c` for every `c ≠ 0`, the case `‖c‖ = 1`, and two negative controls -/
 

@@ -1,4 +1,4 @@
--- the line of closed balls about 0 of `ℚ_[2]`, indexed by `ℤ`, its covers, its two ends, and the radius chart.
+-- the line of closed balls about 0 of `ℚ_[2]`, indexed by `ℤ`, its covers, its two ends, the radius chart, scaling and translation.
 import ZeroParadox.Valuation.PoleCornersBridge
 import ZeroParadox.Valuation.TopFunctor
 import ZeroParadox.Valuation.InversionValuation
@@ -7,6 +7,7 @@ import Mathlib.Data.Int.Log
 import Mathlib.Data.ENNReal.Inv
 import Mathlib.Topology.Path
 import Mathlib.Topology.DerivedSet
+import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Tactic
 
 set_option maxHeartbeats 400000
@@ -24,9 +25,9 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ---
 
 ## Formal Overview (AI-assisted)
-`ballLine n`, the closed ball of radius `2^(-n)` about 0 of `ℚ_[2]`, `n : ℤ`. § I: membership is the
-valuation. § II: shells, the arc, inversion. § III: covers at vertices, none at the ends. § IV: radii
-in `ℝ≥0∞`, a path with no cover, read back onto vertices. § V: radii isolated, accumulating at 0, ⊤.
+`ballLine n`, the closed ball of radius `2^(-n)` about 0 of `ℚ_[2]`, `n : ℤ`. § I: membership is the valuation. § II: shells,
+the arc, inversion. § III: covers at vertices, none at the ends. § IV: radii in `ℝ≥0∞`, a path with no cover, read back onto
+vertices. § V: radii isolated, accumulating at 0, ⊤. § VI: scaling shifts the index; translation fixes a vertex iff the step lies in it.
 -/
 
 namespace ZeroParadox
@@ -347,6 +348,67 @@ example : (∀ x : ENNReal, AccPt x (𝓟 ballRadii) ↔ x = 0 ∨ x = ⊤) ∧
 
 end RungRadii
 
+/-! ### § VI. Scaling and translation on the line
+
+Translating a closed ball is Mathlib's `vadd_closedBall_zero`; the ultrametric step is Mathlib's
+`IsUltrametricDist.closedBall_eq_of_mem`. The tree form is `shift_fixes_axis_iff`
+(`ZeroParadox/Valuation/BallTree.lean` § XVI); the `ℝ` control is in
+`ZeroParadox/Valuation/RiemannSphere.lean` § XI. -/
+
+section LineMoves
+open Pointwise
+
+/-- `Statement:` for `c ≠ 0`, `(fun x => c * x) '' ballLine n = ballLine (n + c.valuation)`.
+    `two_mul_image_ballLine` (`ZeroParadox/Valuation/BallTree.lean`) is the case `c = 2`. -/
+theorem mul_image_ballLine {c : ℚ_[2]} (hc : c ≠ 0) (n : ℤ) :
+    (fun x : ℚ_[2] => c * x) '' ballLine n = ballLine (n + c.valuation) := by
+  have h1 : (fun x : ℚ_[2] => c * x) '' ballLine n = c • ballLine n := by
+    simp only [← smul_eq_mul]; exact Set.image_smul
+  rw [h1, ballLine, ballLine, smul_closedBall' hc, smul_zero,
+    Padic.norm_eq_zpow_neg_valuation hc]
+  push_cast
+  rw [← zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)]
+  congr 2; ring
+
+/-- `Statement:` `(fun x => x + d) '' ballLine n = ballLine n ↔ d ∈ ballLine n`. -/
+theorem add_image_ballLine_iff (d : ℚ_[2]) (n : ℤ) :
+    (fun x : ℚ_[2] => x + d) '' ballLine n = ballLine n ↔ d ∈ ballLine n := by
+  have h : (fun x : ℚ_[2] => x + d) '' ballLine n = Metric.closedBall d ((2 : ℝ) ^ (-n)) := by
+    rw [← vadd_closedBall_zero, ballLine, ← Set.image_vadd]
+    congr 1; funext x; rw [vadd_eq_add, add_comm]
+  rw [h, ballLine]
+  constructor
+  · intro he
+    have hd : d ∈ Metric.closedBall d ((2 : ℝ) ^ (-n)) := Metric.mem_closedBall_self (by positivity)
+    rwa [he] at hd
+  · intro hd
+    exact (IsUltrametricDist.closedBall_eq_of_mem hd).symm
+
+-- Statement: for `d ≠ 0`, `x ↦ x + d` maps `ballLine n` onto itself iff `n ≤ d.valuation`.
+example (d : ℚ_[2]) (hd : d ≠ 0) (n : ℤ) :
+    (fun x : ℚ_[2] => x + d) '' ballLine n = ballLine n ↔ n ≤ d.valuation :=
+  (add_image_ballLine_iff d n).trans (mem_ballLine_iff_le_valuation hd n)
+
+-- Statement: about any centre `a` of `ℚ_[2]` and any radius `r ≥ 0`, `x ↦ x + d` maps
+-- `closedBall a r` onto itself iff `‖d‖ ≤ r`.
+example (a d : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
+    (fun x : ℚ_[2] => x + d) '' Metric.closedBall a r = Metric.closedBall a r ↔ ‖d‖ ≤ r := by
+  have h : (fun x : ℚ_[2] => x + d) '' Metric.closedBall a r = Metric.closedBall (d + a) r := by
+    rw [← vadd_eq_add d a, ← Metric.vadd_closedBall, ← Set.image_vadd]
+    congr 1; funext x; rw [vadd_eq_add, add_comm]
+  have hda : dist (d + a) a = ‖d‖ := by rw [dist_eq_norm, add_sub_cancel_right]
+  rw [h]
+  constructor
+  · intro he
+    have hm : d + a ∈ Metric.closedBall (d + a) r := Metric.mem_closedBall_self hr
+    rw [he, Metric.mem_closedBall, hda] at hm
+    exact hm
+  · intro hd
+    have hm : d + a ∈ Metric.closedBall a r := by rwa [Metric.mem_closedBall, hda]
+    exact (IsUltrametricDist.closedBall_eq_of_mem hm).symm
+
+end LineMoves
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -368,4 +430,6 @@ open ZeroParadox
 #print axioms ballRadii
 #print axioms accPt_ballRadii_iff
 #print axioms ballRadii_discrete
+#print axioms mul_image_ballLine
+#print axioms add_image_ballLine_iff
 end PurityCheck

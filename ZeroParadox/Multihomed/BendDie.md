@@ -25,7 +25,8 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVI.
   power `bendRadial` matches the moduli and the twist `bendTwist`, `z ↦ z · exp(iα log ‖z‖)`, matches
   the angles; across it, `onePointInvHomeo` comes first. The twist alone gives `bendIso` and
   `bend_iso_abs`. Against `bend_conj_of_norm_ne_one` at `c = 2i`, `d = 2`, no Möbius map conjugates
-  `z ↦ 2iz` to `z ↦ 2z` (`spiral_not_mobius_map_conj_scale`; matrix form `spiral_not_mobius_conj_scale`).
+  `z ↦ 2iz` to `z ↦ 2z` (`spiral_not_mobius_map_conj_scale`; matrix form `spiral_not_mobius_conj_scale`;
+  the `example` after it states that `diag(c, 1)` acts as `lmScale c` for `c ≠ 0`).
 - § V. For every `c ≠ 0`, complex conjugation, extended to `OnePoint ℂ`, makes `lmScale c` and
   `lmScale (conj c)` strictly isomorphic (`bendConjIso`); `bend_iso_I_negI` is the case `c = i`.
   The negative controls are `bend_rotation_ne_identity` (a scaling `c ≠ 1` against the identity) and
@@ -85,13 +86,20 @@ Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
   Complex conjugation, the map in `bendConjIso`, reverses orientation, so those statements do not
   cover it.
 - That a matrix fixing every point of the projective line is scalar
-  (`gl2_eq_smul_one_of_forall_smul_eq_self`) is the argument of TauCeti's
+  (`gl2_eq_smul_one_of_forall_smul_eq_self`): proof adapted from TauCeti's
   `TauCeti.mem_center_of_smul_zero_one_infty_eq_self` and `TauCeti.ker_toPermHom_onePoint_eq_center`
   (github.com/TauCetiProject/TauCeti, commit 9f9b83d,
   `TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean`, read at source), outside this
-  project's dependency closure. Rybalkina–Sergeichuk p. 1 state the same fact for Möbius maps: the
-  matrix is determined up to a nonzero scalar. `exact?` at the pin did not close either statement
-  (2026-12-12); the null is uninformative.
+  project's dependency closure; the three-point form (fixing `∞`, `0` and `1`) is the `example` after
+  it. In Mathlib at the pin, two neighbours that are not this statement:
+  `Projectivization.SL_mulAction_ker` (the kernel of `SL` acting on the projective space `ℙ K (ι → K)`
+  is the centre of `SL`) and `LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent` (a linear
+  map with `v` and `f v` dependent for every `v` is a scalar). Rybalkina–Sergeichuk p. 1: "the numbers
+  `a, b, c, d` can be simultaneously multiplied by any nonzero number without changing `f`", and the
+  determinant-one matrix `M_f` "is determined by `f` uniquely up to multiplication by `−1`". On
+  2026-12-12 `exact?` at the pin closed neither the statement of
+  `gl2_eq_smul_one_of_forall_smul_eq_self` nor the statement that the kernel of `GL (Fin 2) F` acting
+  on `OnePoint F` is its centre; the null is uninformative.
 - The negative controls of § V concern an isomorphism without continuity, so they are not
   consequences of the classification; their proofs use a fixed point, and that the half turn
   squares to the identity and the quarter turn does not (`i · (i · 1) ≠ 1`).
