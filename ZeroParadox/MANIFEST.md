@@ -10,11 +10,12 @@ Lean is surfaced here. The speculative interpretation behind it is deliberately 
 The single best entry point is **`ZeroParadox/BottomCannotBe.lean`**: a machine-checked index that
 gathers the established results about the bottom role (in its § ROLE: "⊥ is a position in a structure (a
 carrier with its order, or a category); a partial order has at most one occupant, possibly none; a preorder
-may have several; a category's are unique up to isomorphism", since "in a category any two initial objects
+may have several; a category's are unique up to isomorphism" (a category's occupants being its initial
+objects), since "in a category any two initial objects
 are isomorphic") across every layer and organizes them
 by a classification schema. Within this repository the shorthand for it is "Bottom-Meta". It declares
-no named theorem or definition of its own: it `#check`s already-proved results, so building it recompiles
-every result it cites, and it adds anonymous `example`s that state supporting facts or test the strength or
+no named theorem or definition of its own: it `#check`s already-proved results, so building it fails if
+any result it cites is renamed, removed or broken, and it adds anonymous `example`s that state supporting facts or test the strength or
 scope of a reading; it is a curated map of what is established, not a source of new named results.
 
 **On the central claim (read this first).** The organizing thesis is that one structural role, the diagonal
@@ -24,13 +25,11 @@ it is filled in well-founded set theory by nothing: `zfset_quine_role_unoccupied
 `ZeroParadox/DieCannotBe.lean`); the faces proved are indexed
 in `ZeroParadox/BottomCannotBe.lean`, `ZeroParadox/DiagonalFixedPoint.lean` and the
 `ZeroParadox/**/*CannotBe.lean` indexes. What is **proved** is the *membership* and the *recurrence of
-the slot structure*. The reading that the occupants of that role, read in one chart as each carrier's least
-element and in the other as the pole (a "CHART claim, not a point identity", `ZeroParadox/BottomCannotBe.lean`
-§ INVERSION: "`Statement:` COINCIDENCE — in any `InfinitudeFloor`, the complexity at the floor is
-`⊤ : ℕ∞`", `infinitude_forces_infinite_complexity` in `ZeroParadox/Valuation/InfinitudeFloor.lean`
-(experimental); § The infinitude in two charts, "`Reading:` COINCIDENCE, Tim's reading": ℤ_[2]'s 0, "the same point read in ℚ_[2] is the floor of
-`q2InfinitudeFloor`, `cx = ⊤` there", and "either face for ⊥ of a `ZPSemilattice`" is Tim's commitment),
-are *one object* is retired as ill-typed (object
+the slot structure*. The reading that the occupants of that role
+are *one object* (the
+two charts in which an occupant is read, and which of their faces are proved and which are Tim's
+commitment: `ZeroParadox/BottomCannotBe.lean` § The infinitude in two charts: content and self) is
+retired as ill-typed (object
 equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
 principle see Ahrens and North, "Univalent foundations and the equivalence principle", arXiv:2202.01892,
 § 2, as `CLAIMS.md` cites it); what separates the members
