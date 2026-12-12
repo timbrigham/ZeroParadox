@@ -31,11 +31,13 @@ This material grew out of a broader exploratory arc that is kept privately; only
 Lean is surfaced here. The speculative interpretation behind it is deliberately not part of this repository.
 
 The single best entry point is **`ZeroParadox/BottomCannotBe.lean`**: a machine-checked index that
-gathers the established results about the bottom role (a position in each structure, filled by a least
-element ⊥ of that structure where one exists and empty where none does) across every layer and organizes them
+gathers the established results about the bottom role (in its § ROLE: "⊥ is a position in a structure (a
+carrier with its order, or a category); a partial order has at most one occupant, possibly none; a preorder
+may have several; a category's are unique up to isomorphism", since "in a category any two initial objects
+are isomorphic") across every layer and organizes them
 by a classification schema. Within this repository the shorthand for it is "Bottom-Meta". It declares
 no named theorem or definition of its own: it `#check`s already-proved results, so building it recompiles
-every result it cites, and it adds anonymous `example`s, each proved in place, that check the strength or
+every result it cites, and it adds anonymous `example`s that state supporting facts or test the strength or
 scope of a reading; it is a curated map of what is established, not a source of new named results.
 
 **On the central claim (read this first).** The organizing thesis is that one structural role, the diagonal
@@ -46,14 +48,17 @@ it is filled in well-founded set theory by nothing: `zfset_quine_role_unoccupied
 in `ZeroParadox/BottomCannotBe.lean`, `ZeroParadox/DiagonalFixedPoint.lean` and the
 `ZeroParadox/**/*CannotBe.lean` indexes. What is **proved** is the *membership* and the *recurrence of
 the slot structure*. The reading that the occupants of that role, read in one chart as each carrier's least
-element and in the other, for a carrier with an `InfinitudeFloor` instance, as the pole where the complexity
-is ⊤ of `ℕ∞` (a chart claim, not a point identity: `infinitude_forces_infinite_complexity`, which states
-`I.cx I.floor = ⊤`, in `ZeroParadox/Valuation/InfinitudeFloor.lean`), are *one object* is retired as ill-typed (object
+element and in the other as the pole (a "CHART claim, not a point identity", `ZeroParadox/BottomCannotBe.lean`
+§ INVERSION: "`Statement:` COINCIDENCE — in any `InfinitudeFloor`, the complexity at the floor is
+`⊤ : ℕ∞`", `infinitude_forces_infinite_complexity` in `ZeroParadox/Valuation/InfinitudeFloor.lean`
+(experimental); § The infinitude in two charts, "`Reading:` COINCIDENCE, Tim's reading": ℤ_[2]'s 0, "the same point read in ℚ_[2] is the floor of
+`q2InfinitudeFloor`, `cx = ⊤` there", and "either face for ⊥ of a `ZPSemilattice`" is Tim's commitment),
+are *one object* is retired as ill-typed (object
 equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
 principle see Ahrens and North, "Univalent foundations and the equivalence principle", arXiv:2202.01892,
 § 2, as `CLAIMS.md` cites it); what separates the members
-is proved property by property (`seam_unique_among_named`: for a `ZPSemilattice` `L` with `HasNoTop L`,
-the Hilbert-space object `fD_functor.obj 0` is a zero object; the Kleisli object `fC_functor.obj 0`, the
+is proved property by property (`seam_unique_among_named`, `ZeroParadox/Category/SeamUniqueness.lean`
+(experimental): for a `ZPSemilattice` `L` with `HasNoTop L`, the `ModuleCat ℂ` object `fD_functor.obj 0` is a zero object; the Kleisli object `fC_functor.obj 0`, the
 point set `{0}` of `Q₂` in `TopCat`, and `forkZPCategory.zpInitial` are not; and ⊥ of `L` is least and
 not greatest).
 The index above is where the precise line between proved and conjectural is kept.
