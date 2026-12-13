@@ -1278,6 +1278,135 @@ theorem rLens_infty (P : ℚ_[2]) (hP : P ≠ 0) : rLens P ∞ = OnePoint.some (
   simp only [rLens, rInv_infty, rShift_coe, zero_add]
   rw [rInv_coe_ne (neg_ne_zero.mpr hP), inv_neg]
 
+/-- `Statement:` for `r ≥ 0`, `rShift d` maps the closed ball of radius `r` about `0` of `ℚ_[2]`, as a
+    subset of `Sphere`, onto itself iff `‖d‖ ≤ r`. The `ℚ_[2]` form: `add_image_ballLine_iff`
+    (`ZeroParadox/Valuation/BallLine.lean` § VI). -/
+theorem rShift_image_sBall_iff (d : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
+    rShift d '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r) =
+      OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r ↔ ‖d‖ ≤ r := by
+  have hsh : rShift d '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r) =
+      OnePoint.some '' Metric.closedBall d r := by
+    rw [Set.image_image]
+    ext z
+    simp only [Set.mem_image, rShift_coe, Metric.mem_closedBall, dist_zero_right]
+    constructor
+    · rintro ⟨x, hx, rfl⟩; exact ⟨x + d, by rwa [dist_eq_norm, add_sub_cancel_right], rfl⟩
+    · rintro ⟨y, hy, rfl⟩
+      exact ⟨y - d, by rwa [dist_eq_norm] at hy, by rw [sub_add_cancel]⟩
+  rw [hsh, OnePoint.coe_injective.image_injective.eq_iff]
+  constructor
+  · intro he
+    have hm : d ∈ Metric.closedBall d r := Metric.mem_closedBall_self hr
+    rwa [he, Metric.mem_closedBall, dist_zero_right] at hm
+  · intro hd
+    have hm : d ∈ Metric.closedBall (0 : ℚ_[2]) r := by
+      rwa [Metric.mem_closedBall, dist_zero_right]
+    exact (IsUltrametricDist.closedBall_eq_of_mem hm).symm
+
+/-- `Statement:` for `r ≥ 0`, `rLens P` maps the closed ball of radius `r` about `0` of `ℚ_[2]`, as a
+    subset of `Sphere`, onto itself iff `‖P‖ * r < 1`. Above that radius the ball holds `P⁻¹`, which
+    `rLens P` sends to `∞`. -/
+theorem rLens_image_sBall_iff (P : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
+    rLens P '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r) =
+      OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r ↔ ‖P‖ * r < 1 := by
+  have hid : ∀ z : Sphere, rLens 0 z = z := by
+    intro z
+    have h0 : ∀ w : Sphere, rShift 0 w = w := by
+      intro w
+      induction w using OnePoint.rec with
+      | infty => rfl
+      | coe x => simp
+    simp only [rLens, neg_zero, h0, rInv_involutive z]
+  have hmaps : ∀ Q : ℚ_[2], ‖Q‖ * r < 1 → ∀ z ∈ OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r,
+      rLens Q z ∈ OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r := by
+    rintro Q hQ _ ⟨x, hx, rfl⟩
+    rw [Metric.mem_closedBall, dist_zero_right] at hx
+    by_cases hx0 : x = 0
+    · subst hx0
+      exact ⟨0, Metric.mem_closedBall_self hr, by simp [rLens]⟩
+    · have hxn : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+      have hlt : ‖-Q‖ < ‖x⁻¹‖ := by
+        rw [norm_neg, norm_inv, ← one_div, lt_div_iff₀ hxn]
+        exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hx (norm_nonneg _)) hQ
+      have hn : ‖x⁻¹ + -Q‖ = ‖x⁻¹‖ := by
+        rw [Padic.add_eq_max_of_ne hlt.ne', max_eq_left hlt.le]
+      have hne : x⁻¹ + -Q ≠ 0 := by
+        intro h0; rw [h0, norm_zero, norm_inv] at hn
+        exact (inv_pos.mpr hxn).ne' hn.symm
+      refine ⟨(x⁻¹ + -Q)⁻¹, ?_, ?_⟩
+      · rw [Metric.mem_closedBall, dist_zero_right, norm_inv, hn, norm_inv, inv_inv]; exact hx
+      · simp only [rLens, rInv_coe_ne hx0, rShift_coe, rInv_coe_ne hne]
+  constructor
+  · intro he
+    by_contra hge
+    push Not at hge
+    have hP : P ≠ 0 := by
+      intro h0; rw [h0, norm_zero, zero_mul] at hge; linarith
+    have hPn : 0 < ‖P‖ := norm_pos_iff.mpr hP
+    have hmem : OnePoint.some P⁻¹ ∈ OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r := by
+      refine ⟨P⁻¹, ?_, rfl⟩
+      rw [Metric.mem_closedBall, dist_zero_right, norm_inv, inv_le_iff_one_le_mul₀' hPn]
+      exact hge
+    have hin : rLens P (OnePoint.some P⁻¹) ∈ OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r :=
+      he ▸ Set.mem_image_of_mem _ hmem
+    have hinf : rLens P (OnePoint.some P⁻¹) = ∞ := by
+      simp [rLens, rInv_coe_ne (inv_ne_zero hP)]
+    rw [hinf] at hin
+    obtain ⟨y, _, hy⟩ := hin
+    exact OnePoint.coe_ne_infty y hy
+  · intro h
+    apply Set.Subset.antisymm
+    · rintro _ ⟨z, hz, rfl⟩; exact hmaps P h z hz
+    · intro z hz
+      refine ⟨rLens (-P) z, hmaps (-P) (by rwa [norm_neg]) z hz, ?_⟩
+      rw [rLens_add, add_neg_cancel, hid]
+
+/-- `Statement:` for `r ≥ 0`, `rLens P` maps the `rInv`-image of the closed ball of radius `r` about
+    `0` of `ℚ_[2]` (`∞` with the points of norm at least `r⁻¹`) onto itself iff `‖P‖ ≤ r`; it is
+    `rShift_image_sBall_iff` conjugated by `rInv`. -/
+theorem rLens_image_capInfty_iff (P : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
+    rLens P '' (rInv '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r)) =
+      rInv '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r) ↔ ‖P‖ ≤ r := by
+  have himg : rLens P '' (rInv '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r)) =
+      rInv '' (rShift (-P) '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r)) := by
+    simp only [Set.image_image]
+    congr 1; funext z; simp only [rLens]; rw [rInv_involutive (OnePoint.some z)]
+  rw [himg, rInv_involutive.injective.image_injective.eq_iff, rShift_image_sBall_iff _ hr, norm_neg]
+
+/-- `Statement:` for `r ≥ 0`, `rShift d` maps the `rInv`-image of the closed ball of radius `r` about
+    `0` of `ℚ_[2]` onto itself iff `‖d‖ * r < 1`; it is `rLens_image_sBall_iff` conjugated by `rInv`. -/
+theorem rShift_image_capInfty_iff (d : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
+    rShift d '' (rInv '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r)) =
+      rInv '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r) ↔ ‖d‖ * r < 1 := by
+  have himg : rShift d '' (rInv '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r)) =
+      rInv '' (rLens (-d) '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r)) := by
+    simp only [Set.image_image]; congr 1; funext z
+    simp only [rLens, neg_neg]; rw [rInv_involutive (rShift d (rInv (OnePoint.some z)))]
+  rw [himg, rInv_involutive.injective.image_injective.eq_iff, rLens_image_sBall_iff _ hr, norm_neg]
+
+-- Statement: control, on `ℝ` the lens of power `P ≠ 0` at finite points, `x ↦ x / (1 - P * x)`,
+-- sends some point of each closed ball about `0` of radius `r > 0` to `∞` (a zero denominator) or
+-- out of the ball, so it maps no such ball onto itself.
+example (P r : ℝ) (hP : P ≠ 0) (hr : 0 < r) :
+    ∃ x : ℝ, |x| ≤ r ∧ (1 - P * x = 0 ∨ r < |x / (1 - P * x)|) := by
+  by_cases hbig : 1 ≤ |P| * r
+  · refine ⟨P⁻¹, ?_, Or.inl (by field_simp; ring)⟩
+    rw [abs_inv, inv_le_iff_one_le_mul₀' (abs_pos.mpr hP)]; exact hbig
+  · push Not at hbig
+    rcases lt_or_gt_of_ne hP with hneg | hpos
+    · refine ⟨-r, by rw [abs_neg, abs_of_pos hr], Or.inr ?_⟩
+      have hPabs : |P| = -P := abs_of_neg hneg
+      have hd : 0 < 1 - P * -r := by nlinarith
+      have hd1 : 1 - P * -r < 1 := by nlinarith
+      rw [abs_div, abs_neg, abs_of_pos hr, abs_of_pos hd, lt_div_iff₀ hd]
+      nlinarith
+    · refine ⟨r, by rw [abs_of_pos hr], Or.inr ?_⟩
+      have hPabs : |P| = P := abs_of_pos hpos
+      have hd : 0 < 1 - P * r := by nlinarith
+      have hd1 : 1 - P * r < 1 := by nlinarith
+      rw [abs_div, abs_of_pos hr, abs_of_pos hd, lt_div_iff₀ hd]
+      nlinarith
+
 /-- `Statement:` the orbit of `0` of `ℚ_[2]` under `rShift 1` does not tend to `∞`: it is the
     naturals, inside the closed unit ball (`Padic.norm_int_le_one`).
     `Reading:` CARRIER — on `ℝ` it does, in both time directions (the `example` below). The orbit is
@@ -1688,6 +1817,10 @@ open ZeroParadox
 #print axioms rLens_add
 #print axioms rLens_fixed_iff
 #print axioms rLens_infty
+#print axioms rShift_image_sBall_iff
+#print axioms rLens_image_sBall_iff
+#print axioms rLens_image_capInfty_iff
+#print axioms rShift_image_capInfty_iff
 #print axioms q2_shift_orbit_not_to_infty
 #print axioms q2_shift_orbit_bounded_not_to_infty
 #print axioms q2_shift_orbit_pow_two_tendsto_zero

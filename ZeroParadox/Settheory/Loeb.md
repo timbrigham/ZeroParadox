@@ -78,6 +78,24 @@ classes; more exactly, `Provability` is a structure with the derivability condit
 each through a sibling taking Löb sentences directly (`loeb_of_hasLoebSentences`, `goedel_second_of_hasLoebSentences`,
 `not_proves_consistency_of_hasLoebSentences`; `HasLoebSentences`, `∀ c, ∃ L, L ↔ (□L → c)` up to provable
 equivalence), with Boolean control stages; the three diagonalizable forms carry no axioms (measured 2026-11-29); `Logic/Diagonal/Arithmetic.lean` instantiates it through FormalizedFormalLogic/Foundation.
+Four further formalizations, each read at source as of 2026-12-13 and none elaborated here:
+- scyfw2/Godel-imcompleteness-lean@e1ccd14e, `Godel/SecondIncompleteness/Loeb.lean` (Lean 4, concrete PA):
+  `loebDerivation`, Löb's rule for the PA provability predicate with D1 proved (`PA.provPA_of_derivation`)
+  and D2 and D3 as explicit arguments, and `secondIncompletenessOfDerivabilityConditions`. The file's own
+  header states that D2 is supplied downstream as `internalD2` and that D3 remains open, so Gödel's second
+  theorem there is still conditional on D3.
+- primaryhosting/brockian-mathematics@29426ff6, `aristotle/harvest_100/admin_a10cbbf1.lean` (Lean 4,
+  abstract): `Frontier.ProvabilitySystem.loeb`, `Frontier.ProvabilitySystem.godel_second` and
+  `Frontier.loeb_no_self_trust`, over a structure `ProvabilitySystem` that, unlike `ProvabilityLogic`, carries
+  falsum, ex falso and the diagonal lemma as fields, with the Bool witness `boolSystem` (`box _ := true`).
+- AI-IMPACT-ORG/LogOS@3e2f87fc, `LogOS/Theorems/Meta/Lob.agda` (Agda, abstract):
+  `Core.loebAxiom-from-HBL`, Löb's rule from the derivability conditions and a diagonalization record;
+  `loebAxiom-from-InternalHom`, the diagonalization supplied Lawvere-style from an internal-hom witness;
+  and `godel2`.
+- Milan-Rosko/Proofcase@d19f93fd, `theories/L003/L003_95_API.v` (Rocq, abstract): `LOEB_CONTRACT`, Löb's rule
+  under `HilbertKS` and `DerivabilityConditions` with the Löb diagonal as two provable implications,
+  `GOEDEL_SECOND_CONTRACT` and `INTERNAL_MODEL_CONTRACT` (a consistent calculus meeting those premises). That
+  file states the contracts as propositions; the file proving them was not read.
 The "not located" below (a source stating that `□A → A` solves `p ↔ (□p → A)`) stands: no such statement among
 that module's signatures. On diagonal and principle: the Stanford Encyclopedia of Philosophy entry "Provability Logic", § 2.2,
 states that in GL fixed points of formulas modalized in `p` exist and are unique up to GL-equivalence (de Jongh and

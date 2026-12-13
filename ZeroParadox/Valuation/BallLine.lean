@@ -391,6 +391,7 @@ example (d : ℚ_[2]) (hd : d ≠ 0) (n : ℤ) :
 
 -- Statement: about any centre `a` of `ℚ_[2]` and any radius `r ≥ 0`, `x ↦ x + d` maps
 -- `closedBall a r` onto itself iff `‖d‖ ≤ r`.
+-- Reading: the centre-zero form (`a := 0`) with the centre slid to `a` (Mathlib `vadd_closedBall_zero`).
 example (a d : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
     (fun x : ℚ_[2] => x + d) '' Metric.closedBall a r = Metric.closedBall a r ↔ ‖d‖ ≤ r := by
   have h : (fun x : ℚ_[2] => x + d) '' Metric.closedBall a r = Metric.closedBall (d + a) r := by
