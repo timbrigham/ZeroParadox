@@ -74,10 +74,10 @@ The pointwise stabiliser of `{0, ∞}` in the fractional-linear action is the fu
 `n ↦ 2 ^ n`, an infinite cyclic subgroup isomorphic to `ℤ`. `stabiliser_is_bigger` is the NO-GO gauge
 for exactly this misreading, stated over an arbitrary nonzero multiplier rather than one witness.
 
-`rScale_add` is not a one-parameter-subgroup fact.
+`Reading:` `rScale_add` is not a one-parameter-subgroup fact.
 
-`Statement:` `rScale_add` is `rScale m (rScale n z) = rScale (m + n) z`. Its proof is
-`2 ^ (m + n) = 2 ^ m * 2 ^ n`: `n ↦ 2 ^ n` is a group homomorphism `ℤ → ℚ₂ˣ`, whose image is infinite
+`Statement:` `rScale_add` is `rScale m (rScale n z) = rScale (m + n) z`. Its proof rests on
+`zpow_add₀`: `n ↦ 2 ^ n` is a group homomorphism `ℤ → ℚ₂ˣ`, whose image is infinite
 cyclic.
 
 `Reading:` **CARRIER** — *one-parameter subgroup* is archimedean-Lie vocabulary, presupposing a
@@ -210,18 +210,18 @@ beside the determinant-one result. None of it is a new dynamical fact.
   `ZeroParadox/Valuation/PadicErgodic.lean`); on `OnePoint ℝ` the orbit of `0` under `x ↦ x + 1` tends
   to `∞` instead (the `ℝ` control `example`). More generally, for every `d` and every `x` of `ℚ_[2]`,
   the orbit of `x` under `rShift d` tends to `x` along the steps `2 ^ k`
-  (`q2_shift_orbit_pow_two_tendsto_start`). The closest Lean prior art located as of 2026-12-12 (the
-  three prior-art gates of that date whose scope included § XI, in total: Reservoir with "padic",
-  "dynamics" and "matrix"; GitHub code search in Agda, Coq and Isabelle; GitHub code search for Lean
-  with the phrasings "upperRightHom OnePoint smul", "Bruhat GL2 Weyl doubleCoset", "OnePoint Padic
-  Tendsto iterate" and "odometer padic recurrent"; seven LeanExplore phrasings; nine theoremsearch
-  phrasings) is in
+  (`q2_shift_orbit_pow_two_tendsto_start`). The closest Lean prior art located as of 2026-12-12 is in
   SauersML/group-approximation (commit b4cbab6,
   `GroupApproximation/Manuscript/NonMF/Full/ClopenShrink/Sharpness.lean`, read at source):
   `GroupApproximation.Full.NM11.exists_natCast_mem_of_mem_nhds`, every neighbourhood of `0` in `ℤ_[2]`
   contains a nonzero natural number, a power of `2`, and `not_isWandering_of_mem_nhds`, no
   neighbourhood of `0` is wandering for the odometer `x ↦ x + 1` on `ℤ_[2]`. Outside this project's
-  dependency closure, so not elaborated here.
+  dependency closure, so not elaborated here. Closer Lean prior art was not located as of 2026-12-12,
+  searched as follows. The statements searched were translation orbits on `ℚ_[2]` and
+  `OnePoint ℚ_[2]`, recurrence along the steps `2 ^ k`, and a translation fixing a ball. The tools
+  were Lean code search on GitHub, LeanExplore, theoremsearch (including a phrasing restricted to
+  formal results), Reservoir by package keyword, and GitHub code search in Agda, Coq and Isabelle,
+  the last for the Bruhat decomposition, parabolic Möbius maps and translation length on the tree.
 - **Translation does not move the valuation the way a scaling does.** For nonzero `x`,
   `rScale_valuation` is `v' = n + v`. For nonzero `x` and `d` with `v(x) ≠ v(d)`, the valuation of
   `x + d` is the smaller of the two (`shift_val_far`, `shift_val_near`); the guards come from the
