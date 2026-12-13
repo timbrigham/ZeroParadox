@@ -886,7 +886,12 @@ uniform legs proved by anonymous `example` are cited by section. -/
 
 /-! ## § VI. Exact calibrations — pointers
 
-Each `_iff` pairs a § IV case's ∀-closed principle with the taboo it is equivalent to; the proofs
+Each case's `_iff` pairs its ∀-closed principle with excluded middle, except case 4 (the choice
+fragment), case 5 (`ZermeloAC`) and case 2 (weak excluded middle, given unique choice into `Bool`);
+`machine_trichotomy_carrier_iff`, `covBy_Icc_eq_all_iff_em` and `kfinHereditary_all_iff_em` are not
+§ IV cases. Cases 3 and 12 reach excluded middle by new reductions, not converses of § IV's, which
+reach weak excluded middle. Case 1 is one-way and not calibrated; case 8's equivalence with Markov's
+principle is at § IV case 8 (`mp_of_exists_startBit_iff`, `exists_startBit_iff_of_mp`). The proofs
 and footprints are in `ZeroParadox/Category/ChoiceCalibration.lean`. -/
 
 -- Statement: case 3, the cut-to-piece at ⊥, is excluded middle.
