@@ -1355,7 +1355,9 @@ theorem q2_shift_orbit_bounded_not_to_infty (d x : ℚ_[2]) :
     _ ≤ max ‖x‖ ‖d‖ := max_le_max le_rfl h1
 
 -- Statement: the `n`-th point of the orbit of `x` under `rShift d` is a point of `ℚ_[2]` of norm at
--- most `max ‖x‖ ‖d‖` (`Padic.nonarchimedean`).
+-- most `max ‖x‖ ‖d‖` (`Padic.nonarchimedean`). Prior art, CARRIER: in any ultrametric normed group, Mathlib's
+-- `IsUltrametricDist.norm_add_le_max` and `IsUltrametricDist.norm_nsmul_le` give
+-- `‖x + n • d‖ ≤ max ‖x‖ ‖d‖`; the proof here uses `Padic.nonarchimedean` and `Padic.norm_int_le_one`.
 example (d x : ℚ_[2]) (n : ℕ) : ∃ y : ℚ_[2], (rShift d)^[n] (OnePoint.some x) = OnePoint.some y ∧
     ‖y‖ ≤ max ‖x‖ ‖d‖ := by
   have hit : (rShift d)^[n] (OnePoint.some x) = OnePoint.some (x + n * d) := by

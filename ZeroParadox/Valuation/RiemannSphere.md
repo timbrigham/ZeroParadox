@@ -198,7 +198,10 @@ beside the determinant-one result. None of it is a new dynamical fact.
   `example`). On `OnePoint ℚ_[2]` the orbit of `0` under `x ↦ x + 1` does not
   (`q2_shift_orbit_not_to_infty`), and neither does the orbit of any `x` of `ℚ_[2]` under any `rShift d`:
   it stays in the closed ball of radius `max ‖x‖ ‖d‖` (`q2_shift_orbit_bounded_not_to_infty`, and the
-  radius-bound `example` beside it). `∞`, a
+  radius-bound `example` beside it). `Statement:` CARRIER. That radius bound composes two Mathlib
+  lemmas in any ultrametric normed group: `IsUltrametricDist.norm_add_le_max` and `IsUltrametricDist.norm_nsmul_le` give
+  `‖x + n • d‖ ≤ max ‖x‖ ‖d‖`; the proof here uses `Padic.nonarchimedean` and
+  `Padic.norm_int_le_one` instead. `∞`, a
   point of `OnePoint ℚ_[2]`, is the only fixed point of `rShift d` for `d ≠ 0` (`rShift_fixed_iff`),
   and these orbits do not converge to it: the `ℝ` control uses that the naturals are unbounded, which
   fails for the 2-adic norm. In the literature, for `x ↦ x + 1`, this follows from the invariance of
@@ -216,13 +219,17 @@ beside the determinant-one result. None of it is a new dynamical fact.
   `GroupApproximation.Full.NM11.exists_natCast_mem_of_mem_nhds`, every neighbourhood of `0` in `ℤ_[2]`
   contains a nonzero natural number, a power of `2`, and `not_isWandering_of_mem_nhds`, no
   neighbourhood of `0` is wandering for the odometer `x ↦ x + 1` on `ℤ_[2]`. Outside this project's
-  dependency closure, so not elaborated here. Closer Lean prior art for the orbit and recurrence
-  statements was not located as of 2026-12-12, searched as follows. The statements searched were
-  translation orbits on `ℚ_[2]` and `OnePoint ℚ_[2]` and recurrence along the steps `2 ^ k`. The
-  tools were Lean code search on GitHub, LeanExplore, theoremsearch (including a phrasing restricted
-  to formal results) and Reservoir by package keyword. GitHub code search in Agda, Coq and Isabelle
+  dependency closure, so not elaborated here. Closer Lean prior art for the statements that a
+  translation orbit of a point of `ℚ_[2]` does not tend to `∞` in `OnePoint ℚ_[2]`, and for recurrence
+  along the steps `2 ^ k`, was not located as of 2026-12-12, searched as follows. Both were searched with Lean
+  code search on GitHub, LeanExplore and theoremsearch (including a phrasing restricted to formal
+  results). A Reservoir package search ran for this section before the recurrence statements were
+  written, so it bears on the orbit statements only. GitHub code search in Agda, Coq and Isabelle
   searched only adjacent topics: the Bruhat decomposition, parabolic Möbius maps, the Bruhat–Tits
-  tree and translation length on the tree. For a translation fixing a ball, Mathlib's
+  tree and translation length on the tree. The Mathlib lemmas these proofs compose are named in the
+  proofs of `ZeroParadox/Valuation/RiemannSphere.lean` § XI: `Padic.nonarchimedean`,
+  `Padic.norm_int_le_one`, `tendsto_pow_atTop_nhds_zero_of_norm_lt_one` and `Padic.norm_p_lt_one`;
+  they are steps, not orbit or recurrence statements. For a translation fixing a ball, Mathlib's
   `vadd_closedBall_zero` and `IsUltrametricDist.closedBall_eq_of_mem` are credited at
   `ZeroParadox/Valuation/BallLine.lean` § VI.
 - **Translation does not move the valuation the way a scaling does.** For nonzero `x`,
