@@ -216,12 +216,15 @@ beside the determinant-one result. None of it is a new dynamical fact.
   `GroupApproximation.Full.NM11.exists_natCast_mem_of_mem_nhds`, every neighbourhood of `0` in `ℤ_[2]`
   contains a nonzero natural number, a power of `2`, and `not_isWandering_of_mem_nhds`, no
   neighbourhood of `0` is wandering for the odometer `x ↦ x + 1` on `ℤ_[2]`. Outside this project's
-  dependency closure, so not elaborated here. Closer Lean prior art was not located as of 2026-12-12,
-  searched as follows. The statements searched were translation orbits on `ℚ_[2]` and
-  `OnePoint ℚ_[2]`, recurrence along the steps `2 ^ k`, and a translation fixing a ball. The tools
-  were Lean code search on GitHub, LeanExplore, theoremsearch (including a phrasing restricted to
-  formal results), Reservoir by package keyword, and GitHub code search in Agda, Coq and Isabelle,
-  the last for the Bruhat decomposition, parabolic Möbius maps and translation length on the tree.
+  dependency closure, so not elaborated here. Closer Lean prior art for the orbit and recurrence
+  statements was not located as of 2026-12-12, searched as follows. The statements searched were
+  translation orbits on `ℚ_[2]` and `OnePoint ℚ_[2]` and recurrence along the steps `2 ^ k`. The
+  tools were Lean code search on GitHub, LeanExplore, theoremsearch (including a phrasing restricted
+  to formal results) and Reservoir by package keyword. GitHub code search in Agda, Coq and Isabelle
+  searched only adjacent topics: the Bruhat decomposition, parabolic Möbius maps, the Bruhat–Tits
+  tree and translation length on the tree. For a translation fixing a ball, Mathlib's
+  `vadd_closedBall_zero` and `IsUltrametricDist.closedBall_eq_of_mem` are credited at
+  `ZeroParadox/Valuation/BallLine.lean` § VI.
 - **Translation does not move the valuation the way a scaling does.** For nonzero `x`,
   `rScale_valuation` is `v' = n + v`. For nonzero `x` and `d` with `v(x) ≠ v(d)`, the valuation of
   `x + d` is the smaller of the two (`shift_val_far`, `shift_val_near`); the guards come from the
