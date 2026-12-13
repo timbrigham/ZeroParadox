@@ -10,7 +10,7 @@ import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Tactic
 
 /-!
-# Exact calibrations of the choice index's essential cases
+# Exact calibrations of the choice index's cases 2 to 7 and 9 to 13
 
 ## Engineer's Take
 
@@ -20,8 +20,8 @@ I really get the feeling we might be able to map choice.
 
 ## Formal Overview (AI-assisted)
 
-The converse arrows to `ZeroParadox/Category/ChoiceCannotBe.lean` § IV's reductions, so each
-case's ∀-closed principle is equivalent to its taboo; footprints in the PurityCheck section.
+Calibrations of § IV cases of `ZeroParadox/Category/ChoiceCannotBe.lean`, each `_iff` indexed with
+its target at that file's § VI; cases 1 and 8 are not calibrated here. Footprints in PurityCheck.
 -/
 
 set_option maxHeartbeats 400000

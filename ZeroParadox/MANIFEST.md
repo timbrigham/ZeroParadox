@@ -264,7 +264,7 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Category/CardinalitySplit.lean` - Axis III generality: is the #4/#5 cardinality split canonical?
 - `ZeroParadox/Category/Category.lean` - ZP-G: Category Theory
   - ride-along docs: `ZeroParadox/Category/Category.md` - ZP-G's surprisal against Kolmogorov complexity: the import, what the class carries, and what it does not
-- `ZeroParadox/Category/ChoiceCalibration.lean` - Exact calibrations of the choice index's essential cases
+- `ZeroParadox/Category/ChoiceCalibration.lean` - Exact calibrations of the choice index's cases 2 to 7 and 9 to 13
 - `ZeroParadox/Category/ChoiceCannotBe.lean` - Machine-checked characterization index of the framework's relationship to `Classical.choice`
   - ride-along docs: `ZeroParadox/Category/ChoiceCannotBe.md` - Choice and the framework: the long form of the choice index
 - `ZeroParadox/Category/CoalgebraForkPlace.lean` - The ZP-P W/M coalgebra fork places on the μ/ν root
