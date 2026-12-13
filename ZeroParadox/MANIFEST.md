@@ -264,6 +264,7 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Category/CardinalitySplit.lean` - Axis III generality: is the #4/#5 cardinality split canonical?
 - `ZeroParadox/Category/Category.lean` - ZP-G: Category Theory
   - ride-along docs: `ZeroParadox/Category/Category.md` - ZP-G's surprisal against Kolmogorov complexity: the import, what the class carries, and what it does not
+- `ZeroParadox/Category/ChoiceCalibration.lean` - Exact calibrations of the choice index's essential cases
 - `ZeroParadox/Category/ChoiceCannotBe.lean` - Machine-checked characterization index of the framework's relationship to `Classical.choice`
   - ride-along docs: `ZeroParadox/Category/ChoiceCannotBe.md` - Choice and the framework: the long form of the choice index
 - `ZeroParadox/Category/CoalgebraForkPlace.lean` - The ZP-P W/M coalgebra fork places on the μ/ν root
@@ -408,6 +409,7 @@ The index above is where the precise line between proved and conjectural is kept
 
 ## Computability (ZP-K, ZP-J)
 
+- `ZeroParadox/Computability/ArrivalRungs.lean` - Run-to-arrival on motions, calibrated against bar induction, the fan theorem and dependent choice
 - `ZeroParadox/Computability/ChoicePurityInvariant.lean` - Is choice-purity an IN-STATEMENT μ/ν separating invariant?
   - ride-along docs: `ZeroParadox/Computability/ChoicePurityInvariant.md` - ChoicePurityInvariant — ride-along documentation
 - `ZeroParadox/Computability/CodeDataFrameChange.lean` - The frame-change in the computability frame: the code↔data involution, whose fixed locus holds every code's self-application

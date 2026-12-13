@@ -97,6 +97,7 @@ import ZeroParadox.Order.HistoryAlphabet
 import ZeroParadox.Order.HistoryTip
 import ZeroParadox.Order.HistoryReverse
 import ZeroParadox.Order.HistoryCode
+import ZeroParadox.Computability.ArrivalRungs
 
 set_option maxHeartbeats 400000
 
@@ -3234,6 +3235,10 @@ example : let M := ZeroParadox.Motion.ofTotal (id : Bool → Bool) (fun _ => rfl
 #check @ZeroParadox.Motion.arrives_of_acc       -- Statement: and back, with `DecidableEq` and a step at every point other than `y`
 #check @ZeroParadox.Motion.arrives_of_forall_run -- Statement: with `DecidableEq` and a step at every point other than `y`, if every run from `x` visits `y` then `x` arrives at `y`; `[propext, Classical.choice, Quot.sound]`, through Mathlib's `not_acc_iff_exists_descending_chain`, where the forward half `exists_run_eq_of_arrives` is axiom-free; the control in `ZeroParadox/Die.lean` § XVI drops the step hypothesis
 #check @ZeroParadox.Motion.arrives_iff_forall_run -- Statement: both directions under that hypothesis
+-- Statement: the ∀-closure of `arrives_of_forall_run` gives decidable bar induction; on binary motions
+-- run-to-arrival is the decidable fan theorem (`ZeroParadox/Computability/ArrivalRungs.lean`).
+#check @ZeroParadox.bid_of_arrivesClosure
+#check @ZeroParadox.ftd_iff_arrivesBin -- Statement: binary run-to-arrival is the decidable fan theorem
 #check @ZeroParadox.Motion.reach_and_stay_iff   -- Statement: in `ofFun g`, an orbit eventually constant at `y` iff arrival at `y` and `SelfOnlyAt y`
 #check @ZeroParadox.Motion.not_arrives_of_stageClosure -- Statement: no point of a run's stage closure is arrived at from the run's first stage
 -- Statement: members: `Nat.pred` (`pred_orbit_reaches_floor`) and every self-map of ℕ strictly
