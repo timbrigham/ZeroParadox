@@ -78,6 +78,9 @@ classes; more exactly, `Provability` is a structure with the derivability condit
 each through a sibling taking Löb sentences directly (`loeb_of_hasLoebSentences`, `goedel_second_of_hasLoebSentences`,
 `not_proves_consistency_of_hasLoebSentences`; `HasLoebSentences`, `∀ c, ∃ L, L ↔ (□L → c)` up to provable
 equivalence), with Boolean control stages; the three diagonalizable forms carry no axioms (measured 2026-11-29); `Logic/Diagonal/Arithmetic.lean` instantiates it through FormalizedFormalLogic/Foundation.
+The "not located" below (a source stating that `□A → A` solves `p ↔ (□p → A)`) stands: no such statement among
+the signatures of MeTTapedia's `Logic/Diagonal/Provability.lean`.
+
 Four further formalizations, each read at source as of 2026-12-13 and none elaborated here:
 - scyfw2/Godel-imcompleteness-lean@e1ccd14e, `Godel/SecondIncompleteness/Loeb.lean` (Lean 4, concrete PA):
   `loebDerivation`, Löb's rule for the PA provability predicate with D1 proved (`PA.provPA_of_derivation`)
@@ -90,14 +93,14 @@ Four further formalizations, each read at source as of 2026-12-13 and none elabo
   falsum, ex falso and the diagonal lemma as fields, with the Bool witness `boolSystem` (`box _ := true`).
 - AI-IMPACT-ORG/LogOS@3e2f87fc, `LogOS/Theorems/Meta/Lob.agda` (Agda, abstract):
   `Core.loebAxiom-from-HBL`, Löb's rule from the derivability conditions and a diagonalization record;
-  `loebAxiom-from-InternalHom`, the diagonalization supplied Lawvere-style from an internal-hom witness;
-  and `godel2`.
+  `loebAxiom-from-InternalHom`, the diagonalization supplied Lawvere-style (the file's own comment) from an
+  internal-hom witness `InternalHomWitness` together with a `DecodeImp⊑` witness; and `godel2`.
 - Milan-Rosko/Proofcase@d19f93fd, `theories/L003/L003_95_API.v` (Rocq, abstract): `LOEB_CONTRACT`, Löb's rule
   under `HilbertKS` and `DerivabilityConditions` with the Löb diagonal as two provable implications,
   `GOEDEL_SECOND_CONTRACT` and `INTERNAL_MODEL_CONTRACT` (a consistent calculus meeting those premises). That
   file states the contracts as propositions; the file proving them was not read.
-The "not located" below (a source stating that `□A → A` solves `p ↔ (□p → A)`) stands: no such statement among
-that module's signatures. On diagonal and principle: the Stanford Encyclopedia of Philosophy entry "Provability Logic", § 2.2,
+
+On diagonal and principle: the Stanford Encyclopedia of Philosophy entry "Provability Logic", § 2.2,
 states that in GL fixed points of formulas modalized in `p` exist and are unique up to GL-equivalence (de Jongh and
 Sambin, 1975); Litak and Visser (arXiv:1905.09450, § 1) credit uniqueness also to Bernardi (1976). In Lean 4 that
 theorem for GL is `FFL.ProvabilityLogic.Logic.GL.fixpoint_theorem` in FormalizedFormalLogic/Foundation
