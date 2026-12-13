@@ -723,10 +723,11 @@ theorem fixedSet_surj_imp_em {α : Type*} [DecidableEq α] [Nonempty α] :
   obtain ⟨g, hg⟩ := h fun _ => Q
   exact if hq : g a = a then Or.inl ((hg a).2 hq) else Or.inr fun q => hq ((hg a).1 q)
 
--- Reading (cited, not claimed): the same argument as Constable and Moczydlowski, "Extracting Programs
+-- Reading (cited, not claimed): the conclusion of Constable and Moczydlowski, "Extracting Programs
 -- from Constructive HOL Proofs via IZF Set-Theoretic Semantics", LMCS 4(3:5) (2008), arXiv:0806.1281,
--- Lemma 3.1 ("If P(1) = 2, then for any φ, φ or ¬φ"): the proof shape and the conclusion are shared,
--- the hypotheses are not. Theirs assumes every subset of 1 is 0 or 1; ours, on an inhabited type with
+-- Lemma 3.1 ("If P(1) = 2, then for any φ, φ or ¬φ"). Their proof goes through the union of
+-- {x ∈ 1 | φ} and {x ∈ 1 | ¬φ}, refuting that it is 0; ours decides `g a = a` directly. The
+-- hypotheses differ: theirs assumes every subset of 1 is 0 or 1; ours, on an inhabited type with
 -- decidable equality, that every predicate is some self-map's fixed-point set, which fails on `Unit`
 -- (the control below).
 
@@ -736,7 +737,7 @@ example : ¬ ∀ P : Unit → Prop, ∃ g : Unit → Unit, ∀ p, P p ↔ g p = 
   exact (hg ()).2 rfl
 
 -- Statement: CONTROL: on `Empty` the hypothesis holds vacuously.
--- Reading: so `Nonempty` is needed for the axiom-free proof: `Classical.em` proves it without, and an axiom-free proof would give excluded middle on `Empty`.
+-- Reading: so `Nonempty` is needed for the axiom-free proof: `Classical.em` proves it without, and an axiom-free proof would give excluded middle, by instantiating at `Empty`.
 example : ∀ P : Empty → Prop, ∃ g : Empty → Empty, ∀ p, P p ↔ g p = p :=
   fun _ => ⟨id, fun p => p.elim⟩
 

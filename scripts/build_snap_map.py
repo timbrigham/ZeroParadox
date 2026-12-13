@@ -151,13 +151,13 @@ BOUNDARY_MAP = [
      "the ultrametric sends the floor to v(0) = ⊤, and the doubling dynamics contracts every starting law onto that floor",
      ["addVal_bot", "attracting_attractor"]),
     ("proof theory (ordinals)", "**Available, and minimal**",
-     "ε₀ is the proof-theoretic ordinal of PA; the ω-tower climbs from below choice-free, ε₀ is the least fixed point of α ↦ ω^α, and the tower is cofinal in it (the from-below climb is choice-free; the least-fixed-point and cofinality facts use classical logic)",
+     "that ε₀ is the proof-theoretic ordinal of PA is credited, not claimed (two results, credited in ZP-L Remark R-L.1, as `ZeroParadox/Ordinal/Gentzen.md` records); the ω-tower climbs from below choice-free, ε₀ is the least fixed point of α ↦ ω^α, and the tower is cofinal in it (the from-below climb is choice-free; the least-fixed-point and cofinality facts use classical logic)",
      ["tower_strictMono", "epsilonZero_eq_nfp", "epsilonZero_le_fixedPoint", "fundamentalSeq_cofinal"]),
     ("information", "**Available**",
-     "surprisal is unbounded at the floor - the bottom has no finite description, so nothing external holds it in place",
+     "Statement: surprisal at ball depth n is unbounded above as n grows. Reading: the floor has no finite description, so nothing external holds it in place",
      ["info_bottom_diverges"]),
     ("category", "**Available, one-way**",
-     "the initial object has a unique morphism out to every object and none back; ⊥ is a pure source, not a round trip",
+     "in a ZPCategory the initial object has a unique morphism out to every object and none back from an object not isomorphic to it; the none-back half is the class's field `ax_g2` (AX-G2), not a property of initial objects in general: a zero object, such as `fD_functor.obj 0` in ModuleCat ℂ (seam_unique_among_named), has arrows back. In a ZPCategory, then, the initial object is a pure source, not a round trip",
      ["t2_universal_constituent", "t4_chains_forward_only"]),
     ("order / set theory", "**Available** (choice-free spine)",
      "the fork collapses to the diagonal fixed point exactly when the map has a unique fixed point, and the Quine atom (CC-2) realizes it: in the die, under a self-application map supplied by AbstractSelfApp, ⊥ of a ZP-A semilattice is the only point that steps to itself and to nothing else, by that class's own fields (selfApp_quine_role_iff), which the constant map onto ⊥ also meets; the set-theoretic content sits in the host: adopting AFA is CC-2's commitment, the host requirements (QuineAtomHost) are its Lean abstraction, and that any such host gives up Foundation is forced (quineAtomHost_not_wellFounded). The field snaps form one family (MC-1); the reading that they are numerically one object is retired as ill-typed (object equality across categories does not typecheck and is not invariant under equivalence)",
@@ -186,7 +186,7 @@ The pattern is worth stating plainly. The self-referential *shape* - the diagona
 def render_rosetta():
     body = """## The short version: the snap, tiered by confidence
 
-The snap is the framework's central theorem - the one-way departure from ⊥ into the first structured state ε₀ - and its central *action*. Everything provable is checkable: clone the repo and run `#print axioms <name>`.
+The snap's shape is the framework's central theorem, T-SNAP; the snap itself - the one-way departure from ⊥ into the first structured state ε₀ - is its central *action*. Everything provable is checkable: clone the repo and run `#print axioms <name>`.
 
 **Proved - the snap is DERIVED rather than assumed, and adds no axiom.** T-SNAP (t_snap_derived): the transition ⊥ → ε₀ (in the discrete state chart, ε₀ names c₁, which covers c₀, ⊥ of MachinePhase, because that carrier has two states, `ZeroParadox/Order/SnapCannotBe.lean` § II; the ordinal ε₀ is a different chart, at once the least fixed point of α ↦ ω^α and the supremum of its tower, epsilon0_min_eq_max, indexed in `ZeroParadox/Ordinal/Epsilon0CannotBe.lean`) is a derived consequence of the bottom axiom A4: the general form `t_snap_given` takes two hypotheses, the start at ⊥ of `L` and occurrence at the first step, and derives only the join, from A4; `t_snap_derived` takes none, because its statement is that form's instance at the sequence c₀, c₁, c₁, … of MachinePhase, where both are discharged. The start and occurrence enter as hypotheses, not as axioms. **"Derived" is a claim about where the transition comes from, not that it is taken:** T-SNAP constrains the SHAPE of the transition and the same file's tsnap_holds_but_nothing_moves proves it holds where nothing moves. That the snap occurs is not a consequence of T-SNAP. Earlier layers posited the Binary Snap as AX-1. AX-1 is retired: its content was split in two: the shape, proved as Theorem T-SNAP, and whether the snap occurs (see the DA-1 row of CLAIMS.md); no snap-specific axiom appears anywhere.
 

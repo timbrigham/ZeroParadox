@@ -28,13 +28,14 @@ The single best entry point is **`ZeroParadox/BottomCannotBe.lean`**: a machine-
 gathers the established results about the bottom role (in its § ROLE: "⊥ is a position in a structure (a
 carrier with its order, or a category); a partial order has at most one occupant, possibly none; a preorder
 may have several; a category's are unique up to isomorphism" (a category's occupants being its initial
-objects), since "in a category any two initial objects
-are isomorphic") across every layer and organizes them
-by a classification schema. Within this repository the shorthand for it is "Bottom-Meta". It declares
-no named theorem or definition of its own: it `#check`s already-proved results ("An INDEXED name is
-`#check`ed, so deleting or renaming its declaration breaks this build; a name only inside a gloss is
-not."), and it adds anonymous `example`s that state supporting facts or test the strength or
-scope of a reading; it is a curated map of what is established, not a source of new named results.
+objects), since "in a category any two initial objects are isomorphic") across every layer and
+organizes them by a classification schema. Within this repository the shorthand for it is "Bottom-Meta".
+It declares no named theorem or definition of its own: it `#check`s already-proved results (the header
+of its index, in `ZeroParadox/BottomCannotBe.lean`: "An INDEXED name is `#check`ed, so deleting or
+renaming its declaration breaks this build; a name only inside a gloss [the `Statement:` or `Reading:`
+comment beside an entry] is not."), and it adds anonymous `example`s that state supporting facts or
+test the strength or scope of a reading; it is a curated map of what is established, not a source of
+new named results.
 
 **On the central claim (read this first).** The organizing thesis is that one structural role, the diagonal
 fixed point (after Lawvere 1969 and Yanofsky 2003), recurs across several domains, and which point fills it is settled domain
@@ -43,10 +44,8 @@ it is filled in well-founded set theory by nothing: `zfset_quine_role_unoccupied
 `ZeroParadox/DieCannotBe.lean`); the faces proved are indexed
 in `ZeroParadox/BottomCannotBe.lean`, `ZeroParadox/DiagonalFixedPoint.lean` and the
 `ZeroParadox/**/*CannotBe.lean` indexes. What is **proved** is the *membership* and the *recurrence of
-the slot structure*. The reading that the occupants of that role
-are *one object* is
-retired as ill-typed (object
-equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
+the slot structure*. The reading that the occupants of that role are *one object* is retired as
+ill-typed (object equality across categories does not typecheck and is not invariant under equivalence; for the equivalence
 principle see Ahrens and North, "Univalent foundations and the equivalence principle", arXiv:2202.01892,
 § 2, as `CLAIMS.md` cites it); what separates the members
 is proved property by property (`seam_unique_among_named`, `ZeroParadox/Category/SeamUniqueness.lean`:
