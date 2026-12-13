@@ -36547,6 +36547,22 @@
           "run_id": "rc-140aea6e-DIEP2-2026-11-19"
         },
         {
+          "blind_reading": "On Empty the hypothesis holds vacuously. Changed Reading: an axiom-free proof without Nonempty would give excluded middle by instantiating at Empty. Correct: the conclusion does not mention α.",
+          "decl": "example@L741",
+          "elaborated_type": "∀ (P : Empty → Prop), ∃ g, ∀ (p : Empty), P p ↔ g p = p (re-elaborated as zpExample_L741)",
+          "git_blob_id": "73e6bde04c868f1c0d1eb236733a455c21d14d98",
+          "id": "15c60081-9d28-553c-8974-32f22c60f1ad",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 741,
+          "line_sha256": "5ec5845322ef5f98cc7a1b4969c662f8ae1d33268f4741c6f84fade7c1dbcbfb",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-13-c1"
+        },
+        {
           "blind_reading": "XOR with a fixed bit-sequence is its own inverse (choice-free).",
           "decl": "ZeroParadox.xorWith_involutive",
           "elaborated_type": "∀ (m : ℕ → Bool), Function.Involutive (ZeroParadox.xorWith m)",
@@ -37521,6 +37537,22 @@
           "registry_id": "9776935c-2c30-42e4-9279-0df373fddcd3",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP3-2026-11-22"
+        },
+        {
+          "blind_reading": "Real control: for P nonzero and r positive, some point of [-r, r] is sent by x ↦ x / (1 - P x) to the pole or out of the interval, so the real lens preserves no ball about 0 of positive radius. x / (1 - P x) is rInv ∘ rShift(-P) ∘ rInv at finite points, so this is the declared non-instance of rLens_image_sBall_iff; its Statement comment matches.",
+          "decl": "example@L1390",
+          "elaborated_type": "∀ (P r : ℝ), P ≠ 0 → 0 < r → ∃ x, |x| ≤ r ∧ (1 - P * x = 0 ∨ r < |x / (1 - P * x)|) (re-elaborated as zpExample_L1390)",
+          "git_blob_id": "953a729c76b98a80f1de8ac6307c44a3450e4f4b",
+          "id": "1651baad-378a-5104-a35e-81fd00638b2f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1390,
+          "line_sha256": "e697cfe624db5daa7d76aa80d17ce35b30d567a7786cd162c1713eb12195eddb",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-13-c1"
         },
         {
           "blind_reading": "Auto-generated cases principle for lax maps.",
@@ -58321,6 +58353,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-d172aa5d-DIEP7-2026-11-22"
+        },
+        {
+          "blind_reading": "On Unit the only self-map is the identity, so the constantly-false predicate is no fixed-point set: the hypothesis fails. Matches the Reading's 'fails on Unit'.",
+          "decl": "example@L735",
+          "elaborated_type": "¬∀ (P : Unit → Prop), ∃ g, ∀ (p : Unit), P p ↔ g p = p (re-elaborated as zpExample_L735)",
+          "git_blob_id": "73e6bde04c868f1c0d1eb236733a455c21d14d98",
+          "id": "22828d83-bcc7-5bb0-8f8d-e3589f6414cf",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 735,
+          "line_sha256": "79e0dae215525952ede143a04300324ca6cea6e5cb13493bcc6719d00ff343a9",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-13-c1"
         },
         {
           "blind_reading": "The forward map of that isomorphism is inversion (rfl).",
@@ -123073,6 +123121,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-9a9c98fc-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "Every forward orbit of the p-adic odometer x ↦ x + 1 on ℤ_p is dense, any prime p. New comment credits PiNat.dense_range_odometer_iterate / binaryPrefixVal_odometer_iterate_mod in formal-papers@6fbdced1be1c: verified at source (bitwise carry odometer on ℕ → Bool, step +1). The corpus result is for every prime p, theirs p = 2 bitwise; the comment's 'differences' pointer goes to RiemannSphere.md § XI, which names carrier and step but not the prime (ordinary at most; not graded).",
+          "decl": "ZeroParadox.denseRange_odometer_orbit",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (x : ℤ_[p]), DenseRange fun n => x + ↑n (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "05741ae32730f0c2bd48fe678464ccf8f9d8f56c",
+          "id": "48dc617d-f00d-54a3-aed2-38c1a958aa34",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "913d0959c1b0f9a26e29e460a9a76ca2590cf8cc75d48782c7e0ca0aaabe55a0",
+          "path": "ZeroParadox/Valuation/PadicErgodic.lean",
+          "registry_id": "396088c8-d117-4b45-ab19-2ab746a0f90e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-13-c1"
         },
         {
           "blind_reading": "Nat.Primrec closure or instance lemma (fst).",
@@ -208947,6 +209011,22 @@
           "run_id": "bd-B05-2026-11-16"
         },
         {
+          "blind_reading": "Translation orbits stay in the ball of radius max(|x|, |d|). Changed comment credits IsUltrametricDist.norm_add_le_max and norm_nsmul_le as giving ‖x + n • d‖ ≤ max ‖x‖ ‖d‖ in any ultrametric normed group: verified by #check (rcc1_vadd.lean); the composition is correct.",
+          "decl": "example@L1490",
+          "elaborated_type": "∀ (d x : ℚ_[2]) (n : ℕ), ∃ y, (ZeroParadox.rShift d)^[n] ↑x = ↑y ∧ ‖y‖ ≤ max ‖x‖ ‖d‖ (re-elaborated as zpExample_L1490)",
+          "git_blob_id": "953a729c76b98a80f1de8ac6307c44a3450e4f4b",
+          "id": "7bc7f75d-0063-5446-8ddf-ed53750e8a22",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1490,
+          "line_sha256": "3d3010a1a2ce41b3d2a9c307337ea62a3fb0be750abe5d8b07a1e6c166718e9a",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-13-c1"
+        },
+        {
           "blind_reading": "Shrinking the admissible class preserves the witness: M subset M' and witness for M' give witness for M.",
           "decl": "ZeroParadox.witnessRel_antitone",
           "elaborated_type": "∀ {β : Type u_1} {M M' : (β → β) → Prop},\n  (∀ (g : β → β), M g → M' g) → ZeroParadox.HasWitnessRel β M' → ZeroParadox.HasWitnessRel β M",
@@ -209345,6 +209425,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP3-2026-11-20"
+        },
+        {
+          "blind_reading": "Translation by d preserves the inversion image of B(0, r) iff |d| r < 1: rLens_image_sBall_iff conjugated by inversion. With the three above, inversion exchanges the two unipotent subgroups and the two families of balls, and the stabiliser conditions swap (≤ against strict <).",
+          "decl": "ZeroParadox.rShift_image_capInfty_iff",
+          "elaborated_type": "∀ (d : ℚ_[2]) {r : ℝ}, 0 ≤ r → (ZeroParadox.rShift d '' ZeroParadox.rInv '' OnePoint.some '' Metric.closedBall 0 r = ZeroParadox.rInv '' OnePoint.some '' Metric.closedBall 0 r ↔ ‖d‖ * r < 1) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "953a729c76b98a80f1de8ac6307c44a3450e4f4b",
+          "id": "7c0f8730-8ec0-574e-9475-9dd18c87f823",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a9c0b48263267bf34ff2fafd23811b909278f50e2adda7cf902a04086ca81a7c",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "405c44a7-4fbf-4655-ab16-83db0dd67c9e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-13-c1"
         },
         {
           "blind_reading": "Auto-generated recursor of the structure.",
@@ -259491,6 +259587,22 @@
           "run_id": "rc-f53a7c9e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "The inversion image of B(0, r) (the neighbourhood {∞} ∪ {|x| ≥ 1/r} of ∞ for r > 0, and {∞} alone for r = 0) is preserved by the lens of power P iff |P| ≤ r: rShift_image_sBall_iff conjugated by inversion. DIFF-1 #1: the docstring's gloss of the set fails at r = 0 under Lean's 0⁻¹ = 0.",
+          "decl": "ZeroParadox.rLens_image_capInfty_iff",
+          "elaborated_type": "∀ (P : ℚ_[2]) {r : ℝ}, 0 ≤ r → (ZeroParadox.rLens P '' ZeroParadox.rInv '' OnePoint.some '' Metric.closedBall 0 r = ZeroParadox.rInv '' OnePoint.some '' Metric.closedBall 0 r ↔ ‖P‖ ≤ r) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "953a729c76b98a80f1de8ac6307c44a3450e4f4b",
+          "id": "9a06f327-36cd-55f4-83f3-a197642d4fdc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ffb238dbe5307c360802c3e8404e96c65d9591e322329fe0391efbb49e61ea35",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "81797854-5eef-43f8-83ba-3221bd7175c6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-13-c1"
+        },
+        {
           "blind_reading": "Every constant code satisfies the selfApply-fixed-point predicate.",
           "decl": "example@L108",
           "elaborated_type": "∀ k, IsComputationalQuine (Code.const k)",
@@ -284179,6 +284291,22 @@
           "run_id": "rc-f53a7c9e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "On the 2-adic projective line, translation by d maps the closed ball of radius r about 0 onto itself iff |d| ≤ r: in an ultrametric space every point of a ball is a centre. Non-instance: ℝ, where no nonzero translation fixes a ball (the existing translation control). Generic over any ultrametric normed group, already credited to IsUltrametricDist.closedBall_eq_of_mem.",
+          "decl": "ZeroParadox.rShift_image_sBall_iff",
+          "elaborated_type": "∀ (d : ℚ_[2]) {r : ℝ}, 0 ≤ r → (ZeroParadox.rShift d '' OnePoint.some '' Metric.closedBall 0 r = OnePoint.some '' Metric.closedBall 0 r ↔ ‖d‖ ≤ r) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "953a729c76b98a80f1de8ac6307c44a3450e4f4b",
+          "id": "a8584ca4-9b9e-53af-add4-4861c1d01bd3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ce46370dd9f23223e6a28fb056f19ca82d30cbd94e8d905edf9a19352ef7af79",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "204504d1-c1a3-409c-ab41-16729f862e13",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-13-c1"
+        },
+        {
           "blind_reading": "Definition: same root and edge inclusion.",
           "decl": "ZeroParadox.MemGraph.Grow",
           "elaborated_type": "{n : ℕ} → ZeroParadox.MemGraph n → ZeroParadox.MemGraph n → Prop",
@@ -306115,6 +306243,22 @@
           "run_id": "bd-M2-2026-11-16"
         },
         {
+          "blind_reading": "Any-centre form of the translation-fixes-ball criterion. New Reading 'the centre-zero form with the centre slid to a (Mathlib vadd_closedBall_zero)': vadd_closedBall_zero exists (x +ᵥ closedBall 0 δ = closedBall x δ) and the reading is correct as interpretation; the proof itself goes through the image closedBall (d + a) r, which the Reading does not claim otherwise.",
+          "decl": "example@L395",
+          "elaborated_type": "∀ (a d : ℚ_[2]) {r : ℝ}, 0 ≤ r → ((fun x => x + d) '' Metric.closedBall a r = Metric.closedBall a r ↔ ‖d‖ ≤ r) (re-elaborated as zpExample_L395)",
+          "git_blob_id": "1e57f659f2e0ddab939c6c27387b329482ba640f",
+          "id": "b4b781f2-6b6a-54d1-b5f8-399dca5b79eb",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 395,
+          "line_sha256": "362a8a1c3c7808cd510da07444921ff80a3cd948086e91fbf56bb4d18e49c2a6",
+          "path": "ZeroParadox/Valuation/BallLine.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-13-c1"
+        },
+        {
           "blind_reading": "Nat.Primrec closure or instance lemma (natCase6).",
           "decl": "ZeroParadox.natPrimrec_natCase6",
           "elaborated_type": "∀ {t b0 b1 b2 b3 b4 b5 : ℕ → ℕ}, Nat.Primrec t → Nat.Primrec b0 → Nat.Primrec b1 → Nat.Primrec b2 → Nat.Primrec b3 → Nat.Primrec b4 → Nat.Primrec b5 → Nat.Primrec fun x => ZeroParadox.natCase6 (t x) (b0 x) (b1 x) (b2 x) (b3 x) (b4 x) (b5 x)",
@@ -317665,6 +317809,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-M1-2026-11-16"
+        },
+        {
+          "blind_reading": "If every predicate on an inhabited type with decidable equality is the fixed-point set of some self-map, excluded middle holds; axiom-free. Changed Reading (Constable and Moczydlowski Lemma 3.1, only the conclusion shared; their proof via A ∪ B, ours deciding g a = a) verified at the PDF. Non-instances: Unit fails the hypothesis (L735), Empty satisfies it vacuously (L741).",
+          "decl": "ZeroParadox.fixedSet_surj_imp_em",
+          "elaborated_type": "∀ {α : Type u_1} [DecidableEq α] [Nonempty α], (∀ (P : α → Prop), ∃ g, ∀ (p : α), P p ↔ g p = p) → ∀ (Q : Prop), Q ∨ ¬Q (axioms: none)",
+          "git_blob_id": "73e6bde04c868f1c0d1eb236733a455c21d14d98",
+          "id": "bc14845c-7f92-5926-9bfc-361951a3277b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0a7741d54f43fd53ccd1ff74a91f9b1de04220efd689e6e9d063106e13f405c6",
+          "path": "ZeroParadox/Valuation/PoleCorners.lean",
+          "registry_id": "e10fd0dd-7ef3-423a-ae49-ba942bd253b5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-13-c1"
         },
         {
           "blind_reading": "A dyadic number of precision in a finite set S lies in the grid of precision max S.",
@@ -402574,6 +402734,22 @@
           "run_id": "rc-a900a11d-P-TWRP3-2026-11-25"
         },
         {
+          "blind_reading": "The lower-unipotent Möbius map x ↦ x / (1 - P x) (translation by -P conjugated by inversion) maps the closed ball B(0, r) onto itself iff |P| r < 1; at |P| r ≥ 1 the ball contains the pole P⁻¹, sent to ∞. Strict inequality because the ball is closed. Non-instance: ℝ (example L1390). Holds verbatim in any ultrametric normed field (scratch rcc1_generic.lean): DIFF 3, ordinary.",
+          "decl": "ZeroParadox.rLens_image_sBall_iff",
+          "elaborated_type": "∀ (P : ℚ_[2]) {r : ℝ}, 0 ≤ r → (ZeroParadox.rLens P '' OnePoint.some '' Metric.closedBall 0 r = OnePoint.some '' Metric.closedBall 0 r ↔ ‖P‖ * r < 1) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "953a729c76b98a80f1de8ac6307c44a3450e4f4b",
+          "id": "e590162b-5c1b-5486-9740-6ad7bd981402",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "17275c776ff8058d400d74dc260e1b81e8cd4e7e7cf7bd3606b25ee6e6a683ab",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "fc830a0a-1e5d-4408-9665-f1efbe821f0c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-13-c1"
+        },
+        {
           "blind_reading": "Conatural x as a lazy Unit-computation: still running while the bits are true, done once a bit is false.",
           "decl": "ZeroParadox.NInf.toComp",
           "elaborated_type": "ZeroParadox.NInf → Computation Unit",
@@ -447438,6 +447614,32 @@
           "run_id": "rc-1f3c67c9-DX-Dial-2026-11-26"
         },
         {
+          "decl": "ZeroParadox.rLens_image_capInfty_iff",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "6d1dedbd644d51dc54eaeef9b8adb9e4d9bfec354dea5205d23ac9df6370d557",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "953a729c76b98a80f1de8ac6307c44a3450e4f4b",
+          "id": "gate-reconstruct-2026-12-13-c1#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "DIFF 1 (ORDINARY): the parenthetical describes rInv '' (closedBall 0 r) as '∞ with the points of norm at least r⁻¹'. The theorem's hypothesis admits r = 0, where the set is {∞} alone, while Lean's (0 : ℝ)⁻¹ = 0 makes the gloss read '∞ with every point of ℚ_[2]'. Elaborated: some 1 is not in the r = 0 set and (0:ℝ)⁻¹ ≤ ‖1‖. True for r > 0. Fix shapes: 'for r > 0', or 'the points x with ‖x‖ * r ≥ 1'. The same sentence sits in RiemannSphere.md § XI (outside this scope).",
+          "line": 1365,
+          "line_sha256": "6d1dedbd644d51dc54eaeef9b8adb9e4d9bfec354dea5205d23ac9df6370d557",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "prose": "`0` of `ℚ_[2]` (`∞` with the points of norm at least `r⁻¹`) onto itself iff `‖P‖ ≤ r`; it is",
+          "registry_id": "81797854-5eef-43f8-83ba-3221bd7175c6",
+          "registry_id_reason": "the site is the declaration's own docstring. NO DISPOSITION WAS HANDED TO THE RECORDER for this item; left open for the caller (precedent rc-4d562371-arcf1-2026-12-01: open items recorded open, dispositioned by the caller afterwards).",
+          "run_id": "gate-reconstruct-2026-12-13-c1",
+          "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rcc1_enum.log; counter-example C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rcc1_r0.lean (exit 0)"
+        },
+        {
           "decl": "example@L255",
           "diff_kind": "other",
           "dispositions": [
@@ -489244,6 +489446,46 @@
           "run_id": "gate-reconstruct-2026-12-12-pole3",
           "skipped": [],
           "started_utc": "2026-12-12T23:58:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "bb5da6219129b6e616f85dc480b4ea8d53377861",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "953a729c76b98a80f1de8ac6307c44a3450e4f4b",
+              "path": "ZeroParadox/Valuation/RiemannSphere.lean"
+            },
+            {
+              "git_blob_id": "1e57f659f2e0ddab939c6c27387b329482ba640f",
+              "path": "ZeroParadox/Valuation/BallLine.lean"
+            },
+            {
+              "git_blob_id": "05741ae32730f0c2bd48fe678464ccf8f9d8f56c",
+              "path": "ZeroParadox/Valuation/PadicErgodic.lean"
+            },
+            {
+              "git_blob_id": "73e6bde04c868f1c0d1eb236733a455c21d14d98",
+              "path": "ZeroParadox/Valuation/PoleCorners.lean"
+            },
+            {
+              "git_blob_id": "ea5cccd4487131a738f92783e0a000ae47c75591",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-13T15:10:00+00:00",
+          "line_sha256": "4d251cbb3d50c34d0d544a29173bb2a506ede5e069d93401fc68bf5cdcf3c532",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "d8fdc1a40b0fae8fcb732f80eee8cd14847d8dfa",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/d8fdc1a40b0fae8fcb732f80eee8cd14847d8dfa.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-13-c1",
+          "skipped": [],
+          "started_utc": "2026-12-13T14:35:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -489924,8 +490166,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6854,
-        "files": 305
+        "declarations": 6950,
+        "files": 307
       },
       "entries": [
         {
@@ -490406,6 +490648,41 @@
             ]
           },
           "reason": "New experimental probe MetaFork.lean — meta-level of the instance-vs-requirements fork (conjecture step c, iterations 1-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0091f4ef-9e29-450b-8f6c-db86ea60d658",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.botCovered_botIntervalTwo_of_em",
+            "short": "botCovered_botIntervalTwo_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.botCovered_botIntervalTwo_of_em",
+            "short": "botCovered_botIntervalTwo_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -493529,6 +493806,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "03bbf6ad-305c-4726-9e3a-8aee6dc2889e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.loopDeadEnds_same_omegaLoop_all_iff_em",
+            "short": "loopDeadEnds_same_omegaLoop_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.loopDeadEnds_same_omegaLoop_all_iff_em",
+            "short": "loopDeadEnds_same_omegaLoop_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "03c635d1-df98-4e7d-a76d-5870a5a47d96",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
@@ -495188,6 +495502,41 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "05688ac2-f439-474b-99a9-67cfcc4c2a63",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceWalk",
+            "short": "choiceWalk"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceWalk",
+            "short": "choiceWalk",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -498004,6 +498353,41 @@
             ]
           },
           "reason": "Dial § IV (ruling 125 Q3): N2, the norm image of Z_2 in NNReal; e2 : N-inf order dual =o N2; normN2 = e2 after q2Val; the both-faces bottom carried onto Bool x N2 by transport from boolNInfL_bot_cover_and_limit.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "086ca9a3-7ab3-4bf2-b460-26ae8927aa85",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.optionLiftMotion",
+            "short": "optionLiftMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.optionLiftMotion",
+            "short": "optionLiftMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -502404,6 +502788,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "0c513358-0d1a-4cda-901e-369ff5352e23",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotShift_per",
+            "short": "propQuotShift_per"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotShift_per",
+            "short": "propQuotShift_per",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "0c5a8c72-f052-46ee-9606-4d316a199fda",
           "new": {
@@ -504147,6 +504566,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0e017910-1c72-448a-867a-5c601422af02",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.registeredDecidable_all_iff_choiceFragment",
+            "short": "registeredDecidable_all_iff_choiceFragment"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.registeredDecidable_all_iff_choiceFragment",
+            "short": "registeredDecidable_all_iff_choiceFragment",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0e0993d2-faa2-47db-a173-8381053996be",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -505494,6 +505950,41 @@
             ]
           },
           "reason": "Die quotients carrying UP: UpCompat, quotUp, landing transfer, identity-UP reduction to quot",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0f584c9b-64c5-4fb6-9fe8-0e9fdc2d62af",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.spread_run_tracks",
+            "short": "spread_run_tracks"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.spread_run_tracks",
+            "short": "spread_run_tracks",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -507519,6 +508010,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1130e2ae-15fe-450a-a5ac-0e9c913e8fa8",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.covBy_Icc_eq_all_iff_em",
+            "short": "covBy_Icc_eq_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.covBy_Icc_eq_all_iff_em",
+            "short": "covBy_Icc_eq_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "113cfaa3-01f8-4c6b-826d-3675d90f6af9",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -507659,6 +508187,41 @@
             ]
           },
           "reason": "Limit retraction (Abate-Bedford) as the UP leg of a die motion: orbit convergence is finite arrival at a landing or a stage closure, with controls, healed/torn conjugacy and Q2/R instances (ZeroParadox/Multihomed/LimitMotion.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1164209b-7506-48b0-9498-9ddead633dc6",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.KFinHereditary",
+            "short": "KFinHereditary"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.KFinHereditary",
+            "short": "KFinHereditary",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -510475,6 +511038,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "142a10a9-d98c-4257-9a48-b8b980ba966f",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.kfinHereditary_of_em",
+            "short": "kfinHereditary_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.kfinHereditary_of_em",
+            "short": "kfinHereditary_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -519660,6 +520258,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1d7a81a8-1262-42dd-933c-8eb9d6c044a7",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_take",
+            "short": "seqPrefix_take"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_take",
+            "short": "seqPrefix_take",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1d886ddf-b5c7-41a0-b0eb-33306c7122b1",
           "new": {
             "file": "ZeroParadox/Valuation/Padic.lean",
@@ -520503,6 +521136,41 @@
             ]
           },
           "reason": "New file ZeroParadox/Valuation/PricedPadicInterface.lean — p-adic Group A priced carrier (29 decls)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1ee81740-8c40-47ec-959f-9cb2e6d0eead",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.not_acc_iff_reaches_cycle_of_em",
+            "short": "not_acc_iff_reaches_cycle_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.not_acc_iff_reaches_cycle_of_em",
+            "short": "not_acc_iff_reaches_cycle_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -521365,6 +522033,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1fcf934c-c90d-431e-842f-ffe5307d87c8",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceWalk_snoc",
+            "short": "choiceWalk_snoc"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceWalk_snoc",
+            "short": "choiceWalk_snoc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1fdb3138-d61d-45aa-9cff-837a5524dd24",
           "new": {
             "file": "ZeroParadox/Multihomed/HilbertDiagonal.lean",
@@ -521504,6 +522207,41 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/Disjunctive.lean: disjunctive (rich) sequences; all-false control; choice-free primitive recursive Champernowne-style witness; fair-coin tape disjunctive a.s. (infinite monkey, 2nd Borel-Cantelli); hypothesis-form presence of every Code's word. PRESENCE only, no execution.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1fed6bdc-e19a-422f-86a0-1f47886c3ea8",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.barInduction_of_arrivesOver",
+            "short": "barInduction_of_arrivesOver"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.barInduction_of_arrivesOver",
+            "short": "barInduction_of_arrivesOver",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -524049,6 +524787,41 @@
             ]
           },
           "reason": "The hard bridge located: reflexive object refuted in Type (Cantor), escape is the fork/domain regime",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "227fb5fa-9fb7-4b0a-8841-80ea4e50f7a2",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.listExtend",
+            "short": "listExtend"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.listExtend",
+            "short": "listExtend",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -526794,6 +527567,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2597d04e-c325-4eb8-9f7a-7e9629978015",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_iff_arrivesBin",
+            "short": "ftd_iff_arrivesBin"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_iff_arrivesBin",
+            "short": "ftd_iff_arrivesBin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -529891,6 +530699,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2842c67d-f30d-43d0-9c05-26133f16f858",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.nnDC_of_arrivesClosure",
+            "short": "nnDC_of_arrivesClosure"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.nnDC_of_arrivesClosure",
+            "short": "nnDC_of_arrivesClosure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2842ff9e-5944-45cf-9a7f-16e8362d38bf",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -530406,6 +531249,41 @@
             ]
           },
           "reason": "Up-and-over includes the loop (Tim 2026-10-22): corner = crossing of the joint, loop or climb; UpAndOver's die motion climbs and never loops",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "28d02fe9-a5b9-48d7-b535-0b3853c2640b",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.KFin",
+            "short": "KFin"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.KFin",
+            "short": "KFin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -535610,6 +536488,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2e95bdfc-d709-4a83-941d-e4217d3fd95a",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.kfin_of_subset_decided",
+            "short": "kfin_of_subset_decided"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.kfin_of_subset_decided",
+            "short": "kfin_of_subset_decided",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2e96dcb8-f072-43d8-97b1-9a606fd0ae63",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -538524,6 +539437,41 @@
             ]
           },
           "reason": "Arc o (2026-12-03, D-1203-1/D-1203-2): EnsembleTape.lean § VI atom randomness (MLRandom_of_atom and corollaries); new VoterDial.lean, the lazy two-site voter model against the dial slotKernel; Epsilon0LeastFP.lean step axis (nfp_le_nfp_of_le, nfp_natOpow_eq_omega0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "317b4bd7-4347-447c-ab80-0f41c57433fb",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotSetoid",
+            "short": "propQuotSetoid"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotSetoid",
+            "short": "propQuotSetoid",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -542070,6 +543018,43 @@
             ]
           },
           "reason": "2026-11-04 ruling 47 follow-up: name the MachinePhase instance of t_snap_given_cover (t_snap_derived's run meets hcc1, hocc, hcov) so the Foreword can cite it",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3540b0cd-cd50-4485-bfa2-4c11a96d02f6",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_botIntervalTwo_dual",
+            "short": "em_of_botIntervalTwo_dual"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_botIntervalTwo_dual",
+            "short": "em_of_botIntervalTwo_dual",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -552584,6 +553569,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "40538297-e391-416a-aee6-e806f678db93",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.three_of_not_runClose_all_iff_em",
+            "short": "three_of_not_runClose_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.three_of_not_runClose_all_iff_em",
+            "short": "three_of_not_runClose_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "40594b88-b750-4572-8e73-8fa35012051a",
           "new": {
@@ -556861,6 +557883,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "44a6b68b-129c-4846-a87b-07a9d9c9750b",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_acc_iff_reaches_cycle_all_iff_em",
+            "short": "not_acc_iff_reaches_cycle_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_acc_iff_reaches_cycle_all_iff_em",
+            "short": "not_acc_iff_reaches_cycle_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "44a8c0f5-c87f-4cb6-8182-be5ce1e04e3a",
           "new": {
             "file": "ZeroParadox/State/DieProjection.lean",
@@ -559388,6 +560447,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "473ed8c6-a295-43f1-9fe5-5700f8dbc554",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bid_of_arrivesClosure",
+            "short": "bid_of_arrivesClosure"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bid_of_arrivesClosure",
+            "short": "bid_of_arrivesClosure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4740904c-79b6-4ec1-900d-d64f44b1cea8",
           "new": {
             "file": "ZeroParadox/Information/VoterDial.lean",
@@ -559971,6 +561067,41 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "47f8d905-61d7-43d1-8df3-724b6420a613",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesBin_of_ftd",
+            "short": "arrivesBin_of_ftd"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesBin_of_ftd",
+            "short": "arrivesBin_of_ftd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -562290,6 +563421,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4a064b9c-bb99-49a2-8ea1-ae3bec5e8208",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ArrivesOver",
+            "short": "ArrivesOver"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ArrivesOver",
+            "short": "ArrivesOver",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4a276989-8ba9-4574-83a3-2bf7a8a0f3d9",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -562505,6 +563671,41 @@
             ]
           },
           "reason": "MODAL-2 pass 1: finite descent to ∅ in a finite power set, cited by the ZP-H companion (Tim 2026-10-14)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4a7776e8-879b-4900-a968-337deda803cd",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BarInduction",
+            "short": "BarInduction"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BarInduction",
+            "short": "BarInduction",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -563217,6 +564418,41 @@
               "probe": "lean #print axioms"
             },
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4b6aee3f-65b2-4b2b-9556-62047cacdef9",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_of_em",
+            "short": "machine_trichotomy_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_of_em",
+            "short": "machine_trichotomy_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -564028,6 +565264,41 @@
             ]
           },
           "reason": "Complexity half of the refuted K-ratio bridge for the scale chain 2^n: conditional complexity given the index bounded, plain complexity unbounded, with a control",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c1b106d-d3a3-405c-b3ce-a59cbcc87537",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.exists_not_acc_of_em",
+            "short": "exists_not_acc_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.exists_not_acc_of_em",
+            "short": "exists_not_acc_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -566685,6 +567956,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4eaeb08d-29ae-46ee-ba44-7bf636a63535",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_zermeloAC",
+            "short": "em_of_zermeloAC"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_zermeloAC",
+            "short": "em_of_zermeloAC",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4eb4e1c8-2445-4c13-877a-574f11107622",
           "new": {
             "file": "ZeroParadox/Valuation/BallLine.lean",
@@ -568490,6 +569798,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5056fff5-525e-4d8e-aeee-06a95760dd61",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceRun",
+            "short": "choiceRun"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceRun",
+            "short": "choiceRun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "50573fd2-821b-4340-adc0-0c576fe0ca7b",
           "new": {
             "file": "ZeroParadox/Information/Disjunctive.lean",
@@ -568777,6 +570120,41 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "50beeaf0-7e9a-49b9-ad9f-e568f33689ef",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ArrivesClosure",
+            "short": "ArrivesClosure"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ArrivesClosure",
+            "short": "ArrivesClosure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -569362,6 +570740,41 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "514084d2-445b-44cb-9d68-5e297e67172b",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedPointFree_of_choiceFragment",
+            "short": "fixedPointFree_of_choiceFragment"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedPointFree_of_choiceFragment",
+            "short": "fixedPointFree_of_choiceFragment",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -570603,6 +572016,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "52453e97-5646-436a-89fe-7bb19355046c",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_flipLoops_of_em",
+            "short": "flipLoops_flipLoops_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.MemGraph.flipLoops_flipLoops_of_em",
+            "short": "flipLoops_flipLoops_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5255f628-c01e-4a60-b0a8-5f021a01d39e",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -571110,6 +572558,41 @@
             "role": []
           },
           "reason": "ninf-retraction-1030: the round trip through ofOption: a left inverse is a right inverse (Escardó's density lemma), hence LPO; LPO data gives NInf ≃ Option ℕ; ofOption onto iff LPO; the round trip as a motion on Option ℕ ⊕ NInf (Die § XXIII); Tim ruling 2026-10-30",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "52e577da-31e3-4268-ac40-363c4753f04e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.optionSucc_iter",
+            "short": "optionSucc_iter"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.optionSucc_iter",
+            "short": "optionSucc_iter",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -571631,6 +573114,43 @@
             ]
           },
           "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "53963890-5265-4764-b34d-a7e42c4c79d4",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.selectedData_all_iff_zermeloAC",
+            "short": "selectedData_all_iff_zermeloAC"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.selectedData_all_iff_zermeloAC",
+            "short": "selectedData_all_iff_zermeloAC",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -572224,6 +573744,43 @@
             ]
           },
           "reason": "Section V of GroundZero: the well-founded coalgebra predicate applied to step functions = halting",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5468b985-61d8-453c-9f43-9b80aced5b25",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_orbit_dichotomy",
+            "short": "em_of_orbit_dichotomy"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_orbit_dichotomy",
+            "short": "em_of_orbit_dichotomy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -573231,6 +574788,41 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "55adf5b2-ee5a-46a3-870b-737c1c4d7915",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.spreadNext",
+            "short": "spreadNext"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.spreadNext",
+            "short": "spreadNext",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -574674,6 +576266,41 @@
           "reason": "LawvereTwoAdic.lean: partial 2-adic digit streams, add-one and doubling (2026-10-07)",
           "verify": {
             "axioms": [],
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "57324286-dea9-4e45-88d7-a7bd33e94e5e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_dichotomy_of_wem_stable",
+            "short": "orbit_dichotomy_of_wem_stable"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_dichotomy_of_wem_stable",
+            "short": "orbit_dichotomy_of_wem_stable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
             "sorry_free": null
           }
         },
@@ -576390,6 +578017,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "588b7767-6ef7-470a-88b7-0d4faef0a998",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceMotion_enum_eq_bin",
+            "short": "choiceMotion_enum_eq_bin"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceMotion_enum_eq_bin",
+            "short": "choiceMotion_enum_eq_bin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5898bf2f-bb52-4b12-9032-7c52bc19c998",
           "new": {
@@ -577902,6 +579564,41 @@
             "role": []
           },
           "reason": "PoleChartSelection: NEGATIVE result - chart selection at the built pole is axiom-free, refuting the naive 'choice = chart selection' reading; § II is a labelled conditional model",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5997bb6c-0466-4f9e-b23d-dd792d810f95",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_length",
+            "short": "seqPrefix_length"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_length",
+            "short": "seqPrefix_length",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -583300,6 +584997,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5f59db82-3573-4435-815d-16d50a66205d",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dc_of_arrivesClosure_of_em",
+            "short": "dc_of_arrivesClosure_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dc_of_arrivesClosure_of_em",
+            "short": "dc_of_arrivesClosure_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5f63aca0-f963-49df-bcfc-f0fd0ac8806e",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTape.lean",
@@ -584329,6 +586061,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "608f48df-606c-4c84-a0a2-fc033700fc45",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_of_barInduction_bool",
+            "short": "ftd_of_barInduction_bool"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_of_barInduction_bool",
+            "short": "ftd_of_barInduction_bool",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "609373e0-b855-459b-9b26-a8e19123fe58",
           "new": {
             "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
@@ -584989,6 +586756,43 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "613ae691-1916-45a6-b8c9-06bfd2ef9cf1",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.botCovered_botIntervalTwo_all_iff_em",
+            "short": "botCovered_botIntervalTwo_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.botCovered_botIntervalTwo_all_iff_em",
+            "short": "botCovered_botIntervalTwo_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -590471,6 +592275,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "669d49ab-e75a-4e01-a417-ce31d16ebc48",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ZermeloAC",
+            "short": "ZermeloAC"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ZermeloAC",
+            "short": "ZermeloAC",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "66a36bf7-8fde-4017-a0ca-51a226c3bab9",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleBridge.lean",
@@ -590535,6 +592374,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "66b6c72d-43ef-40a3-b8cd-ab0c0c6ef14c",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesBin_of_arrivesEnum",
+            "short": "arrivesBin_of_arrivesEnum"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesBin_of_arrivesEnum",
+            "short": "arrivesBin_of_arrivesEnum",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -605995,6 +607869,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "77399fab-245e-4247-befc-f57c885f4edf",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedPointFree_all_iff_wem_of_uniqueChoice",
+            "short": "fixedPointFree_all_iff_wem_of_uniqueChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedPointFree_all_iff_wem_of_uniqueChoice",
+            "short": "fixedPointFree_all_iff_wem_of_uniqueChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "774753cf-8ad4-483f-ae98-93bfcd63909f",
           "new": {
@@ -606944,6 +608855,78 @@
             "role": []
           },
           "reason": "die-pinnedlimit-1103: Tim's die role PinnedLimit (Die.lean § XXIV: role, NInf order + occupant, link, WLPO separation, WithTop control) and the ε₀ occupant (Epsilon0MinMax § III); Tim ruled 2026-11-03",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "780650d6-3f17-409c-ae5c-6c6bddd88f3e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceFragment_of_registeredDecidable_all",
+            "short": "choiceFragment_of_registeredDecidable_all"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceFragment_of_registeredDecidable_all",
+            "short": "choiceFragment_of_registeredDecidable_all",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7812868c-c3ea-4463-a5f8-1e1caf156f55",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop_of_em",
+            "short": "loopDeadEnds_same_omegaLoop_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.MemGraph.loopDeadEnds_same_omegaLoop_of_em",
+            "short": "loopDeadEnds_same_omegaLoop_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -617812,6 +619795,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "83403d7c-7224-4bec-877d-f6a9a9a41d3a",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.optionLiftStep",
+            "short": "optionLiftStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.optionLiftStep",
+            "short": "optionLiftStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8341b139-85c0-416d-9140-3853fc03bdbb",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -618173,6 +620191,43 @@
             ]
           },
           "reason": "Dipole (pointwise north-south dynamics on the UP leg) in LimitMotion § VI: lmSinkOf, lmDipole, the OnePoint Q2 doubling/halving instance, OVER-level and reverse-partner facts, R and identity controls (Tim ruling 33, 2026-11-22)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "838cb348-4964-4d09-a0ba-95b8b9789f06",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_covBy_top_two_all_iff_em",
+            "short": "bot_covBy_top_two_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_covBy_top_two_all_iff_em",
+            "short": "bot_covBy_top_two_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -619843,6 +621898,41 @@
             ]
           },
           "reason": "Symmetries of the binary word tree (2026-12-05): level flips (Walsh functions are their joint eigenvectors, with converse), vertex flips (prefix/adjacency automorphisms, not pure tensors), automorphisms fix the root, flip-all is r -> -1 - r on residues.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "853dc4ad-4606-4991-b083-d115fe1e93d5",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ArrivesBin",
+            "short": "ArrivesBin"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ArrivesBin",
+            "short": "ArrivesBin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -623891,6 +625981,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "8998a0a2-c0b7-4dc0-b119-0715893ef3f6",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_dichotomy_iff_decided",
+            "short": "orbit_dichotomy_iff_decided"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_dichotomy_iff_decided",
+            "short": "orbit_dichotomy_iff_decided",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "89af8682-a8f5-4efd-a0d5-2a9fcac11f74",
           "new": {
@@ -624594,6 +626719,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8a6b19dc-9468-4f08-b97b-7c8a2bd30dc6",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_dichotomy_of_em",
+            "short": "orbit_dichotomy_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_dichotomy_of_em",
+            "short": "orbit_dichotomy_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8a723cfe-5226-4fba-9b6b-1492e56ac2e9",
           "new": {
             "file": "ZeroParadox/Order/ChoiceFreeWithTop.lean",
@@ -624692,6 +626852,43 @@
             ]
           },
           "reason": "Hyperset/die round-1 fold-in: node-count poles of pruning, fixed-point characterisation, upLowers_reverse",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8a946e34-49e4-4fff-82a9-2c78df5310ba",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_all_iff_em",
+            "short": "machine_trichotomy_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_all_iff_em",
+            "short": "machine_trichotomy_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627517,6 +629714,41 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8e315646-2a13-4c2d-b529-34aa330376d1",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesClosure_of_dc_of_em",
+            "short": "arrivesClosure_of_dc_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesClosure_of_dc_of_em",
+            "short": "arrivesClosure_of_dc_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -630938,6 +633170,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "91389075-7a55-4075-9e1e-afb2d855c759",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_subsingleton_of_set_infinite",
+            "short": "not_subsingleton_of_set_infinite"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_subsingleton_of_set_infinite",
+            "short": "not_subsingleton_of_set_infinite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "914a29ca-1a6f-4e62-9998-afa6de927508",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -630964,6 +633231,41 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "915c7519-fa84-4228-876e-8059d4cbdd89",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.botCovered_propDual",
+            "short": "botCovered_propDual"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.botCovered_propDual",
+            "short": "botCovered_propDual",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -634742,6 +637044,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9554a2cf-fa31-492d-92d3-06965787e56e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_infinite_of_not_subsingleton",
+            "short": "orbit_infinite_of_not_subsingleton"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_infinite_of_not_subsingleton",
+            "short": "orbit_infinite_of_not_subsingleton",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9556a849-4abc-495e-bd33-8b5c84ecf016",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -635293,6 +637630,41 @@
             ]
           },
           "reason": "gap round 2 (Tim D-1212-7): every translation orbit of Q_2 recurs to its start along 2^k; a GL(2,F) element fixing every point of OnePoint F is scalar; no Mobius map on OnePoint C conjugates z -> 2iz to z -> 2z",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "95c6c246-7312-49a4-80a6-ac043d85bd3f",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bid_iff_arrivesEnum",
+            "short": "bid_iff_arrivesEnum"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bid_iff_arrivesEnum",
+            "short": "bid_iff_arrivesEnum",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -636076,6 +638448,41 @@
             ]
           },
           "reason": "New file ScaleRealization.lean: the realization map carrying an abstract scale step to 2-adic doubling (Function.Semiconj), with the valuation law derived rather than asserted, two refutation-grade falsifiers, and a non-vacuity witness.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "968f3a02-6d0c-4e24-a278-bd11eda6d71a",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.covBy_Icc_eq_of_em",
+            "short": "covBy_Icc_eq_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.covBy_Icc_eq_of_em",
+            "short": "covBy_Icc_eq_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -641200,6 +643607,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9b16a29b-08f4-4b19-bdda-ce31dc251f63",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_carrier_iff",
+            "short": "machine_trichotomy_carrier_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.machine_trichotomy_carrier_iff",
+            "short": "machine_trichotomy_carrier_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9b171e4b-bff5-47d1-816e-22dfb6a18322",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -641711,6 +644153,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9bbe6fad-df59-4904-ad0f-6d28012dc096",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotShift",
+            "short": "propQuotShift"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotShift",
+            "short": "propQuotShift",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644004,6 +646481,41 @@
             ]
           },
           "reason": "Die computability face (halting as arrival, clock machine), quotients of a motion (drawing vs set: hypersets, codes), carrier-changing steps (wrap, Option), PoleEnds with inhabitation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9e22d7c0-e120-4ffe-99ee-a3fa24c3a510",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.FTD",
+            "short": "FTD"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.FTD",
+            "short": "FTD",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -648625,6 +651137,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a28fda29-931d-4078-a5a2-bfb1ef922cb6",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_covBy_top_two_of_em",
+            "short": "bot_covBy_top_two_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.bot_covBy_top_two_of_em",
+            "short": "bot_covBy_top_two_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a2bc43a2-99e7-4b2b-91a3-5219517090fc",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -648876,6 +651423,41 @@
           "verify": {
             "axioms": "(none) - does not depend on any axioms",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a3012512-e8a5-462b-b5e1-099e5a4b90df",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesEnum_of_arrivesClosure",
+            "short": "arrivesEnum_of_arrivesClosure"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesEnum_of_arrivesClosure",
+            "short": "arrivesEnum_of_arrivesClosure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -649425,6 +652007,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a3a14ded-3e79-4938-98a5-0e441a9bedf8",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotShift_iter",
+            "short": "propQuotShift_iter"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotShift_iter",
+            "short": "propQuotShift_iter",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651917,6 +654534,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a6daf53e-db65-4a58-9891-fd157c4c4977",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ArrivesEnum",
+            "short": "ArrivesEnum"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ArrivesEnum",
+            "short": "ArrivesEnum",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a6eba2bf-edbf-47f3-80bb-4a1ba7ab2779",
           "new": {
             "file": "ZeroParadox/Information/Disjunctive.lean",
@@ -652894,6 +655546,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a7d5128b-6900-4304-a579-7ce37a37d519",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.three_of_not_runClose_of_em",
+            "short": "three_of_not_runClose_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.three_of_not_runClose_of_em",
+            "short": "three_of_not_runClose_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a7f22cbb-7e97-4335-b61f-c99c7da1554b",
           "new": {
             "file": "ZeroParadox/Category/LawvereTaboo.lean",
@@ -653371,6 +656058,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a86090bf-781e-4b4c-be4e-5a27a1f08ca3",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceWalk_frozen",
+            "short": "choiceWalk_frozen"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceWalk_frozen",
+            "short": "choiceWalk_frozen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a86c4110-95f7-4e80-95e9-7636e055ac9d",
           "new": {
             "file": "ZeroParadox/Valuation/BottomInvariant.lean",
@@ -653471,6 +656193,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a8847ea0-9ace-47ac-9938-7069b62288ca",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.natPigeonhole",
+            "short": "natPigeonhole"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.natPigeonhole",
+            "short": "natPigeonhole",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -657743,6 +660500,41 @@
             ]
           },
           "reason": "Arc p/g carried strengthenings (2026-12-04): every base b > 1 lands above b; omega <= b < epsilon-zero lands at epsilon-zero from every seed at or below it; base epsilon_o lands at epsilon_(o+1) (Bancerek 2009 pointer).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ac41fae1-4eb1-4ed7-a1b2-93bd3efee9b0",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.not_acc_chain_of_em",
+            "short": "not_acc_chain_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.not_acc_chain_of_em",
+            "short": "not_acc_chain_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -674985,6 +677777,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bd08c058-ca84-4c6d-8909-6a5f7e1b1057",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix",
+            "short": "seqPrefix"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix",
+            "short": "seqPrefix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bd0bb8e8-8616-40e4-9354-e49a3da9c798",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -676649,6 +679476,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bed0a827-4a9f-4aed-bca1-b493cc041ec2",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.selectedData_of_zermeloAC",
+            "short": "selectedData_of_zermeloAC"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.selectedData_of_zermeloAC",
+            "short": "selectedData_of_zermeloAC",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -682257,6 +685119,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c45f3914-fe89-432d-9f33-916464ee5ce2",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_listExtend",
+            "short": "seqPrefix_listExtend"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_listExtend",
+            "short": "seqPrefix_listExtend",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c46d0078-501c-40a7-9a0a-c86f9db4f8b8",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
@@ -686764,6 +689661,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c8cbeb16-332f-4b7d-be91-d83b1110b10c",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_iff_barInduction_bool",
+            "short": "ftd_iff_barInduction_bool"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_iff_barInduction_bool",
+            "short": "ftd_iff_barInduction_bool",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c8dbbf1c-163f-4879-bcce-a5a16536104a",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -687897,6 +690829,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ca66432b-1293-4a6d-99b4-1f716a5b16df",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedPointFree_of_wem_of_uniqueChoice",
+            "short": "fixedPointFree_of_wem_of_uniqueChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.fixedPointFree_of_wem_of_uniqueChoice",
+            "short": "fixedPointFree_of_wem_of_uniqueChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -700235,6 +703202,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d5a22343-d931-4377-aa84-083cb753246b",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.DCDecEq",
+            "short": "DCDecEq"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.DCDecEq",
+            "short": "DCDecEq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d5b59ec6-c864-40d0-b619-bab69ffe5ebd",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -703949,6 +706951,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d96d1486-106a-4d70-8685-6b80fe85544f",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.zermeloAC_of_selectedData_all",
+            "short": "zermeloAC_of_selectedData_all"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.zermeloAC_of_selectedData_all",
+            "short": "zermeloAC_of_selectedData_all",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d98039f7-7a5a-4b34-85f2-07a1c0fa45bb",
           "new": {
             "file": "ZeroParadox/Multihomed/OrbitDie.lean",
@@ -705533,6 +708572,43 @@
             ]
           },
           "reason": "QubitMotion: orthogonal matrices on the OVER leg, projections on the UP leg, quarter-turn control, corner Born weight (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "da8a342c-0488-48cb-835e-d8a3d0be551c",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.flipLoops_flipLoops_all_iff_em",
+            "short": "flipLoops_flipLoops_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.flipLoops_flipLoops_all_iff_em",
+            "short": "flipLoops_flipLoops_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -710017,6 +713093,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "df0b4cf9-0689-4572-9822-cbbcd936c1f2",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.runLetter",
+            "short": "runLetter"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.runLetter",
+            "short": "runLetter",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "df117798-0559-43d0-9423-dc0daa398360",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -710733,6 +713844,43 @@
             ]
           },
           "reason": "Dial § IV: one carrier, Bool x N-inf order dual (product order), whose bottom has a first step (cover (true, bot)) and is the greatest lower bound and limit of a strictly decreasing run of covers; supBotZPS from any SemilatticeSup with OrderBot; controls N-inf dual alone and Bool alone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dfd2caf6-c73b-48dc-b02c-fd686ca82f3a",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_dichotomy_all_iff_em",
+            "short": "orbit_dichotomy_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_dichotomy_all_iff_em",
+            "short": "orbit_dichotomy_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -711804,6 +714952,41 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e0e4240b-6d61-45ac-8e1f-30ea01fcca45",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesOver_of_barInduction",
+            "short": "arrivesOver_of_barInduction"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesOver_of_barInduction",
+            "short": "arrivesOver_of_barInduction",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -714628,6 +717811,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e392d0b5-e7b5-47d2-bbd6-0a034795f7ca",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.registeredDecidable_of_choiceFragment",
+            "short": "registeredDecidable_of_choiceFragment"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.Motion.registeredDecidable_of_choiceFragment",
+            "short": "registeredDecidable_of_choiceFragment",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e397eec9-34f1-4068-a3a4-8c71196ea212",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -715724,6 +718942,41 @@
             ]
           },
           "reason": "Land four probes: UltrametricView (isosceles from a centre, doubling on Z_2, homogeneity), PadicBallWave (ball integrals of p-adic characters), DieBranches (branches of the tree_of_square word tree), PadicWavelet (character times ball indicator: mean zero, orthogonality, D^alpha eigenfunction) (2026-11-20).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e4997b7f-59a0-4767-a2a2-68f7c51da0d7",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.kfin_of_list",
+            "short": "kfin_of_list"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.kfin_of_list",
+            "short": "kfin_of_list",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -717142,6 +720395,43 @@
             ]
           },
           "reason": "twin de-scar: <base>_<FileBasename> file-suffix rename",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e5c846f3-18da-4cd2-98d7-9e36cf105113",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.kfinHereditary_all_iff_em",
+            "short": "kfinHereditary_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.kfinHereditary_all_iff_em",
+            "short": "kfinHereditary_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -723697,6 +726987,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "eb694728-4a23-4314-8ad4-9f0d3b8c6344",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceMotion",
+            "short": "choiceMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceMotion",
+            "short": "choiceMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "eb6bd87c-0c38-4387-970b-c2a14cacf39b",
           "new": {
@@ -724169,6 +727494,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ebcc2e8f-0c38-47ea-862d-99374e8b9260",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.optionLift_not_reach_none",
+            "short": "optionLift_not_reach_none"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.optionLift_not_reach_none",
+            "short": "optionLift_not_reach_none",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -724951,6 +728311,41 @@
             ]
           },
           "reason": "Dial § IV: one carrier, Bool x N-inf order dual (product order), whose bottom has a first step (cover (true, bot)) and is the greatest lower bound and limit of a strictly decreasing run of covers; supBotZPS from any SemilatticeSup with OrderBot; controls N-inf dual alone and Bool alone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ecc8c5e1-38c6-448f-a311-820778b64cb1",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_list_filter_of_decided",
+            "short": "exists_list_filter_of_decided"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_list_filter_of_decided",
+            "short": "exists_list_filter_of_decided",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -726444,6 +729839,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "edecf49f-e992-444a-92b9-85d7bbc134bc",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceWalk_tracks",
+            "short": "choiceWalk_tracks"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.choiceWalk_tracks",
+            "short": "choiceWalk_tracks",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "eded327b-2ea8-4802-b644-d56cca7305e6",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -726739,6 +730169,41 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ee37759a-34b6-4d20-adda-5046ac0f7f1b",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_off_p_not_finite",
+            "short": "orbit_off_p_not_finite"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orbit_off_p_not_finite",
+            "short": "orbit_off_p_not_finite",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -729459,6 +732924,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f17d7172-dc34-4074-8056-0c2992f59813",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_kfinHereditary_punit",
+            "short": "em_of_kfinHereditary_punit"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_kfinHereditary_punit",
+            "short": "em_of_kfinHereditary_punit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f187dfd8-9414-430f-87cf-d2d60d65b5cf",
           "new": {
             "file": "ZeroParadox/State/QubitInterference.lean",
@@ -729976,6 +733478,41 @@
             ]
           },
           "reason": "Renamed: the theorem proves consecutive distinctness, not injectivity of seq. The old name asserted 'never repeats', which hilbert_seq_collision in the same file refutes.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f2008f69-1374-4887-bf9d-15445b1222c0",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesClosure_iff_dc_of_em",
+            "short": "arrivesClosure_iff_dc_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.arrivesClosure_iff_dc_of_em",
+            "short": "arrivesClosure_iff_dc_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -734396,6 +737933,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f6737c23-3c91-473f-a5af-a4626db3b8da",
+          "new": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BID",
+            "short": "BID"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/ArrivalRungs.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BID",
+            "short": "BID",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f6771cec-dcb3-4214-b64d-96d8b41f2f4c",
           "new": {
             "file": "ZeroParadox/Valuation/BranchingPerfect.lean",
@@ -734496,6 +738068,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f68d8444-a30a-4f82-8933-c741ba9c2e37",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.propDualBot",
+            "short": "propDualBot"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.propDualBot",
+            "short": "propDualBot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -735521,6 +739128,41 @@
             "role": []
           },
           "reason": "pinned-limit-r2-1103: PinnedLimitAbove (relative least fixed point), closure-ordinal-omega equivalence (Das & Melgaard 2023 Ex. 2.9), uniqueness of the PinnedLimit occupant under omega^, and the eps_(o+1) / corner occupants of the relative form; round-2 gate fixes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f7899448-9d88-4d61-bab9-9d01e63cea8f",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotShift_injective",
+            "short": "propQuotShift_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCalibration.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.propQuotShift_injective",
+            "short": "propQuotShift_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null

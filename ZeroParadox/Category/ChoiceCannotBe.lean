@@ -30,6 +30,8 @@ import ZeroParadox.Valuation.TowerTapeSnap
 import ZeroParadox.Valuation.CellsJoint
 import ZeroParadox.Order.OrbitDichotomy
 import ZeroParadox.Settheory.ForkDuality
+import ZeroParadox.Category.ChoiceCalibration
+import ZeroParadox.Computability.ArrivalRungs
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
@@ -484,6 +486,8 @@ is essential. -/
 -- excluded middle, case 11 from "not accessible iff reached from a cycle" on every finite carrier to
 -- excluded middle, case 12 from the orbit dichotomy to weak excluded middle, and case 13 from
 -- `⊥ ⋖ ⊤` making every point of a bounded order ⊥ or ⊤ to excluded middle.
+-- Where both arrows are proved the case is exact, § VI: case 4's principle is equivalent to the
+-- choice fragment and case 5's to `ZermeloAC`, each of which gives excluded middle.
 
 -- ESSENTIAL CASE 1 — comparability of well-orders implies EXCLUDED MIDDLE. Mathlib's `le_total` on
 -- `Ordinal` has exactly this shape, which is what puts it in the framework's path.
@@ -539,6 +543,9 @@ is essential. -/
 -- (next `example`); so that theorem's `classical` is essential in the sense of the header above, and on
 -- its premise.
 #check @ZeroParadox.wem_of_botCovered_botIntervalTwo
+-- Statement: in the order-dual chart, `Propᵒᵈ` with least element `True`, the same principle gives
+-- excluded middle; the exact calibration is `botCovered_botIntervalTwo_all_iff_em` (§ VI).
+#check @ZeroParadox.em_of_botIntervalTwo_dual
 -- Reading (cited, not claimed): de Jong, "Apartness, sharp elements and the Scott topology of domains",
 -- MSCS (2023), arXiv:2106.05064v5, Prop 22, p. 7: "Let D be any pointed dcpo that is nontrivial in the
 -- sense that there exists x ∈ D with x ≠ ⊥. If y = ⊥ is decidable for every y ∈ D, then weak excluded
@@ -797,6 +804,9 @@ example : ∀ (α : Type) (r : α → α → Prop) [Finite α] (a : α),
 -- that theorem's `Classical.choice` is essential in the sense of the header above, and on its premise
 -- for weak excluded middle. The hypothesis alone measures no axioms (statement control, 2026-12-10).
 #check @ZeroParadox.wem_of_orbit_dichotomy
+-- Statement: on a quotient of `Option ℕ` whose equality is not ¬¬-stable, the same principle gives
+-- excluded middle; the exact calibration is `orbit_dichotomy_all_iff_em` (§ VI).
+#check @ZeroParadox.em_of_orbit_dichotomy
 -- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
 example : ∀ (X : Type) (s : X → X), Function.Injective s → ∀ p : X, s p = p →
     (∀ (x : X) (n : ℕ), 0 < n → s^[n] x = x → x = p) →
@@ -873,5 +883,50 @@ uniform legs proved by anonymous `example` are cited by section. -/
 -- counterexamples, "T ⟹ P, where P is a general, constructively dubious statement such as LPO" (Diener,
 -- *Constructive Reverse Mathematics*, arXiv:1804.05495v3, p. 6, PDF page 7; cited, not claimed). No count of rows is
 -- recorded (`ZeroParadox/Category/ChoiceCannotBe.md` § "No count is recorded here").
+
+/-! ## § VI. Exact calibrations — pointers
+
+Each `_iff` pairs a § IV case's ∀-closed principle with the taboo it is equivalent to; the proofs
+and footprints are in `ZeroParadox/Category/ChoiceCalibration.lean`. -/
+
+-- Statement: case 3, the cut-to-piece at ⊥, is excluded middle.
+#check @ZeroParadox.botCovered_botIntervalTwo_all_iff_em
+-- Statement: case 4, a decision of definedness on every motion, is the choice fragment.
+#check @ZeroParadox.registeredDecidable_all_iff_choiceFragment
+-- Statement: case 5, a data selector of OVER on every motion, is `ZermeloAC`, which gives excluded middle.
+#check @ZeroParadox.selectedData_all_iff_zermeloAC
+#check @ZeroParadox.em_of_zermeloAC -- Statement: `ZermeloAC` gives excluded middle
+#check @ZeroParadox.loopDeadEnds_same_omegaLoop_all_iff_em -- Statement: case 6 is excluded middle
+#check @ZeroParadox.machine_trichotomy_all_iff_em -- Statement: case 7 is excluded middle
+-- Statement: per carrier, the trichotomy is decided equality, `∀ x y, x = y ∨ x ≠ y`.
+#check @ZeroParadox.machine_trichotomy_carrier_iff
+#check @ZeroParadox.three_of_not_runClose_all_iff_em -- Statement: case 9 is excluded middle
+#check @ZeroParadox.flipLoops_flipLoops_all_iff_em -- Statement: case 10 is excluded middle
+#check @ZeroParadox.not_acc_iff_reaches_cycle_all_iff_em -- Statement: case 11 is excluded middle
+#check @ZeroParadox.orbit_dichotomy_all_iff_em -- Statement: case 12 is excluded middle
+#check @ZeroParadox.bot_covBy_top_two_all_iff_em -- Statement: case 13 is excluded middle
+#check @ZeroParadox.covBy_Icc_eq_all_iff_em -- Statement: beside case 3, `CovBy.Icc_eq` is excluded middle
+-- Statement: case 2, given unique choice into `Bool`, is weak excluded middle.
+#check @ZeroParadox.fixedPointFree_all_iff_wem_of_uniqueChoice
+#check @ZeroParadox.fixedPointFree_of_choiceFragment -- Statement: the choice fragment gives case 2
+-- Statement: Kuratowski-finite heredity on every type is excluded middle.
+#check @ZeroParadox.kfinHereditary_all_iff_em
+-- Statement: a pointwise-decided subset of a Kuratowski-finite set is Kuratowski-finite.
+#check @ZeroParadox.kfin_of_subset_decided
+
+-- Statement: CASE 14, not counted in § IV: the ∀-closure of `Motion.arrives_of_forall_run`
+-- (`ArrivesClosure`) gives decidable bar induction on the Baire spread.
+#check @ZeroParadox.bid_of_arrivesClosure
+-- Statement: the escape: restricted to binary branching, run-to-arrival is the decidable fan theorem.
+#check @ZeroParadox.ftd_iff_arrivesBin
+-- Statement: restricted to countable branching, it is decidable bar induction.
+#check @ZeroParadox.bid_iff_arrivesEnum
+-- Statement: the closure gives double-negated dependent choice on decidable-equality types.
+#check @ZeroParadox.nnDC_of_arrivesClosure
+-- Statement: under excluded middle, the closure is dependent choice on decidable-equality types.
+#check @ZeroParadox.arrivesClosure_iff_dc_of_em
+-- Reading: the landing, decidable bar induction, is not among the taboos named in
+-- `ZeroParadox/Category/ChoiceCannotBe.md` § "Accidental versus essential", so § IV's premise is not
+-- stated for it and case 14 is not counted there.
 
 end ChoiceCannotBeIndex
