@@ -1200,10 +1200,10 @@ Serre, *Trees*, I.6.4, Props 24–25, as cited by TauCeti 9f9b83d (not retrieved
 at source: `TauCeti.GTree.IsElliptic` (fixes a vertex), `IsHyperbolic` (fixes none) and `translationLength`
 in `GTree/Basic.lean`, `axis` in `GTree/Axis.lean`; lattice classes in `BruhatTits/LatticeClass.lean`.
 LeanPool 1e218c5 (Ludwig–Merten), read at source: `BruhatTits.BTtree`, `btgraph_regular`. Conder,
-arXiv:1908.11114 (abstract read): an algorithm, by Ping Pong on the Bruhat–Tits tree of `SL₂` over a
-non-archimedean local field, deciding whether two elements generate a discrete free group; translation-
-length formulae only in its appendix with Paulin. Per-result prior art sits on each declaration. None is
-a dependency. The coarse-graining `zoom n` (`ZeroParadox/Information/Dial.lean` § XIV) is not `aff`. -/
+arXiv:1908.11114v3, read at source, p. 4: translation length `l(g) = min_x d(x, g x)`, elliptic when
+`l(g) = 0`; Prop 2.1, the axis; Prop 2.3, `l(A) = −2 min{0, v(tr A)}` for `A ∈ SL₂(K)`. Per-result prior
+art is on `dist_ball_ball`, `aff_translation_length` and `aff_fixes_vertex_iff`; none is a dependency.
+The coarse-graining `zoom n` (`ZeroParadox/Information/Dial.lean` § XIV) is not `aff`. -/
 
 /-- `Statement:` `level (aff c b m hc v) = level v + m`. -/
 theorem level_aff (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ) ^ (-m)) (v : BT) :
@@ -1262,9 +1262,9 @@ theorem dist_ball_ball (n : ℤ) (a : ℚ_[2]) (m : ℤ) :
     Prior art: TauCeti 9f9b83d `TauCeti.GTree.translationLength_eq_natAbs_of_smul_eq_add`, an element
     translating a geodesic line by `t` has translation length `t.natAbs`. Theirs implies ours: on a
     TauCeti `GTree`, `dist_ball_ball` at `a = 0` and the shift clause here are its hypotheses; the ball
-    tree is not built as one, so the proof is direct. Casselman (2019), p. 17, Cor 7.2: `diag(ϖ, 1)`
-    translates `ν_m` to `ν_{m+1}`; LeanPool `BruhatTits.cartanDiag_smul_standard`, a diagonal matrix
-    carries the standard lattice to its twist. -/
+    tree is not built as one, so the proof is direct. Casselman (2019), p. 17, the text after Cor 7.2:
+    `diag(ϖ, 1)` translates `ν_m` to `ν_{m+1}`; LeanPool `BruhatTits.cartanDiag_smul_standard`, a
+    diagonal matrix carries the standard lattice to its twist. -/
 theorem aff_translation_length (c : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = (2 : ℝ) ^ (-m)) :
     (∀ v, m.natAbs ≤ BTgraph.dist v (aff c 0 m hc v)) ∧
     (∀ n, aff c 0 m hc (ball n 0) = ball (n + m) 0 ∧
