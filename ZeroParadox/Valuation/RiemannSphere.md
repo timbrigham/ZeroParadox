@@ -74,14 +74,15 @@ The pointwise stabiliser of `{0, ∞}` in the fractional-linear action is the fu
 `n ↦ 2 ^ n`, an infinite cyclic subgroup isomorphic to `ℤ`. `stabiliser_is_bigger` is the NO-GO gauge
 for exactly this misreading, stated over an arbitrary nonzero multiplier rather than one witness.
 
-`rScale_add` is not a one-parameter-subgroup fact either.
+`rScale_add` is not a one-parameter-subgroup fact.
 
-`Statement:` `rScale_add` is `2 ^ (m + n) = 2 ^ m * 2 ^ n` — that `n ↦ 2 ^ n` is a group homomorphism
-`ℤ → ℚ₂ˣ`, whose image is infinite cyclic.
+`Statement:` `rScale_add` is `rScale m (rScale n z) = rScale (m + n) z`. Its proof is
+`2 ^ (m + n) = 2 ^ m * 2 ^ n`: `n ↦ 2 ^ n` is a group homomorphism `ℤ → ℚ₂ˣ`, whose image is infinite
+cyclic.
 
 `Reading:` **CARRIER** — *one-parameter subgroup* is archimedean-Lie vocabulary, presupposing a
 continuous real parameter. It does not apply here, and the reason is a fact about the carrier rather
-than about the map: `ℚ₂ˣ` is totally disconnected, so it has no one-parameter subgroups at all. The
+than about the map: `ℚ₂ˣ` is totally disconnected, so it has no nontrivial one-parameter subgroups. The
 correct description of the family is discrete.
 
 ## Standard vocabulary, and where the axis reading comes from
@@ -136,7 +137,7 @@ element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at
   field `K` of characteristic `0` with residue characteristic `p > 0`, the mixed-characteristic case
   their Theorem 4.8 excludes, the closure of the orbit of `0` under
   `t ↦ t + 1` is `ℤ_p`, and the orbit closure of every point of `K` is a translate of `ℤ_p`, hence
-  compact (they write "for any `x ∈ P¹(K)`", their bound point renamed here from `p` to `x`; the
+  compact (they write "For any p ∈ P¹(K)", where `p` is a point of `P¹(K)`, not the prime; the
   orbit of `∞` is `{∞}`). Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1
   (2015): p. 10, § 3, the classification of non-identity elements of `PSL(2, ℂ_p)` as parabolic,
   loxodromic or elliptic, with elliptic split into tame and wild; p. 11, Proposition 3.3(1), a p-adic
@@ -210,10 +211,11 @@ beside the determinant-one result. None of it is a new dynamical fact.
   to `∞` instead (the `ℝ` control `example`). More generally, for every `d` and every `x` of `ℚ_[2]`,
   the orbit of `x` under `rShift d` tends to `x` along the steps `2 ^ k`
   (`q2_shift_orbit_pow_two_tendsto_start`). The closest Lean prior art located as of 2026-12-12 (the
-  two prior-art gates of that date, for § XI: Reservoir with "padic", "dynamics" and "matrix"; GitHub
-  code search in Agda, Coq and Isabelle; GitHub code search for Lean with the phrasings "upperRightHom
-  OnePoint smul", "Bruhat GL2 Weyl doubleCoset", "OnePoint Padic Tendsto iterate" and "odometer padic
-  recurrent"; five LeanExplore phrasings; six theoremsearch phrasings) is in
+  three prior-art gates of that date whose scope included § XI, in total: Reservoir with "padic",
+  "dynamics" and "matrix"; GitHub code search in Agda, Coq and Isabelle; GitHub code search for Lean
+  with the phrasings "upperRightHom OnePoint smul", "Bruhat GL2 Weyl doubleCoset", "OnePoint Padic
+  Tendsto iterate" and "odometer padic recurrent"; seven LeanExplore phrasings; nine theoremsearch
+  phrasings) is in
   SauersML/group-approximation (commit b4cbab6,
   `GroupApproximation/Manuscript/NonMF/Full/ClopenShrink/Sharpness.lean`, read at source):
   `GroupApproximation.Full.NM11.exists_natCast_mem_of_mem_nhds`, every neighbourhood of `0` in `ℤ_[2]`
@@ -246,13 +248,14 @@ beside the determinant-one result. None of it is a new dynamical fact.
   nonzero translation of `ℝ` moves every closed ball about `0` of radius `r ≥ 0`. Compare Casselman's
   Proposition 8.1(a), as summarised above. A translation fixes a vertex of the tree
   (`aff_fixes_vertex_iff` at `c = 1`, `m = 0`), and on `OnePoint ℚ_[2]`, for `d ≠ 0`, it fixes `∞`
-  only (`rShift_fixed_iff`). `Reading:` CARRIER — the same map is elliptic in TauCeti's sense on the
-  tree (`TauCeti.GTree.IsElliptic`: fixes a vertex; the ball tree is not built as a TauCeti `GTree`)
-  and parabolic on the sphere. Wang–Yang (above), p. 17, Proposition 5.2(4), is the Berkovich form
-  over `ℂ_p`: "If g is a parabolic element, then the fixed points of g is an open disc with its
-  boundary with respect to the Berkovich topology"; their proof, for `g = z + 1`, shows that a fixed
-  point given by the disc `D(a, r)` has `r ≥ 1`. The tree-side prior art is in § XVI of
-  `ZeroParadox/Valuation/BallTree.lean`, in its header and on each declaration.
+  only (`rShift_fixed_iff`). `Reading:` CARRIER — for `d ≠ 0`, the same map is elliptic in TauCeti's
+  sense on the tree (`TauCeti.GTree.IsElliptic`: fixes a vertex; the ball tree is not built as a
+  TauCeti `GTree`) and parabolic on the sphere. That `Reading:` ends there; what follows is a
+  citation. Wang–Yang (above), p. 17, Proposition 5.2(4), over `ℂ_p`: "If g is a parabolic element,
+  then the fixed points of g is an open disc with its boundary with respect to the Berkovich
+  topology". Their proof, on p. 18, takes `g = z + 1` and shows that a fixed point given by the disc
+  `D(a, r)` has `r ≥ 1`. The tree-side prior art is in § XVI of `ZeroParadox/Valuation/BallTree.lean`,
+  in its header and on `dist_ball_ball`, `aff_translation_length` and `aff_fixes_vertex_iff`.
 
 `Reading:` the names "gap", "lens" (`rLens`, with "power `P`"), "focal point" and "2f" (`ffSys`) are
 optics vocabulary only.
