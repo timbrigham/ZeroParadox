@@ -199,10 +199,10 @@ beside the determinant-one result. None of it is a new dynamical fact.
   `example`). On `OnePoint ℚ_[2]` the orbit of `0` under `x ↦ x + 1` does not
   (`q2_shift_orbit_not_to_infty`), and neither does the orbit of any `x` of `ℚ_[2]` under any `rShift d`:
   it stays in the closed ball of radius `max ‖x‖ ‖d‖` (`q2_shift_orbit_bounded_not_to_infty`, and the
-  radius-bound `example` beside it). `Statement:` CARRIER. That radius bound composes two Mathlib
-  lemmas in any ultrametric normed group: `IsUltrametricDist.norm_add_le_max` and `IsUltrametricDist.norm_nsmul_le` give
-  `‖x + n • d‖ ≤ max ‖x‖ ‖d‖`; the proof here uses `Padic.nonarchimedean` and
-  `Padic.norm_int_le_one` instead. `∞`, a
+  radius-bound `example` beside it, both over `ℚ_[2]` through `Padic.nonarchimedean` and
+  `Padic.norm_int_le_one`). Prior art for the bound, credited and not elaborated in the corpus: Mathlib's
+  `IsUltrametricDist.norm_add_le_max` and `IsUltrametricDist.norm_nsmul_le` compose to
+  `‖x + n • d‖ ≤ max ‖x‖ ‖d‖` for an ultrametric seminormed additive group. `∞`, a
   point of `OnePoint ℚ_[2]`, is the only fixed point of `rShift d` for `d ≠ 0` (`rShift_fixed_iff`),
   and these orbits do not converge to it: the `ℝ` control uses that the naturals are unbounded, which
   fails for the 2-adic norm. In the literature, for `x ↦ x + 1`, this follows from the invariance of
@@ -224,20 +224,25 @@ beside the determinant-one result. None of it is a new dynamical fact.
   (commit 6fbdced1be1c, `PaperLib/Topology/Instances/CantorSpace.lean`, read from source, not
   elaborated), `PiNat.binaryPrefixVal_odometer_iterate_mod`, after `m` steps of the carry odometer the
   first `n` bits, read as a number, have moved by `m` modulo `2 ^ n`, and
-  `PiNat.dense_range_odometer_iterate`, every orbit of that odometer is dense. Three differences: their
-  carrier is bit strings `ℕ → Bool` with the odometer defined bitwise, where § XI's is `ℚ_[2]` with
-  field addition; their step is `+1` only, where § XI's is any `d` from any `x`; and theirs is a digit
-  congruence, where § XI's is a limit along the steps `2 ^ k`. Closer Lean prior art for the statements that a
+  `PiNat.dense_range_odometer_iterate`, every orbit of that odometer is dense. The digit congruence
+  is `PiNat.binaryPrefixVal_odometer_iterate_mod` alone. At `m = 2 ^ k` it says that the first `k`
+  bits return to their start, from any starting sequence: the bit-string form of recurrence along the
+  steps `2 ^ k` for the step `+1`, whose § XI counterpart is `q2_shift_orbit_pow_two_tendsto_start` at
+  `d = 1` (at `x = 0`, `q2_shift_orbit_pow_two_tendsto_zero`). The difference is carrier and
+  formulation: their carrier is bit strings `ℕ → Bool` with the odometer defined bitwise and the
+  statement a congruence on the first `k` bits, where § XI's carrier is `ℚ_[2]` with field addition
+  and the statement a limit. Their file, read 2026-12-13, has no statement matching
+  `q2_shift_orbit_bounded_not_to_infty`. Lean prior art beyond these credits, for the statement that a
   translation orbit of a point of `ℚ_[2]` does not tend to `∞` in `OnePoint ℚ_[2]`, and for recurrence
-  along the steps `2 ^ k`, was not located as of 2026-12-12, searched as follows. Both were searched with Lean
-  code search on GitHub, LeanExplore and theoremsearch (including a phrasing restricted to formal
-  results). A Reservoir package search ran for this section before the recurrence statements were
-  written, so it bears on the orbit statements only. GitHub code search in Agda, Coq and Isabelle
-  searched only adjacent topics: the Bruhat decomposition, parabolic Möbius maps, the Bruhat–Tits
-  tree and translation length on the tree. The Mathlib lemmas these proofs compose are named in the
-  proofs of `ZeroParadox/Valuation/RiemannSphere.lean` § XI: `Padic.nonarchimedean`,
-  `Padic.norm_int_le_one`, `tendsto_pow_atTop_nhds_zero_of_norm_lt_one` and `Padic.norm_p_lt_one`;
-  they are steps, not orbit or recurrence statements. For a translation fixing a ball, Mathlib's
+  along the steps `2 ^ k` beyond the bit-string form just credited, was not located in the search of
+  2026-12-12, searched as follows; the formal-papers results were located after that search, on
+  2026-12-13. Both statements were searched with Lean code search on GitHub, LeanExplore and
+  theoremsearch (including a phrasing restricted to formal results). GitHub code search in Agda, Coq
+  and Isabelle searched only adjacent topics: the Bruhat decomposition, parabolic Möbius maps, the
+  Bruhat–Tits tree and translation length on the tree. The ultrametric and convergence steps of the
+  § XI proofs include `Padic.nonarchimedean`, `Padic.norm_int_le_one`,
+  `tendsto_pow_atTop_nhds_zero_of_norm_lt_one` and `Padic.norm_p_lt_one`, named in the proofs of
+  `ZeroParadox/Valuation/RiemannSphere.lean` § XI. For a translation fixing a ball, Mathlib's
   `vadd_closedBall_zero` and `IsUltrametricDist.closedBall_eq_of_mem` are credited at
   `ZeroParadox/Valuation/BallLine.lean` § VI.
 - **Translation does not move the valuation the way a scaling does.** For nonzero `x`,
@@ -277,12 +282,25 @@ beside the determinant-one result. None of it is a new dynamical fact.
 - **Which balls the gap and the lens map onto themselves.** For `r ≥ 0`, with the closed ball of
   radius `r` about `0` of `ℚ_[2]` read inside `OnePoint ℚ_[2]`: `rShift d` maps it onto itself iff
   `‖d‖ ≤ r` (`rShift_image_sBall_iff`), and `rLens P` iff `‖P‖ * r < 1` (`rLens_image_sBall_iff`).
-  Its `rInv`-image is `∞` together with the points of norm at least `r⁻¹`; `rShift d` maps that onto
-  itself iff `‖d‖ * r < 1` (`rShift_image_capInfty_iff`), and `rLens P` iff `‖P‖ ≤ r`
-  (`rLens_image_capInfty_iff`). The two `rInv`-image results are the two ball results conjugated by
-  `rInv`. Against them, the `ℝ` control `example` beside them: the real lens of power `P ≠ 0` maps no
-  closed ball about `0` of positive radius onto itself. `Reading:` in both charts, the gap holds still
-  near `0` at coarse scale and near `∞` at fine scale, the lens the reverse, and `rInv` swaps them.
+  Its `rInv`-image is, for `r > 0`, `∞` together with the points of norm at least `r⁻¹`, and, for
+  `r = 0`, the single point `∞`; `rShift d` maps that image onto itself iff `‖d‖ * r < 1`
+  (`rShift_image_capInfty_iff`), and `rLens P` iff `‖P‖ ≤ r` (`rLens_image_capInfty_iff`). The two
+  `rInv`-image results are the two ball results conjugated by `rInv`. Against them, the `ℝ` control
+  `example` beside them: the real lens of power `P ≠ 0` maps no closed ball about `0` of positive
+  radius onto itself. `Reading:` on `OnePoint ℚ_[2]`, the gap holds still the large balls about `0`
+  and the small neighbourhoods of `∞`, the lens the reverse, and `rInv` swaps the side at `0` with the
+  side at `∞`; the `ℝ` controls show neither map, for nonzero `d` and `P`, holding still a closed ball
+  about `0` of positive radius. Prior art: for `P ≠ 0` and radii in the value group,
+  `rLens_image_sBall_iff` is an instance of the minimal decomposition of Fan–Fan–Liao–Wang (above),
+  p. 12, Theorem 3.1: for a homographic map of `P¹(ℚ_p)` with discriminant `0` (the lens is one, with
+  unique fixed point `0`), the complement of a closed disk about the fixed point is a minimal
+  component, and the spheres about the fixed point inside that disk consist of minimal components.
+  Their p. 5, Proposition 2.2, case 3(i), inversion sending a disk about `0` to the complement of the
+  disk about `0` of reciprocal radius, is the inversion step behind the two `rInv`-image results. The
+  corpus states these on `OnePoint ℚ_[2]` for every real radius `r ≥ 0`, on both sides, machine-checked.
+  On the tree side of the translation result, Casselman (above), p. 21, the filtration paragraph: the
+  points of the apartment fixed by the upper unipotent subgroup `N(𝔭^n)` are those on the branch
+  `ν_n — ν_{n−1} — ⋯`.
 
 `Reading:` the names "gap", "lens" (`rLens`, with "power `P`"), "focal point" and "2f" (`ffSys`) are
 optics vocabulary only.
