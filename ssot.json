@@ -13379,6 +13379,22 @@
           "run_id": "bd-M1-2026-11-16"
         },
         {
+          "blind_reading": "Field-generic three-point form: a Moebius map fixing infinity, 0 and 1 is scalar. Resolves rc-gap3-opus O1 (the 'three points suffice' clause now has a local type). Non-instance: diag(2,1) (example L546) fixes infinity and 0 but moves 1.",
+          "decl": "example@L525",
+          "elaborated_type": "∀ {F : Type u_1} [Field F] [DecidableEq F] {g : GL (Fin 2) F}, g • OnePoint.infty = OnePoint.infty → g • ↑0 = ↑0 → g • ↑1 = ↑1 → ∃ t, ↑g = t • 1 (re-elaborated as zpExample_L525)",
+          "git_blob_id": "80a675ef9accb0009a4f295fba63cb716edbc7d7",
+          "id": "07d70fee-08ca-5f6a-9fac-3a602e514002",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 525,
+          "line_sha256": "562a491d033df460ce0b7f8dbc569267ac45815c2db28f2a8ef50b3538385b78",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
           "blind_reading": "A pointwise proposition on a motion (opaque from the type alone).",
           "decl": "ZeroParadox.Motion.LoopAt",
           "elaborated_type": "{α : Type u} → ZeroParadox.Motion α → α → Prop",
@@ -13713,6 +13729,22 @@
           "registry_id": "432b9d44-ca24-4ac4-b781-bebb9dbae0a0",
           "registry_id_reason": null,
           "run_id": "bd-B01-2026-11-16"
+        },
+        {
+          "blind_reading": "Valuation form: for d nonzero, translation by d fixes ball n iff n ≤ v(d) (stationary at a scale iff the step is no bigger than the scale).",
+          "decl": "example@L388",
+          "elaborated_type": "∀ (d : ℚ_[2]), d ≠ 0 → ∀ (n : ℤ), (fun x => x + d) '' ZeroParadox.ballLine n = ZeroParadox.ballLine n ↔ n ≤ d.valuation (re-elaborated as zpExample_L388)",
+          "git_blob_id": "77ccc4e87b34791bac113240dedd3a0845b6209c",
+          "id": "0804d009-8d08-5d01-8306-b207526ca0cb",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 388,
+          "line_sha256": "a2b72c70039b91e5c55016cc6fec411bb9d0058b8fa624eb7929f7f9473b5ef6",
+          "path": "ZeroParadox/Valuation/BallLine.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "Pairing of two partial values: defined iff both are, with the pair of values.",
@@ -44689,6 +44721,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-27b90a3d-r2-DCBP4-2026-11-22"
+        },
+        {
+          "blind_reading": "Translation by d preserves a closed ball about 0 iff d lies in it. Forward direction holds in any normed group; backward is the ultrametric 'every point is a centre' (Mathlib IsUltrametricDist.closedBall_eq_of_mem). Non-instance: the reals (example RiemannSphere L1408).",
+          "decl": "ZeroParadox.add_image_ballLine_iff",
+          "elaborated_type": "∀ (d : ℚ_[2]) (n : ℤ), (fun x => x + d) '' ZeroParadox.ballLine n = ZeroParadox.ballLine n ↔ d ∈ ZeroParadox.ballLine n (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "77ccc4e87b34791bac113240dedd3a0845b6209c",
+          "id": "1a9454dc-799c-5dc3-9a84-6ee5ffc5ebf8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "00fa4b7c59241dd51e34419b6756c0a592cea1dbce8c3c0d69dce23a4b15e5f4",
+          "path": "ZeroParadox/Valuation/BallLine.lean",
+          "registry_id": "490cdf19-d1af-4ee9-b014-8bb8920aa324",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "If every admissible map on Option beta is a Kleisli lift x |-> x.bind g, no admissible map is fixed-point-free (each fixes none).",
@@ -103011,6 +103059,22 @@
           "run_id": "rc-da18102f-DCBP1-2026-11-25"
         },
         {
+          "blind_reading": "Comment changed in round to 'of radius r ≥ 0', now matching the 0 ≤ r hypothesis in the type.",
+          "decl": "example@L1410",
+          "elaborated_type": "∀ (d r : ℝ), d ≠ 0 → 0 ≤ r → (fun x => x + d) '' Metric.closedBall 0 r ≠ Metric.closedBall 0 r (re-elaborated as zpExample_L1410)",
+          "git_blob_id": "aa6465ea04b76689a460b99fd287beb8204dc07d",
+          "id": "3da4d44f-537c-5d4a-ac2b-8f736f741d8e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1410,
+          "line_sha256": "35246f818fda321f90c84b95f54b5206f1c797ee79ee9a78b900de9db9c50ee1",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole2"
+        },
+        {
           "blind_reading": "A preorder with a least element and no maximal element is infinite.",
           "decl": "example@L2041",
           "elaborated_type": "∀ {α : Type} [inst : Preorder α] [OrderBot α] [NoMaxOrder α], Infinite α",
@@ -112449,6 +112513,22 @@
           "registry_id": "5d521d6c-781a-43cc-9f49-1ef9f4f5b9be",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP2-2026-11-22"
+        },
+        {
+          "blind_reading": "Translation by d fixes ball k 0 iff |d| ≤ 2^-k. Round-2 change: 'Axis' names the line of balls about 0 (scale_axis), not the translation's fixed set, which contains off-line balls: witnessed by example L1310 plus level_ball.",
+          "decl": "ZeroParadox.BallTree.shift_fixes_axis_iff",
+          "elaborated_type": "∀ (d : ℚ_[2]) (k : ℤ), aff 1 d 0 ⋯ (ball k 0) = ball k 0 ↔ ‖d‖ ≤ 2 ^ (-k) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "87ad36919f6919da3cca04b4b8541c7c936d7d69",
+          "id": "42f215d4-bf3d-5426-be9c-a41322853e69",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8775283ba08ba900ee0459d0df605693689d782605aa401b457615ecde863504",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "65670892-13e9-4591-8732-a616ec5adaa1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole2"
         },
         {
           "blind_reading": "For the hyperset graph motion (identity UP), the UP-respecting quotient equals the plain quotient for any setoid.",
@@ -124979,6 +125059,22 @@
           "run_id": "rc-0823929e-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "An affine map fixes a vertex iff its multiplier is a unit. Round-2 change: TauCeti isHyperbolic_of_smul_eq_add / axis_eq_range_of_smul_eq_add cited for a nonzero shift of a geodesic line; glosses match source.",
+          "decl": "ZeroParadox.BallTree.aff_fixes_vertex_iff",
+          "elaborated_type": "∀ (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = 2 ^ (-m)), (∃ v, aff c b m hc v = v) ↔ m = 0 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "87ad36919f6919da3cca04b4b8541c7c936d7d69",
+          "id": "4a404ec0-5327-58f2-a19d-d6e5a6e7cbe7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "69c87e2921415a123915b964d1680e58ad7ce31dc2f6750c788e0f91b1e4ae47",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "2922d834-3e3d-4680-9b1c-adbe010975c9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole2"
+        },
+        {
           "blind_reading": "For each n, a motion on the ordinals at or above the n-th iterate (0, ε_0, ε_1, ...).",
           "decl": "ZeroParadox.ordinalView",
           "elaborated_type": "(n : ℕ) → ZeroParadox.Motion ↑(Set.Ici (ZeroParadox.ordinalCornerStep^[n] 0))",
@@ -126451,6 +126547,22 @@
           "run_id": "rc-d172aa5d-DIEP4-2026-11-22"
         },
         {
+          "blind_reading": "Multiplication by c with v(c) = m has minimal displacement exactly |m|, attained on the balls about 0. Round-2 change: TauCeti translationLength_eq_natAbs_of_smul_eq_add cited with direction 'theirs implies ours' given the shift clause and dist_ball_ball at a = 0 as hypotheses: correct.",
+          "decl": "ZeroParadox.BallTree.aff_translation_length",
+          "elaborated_type": "∀ (c : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = 2 ^ (-m)), (∀ v, m.natAbs ≤ BTgraph.dist v (aff c 0 m hc v)) ∧ ∀ n, aff c 0 m hc (ball n 0) = ball (n + m) 0 ∧ BTgraph.dist (ball n 0) (aff c 0 m hc (ball n 0)) = m.natAbs (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "87ad36919f6919da3cca04b4b8541c7c936d7d69",
+          "id": "4b178f5d-16fd-5e13-a4ef-349a7911c56a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ae2d0919016436abfe140a970e92dcfcf7ef4d18d9a747e0c683590b62c3ba0f",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "ba3afa77-5498-42dd-ad34-4f7833702a54",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole2"
+        },
+        {
           "blind_reading": "Under i.i.d. Bernoulli(p), some success occurs with probability 0 if p = 0 and 1 otherwise.",
           "decl": "ZeroParadox.dial_fire_jump",
           "elaborated_type": "∀ (p : NNReal) (hp : p ≤ 1),\n  (ZeroParadox.trials p hp) {w | ∃ k, w k = true} = if p = 0 then 0 else 1",
@@ -127377,6 +127489,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP1-2026-11-20"
+        },
+        {
+          "blind_reading": "The level is 1-Lipschitz for the graph metric of the ball tree.",
+          "decl": "ZeroParadox.BallTree.level_diff_le_dist",
+          "elaborated_type": "∀ (u v : BT), |level v - level u| ≤ ↑(BTgraph.dist u v) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "4b97c2a2-ca0e-5ce8-aeb5-5f706e9f2391",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9ecb19412e305c676ea533b9fd24734123d2c77dc07c3ff63565bb7b29b6d69f",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "f47ad7fd-4be3-4502-8735-6e58ebee879b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "Some motion on Bool fires the corner without climbing.",
@@ -138227,6 +138355,22 @@
           "run_id": "rc-b49b3bb1-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "NEW. Translation by 1 fixes the level-0 ball about 1/2, which is not the level-0 ball about 0. Correct: |1| ≤ 1 and |1/2|_2 = 2 > 1. With level_ball it is off the whole line of balls about 0 (reader probe rcp2_ctrl.lean proves ≠ ball k 0 for all k).",
+          "decl": "example@L1310",
+          "elaborated_type": "aff 1 1 0 ⋯ (ball 0 (1 / 2)) = ball 0 (1 / 2) ∧ ball 0 (1 / 2) ≠ ball 0 0 (re-elaborated as zpExample_L1310)",
+          "git_blob_id": "87ad36919f6919da3cca04b4b8541c7c936d7d69",
+          "id": "522f32e9-928e-5c89-80c8-d6bd2ad4e532",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1310,
+          "line_sha256": "001865f675ad42bd2838134dace6facbc2035b0390a96420a2bac1182ccbf0f5",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole2"
+        },
+        {
           "blind_reading": "Under the left shift on bit tapes, the all-false tape has two distinct predecessors.",
           "decl": "example@L1768",
           "elaborated_type": "have M := ZeroParadox.Motion.ofFun fun x n => x (n + 1);\n∃ a b, a ≠ b ∧ M.reverse.step ⊥ a ∧ M.reverse.step ⊥ b",
@@ -139105,6 +139249,22 @@
           "registry_id": "58f90822-98a5-432b-8d71-80f35285deef",
           "registry_id_reason": null,
           "run_id": "rc-da18102f-GIVP2-2026-11-25"
+        },
+        {
+          "blind_reading": "For every centre a, the balls about a form a bi-infinite geodesic in the ball tree. Round-2 change: a lattice-model prior-art line (LeanPool dist_twist₂ with dist_BTgraph_eq_inv), verified at source.",
+          "decl": "ZeroParadox.BallTree.dist_ball_ball",
+          "elaborated_type": "∀ (n : ℤ) (a : ℚ_[2]) (m : ℤ), BTgraph.dist (ball n a) (ball (n + m) a) = m.natAbs (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "87ad36919f6919da3cca04b4b8541c7c936d7d69",
+          "id": "52b0fcaf-bb40-56e3-bf2b-9492e3d35013",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0d0311c3ef08388edb3437766165d1814cf1269e536d386a82f1f5455dc109d0",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "e10c577e-8f22-4072-beb0-9184a427a942",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole2"
         },
         {
           "blind_reading": "Unit is densely ordered, has no atom, and vacuously every non-maximal element has a cover.",
@@ -153057,6 +153217,22 @@
           "registry_id": "6fc6dedd-5e66-48e6-b89a-ab978c4e984c",
           "registry_id_reason": null,
           "run_id": "bd-Q2-2026-11-16"
+        },
+        {
+          "blind_reading": "Data: the walk through the nested balls about a from radius index n to n+k.",
+          "decl": "ZeroParadox.BallTree.upWalk",
+          "elaborated_type": "(n : ℤ) → (a : ℚ_[2]) → (k : ℕ) → BTgraph.Walk (ball n a) (ball (n + ↑k) a) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "5a9538a4-2dab-52ae-9527-738327571926",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9bb31285a127c4178e3195e5d94ec60e754f3801ee27c141a27c2eb1b3844bb3",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "d03a242e-a356-4bfb-b7e0-17fb7a14a20a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "() is both least and greatest in Unit.",
@@ -172787,6 +172963,22 @@
           "run_id": "rc-8edea4ab-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "Any centre, any radius r ≥ 0. Reader probe rcp1_gen.lean elaborates the same statement with the same proof over any NormedAddCommGroup with IsUltrametricDist; its content is Mathlib's closedBall_eq_of_mem, which the § VI header names.",
+          "decl": "example@L394",
+          "elaborated_type": "∀ (a d : ℚ_[2]) {r : ℝ}, 0 ≤ r → ((fun x => x + d) '' Metric.closedBall a r = Metric.closedBall a r ↔ ‖d‖ ≤ r) (re-elaborated as zpExample_L394)",
+          "git_blob_id": "77ccc4e87b34791bac113240dedd3a0845b6209c",
+          "id": "65d6ebf9-a984-5cc8-bc44-1fef8b7e72fd",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 394,
+          "line_sha256": "89c2048c33b829a30c94177db58c2992c88ffe3e1d8c4acabb3b2c37fee090b0",
+          "path": "ZeroParadox/Valuation/BallLine.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
           "blind_reading": "Every type in every universe carries some motion (a partial idempotent-valued map plus a relation), so mere membership in the record is uninformative.",
           "decl": "example@L100",
           "elaborated_type": "∀ (α : Type u), Nonempty (ZeroParadox.Motion α)",
@@ -180177,6 +180369,22 @@
           "registry_id": "87276285-a34b-4aba-a74c-7d0922448c4a",
           "registry_id_reason": null,
           "run_id": "rc-46e18639-PoleWithinEnsemble-2026-11-21"
+        },
+        {
+          "blind_reading": "shift_fixes_axis_iff restated with ballLine membership (bridge to BallLine § VI).",
+          "decl": "example@L1292",
+          "elaborated_type": "∀ (d : ℚ_[2]) (k : ℤ), aff 1 d 0 ⋯ (ball k 0) = ball k 0 ↔ d ∈ ZeroParadox.ballLine k (re-elaborated as zpExample_L1292)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "6a4f1225-103d-52a8-900e-31770ca8a17c",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1292,
+          "line_sha256": "f2270c3476544e5b29e2c9e64eec3a4d4d40a085d8183a049adf330437769ca3",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "The pruning motion on membership graphs has UP compatible with mutual-substructure equivalence.",
@@ -206035,6 +206243,22 @@
           "run_id": "rc-140aea6e-DieSameness-2026-11-19"
         },
         {
+          "blind_reading": "The level changes by at most 1 along an edge, hence by at most the walk length. Generic for any graph with an integer labelling changing by ≤1 per edge.",
+          "decl": "ZeroParadox.BallTree.level_diff_le_length",
+          "elaborated_type": "∀ {u v : BT} (p : BTgraph.Walk u v), |level v - level u| ≤ ↑p.length (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "7a350890-3d70-5106-aeeb-b48e103b99e5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ee28bc55af410906285b7c0902de117db26681558861a8eacfb726155f2e4dea",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "e8cc7462-d34d-47d2-93ce-915f80d3d537",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
           "blind_reading": "There is a code that prints its own index on channel 0 and simulates code e on channel e+1; choice-free (recursion-theorem corollary).",
           "decl": "ZeroParadox.selfref_universal_exists_cf",
           "elaborated_type": "∃ c, ZeroParadox.SelfPrintsCF c ∧ ZeroParadox.UniversalCF c",
@@ -221571,6 +221795,22 @@
           "run_id": "rc-8d5e325e-DIEP6-2026-11-19"
         },
         {
+          "blind_reading": "Real control: a nonzero translation of R moves every closed ball about 0 (including radius 0). Kills the ultrametric half of add_image_ballLine_iff on an archimedean carrier.",
+          "decl": "example@L1408",
+          "elaborated_type": "∀ (d r : ℝ), d ≠ 0 → 0 ≤ r → (fun x => x + d) '' Metric.closedBall 0 r ≠ Metric.closedBall 0 r (re-elaborated as zpExample_L1408)",
+          "git_blob_id": "0fbcf619888d0dd19fa9fa6ea69b0a9476863c18",
+          "id": "837a45ad-95bb-5b85-818d-d9a97048da9c",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1408,
+          "line_sha256": "7e572388b9b96a9ed9ecf1a46958467a9fe67234837ebda89645d398da538faf",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
           "blind_reading": "bot <= top among nuclei (trivial).",
           "decl": "example@L72",
           "elaborated_type": "∀ {X : Type u_1} [inst : Order.Frame X], ⊥ ≤ ⊤",
@@ -229313,6 +229553,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-da18102f-DCBP2-2026-11-25"
+        },
+        {
+          "blind_reading": "Tree form of add_image_ballLine_iff: translation by d fixes the vertex ball k 0 iff |d| ≤ 2^-k.",
+          "decl": "ZeroParadox.BallTree.shift_fixes_axis_iff",
+          "elaborated_type": "∀ (d : ℚ_[2]) (k : ℤ), aff 1 d 0 ⋯ (ball k 0) = ball k 0 ↔ ‖d‖ ≤ 2 ^ (-k) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "87e874f0-72d2-5ae4-ac26-68f7e988c8da",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "03ef5f0aaaf8800faad2fa7a362fdb1f4a20c496cd7b91abc82e8a701ef3d6dc",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "65670892-13e9-4591-8732-a616ec5adaa1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "Field projection: a strict map commutes with the partial maps.",
@@ -260707,6 +260963,22 @@
           "run_id": "rc-d172aa5d-DCBP2-2026-11-22"
         },
         {
+          "blind_reading": "Multiplication by a nonzero c carries the closed ball of radius 2^-n about 0 onto the one of radius 2^-(n+v(c)): scaling shifts the index of the chain of balls about 0 by the valuation. Elementary consequence of Mathlib smul_closedBall'; generic over any nonarchimedean field with a Z-valued valuation. Non-instance: c = 0 (image {0}, not a ball of positive radius).",
+          "decl": "ZeroParadox.mul_image_ballLine",
+          "elaborated_type": "∀ {c : ℚ_[2]}, c ≠ 0 → ∀ (n : ℤ), (fun x => c * x) '' ZeroParadox.ballLine n = ZeroParadox.ballLine (n + c.valuation) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "77ccc4e87b34791bac113240dedd3a0845b6209c",
+          "id": "9b13c02b-216b-5477-a99e-9bde96cedf20",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e286a5fb76bb0ca006166e27bd1829611b4d651df129d8b1c32fea40b15406a8",
+          "path": "ZeroParadox/Valuation/BallLine.lean",
+          "registry_id": "019859ec-8280-4144-90b9-a9ada064e6c5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
           "blind_reading": "On Unit with the trivial ZPSemilattice, every element is below bottom (bottom is also top).",
           "decl": "example@L281",
           "elaborated_type": "∀ (x : Unit), ZeroParadox.ZPSemilattice.le x ZeroParadox.ZPSemilattice.bot",
@@ -268993,6 +269265,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B08-2026-11-16"
+        },
+        {
+          "blind_reading": "Multiplication by c with v(c) = m has minimal displacement exactly |m| (Serre/TauCeti translation length), attained on every ball about 0: the balls about 0 lie in the min-displacement set and are shifted along by m. Does not claim they are the whole min set.",
+          "decl": "ZeroParadox.BallTree.aff_translation_length",
+          "elaborated_type": "∀ (c : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = 2 ^ (-m)), (∀ v, m.natAbs ≤ BTgraph.dist v (aff c 0 m hc v)) ∧ ∀ n, aff c 0 m hc (ball n 0) = ball (n + m) 0 ∧ BTgraph.dist (ball n 0) (aff c 0 m hc (ball n 0)) = m.natAbs (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "9fb1f1f4-47fe-50a0-9b8b-a223d7ee2712",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "1278a5c27e9b6b4a8b812f22c6b05590de883cec66f430dd7a75b8aeaa1cb172",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "ba3afa77-5498-42dd-ad34-4f7833702a54",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "The inclusion embedding between restrictions along S subset S is the identity.",
@@ -297619,6 +297907,22 @@
           "run_id": "rc-ccf2f870-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "For every centre a, the balls about a indexed by Z form a bi-infinite geodesic in the tree (the line between the end a and the end infinity). Stated for every a, and the BottomCannotBe index line states it for every a.",
+          "decl": "ZeroParadox.BallTree.dist_ball_ball",
+          "elaborated_type": "∀ (n : ℤ) (a : ℚ_[2]) (m : ℤ), BTgraph.dist (ball n a) (ball (n + m) a) = m.natAbs (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "b00800a5-bab6-5b9b-a5eb-b6770e71f6e8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "2db6e69f06a9865065144174246f7cfded4f209443438fa9925a339da1669f07",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "e10c577e-8f22-4072-beb0-9184a427a942",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
           "blind_reading": "On the three-element type Fin 3, 'equals 1' is not equivalent to 'differs from 0' (fails at 2), a control showing the previous equivalence needs exactly two elements.",
           "decl": "example@L226",
           "elaborated_type": "¬∀ (p : Fin 3), p = 1 ↔ p ≠ 0",
@@ -301921,6 +302225,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-BottomCannotBe-2026-11-22"
+        },
+        {
+          "blind_reading": "An affine map z -> cz + b with |c| = 2^-m shifts the level (radius index) of every vertex of the ball tree by m: the level is equivariant, a Busemann-type function for the end infinity.",
+          "decl": "ZeroParadox.BallTree.level_aff",
+          "elaborated_type": "∀ (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = 2 ^ (-m)) (v : ZeroParadox.BallTree.BT), ZeroParadox.BallTree.level (ZeroParadox.BallTree.aff c b m hc v) = ZeroParadox.BallTree.level v + m (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "b25bd779-6cff-5895-8b9d-8bc4c9620c97",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8593d7a88400d5cfa390f6f07d8608b61e924399721e903bbf0a4c79fc0b746f",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "df8f1033-d338-4bf8-8b7e-4ac7ad934286",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "Every unit of Z_2 has natural-number valuation 0.",
@@ -310625,6 +310945,22 @@
           "registry_id": "4c2f460a-14fa-4f1a-91d5-63d93552798b",
           "registry_id_reason": null,
           "run_id": "rc-aae9308c-BendDie-2026-11-19"
+        },
+        {
+          "blind_reading": "Rounding up to even valuation commutes with multiplication by 4 (one cell of width 2). Non-instance (reader probe): rScale 1 at x = 2. Round-2 change: 'zoom' replaced by 'the scaling x |-> 2^2 * x, a valuation shift of one full cell (rScale_valuation)': correct.",
+          "decl": "ZeroParadox.upV_rScale_two",
+          "elaborated_type": "∀ (z : ZeroParadox.Sphere), upV (rScale 2 z) = rScale 2 (upV z) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "aa6465ea04b76689a460b99fd287beb8204dc07d",
+          "id": "b7b2a0bb-4040-5980-b107-4eb33e6a5c3d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "caec51467477abfbae1317384df47788cfa8fb568782e0013ff78ef85ee6f8c0",
+          "path": "ZeroParadox/Valuation/RiemannSphere.lean",
+          "registry_id": "ce248044-25f2-4b27-ae25-560c687e0b9a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole2"
         },
         {
           "blind_reading": "There is a decoration universe on ENat and a decoration of a two-vertex quiver on Bool with values 2 and 1.",
@@ -332940,6 +333276,22 @@
           "registry_id": "70156f0f-1160-48c4-b2bc-4ca5465f7ff9",
           "registry_id_reason": null,
           "run_id": "bd-B15-2026-11-16"
+        },
+        {
+          "blind_reading": "Unchanged in round; read beside shift_fixes_axis_iff: the same with ballLine membership.",
+          "decl": "example@L1305",
+          "elaborated_type": "∀ (d : ℚ_[2]) (k : ℤ), aff 1 d 0 ⋯ (ball k 0) = ball k 0 ↔ d ∈ ZeroParadox.ballLine k (re-elaborated as zpExample_L1305)",
+          "git_blob_id": "87ad36919f6919da3cca04b4b8541c7c936d7d69",
+          "id": "bded29a6-3194-5f78-83d7-fb4d1c40ca1d",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1305,
+          "line_sha256": "fd50f5de5b23b5f3426939d62a90277f0db3a9b0fe2eedbfbf85f63905619e50",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole2"
         },
         {
           "blind_reading": "The 2-adic valuation of 2^k is k; immediate from Mathlib's Padic.valuation_pow and Padic.valuation_p.",
@@ -411278,6 +411630,22 @@
           "run_id": "bd-B03b-2026-11-16"
         },
         {
+          "blind_reading": "An affine map z -> cz + b fixes a vertex of the ball tree iff c is a unit (elliptic iff |c| = 1, hyperbolic otherwise, in the TauCeti GTree sense IsElliptic = fixes a vertex). Covers every b, not only translations.",
+          "decl": "ZeroParadox.BallTree.aff_fixes_vertex_iff",
+          "elaborated_type": "∀ (c b : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = 2 ^ (-m)), (∃ v, aff c b m hc v = v) ↔ m = 0 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "eadcc35a-9e0b-5a8d-aace-46e59919068f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0d5e37774d7939b3e02fb4ddd807668a4da6da5a86fdc6b6b78fec6ec80f8288",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "2922d834-3e3d-4680-9b1c-adbe010975c9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
           "blind_reading": "The map b |-> (some (not b), empty) fails the idempotence law, so the law is a genuine restriction.",
           "decl": "example@L2657",
           "elaborated_type": "¬∀ (x y : Bool), y ∈ (Part.some !x, ∅).1 → y ∈ (Part.some !y, ∅).1",
@@ -424638,6 +425006,22 @@
           "run_id": "rc-27b90a3d-r2-BottomCannotBe-2026-11-22"
         },
         {
+          "blind_reading": "diag(c,1) acts on the Riemann sphere as z -> cz, for every nonzero complex c. Resolves rc-gap3-opus#1 (the claim was in a Statement slot, now an example; the docstring sketch moved under Reading).",
+          "decl": "example@L595",
+          "elaborated_type": "∀ (c : ℂ) (hc : c ≠ 0) (z : OnePoint ℂ), Matrix.GeneralLinearGroup.mkOfDetNeZero !![c, 0; 0, 1] ⋯ • z = (ZeroParadox.lmScale c hc) z (re-elaborated as zpExample_L595)",
+          "git_blob_id": "80a675ef9accb0009a4f295fba63cb716edbc7d7",
+          "id": "f2d95d1e-3b42-5d40-8b45-3d1e1ec2780f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 595,
+          "line_sha256": "680b2297011eb52ddd4996e75047b136e4f1613b4e195a1e67453548e888758a",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
           "blind_reading": "Every relation on any type has a total selector (classically, no stated hypothesis).",
           "decl": "example@L1429",
           "elaborated_type": "∀ {α : Type} (s : α → α → Prop), (ZeroParadox.Motion.ofTotal id ⋯ s).SelectedTotal",
@@ -425516,6 +425900,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-55e0da61-DCBP3-2026-11-20"
+        },
+        {
+          "blind_reading": "Multiplication by c with v(c) = m moves every vertex at least |m| and moves the balls about 0 exactly |m|, one level per unit of m. Round-3 change: Casselman cite relocated to 'p. 17, the text after Cor 7.2', where diag(varpi, 1) translates nu_m to nu_{m+1}: verified at source, and it is the c = 2, m = 1 instance of the shift clause.",
+          "decl": "ZeroParadox.BallTree.aff_translation_length",
+          "elaborated_type": "∀ (c : ℚ_[2]) (m : ℤ) (hc : ‖c‖ = 2 ^ (-m)), (∀ v, m.natAbs ≤ BTgraph.dist v (aff c 0 m hc v)) ∧ ∀ n, aff c 0 m hc (ball n 0) = ball (n + m) 0 ∧ BTgraph.dist (ball n 0) (aff c 0 m hc (ball n 0)) = m.natAbs (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "93d1988545754f7959d002ebb8392bb2b8e9e6bd",
+          "id": "f35e0862-6de9-542c-bb0d-1aedec3277d3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e4e93203cdd3943765f4cfff106e24437500e137d90f4bd6a7b75d51fbdd699c",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "ba3afa77-5498-42dd-ad34-4f7833702a54",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole3"
         },
         {
           "blind_reading": "Bisimilarity on one system is an equivalence relation.",
@@ -438828,6 +439228,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-505b637f-WD-DCBP1-2026-11-26"
+        },
+        {
+          "blind_reading": "The nested-ball walk has length k.",
+          "decl": "ZeroParadox.BallTree.upWalk_length",
+          "elaborated_type": "∀ (n : ℤ) (a : ℚ_[2]) (k : ℕ), (upWalk n a k).length = k (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+          "id": "fb4084c6-9124-545b-96ef-7b4c85d4c12b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a9af45bafc3d7b65810adb3d015b8a2dea4278a4c85af199c053973c84ce6f50",
+          "path": "ZeroParadox/Valuation/BallTree.lean",
+          "registry_id": "0dee47c3-321c-421c-8ab1-91dd47726500",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-12-pole1"
         },
         {
           "blind_reading": "With decidable equality, a cover's closed interval contains only its endpoints.",
@@ -488723,6 +489139,111 @@
             }
           ],
           "started_utc": "2026-12-12T20:24:34+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "82c933f51ff152322bcfe10bfa8dc063e03948fa",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "77ccc4e87b34791bac113240dedd3a0845b6209c",
+              "path": "ZeroParadox/Valuation/BallLine.lean"
+            },
+            {
+              "git_blob_id": "b0e880e061407a1bbc5d49bb6e538c3f377a5dcd",
+              "path": "ZeroParadox/Valuation/BallTree.lean"
+            },
+            {
+              "git_blob_id": "0fbcf619888d0dd19fa9fa6ea69b0a9476863c18",
+              "path": "ZeroParadox/Valuation/RiemannSphere.lean"
+            },
+            {
+              "git_blob_id": "80a675ef9accb0009a4f295fba63cb716edbc7d7",
+              "path": "ZeroParadox/Multihomed/BendDie.lean"
+            },
+            {
+              "git_blob_id": "c17d62b5546e93b73612ea061f2014f60f0f11c3",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "d786137dc03e83273ba454fa220f1a9eb379a43d",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-12T22:24:04+00:00",
+          "line_sha256": "50415f4822aa8fc4ce7df5d0ce2513261641dfc7c6a6c5b53b656fbb5756723b",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "77f039347bd6c8d7fea8c7b2e0607ef19626ded0",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/77f039347bd6c8d7fea8c7b2e0607ef19626ded0.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-12-pole1",
+          "skipped": [
+            {
+              "module": "ZeroParadox.Valuation.BallTree",
+              "names": [
+                "ZeroParadox.BallTree.upWalk.eq_def",
+                "ZeroParadox.BallTree.aff.congr_simp"
+              ],
+              "reason": "generated equation / congr lemmas, not claimable content"
+            }
+          ],
+          "started_utc": "2026-12-12T22:13:10+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "8d2bbe5449254f77a6557e1aca631f772cb658e0",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "87ad36919f6919da3cca04b4b8541c7c936d7d69",
+              "path": "ZeroParadox/Valuation/BallTree.lean"
+            },
+            {
+              "git_blob_id": "aa6465ea04b76689a460b99fd287beb8204dc07d",
+              "path": "ZeroParadox/Valuation/RiemannSphere.lean"
+            }
+          ],
+          "finished_utc": "2026-12-12T23:52:00+00:00",
+          "line_sha256": "b05ee4cb703eb1a307f9f2c40d6f9b1c107c75a32f0a369d39f0ddb2f6024ae2",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "778cf515966809dcfa89cd0dc3f37e47cd57c12f",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/778cf515966809dcfa89cd0dc3f37e47cd57c12f.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-12-pole2",
+          "skipped": [],
+          "started_utc": "2026-12-12T23:35:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "3aa84845a53b2da1da70990e2c003b078f836d2a",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "93d1988545754f7959d002ebb8392bb2b8e9e6bd",
+              "path": "ZeroParadox/Valuation/BallTree.lean"
+            }
+          ],
+          "finished_utc": "2026-12-13T00:08:00+00:00",
+          "line_sha256": "fdcc92f38c447effaa421c52943b262a446c0ead40a1a924ee823c7f65649371",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "7b32cbd377251facf2ec2a140e15a2920bf94443",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/7b32cbd377251facf2ec2a140e15a2920bf94443.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-12-pole3",
+          "skipped": [],
+          "started_utc": "2026-12-12T23:58:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -489403,7 +489924,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 6850,
+        "declarations": 6854,
         "files": 305
       },
       "entries": [
@@ -521446,6 +521967,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "204504d1-c1a3-409c-ab41-16729f862e13",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_image_sBall_iff",
+            "short": "rShift_image_sBall_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_image_sBall_iff",
+            "short": "rShift_image_sBall_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Lens mirror: gap and lens ball-fixing iffs, RiemannSphere § XI (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "204a7f6e-9b41-4e42-bf64-c09bd4d5fa64",
           "new": {
@@ -552053,6 +552613,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "405c44a7-4fbf-4655-ab16-83db0dd67c9e",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_image_capInfty_iff",
+            "short": "rShift_image_capInfty_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rShift_image_capInfty_iff",
+            "short": "rShift_image_capInfty_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Lens mirror: gap and lens ball-fixing iffs, RiemannSphere § XI (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -615597,6 +616196,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "81797854-5eef-43f8-83ba-3221bd7175c6",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_image_capInfty_iff",
+            "short": "rLens_image_capInfty_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_image_capInfty_iff",
+            "short": "rLens_image_capInfty_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Lens mirror: gap and lens ball-fixing iffs, RiemannSphere § XI (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -739792,6 +740430,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fc830a0a-1e5d-4408-9665-f1efbe821f0c",
+          "new": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_image_sBall_iff",
+            "short": "rLens_image_sBall_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/RiemannSphere.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.rLens_image_sBall_iff",
+            "short": "rLens_image_sBall_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Lens mirror: gap and lens ball-fixing iffs, RiemannSphere § XI (2026-12-13)",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -87,6 +87,7 @@ theorem denseRange_odometer_orbit (x : ℤ_[p]) :
   have hg : DenseRange (fun y : ℤ_[p] => x + y) :=
     Function.Surjective.denseRange (fun z => ⟨z - x, by ring⟩)
   exact hg.comp PadicInt.denseRange_natCast (continuous_const.add continuous_id)
+-- Reading: prior art on bit strings `ℕ → Bool`, step `+1` only, read from source, not elaborated: `PiNat.dense_range_odometer_iterate`, `PiNat.binaryPrefixVal_odometer_iterate_mod` (google-deepmind/formal-papers@6fbdced1be1c, `PaperLib/Topology/Instances/CantorSpace.lean`); the differences: `ZeroParadox/Valuation/RiemannSphere.md` § XI.
 
 end ZeroParadox
 

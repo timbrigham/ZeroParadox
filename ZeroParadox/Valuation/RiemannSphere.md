@@ -186,11 +186,12 @@ element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at
   `z ↦ 2z`, while `bend_conj_of_norm_ne_one` conjugates the two scalings by a homeomorphism.
 
 What § XI does on `ℚ_[2]` is formalize known p-adic facts over `OnePoint ℚ_[2]` and identify them
-with Mathlib's `upperRightHom` and `IsParabolic`. It has three `ℝ` control `example`s: the orbit of
+with Mathlib's `upperRightHom` and `IsParabolic`. It has four `ℝ` control `example`s: the orbit of
 `0` under `x ↦ x + 1` and under `x ↦ x - 1`, set beside the orbit results; a nonzero translation
 moving every closed ball about `0` of radius `r ≥ 0`, set against the ball-fixing results
 `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI) and `shift_fixes_axis_iff`
-(`ZeroParadox/Valuation/BallTree.lean` § XVI); and `diag(√2, √2⁻¹)`, set
+(`ZeroParadox/Valuation/BallTree.lean` § XVI); the real lens moving every closed ball about `0` of
+positive radius, set beside the lens ball results; and `diag(√2, √2⁻¹)`, set
 beside the determinant-one result. None of it is a new dynamical fact.
 
 - **No translation orbit from a point of `ℚ_[2]` runs to `∞`.** (`∞` itself is fixed, `rShift_infty`.) On `OnePoint ℝ` the orbit of `0` under
@@ -219,7 +220,14 @@ beside the determinant-one result. None of it is a new dynamical fact.
   `GroupApproximation.Full.NM11.exists_natCast_mem_of_mem_nhds`, every neighbourhood of `0` in `ℤ_[2]`
   contains a nonzero natural number, a power of `2`, and `not_isWandering_of_mem_nhds`, no
   neighbourhood of `0` is wandering for the odometer `x ↦ x + 1` on `ℤ_[2]`. Outside this project's
-  dependency closure, so not elaborated here. Closer Lean prior art for the statements that a
+  dependency closure, so not elaborated here. Also located, as of 2026-12-13: google-deepmind/formal-papers
+  (commit 6fbdced1be1c, `PaperLib/Topology/Instances/CantorSpace.lean`, read from source, not
+  elaborated), `PiNat.binaryPrefixVal_odometer_iterate_mod`, after `m` steps of the carry odometer the
+  first `n` bits, read as a number, have moved by `m` modulo `2 ^ n`, and
+  `PiNat.dense_range_odometer_iterate`, every orbit of that odometer is dense. Three differences: their
+  carrier is bit strings `ℕ → Bool` with the odometer defined bitwise, where § XI's is `ℚ_[2]` with
+  field addition; their step is `+1` only, where § XI's is any `d` from any `x`; and theirs is a digit
+  congruence, where § XI's is a limit along the steps `2 ^ k`. Closer Lean prior art for the statements that a
   translation orbit of a point of `ℚ_[2]` does not tend to `∞` in `OnePoint ℚ_[2]`, and for recurrence
   along the steps `2 ^ k`, was not located as of 2026-12-12, searched as follows. Both were searched with Lean
   code search on GitHub, LeanExplore and theoremsearch (including a phrasing restricted to formal
@@ -266,6 +274,15 @@ beside the determinant-one result. None of it is a new dynamical fact.
   topology". Their proof, on p. 18, takes `g = z + 1` and shows that a fixed point given by the disc
   `D(a, r)` has `r ≥ 1`. The tree-side prior art is in § XVI of `ZeroParadox/Valuation/BallTree.lean`,
   in its header and on `dist_ball_ball`, `aff_translation_length` and `aff_fixes_vertex_iff`.
+- **Which balls the gap and the lens map onto themselves.** For `r ≥ 0`, with the closed ball of
+  radius `r` about `0` of `ℚ_[2]` read inside `OnePoint ℚ_[2]`: `rShift d` maps it onto itself iff
+  `‖d‖ ≤ r` (`rShift_image_sBall_iff`), and `rLens P` iff `‖P‖ * r < 1` (`rLens_image_sBall_iff`).
+  Its `rInv`-image is `∞` together with the points of norm at least `r⁻¹`; `rShift d` maps that onto
+  itself iff `‖d‖ * r < 1` (`rShift_image_capInfty_iff`), and `rLens P` iff `‖P‖ ≤ r`
+  (`rLens_image_capInfty_iff`). The two `rInv`-image results are the two ball results conjugated by
+  `rInv`. Against them, the `ℝ` control `example` beside them: the real lens of power `P ≠ 0` maps no
+  closed ball about `0` of positive radius onto itself. `Reading:` in both charts, the gap holds still
+  near `0` at coarse scale and near `∞` at fine scale, the lens the reverse, and `rInv` swaps them.
 
 `Reading:` the names "gap", "lens" (`rLens`, with "power `P`"), "focal point" and "2f" (`ffSys`) are
 optics vocabulary only.
