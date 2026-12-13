@@ -1279,8 +1279,9 @@ theorem rLens_infty (P : ℚ_[2]) (hP : P ≠ 0) : rLens P ∞ = OnePoint.some (
   rw [rInv_coe_ne (neg_ne_zero.mpr hP), inv_neg]
 
 /-- `Statement:` for `r ≥ 0`, `rShift d` maps the closed ball of radius `r` about `0` of `ℚ_[2]`, as a
-    subset of `Sphere`, onto itself iff `‖d‖ ≤ r`. The `ℚ_[2]` form: `add_image_ballLine_iff`
-    (`ZeroParadox/Valuation/BallLine.lean` § VI). -/
+    subset of `Sphere`, onto itself iff `‖d‖ ≤ r`. The `ℚ_[2]` form, for any centre and any radius
+    `r ≥ 0`: the `example` in `ZeroParadox/Valuation/BallLine.lean` § VI read through Mathlib's
+    `vadd_closedBall_zero`; `add_image_ballLine_iff` there is the centre-`0` case at the radii `2 ^ (-n)`. -/
 theorem rShift_image_sBall_iff (d : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
     rShift d '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r) =
       OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r ↔ ‖d‖ ≤ r := by
@@ -1304,8 +1305,8 @@ theorem rShift_image_sBall_iff (d : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
     exact (IsUltrametricDist.closedBall_eq_of_mem hm).symm
 
 /-- `Statement:` for `r ≥ 0`, `rLens P` maps the closed ball of radius `r` about `0` of `ℚ_[2]`, as a
-    subset of `Sphere`, onto itself iff `‖P‖ * r < 1`. Above that radius the ball holds `P⁻¹`, which
-    `rLens P` sends to `∞`. -/
+    subset of `Sphere`, onto itself iff `‖P‖ * r < 1`. At or above the threshold, `‖P‖ * r ≥ 1` with
+    equality included, `P ≠ 0` and the ball holds `P⁻¹`, which `rLens P` sends to `∞`. -/
 theorem rLens_image_sBall_iff (P : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
     rLens P '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r) =
       OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r ↔ ‖P‖ * r < 1 := by
@@ -1362,7 +1363,8 @@ theorem rLens_image_sBall_iff (P : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
       rw [rLens_add, add_neg_cancel, hid]
 
 /-- `Statement:` for `r ≥ 0`, `rLens P` maps the `rInv`-image of the closed ball of radius `r` about
-    `0` of `ℚ_[2]` (`∞` with the points of norm at least `r⁻¹`) onto itself iff `‖P‖ ≤ r`; it is
+    `0` of `ℚ_[2]` (for `r > 0`, `∞` with the points of norm at least `r⁻¹`; for `r = 0`, the single
+    point `∞`) onto itself iff `‖P‖ ≤ r`; it is
     `rShift_image_sBall_iff` conjugated by `rInv`. -/
 theorem rLens_image_capInfty_iff (P : ℚ_[2]) {r : ℝ} (hr : 0 ≤ r) :
     rLens P '' (rInv '' (OnePoint.some '' Metric.closedBall (0 : ℚ_[2]) r)) =
@@ -1484,9 +1486,10 @@ theorem q2_shift_orbit_bounded_not_to_infty (d x : ℚ_[2]) :
     _ ≤ max ‖x‖ ‖d‖ := max_le_max le_rfl h1
 
 -- Statement: the `n`-th point of the orbit of `x` under `rShift d` is a point of `ℚ_[2]` of norm at
--- most `max ‖x‖ ‖d‖` (`Padic.nonarchimedean`). Prior art, CARRIER: in any ultrametric normed group, Mathlib's
--- `IsUltrametricDist.norm_add_le_max` and `IsUltrametricDist.norm_nsmul_le` give
--- `‖x + n • d‖ ≤ max ‖x‖ ‖d‖`; the proof here uses `Padic.nonarchimedean` and `Padic.norm_int_le_one`.
+-- most `max ‖x‖ ‖d‖` (`Padic.nonarchimedean`, `Padic.norm_int_le_one`).
+-- Reading: prior-art credit, not elaborated in this corpus: for an ultrametric seminormed additive
+-- group, Mathlib's `IsUltrametricDist.norm_add_le_max` and `IsUltrametricDist.norm_nsmul_le` compose
+-- to `‖x + n • d‖ ≤ max ‖x‖ ‖d‖` (`ZeroParadox/Valuation/RiemannSphere.md`).
 example (d x : ℚ_[2]) (n : ℕ) : ∃ y : ℚ_[2], (rShift d)^[n] (OnePoint.some x) = OnePoint.some y ∧
     ‖y‖ ≤ max ‖x‖ ‖d‖ := by
   have hit : (rShift d)^[n] (OnePoint.some x) = OnePoint.some (x + n * d) := by
@@ -1536,8 +1539,9 @@ theorem q2_shift_orbit_pow_two_tendsto_start (d x : ℚ_[2]) :
 
 -- Statement: control, on `ℝ` a nonzero translation moves every closed ball about `0` of radius
 -- `r ≥ 0`. On `ℚ_[2]`,
--- `x ↦ x + d` maps a closed ball about `0` onto itself iff `d` lies in it (`add_image_ballLine_iff`,
--- `ZeroParadox/Valuation/BallLine.lean` § VI; the tree form, `ZeroParadox/Valuation/BallTree.lean` § XVI).
+-- `x ↦ x + d` maps the closed ball of radius `2 ^ (-n)` about `0` onto itself iff `d` lies in it
+-- (`add_image_ballLine_iff`, `ZeroParadox/Valuation/BallLine.lean` § VI; the tree form,
+-- `ZeroParadox/Valuation/BallTree.lean` § XVI), and any radius `r ≥ 0`, read inside `Sphere`, is `rShift_image_sBall_iff`.
 example (d r : ℝ) (hd : d ≠ 0) (hr : 0 ≤ r) :
     (fun x : ℝ => x + d) '' Metric.closedBall 0 r ≠ Metric.closedBall 0 r := by
   have h : (fun x : ℝ => x + d) '' Metric.closedBall 0 r = Metric.closedBall d r := by
