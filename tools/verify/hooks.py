@@ -1383,6 +1383,10 @@ PRE_COMMIT_CHECKS = [
     #   the only reason its argv has two elements. Same handling in every other respect.
     ("decls", ("batch.py", "decls"), (0,),
      "every new declaration has #print axioms + an ssot.json row"),
+    # ⚠ AT COMMIT because a commit is the last private moment: once recorded, a leak is in history
+    #   that SHA-pinned permalinks forbid rewriting. Exit 2 (index unreadable) is NOT tolerated.
+    ("check_private_markers", ("check_private_markers.py",), (0,),
+     "no line carrying a private-material marker is staged (fails closed on an unreadable index)"),
 ]
 
 # ⚠ THE MODE COLUMN IS DERIVED, NOT ASSERTED. `/rely` R2-2: it was the literal "BLOCK" on every

@@ -121,6 +121,7 @@ CHECKS = [
     # No --block flag: these exit non-zero on a finding natively.
     ("check_invariants.py", [],          GATE,  "always-true invariants hold across the corpus"),
     ("check_paths.py",      [],          GATE,  "every repo-relative reference resolves"),
+    ("check_private_markers.py", [],     GATE,  "no tracked file carries a private-material marker"),
     ("check_poles.py",      [],          COUNT, "pole-equality sites (no baseline; watch the number)"),
     # ⚠ COUNT, not GATE, and the reason is measured rather than cautious: its `--block` mode
     # fires on 2 of its own 5 live hits, which are RETIREMENT NOTICES — the phrase present
@@ -161,7 +162,9 @@ SELFTESTS = ["check_briefs.py", "check_prose.py", "check_pov.py", "check_modal.p
              # ⚠ Added 2026-08-29 with the CHECKS row above. `check_checkers` compares these
              # two rosters and fails when they drift, which is how this line came to exist
              # rather than being remembered — the same mechanism that produced `check_fields`.
-             "check_divergent.py"]
+             "check_divergent.py",
+             # Added 2026-12-15 with its CHECKS row and its pre-commit row in hooks.py.
+             "check_private_markers.py"]
 
 
 def run(script, args):
