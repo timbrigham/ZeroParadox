@@ -2607,7 +2607,7 @@ def _ctl_attest_yes(m):
     r = _simulate_commit(m, env={ENV_RUN_ID: _RUN, ENV_OP: "commit"}, answer=_attest_answer())
     ok = (r["rc"] == 0 and r["launched"] == [] and r["calls"] == [(_RUN, _TREE)]
           and "SKIPPED pre-commit: gitRobot gate %s passed for tree %s" % (_RUN, _TREE)
-          in r["out"] and "BLOCK rows launched: 0 of 11" in r["out"])
+          in r["out"] and "BLOCK rows launched: 0 of %d" % len(m.PRE_COMMIT_CHECKS) in r["out"])
     return ok, "stubbed attested:true for this tree -> rc=%s, %d leg(s) launched, calls=%s" % (
         r["rc"], len(r["launched"]), r["calls"])
 
