@@ -36,7 +36,7 @@ If nothing reviewable changed, no review is required. If a step reads STALE it i
 
 ## Adversary Review Gate — Hard Rule
 
-**Any public-facing action requires adversary review to have completed before execution.** This is non-negotiable and applies to every action that puts content in front of an external reader:
+**Every action that puts content in front of an external reader passes a venue check and an accuracy check, and, where the venue accepts AI-assisted work, adversary review, before execution** (Tim, 2026-12-17; ruling recorded in `.claude-local/notes/tim_rulings_2026-12-12.md`, 2026-12-17 section). The actions:
 
 - `git push` containing changes to prose in any tracked file (Lean source docstrings, the `.md` pages beside the Lean, README.md, GUIDE.md)
 - Sending an email to any external party
@@ -44,7 +44,30 @@ If nothing reviewable changed, no review is required. If a step reads STALE it i
 - Posting or editing a GitHub Issue
 - Any other action that surfaces content outside this repository
 
-**The protocol:**
+**Step 0 — venue check, before anything is drafted or built for the destination.** Run
+`/venue-check` (`.claude/commands/venue-check.md`) on the destination. Not owed for Tim's own
+repositories (this one included), LinkedIn or Substack. Cold emails to academics, researchers or
+practitioners are already decided: Tim writes them. One-to-one emails to people Tim already knows are
+not decided: ask Tim.
+
+**The no-AI branch.** At a venue whose verdict is AI-PROSE-REFUSED or POLICY-NOT-LOCATED, and for every
+cold email, Tim writes the text. Nothing is drafted or rewritten for it and `/adversary-review` does not
+run on it; only the accuracy check below does. If the venue's code field is REFUSED, the contribution
+is not built.
+
+**The accuracy check — mandatory at every venue, whoever wrote the text.** Every outgoing text, pushes
+to Tim's own repositories included, gets `/accuracy-check` (`.claude/commands/accuracy-check.md`) on
+its exact bytes before it goes out. It reports findings only (WRONG / UNSUPPORTED / OK) and never
+supplies wording. Text changed after a finding is checked again. Only WRONG blocks; UNSUPPORTED is
+shown to Tim, who decides. Where Tim sends text himself and that text already exists, ask "Accuracy
+check done for this?" and offer to run it; never ask before the text exists. Its enforcement on the
+outbound paths (publishRobot, gitRobot `pull_request` and push, the outbound session, `send_email`)
+is ticketed to the owning sessions and not yet built, so until then this step is remembered, not
+enforced.
+
+**The adversary protocol below applies where the venue accepts AI-assisted work** (AI-ACCEPTED or
+AI-DISCLOSE-REQUIRED, with the stated terms met in the final text), on Tim's own channels, and to
+pushes to this repository:
 1. Before executing any of the above, Claude must explicitly ask: "Adversary review complete for this content?"
 2. Wait for Tim's confirmation before proceeding — do not self-assess whether review is needed
 3. If review has not been run, offer to run `/adversary-review` on the relevant content first
@@ -53,7 +76,7 @@ If nothing reviewable changed, no review is required. If a step reads STALE it i
 
 Same-session self-review does not satisfy this requirement. The review must be a separate adversarial context (spawned Agent with no conversation history).
 
-**What triggered this rule:** Lean docstring and build script prose changes were pushed on 2026-05-20 before adversary review ran. The review subsequently found two additional precision errors in the already-committed content.
+**What triggered this rule:** Lean docstring and build script prose changes were pushed on 2026-05-20 before adversary review ran. The review subsequently found two additional precision errors in the already-committed content. **What added the venue and accuracy checks (2026-12-17):** a fully gated pull request to TypeTopology was refused under that repository's AI policy, which no gate had read; and a Lean Zulip announcement drafted through three adversary rounds was removed by moderators as AI-written. Every gate had checked truth and none had checked the venue, and multi-round review had rewritten the prose into the shape such venues delete.
 
 ⚠ **NO "MINOR FIX" EXCEPTION.** The gate applies to ALL `body()` changes — rendering fixes, character
 substitutions, glyph corrections. The mathematical significance of the change is irrelevant; if a

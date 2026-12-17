@@ -573,18 +573,18 @@ COST     `MIG-3`: pre-commit mode discovers its own scope with a now-denied git 
          Full Scan, and it still writes a signal hashing whatever it happened to open.
 READ     tools/process/review-gates.md
 
-## R-AR  Adversary review completes BEFORE anything reaches an external reader.
-TRIGGER  you are about to push prose, send an email, post or edit a GitHub Discussion or Issue,
-         or surface any content outside this repository.
-RULE     ask Tim explicitly: "Adversary review complete for this content?" and WAIT for
-         confirmation — never self-assess whether review is needed. If it has not run, offer
-         `/adversary-review` first. It must be a separate adversarial context, never this one.
-         THE AGENT RECORDS ITS OWN VERDICT, FAIL and PASS alike (`record.py --step adversary
-         --how delegated`); STOP-ORDINARY is the exception and goes to the CALLER, who decides
-         what reaches the ledger. The prose signal files are RETIRED. Only after explicit
-         confirmation may the public-facing action execute.
-COST     docstring and build-script prose was pushed before review ran, and the review then
-         found two further precision errors in already-committed content.
+## R-AR  Venue check, then accuracy check, BEFORE anything reaches an external reader.
+TRIGGER  you are about to draft or build for, push prose, send, queue or post anywhere outside
+         this repository, or Tim has supplied or approved specific outgoing text about to go out.
+RULE     FIRST `/venue-check` the destination (not owed for Tim's own repos, LinkedIn, Substack;
+         known-contact email: ask Tim). AI-PROSE-REFUSED, POLICY-NOT-LOCATED or COLD EMAIL: Tim
+         writes it; you draft, rewrite, adversary-review NOTHING. EVERY outgoing text, whoever
+         wrote it, gets `/accuracy-check` on its exact bytes, findings only, NEVER wording; fixed
+         text re-checked; only WRONG blocks. Tim sending text that EXISTS: ask "Accuracy check done
+         for this?", never before. Otherwise ask "Adversary review complete for this content?" and
+         WAIT; `/adversary-review` runs fresh, records its own verdict. Never self-assess a step.
+COST     every gate checked truth and none read the venue's AI policy, so a fully gated PR was
+         refused on it; and multi-round review rewrites prose into the shape no-AI venues delete.
 READ     tools/process/review-gates.md
 
 ## R-PRIORART  Search BEFORE you build, and the gate runs after.
