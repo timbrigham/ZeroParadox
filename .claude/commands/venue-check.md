@@ -11,11 +11,12 @@ this repository: a pull request, issue or comment on someone else's repository, 
 post, a mailing-list post, a preprint or submission. Run it FIRST, before any probe,
 build or draft. Its verdict decides which pipeline applies; it does not review content.
 
-**Tim's own channels.** Tim, 2026-12-17, standing: *"Your own channels and personal emails keep the
-full drafting pipeline; the accuracy check still runs."* **Cold emails** (to academics, researchers
+**Tim's own channels.** The AskUserQuestion option Tim selected, 2026-12-17, label *"Standing:
+accepted (Recommended)"*, text *"Your own channels and personal emails keep the full drafting
+pipeline; the accuracy check still runs."* **Cold emails** (to academics, researchers
 or practitioners) are decided: Tim writes them in his own words, nothing is drafted or rewritten,
 and no adversary round runs (Tim, 2026-12-17), so they need no venue check. The following are this
-brief's own defaults, not Tim's words: "own channels" means his own repositories, LinkedIn and
+brief's own defaults, not part of Tim's ruling: "own channels" means his own repositories, LinkedIn and
 Substack, and no venue check is owed for them; and for one-to-one emails to people Tim already knows,
 which his "personal emails" may or may not cover, ask Tim. The accuracy check runs on all of these.
 
@@ -32,10 +33,10 @@ with an empty destination.
   branch until Tim decides otherwise for that venue.
 - In every branch, every text that goes out, whoever wrote it, gets `/accuracy-check` first (see
   that brief).
-- Code field (this brief's default; Tim's ruling does not address code): **REFUSED** or
-  **NOT-LOCATED**, do not build the contribution; tell Tim and stop. NOT-LOCATED stays there until
-  Tim decides otherwise for that venue. **DISCLOSE-REQUIRED**, build it only with the stated terms
-  (disclosure line, label, tool named) met in the contribution. **ACCEPTED**, build it.
+- Code field (this brief's default; Tim's ruling does not address code): **REFUSED**, do not build
+  the contribution; tell Tim and stop. Only REFUSED stops a build. **NOT-LOCATED** does not block:
+  ask Tim before building code for that venue. **DISCLOSE-REQUIRED**, build it only with the stated
+  terms (disclosure line, label, tool named) met in the contribution. **ACCEPTED**, build it.
 - Record the report's quoted lines, URLs and date in the ticket for the work.
 
 Spawn the general-purpose Agent (omit `subagent_type`) with this prompt, substituting the
@@ -84,16 +85,26 @@ request thread counts as policy; quote it with its link.
 For each, quote the governing lines verbatim with the URL. Where documents conflict, the stricter
 line governs; say which lines conflict.
 
-**3. The Lean community.** As read on 2026-12-17, its terms differ by surface. The Lean Zulip, and
-GitHub comments in `leanprover-community/mathlib4`, refuse LLM-written prose
-(https://mathlib.org/contribute/index.html). Pull request descriptions take disclosure:
-`leanprover/lean4` requires any generative-AI assistance to be noted in the PR description and does
-not welcome PRs authored solely by AI (its `CONTRIBUTING.md`); mathlib4 requires the description to
-be human-written apart from purely mechanical sections, puts any other AI-written text below the `---`
-line hidden by default, and requires the tools used to be named. Other `leanprover-community`
-repositories may set their own rules. This is a lead for where to look, never a finding: re-read the
-live policy every time, and if what you read disagrees with it, report the disagreement and quote
-both; do not resolve it.
+**3. The Lean community.** Its terms differ by surface. The lines below are quoted verbatim as
+retrieved on 2026-12-17 (source spelling kept). They are a lead for where to look, never a finding:
+re-read the live policy every time, and if what you read disagrees with them, report the
+disagreement and quote both; do not resolve it.
+- https://mathlib.org/contribute/index.html, section "Use of AI": *"Please do not use an LLM when
+  writing comments on Zulip."* ... *"This guideline includes GitHub repositories such as
+  leanprover-community/mathlib4. The other repositories in the leanprover-community GitHub
+  organization may have their own rules on LLM use"*. *"PR descriptions are meant for human
+  contributors and experts to read, and must also be human-written. As a temporary exception, it is
+  allowed to use AI for a section of the PR description that is purely mechnical and trivial (i.e.,
+  there is a unique way to do it correctly) --- for example, a list of lemmas renamed in a PR. Any
+  other AI-written parts must be put below the `---` (see this document for details) and hidden by
+  default (e.g., in a `details` element)."* *"Similarly, issues must be human-written."* *"Explain
+  which tool(s) you used and how you used it."* *"If your PR contains a substantial amount of
+  LLM-generated code, add the `LLM-generated` label by adding the comment `LLM-generated`."*
+- https://raw.githubusercontent.com/leanprover/lean4/master/CONTRIBUTING.md: *"The lean4 repository
+  currently accepts pull requests only from the Lean FRO team and a small set of regular
+  contributors. Pull requests from anyone else are closed automatically."* *"Any assistance by
+  Generative AI contributing to the final PR must be noted in the PR description."* *"PRs authored
+  solely by AI are not welcome and may be closed without further comment."*
 
 ## Report
 
@@ -107,8 +118,9 @@ One PROSE verdict:
   its result, worded "not located as of <date>, searched as follows". A null is not permission;
   this verdict is treated as refused for prose until Tim decides.
 
-One CODE field: REFUSED, DISCLOSE-REQUIRED (terms), ACCEPTED, or NOT-LOCATED, on the same rules;
-NOT-LOCATED is treated as REFUSED for code until Tim decides.
+One CODE field: REFUSED, DISCLOSE-REQUIRED (terms), ACCEPTED, or NOT-LOCATED, on the same rules.
+NOT-LOCATED for code does not block: it means ask Tim before building code for that venue. Only
+REFUSED stops a build.
 
 Then: every governing line quoted verbatim, each with URL and retrieval date; every page NOT READ,
 with its error; and the note's path. Keep it short: it goes to the caller.

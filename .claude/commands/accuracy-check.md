@@ -31,8 +31,9 @@ out (Tim, 2026-12-17): a new check of new bytes, still findings only.
   designates, that executes outbound actions on his command): the caller does not let the action
   proceed without an accuracy verdict on the exact bytes being sent, and a WRONG finding holds it
   until the text is changed and re-checked. UNSUPPORTED findings are shown to Tim, who decides; only
-  WRONG blocks. No tool records or enforces this verdict yet: enforcement on these paths is ticketed
-  to their owning sessions and not yet built, so until then this step is remembered, not enforced.
+  WRONG blocks. Enforcement on these paths is ticketed as of 2026-12-17
+  (`accuracy-check-enforcement`) and not yet built, so until then this step is remembered, not
+  enforced.
 - **Where we do not control it** (Tim posting from his phone or his own account): once the outgoing
   text EXISTS (Tim has supplied or approved specific text) and is about to go out, ask *"Accuracy
   check done for this?"* and offer to run it. Never ask while he is only asking for help and there
