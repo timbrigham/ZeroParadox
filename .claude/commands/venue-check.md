@@ -11,27 +11,31 @@ this repository: a pull request, issue or comment on someone else's repository, 
 post, a mailing-list post, a preprint or submission. Run it FIRST, before any probe,
 build or draft. Its verdict decides which pipeline applies; it does not review content.
 
-**Not owed for Tim's own channels** (Tim, 2026-12-17, standing): his own repositories, LinkedIn
-and Substack keep the full drafting pipeline without a venue check. **Cold emails** (to academics,
-researchers or practitioners) need no venue check either, because they are already decided: Tim
-writes them in his own words, nothing is drafted or rewritten, and no adversary round runs (Tim,
-2026-12-17). **One-to-one emails to people Tim already knows are not decided: ask Tim.** The
-accuracy check runs on all of these.
+**Tim's own channels.** Tim, 2026-12-17, standing: *"Your own channels and personal emails keep the
+full drafting pipeline; the accuracy check still runs."* **Cold emails** (to academics, researchers
+or practitioners) are decided: Tim writes them in his own words, nothing is drafted or rewritten,
+and no adversary round runs (Tim, 2026-12-17), so they need no venue check. The following are this
+brief's own defaults, not Tim's words: "own channels" means his own repositories, LinkedIn and
+Substack, and no venue check is owed for them; and for one-to-one emails to people Tim already knows,
+which his "personal emails" may or may not cover, ask Tim. The accuracy check runs on all of these.
 
 **Caller's job before spawning:** set `$ARGUMENTS` to the destination, as specific as you can make
 it: the repository (`owner/name`), the forum and stream, the list, the venue's URL. Never spawn
 with an empty destination.
 
 **Caller's job after**, by verdict:
-- **AI-ACCEPTED** or **AI-DISCLOSE-REQUIRED**: the drafting and `/adversary-review` pipeline applies
-  as before, and the terms the report states (disclosure line, label, tool named) are met in the
-  final text.
+- **AI-ACCEPTED** or **AI-DISCLOSE-REQUIRED**: the assistant may draft the text and
+  `/adversary-review` runs on it, and the terms the report states (disclosure line, label, tool
+  named) are met in the final text.
 - **AI-PROSE-REFUSED** or **POLICY-NOT-LOCATED**: Tim writes the text himself. Draft nothing for it,
   rewrite nothing, and do not run `/adversary-review` on it. POLICY-NOT-LOCATED stays in this
   branch until Tim decides otherwise for that venue.
 - In every branch, every text that goes out, whoever wrote it, gets `/accuracy-check` first (see
   that brief).
-- If the code field says REFUSED, do not build the contribution; tell Tim and stop.
+- Code field (this brief's default; Tim's ruling does not address code): **REFUSED** or
+  **NOT-LOCATED**, do not build the contribution; tell Tim and stop. NOT-LOCATED stays there until
+  Tim decides otherwise for that venue. **DISCLOSE-REQUIRED**, build it only with the stated terms
+  (disclosure line, label, tool named) met in the contribution. **ACCEPTED**, build it.
 - Record the report's quoted lines, URLs and date in the ticket for the work.
 
 Spawn the general-purpose Agent (omit `subagent_type`) with this prompt, substituting the
@@ -65,8 +69,10 @@ given`.
 **1. Find every document that governs contributions there.** For a GitHub repository, list the tree
 rather than guessing names, then read: `CONTRIBUTING*` (root, `.github/`, `docs/`), any file whose
 name contains `AI`, `LLM` or `policy`, `CODE_OF_CONDUCT*`, the README's contribution section, the
-pull request and issue templates, and the organisation's `.github` repository (GitHub serves its
-community files as defaults for every repository in the organisation). Then search the repository's
+pull request and issue templates, and the organisation's `.github` repository (if that repository is
+public, GitHub serves certain community files from it, `CONTRIBUTING`, `CODE_OF_CONDUCT` and the
+issue and pull request templates among them, as defaults to a repository that has no file of that
+type of its own; a repository's own file overrides the default). Then search the repository's
 code and text for `AI`, `LLM`, `language model`, `generative`, `ChatGPT`, `Copilot`, `Claude`. For a
 forum, chat server, list or venue: its posting or community guidelines, its terms page, and the
 guidelines of the organisation that runs it. A maintainer's written statement in an issue or pull
@@ -78,9 +84,16 @@ request thread counts as policy; quote it with its link.
 For each, quote the governing lines verbatim with the URL. Where documents conflict, the stricter
 line governs; say which lines conflict.
 
-**3. The Lean community** (the Lean Zulip, `leanprover-community` repositories including mathlib4,
-and `leanprover` repositories) is known to refuse AI-written prose. Re-read the live policy anyway.
-If what you read disagrees with that, report the disagreement and quote both; do not resolve it.
+**3. The Lean community.** As read on 2026-12-17, its terms differ by surface. The Lean Zulip, and
+GitHub comments in `leanprover-community/mathlib4`, refuse LLM-written prose
+(https://mathlib.org/contribute/index.html). Pull request descriptions take disclosure:
+`leanprover/lean4` requires any generative-AI assistance to be noted in the PR description and does
+not welcome PRs authored solely by AI (its `CONTRIBUTING.md`); mathlib4 requires the description to
+be human-written apart from purely mechanical sections, puts any other AI-written text below the `---`
+line hidden by default, and requires the tools used to be named. Other `leanprover-community`
+repositories may set their own rules. This is a lead for where to look, never a finding: re-read the
+live policy every time, and if what you read disagrees with it, report the disagreement and quote
+both; do not resolve it.
 
 ## Report
 
@@ -94,7 +107,8 @@ One PROSE verdict:
   its result, worded "not located as of <date>, searched as follows". A null is not permission;
   this verdict is treated as refused for prose until Tim decides.
 
-One CODE field: REFUSED, DISCLOSE-REQUIRED (terms), ACCEPTED, or NOT-LOCATED, on the same rules.
+One CODE field: REFUSED, DISCLOSE-REQUIRED (terms), ACCEPTED, or NOT-LOCATED, on the same rules;
+NOT-LOCATED is treated as REFUSED for code until Tim decides.
 
 Then: every governing line quoted verbatim, each with URL and retrieval date; every page NOT READ,
 with its error; and the note's path. Keep it short: it goes to the caller.
