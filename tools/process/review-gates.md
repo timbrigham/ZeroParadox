@@ -53,7 +53,7 @@ not decided: ask Tim.
 **The no-AI branch.** At a venue whose verdict is AI-PROSE-REFUSED or POLICY-NOT-LOCATED, and for every
 cold email, Tim writes the text. Nothing is drafted or rewritten for it and `/adversary-review` does not
 run on it; only the accuracy check below does. If the venue's code field is REFUSED, the contribution
-is not built.
+is not built; if it is NOT-LOCATED, nothing is built until Tim decides (Tim, 2026-12-17).
 
 **The accuracy check — mandatory at every venue, whoever wrote the text.** Every outgoing text, pushes
 to Tim's own repositories included, gets `/accuracy-check` (`.claude/commands/accuracy-check.md`) on

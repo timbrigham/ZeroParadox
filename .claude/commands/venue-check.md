@@ -29,14 +29,16 @@ with an empty destination.
   `/adversary-review` runs on it, and the terms the report states (disclosure line, label, tool
   named) are met in the final text.
 - **AI-PROSE-REFUSED** or **POLICY-NOT-LOCATED**: Tim writes the text himself. Draft nothing for it,
-  rewrite nothing, and do not run `/adversary-review` on it. POLICY-NOT-LOCATED stays in this
-  branch until Tim decides otherwise for that venue.
+  rewrite nothing, and do not run `/adversary-review` on it. A target-reader review at these venues
+  reports findings only and supplies no wording (accepted as proposed, Tim, 2026-12-17).
+  POLICY-NOT-LOCATED stays in this branch until Tim decides otherwise for that venue.
 - In every branch, every text that goes out, whoever wrote it, gets `/accuracy-check` first (see
   that brief).
-- Code field (this brief's default; Tim's ruling does not address code): **REFUSED**, do not build
-  the contribution; tell Tim and stop. Only REFUSED stops a build. **NOT-LOCATED** does not block:
-  ask Tim before building code for that venue. **DISCLOSE-REQUIRED**, build it only with the stated
-  terms (disclosure line, label, tool named) met in the contribution. **ACCEPTED**, build it.
+- Code field: **REFUSED**, do not build the contribution; tell Tim and stop. **NOT-LOCATED**, build
+  nothing for that venue until Tim says go: the AskUserQuestion option Tim selected, 2026-12-17,
+  label *"Hold until I decide (Recommended)"*, text *"Same as prose: nothing gets built for that
+  repo until you say go. One consistent rule."* **DISCLOSE-REQUIRED**, build it only when the stated
+  terms (disclosure line, label, tool named) are met in the contribution. **ACCEPTED**, build it.
 - Record the report's quoted lines, URLs and date in the ticket for the work.
 
 Spawn the general-purpose Agent (omit `subagent_type`) with this prompt, substituting the
@@ -92,13 +94,18 @@ disagreement and quote both; do not resolve it.
 - https://mathlib.org/contribute/index.html, section "Use of AI": *"Please do not use an LLM when
   writing comments on Zulip."* ... *"This guideline includes GitHub repositories such as
   leanprover-community/mathlib4. The other repositories in the leanprover-community GitHub
-  organization may have their own rules on LLM use"*. *"PR descriptions are meant for human
+  organization may have their own rules on LLM use, but we strongly recommend that any LLM-generated
+  text is clearly marked as such, ideally with a 🤖 emoji appearing before any LLM-generated
+  text."* *"PR descriptions are meant for human
   contributors and experts to read, and must also be human-written. As a temporary exception, it is
   allowed to use AI for a section of the PR description that is purely mechnical and trivial (i.e.,
   there is a unique way to do it correctly) --- for example, a list of lemmas renamed in a PR. Any
   other AI-written parts must be put below the `---` (see this document for details) and hidden by
-  default (e.g., in a `details` element)."* *"Similarly, issues must be human-written."* *"Explain
-  which tool(s) you used and how you used it."* *"If your PR contains a substantial amount of
+  default (e.g., in a `details` element)."* *"Similarly, issues must be human-written. If you
+  include AI-generated content, you must hide it by default (e.g. in a `details` element); the
+  human-written part must be understandable on its own."* *"If you use artificial intelligence ...
+  you must explain this in the PR description. Explain which tool(s) you used and how you used
+  it."* *"If your PR contains a substantial amount of
   LLM-generated code, add the `LLM-generated` label by adding the comment `LLM-generated`."*
 - https://raw.githubusercontent.com/leanprover/lean4/master/CONTRIBUTING.md: *"The lean4 repository
   currently accepts pull requests only from the Lean FRO team and a small set of regular
@@ -119,8 +126,8 @@ One PROSE verdict:
   this verdict is treated as refused for prose until Tim decides.
 
 One CODE field: REFUSED, DISCLOSE-REQUIRED (terms), ACCEPTED, or NOT-LOCATED, on the same rules.
-NOT-LOCATED for code does not block: it means ask Tim before building code for that venue. Only
-REFUSED stops a build.
+REFUSED stops a build; DISCLOSE-REQUIRED builds only when its terms are met; NOT-LOCATED, as for
+prose, holds the build until Tim decides (Tim, 2026-12-17).
 
 Then: every governing line quoted verbatim, each with URL and retrieval date; every page NOT READ,
 with its error; and the note's path. Keep it short: it goes to the caller.
