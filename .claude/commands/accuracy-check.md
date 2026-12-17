@@ -26,10 +26,13 @@ out (Tim, 2026-12-17): a new check of new bytes, still findings only.
 - Show Tim the findings exactly as returned. Add no wording, no suggested fix, no "you could say".
   If Tim asks how to fix a WRONG finding, point him at the cited source, not at a sentence.
 - Never run a second pass on the same bytes. Changed bytes always get a new pass before they go out.
-- **Where we control the outbound path** (publishRobot `queue`, the outbound session, gitRobot
-  `pull_request`, imap `send_email`): the action does not proceed without a recorded accuracy
-  verdict on the exact bytes being sent, and a WRONG finding blocks it until the text is changed and
-  re-checked. UNSUPPORTED findings are shown to Tim, who decides; only WRONG blocks.
+- **Where we control the outbound path** (publishRobot `queue`, gitRobot `pull_request` and push,
+  imap `send_email`, and the outbound session: the mcpdev session, or whichever session Tim
+  designates, that executes outbound actions on his command): the caller does not let the action
+  proceed without an accuracy verdict on the exact bytes being sent, and a WRONG finding holds it
+  until the text is changed and re-checked. UNSUPPORTED findings are shown to Tim, who decides; only
+  WRONG blocks. No tool records or enforces this verdict yet: enforcement on these paths is ticketed
+  to their owning sessions and not yet built, so until then this step is remembered, not enforced.
 - **Where we do not control it** (Tim posting from his phone or his own account): once the outgoing
   text EXISTS (Tim has supplied or approved specific text) and is about to go out, ask *"Accuracy
   check done for this?"* and offer to run it. Never ask while he is only asking for help and there
@@ -65,7 +68,7 @@ for `$ARGUMENTS`:
 
 ## The task
 
-Read the text at: $ARGUMENTS
+Read the text at each path in: $ARGUMENTS
 
 If the path is missing or empty, stop and report `SCOPE UNKNOWN — no text given`.
 
@@ -82,5 +85,6 @@ One row per claim:
 - **OK** — matches the source; give the pointer.
 
 Then one line: `VERDICT: WRONG-PRESENT` if any row is WRONG, otherwise `VERDICT: CLEAR (n
-UNSUPPORTED)`, followed by the sha256 of the file you read, so the verdict binds to those bytes, and
-the note's path.
+UNSUPPORTED)`, followed by one line per file you read giving its path and its sha256, so the verdict
+binds to those bytes, and the note's path. (A sha256 of the file's bytes is not the git blob id the
+verdict ledger keys on; the two cannot be compared directly.)
