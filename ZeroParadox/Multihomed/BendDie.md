@@ -31,8 +31,8 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVI.
 - § V. For every `c ≠ 0`, complex conjugation, extended to `OnePoint ℂ`, makes `lmScale c` and
   `lmScale (conj c)` strictly isomorphic (`bendConjIso`); `bend_iso_I_negI` is the case `c = i`.
   The negative controls are `bend_rotation_ne_identity` (a scaling `c ≠ 1` against the identity) and
-  `bend_halfturn_ne_quarterturn`, whose proof uses that the half turn squares to the identity and
-  that the quarter turn does not (`i · i = -1 ≠ 1`). `Reading:` neither negative control makes the
+  `bend_halfturn_ne_quarterturn`, whose proof uses that the half turn `z ↦ -z` squares to the
+  identity and that the quarter turn `z ↦ iz` does not (`i · i = -1 ≠ 1`). `Reading:` neither negative control makes the
   angle an invariant; § VI measures what the die isomorphism sees for periodic maps.
 - § VI. `Motion.StrictIso` (`ZeroParadox/Die.lean`) asks for a bijection carrying steps and
   commuting with UP, and no continuity of the bijection; `limitMotion g` takes a continuous
@@ -44,7 +44,9 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVI.
   For one finite type, Mathlib's `Equiv.Perm.isConj_iff_cycleType_eq` states that two
   permutations of it are conjugate iff they have the same cycle type; a form for an infinite type
   was not located in Mathlib as of 2026-11-19 (searched: LeanExplore, theoremsearch, and a grep of
-  Mathlib's `GroupTheory/Perm` folder). Without assuming `g`, `h` periodic, for continuous `g`, `h`
+  Mathlib's `GroupTheory/Perm` folder). Outside Mathlib, a form for an arbitrary type was located
+  as of 2026-12-18, by GitHub code search: `Equiv.Perm.isConj_iff_cardinalCycleCount_eq` in
+  google-deepmind/formal-papers (Prior art). Without assuming `g`, `h` periodic, for continuous `g`, `h`
   on Hausdorff spaces, a homeomorphism conjugating them gives a strict isomorphism
   (`lmIsoOfConj`). The test case is
   rotation by `ζ = exp(2πi/5)` against rotation by `ζ²`: `bendFiveIso` is a strict isomorphism,
@@ -58,14 +60,16 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVI.
   `orderOf c = orderOf d` (`bend_orderOf_eq_of_strictIso`; the step is
   `bend_pow_eq_one_of_semiconj`). So primitive roots of unity of different orders give limit
   motions that are not strictly isomorphic (`bend_not_strictIso_of_primitive_ne`); the instances
-  are the third turn `ω = exp(2πi/3)` against the half turn (`bend_thirdturn_ne_halfturn`) and the
-  quarter turn (`bend_thirdturn_ne_quarterturn`). On `OnePoint ℂ`, any two primitive `n`-th roots
-  give strictly isomorphic limit motions (`bend_strictIso_of_primitive_same`), through the bijection
-  of `bend_turn_conj_pow`, which turns each sector of `bendSectorN` by its own power of
-  `bendTurn n = exp(2πi/n)`; the `example` after it recovers `bendFiveIso`'s pair at `n = 5`, and
-  `bend_thirdturn_iso_twothirds` is the third turn against its conjugate `ω²` (`bendOmega_conj`).
-  `Reading:` together, the two theorems say that among rotations of finite order on `OnePoint ℂ`
-  the die isomorphism keeps the order of the turn and no other datum of it.
+  are the third turn `ω = exp(2πi/3)` against the half turn `z ↦ -z` (`bend_thirdturn_ne_halfturn`)
+  and the quarter turn `z ↦ iz` (`bend_thirdturn_ne_quarterturn`). On `OnePoint ℂ`, for `0 < n`, any
+  two primitive `n`-th roots give strictly isomorphic limit motions
+  (`bend_strictIso_of_primitive_same`), through a bijection composed of two bijections from
+  `bend_turn_conj_pow` (the inverse of one, then the other), each of which turns each sector of
+  `bendSectorN` by its own power of `bendTurn n = exp(2πi/n)`; the first `example` after it
+  recovers `bendFiveIso`'s pair at `n = 5`, and `bend_thirdturn_iso_twothirds` is the third turn
+  against its conjugate `ω²` (`bendOmega_conj`). The second `example` after
+  `bend_strictIso_of_primitive_same` combines the two theorems: for `ξ` of finite order, strictly
+  isomorphic iff `orderOf ξ = orderOf ξ'`.
 
 Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
 
@@ -88,12 +92,34 @@ Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
     (b): for two primitive `n`-th roots of unity that are neither equal nor conjugate, (b) separates
     the rotations, and `bend_strictIso_of_primitive_same` gives a strict isomorphism of their limit
     motions; the die isomorphism asks no continuity of its bijection.
-- The order of a root of unity as an invariant appears, for a different relation, in A. Jenkins and
-  S. Spallone's § 7 opening (quoted in `ZeroParadox/Multihomed/TwoAdicBend.md`): for `a` a primitive
-  `k`-th root of unity, `L_a` and `L_a'` are homeomorphically equivalent (conjugacy by a germ at
-  `0`) iff `a'` is also a primitive `k`-th root of unity. `bend_orderOf_eq_of_strictIso` and
-  `bend_strictIso_of_primitive_same` state the same dichotomy for the die isomorphism on
-  `OnePoint ℂ`; the two relations are not compared here.
+- The classification behind § VI's order ladder: permutations of an arbitrary set are conjugate iff
+  their cycle counts agree. Z. Mesyan, "Conjugation of injections by permutations", Semigroup Forum,
+  DOI 10.1007/s00233-010-9224-3, Proposition 3, restated as Proposition 3 (p. 3) of Mesyan,
+  "Monoids of injective maps closed under conjugation by permutations", arXiv:1008.1443v1, where Ω
+  is an arbitrary infinite set (§ 2, p. 2): "Let f, g ∈ Inj(Ω) be any two maps. Then g = afa⁻¹ for
+  some a ∈ Sym(Ω) if and only if f and g have equivalent cycle decompositions." In Lean,
+  `Equiv.Perm.isConj_iff_cardinalCycleCount_eq` in github.com/google-deepmind/formal-papers at
+  commit `6fbdced`, `PaperLib/GroupTheory/Perm/CycleCount/Conjugacy.lean`, outside this project's
+  dependency closure, read at source: `IsConj σ τ ↔ ∀ L : Option ℕ+, σ.cardinalCycleCount L =
+  τ.cardinalCycleCount L` for `σ τ : Perm α`, "Two permutations on an arbitrary type `α` are
+  conjugate in `Perm α` if and only if they have the same `cardinalCycleCount` at every length
+  `L : Option ℕ+`". For multipliers of finite order, `bend_strictIso_of_primitive_same` and
+  `bend_orderOf_eq_of_strictIso` are instances of it through `bend_strictIso_iff_conj_of_periodic`,
+  which turns the die isomorphism of periodic limit motions into conjugacy by a bijection; the
+  corpus proofs do not use the classification. This project's own parts are that bridge and the
+  explicit sector bijection on ℂ (`bend_turn_conj_zpow`).
+- The order of a root of unity as an invariant appears, for a different relation on a different
+  carrier, in A. Jenkins and S. Spallone's § 7, "Indifferent Multiplier Maps in ℚ_p" (p. 26),
+  paraphrased in `ZeroParadox/Multihomed/TwoAdicBend.md`. Its opening asserts, without proof there,
+  that for `a ∈ ℚ_p^×` a primitive `k`-th root of unity, `L_a(x) = ax` and `L_a'` are
+  homeomorphically equivalent iff `a'` is also a primitive `k`-th root of unity. Their relation is
+  conjugacy by an invertible germ at `0` of `ℚ_p` (abstract, p. 1); the die isomorphism here is
+  `Motion.StrictIso` of limit motions on the one-point compactification. In `ℚ_[2]` their
+  statement covers only `k = 1` and `k = 2` (`q2_eq_one_or_neg_one_of_pow_eq_one`,
+  `ZeroParadox/Multihomed/TwoAdicBend.lean`). `bend_orderOf_eq_of_strictIso`, on `OnePoint K` for
+  `K` a nontrivially normed field with `ProperSpace K`, and `bend_strictIso_of_primitive_same`, on
+  `OnePoint ℂ`, give an iff of the same shape for the die isomorphism on `OnePoint ℂ` (the second
+  `example` after `bend_strictIso_of_primitive_same`); the two relations are not compared here.
 - T. Budnytska, "Topological conjugacy classes of affine maps", arXiv:0812.4921v2 (2009), Lemma 4.1
   (p. 15), on ℂ: `az` and `cz` are topologically conjugate iff `0 < |a|, |c| < 1`, or
   `|a|, |c| > 1`, or `a = c`, or `a = conj(c)`. `bend_conj_same_side` is the "if" half of the first
@@ -126,7 +152,7 @@ Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
   on `OnePoint F` is its centre; the null is uninformative.
 - The negative controls of § V concern an isomorphism without continuity, so they are not
   consequences of the classification; their proofs use a fixed point, and that the half turn
-  squares to the identity and the quarter turn does not (`i · (i · 1) ≠ 1`).
+  `z ↦ -z` squares to the identity and the quarter turn `z ↦ iz` does not (`i · (i · 1) ≠ 1`).
 - Corpus: `lmScale`, `lmIsoOfConj`, `lm_onePointInv_conj_scale`
   (`ZeroParadox/Multihomed/LimitMotion.lean`), `th3_AD_no_upLax_of_proj_ne`
   (`ZeroParadox/Multihomed/TH3Die.lean`), `Motion.StrictIso` (`ZeroParadox/Die.lean`). Mathlib:

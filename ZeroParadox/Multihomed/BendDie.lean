@@ -1090,8 +1090,8 @@ theorem bend_sectorN_shift {n : ℕ} (hn : n ≠ 0) (k : ℤ) {z : ℂ} (hz : z 
     rw [hm]; push_cast; field_simp; ring
   rw [this, Int.floor_add_intCast]; ring
 
-/-- `Statement:` for `n ≠ 0` and `k * k' = 1 + n t`, a bijection `e` of ℂ (no continuity) has
-    `e (bendTurn n · z) = bendTurn n ^ k · e z`: each sector is turned by `bendTurn n ^ ((k - 1) · sector)`. -/
+/-- `Statement:` for `n ≠ 0` and `k * k' = 1 + n t`, there exists a bijection `e` of ℂ (no
+    continuity) with `e (bendTurn n · z) = bendTurn n ^ k · e z`: each sector is turned by `bendTurn n ^ ((k - 1) · sector)`. -/
 theorem bend_turn_conj_zpow {n : ℕ} (hn : n ≠ 0) {k k' t : ℤ} (hkk : k * k' = 1 + n * t) :
     ∃ e : ℂ ≃ ℂ, ∀ z, e (bendTurn n * z) = bendTurn n ^ k * e z := by
   have hne := bendTurn_ne_zero n
@@ -1136,7 +1136,7 @@ theorem bend_turn_conj_zpow {n : ℕ} (hn : n ≠ 0) {k k' t : ℤ} (hkk : k * k
     _ = bendTurn n ^ k * (bendTurn n ^ ((k - 1) * bendSectorN n z) * z) := by
         rw [zpow_add₀ hne]; ring
 
-/-- `Statement:` for `n ≠ 0` and `i` coprime to `n`, a bijection `e` of ℂ has
+/-- `Statement:` for `n ≠ 0` and `i` coprime to `n`, there exists a bijection `e` of ℂ with
     `e (bendTurn n · z) = bendTurn n ^ i · e z`. -/
 theorem bend_turn_conj_pow {n : ℕ} (hn : n ≠ 0) {i : ℕ} (hi : i.Coprime n) :
     ∃ e : ℂ ≃ ℂ, ∀ z, e (bendTurn n * z) = bendTurn n ^ i * e z := by
@@ -1186,6 +1186,17 @@ example : Nonempty (Motion.StrictIso
     have e : bendZeta = bendTurn 5 := by simp [bendZeta, bendTurn]
     rw [e, bendTurn_eq]; exact Complex.isPrimitiveRoot_exp 5 (by norm_num)
   exact bend_strictIso_of_primitive_same (by norm_num) h (h.pow_of_coprime 2 (by norm_num)) _ _
+
+-- Statement: for `ξ ≠ 0` of finite order in ℂ and any `ξ' ≠ 0`, the limit motions of `lmScale ξ`
+-- and `lmScale ξ'` on `OnePoint ℂ` are strictly isomorphic iff `orderOf ξ = orderOf ξ'`, from
+-- `bend_orderOf_eq_of_strictIso` and `bend_strictIso_of_primitive_same`.
+example {ξ ξ' : ℂ} (h0 : ξ ≠ 0) (h0' : ξ' ≠ 0) (hf : IsOfFinOrder ξ) :
+    Nonempty (Motion.StrictIso (limitMotion (lmScale ξ h0) (lmScale ξ h0).continuous)
+      (limitMotion (lmScale ξ' h0') (lmScale ξ' h0').continuous)) ↔
+      orderOf ξ = orderOf ξ' := by
+  refine ⟨bend_orderOf_eq_of_strictIso h0 h0', fun h => ?_⟩
+  refine bend_strictIso_of_primitive_same hf.orderOf_pos (IsPrimitiveRoot.orderOf ξ) ?_ h0 h0'
+  rw [h]; exact IsPrimitiveRoot.orderOf ξ'
 
 /-! ## § VII. Arc against chord: the unit circle, and the twist's step -/
 

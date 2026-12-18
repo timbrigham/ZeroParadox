@@ -13,7 +13,7 @@ sphere) by Mathlib's Möbius action `OnePoint.instGLAction`. Below, `0` is `0` o
 
 - § I. The images of `0` and `∞` in closed form (`tumble_smul_zero`, `tumble_smul_infty`), read off
   Mathlib's `OnePoint.smul_some_eq_ite` and `OnePoint.smul_infty_eq_ite`.
-- § II. The half turn is inversion: `tumble π` acts as `onePointInv`, `z ↦ 1/z`
+- § II. `tumble π` acts as inversion, `onePointInv`, `z ↦ 1/z`
   (`tumble_pi_eq_onePointInv`), equivalently as the homeomorphism `onePointInvHomeo`
   (`tumble_pi_eq_onePointInvHomeo`).
 - § III. `tumble θ` sends `0` to `∞` iff `θ = (2k + 1)π` (`tumble_zero_eq_infty_iff`); where
@@ -24,14 +24,13 @@ sphere) by Mathlib's Möbius action `OnePoint.instGLAction`. Below, `0` is `0` o
   scaling `lmScale c` and `onePointInvHomeo` map `zeroInfty` into itself
   (`lmScale_mapsTo_zeroInfty`, `onePointInv_mapsTo_zeroInfty`), so the subgroup of permutations of
   `OnePoint ℂ` they generate, `scaleInvGroup`, lies in the set-stabilizer of `zeroInfty`
-  (`scaleInvGroup_le_stabilizer`). The implication runs one way: membership in `scaleInvGroup` forces
-  `θ = kπ` (`tumble_of_mem_scaleInvGroup`), and `tumble (π/2)` is not a member
-  (`tumble_half_pi_not_mem`). The converse, that every permutation preserving `{0, ∞}` lies in
-  `scaleInvGroup`, is not claimed.
+  (`scaleInvGroup_le_stabilizer`). Membership in `scaleInvGroup` forces `θ = kπ`
+  (`tumble_of_mem_scaleInvGroup`), and `tumble (π/2)` is not a member (`tumble_half_pi_not_mem`).
+  The two converses differ. That of `tumble_of_mem_scaleInvGroup` holds: the first `example` after
+  `tumble_half_pi_not_mem` is the iff. That of `scaleInvGroup_le_stabilizer` is false: the second
+  `example` is a permutation keeping `{0, ∞}` outside `scaleInvGroup`.
 
 Not proved here: continuity of `θ ↦ tumble θ`, and any statement about the round sphere of `ℝ³`.
-`Reading:` with TauCeti's `sphereCoords_toPSL_smul` (below), `tumbleMat_mem_SU2` would make
-`tumble θ` act on the round sphere by a rotation; that composition is not proved in this project.
 
 Axiom footprints: the `PurityCheck` section at the end of `Tumble.lean`; every declaration shows
 `[propext, Classical.choice, Quot.sound]`.
@@ -59,7 +58,8 @@ Axiom footprints: the `PurityCheck` section at the end of `Tumble.lean`; every d
     "A finite point `z` goes to `(2 Re z, -2 Im z, |z|² - 1) / (1 + |z|²)`", and
     `Matrix.specialUnitaryGroup.sphereCoords_toPSL_smul`, "An element `g` of `SU(2)` acts on the
     Riemann sphere through `PSL(2, ℂ)` and on the round sphere by the rotation `SU2.toSO3 g`", where
-    `TauCeti.SU2.toSO3` is the double cover `SU(2) → SO(3)`.
+    `TauCeti.SU2.toSO3` is the double cover `SU(2) → SO(3)`. This project does not combine it with
+    `tumbleMat_mem_SU2`, and proves nothing about `tumble θ` on the round sphere.
   - `TauCeti/RepresentationTheory/SU2/RotationTorus.lean`: `TauCeti.SU2.toSO3_torusHom`,
     "`toSO3 (torusHom z) = rotationTorusHom (z ^ 2)`", the maximal torus `diag(z, z⁻¹)` of `SU(2)`
     (`TauCeti.SU2.torusHom`) going to the rotations about the axis `(0, 0, 1)`.
