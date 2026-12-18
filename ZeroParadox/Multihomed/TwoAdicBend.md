@@ -70,8 +70,9 @@ point of one with a point of the other.
   exchanged between the two. Controls: `scale_control_one` (`×1`) and `scale_control_rotation`
   (`×i`). For `d ≠ 1` the fixed points of `lmScale d` are exactly `0` of `K` and `∞` of
   `OnePoint K` (`scale_isFixedPt_iff`), and so are the landings of its limit motion
-  (`scale_isLanding_iff`); for periodic `d` the limit retraction has a value only at those two
-  points (`scale_mem_limitRetraction_of_periodic`, from `bend_mem_limitRetraction_of_periodic`).
+  (`scale_isLanding_iff`); for `d ≠ 1` with `d ^ n = 1`, `0 < n`, the limit retraction has a value
+  at `x` only when `x` is one of those two points, and that value is `x` itself
+  (`scale_mem_limitRetraction_of_periodic`, from `bend_mem_limitRetraction_of_periodic`).
 - § VII, roots of unity of `ℚ_[2]`. `u ^ n = 1` with `0 < n` gives `u = 1` or `u = -1`
   (`q2_eq_one_or_neg_one_of_pow_eq_one`): an odd root near `1` is `1` (`tb_root_odd_eq_one`), and
   `-1` is not a square (`tb_sq_ne_neg_one`). So on `OnePoint ℚ_[2]` the only periodic multiplier maps
@@ -106,13 +107,16 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   homeomorphically equivalent (and Proposition 7.5, p. 27, for `a, a'` in `ℤ_p^×` not roots of
   unity).
 - The roots of unity of `ℚ_[2]` (`q2_eq_one_or_neg_one_of_pow_eq_one`) are a known result, restated
-  here and proved by hand. Two Lean statements of it, both outside this project's dependency
-  closure, read at source: `Padic.isOfFinOrder_iff_eq_one_or_eq_neg_one` ("`IsOfFinOrder x ↔ x = 1 ∨
-  x = -1`" for `x : ℚ_[2]`), in github.com/facebookresearch/atlas-lean at commit `00838df`,
+  here and proved by hand. Two Lean statements, both outside this project's dependency closure,
+  read at source. `Padic.isOfFinOrder_iff_eq_one_or_eq_neg_one` ("`IsOfFinOrder x ↔ x = 1 ∨
+  x = -1`" for `x : ℚ_[2]`) is it, in github.com/facebookresearch/atlas-lean at commit `00838df`,
   `library/MathlibExt/NumberTheory/Padics/RootsOfUnity.lean`, whose docstring cites K. Conrad,
-  "Hensel's lemma", Theorem 3.1 (the case `p = 2`); and `TauCeti.torsion_padicIntUnits_two`
+  "Hensel's lemma", Theorem 3.1 (the case `p = 2`). `TauCeti.torsion_padicIntUnits_two`
   ("`torsion ℤ_[2]ˣ = Subgroup.zpowers (-1)`"), in github.com/TauCetiProject/TauCeti at commit
-  `a76c352`, `TauCeti/NumberTheory/Padics/UnitsDecomposition/Quotient.lean`. The statement was not
+  `a76c352`, `TauCeti/NumberTheory/Padics/UnitsDecomposition/Quotient.lean`, is about the units of
+  `ℤ_[2]`, not `ℚ_[2]`; it carries the same content because a root of unity `u` of `ℚ_[2]` has
+  `‖u‖ = 1` (Mathlib's `IsOfFinOrder.norm_eq_one`), so is a unit of `ℤ_[2]` (`PadicInt.mkUnits`),
+  a torsion one. The statement was not
   located in the pinned Mathlib as of 2026-12-18, searched as follows: a grep of
   `Mathlib/NumberTheory/Padics` for `rootsOfUnity`, `IsPrimitiveRoot`, `orderOf`, `teichmuller`,
   `IsOfFinOrder`, `torsion` and `nthRoots`; `exact?` on both the `u ^ n = 1` form and the
