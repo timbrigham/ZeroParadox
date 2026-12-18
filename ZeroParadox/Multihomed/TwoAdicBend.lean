@@ -1238,6 +1238,32 @@ theorem tb_fixed_cases {d : K} (hd : d ≠ 0) (hd1 : d ≠ 1) {x : OnePoint K}
     · exact absurd (sub_eq_zero.1 h) hd1
     · rw [h]
 
+/-- `Statement:` for `d ≠ 1`, `x` is a fixed point of `lmScale d` iff `x` is `0` of `K` or `∞` of
+    `OnePoint K`; `scale_control_one` is the control `d = 1`, fixing every point. -/
+theorem scale_isFixedPt_iff {d : K} (hd : d ≠ 0) (hd1 : d ≠ 1) (x : OnePoint K) :
+    IsFixedPt (lmScale d hd) x ↔ x = OnePoint.some 0 ∨ x = OnePoint.infty := by
+  refine ⟨tb_fixed_cases hd hd1, ?_⟩
+  rintro (rfl | rfl)
+  · exact tb_fix_zero d hd
+  · exact tb_fix_infty d hd
+
+/-- `Statement:` for `d ≠ 1` with `d ^ n = 1`, `0 < n`, `q` is the value of the limit retraction of
+    `lmScale d` at `x` iff `x` is `0` of `K` or `∞` of `OnePoint K` and `q = x`. -/
+theorem scale_mem_limitRetraction_of_periodic [ProperSpace K] {d : K} (hd : d ≠ 0) (hd1 : d ≠ 1)
+    {n : ℕ} (hn : 0 < n) (hdn : d ^ n = 1) (x q : OnePoint K) :
+    q ∈ limitRetraction (lmScale d hd) x ↔
+      (x = OnePoint.some 0 ∨ x = OnePoint.infty) ∧ q = x := by
+  rw [bend_mem_limitRetraction_of_periodic hn (bend_scale_iterate_eq_self hd hdn x)]
+  exact and_congr_left' (scale_isFixedPt_iff hd hd1 x)
+
+/-- `Statement:` for `d ≠ 1`, the landings of the limit motion of `lmScale d` are exactly `0` of
+    `K` and `∞` of `OnePoint K`. -/
+theorem scale_isLanding_iff [ProperSpace K] {d : K} (hd : d ≠ 0) (hd1 : d ≠ 1) (y : OnePoint K) :
+    (limitMotion (lmScale d hd) (lmScale d hd).continuous).IsLanding y ↔
+      y = OnePoint.some 0 ∨ y = OnePoint.infty := by
+  rw [lm_isLanding_iff]
+  exact scale_isFixedPt_iff hd hd1 y
+
 /-- `Statement:` for `‖c‖ < 1`, every orbit from a point of `K` tends to `0` of `K`. -/
 theorem tb_tendsto_zero {c : K} (hc : c ≠ 0) (hc1 : ‖c‖ < 1) (z : K) :
     Tendsto (fun n => (lmScale c hc)^[n] (OnePoint.some z)) atTop (𝓝 (OnePoint.some 0)) :=
@@ -1497,6 +1523,134 @@ theorem scale_control_rotation :
   exact ⟨tb_zero_not_attracting_of_norm_one _ h, tb_zero_not_repelling_of_norm_one _ h,
     (scale_infty_neither_of_norm_one _ h).1, (scale_infty_neither_of_norm_one _ h).2⟩
 
+/-! ### Roots of unity of `ℚ_[2]`: the periodic multipliers are `×1` and `×(-1)` -/
+
+/-- `Statement:` in `ℚ_[2]`, `‖y - 1‖ < 1` and `y ^ b = 1` with `b` odd give `y = 1`. -/
+theorem tb_root_odd_eq_one {y : ℚ_[2]} (hy : ‖y - 1‖ < 1) {b : ℕ} (hb : Odd b) (h : y ^ b = 1) :
+    y = 1 := by
+  have hy1 : ‖y‖ = 1 := by
+    have := tb_norm_eq_of_near (y := y) (z := 1) (by simpa using hy)
+    simpa using this
+  have hpow : ∀ i : ℕ, ‖y ^ i - 1‖ < 1 := by
+    intro i
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      have e : y ^ (i + 1) - 1 = y * (y ^ i - 1) + (y - 1) := by ring
+      rw [e]
+      calc _ ≤ max ‖y * (y ^ i - 1)‖ ‖y - 1‖ := Padic.nonarchimedean _ _
+        _ < 1 := max_lt (by rw [norm_mul, hy1, one_mul]; exact ih) hy
+  have hsum : ∀ m : ℕ, ‖(∑ i ∈ Finset.range m, y ^ i) - (m : ℚ_[2])‖ < 1 := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Finset.sum_range_succ, Nat.cast_succ]
+      have e : (∑ i ∈ Finset.range m, y ^ i) + y ^ m - ((m : ℚ_[2]) + 1) =
+          ((∑ i ∈ Finset.range m, y ^ i) - m) + (y ^ m - 1) := by ring
+      rw [e]
+      exact lt_of_le_of_lt (Padic.nonarchimedean _ _) (max_lt ih (hpow m))
+  have hb1 : ‖(b : ℚ_[2])‖ = 1 := Padic.norm_natCast_eq_one_iff.2 (Nat.coprime_two_left.2 hb)
+  have hS : ‖∑ i ∈ Finset.range b, y ^ i‖ = 1 := by
+    rw [← hb1]; exact tb_norm_eq_of_near (by rw [hb1]; exact hsum b)
+  have hS0 : (∑ i ∈ Finset.range b, y ^ i) ≠ 0 := by
+    intro h0; rw [h0, norm_zero] at hS; exact zero_ne_one hS
+  have hg := geom_sum_mul y b
+  rw [h, sub_self] at hg
+  exact sub_eq_zero.1 ((mul_eq_zero.1 hg).resolve_left hS0)
+
+/-- `Statement:` no `z` in `ℚ_[2]` has `z ^ 2 = -1`. -/
+theorem tb_sq_ne_neg_one (z : ℚ_[2]) : z ^ 2 ≠ -1 := by
+  intro h
+  have hz : ‖z‖ = 1 := by
+    have := congrArg norm h
+    rw [norm_pow, norm_neg, norm_one] at this
+    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 this
+  have ht : ‖z - 1‖ < 1 := tb_res hz
+  have heq : (z - 1) ^ 2 = -2 * z := by linear_combination h
+  have h2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by simpa using (Padic.norm_p (p := 2))
+  have hn : ‖z - 1‖ ^ 2 = 2⁻¹ := by
+    rw [← norm_pow, heq, norm_mul, norm_neg, h2, hz, mul_one]
+  have ht0 : z - 1 ≠ 0 := by
+    intro h0; rw [h0, norm_zero] at hn; norm_num at hn
+  rw [Padic.norm_eq_zpow_neg_valuation ht0] at hn
+  have h3 : ((2 : ℝ) ^ (-2 * (z - 1).valuation)) = (2 : ℝ) ^ (-1 : ℤ) := by
+    rw [zpow_neg_one, ← hn]; push_cast
+    rw [← zpow_natCast, ← zpow_mul]; ring_nf
+  have h4 := zpow_right_injective₀ (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≠ 1) h3
+  omega
+
+/-- `Statement:` the quantified form of `q2_eq_one_or_neg_one_of_pow_eq_one`, by strong induction
+    on `n`. -/
+theorem tb_pow_eq_one_aux : ∀ n : ℕ, ∀ u : ℚ_[2], 0 < n → u ^ n = 1 → u = 1 ∨ u = -1 := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro u hn h
+    rcases Nat.even_or_odd n with ⟨k, hk⟩ | hodd
+    · have hk0 : 0 < k := by omega
+      have hkn : k < n := by omega
+      have hsq : (u ^ 2) ^ k = 1 := by rw [← pow_mul, show 2 * k = n by omega, h]
+      rcases ih k hkn (u ^ 2) hk0 hsq with h2 | h2
+      · have hm : (u - 1) * (u + 1) = 0 := by linear_combination h2
+        rcases mul_eq_zero.1 hm with h3 | h3
+        · exact Or.inl (sub_eq_zero.1 h3)
+        · exact Or.inr (eq_neg_of_add_eq_zero_left h3)
+      · exact absurd h2 (tb_sq_ne_neg_one u)
+    · left
+      have hu : ‖u‖ = 1 := by
+        have := congrArg norm h
+        rw [norm_pow, norm_one] at this
+        exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hn.ne').1 this
+      exact tb_root_odd_eq_one (tb_res hu) hodd h
+
+/-- `Statement:` in `ℚ_[2]`, `u ^ n = 1` with `0 < n` gives `u = 1` or `u = -1`. -/
+theorem q2_eq_one_or_neg_one_of_pow_eq_one {u : ℚ_[2]} {n : ℕ} (hn : 0 < n) (h : u ^ n = 1) :
+    u = 1 ∨ u = -1 :=
+  tb_pow_eq_one_aux n u hn h
+
+/-- `Statement:` on `OnePoint ℚ_[2]`, if `(lmScale u)^[n]` is the identity with `0 < n`, then
+    `u = 1` or `u = -1`. `Reading:` the 2-adic chart has no periodic multiplier map beyond the
+    identity and the flip `×(-1)`. -/
+theorem q2_periodic_scale {u : ℚ_[2]} (hu : u ≠ 0) {n : ℕ} (hn : 0 < n)
+    (hper : ∀ x, (lmScale u hu)^[n] x = x) : u = 1 ∨ u = -1 := by
+  have h := hper (OnePoint.some 1)
+  rw [lm_scale_iterate_some, mul_one] at h
+  exact q2_eq_one_or_neg_one_of_pow_eq_one hn (OnePoint.coe_injective h)
+
+/-- `Statement:` for every `k`, `1 + 2 ^ k` is at 2-adic distance `2 ^ (-k)` from `1` and no positive
+    power of it is `1` in `ℚ_[2]`. -/
+theorem q2_near_one_not_root (k : ℕ) :
+    ‖(1 + 2 ^ k : ℚ_[2]) - 1‖ = (2 : ℝ) ^ (-(k : ℤ)) ∧
+      ∀ n, 0 < n → (1 + 2 ^ k : ℚ_[2]) ^ n ≠ 1 := by
+  have h2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by simpa using (Padic.norm_p (p := 2))
+  refine ⟨by rw [add_sub_cancel_left, norm_pow, h2, zpow_neg, zpow_natCast, inv_pow], ?_⟩
+  intro n hn h
+  rcases q2_eq_one_or_neg_one_of_pow_eq_one hn h with h1 | h1
+  · have : ((2 ^ k : ℕ) : ℚ_[2]) = 0 := by push_cast; linear_combination h1
+    rw [Nat.cast_eq_zero] at this; exact (pow_pos two_pos k).ne' this
+  · have : ((2 ^ k + 2 : ℕ) : ℚ_[2]) = 0 := by push_cast; linear_combination h1
+    rw [Nat.cast_eq_zero] at this; exact (by positivity : 0 < 2 ^ k + 2).ne' this
+
+/-- `Statement:` in ℂ, the turns `exp(2πi/n)` tend to `1` as `n → ∞`; each is a primitive `n`-th
+    root of unity for `n ≠ 0` (`Complex.isPrimitiveRoot_exp`). -/
+theorem complex_turns_tendsto_one :
+    Tendsto (fun n : ℕ => Complex.exp (2 * Real.pi * Complex.I / n)) atTop (𝓝 1) := by
+  have h0 := (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℂ)).const_mul
+    (2 * Real.pi * Complex.I)
+  rw [mul_zero] at h0
+  have := (Complex.continuous_exp.tendsto 0).comp h0
+  rw [Complex.exp_zero] at this
+  refine this.congr (fun n => ?_)
+  simp [Function.comp, div_eq_mul_inv]
+
+/-- `Statement:` CONTROL: in ℂ, `i ^ 4 = 1` with `i ≠ 1` and `i ≠ -1`, against
+    `q2_eq_one_or_neg_one_of_pow_eq_one`. -/
+theorem complex_control_I_root : Complex.I ^ 4 = 1 ∧ Complex.I ≠ 1 ∧ Complex.I ≠ -1 := by
+  refine ⟨Complex.isPrimitiveRoot_I.pow_eq_one, fun h => ?_, fun h => ?_⟩
+  · simpa using congrArg Complex.im h
+  · simpa using congrArg Complex.im h
+
 end Stability
 
 /-! ## § VIII. Chord with no arc: the 2-adic step -/
@@ -1666,6 +1820,9 @@ open ZeroParadox
 #print axioms tb_fix_zero
 #print axioms tb_fix_infty
 #print axioms tb_fixed_cases
+#print axioms scale_isFixedPt_iff
+#print axioms scale_mem_limitRetraction_of_periodic
+#print axioms scale_isLanding_iff
 #print axioms tb_tendsto_zero
 #print axioms tb_tendsto_infty
 #print axioms tb_ball_sub
@@ -1688,6 +1845,14 @@ open ZeroParadox
 #print axioms padic_two_poles
 #print axioms scale_control_one
 #print axioms scale_control_rotation
+#print axioms tb_root_odd_eq_one
+#print axioms tb_sq_ne_neg_one
+#print axioms tb_pow_eq_one_aux
+#print axioms q2_eq_one_or_neg_one_of_pow_eq_one
+#print axioms q2_periodic_scale
+#print axioms q2_near_one_not_root
+#print axioms complex_turns_tendsto_one
+#print axioms complex_control_I_root
 #print axioms q2_arc_zero
 #print axioms dTwist_step_no_arc
 end PurityCheck
