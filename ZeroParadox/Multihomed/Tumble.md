@@ -28,7 +28,8 @@ sphere) by Mathlib's Möbius action `OnePoint.instGLAction`. Below, `0` is `0` o
   (`tumble_of_mem_scaleInvGroup`), and `tumble (π/2)` is not a member (`tumble_half_pi_not_mem`).
   The two converses differ. That of `tumble_of_mem_scaleInvGroup` holds: the first `example` after
   `tumble_half_pi_not_mem` is the iff. That of `scaleInvGroup_le_stabilizer` is false: the second
-  `example` is a permutation keeping `{0, ∞}` outside `scaleInvGroup`.
+  `example` is the swap of the points 1 and 2 of ℂ, which keeps `zeroInfty`, the set {0 of ℂ, ∞ of
+  `OnePoint ℂ`}, and is not in `scaleInvGroup`.
 
 Not proved here: continuity of `θ ↦ tumble θ`, and any statement about the round sphere of `ℝ³`.
 
