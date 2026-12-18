@@ -5626,6 +5626,8 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.bend_halfturn_ne_quarterturn -- Statement: the half turn and the quarter turn are not strictly isomorphic; the proof uses that the half turn squares to the identity and the quarter turn does not
 #check @ZeroParadox.bend_strictIso_iff_conj_of_periodic -- Statement: for continuous `g`, `h` on Hausdorff spaces with `g^[n] = id`, `h^[m] = id` (`0 < n`, `0 < m`), the limit motions are strictly isomorphic iff some bijection conjugates `g` to `h`
 #check @ZeroParadox.bendFiveIso                -- Statement: rotation by `ζ = exp(2πi/5)` and by `ζ²` are strictly isomorphic limit motions on `OnePoint ℂ`; `bend_zeta_sq_conditions` checks the conditions of Rybalkina–Sergeichuk Lemma 2.1 fail for the pair
+#check @ZeroParadox.bend_orderOf_eq_of_strictIso -- Statement: on `OnePoint K`, a strict isomorphism of the limit motions of `lmScale c` and `lmScale d` forces `orderOf c = orderOf d`; `bend_thirdturn_ne_halfturn` and `bend_thirdturn_ne_quarterturn` are instances
+#check @ZeroParadox.bend_strictIso_of_primitive_same -- Statement: on `OnePoint ℂ`, any two primitive `n`-th roots of unity give strictly isomorphic limit motions; `bendFiveIso`'s pair is the case `n = 5`
 
 /-! ### § XXXVII. Levels of the die isomorphism: strict, homeomorphic, bi-Lipschitz -/
 -- Reading: CARRIER — `StrictIso` lives in `ZeroParadox/Die.lean`, the two upper levels and the three
@@ -5654,7 +5656,9 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.complex_four_homeoIso      -- Statement: on `OnePoint ℂ`, any two of `c`, `conj c`, `c⁻¹`, `(conj c)⁻¹` give `HomeoIso`-related limit motions
 #check @ZeroParadox.conj_swaps_poles           -- Statement: every homeomorphism conjugating an expanding multiplier to a contracting one on `OnePoint K` exchanges `0` of `K` and `∞`
 #check @ZeroParadox.padic_two_poles            -- Statement: `×2` on `OnePoint ℚ_[2]`: `0` attracting, `∞` repelling; on `OnePoint ℂ` the roles are exchanged (`complex_two_poles`)
-#check @ZeroParadox.dTwist_step_no_arc         -- Statement: `dTwist 3` sends `2` to `6` in `ℚ_[2]`, chord `dist 2 6 = 1/4`, and no continuous `γ : ℝ → ℚ_[2]` joins them; on ℂ, `bendTwist_chord_lt_arc`: for `z ≠ 0` and a nonzero twist angle `α log ‖z‖`, the chord from `z` to its twist is shorter than `‖z‖ · |α log ‖z‖|` (arc length proved on the unit circle only, `arc_unitCirc`)
+#check @ZeroParadox.scale_isLanding_iff        -- Statement: for `d ≠ 1` on `OnePoint K`, the landings of the limit motion of `lmScale d` are exactly `0` of `K` and `∞` of `OnePoint K`; for periodic `d` the limit retraction has a value only there (`scale_mem_limitRetraction_of_periodic`); `scale_control_one` is the control `d = 1`
+#check @ZeroParadox.q2_eq_one_or_neg_one_of_pow_eq_one -- Statement: in `ℚ_[2]`, `u ^ n = 1` with `0 < n` gives `u = 1` or `u = -1`; on `OnePoint ℚ_[2]`, `q2_periodic_scale`; the control on ℂ is `complex_control_I_root`
+#check @ZeroParadox.dTwist_step_no_arc        -- Statement: `dTwist 3` sends `2` to `6` in `ℚ_[2]`, chord `dist 2 6 = 1/4`, and no continuous `γ : ℝ → ℚ_[2]` joins them; on ℂ, `bendTwist_chord_lt_arc`: for `z ≠ 0` and a nonzero twist angle `α log ‖z‖`, the chord from `z` to its twist is shorter than `‖z‖ · |α log ‖z‖|` (arc length proved on the unit circle only, `arc_unitCirc`)
 
 /-! ### § XXXIX. The givens as predicates on a motion, per chart -/
 -- Reading: CARRIER — each given is a `Prop`, never a class field (all but `GConnected` and `GJoined`

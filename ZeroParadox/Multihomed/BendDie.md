@@ -53,6 +53,19 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVI.
   `Reading:` by Rybalkina–Sergeichuk Lemma 2.1 (literature, below; not a corpus theorem) the two
   rotations are then not topologically conjugate, so at `‖c‖ = 1` the die isomorphism identifies
   rotations that topological conjugacy separates.
+- § VI, the order ladder. On `OnePoint K`, `K` a nontrivially normed field with `ProperSpace K`, a
+  strict isomorphism of the limit motions of `lmScale c` and `lmScale d` forces
+  `orderOf c = orderOf d` (`bend_orderOf_eq_of_strictIso`; the step is
+  `bend_pow_eq_one_of_semiconj`). So primitive roots of unity of different orders give limit
+  motions that are not strictly isomorphic (`bend_not_strictIso_of_primitive_ne`); the instances
+  are the third turn `ω = exp(2πi/3)` against the half turn (`bend_thirdturn_ne_halfturn`) and the
+  quarter turn (`bend_thirdturn_ne_quarterturn`). On `OnePoint ℂ`, any two primitive `n`-th roots
+  give strictly isomorphic limit motions (`bend_strictIso_of_primitive_same`), through the bijection
+  of `bend_turn_conj_pow`, which turns each sector of `bendSectorN` by its own power of
+  `bendTurn n = exp(2πi/n)`; the `example` after it recovers `bendFiveIso`'s pair at `n = 5`, and
+  `bend_thirdturn_iso_twothirds` is the third turn against its conjugate `ω²` (`bendOmega_conj`).
+  `Reading:` together, the two theorems say that among rotations of finite order on `OnePoint ℂ`
+  the die isomorphism keeps the order of the turn and no other datum of it.
 
 Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
 
@@ -71,7 +84,16 @@ Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.
     case. The "only if" half is not proved here.
   - Corollary 1.1 (p. 4): "(a) Each hyperbolic or loxodromic Möbius transformation is topologically
     conjugate to `z ↦ 2z`. (b) Each elliptic Möbius transformation is topologically conjugate to
-    `z ↦ μz` (`|μ| = 1`) which is uniquely determined up to replacement of `μ` by `μ̄`."
+    `z ↦ μz` (`|μ| = 1`) which is uniquely determined up to replacement of `μ` by `μ̄`." Against
+    (b): for two primitive `n`-th roots of unity that are neither equal nor conjugate, (b) separates
+    the rotations, and `bend_strictIso_of_primitive_same` gives a strict isomorphism of their limit
+    motions; the die isomorphism asks no continuity of its bijection.
+- The order of a root of unity as an invariant appears, for a different relation, in A. Jenkins and
+  S. Spallone's § 7 opening (quoted in `ZeroParadox/Multihomed/TwoAdicBend.md`): for `a` a primitive
+  `k`-th root of unity, `L_a` and `L_a'` are homeomorphically equivalent (conjugacy by a germ at
+  `0`) iff `a'` is also a primitive `k`-th root of unity. `bend_orderOf_eq_of_strictIso` and
+  `bend_strictIso_of_primitive_same` state the same dichotomy for the die isomorphism on
+  `OnePoint ℂ`; the two relations are not compared here.
 - T. Budnytska, "Topological conjugacy classes of affine maps", arXiv:0812.4921v2 (2009), Lemma 4.1
   (p. 15), on ℂ: `az` and `cz` are topologically conjugate iff `0 < |a|, |c| < 1`, or
   `|a|, |c| > 1`, or `a = c`, or `a = conj(c)`. `bend_conj_same_side` is the "if" half of the first

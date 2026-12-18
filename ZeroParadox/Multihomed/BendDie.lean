@@ -9,6 +9,7 @@ import Mathlib.Topology.EMetricSpace.BoundedVariation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic
 
 /-!
@@ -943,6 +944,249 @@ theorem bend_zeta_sq_conditions :
       _ = bendZeta ^ 3 := by ring
       _ = 1 := h3
 
+/-! ### The order ladder: the order of a turn under the die isomorphism -/
+
+section OrderLadder
+variable {K : Type*} [NontriviallyNormedField K]
+
+/-- `Statement:` if `c ^ n = 1`, the `n`-th iterate of `lmScale c` on `OnePoint K` is the identity. -/
+theorem bend_scale_iterate_eq_self {c : K} (hc : c ≠ 0) {n : ℕ} (h : c ^ n = 1)
+    (x : OnePoint K) : (lmScale c hc)^[n] x = x := by
+  induction x using OnePoint.rec with
+  | infty => exact Function.iterate_fixed (lm_scale_infty _ _) n
+  | coe z => rw [lm_scale_iterate_some, h, one_mul]
+
+/-- `Statement:` if `f ∘ lmScale c = lmScale d ∘ f` and `f` sends some point to `1` of `K`, then
+    `c ^ l = 1` gives `d ^ l = 1`. -/
+theorem bend_pow_eq_one_of_semiconj {c d : K} (hc : c ≠ 0) (hd : d ≠ 0)
+    (f : OnePoint K → OnePoint K) (hf : ∀ a, f (lmScale c hc a) = lmScale d hd (f a))
+    (y0 : OnePoint K) (hy0 : f y0 = OnePoint.some 1) {l : ℕ} (hl : c ^ l = 1) : d ^ l = 1 := by
+  have hsemi : Function.Semiconj f (lmScale c hc) (lmScale d hd) := hf
+  have hy := hsemi.iterate_right l y0
+  rw [bend_scale_iterate_eq_self hc hl, hy0, lm_scale_iterate_some, mul_one] at hy
+  exact (OnePoint.coe_injective hy).symm
+
+variable [ProperSpace K]
+
+/-- `Statement:` a strict isomorphism between the limit motions of `lmScale c` and `lmScale d` on
+    `OnePoint K` forces `orderOf c = orderOf d`. -/
+theorem bend_orderOf_eq_of_strictIso {c d : K} (hc : c ≠ 0) (hd : d ≠ 0)
+    (h : Nonempty (Motion.StrictIso (limitMotion (lmScale c hc) (lmScale c hc).continuous)
+      (limitMotion (lmScale d hd) (lmScale d hd).continuous))) :
+    orderOf c = orderOf d := by
+  obtain ⟨φ⟩ := h
+  refine orderOf_eq_orderOf_iff.2 fun l => ⟨fun hl => ?_, fun hl => ?_⟩
+  · exact bend_pow_eq_one_of_semiconj hc hd φ.hom.toFun (fun a => φ.hom.map_step rfl)
+      (φ.inv.toFun (OnePoint.some 1)) (φ.right_inv _) hl
+  · exact bend_pow_eq_one_of_semiconj hd hc φ.inv.toFun (fun a => φ.inv.map_step rfl)
+      (φ.hom.toFun (OnePoint.some 1)) (φ.left_inv _) hl
+
+/-- `Statement:` a primitive `n`-th root `ζ` and a primitive `m`-th root `ξ` of unity in `K` with
+    `n ≠ m` give limit motions on `OnePoint K` that are not strictly isomorphic. -/
+theorem bend_not_strictIso_of_primitive_ne {n m : ℕ} {ζ ξ : K} (hζ : IsPrimitiveRoot ζ n)
+    (hξ : IsPrimitiveRoot ξ m) (hζ0 : ζ ≠ 0) (hξ0 : ξ ≠ 0) (hnm : n ≠ m) :
+    ¬ Nonempty (Motion.StrictIso (limitMotion (lmScale ζ hζ0) (lmScale ζ hζ0).continuous)
+      (limitMotion (lmScale ξ hξ0) (lmScale ξ hξ0).continuous)) := fun h =>
+  hnm (hζ.eq_orderOf.trans ((bend_orderOf_eq_of_strictIso hζ0 hξ0 h).trans hξ.eq_orderOf.symm))
+
+end OrderLadder
+
+/-- `Statement:` the third turn `ω = exp(2πi/3)`. -/
+noncomputable def bendOmega : ℂ := Complex.exp (2 * Real.pi * Complex.I / (3 : ℕ))
+
+/-- `Statement:` `ω` is a primitive cube root of unity. -/
+theorem bendOmega_isPrimitiveRoot : IsPrimitiveRoot bendOmega 3 :=
+  Complex.isPrimitiveRoot_exp 3 (by norm_num)
+
+/-- `Statement:` `ω ≠ 0`. -/
+theorem bendOmega_ne_zero : bendOmega ≠ 0 := Complex.exp_ne_zero _
+
+/-- `Statement:` the half turn `-1` is a primitive square root of unity in ℂ. -/
+theorem bend_negOne_isPrimitiveRoot : IsPrimitiveRoot (-1 : ℂ) 2 :=
+  IsPrimitiveRoot.neg_one 0 (by norm_num)
+
+/-- `Statement:` the third turn and the half turn give limit motions on `OnePoint ℂ` that are not
+    strictly isomorphic. -/
+theorem bend_thirdturn_ne_halfturn :
+    ¬ Nonempty (Motion.StrictIso
+      (limitMotion (lmScale bendOmega bendOmega_ne_zero) (lmScale _ _).continuous)
+      (limitMotion (lmScale (-1 : ℂ) (neg_ne_zero.2 one_ne_zero)) (lmScale _ _).continuous)) :=
+  bend_not_strictIso_of_primitive_ne bendOmega_isPrimitiveRoot bend_negOne_isPrimitiveRoot _ _
+    (by norm_num)
+
+/-- `Statement:` the third turn and the quarter turn give limit motions on `OnePoint ℂ` that are
+    not strictly isomorphic. -/
+theorem bend_thirdturn_ne_quarterturn :
+    ¬ Nonempty (Motion.StrictIso
+      (limitMotion (lmScale bendOmega bendOmega_ne_zero) (lmScale _ _).continuous)
+      (limitMotion (lmScale Complex.I Complex.I_ne_zero) (lmScale _ _).continuous)) :=
+  bend_not_strictIso_of_primitive_ne bendOmega_isPrimitiveRoot Complex.isPrimitiveRoot_I _ _
+    (by norm_num)
+
+/-- `Statement:` `conj ω = ω ^ 2`: the conjugate of the third turn is the two-thirds turn. -/
+theorem bendOmega_conj : conj bendOmega = bendOmega ^ 2 := by
+  have h3 : bendOmega ^ 3 = 1 := bendOmega_isPrimitiveRoot.pow_eq_one
+  have hn : ‖bendOmega‖ = 1 := Complex.norm_eq_one_of_pow_eq_one h3 (by norm_num)
+  have hc : conj bendOmega * bendOmega = 1 := by
+    rw [Complex.conj_mul', hn]; simp
+  calc conj bendOmega = conj bendOmega * bendOmega ^ 3 := by rw [h3, mul_one]
+    _ = (conj bendOmega * bendOmega) * bendOmega ^ 2 := by ring
+    _ = bendOmega ^ 2 := by rw [hc, one_mul]
+
+/-- `Statement:` the third turn and its conjugate, the two-thirds turn (`bendOmega_conj`), give
+    strictly isomorphic limit motions on `OnePoint ℂ` (`bendConjIso`). -/
+theorem bend_thirdturn_iso_twothirds :
+    Nonempty (Motion.StrictIso
+      (limitMotion (lmScale bendOmega bendOmega_ne_zero) (lmScale _ _).continuous)
+      (limitMotion (lmScale (conj bendOmega) ((map_ne_zero _).2 bendOmega_ne_zero))
+        (lmScale _ _).continuous)) :=
+  ⟨bendConjIso _ _ _⟩
+
+/-- `Statement:` the turn `exp(2πi/n)`. -/
+noncomputable def bendTurn (n : ℕ) : ℂ := Complex.exp (((2 * Real.pi / n : ℝ) : ℂ) * Complex.I)
+
+/-- `Statement:` `exp(2πi/n) ≠ 0`. -/
+theorem bendTurn_ne_zero (n : ℕ) : bendTurn n ≠ 0 := Complex.exp_ne_zero _
+
+/-- `Statement:` `bendTurn n` is Mathlib's form `exp(2πi/n)`. -/
+theorem bendTurn_eq (n : ℕ) : bendTurn n = Complex.exp (2 * Real.pi * Complex.I / n) := by
+  unfold bendTurn; congr 1; push_cast; ring
+
+/-- `Statement:` `bendTurn n ^ k = exp(i · k · 2π/n)` for `k : ℤ`. -/
+theorem bendTurn_zpow (n : ℕ) (k : ℤ) :
+    bendTurn n ^ k = Complex.exp (((k * (2 * Real.pi / n) : ℝ) : ℂ) * Complex.I) := by
+  rw [bendTurn, ← Complex.exp_int_mul]; congr 1; push_cast; ring
+
+/-- `Statement:` for `n ≠ 0`, `bendTurn n ^ (a + n m) = bendTurn n ^ a`. -/
+theorem bendTurn_zpow_add {n : ℕ} (hn : n ≠ 0) (a m : ℤ) :
+    bendTurn n ^ (a + n * m) = bendTurn n ^ a := by
+  have h1 : bendTurn n ^ (n : ℤ) = 1 := by
+    rw [zpow_natCast, bendTurn_eq]; exact (Complex.isPrimitiveRoot_exp n hn).pow_eq_one
+  rw [zpow_add₀ (bendTurn_ne_zero n), zpow_mul, h1, one_zpow, mul_one]
+
+/-- `Statement:` the sector index `⌊arg z · n / 2π⌋`. -/
+noncomputable def bendSectorN (n : ℕ) (z : ℂ) : ℤ := ⌊Complex.arg z * n / (2 * Real.pi)⌋
+
+/-- `Statement:` for `n ≠ 0`, `z ≠ 0` and `k : ℤ`, the sector index of `bendTurn n ^ k · z` is that
+    of `z` plus `k`, mod `n`. -/
+theorem bend_sectorN_shift {n : ℕ} (hn : n ≠ 0) (k : ℤ) {z : ℂ} (hz : z ≠ 0) :
+    ∃ m : ℤ, bendSectorN n (bendTurn n ^ k * z) = bendSectorN n z + k + n * m := by
+  have hk : bendTurn n ^ k ≠ 0 := zpow_ne_zero k (bendTurn_ne_zero n)
+  have hang : (Complex.arg (bendTurn n ^ k * z) : Real.Angle) =
+      ((k * (2 * Real.pi / n) + Complex.arg z : ℝ) : Real.Angle) := by
+    rw [Complex.arg_mul_coe_angle hk hz, Real.Angle.coe_add]
+    congr 1
+    have := bend_arg_polar one_pos (k * (2 * Real.pi / n))
+    rw [Complex.ofReal_one, one_mul] at this
+    rw [bendTurn_zpow]; exact this
+  obtain ⟨m, hm⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 hang
+  refine ⟨m, ?_⟩
+  unfold bendSectorN
+  have hπ : (2 * Real.pi) ≠ 0 := by positivity
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn
+  have : Complex.arg (bendTurn n ^ k * z) * n / (2 * Real.pi) =
+      Complex.arg z * n / (2 * Real.pi) + ((k + n * m : ℤ) : ℝ) := by
+    rw [sub_eq_iff_eq_add] at hm
+    rw [hm]; push_cast; field_simp; ring
+  rw [this, Int.floor_add_intCast]; ring
+
+/-- `Statement:` for `n ≠ 0` and `k * k' = 1 + n t`, a bijection `e` of ℂ (no continuity) has
+    `e (bendTurn n · z) = bendTurn n ^ k · e z`: each sector is turned by `bendTurn n ^ ((k - 1) · sector)`. -/
+theorem bend_turn_conj_zpow {n : ℕ} (hn : n ≠ 0) {k k' t : ℤ} (hkk : k * k' = 1 + n * t) :
+    ∃ e : ℂ ≃ ℂ, ∀ z, e (bendTurn n * z) = bendTurn n ^ k * e z := by
+  have hne := bendTurn_ne_zero n
+  let fwd : ℂ → ℂ := fun z => bendTurn n ^ ((k - 1) * bendSectorN n z) * z
+  let bwd : ℂ → ℂ := fun y => bendTurn n ^ ((k' - 1) * bendSectorN n y) * y
+  have lef : ∀ z, bwd (fwd z) = z := by
+    intro z
+    rcases eq_or_ne z 0 with rfl | hz
+    · simp [fwd, bwd]
+    obtain ⟨m, hm⟩ := bend_sectorN_shift hn ((k - 1) * bendSectorN n z) hz
+    simp only [fwd, bwd]
+    rw [hm, ← mul_assoc, ← zpow_add₀ hne,
+      show (k' - 1) * (bendSectorN n z + (k - 1) * bendSectorN n z + n * m) +
+          (k - 1) * bendSectorN n z =
+        0 + n * (t * bendSectorN n z + (k' - 1) * m) by linear_combination (bendSectorN n z) * hkk,
+      bendTurn_zpow_add hn, zpow_zero, one_mul]
+  have rig : ∀ y, fwd (bwd y) = y := by
+    intro y
+    rcases eq_or_ne y 0 with rfl | hy
+    · simp [fwd, bwd]
+    obtain ⟨m, hm⟩ := bend_sectorN_shift hn ((k' - 1) * bendSectorN n y) hy
+    simp only [fwd, bwd]
+    rw [hm, ← mul_assoc, ← zpow_add₀ hne,
+      show (k - 1) * (bendSectorN n y + (k' - 1) * bendSectorN n y + n * m) +
+          (k' - 1) * bendSectorN n y =
+        0 + n * (t * bendSectorN n y + (k - 1) * m) by linear_combination (bendSectorN n y) * hkk,
+      bendTurn_zpow_add hn, zpow_zero, one_mul]
+  refine ⟨⟨fwd, bwd, lef, rig⟩, fun z => ?_⟩
+  show fwd (bendTurn n * z) = bendTurn n ^ k * fwd z
+  rcases eq_or_ne z 0 with rfl | hz
+  · simp [fwd]
+  obtain ⟨m, hm⟩ := bend_sectorN_shift hn 1 hz
+  rw [zpow_one] at hm
+  simp only [fwd]
+  rw [hm]
+  calc bendTurn n ^ ((k - 1) * (bendSectorN n z + 1 + n * m)) * (bendTurn n * z)
+      = bendTurn n ^ ((k - 1) * (bendSectorN n z + 1 + n * m) + 1) * z := by
+        rw [zpow_add_one₀ hne]; ring
+    _ = bendTurn n ^ (((k - 1) * bendSectorN n z + k) + n * ((k - 1) * m)) * z := by
+        congr 2; ring
+    _ = bendTurn n ^ ((k - 1) * bendSectorN n z + k) * z := by rw [bendTurn_zpow_add hn]
+    _ = bendTurn n ^ k * (bendTurn n ^ ((k - 1) * bendSectorN n z) * z) := by
+        rw [zpow_add₀ hne]; ring
+
+/-- `Statement:` for `n ≠ 0` and `i` coprime to `n`, a bijection `e` of ℂ has
+    `e (bendTurn n · z) = bendTurn n ^ i · e z`. -/
+theorem bend_turn_conj_pow {n : ℕ} (hn : n ≠ 0) {i : ℕ} (hi : i.Coprime n) :
+    ∃ e : ℂ ≃ ℂ, ∀ z, e (bendTurn n * z) = bendTurn n ^ i * e z := by
+  obtain ⟨u, v, huv⟩ := Nat.isCoprime_iff_coprime.2 hi
+  obtain ⟨e, he⟩ := bend_turn_conj_zpow (k := (i : ℤ)) (k' := u) (t := -v) hn
+    (by linear_combination huv)
+  exact ⟨e, fun z => by rw [he, zpow_natCast]⟩
+
+/-- `Statement:` for `0 < n`, any two primitive `n`-th roots of unity `ξ`, `ξ'` in ℂ give strictly
+    isomorphic limit motions of `lmScale ξ` and `lmScale ξ'` on `OnePoint ℂ`. -/
+theorem bend_strictIso_of_primitive_same {n : ℕ} (hn : 0 < n) {ξ ξ' : ℂ}
+    (h : IsPrimitiveRoot ξ n) (h' : IsPrimitiveRoot ξ' n) (h0 : ξ ≠ 0) (h0' : ξ' ≠ 0) :
+    Nonempty (Motion.StrictIso (limitMotion (lmScale ξ h0) (lmScale ξ h0).continuous)
+      (limitMotion (lmScale ξ' h0') (lmScale ξ' h0').continuous)) := by
+  have hn0 : n ≠ 0 := hn.ne'
+  have : NeZero n := ⟨hn0⟩
+  have hp : IsPrimitiveRoot (bendTurn n) n := by
+    rw [bendTurn_eq]; exact Complex.isPrimitiveRoot_exp n hn0
+  obtain ⟨i, -, hi⟩ := hp.eq_pow_of_pow_eq_one h.pow_eq_one
+  obtain ⟨j, -, hj⟩ := hp.eq_pow_of_pow_eq_one h'.pow_eq_one
+  have hic : i.Coprime n := (hp.pow_iff_coprime hn i).1 (hi ▸ h)
+  have hjc : j.Coprime n := (hp.pow_iff_coprime hn j).1 (hj ▸ h')
+  obtain ⟨e1, he1⟩ := bend_turn_conj_pow hn0 hic
+  obtain ⟨e2, he2⟩ := bend_turn_conj_pow hn0 hjc
+  have he1s : ∀ w, e1.symm (bendTurn n ^ i * w) = bendTurn n * e1.symm w := fun w => by
+    apply e1.injective; rw [he1, e1.apply_symm_apply, e1.apply_symm_apply]
+  let E : ℂ ≃ ℂ := e1.symm.trans e2
+  have hE : ∀ w, E (ξ * w) = ξ' * E w := fun w => by
+    show e2 (e1.symm (ξ * w)) = ξ' * e2 (e1.symm w)
+    rw [← hi, he1s, he2, hj]
+  refine (bend_strictIso_iff_conj_of_periodic _ _ hn hn
+    (bend_scale_iterate_eq_self h0 h.pow_eq_one)
+    (bend_scale_iterate_eq_self h0' h'.pow_eq_one)).2
+    ⟨(Equiv.optionCongr E : OnePoint ℂ ≃ OnePoint ℂ), ?_⟩
+  intro x
+  induction x using OnePoint.rec with
+  | infty => rfl
+  | coe z => show OnePoint.some (E (ξ * z)) = OnePoint.some (ξ' * E z); rw [hE]
+
+-- Statement: `bendFiveIso`'s pair, rotation by `ζ` and by `ζ²`, is the case `n = 5` of
+-- `bend_strictIso_of_primitive_same`.
+example : Nonempty (Motion.StrictIso
+    (limitMotion (lmScale bendZeta bendZeta_ne_zero) (lmScale _ _).continuous)
+    (limitMotion (lmScale (bendZeta ^ 2) (pow_ne_zero 2 bendZeta_ne_zero))
+      (lmScale _ _).continuous)) := by
+  have h : IsPrimitiveRoot bendZeta 5 := by
+    have e : bendZeta = bendTurn 5 := by simp [bendZeta, bendTurn]
+    rw [e, bendTurn_eq]; exact Complex.isPrimitiveRoot_exp 5 (by norm_num)
+  exact bend_strictIso_of_primitive_same (by norm_num) h (h.pow_of_coprime 2 (by norm_num)) _ _
+
 /-! ## § VII. Arc against chord: the unit circle, and the twist's step -/
 
 section ArcChord
@@ -1175,6 +1419,28 @@ open ZeroParadox
 #print axioms bendFive_conj
 #print axioms bendFiveIso
 #print axioms bend_zeta_sq_conditions
+#print axioms bend_scale_iterate_eq_self
+#print axioms bend_pow_eq_one_of_semiconj
+#print axioms bend_orderOf_eq_of_strictIso
+#print axioms bend_not_strictIso_of_primitive_ne
+#print axioms bendOmega
+#print axioms bendOmega_isPrimitiveRoot
+#print axioms bendOmega_ne_zero
+#print axioms bend_negOne_isPrimitiveRoot
+#print axioms bend_thirdturn_ne_halfturn
+#print axioms bend_thirdturn_ne_quarterturn
+#print axioms bendOmega_conj
+#print axioms bend_thirdturn_iso_twothirds
+#print axioms bendTurn
+#print axioms bendTurn_ne_zero
+#print axioms bendTurn_eq
+#print axioms bendTurn_zpow
+#print axioms bendTurn_zpow_add
+#print axioms bendSectorN
+#print axioms bend_sectorN_shift
+#print axioms bend_turn_conj_zpow
+#print axioms bend_turn_conj_pow
+#print axioms bend_strictIso_of_primitive_same
 #print axioms chord
 #print axioms chordSum
 #print axioms unitCirc
