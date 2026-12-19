@@ -61,8 +61,9 @@ supports are lists. The restatement with membership in the underlying multiset, 
 sense, holding without choice. `continuous_iff_exists_list_supports` measures the triple, and so
 does its statement control `ContinuousIffSupportsStatement`
 (`ZeroParadox/Information/CrossingTrials.lean` § IX): STATEMENT-CARRIED. The statement mentions
-`Continuous` on `ℕ → Bool`, and Mathlib's `instTopologicalSpaceBool` measures the same triple
-(printed in that file's `PurityCheck`); the supports side uses only `MulAction.Supports` over a list,
+`Continuous` on `ℕ → Bool`; Mathlib's `instTopologicalSpaceBool`, one of the instances that reaches,
+measures the same triple (printed in that file's `PurityCheck`), and which instances carry the
+choice is not attributed here; the supports side uses only `MulAction.Supports` over a list,
 and `notSupportsNatStatement`, a statement built from list supports alone, measures no axioms. Both
 directions of
 `supports_iff_dependsOn` and `not_supports_fires_once` measure `[propext, Quot.sound]`.
@@ -104,10 +105,10 @@ their existence. That the family of pairs has no choice function in a permutatio
 transfer of such results to ZF, are about models of set theory, and nothing here builds a model.
 No proof of `continuous_iff_exists_list_supports` as stated can be choice-free: its statement
 control `ContinuousIffSupportsStatement` measures `[propext, Classical.choice, Quot.sound]`, carried
-by `Continuous` on `ℕ → Bool` through the topology on `Bool` (`instTopologicalSpaceBool`), not by
-compactness. Each direction's statement mentions `Continuous` on `ℕ → Bool` too, and
-`continuous_of_prefixDetermined`, which uses no compactness, measures the same triple. A choice-free
-restatement would need a statement of continuity without that instance; none is attempted here.
+by `Continuous` on `ℕ → Bool`, not by compactness. Each direction's statement mentions `Continuous`
+on `ℕ → Bool` too, and `continuous_of_prefixDetermined`, which uses no compactness, measures the same
+triple. Which of the topology instances that `Continuous` reaches carry the choice is not measured
+here, so no single instance is named as its source; a choice-free restatement is not attempted.
 
 ## Prior art
 
