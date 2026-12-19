@@ -172,8 +172,9 @@ theorem poleOrbitSwapG_ne {X : Type*} (x₀ : X) (s : ↥(poleOrbitG x₀)) :
   · exact infty_ne_floorG x₀ h'.symm
   · exact infty_ne_floorG x₀ h'
 
-/-- `Statement:` CONTROL for § I.b's `poleOrbitSwap_no_invariant_section`: on the pole orbit of any
-`OnePoint X`, no section of the quotient by the swap is fixed by the swap. -/
+/-- `Statement:` footprint-attribution control for § I.b's `poleOrbitSwap_no_invariant_section` (its
+conclusion holds): on the pole orbit of any `OnePoint X`, no section of the quotient by the swap is
+fixed by the swap. -/
 theorem poleOrbitSwapG_no_invariant_section {X : Type*} (x₀ : X) :
     ¬ ∃ s : Quot (SwapRel (poleOrbitSwapG x₀)) → ↥(poleOrbitG x₀),
       (∀ q, Quot.mk _ (s q) = q) ∧ ∀ q, poleOrbitSwapG x₀ (s q) = s q :=

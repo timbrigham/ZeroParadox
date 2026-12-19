@@ -30,8 +30,7 @@ Curated results are indexed in `ZeroParadox/Category/ChoiceCannotBe.lean` § V.
     § II).
 - § III, tests on tapes. A flip acts on `g : (ι → Bool) → β` by precomposition,
   `(π • g) w = g (fun i => xor (w i) (bits i))`. `Reading:` a tape `w : ι → Bool` is read as the
-  choice of `(i, w i)` from every pair, a selector of the whole family; no declaration identifies
-  the two types.
+  choice of `(i, w i)` from every pair, a selector of the whole family.
   - `supports_iff_dependsOn`: `S` supports `g` iff `g` depends only on the coordinates `S` meets,
     `DependsOn g (Prod.fst '' S)` (Mathlib's `DependsOn`, `Mathlib/Logic/Function/DependsOn.lean`).
     Forward: for tapes `w`, `w'` agreeing there, the flip `w xor w'` fixes `S` and moves `w` to `w'`.
@@ -61,10 +60,10 @@ supports are lists. The restatement with membership in the underlying multiset, 
 sense, holding without choice. `continuous_iff_exists_list_supports` measures the triple, and so
 does its statement control `ContinuousIffSupportsStatement`
 (`ZeroParadox/Information/CrossingTrials.lean` § IX): STATEMENT-CARRIED. The statement mentions
-`Continuous` on `ℕ → Bool`; Mathlib's `instTopologicalSpaceBool`, one of the instances that reaches,
-measures the same triple (printed in that file's `PurityCheck`), and which instances carry the
-choice is not attributed here; the supports side uses only `MulAction.Supports` over a list,
-and `notSupportsNatStatement`, a statement built from list supports alone, measures no axioms. Both
+`Continuous` on `ℕ → Bool`; Mathlib's `instTopologicalSpaceBool` and `Pi.topologicalSpace`, both of
+which it reaches, each measure the same triple (printed in that file's `PurityCheck`), and which
+instances carry the choice is not attributed here; the supports side uses only `MulAction.Supports`
+over a list under the action on tests, as does the statement of `not_supports_fires_once`. Both
 directions of
 `supports_iff_dependsOn` and `not_supports_fires_once` measure `[propext, Quot.sound]`.
 
@@ -74,15 +73,15 @@ moves every selector (the two `example`s after `supports_meets_pair`; the first 
 `supports_meets_pair` at the empty support). At the boundary, `T` empty, every selector is fixed by
 every flip (the `example` after those).
 
-`Statement:` CARRIER: the three `example`s above. `Reading:` one truth value that turns on the
-index set.
+`Statement:` CARRIER: one truth value that turns on the index set. For `[DecidableEq ι]`, some
+selector over `T` is fixed by every flip iff `T` is empty (the `example` after the three above).
 
 `Statement:` INVERSION, at the pole orbit `{∞, 0}` of `Sphere` (`OnePoint ℚ_[2]`):
 `poleOrbitSwap_no_invariant_section` (`ZeroParadox/Valuation/PoleChartSelection.lean`) is
 `swapRel_no_invariant_section` at `rInv` restricted to the orbit, which fixes neither point
 (`poleOrbitSwap_ne`). Two distinct points exchanged, not the coincidence witness of the pole. Its
 footprint, `[propext, Classical.choice, Quot.sound]`, is the carrier's, as for every § I.b statement
-there: its statement for the swap of `∞` and `x₀` on the pole orbit `{∞, x₀}` of any `OnePoint X`,
+there: its generalization to the swap of `∞` and `x₀` on the pole orbit `{∞, x₀}` of any `OnePoint X`,
 `poleOrbitSwapG_no_invariant_section` (§ I.a of that file), measures no axioms. `Reading:` contrast
 `poleSelect_rInv_invariant` in the same file: that selector is constant on the `rInv` orbit, `poleSelect (rInv s) = poleSelect s`, which makes it a function of the class;
 `rInv` still moves the point it selects. The condition here, `σ ∘ s = s`, asks that the selected
@@ -216,7 +215,7 @@ here, so no single instance is named as its source; a choice-free restatement is
     arXiv:1703.10007v5 (7 Nov 2025), Lemma 2.30, p. 45, read 2026-12-19 ("taken from [SS18, Lemma
     24]"): for finite `S`, `T` and countable `Λ`, `f : S^Λ → T` is continuous for the product
     topology iff `ℛ(f)` is finite and `f` agrees on inputs agreeing on `ℛ(f)`, where `j` is
-    `f`-relevant if two inputs differing only at `j` get different values; the proof goes through
+    `f`-relevant if some two inputs differing only at `j` get different values; the proof goes through
     compactness (Tychonoff). J. N. Latz and J. M. Swart, arXiv:2209.06017v1, Lemma 7 ("Continuous
     maps"), p. 10, read 2026-12-19, states it for finite discrete `L`, `V` and cites [Swa22, Lemma
     4.13], an earlier version of the same notes whose numbering was not checked. At `S = T = Bool`,
