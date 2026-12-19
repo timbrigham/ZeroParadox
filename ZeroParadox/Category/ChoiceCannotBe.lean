@@ -906,8 +906,9 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 -- Statement: at the pole orbit `{∞, 0}` of `Sphere`, `rInv` fixes neither point, so no section of its
 -- quotient is fixed by `rInv` (`ZeroParadox/Valuation/PoleChartSelection.lean`); the INVERSION
 -- witness, two distinct points exchanged, not the coincidence. Fixed means POSTcomposition,
--- `rInv (s q) = s q`; the floor-end selector there is invariant under PREcomposition
--- (`poleSelect_rInv_invariant`), a different condition, and both hold (§ I.b of that file).
+-- `poleOrbitSwap (s q) = s q`, which no section meets; the floor-end selector there is invariant
+-- under PREcomposition (`poleSelect_rInv_invariant`), a different condition. Both hold: the selector
+-- is constant on the orbit, and `rInv` moves the point it selects (§ I.b of that file).
 #check @ZeroParadox.poleOrbitSwap_no_invariant_section
 -- Statement: a set supports a test on tapes iff the test depends only on the coordinates it meets.
 #check @ZeroParadox.supports_iff_dependsOn

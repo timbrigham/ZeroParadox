@@ -139,6 +139,14 @@ example {ι : Type*} [DecidableEq ι] {T : Set ι} {i : ι} (hi : i ∈ T) (g : 
 example {ι : Type*} (g : (∅ : Set ι) → Bool) (π : PairFlip ι) : π • g = g :=
   funext fun i => i.2.elim
 
+-- Statement: CARRIER: some selector over `T` is fixed by every flip iff `T` is empty.
+example {ι : Type*} [DecidableEq ι] (T : Set ι) :
+    (∃ g : T → Bool, ∀ π : PairFlip ι, π • g = g) ↔ T = ∅ := by
+  refine ⟨fun ⟨g, hg⟩ => Set.eq_empty_iff_forall_notMem.2 fun i hi =>
+    supports_meets_pair (S := ∅) (fun π _ => hg π) hi (fun _ hb => hb), ?_⟩
+  rintro rfl
+  exact ⟨fun _ => false, fun _ => funext fun i => i.2.elim⟩
+
 /-- `Statement:` a set meeting the pair over every `i ∈ T` supports every selector over `T`. -/
 theorem supports_of_meets_pairs {ι : Type*} (T : Set ι) (S : Set (ι × Bool)) (g : T → Bool)
     (h : ∀ i ∈ T, ∃ b, (i, b) ∈ S) : MulAction.Supports (PairFlip ι) S g := by

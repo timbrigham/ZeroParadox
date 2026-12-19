@@ -847,7 +847,9 @@ open ZeroParadox
 #print axioms not_continuousAt_bot_of_decides_fires_once
 #print axioms no_continuous_test_fires_once
 #print axioms ContinuousTestStatement
--- The topology on `Bool`, which `Continuous` and `IsOpen` on `ℕ → Bool` reach.
+-- The topology on `Bool` and the product topology on `ℕ → Bool`, both of which `Continuous` and
+-- `IsOpen` on `ℕ → Bool` reach; each carries the same triple.
 #print axioms instTopologicalSpaceBool
+#print axioms Pi.topologicalSpace
 
 end PurityCheck
