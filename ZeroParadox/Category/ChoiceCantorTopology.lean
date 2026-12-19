@@ -3,7 +3,7 @@ import ZeroParadox.Information.CrossingTrials
 import Mathlib.Tactic
 
 /-!
-# Boolean-valued continuity on Cantor space over choice-free topologies: the continuity iff implies the decidable fan theorem, which is equivalent to uniform continuity for decidably barred tests
+# Boolean-valued tests on Cantor space over choice-free topologies: "continuous iff determined by finitely many coordinates" implies the decidable fan theorem; the decidable fan theorem is equivalent to uniform continuity for decidably barred tests
 
 ## Engineer's Take
 
@@ -17,7 +17,7 @@ that's where we're drawing the line, isn't it?
 ## Formal Overview (AI-assisted)
 
 `continuous_iff_exists_list_supports` (`ZeroParadox/Information/CrossingTrials.lean` § IX) over
-hand-built topologies, calibrated against `FTD` (`ZeroParadox/Computability/ArrivalRungs.lean`).
+hand-built topologies implies `FTD` (`ZeroParadox/Computability/ArrivalRungs.lean`).
 -/
 
 set_option maxHeartbeats 400000
@@ -31,13 +31,13 @@ set_option maxHeartbeats 400000
 -- Reading (cited, not claimed): FAN_Δ is equivalent to "a function 2^ℕ → ℕ with a pointwise
 -- continuous modulus is uniformly continuous" (MUC), the half MUC → FAN_Δ taking the first-hit
 -- function min {n | ᾱn ∈ B} as its own modulus: J. Berger, "The fan theorem and uniform continuity", CiE 2005, New Computational
--- Paradigms, pp. 18–22, as reported in Diener § 3.3, Prop. 3.3.7 (p. 63); stated as Props. 6–7 of
+-- Paradigms, LNCS 3526, pp. 18–22, as reported in Diener § 3.3, Prop. 3.3.7 (p. 63); stated as Prop. 7 of
 -- J. Berger, "Brouwer's fan theorem", arXiv:2001.00064, p. 12. Formalized ℕ-valued in Agda by
 -- Chuangjie Xu, cj-xu/cj-xu.github.io@5acd5389 `teaching/agda17/FanTheorem/Fan.lagda` (2017),
--- `Prop[MUC→Fanᴰ]` (through the postulated `Prop[uc→CH-uc]`) and `Prop[Fanᴰ→MUC]`; and Boolean-valued,
--- by the bit at the first hit with that bit flipped, in sigilante/lean-ski@8f8a64d4
--- `Ski/FanReverse.lean`, `FB`, `localO'_fanDelta`, `fanDelta_iff`, `fanDelta_iff'`, for oracle
--- SKI-calculus functionals. `pastBar` and `ftd_of_ucDecBarred` are that first-hit bit-flip argument,
+-- `Prop[MUC→Fanᴰ]` (through the postulated `Prop[uc→CH-uc]`) and `Prop[Fanᴰ→MUC]`.
+-- sigilante/lean-ski@8f8a64d4 `Ski/FanReverse.lean` proves FAN_Δ equivalent to "every oracle-total
+-- SKI-calculus functional has a modulus" (`fanDelta_iff`, `fanDelta_iff'`), the half from moduli
+-- to FAN_Δ Boolean-valued, by the bit at the first hit with that bit flipped (`FB`, `localO'_fanDelta`). `pastBar` and `ftd_of_ucDecBarred` are that first-hit bit-flip argument,
 -- for arbitrary Lean functions. This file adds the modulus packaged as a decidable bar on which the
 -- test is constant (`BarredBy`, `UCDecBarred`), the hand-built choice-free topologies (§ I), and the
 -- tie to `continuous_iff_exists_list_supports` (§ II). Coq-HoTT `theories/Misc/FanTheorem.v`
