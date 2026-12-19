@@ -1,4 +1,4 @@
--- choice as symmetry breaking, measured: a free involution's quotient class is invariant and no section is fixed by the swap; in the second Fraenkel model's group (flips of each pair of `ι × Bool`), a selector over `T` is supported by a list of socks iff the list meets every pair over `T`, so a finite subfamily's selector has a finite support and no selector over an unbounded `T ⊆ ℕ` has one; no independence result.
+-- choice as symmetry breaking, measured: for any self-map `σ`, `x` and `σ x` share a quotient class, and if `σ` fixes no point of a type with a point, no section is fixed by `σ`; under flips of each pair of `ι × Bool` (Russell's socks: pairs with nothing to tell their two elements apart; the second Fraenkel model's permutations, here only an action), a selector over `T` is supported by a list iff the list meets every pair over `T`, so a finite subfamily's selector has a finite support and no selector over an unbounded `T ⊆ ℕ` has one; no independence result.
 import Mathlib.GroupTheory.GroupAction.Support
 import Mathlib.Data.Finset.Defs
 import Mathlib.Order.SetNotation
@@ -46,6 +46,11 @@ satisfies `σ ∘ s = s`. The section condition is not used: no point is fixed b
 theorem swapRel_no_invariant_section {X : Type*} (σ : X → X) (hfree : ∀ x, σ x ≠ x) (x : X) :
     ¬ ∃ s : Quot (SwapRel σ) → X, (∀ q, Quot.mk _ (s q) = q) ∧ ∀ q, σ (s q) = s q :=
   fun ⟨_, _, hs⟩ => hfree _ (hs (Quot.mk _ x))
+
+-- Statement: `σ` need not be an involution or a bijection: `Nat.succ` fixes no point.
+example : ¬ ∃ s : Quot (SwapRel Nat.succ) → ℕ,
+    (∀ q, Quot.mk _ (s q) = q) ∧ ∀ q, Nat.succ (s q) = s q :=
+  swapRel_no_invariant_section Nat.succ (fun x => Nat.succ_ne_self x) 0
 
 /-- `Statement:` CONTROL: with `σ = id`, fixing every point, a section with `σ ∘ s = s` exists on
 every type. -/
@@ -113,6 +118,25 @@ theorem supports_meets_pair {ι : Type*} [DecidableEq ι] {T : Set ι} {S : Set 
   change xor (g ⟨i, hi⟩) (decide (i = i)) = g ⟨i, hi⟩ at e
   rw [decide_eq_true rfl] at e
   cases hg : g ⟨i, hi⟩ <;> rw [hg] at e <;> exact absurd e (by decide)
+
+-- Statement: over `T` with a point `i`, no selector is fixed by every flip: `supports_meets_pair`
+-- at the empty support.
+example {ι : Type*} [DecidableEq ι] {T : Set ι} {i : ι} (hi : i ∈ T) (g : T → Bool) :
+    ¬ ∀ π : PairFlip ι, π • g = g :=
+  fun h => supports_meets_pair (S := ∅) (fun π _ => h π) hi (fun _ hb => hb)
+
+-- Statement: the flip of the pair over `i ∈ T` moves every selector over `T`.
+example {ι : Type*} [DecidableEq ι] {T : Set ι} {i : ι} (hi : i ∈ T) (g : T → Bool) :
+    PairFlip.at i • g ≠ g := by
+  intro h
+  have e := congrFun h ⟨i, hi⟩
+  change xor (g ⟨i, hi⟩) (decide (i = i)) = g ⟨i, hi⟩ at e
+  rw [decide_eq_true rfl] at e
+  cases hg : g ⟨i, hi⟩ <;> rw [hg] at e <;> exact absurd e (by decide)
+
+-- Statement: the boundary: over the empty index set, every flip fixes every selector.
+example {ι : Type*} (g : (∅ : Set ι) → Bool) (π : PairFlip ι) : π • g = g :=
+  funext fun i => i.2.elim
 
 /-- `Statement:` a set meeting the pair over every `i ∈ T` supports every selector over `T`. -/
 theorem supports_of_meets_pairs {ι : Type*} (T : Set ι) (S : Set (ι × Bool)) (g : T → Bool)

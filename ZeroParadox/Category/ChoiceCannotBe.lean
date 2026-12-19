@@ -837,7 +837,8 @@ example : ∀ (β : Type) [PartialOrder β] [BoundedOrder β], (⊥ : β) ⋖ �
 
 /-! ## § V. Per instance free, uniform a taboo — pointers
 
-Each row pairs a per-instance member with the uniform principle's reduction. Pointers only; the
+Each row before the closing `Reading:` pairs a per-instance member with the uniform principle's
+reduction; the block after it states the split as symmetry, with no reduction. Pointers only; the
 uniform legs proved by anonymous `example` are cited by section. -/
 
 -- Statement: chart selection: free given a point (`chart_selection_is_freeG`, § I); uniform at the
@@ -880,17 +881,21 @@ uniform legs proved by anonymous `example` are cited by section. -/
 -- gives excluded middle; classically it holds (`ZeroParadox/DieCannotBe.lean` § I). Not counted in § IV.
 #check @ZeroParadox.Motion.em_of_dne_corner
 #check @ZeroParadox.Motion.corner_of_not_not_classical -- Statement: `¬¬ Corner → Corner`, proved with `classical`
--- Statement: symmetry, not a taboo: a list supports a selector of pairs iff it meets every pair; so a
--- finite subfamily's selector is finitely supported and no selector over ℕ is
--- (`ZeroParadox/Category/ChoiceSymmetry.lean`; no independence result).
-#check @ZeroParadox.supports_list_iff
-#check @ZeroParadox.supports_finite_subfamily -- Statement: a list of `(i, false)` supports it
-#check @ZeroParadox.not_supports_nat -- Statement: no list supports a selector over ℕ
-#check @ZeroParadox.swapRel_no_invariant_section -- Statement: no section is fixed by a free `σ`
 -- Reading: these reductions are what constructive reverse mathematics calls Brouwerian
 -- counterexamples, "T ⟹ P, where P is a general, constructively dubious statement such as LPO" (Diener,
 -- *Constructive Reverse Mathematics*, arXiv:1804.05495v3, p. 6, PDF page 7; cited, not claimed). No count of rows is
 -- recorded (`ZeroParadox/Category/ChoiceCannotBe.md` § "No count is recorded here").
+
+-- The same split as symmetry, with no reduction to a taboo: a finite subfamily's selector is fixed
+-- once finitely many pairs are, a selector of the whole family over ℕ by no list of them
+-- (`ZeroParadox/Category/ChoiceSymmetry.lean`; no independence result).
+-- Statement: a list supports a selector of pairs iff it meets every pair; so a finite subfamily's
+-- selector is finitely supported and no selector over ℕ is.
+#check @ZeroParadox.supports_list_iff
+#check @ZeroParadox.supports_finite_subfamily -- Statement: a list of `(i, false)` supports it
+#check @ZeroParadox.not_supports_nat -- Statement: no list supports a selector over ℕ
+-- Statement: on a type with a point, no section is fixed by a `σ` with no fixed point.
+#check @ZeroParadox.swapRel_no_invariant_section
 
 /-! ## § VI. Exact calibrations — pointers
 
