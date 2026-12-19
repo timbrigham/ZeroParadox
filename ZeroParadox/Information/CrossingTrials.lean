@@ -6,6 +6,7 @@ import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Tactic
 import ZeroParadox.Die
 import ZeroParadox.Order.Snap
+import ZeroParadox.Category.ChoiceSymmetry
 
 set_option maxHeartbeats 400000
 
@@ -684,6 +685,22 @@ theorem continuous_of_prefixDetermined (f : (ℕ → Bool) → Bool)
   rw [hf]
   exact continuous_of_discreteTopology.comp hr
 
+/-- `Statement:` `f` is continuous iff some list of `ℕ × Bool` supports it under the flips of
+coordinates (`PairFlip ℕ` acting by precomposition, `ZeroParadox/Category/ChoiceSymmetry.lean`
+§ III). -/
+theorem continuous_iff_exists_list_supports (f : (ℕ → Bool) → Bool) :
+    Continuous f ↔ ∃ S : List (ℕ × Bool), MulAction.Supports (PairFlip ℕ) {a | a ∈ S} f := by
+  constructor
+  · intro hc
+    obtain ⟨N, hN⟩ := prefixDetermined_of_continuous f hc
+    refine ⟨(List.range N).map fun i => ((i, false) : ℕ × Bool), (supports_iff_dependsOn _ f).2
+      fun w w' h => hN w w' fun i hi => h i ⟨(i, false), ?_, rfl⟩⟩
+    exact List.mem_map_of_mem (f := fun i => ((i, false) : ℕ × Bool)) (List.mem_range.2 hi)
+  · rintro ⟨S, hS⟩
+    obtain ⟨N, hN⟩ := exists_fst_bound_list S
+    refine continuous_of_prefixDetermined f ⟨N, fun w w' h => ?_⟩
+    exact (supports_iff_dependsOn _ f).1 hS fun i ⟨a, ha, hai⟩ => hai ▸ h _ (hN a ha)
+
 /-- **`Statement:` the tapes that fired at least once form an open set.** The set is
 `trials_fires_once`'s; it is not closed (the never-fired CONTROL `example`). -/
 theorem isOpen_fires_once : IsOpen {w : ℕ → Bool | ∃ k, w k = true} := by
@@ -818,6 +835,7 @@ open ZeroParadox
 #print axioms t_snap_of_avoids
 #print axioms prefixDetermined_of_continuous
 #print axioms continuous_of_prefixDetermined
+#print axioms continuous_iff_exists_list_supports
 #print axioms isOpen_fires_once
 #print axioms not_continuousAt_bot_of_decides_fires_once
 #print axioms no_continuous_test_fires_once

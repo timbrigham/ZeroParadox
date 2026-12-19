@@ -4659,6 +4659,22 @@
           "run_id": "rc-c8a2c52d-DCBP3-2026-11-18"
         },
         {
+          "blind_reading": "Control: under the trivial action the empty set supports every selector over ℕ. Statement comment matches.",
+          "decl": "example@L206",
+          "elaborated_type": "∀ (f : ↑Set.univ → Bool), MulAction.Supports Unit ∅ f (under local trivial SMul Unit instances) (re-elaborated as zpExample_L206)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "02ab7033-ab1c-584a-999e-c1446c9c2e5f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 206,
+          "line_sha256": "005cc304879478719cf5d6802365926d670883e759dc92f8c43c8de751d8172e",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-3cadef9facd4"
+        },
+        {
           "blind_reading": "The trichotomy for every Boolean-decided transition relation on Option ℕ is equivalent to the limited principle of omniscience.",
           "decl": "example@L4660",
           "elaborated_type": "(∀ (r : Option ℕ → Option ℕ → Bool) (y : Option ℕ),\n    (ZeroParadox.Motion.ofTotal id ⋯ fun a b => r a b = true).OverTrichotomy y) ↔\n  ZeroParadox.LPO",
@@ -73937,6 +73953,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-Q1-2026-11-16"
+        },
+        {
+          "blind_reading": "Statement control of not_supports_nat; faithful (example elaborates). No axioms, as claimed.",
+          "decl": "ZeroParadox.notSupportsNatStatement",
+          "elaborated_type": "Prop (axioms: none)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "2af05d93-617f-52fb-82d5-cfe6e7970ab1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "686a97572829882cfcaf63d46738b12dbd79c1a8140f88ecdf21cc106d2065e1",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "b477bdf7-cd32-4ede-ba47-30cf22209bee",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3cadef9facd4"
         },
         {
           "blind_reading": "The prepend-false motion on bit streams is registered, selected and injective.",
@@ -151619,6 +151651,22 @@
           "run_id": "rc-505b637f-WD-DCBP1-2026-11-26"
         },
         {
+          "blind_reading": "Finset form of not_supports_nat. STATEMENT-CARRIED claim VERIFIED BY RUN: `example : notSupportsFinsetNatStatement := not_supports_finset_nat` and an rfl equality of the control with the theorem's type both elaborate; the control prints [propext, Classical.choice, Quot.sound]; pp.explicit shows the coercion is SetLike.coe via Finset.instSetLike, which prints the same triple; a variant with `{a | a ∈ S}` also carries choice (membership resolves through SetLike), consistent with ChoiceSymmetry.md. The list control notSupportsNatStatement prints no axioms.",
+          "decl": "ZeroParadox.not_supports_finset_nat",
+          "elaborated_type": "∀ (S : Finset (ℕ × Bool)) (f : ↑Set.univ → Bool), ¬MulAction.Supports (PairFlip ℕ) (↑S) f (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "57201062-8a48-5f6f-af96-675d5031358e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "6f0ca78985727629d4af67c680616e2849bc6cfddcc95fd6665bd5cf60e2c204",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "6be6e98c-f785-498c-bed9-3ed50b12b782",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3cadef9facd4"
+        },
+        {
           "blind_reading": "A constant map into any type does not satisfy 'g x = g infinity iff x = infinity' on NInf.",
           "decl": "example@L4798",
           "elaborated_type": "∀ {D : Type} (c : D),\n  ¬∀ (x : ZeroParadox.NInf), (fun x => c) x = (fun x => c) ZeroParadox.NInf.infty ↔ x = ZeroParadox.NInf.infty",
@@ -160609,6 +160657,22 @@
           "registry_id": "ea0b1438-92a6-407b-aaad-39488c1cf95c",
           "registry_id_reason": null,
           "run_id": "bd-B28-2026-11-16"
+        },
+        {
+          "blind_reading": "The empty list supports a selector over T iff T is empty. Statement comment matches.",
+          "decl": "example@L147",
+          "elaborated_type": "∀ {ι} [DecidableEq ι] (T : Set ι) (g : ↑T → Bool), MulAction.Supports (PairFlip ι) {a | a ∈ []} g ↔ ∀ i, i ∈ T → False (re-elaborated as zpExample_L147)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "5bcf2ef3-8826-5cbb-baa5-e15868ae5820",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 147,
+          "line_sha256": "9536a1c3ed2b484d7af9bc84a9a8822b8c3f2e07a25e4973868844d214a719e9",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-3cadef9facd4"
         },
         {
           "blind_reading": "Constructor of the topological extension.",
@@ -175921,6 +175985,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-ccf2f870-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "No list supports any selector over all of ℕ. Index gloss L888 matches. Depends on the action: under the trivial Unit action the empty set supports every selector (zpExample_L206).",
+          "decl": "ZeroParadox.not_supports_nat",
+          "elaborated_type": "∀ (S : List (ℕ × Bool)) (f : ↑Set.univ → Bool), ¬MulAction.Supports (PairFlip ℕ) {a | a ∈ S} f (axioms: propext, Quot.sound)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "6485c1c3-30eb-594b-9c37-35f0520eccc3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "b8f86b78a359929b0972ba353b4d2e050b4df1d87e6abb7b8a40f9dc081bf223",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "b68cd8f6-8068-4ffb-9ed8-67d4bc0c72cc",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3cadef9facd4"
         },
         {
           "blind_reading": "On the naturals, closure defined only at evens with successor steps steps from a landing into a point where the closure is undefined.",
@@ -218339,6 +218419,22 @@
           "run_id": "rc-6749c34a-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "Empty control: id is fixed-point-free on Empty and an id-invariant section exists, so swapRel_no_invariant_section needs its point. Statement comment matches. It is also the witness against the index gloss L889 (DIFF-1 #1).",
+          "decl": "example@L67",
+          "elaborated_type": "(∀ x : Empty, id x ≠ x) ∧ ∃ s, (∀ q, Quot.mk (SwapRel id) (s q) = q) ∧ ∀ q, id (s q) = s q (re-elaborated as zpExample_L67)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "7d2eeb56-7423-500a-8a1e-0afd8cb4241a",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 67,
+          "line_sha256": "f892c99d54a460aeb8f45d20f7d69a8d5b22de0f3f9e62c403d85b085cdca5cc",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-3cadef9facd4"
+        },
+        {
           "blind_reading": "The two named PMFs distP and distQ are different.",
           "decl": "ZeroParadox.t1_distributions_distinct",
           "elaborated_type": "ZeroParadox.distP ≠ ZeroParadox.distQ",
@@ -244179,6 +244275,22 @@
           "run_id": "reconstruct-2026-12-13-c2b"
         },
         {
+          "blind_reading": "The one-pair flip over i in T moves every selector over T. Statement comment matches. Needs i in T: the flip at 1 fixes every selector over {0} (probe E).",
+          "decl": "example@L129",
+          "elaborated_type": "∀ {ι} [DecidableEq ι] {T : Set ι} {i : ι}, i ∈ T → ∀ (g : ↑T → Bool), PairFlip.at i • g ≠ g (axioms: none; re-elaborated as zpExample_L129)",
+          "git_blob_id": "67620f01565b0b54299b10278c7ba556a4393546",
+          "id": "8c881707-4f88-5712-bcc5-539144efb348",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 129,
+          "line_sha256": "430c56da7a3f8fb5f07f3ffc1eb0ddd76ccfab39d812f90ad59853ad85da6d30",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-9b31260b5e00"
+        },
+        {
           "blind_reading": "Type-equality check: the cf_ lemma has exactly the type of the named Mathlib/core constant.",
           "decl": "example@L463",
           "elaborated_type": "∀ (n guess : ℕ), Nat.sqrt.iter n guess * Nat.sqrt.iter n guess ≤ n",
@@ -269585,6 +269697,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP2-2026-11-20"
+        },
+        {
+          "blind_reading": "sigma need not be an involution or bijection: Nat.succ (injective, not surjective) fixes no point, so no invariant section on N. Statement comment matches.",
+          "decl": "example@L51",
+          "elaborated_type": "¬∃ s, (∀ q, Quot.mk (SwapRel Nat.succ) (s q) = q) ∧ ∀ q, (s q).succ = s q (axioms: none; re-elaborated as zpExample_L51)",
+          "git_blob_id": "67620f01565b0b54299b10278c7ba556a4393546",
+          "id": "9b4e6814-55c2-5574-92e9-54cfaeedd753",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 51,
+          "line_sha256": "08946ce94a9d7f1ab404179c3af91b19dd78906f5c931eaca9847b1d43266a36",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-9b31260b5e00"
         },
         {
           "blind_reading": "0 (in the ambient ordered carrier) has no first step.",
@@ -298275,6 +298403,22 @@
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "Boundary: over the empty index set every flip fixes every selector. Statement comment matches; it is the control for L124.",
+          "decl": "example@L138",
+          "elaborated_type": "∀ {ι} (g : ↑∅ → Bool) (π : PairFlip ι), π • g = g (axioms: Quot.sound; re-elaborated as zpExample_L138)",
+          "git_blob_id": "67620f01565b0b54299b10278c7ba556a4393546",
+          "id": "ab23a8ee-49e5-518c-a95d-363486a38749",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 138,
+          "line_sha256": "47319d009e41810c38ebd86ba19ce4d188c4754cebff060ce59283043551f343",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-9b31260b5e00"
+        },
+        {
           "blind_reading": "On the three-element cyclic group, the two nontrivial rotations are distinct functions whose graphs both leave every point, have no point with two predecessors, and make every point inevitably reach every point.",
           "decl": "example@L3630",
           "elaborated_type": "((fun i => i + 1) ≠ fun i => i + 2) ∧\n  (∀ (y : Fin 3),\n      (ZeroParadox.Motion.ofFun fun i => i + 1).LeavesAt y ∧ (ZeroParadox.Motion.ofFun fun i => i + 2).LeavesAt y) ∧\n    (∀ (y : Fin 3),\n        ¬(ZeroParadox.Motion.ofFun fun i => i + 1).FanIn y ∧ ¬(ZeroParadox.Motion.ofFun fun i => i + 2).FanIn y) ∧\n      ∀ (x y : Fin 3),\n        (ZeroParadox.Motion.ofFun fun i => i + 1).Arrives y x ∧ (ZeroParadox.Motion.ofFun fun i => i + 2).Arrives y x",
@@ -306033,6 +306177,22 @@
           "registry_id": "f9733d46-31df-435f-bf3c-625822c938ce",
           "registry_id_reason": null,
           "run_id": "rc-8ef2632b-UpAndOver-2026-11-21"
+        },
+        {
+          "blind_reading": "Unchanged declaration. Changed surfaces citing it now match: ChoiceSymmetry header line 1 ('if sigma fixes no point of a type with a point, no section is fixed by sigma') and ChoiceCannotBe L897 ('on a type with a point, no section is fixed by a sigma with no fixed point'), both carrying the point x (round-0 #1 applied). Any self-map: Nat.succ (L51) and a non-injective non-surjective map (probe A) instantiate it.",
+          "decl": "ZeroParadox.swapRel_no_invariant_section",
+          "elaborated_type": "∀ {X : Type u_1} (σ : X → X), (∀ x, σ x ≠ x) → ∀ (x : X), ¬∃ s, (∀ q, Quot.mk (SwapRel σ) (s q) = q) ∧ ∀ q, σ (s q) = s q (axioms: none)",
+          "git_blob_id": "67620f01565b0b54299b10278c7ba556a4393546",
+          "id": "af6e5190-9121-5f07-9508-ceb4ee717efe",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "4f057e91205ae4cd6e2f32e9d9d1191a5b502ca0d41b5d8bdf0a004abf8b1844",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "0f16dc29-2df4-416f-99b0-44fefbede7e2",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-9b31260b5e00"
         },
         {
           "blind_reading": "Field: the inverse motion homomorphism.",
@@ -347406,6 +347566,22 @@
           "run_id": "rc-6749c34a-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "For a fixed-point-free self-map σ of an INHABITED type X, no map s from the quotient of X by y = σ x back to X is a section with σ ∘ s = s. Docstring ('The section condition is not used') VERIFIED BY RUN: rc_no_invariant_map, the same statement with the section clause deleted, elaborates with the same one-line proof and no axioms. The point x IS used (Empty control zpExample_L67). σ need not be an involution (σ = Nat.succ instance elaborates). Index gloss L889 drops the point: DIFF-1 #1.",
+          "decl": "ZeroParadox.swapRel_no_invariant_section",
+          "elaborated_type": "∀ {X : Type u_1} (σ : X → X), (∀ x, σ x ≠ x) → ∀ (x : X), ¬∃ s, (∀ q, Quot.mk (SwapRel σ) (s q) = q) ∧ ∀ q, σ (s q) = s q (axioms: none)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "c0731a39-f233-595a-a904-730c64903f1e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e30b5c099f05e95c86d160969d194406ca21eb6ecda7bd29e1b466679d7837d9",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "0f16dc29-2df4-416f-99b0-44fefbede7e2",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3cadef9facd4"
+        },
+        {
           "blind_reading": "Projection to the equivalence.",
           "decl": "ZeroParadox.SeamSchema.cmp",
           "elaborated_type": "{μ ν : Type u} → ZeroParadox.SeamSchema μ ν → μ ≃ ν",
@@ -369660,6 +369836,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-197f20e6-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "Over T with a point, no selector is fixed by every flip; proved as supports_meets_pair at S = empty. Statement comment matches. Not generic: fails for T = empty (L138) and under the trivial action (probe C).",
+          "decl": "example@L124",
+          "elaborated_type": "∀ {ι} [DecidableEq ι] {T : Set ι} {i : ι}, i ∈ T → ∀ (g : ↑T → Bool), ¬∀ (π : PairFlip ι), π • g = g (axioms: none; re-elaborated as zpExample_L124)",
+          "git_blob_id": "67620f01565b0b54299b10278c7ba556a4393546",
+          "id": "ccb7ceaa-ce43-5972-b8f7-edcf965b9d23",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 124,
+          "line_sha256": "2a8d78b25acd28d049db5be1f31f9c35abf905746b137871ecc567e9531ced1e",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-9b31260b5e00"
         },
         {
           "blind_reading": "Forgetting the continuity data of the identity homeomorphic isomorphism gives the identity strict isomorphism (by rfl).",
@@ -413502,6 +413694,22 @@
           "run_id": "bd-D1-2026-11-16"
         },
         {
+          "blind_reading": "Statement control of not_supports_finset_nat; faithful (rfl). Note: ChoiceSymmetry.md 'Every declaration is at most [propext, Quot.sound] except not_supports_finset_nat' is short by this declaration (observation; .md outside this step's scope).",
+          "decl": "ZeroParadox.notSupportsFinsetNatStatement",
+          "elaborated_type": "Prop (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "e5093b9b-b36c-5f11-ac4d-9aa390c48259",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "25e0aa572745a2b0cd95038970d76e1a98a7db31aa8452aadd7a6d6cc5300d30",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "78173fbb-2c81-4bb8-9f08-45910f563b4b",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3cadef9facd4"
+        },
+        {
           "blind_reading": "A binary sequence has no 1 iff it is the all-zero sequence.",
           "decl": "ZeroParadox.tape_never_fires_iff",
           "elaborated_type": "∀ (w : ℕ → Bool), (¬∃ k, w k = true) ↔ w = fun x => false",
@@ -449326,6 +449534,22 @@
           "run_id": "rc-8d5e325e-DIEP5-2026-11-19"
         },
         {
+          "blind_reading": "Under the coordinatewise pair-flip action, a list S supports a selector over T iff S meets the pair over every index in T. Docstring and index gloss L883 match. Footprint [propext, Quot.sound] as ChoiceSymmetry.md states. Non-trivial: with ι = Bool, T = univ, [] does not support (probe example); bounded T = {0} is supported by [(0,false)].",
+          "decl": "ZeroParadox.supports_list_iff",
+          "elaborated_type": "∀ {ι} [DecidableEq ι] (T : Set ι) (S : List (ι × Bool)) (g : ↑T → Bool), MulAction.Supports (PairFlip ι) {a | a ∈ S} g ↔ ∀ i ∈ T, ∃ b, (i, b) ∈ S (axioms: propext, Quot.sound)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "f99b4fa3-d27e-5689-9c6e-6925840ac5fe",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "01da870f3a4b048130caf229e5212df77bc518be88f75d28a20694657833b67f",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "27d29c06-adf7-499a-9d1c-bb0489550380",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3cadef9facd4"
+        },
+        {
           "blind_reading": "Each fixed-precision dyadic grid k/2^N on the naturals has covers everywhere and an atom.",
           "decl": "example@L751",
           "elaborated_type": "∀ (N : ℕ),\n  ZeroParadox.EveryStepCovered { q // ∃ k, q = ↑k / 2 ^ N } ∧ ZeroParadox.BotCovered { q // ∃ k, q = ↑k / 2 ^ N }",
@@ -456732,6 +456956,22 @@
           "registry_id": "0eb2d79c-9ead-4dfd-9b97-dbe0e4746d32",
           "registry_id_reason": null,
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "A selector over the indices of a list T is supported by the list of (i, false), i ∈ T. Index gloss L887 'a list of (i, false) supports it' matches.",
+          "decl": "ZeroParadox.supports_finite_subfamily",
+          "elaborated_type": "∀ {ι} (T : List ι) (g : ↑{i | i ∈ T} → Bool), MulAction.Supports (PairFlip ι) {a | a ∈ List.map (fun i => (i, false)) T} g (axioms: propext, Quot.sound)",
+          "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+          "id": "fdb123f1-a089-517a-b1c0-3609f9846bdc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ae6bc7839c0d180d06a20a6d66d0e8e22685fa37c930c5f2c62831bda2e5b69a",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "b8b85d82-1944-45c7-97d7-e95c3f82365e",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3cadef9facd4"
         },
         {
           "blind_reading": "Landing map 1 -> 0, 2 -> 3 and edges 0 -> 1, 0 -> 2: neither Agree nor Oppose. Phase 3: carrier is Fin 4.",
@@ -482431,6 +482671,72 @@
           "signature": "ZeroParadox.em_of_orbit_dichotomy : (∀ (X : Type) (s : X → X), Function.Injective s → ∀ (p : X), s p = p → (∀ (x : X) (n : ℕ), 0 < n → s^[n] x = x → x = p) → ∀ (S : Set X), (∀ x ∈ S, s x ∈ S) → S.Subsingleton ∨ S.Infinite) → ZeroParadox.ExcludedMiddle"
         },
         {
+          "decl": "#check @ZeroParadox.swapRel_no_invariant_section index line (§ V)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0b607850763e5ce9fc2357408f946b9aa02910dc49ae7dfe0ab556c7a710287e",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "reconstruct-9b31260b5e00",
+              "disposition": "applied",
+              "line_sha256": "5fe84886f7f89b462000f84a4dc54aaf627ce748a0853f2efa7aa579dac66e6d",
+              "reason": "fixed at ZeroParadox/Category/ChoiceCannotBe.lean blob 2fed4218 (commit f515cf16) L897: the Statement gloss now reads 'on a type with a point, no section is fixed by a `σ` with no fixed point', matching the elaborated #check (DC-1) of swapRel_no_invariant_section, whose binder (x : X) is the point; the Empty control (ChoiceSymmetry L72, re-elaborated as zpExample_L72) is excluded by it. Verified by run reconstruct-9b31260b5e00.",
+              "utc": "2026-12-19T18:53:48+00:00"
+            }
+          ],
+          "git_blob_id": "4124e9c4e4c3d50ab4b60a1472c067239eec56ff",
+          "id": "reconstruct-3cadef9facd4#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "DROPPED HYPOTHESIS in a Statement gloss (detector DC-1, read the elaborated #check): the gloss omits the point `x : X` (X inhabited). Without it the sentence is false: on `Empty`, `id` fixes no point and a section with `id ∘ s = s` exists -- the module's own control, re-elaborated as zpExample_L67 at ChoiceSymmetry.lean L67. The declaration's docstring and ChoiceSymmetry.md both state the hypothesis ('and `X` has a point'); only the index one-liner drops it. ORDINARY (index gloss, the declaration and its docstring are right).",
+          "line": 889,
+          "line_sha256": "0b607850763e5ce9fc2357408f946b9aa02910dc49ae7dfe0ab556c7a710287e",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "prose": "#check @ZeroParadox.swapRel_no_invariant_section -- Statement: no section is fixed by a free `σ`",
+          "registry_id": null,
+          "registry_id_reason": "prose location (index comment), not a declaration",
+          "run_id": "reconstruct-3cadef9facd4",
+          "signature": "ZeroParadox.swapRel_no_invariant_section : ∀ {X : Type u_1} (σ : X → X), (∀ (x : X), σ x ≠ x) → ∀ (x : X), ¬∃ s, (∀ q, Quot.mk (SwapRel σ) (s q) = q) ∧ ∀ q, σ (s q) = s q"
+        },
+        {
+          "decl": "§ V section header (pointer block)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "10ccb5bb254dfe5aed25135607af8dad904241078867d51d39b80b2ae177c3de",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "reconstruct-9b31260b5e00",
+              "disposition": "applied",
+              "line_sha256": "332bc7f42d3ed32a215956f2b85cf0c5b2ed9d433fd8347494cb8157822863a1",
+              "reason": "fixed at ZeroParadox/Category/ChoiceCannotBe.lean blob 2fed4218 (commit f515cf16) L840-842: the section V header now confines the reduction claim to 'Each row before the closing `Reading:`' and says 'the block after it states the split as symmetry, with no reduction'; the symmetry block now sits after the Reading (L889-898), so the Reading's 'these reductions' covers only reduction rows. Read against the elaborated #check lines (DC-1). Verified by run reconstruct-9b31260b5e00.",
+              "utc": "2026-12-19T18:53:48+00:00"
+            }
+          ],
+          "git_blob_id": "4124e9c4e4c3d50ab4b60a1472c067239eec56ff",
+          "id": "reconstruct-3cadef9facd4#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "UNIVERSAL CLAIM MADE FALSE BY THE RANGE (detector DC-1): the § V header (unchanged) says every row pairs a per-instance member with the uniform principle's REDUCTION; the row added in this range (L883-889) is, by its own gloss, 'symmetry, not a taboo': its uniform leg `not_supports_nat` is a choice-free non-existence-of-support theorem, not a reduction to EM/WEM/a taboo. The Reading at L890 ('these reductions are ... Brouwerian counterexamples') now directly follows that non-reduction row. ORDINARY (the row self-flags the exception; no mathematics misstated).",
+          "line": 840,
+          "line_sha256": "10ccb5bb254dfe5aed25135607af8dad904241078867d51d39b80b2ae177c3de",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "prose": "Each row pairs a per-instance member with the uniform principle's reduction.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (section header), not a declaration",
+          "run_id": "reconstruct-3cadef9facd4",
+          "signature": "ZeroParadox.not_supports_nat : ∀ (S : List (ℕ × Bool)) (f : ↑Set.univ → Bool), ¬MulAction.Supports (PairFlip ℕ) {a | a ∈ S} f  (propext, Quot.sound; no reduction to a taboo)"
+        },
+        {
           "decl": "module header (Engineer's Take)",
           "diff_kind": "scope_widened",
           "dispositions": [
@@ -503220,6 +503526,62 @@
           "run_id": "gate-reconstruct-2026-12-18-turnorder-r1",
           "skipped": [],
           "started_utc": "2026-12-19T02:47:32+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "ce96cd4b4bfbda74d2e8f0ce48526138edf0b0e1",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "4124e9c4e4c3d50ab4b60a1472c067239eec56ff",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "094ab8f8d137352e70b666b7a6683c48b4b857d2",
+              "path": "ZeroParadox/Category/ChoiceSymmetry.lean"
+            }
+          ],
+          "finished_utc": "2026-12-19T18:34:48+00:00",
+          "line_sha256": "a6e7c72e4b8b2878f68e39eada9f7c8759193486594f93ff00d3aef7ca419642",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "3eb9dc35b502b8790805d074d7c7faf05845bbad",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/3eb9dc35b502b8790805d074d7c7faf05845bbad.md"
+          },
+          "run_id": "reconstruct-3cadef9facd4",
+          "skipped": [],
+          "started_utc": "2026-12-19T00:00:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "f515cf163347a4965c2410c2b5361e01781aecf0",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "2fed4218caefcec1563ea7839a4c87e493847833",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "67620f01565b0b54299b10278c7ba556a4393546",
+              "path": "ZeroParadox/Category/ChoiceSymmetry.lean"
+            }
+          ],
+          "finished_utc": "2026-12-19T18:53:48+00:00",
+          "line_sha256": "6a7b7966161fdf9301c4c5969b530c436cb4bfd48f25618120771d605b77e3e0",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "ee61c52fa19bf8a191342898de39083a975c74c3",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/ee61c52fa19bf8a191342898de39083a975c74c3.md"
+          },
+          "run_id": "reconstruct-9b31260b5e00",
+          "skipped": [],
+          "started_utc": "2026-12-19T18:51:35+00:00"
         }
       ],
       "schema_version": "1"
@@ -503900,8 +504262,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7054,
-        "files": 311
+        "declarations": 7063,
+        "files": 312
       },
       "entries": [
         {
@@ -506822,7 +507184,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -508017,7 +508379,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -514396,6 +514758,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0a2a3b12-5c0f-4731-9b0c-165f9aa48b5f",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PairFlip.instSMulTest",
+            "short": "instSMulTest"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PairFlip.instSMulTest",
+            "short": "instSMulTest",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0a3562dd-ea47-4fe8-9b92-6cf240e76ceb",
           "new": {
             "file": "ZeroParadox/Category/DiagonalWitness.lean",
@@ -515424,7 +515823,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -515552,7 +515951,7 @@
           "id": "0aef8b0d-9ab0-4654-9610-39d1390d8527",
           "new": {
             "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
-            "namespace": "ZeroParadox.PairFlip",
+            "namespace": "ZeroParadox",
             "qualified": "ZeroParadox.PairFlip.at",
             "short": "at"
           },
@@ -515574,7 +515973,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -519859,7 +520258,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -539028,7 +539427,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -544298,7 +544697,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553647,6 +554046,41 @@
             ]
           },
           "reason": "KleeneChoiceFree: code-form Kleene second recursion theorem with choice-free proofs, clean re-proofs of Mathlib pairing/sqrt/eval lemmas, statement controls",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "313f29ec-08dc-422e-8fdb-991eba4ca268",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwap_ne",
+            "short": "poleOrbitSwap_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwap_ne",
+            "short": "poleOrbitSwap_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "PoleChartSelection § I.b (2026-12-19): rInv restricted to the pole orbit {∞, 0} of Sphere fixes neither point, so no section of its quotient is rInv-fixed (swapRel_no_invariant_section); the INVERSION witness, two distinct points exchanged, not the coincidence; footprint is the carrier ℚ_[2]'s",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -567925,7 +568359,7 @@
           "id": "4020d3ff-bd78-4b45-8855-59782f4bdeb0",
           "new": {
             "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
-            "namespace": "ZeroParadox.PairFlip",
+            "namespace": "ZeroParadox",
             "qualified": "ZeroParadox.PairFlip.instSMulPair",
             "short": "instSMulPair"
           },
@@ -567947,7 +568381,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -583743,7 +584177,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -583927,7 +584361,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -612442,7 +612876,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -617562,6 +617996,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7181c111-8932-4719-9798-c6dbaa59b588",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.notSupportsFinsetValNatStatement",
+            "short": "notSupportsFinsetValNatStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.notSupportsFinsetValNatStatement",
+            "short": "notSupportsFinsetValNatStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7183fa0d-0780-45c7-99e7-5346efd508a7",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -621235,7 +621706,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -624461,7 +624932,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -630810,6 +631281,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7efd14e2-9330-4fc4-af59-b925c721c978",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_fires_once",
+            "short": "not_supports_fires_once"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_fires_once",
+            "short": "not_supports_fires_once",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7f03eeb7-c7e4-4dc7-90cf-4998c42b830e",
           "new": {
             "file": "ZeroParadox/Algebra/WheelFrac.lean",
@@ -632963,7 +633469,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -633259,6 +633765,41 @@
             ]
           },
           "reason": "QubitInterference: real Hadamard vs fair-coin step, orthostochastic matrices, Hadamard line exchange, fullMix bridge (scope ruling Tim 2026-12-05: shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "80effed8-6b9c-4c76-8b08-502fda6da680",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwap_no_invariant_section",
+            "short": "poleOrbitSwap_no_invariant_section"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwap_no_invariant_section",
+            "short": "poleOrbitSwap_no_invariant_section",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "PoleChartSelection § I.b (2026-12-19): rInv restricted to the pole orbit {∞, 0} of Sphere fixes neither point, so no section of its quotient is rInv-fixed (swapRel_no_invariant_section); the INVERSION witness, two distinct points exchanged, not the coincidence; footprint is the carrier ℚ_[2]'s",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -647688,7 +648229,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -652780,6 +653321,41 @@
             ]
           },
           "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9538fa51-80a6-423d-94f3-ce65ab0976e7",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_iff_dependsOn",
+            "short": "supports_iff_dependsOn"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_iff_dependsOn",
+            "short": "supports_iff_dependsOn",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -662103,7 +662679,7 @@
           "id": "9dcbf8fb-51d9-4e8b-931c-f66f4744f09c",
           "new": {
             "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
-            "namespace": "ZeroParadox.PairFlip",
+            "namespace": "ZeroParadox",
             "qualified": "ZeroParadox.PairFlip.instSMulSelector",
             "short": "instSMulSelector"
           },
@@ -662125,7 +662701,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -680183,7 +680759,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -685577,7 +686153,7 @@
               "scaffolding"
             ]
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -687949,7 +688525,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -689989,7 +690565,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -696441,6 +697017,43 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bf23245a-b743-4856-9e5c-b1b56106592d",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwap",
+            "short": "poleOrbitSwap"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwap",
+            "short": "poleOrbitSwap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "PoleChartSelection § I.b (2026-12-19): rInv restricted to the pole orbit {∞, 0} of Sphere fixes neither point, so no section of its quotient is rInv-fixed (swapRel_no_invariant_section); the INVERSION witness, two distinct points exchanged, not the coincidence; footprint is the carrier ℚ_[2]'s",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -747249,6 +747862,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "edf7b5af-1005-4074-843e-6a7081207ea0",
+          "new": {
+            "file": "ZeroParadox/Information/CrossingTrials.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.continuous_iff_exists_list_supports",
+            "short": "continuous_iff_exists_list_supports"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/CrossingTrials.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.continuous_iff_exists_list_supports",
+            "short": "continuous_iff_exists_list_supports",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "CrossingTrials § IX (2026-12-19): a Boolean test on ℕ → Bool is continuous iff a list supports it under the flips of coordinates (PairFlip ℕ by precomposition), composing the prefix pair with supports_iff_dependsOn (ChoiceSymmetry § III); STATEMENT-CARRIED through Continuous",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "edfc293b-8259-4a65-b523-83e2d8daf158",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -747463,7 +748111,7 @@
             "object": [],
             "role": []
           },
-          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -752563,6 +753211,41 @@
             ]
           },
           "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f399621f-58e1-4e2e-bc5e-0427be49a763",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_finset_val_nat",
+            "short": "not_supports_finset_val_nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_finset_val_nat",
+            "short": "not_supports_finset_val_nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null

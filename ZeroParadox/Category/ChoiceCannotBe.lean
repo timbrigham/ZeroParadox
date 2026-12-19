@@ -262,6 +262,10 @@ example :
 -- computable implies continuous, so no machine computes that total test either.
 #check @ZeroParadox.no_continuous_test_fires_once
 #check @ZeroParadox.not_continuousAt_bot_of_decides_fires_once -- Statement: discontinuous at ⊥
+-- Statement: the same test as symmetry: under the flips of coordinates no list supports it
+-- (`ZeroParadox/Category/ChoiceSymmetry.lean` § III).
+#check @ZeroParadox.not_supports_fires_once
+#check @ZeroParadox.continuous_iff_exists_list_supports -- Statement: continuous iff a list supports it
 
 /-! ## § III. What IS established about choice here
 
@@ -837,9 +841,10 @@ example : ∀ (β : Type) [PartialOrder β] [BoundedOrder β], (⊥ : β) ⋖ �
 
 /-! ## § V. Per instance free, uniform a taboo — pointers
 
-Each row before the closing `Reading:` pairs a per-instance member with the uniform principle's
-reduction; the block after it states the split as symmetry, with no reduction. Pointers only; the
-uniform legs proved by anonymous `example` are cited by section. -/
+Each row before the Brouwerian-counterexample `Reading:` pairs a uniform principle's reduction with
+a per-instance member, except the corner row, whose second member is a classical proof; the block
+after that `Reading:` states the split as symmetry, with no reduction. Pointers only; the uniform
+legs proved by anonymous `example` are cited by section. -/
 
 -- Statement: chart selection: free given a point (`chart_selection_is_freeG`, § I); uniform at the
 -- stipulated pole, the fragment (`uniformChartSelection_iff_choiceFragment`, § III).
@@ -886,8 +891,8 @@ uniform legs proved by anonymous `example` are cited by section. -/
 -- *Constructive Reverse Mathematics*, arXiv:1804.05495v3, p. 6, PDF page 7; cited, not claimed). No count of rows is
 -- recorded (`ZeroParadox/Category/ChoiceCannotBe.md` § "No count is recorded here").
 
--- The same split as symmetry, with no reduction to a taboo: a finite subfamily's selector is fixed
--- once finitely many pairs are, a selector of the whole family over ℕ by no list of them
+-- Reading: the same split as symmetry, with no reduction to a taboo: a finite subfamily's selector is
+-- fixed once finitely many pairs are, a selector of the whole family over ℕ by no list of them
 -- (`ZeroParadox/Category/ChoiceSymmetry.lean`; no independence result).
 -- Statement: a list supports a selector of pairs iff it meets every pair; so a finite subfamily's
 -- selector is finitely supported and no selector over ℕ is.
@@ -896,6 +901,12 @@ uniform legs proved by anonymous `example` are cited by section. -/
 #check @ZeroParadox.not_supports_nat -- Statement: no list supports a selector over ℕ
 -- Statement: on a type with a point, no section is fixed by a `σ` with no fixed point.
 #check @ZeroParadox.swapRel_no_invariant_section
+-- Statement: at the pole orbit `{∞, 0}` of `Sphere`, `rInv` fixes neither point, so no section of its
+-- quotient is fixed by `rInv` (`ZeroParadox/Valuation/PoleChartSelection.lean`); the INVERSION
+-- witness, two distinct points exchanged, not the coincidence.
+#check @ZeroParadox.poleOrbitSwap_no_invariant_section
+-- Statement: a set supports a test on tapes iff the test depends only on the coordinates it meets.
+#check @ZeroParadox.supports_iff_dependsOn
 
 /-! ## § VI. Exact calibrations — pointers
 
