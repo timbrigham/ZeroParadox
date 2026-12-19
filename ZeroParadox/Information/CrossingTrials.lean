@@ -701,6 +701,12 @@ theorem continuous_iff_exists_list_supports (f : (ℕ → Bool) → Bool) :
     refine continuous_of_prefixDetermined f ⟨N, fun w w' h => ?_⟩
     exact (supports_iff_dependsOn _ f).1 hS fun i ⟨a, ha, hai⟩ => hai ▸ h _ (hN a ha)
 
+/-- `Statement:` the statement of `continuous_iff_exists_list_supports`, as a bare proposition (its
+statement control). -/
+def ContinuousIffSupportsStatement : Prop :=
+  ∀ f : (ℕ → Bool) → Bool,
+    Continuous f ↔ ∃ S : List (ℕ × Bool), MulAction.Supports (PairFlip ℕ) {a | a ∈ S} f
+
 /-- **`Statement:` the tapes that fired at least once form an open set.** The set is
 `trials_fires_once`'s; it is not closed (the never-fired CONTROL `example`). -/
 theorem isOpen_fires_once : IsOpen {w : ℕ → Bool | ∃ k, w k = true} := by
@@ -836,9 +842,12 @@ open ZeroParadox
 #print axioms prefixDetermined_of_continuous
 #print axioms continuous_of_prefixDetermined
 #print axioms continuous_iff_exists_list_supports
+#print axioms ContinuousIffSupportsStatement
 #print axioms isOpen_fires_once
 #print axioms not_continuousAt_bot_of_decides_fires_once
 #print axioms no_continuous_test_fires_once
 #print axioms ContinuousTestStatement
+-- The topology on `Bool`, which `Continuous` and `IsOpen` on `ℕ → Bool` reach.
+#print axioms instTopologicalSpaceBool
 
 end PurityCheck

@@ -157,14 +157,38 @@ theorem chart_selection_is_freeG {X : Type*} (x₀ : X) :
   ⟨poleSelectG x₀, fun _ hs => poleSelectG_mem_orbit x₀ hs, fun _ hs _ ht =>
     poleSelectG_constant_on_orbit x₀ hs ht⟩
 
+/-- `Statement:` the swap of `∞` and `some x₀` on the pole orbit `{∞, x₀}` of `OnePoint X`, by the
+constructor match `isInftyG`. -/
+def poleOrbitSwapG {X : Type*} (x₀ : X) : ↥(poleOrbitG x₀) → ↥(poleOrbitG x₀) := fun s =>
+  if isInftyG s.1 then ⟨OnePoint.some x₀, Or.inr rfl⟩ else ⟨∞, Or.inl rfl⟩
+
+/-- `Statement:` the swap fixes neither point of the pole orbit `{∞, x₀}`. -/
+theorem poleOrbitSwapG_ne {X : Type*} (x₀ : X) (s : ↥(poleOrbitG x₀)) :
+    poleOrbitSwapG x₀ s ≠ s := by
+  intro h
+  have h' := congrArg Subtype.val h
+  rcases s with ⟨s, hs⟩
+  rcases hs with e | e <;> subst e
+  · exact infty_ne_floorG x₀ h'.symm
+  · exact infty_ne_floorG x₀ h'
+
+/-- `Statement:` CONTROL for § I.b's `poleOrbitSwap_no_invariant_section`: on the pole orbit of any
+`OnePoint X`, no section of the quotient by the swap is fixed by the swap. -/
+theorem poleOrbitSwapG_no_invariant_section {X : Type*} (x₀ : X) :
+    ¬ ∃ s : Quot (SwapRel (poleOrbitSwapG x₀)) → ↥(poleOrbitG x₀),
+      (∀ q, Quot.mk _ (s q) = q) ∧ ∀ q, poleOrbitSwapG x₀ (s q) = s q :=
+  swapRel_no_invariant_section _ (poleOrbitSwapG_ne x₀) ⟨∞, Or.inl rfl⟩
+
 /-! ## § I.b — Instantiation at the framework's built pole
 
 `Sphere = OnePoint ℚ_[2]`, floor `OnePoint.some (0 : ℚ_[2])`, exchanged by `rInv` (`rInv_swaps`).
-
-Every statement below measures `[propext, Classical.choice, Quot.sound]`. That footprint is **`ℚ_[2]`'s**,
-not selection's: `ℚ_[2]` is a Cauchy completion whose `Zero` instance is already noncomputable and
-classical. § I.a is the same content with the carrier abstracted, and it is axiom-free — that is the
-control which makes this attribution checkable rather than asserted. -/
+Every statement below measures `[propext, Classical.choice, Quot.sound]`, the footprint of **`ℚ_[2]`**
+(a Cauchy completion whose `Zero` is classical), not of selection: § I.a, the carrier abstracted, is
+axiom-free, the swap included (`poleOrbitSwapG_no_invariant_section`). "Invariant" has two senses
+below: `poleSelect_rInv_invariant` is under PRECOMPOSITION, `poleSelect (rInv s) = poleSelect s`;
+`poleOrbitSwap_no_invariant_section` denies it under POSTCOMPOSITION, `poleOrbitSwap (s q) = s q`.
+Both hold: the selector is constant on the orbit, and `rInv` moves the point it selects
+(`poleOrbitSwap_ne`). -/
 
 /-- The floor of the built sphere. `noncomputable` because `(0 : ℚ_[2])` is. -/
 noncomputable def floorPole : Sphere := OnePoint.some (0 : ℚ_[2])
@@ -366,6 +390,9 @@ open ZeroParadox
 #print axioms poleSelectG_mem_orbit
 #print axioms poleSelectG_constant_on_orbit
 #print axioms chart_selection_is_freeG
+#print axioms poleOrbitSwapG
+#print axioms poleOrbitSwapG_ne
+#print axioms poleOrbitSwapG_no_invariant_section
 
 -- Group B — § I.b, instantiated at `ℚ_[2]`; footprint inherited from the carrier.
 #print axioms floorPole

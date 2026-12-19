@@ -20403,6 +20403,22 @@
           "run_id": "bd-B03a-2026-11-16"
         },
         {
+          "blind_reading": "Matches (fixed-point-freeness from poleOrbitSwap_ne, conclusion from the type); inversion-not-coincidence reading consistent with R-BEDROCK.",
+          "decl": "#check poleOrbitSwap_no_invariant_section (gloss L904-906)",
+          "elaborated_type": "see PoleChartSelection decl line",
+          "git_blob_id": "ba6c5618095e210341a2ddb3a54180f72eb65424",
+          "id": "0b7f6658-4967-58b3-bb62-48df8ffea467",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 904,
+          "line_sha256": "ee2e35f51947b580159d4f4a4a2dab7a680adbf25dca19e6ec82a41b85978051",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "#check gloss line, not a declaration",
+          "run_id": "reconstruct-fd934186d24b"
+        },
+        {
           "blind_reading": "On Fin 3, the map 1 -> 2 (else identity) does not respect the partition {0,1},{2}.",
           "decl": "example@L4107",
           "elaborated_type": "have s := Setoid.ker fun x => decide (x = 2);\n¬(ZeroParadox.Motion.ofFun fun x => if x = 1 then 2 else x).StepCompat s",
@@ -30305,6 +30321,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "Under the xor-flip group acting on tapes, the pointwise stabiliser of S is the flips vanishing on fst''S; invariance under those is dependence on fst''S. Fully general in ι, β. Docstring matches; root DependsOn is Mathlib's.",
+          "decl": "ZeroParadox.supports_iff_dependsOn",
+          "elaborated_type": "∀ {ι β} (S : Set (ι × Bool)) (g : (ι → Bool) → β), MulAction.Supports (PairFlip ι) S g ↔ DependsOn g (Prod.fst '' S) (axioms: propext, Quot.sound)",
+          "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+          "id": "114e7f07-c1a2-51e5-9218-330fc8dfcb30",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "409091ce51904e0ad43286a03bf011837561d2a3b0e65f68acb6ba8f278f1d03",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "9538fa51-80a6-423d-94f3-ce65ab0976e7",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "Conjunction: in any category carrying the ZPCategory structure, an object not isomorphic to the chosen initial object has no morphism into it (the ax_g2 field restated); and circPartial n = n (surprisal is the identity cast) is unbounded in R (Archimedean property).",
@@ -51681,6 +51713,22 @@
           "registry_id": "8c2c0ab1-c890-4ff7-a73e-2c16c3d963dd",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP5-2026-11-20"
+        },
+        {
+          "blind_reading": "Statement control, identical to the theorem's type. Matches.",
+          "decl": "ZeroParadox.notSupportsFinsetValNatStatement",
+          "elaborated_type": "Prop := ∀ (S : Finset (ℕ × Bool)) (f : ↑Set.univ → Bool), ¬MulAction.Supports (PairFlip ℕ) {a | a ∈ S.val} f (axioms: propext, Quot.sound)",
+          "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+          "id": "1d7ffc4c-7d43-5612-b1d2-e8eab7f89ed5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e2851f09b35290470d324b3b2cd260a393f586e4b8f8278467a6f5632e9e14fd",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "7181c111-8932-4719-9798-c6dbaa59b588",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "Some motion on N has some 1 as a stage closure of the empty set without 1 being a landing.",
@@ -82387,6 +82435,22 @@
           "run_id": "bd-Q2-2026-11-16"
         },
         {
+          "blind_reading": "rInv restricted to poleOrbit = poleOrbitG 0 = {∞, some 0}; well-defined by rInv_infty / rInv_zero. Docstring matches.",
+          "decl": "ZeroParadox.poleOrbitSwap",
+          "elaborated_type": "↑poleOrbit → ↑poleOrbit := fun s => ⟨rInv ↑s, _⟩ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "d4f634b0bce841e91db488cd7d45c3bccb3bbf89",
+          "id": "2feca6ae-4412-5be6-b416-7a3ca64c9632",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9afa8d0d9a8005db951b095eaa9e5271772ccd4896cdefc104acaaed0f721a63",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "bf23245a-b743-4856-9e5c-b1b56106592d",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
+        },
+        {
           "blind_reading": "Total selectors for every Prop-valued step on ℕ imply LPO.",
           "decl": "example@L1429",
           "elaborated_type": "(∀ (s : ℕ → ℕ → Prop), (ZeroParadox.Motion.ofTotal id ⋯ s).SelectedTotal) → ZeroParadox.LPO",
@@ -105313,6 +105377,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-DCBP2-2026-11-22"
+        },
+        {
+          "blind_reading": "'the same test as symmetry: under the flips of coordinates no list supports it' matches the type.",
+          "decl": "#check not_supports_fires_once (gloss L265-266)",
+          "elaborated_type": "see ChoiceSymmetry decl line",
+          "git_blob_id": "ba6c5618095e210341a2ddb3a54180f72eb65424",
+          "id": "3cfccb6c-f9de-5680-ba75-5b1e2bb7f43d",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 265,
+          "line_sha256": "fb67ea1aa4e2f9bdb1ebf2f6a7d13c9044d6b07d024dea47c29e32ba4d811250",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "#check gloss line, not a declaration",
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "Every proposition is a double-negation landing iff excluded middle.",
@@ -148611,6 +148691,22 @@
           "run_id": "rc-d172aa5d-DIEP6-2026-11-22"
         },
         {
+          "blind_reading": "'a set supports a test on tapes iff the test depends only on the coordinates it meets' matches.",
+          "decl": "#check supports_iff_dependsOn (gloss L908)",
+          "elaborated_type": "see ChoiceSymmetry decl line",
+          "git_blob_id": "ba6c5618095e210341a2ddb3a54180f72eb65424",
+          "id": "55790a3f-a5b9-5814-9b92-caf2a12b4e5d",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 908,
+          "line_sha256": "1f6f04eb5bc0bd220617a553e4937704ee01068c4b45bcd25e2aab516631fa87",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "#check gloss line, not a declaration",
+          "run_id": "reconstruct-fd934186d24b"
+        },
+        {
           "blind_reading": "The law of (X0,X1) is mu composed with K.",
           "decl": "ZeroParadox.chainLaw_pair",
           "elaborated_type": "∀ {α : Type u_1} [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α)\n  [MeasureTheory.IsProbabilityMeasure μ] (K : ProbabilityTheory.Kernel α α)\n  [inst_2 : ProbabilityTheory.IsMarkovKernel K],\n  MeasureTheory.Measure.map (fun x => (x 0, x 1)) (ZeroParadox.chainLaw μ K) = μ.compProd K",
@@ -165057,6 +165153,22 @@
           "registry_id": "bed7c58b-6697-4e1b-b6a2-64dbec5150af",
           "registry_id_reason": null,
           "run_id": "bd-M4-2026-11-16"
+        },
+        {
+          "blind_reading": "A decider of 'some coordinate true' has no finite (list) support. Docstring's witnesses (all-false tape = ⊥ of ℕ → Bool pointwise; the tape true only at a bound N) are those used. Matches.",
+          "decl": "ZeroParadox.not_supports_fires_once",
+          "elaborated_type": "∀ (f : (ℕ → Bool) → Bool), (∀ w, f w = true ↔ ∃ k, w k = true) → ∀ (S : List (ℕ × Bool)), ¬MulAction.Supports (PairFlip ℕ) {a | a ∈ S} f (axioms: propext, Quot.sound)",
+          "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+          "id": "5e4baa92-e479-5f07-a0f6-fcd73f817764",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "653b2021396c50be54e5321936a97a8e2013dbe4a7cf8f7b03334d9db9a3494d",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "7efd14e2-9330-4fc4-af59-b925c721c978",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "Between graph-of-a-function systems, being a step homomorphism is exactly semiconjugacy f ∘ g = h ∘ f.",
@@ -200001,6 +200113,22 @@
           "registry_id": "2701d0b1-590d-4151-accb-ec9b73030069",
           "registry_id_reason": null,
           "run_id": "bd-M5-2026-11-16"
+        },
+        {
+          "blind_reading": "Action on tests by precomposition with the coordinatewise xor. Docstring formula matches the elaborated body exactly. No instance overlap with instSMulSelector (domain ↑T is a subtype of ι, never ι → Bool).",
+          "decl": "ZeroParadox.PairFlip.instSMulTest",
+          "elaborated_type": "(ι β : Type) → SMul (PairFlip ι) ((ι → Bool) → β) := { smul := fun π g w => g fun i => w i ^^ π.bits i } (axioms: none)",
+          "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+          "id": "7285941b-48f8-50a1-bfe5-11153bafa23a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "498e1e0cb253e5632540a7546580965e6c657164df437c3f89dae50ec8c3d06e",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "0a2a3b12-5c0f-4731-9b0c-165f9aa48b5f",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "A point can be a closure fixed point and still leave.",
@@ -239201,6 +239329,22 @@
           "registry_id": "8d5081f0-5247-426a-b561-a96e5bbe4baa",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP3-2026-11-22"
+        },
+        {
+          "blind_reading": "The two orbit points share a class. Statement comment matches.",
+          "decl": "example@L224",
+          "elaborated_type": "∀ (s : ↑poleOrbit), Quot.mk (SwapRel poleOrbitSwap) (poleOrbitSwap s) = Quot.mk (SwapRel poleOrbitSwap) s (re-elaborated as zpExample_L224)",
+          "git_blob_id": "d4f634b0bce841e91db488cd7d45c3bccb3bbf89",
+          "id": "894c8835-1619-5eef-8073-04e5f327c3c8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 224,
+          "line_sha256": "8654177abbaed4b1cb7519020f4624389c8f57c6949833ced872c6516bb4cc0f",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "monotone map on a complete lattice: unique fixed point iff lfp = gfp.",
@@ -299635,6 +299779,22 @@
           "run_id": "rc-55e0da61-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "Definitional restatement of not_supports_finset_nat via multiset membership; drops the statement-level choice carried by Finset.instSetLike. Docstring matches.",
+          "decl": "ZeroParadox.not_supports_finset_val_nat",
+          "elaborated_type": "∀ (S : Finset (ℕ × Bool)) (f : ↑Set.univ → Bool), ¬MulAction.Supports (PairFlip ℕ) {a | a ∈ S.val} f (axioms: propext, Quot.sound)",
+          "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+          "id": "abbff3f7-2c72-5463-970f-bca171dedd9c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "40c9590efc3a94493dd47c4e94806c83acec83f70c2a72d919b9a55f453cb40b",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": "f399621f-58e1-4e2e-bc5e-0427be49a763",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
+        },
+        {
           "blind_reading": "Predicate classifying an order relation by two booleans: whether a least element exists and whether a greatest exists.",
           "decl": "ZeroParadox.PoleEnds",
           "elaborated_type": "(α : Type u) → [LE α] → Bool → Bool → Prop",
@@ -308723,6 +308883,22 @@
           "run_id": "rc-c8a2c52d-DCBP1-2026-11-18"
         },
         {
+          "blind_reading": "A test supported by ∅ is constant. Matches.",
+          "decl": "example@L314",
+          "elaborated_type": "∀ {ι β} (g : (ι → Bool) → β), MulAction.Supports (PairFlip ι) ∅ g → ∀ (w w' : ι → Bool), g w = g w' (re-elaborated as zpExample_L314)",
+          "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+          "id": "b0ac1432-11f0-5ab6-af9b-c9946b9676fa",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 314,
+          "line_sha256": "f1262c93a9d4c8149aefb4a5904b5a3ee225aaf1275dde009be14f63417ff759",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-fd934186d24b"
+        },
+        {
           "blind_reading": "On extended naturals, swapping 0 and 1 is not monotone yet fixes 2.",
           "decl": "example@L2594",
           "elaborated_type": "have f := fun x => if x = 0 then 1 else if x = 1 then 0 else x;\n¬Monotone f ∧ (ZeroParadox.Motion.ofFun f).SelfOnlyAt 2",
@@ -317313,6 +317489,22 @@
           "registry_id": "99bdd000-cebe-4a90-9729-34cdacbaaf07",
           "registry_id_reason": null,
           "run_id": "rc-cfdfd529-Surprisal-2026-11-21"
+        },
+        {
+          "blind_reading": "rInv has no fixed point on the two-point orbit. Docstring 'a swap with no fixed point': the type gives fixed-point-freeness; on a two-element set that is the swap, so the wording is exact.",
+          "decl": "ZeroParadox.poleOrbitSwap_ne",
+          "elaborated_type": "∀ (s : ↑poleOrbit), poleOrbitSwap s ≠ s (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "d4f634b0bce841e91db488cd7d45c3bccb3bbf89",
+          "id": "b5a72594-ca49-5ae2-b6f7-8d21b3dd5f8d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "5d0a2e8cf6af53e174685c0388a44a529beb42f49e7b8779f48a0f4786d77bd8",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "313f29ec-08dc-422e-8fdb-991eba4ca268",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "Every landing of a run motion has no step.",
@@ -365164,6 +365356,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP2-2026-11-20"
+        },
+        {
+          "blind_reading": "'continuous iff a list supports it' matches.",
+          "decl": "#check continuous_iff_exists_list_supports (gloss L268)",
+          "elaborated_type": "see CrossingTrials decl line",
+          "git_blob_id": "ba6c5618095e210341a2ddb3a54180f72eb65424",
+          "id": "ca22fb38-4ccd-5474-b94d-e65cbdc337f2",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 268,
+          "line_sha256": "0ab5ee3d2cd50e7d549d88164523c735ce2194384f8bd5f97f2e3a8067a5e665",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "#check gloss line, not a declaration",
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "The ordinal-tower step a -> omega^a is injective, so no ordinal has fan-in.",
@@ -413518,6 +413726,22 @@
           "run_id": "rc-140aea6e-DIEP1-2026-11-19"
         },
         {
+          "blind_reading": "One-element list supports w ↦ w 0. Matches; probe: ∅ does not support it.",
+          "decl": "example@L320",
+          "elaborated_type": "MulAction.Supports (PairFlip ℕ) {a | a ∈ [(0, false)]} fun w => w 0 (re-elaborated as zpExample_L320)",
+          "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+          "id": "e4e24021-c3f0-51d3-a849-eb56ee216de8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 320,
+          "line_sha256": "a83627e218250ab0c2e199826bac87d0cda75702f2add20975b93b5b99b61345",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-fd934186d24b"
+        },
+        {
           "blind_reading": "S n = 4^n with identity index satisfies TracksDepth but not IsDepthChain, so the implication is strict.",
           "decl": "ZeroParadox.tracksDepth_not_isDepthChain",
           "elaborated_type": "(ZeroParadox.TracksDepth (fun n => 2 ^ (2 * n)) fun n => n) ∧\n  ¬ZeroParadox.IsDepthChain (fun n => 2 ^ (2 * n)) fun n => n",
@@ -417244,6 +417468,22 @@
           "registry_id": "62056177-989e-4ce6-bd8c-ba6c47474529",
           "registry_id_reason": null,
           "run_id": "bd-B12-2026-11-16"
+        },
+        {
+          "blind_reading": "Empty set supports every constant test. Matches.",
+          "decl": "example@L309",
+          "elaborated_type": "∀ {ι β} (b : β), MulAction.Supports (PairFlip ι) ∅ fun x => b (re-elaborated as zpExample_L309)",
+          "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+          "id": "e7119695-f3bc-51c9-a19c-dff7e15f0a22",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 309,
+          "line_sha256": "580c8332910c8a90c939ae491d3634323f6d724b112f637e2e64c8053df3c8f9",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "In the 2-adic integers x - x = 0 and its 2-adic additive valuation is top (infinity).",
@@ -436862,6 +437102,22 @@
           "run_id": "rc-d172aa5d-Disjunctive-2026-11-22"
         },
         {
+          "blind_reading": "Instance of swapRel_no_invariant_section at poleOrbitSwap with the point ∞. Docstring matches. Gloss wording collides with poleSelect_rInv_invariant's 'rInv-invariant' (different sense, both true; see ORDINARY observation).",
+          "decl": "ZeroParadox.poleOrbitSwap_no_invariant_section",
+          "elaborated_type": "¬∃ s, (∀ q, Quot.mk (SwapRel poleOrbitSwap) (s q) = q) ∧ ∀ q, poleOrbitSwap (s q) = s q (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "d4f634b0bce841e91db488cd7d45c3bccb3bbf89",
+          "id": "f23c312e-16ca-518f-93a6-4f3d288eba28",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "71bb28d22ce950bd7371f96581ba1f3a4feef3ebf056469defef716b50da1247",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "80effed8-6b9c-4c76-8b08-502fda6da680",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
+        },
+        {
           "blind_reading": "No ordinal successor equals an epsilon number.",
           "decl": "example@L3483",
           "elaborated_type": "∀ (o a : Ordinal.{u}), ¬ZeroParadox.ordinalSuccMotion.step a o.epsilon",
@@ -443084,6 +443340,22 @@
           "registry_id": "43d1c806-d5af-4fb6-ba1b-ef2308d9a84e",
           "registry_id_reason": null,
           "run_id": "bd-Q1-2026-11-16"
+        },
+        {
+          "blind_reading": "On Cantor space, continuity of a Boolean test is finite support under the flips (prefix-determinacy composed with supports_iff_dependsOn). Docstring matches; ℕ → ℕ control at L769-788 shows the Cantor-space restriction is needed.",
+          "decl": "ZeroParadox.continuous_iff_exists_list_supports",
+          "elaborated_type": "∀ (f : (ℕ → Bool) → Bool), Continuous f ↔ ∃ S, MulAction.Supports (PairFlip ℕ) {a | a ∈ S} f (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "d4aea305e97b4e1c7325d39034cb8856cc48bc18",
+          "id": "f5d7d99d-cfca-59e6-9b68-d4727875ade2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "fde2607af386a13bc4d97c846ae9c7847de92267ed1113709532c4260904ff6b",
+          "path": "ZeroParadox/Information/CrossingTrials.lean",
+          "registry_id": "edf7b5af-1005-4074-843e-6a7081207ea0",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-fd934186d24b"
         },
         {
           "blind_reading": "BotCovered alpha holds iff alpha has an atom.",
@@ -503582,6 +503854,42 @@
           "run_id": "reconstruct-9b31260b5e00",
           "skipped": [],
           "started_utc": "2026-12-19T18:51:35+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "4cf5c7a4d44df01cd358bb62943f303c67c20601",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "ba6c5618095e210341a2ddb3a54180f72eb65424",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "debe021423a3e928d120fc324019e2b62e99014d",
+              "path": "ZeroParadox/Category/ChoiceSymmetry.lean"
+            },
+            {
+              "git_blob_id": "d4aea305e97b4e1c7325d39034cb8856cc48bc18",
+              "path": "ZeroParadox/Information/CrossingTrials.lean"
+            },
+            {
+              "git_blob_id": "d4f634b0bce841e91db488cd7d45c3bccb3bbf89",
+              "path": "ZeroParadox/Valuation/PoleChartSelection.lean"
+            }
+          ],
+          "finished_utc": "2026-12-19T20:55:00+00:00",
+          "line_sha256": "5932bf6a42801a089ad77d99936412e332ab53e39fc8410c5fe562f6923977ba",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "e3bc4a9e7769ae2b54c1776fa127309970a5137b",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/e3bc4a9e7769ae2b54c1776fa127309970a5137b.md"
+          },
+          "run_id": "reconstruct-fd934186d24b",
+          "skipped": [],
+          "started_utc": "2026-12-19T20:20:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -504262,7 +504570,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7063,
+        "declarations": 7067,
         "files": 312
       },
       "entries": [
@@ -578024,6 +578332,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4985bb23-613d-4a4a-9b12-8915132521a0",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwapG_ne",
+            "short": "poleOrbitSwapG_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwapG_ne",
+            "short": "poleOrbitSwapG_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Round-0 fix, pole/support arc (2026-12-19): statement control for continuous_iff_exists_list_supports (STATEMENT-CARRIED via Continuous on ℕ → Bool); generic pole-orbit swap on OnePoint X, the no-axiom control for § I.b's poleOrbitSwap statements",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "498f3005-7a72-4251-90f7-d83427194c02",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -587210,6 +587555,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "52286273-4000-4d66-bb4c-4ed7b1c98a3d",
+          "new": {
+            "file": "ZeroParadox/Information/CrossingTrials.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ContinuousIffSupportsStatement",
+            "short": "ContinuousIffSupportsStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/CrossingTrials.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ContinuousIffSupportsStatement",
+            "short": "ContinuousIffSupportsStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Round-0 fix, pole/support arc (2026-12-19): statement control for continuous_iff_exists_list_supports (STATEMENT-CARRIED via Continuous on ℕ → Bool); generic pole-orbit swap on OnePoint X, the no-axiom control for § I.b's poleOrbitSwap statements",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "52295db2-7b22-49a4-a023-6e4755121db1",
           "new": {
             "file": "ZeroParadox/Computability/Occurrence.lean",
@@ -593756,6 +594138,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "58e3eaa5-16a6-44c7-8ccf-e06b5f30bac3",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwapG",
+            "short": "poleOrbitSwapG"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwapG",
+            "short": "poleOrbitSwapG",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Round-0 fix, pole/support arc (2026-12-19): statement control for continuous_iff_exists_list_supports (STATEMENT-CARRIED via Continuous on ℕ → Bool); generic pole-orbit swap on OnePoint X, the no-axiom control for § I.b's poleOrbitSwap statements",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -654808,6 +655227,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "967cb595-1098-4fc2-b31c-3b1deaa958fd",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwapG_no_invariant_section",
+            "short": "poleOrbitSwapG_no_invariant_section"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwapG_no_invariant_section",
+            "short": "poleOrbitSwapG_no_invariant_section",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Round-0 fix, pole/support arc (2026-12-19): statement control for continuous_iff_exists_list_supports (STATEMENT-CARRIED via Continuous on ℕ → Bool); generic pole-orbit swap on OnePoint X, the no-axiom control for § I.b's poleOrbitSwap statements",
           "verify": {
             "axioms": null,
             "sorry_free": null

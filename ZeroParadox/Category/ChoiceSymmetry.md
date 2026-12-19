@@ -29,7 +29,9 @@ Curated results are indexed in `ZeroParadox/Category/ChoiceCannotBe.lean` § V.
   - Control: under the trivial action the empty set supports every selector (the last `example` of
     § II).
 - § III, tests on tapes. A flip acts on `g : (ι → Bool) → β` by precomposition,
-  `(π • g) w = g (fun i => xor (w i) (bits i))`; a tape `ι → Bool` is a selector of the whole family.
+  `(π • g) w = g (fun i => xor (w i) (bits i))`. `Reading:` a tape `w : ι → Bool` is read as the
+  choice of `(i, w i)` from every pair, a selector of the whole family; no declaration identifies
+  the two types.
   - `supports_iff_dependsOn`: `S` supports `g` iff `g` depends only on the coordinates `S` meets,
     `DependsOn g (Prod.fst '' S)` (Mathlib's `DependsOn`, `Mathlib/Logic/Function/DependsOn.lean`).
     Forward: for tapes `w`, `w'` agreeing there, the flip `w xor w'` fixes `S` and moves `w` to `w'`.
@@ -38,10 +40,12 @@ Curated results are indexed in `ZeroParadox/Category/ChoiceCannotBe.lean` § V.
     the list's coordinates agree on them.
   - `continuous_iff_exists_list_supports` (`ZeroParadox/Information/CrossingTrials.lean` § IX): a
     Boolean test on `ℕ → Bool` (product topology) is continuous iff a list supports it. Continuous to
-    supported is `prefixDetermined_of_continuous` (compactness); supported to continuous is
+    supported composes `prefixDetermined_of_continuous` (compactness) with `supports_iff_dependsOn`;
+    supported to continuous composes `exists_fst_bound_list` and `supports_iff_dependsOn` with
     `continuous_of_prefixDetermined`.
-  - Controls: the empty set supports every constant test, and a test it supports is constant; `[(0,
-    false)]` supports `w ↦ w 0` (the three `example`s of § III).
+  - Controls: the empty set supports every constant test, and `[(0, false)]` supports `w ↦ w 0` (the
+    first and third `example`s of § III). `Statement:` a test the empty set supports is constant (the
+    second `example`).
 
 Axiom footprints: the `PurityCheck` section of the Lean file. Every declaration of the file is at
 most `[propext, Quot.sound]` except two, each `[propext, Classical.choice, Quot.sound]`:
@@ -54,11 +58,14 @@ its statement control `notSupportsFinsetNatStatement`. The list form's control
 supports are lists. The restatement with membership in the underlying multiset, `a ∈ S.val`, is
 `not_supports_finset_val_nat`, `[propext, Quot.sound]`, with its statement control
 `notSupportsFinsetValNatStatement` at the same pair: a restatement in the STATEMENT-CARRIED bin's
-sense, holding without choice. `continuous_iff_exists_list_supports` measures the triple; its
-statement mentions `Continuous` on `ℕ → Bool`, and the bare `∃ f, Continuous f` there,
-`ContinuousTestStatement`, measures the same triple (`ZeroParadox/Information/CrossingTrials.md`
-§ IX); no statement control of its own is recorded. Both directions of `supports_iff_dependsOn` and
-`not_supports_fires_once` measure `[propext, Quot.sound]`.
+sense, holding without choice. `continuous_iff_exists_list_supports` measures the triple, and so
+does its statement control `ContinuousIffSupportsStatement`
+(`ZeroParadox/Information/CrossingTrials.lean` § IX): STATEMENT-CARRIED. The statement mentions
+`Continuous` on `ℕ → Bool`, and Mathlib's `instTopologicalSpaceBool` measures the same triple
+(printed in that file's `PurityCheck`); the supports side uses only `MulAction.Supports` over a list,
+and `notSupportsNatStatement`, a statement built from list supports alone, measures no axioms. Both
+directions of
+`supports_iff_dependsOn` and `not_supports_fires_once` measure `[propext, Quot.sound]`.
 
 `Statement:` a flip keeps every element in its pair (`pairFlip_fst`). For `[DecidableEq ι]` and an
 index set `T` with a point `i`, no selector is fixed by every flip, and the flip of the pair over `i`
@@ -66,15 +73,17 @@ moves every selector (the two `example`s after `supports_meets_pair`; the first 
 `supports_meets_pair` at the empty support). At the boundary, `T` empty, every selector is fixed by
 every flip (the `example` after those).
 
-`Statement:` CARRIER: the three `example`s above, read as one truth value that turns on the index set.
+`Statement:` CARRIER: the three `example`s above. `Reading:` one truth value that turns on the
+index set.
 
 `Statement:` INVERSION, at the pole orbit `{∞, 0}` of `Sphere` (`OnePoint ℚ_[2]`):
 `poleOrbitSwap_no_invariant_section` (`ZeroParadox/Valuation/PoleChartSelection.lean`) is
 `swapRel_no_invariant_section` at `rInv` restricted to the orbit, which fixes neither point
 (`poleOrbitSwap_ne`). Two distinct points exchanged, not the coincidence witness of the pole. Its
 footprint, `[propext, Classical.choice, Quot.sound]`, is the carrier's, as for every § I.b statement
-there. `Reading:` contrast `poleSelect_rInv_invariant` in the same file: that selector is constant on
-the `rInv` orbit, `poleSelect (rInv s) = poleSelect s`, which makes it a function of the class;
+there: its statement for the swap of `∞` and `x₀` on the pole orbit `{∞, x₀}` of any `OnePoint X`,
+`poleOrbitSwapG_no_invariant_section` (§ I.a of that file), measures no axioms. `Reading:` contrast
+`poleSelect_rInv_invariant` in the same file: that selector is constant on the `rInv` orbit, `poleSelect (rInv s) = poleSelect s`, which makes it a function of the class;
 `rInv` still moves the point it selects. The condition here, `σ ∘ s = s`, asks that the selected
 point not move.
 
@@ -82,8 +91,10 @@ point not move.
 finite subfamily's selector is fixed once finitely many pairs are fixed, and no selector of the
 whole family is. The test "some coordinate is `true`" is in the same position as a selector of the
 whole family: no list supports it (§ III), and no continuous test decides it
-(`no_continuous_test_fires_once`, `ZeroParadox/Information/CrossingTrials.lean` § IX); by
-`continuous_iff_exists_list_supports` these are one condition on Boolean tests on `ℕ → Bool`.
+(`no_continuous_test_fires_once`, `ZeroParadox/Information/CrossingTrials.lean` § IX).
+
+`Statement:` for Boolean tests on `ℕ → Bool`, list-supported and continuous are one condition:
+`continuous_iff_exists_list_supports`.
 
 ## What this does NOT establish
 
@@ -91,8 +102,12 @@ No independence result. In Lean the selector `fun _ => false` exists for every f
 `Classical.choice` supplies one in general. What is measured is the symmetry of selectors, never
 their existence. That the family of pairs has no choice function in a permutation model, and the
 transfer of such results to ZF, are about models of set theory, and nothing here builds a model.
-Nothing here proves continuous-to-supported without choice: `prefixDetermined_of_continuous` uses
-compactness of `ℕ → Bool` and measures the triple.
+No proof of `continuous_iff_exists_list_supports` as stated can be choice-free: its statement
+control `ContinuousIffSupportsStatement` measures `[propext, Classical.choice, Quot.sound]`, carried
+by `Continuous` on `ℕ → Bool` through the topology on `Bool` (`instTopologicalSpaceBool`), not by
+compactness. Each direction's statement mentions `Continuous` on `ℕ → Bool` too, and
+`continuous_of_prefixDetermined`, which uses no compactness, measures the same triple. A choice-free
+restatement would need a statement of continuity without that instance; none is attempted here.
 
 ## Prior art
 
@@ -161,19 +176,71 @@ compactness of `ℕ → Bool` and measures the triple.
   `is-uniformly-continuous f = Σ s ꞉ BT ℕ , (∀ α α' → α ＝⟦ s ⟧ α' → f α ＝ f α')` on
   `Cantor = ℕ → 𝟚`, agreement at the indices of a finite binary tree, and `is-continuous` on Baire
   space with a list per point. The list supports of § III are a finite set of indices in the same
-  sense; the flip action and `MulAction.Supports` are not in that file. Corpus:
-  `prefixDetermined_of_continuous` and `continuous_of_prefixDetermined`
-  (`ZeroParadox/Information/CrossingTrials.lean` § IX, Weihrauch's Theorem 2.2.6 in its ride-along),
-  which `continuous_iff_exists_list_supports` composes with `supports_iff_dependsOn`; the decidable
-  fan theorem `FTD` (`ZeroParadox/Computability/ArrivalRungs.lean` § III), a bound on a bar over
-  Cantor space, related and not used here. Search hits, not read:
-  C. Swan, arXiv:1702.01556 (Brouwerian counterexamples for nominal sets, Definition 2.1 support);
-  arXiv:2411.06002 Prop. 4.1, arXiv:1703.10007 Lemma 2.30 and arXiv:2209.06017 Lemma 12 (continuity
-  as finite dependence, as reported by theoremsearch). The flips of coordinates on Cantor space with
-  `MulAction.Supports`: not located as of 2026-12-19, searched as follows: the pin's Mathlib and the
-  corpus by grep (`DependsOn`, `Supports`, `finitely supported`, `nominal`, `uniform continuity`);
-  GitHub code search in facebookresearch/atlas-lean and martinescardo/TypeTopology; theoremsearch,
-  three phrasings, one with `formality: "formal"`. Coq/Rocq and Isabelle Nominal2 were not searched.
+  sense; the flip action and `MulAction.Supports` are not in that file.
+  - Earlier Lean formalizations of continuous-to-finitely-dependent, PARTLY VERIFIED (source read at
+    the commit 2026-12-19, type not elaborated here); the credit runs from each to here.
+    TauCetiProject/TauCeti at commit `e9109a66`, `TauCeti/Topology/LocallyConstant/Compact.lean`,
+    `IsLocallyConstant.exists_finset_dependsOn`: "A locally constant function on a compact product
+    depends on only finitely many coordinates", `∃ s : Finset ι, DependsOn f s` under
+    `[CompactSpace (Π i, π i)]`. A continuous Boolean test is locally constant (Mathlib's
+    `IsLocallyConstant.iff_continuous`), so this is the
+    continuous-to-finitely-dependent half of `continuous_iff_exists_list_supports` for every compact
+    product, in the Mathlib `DependsOn` that § III adopts. Ours adds the list form on `ℕ → Bool`, the
+    converse, and the bridge to `MulAction.Supports` under the flips (`supports_iff_dependsOn`).
+    TauCeti at commit `0e9d92a3`, `TauCeti/Examples/Topology/Spectral/Limits/Descent.lean`, an
+    anonymous `example`: every constructible subset of `ℕ → Bool`, in particular every clopen one,
+    is `x ∈ U ↔ (fun i : s ↦ x i) ∈ V` for some `s : Finset ℕ`; and for every `x`, `{x}ᶜ` is open,
+    not compact, and determined by no finite set of coordinates. At `x` the all-`false` tape, ⊥ of
+    `ℕ → Bool`, `{x}ᶜ` is the set of tapes that fired, so that last conjunct is the dependence form
+    of `not_supports_fires_once` (through `supports_iff_dependsOn`), proved the same way, by changing
+    one coordinate outside the finite set. Its finite-coordinate presentation is Mathlib's
+    `Profinite.indexCone_isLimit` (`Mathlib/Topology/Category/Profinite/Product.lean`, at the pin).
+    google-deepmind/formal-papers at commit `6fbdced1`,
+    `PaperLib/Topology/Cardinal/EfimovSupport.lean`, `TopologicalSpace.exists_finite_support_of_isClopen`:
+    every clopen `P` in a product of compact spaces has `B : Finset A` with
+    `∀ x ∈ P, ∀ y, (∀ a ∈ B, y a = x a) → y ∈ P` ("finite coordinate support"); with Mathlib's
+    `continuous_boolIndicator_iff_isClopen` it gives continuous-to-finitely-dependent for Boolean
+    tests.
+  - Support as dependence. A. W. Swan, "An Algebraic Weak Factorisation System on 01-Substitution
+    Sets: A Constructive Proof", J. Logic & Analysis 8:1 (2016), arXiv:1409.1829v2, Lemma 1.8, p. 5,
+    read 2026-12-19. There `Perm(ℕ)`, the finite permutations, acts on uniformly continuous
+    `F : [0,1]^ℕ → X` by `(π · F)(r) := F(r ∘ π)`, `N(X)` is the finitely supported such `F`, and
+    "Let A be a finite subset of N. Then for F ∈ N(X), A is a support for F if and only if for every
+    r, r′ ∈ [0,1]^N if r|_A = r′|_A then F(r) = F(r′)." `supports_iff_dependsOn` has the same
+    statement shape for a different action: the coordinate flips of `ι → Bool` in place of
+    coordinate permutations, any set `S ⊆ ι × Bool` read through `Prod.fst` in place of a finite
+    `A`, and any `g`, with no continuity or finite-support hypothesis. The credit runs from Swan to
+    here.
+  - Continuity as finite dependence. J. M. Swart, *A Course in Interacting Particle Systems*,
+    arXiv:1703.10007v5 (7 Nov 2025), Lemma 2.30, p. 45, read 2026-12-19 ("taken from [SS18, Lemma
+    24]"): for finite `S`, `T` and countable `Λ`, `f : S^Λ → T` is continuous for the product
+    topology iff `ℛ(f)` is finite and `f` agrees on inputs agreeing on `ℛ(f)`, where `j` is
+    `f`-relevant if two inputs differing only at `j` get different values; the proof goes through
+    compactness (Tychonoff). J. N. Latz and J. M. Swart, arXiv:2209.06017v1, Lemma 7 ("Continuous
+    maps"), p. 10, read 2026-12-19, states it for finite discrete `L`, `V` and cites [Swa22, Lemma
+    4.13], an earlier version of the same notes whose numbering was not checked. At `S = T = Bool`,
+    `j` is relevant iff the flip at `j` moves `f`; `continuous_iff_exists_list_supports` has the
+    shape of Lemma 2.30 at `Λ = ℕ`, with a supporting list in place of `ℛ(f)`. The credit runs from
+    Swart to here.
+  - Corpus: `prefixDetermined_of_continuous` and `continuous_of_prefixDetermined`
+    (`ZeroParadox/Information/CrossingTrials.lean` § IX; its ride-along ties
+    `prefixDetermined_of_continuous` to the continuous-to-table direction of Weihrauch's Theorem
+    2.2.6(2)), which `continuous_iff_exists_list_supports` composes with `supports_iff_dependsOn`;
+    the decidable fan theorem `FTD` (`ZeroParadox/Computability/ArrivalRungs.lean` § III), a bound
+    on a bar over Cantor space, related and not used here.
+  - Read and not governing: A. W. Swan, arXiv:1702.01556, Definition 2.1 (support, after Pitts and
+    Gabbay); its subject is Brouwerian counterexamples for least finite support. Search hit, not
+    read: arXiv:2411.06002 Prop. 4.1.
+  - What is this file's own: the flips of coordinates on Cantor space as a `MulAction.Supports`
+    action, its iff with dependence, and through it the iff of list support with continuity. Not
+    located as of 2026-12-19, searched as follows: the pin's Mathlib and the corpus by grep
+    (`DependsOn`, `Supports`, `finitely supported`, `nominal`, `uniform continuity`); GitHub code
+    search in facebookresearch/atlas-lean and martinescardo/TypeTopology, then
+    `MulAction.Supports DependsOn extension:lean` (0, `incomplete_results` false), `"finitely many
+    coordinates" Cantor extension:lean` (111, false; the TauCeti and formal-papers files above), and
+    one query each in Agda, Rocq (`extension:v`) and Isabelle (`extension:thy`), with no hit on this
+    statement; LeanExplore, two phrasings; theoremsearch, four phrasings, one with
+    `formality: "formal"`. Isabelle Nominal2 was not read.
 - Mathlib at the pin: `MulAction.Supports` (`Mathlib/GroupTheory/GroupAction/Support.lean`), adopted
   as the definition of support. On 2026-12-19 `exact?` at the pin closed none of: the statement of
   `swapRel_no_invariant_section`, "a set meeting every pair supports a selector", and "a `Finset` of
@@ -187,8 +254,8 @@ compactness of `ℕ → Bool` and measures the triple.
   `permutation model`, `Mostowski`; the other `Mostowski` hits are the Mostowski collapse
   (`ZeroParadox/Computability/Kleene.lean`, `ZeroParadox/Settheory/APG.lean`,
   `ZeroParadox/Settheory/GraphBisim.lean`), the `ssot.json` hits are this file's own registry
-  rows, and the "Fraenkel model" hit at `ZeroParadox/Category/ChoiceCannotBe.md` line 47 is its
-  pointer to this file.
+  rows, and the "Fraenkel model" hit in `ZeroParadox/Category/ChoiceCannotBe.md`, in the Cohen (1963)
+  paragraph of "The headline fence", is its pointer to this file.
 - A formalization of supports under the flips of pairs, outside the repositories above: not
   located as of 2026-12-19, searched as follows: GitHub code search
   `"permutation model" extension:lean` (892, `incomplete_results` false; first page cryptographic
