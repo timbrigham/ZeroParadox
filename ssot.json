@@ -16595,6 +16595,22 @@
           "run_id": "rc-d172aa5d-DCBP2-2026-11-22"
         },
         {
+          "blind_reading": "Post/precomposition distinction correct; 'rInv (s q) = s q' is shorthand for poleOrbitSwap via the subtype coercion. Matches.",
+          "decl": "#check poleOrbitSwap_no_invariant_section (gloss L906-910)",
+          "elaborated_type": "see PoleChartSelection decl line",
+          "git_blob_id": "953bde34e147d0c54c623905ba216f2382277ef7",
+          "id": "0967e5b5-b1f7-50a0-a85f-dd8662efb356",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 906,
+          "line_sha256": "622c499a72cd1acb939af4989e797f2766a28ff15d316e5093fc7f86f6b943be",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "#check gloss line, not a declaration",
+          "run_id": "reconstruct-3f352e9702fd"
+        },
+        {
           "blind_reading": "In the same reachability preorder, 0 is covered by 2 even though there is no direct step 0 -> 2.",
           "decl": "example@L544",
           "elaborated_type": "have R := fun a b => a = 0 ∧ b = 1 ∨ a = 1 ∧ b = 2 ∨ a = 2 ∧ b = 1;\n0 ⋖ 2 ∧ ¬R 0 2",
@@ -70787,6 +70803,22 @@
           "run_id": "rc-0823929e-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "Generic no-fixed-section at any OnePoint X, axiom-free: the control that § I.b's classical footprint is the carrier's. Docstring 'CONTROL' matches.",
+          "decl": "ZeroParadox.poleOrbitSwapG_no_invariant_section",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X), ¬∃ s, (∀ q, Quot.mk (SwapRel (poleOrbitSwapG x₀)) (s q) = q) ∧ ∀ q, poleOrbitSwapG x₀ (s q) = s q (axioms: none)",
+          "git_blob_id": "206c245d495517845c65967dac1722a8db6d7f19",
+          "id": "28c47a98-bf79-5568-996b-d456788e0abe",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "95491744603089af262c52e8d515ee0f4da2f1a2a9b410e3bc1c352d2f35ac66",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "967cb595-1098-4fc2-b31c-3b1deaa958fd",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3f352e9702fd"
+        },
+        {
           "blind_reading": "On the 2-adics with the always-true step relation, some x != 0 steps to 0.",
           "decl": "ZeroParadox.th3_B_control_Q2",
           "elaborated_type": "¬∀ (x : ℚ_[2]), (ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True).step x 0 → x = 0",
@@ -90451,6 +90483,22 @@
           "run_id": "rc-27b90a3d-r2-DCBP3-2026-11-22"
         },
         {
+          "blind_reading": "Type unchanged; relabelled docstring 'footprint-attribution control ... (its conclusion holds)' matches: axiom-free, and poleOrbitSwapG 0 = poleOrbitSwap (probed).",
+          "decl": "ZeroParadox.poleOrbitSwapG_no_invariant_section",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X), ¬∃ s, (∀ q, Quot.mk (SwapRel (poleOrbitSwapG x₀)) (s q) = q) ∧ ∀ q, poleOrbitSwapG x₀ (s q) = s q (axioms: none)",
+          "git_blob_id": "cf4329763fec9545317d884b60707817dc12f22b",
+          "id": "344a6fdd-c60f-54f0-9438-c01d80c409d3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9ceddd7fd6422cc5b3aa22167567256be38a68948d68e10978f2b7eb0baebb6b",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "967cb595-1098-4fc2-b31c-3b1deaa958fd",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-265e76fc6d99"
+        },
+        {
           "blind_reading": "Inevitable arrival is not monotone in the relation: adding a self-loop at false to the step false-to-true destroys false's inevitable arrival at true.",
           "decl": "example@L4022",
           "elaborated_type": "((ZeroParadox.Motion.ofTotal id ⋯ fun a b => a = false ∧ b = true) ≤\n    ZeroParadox.Motion.ofTotal id ⋯ fun a x => a = false) ∧\n  (ZeroParadox.Motion.ofTotal id ⋯ fun a b => a = false ∧ b = true).Arrives true false ∧\n    ¬(ZeroParadox.Motion.ofTotal id ⋯ fun a x => a = false).Arrives true false",
@@ -93121,6 +93169,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-505b637f-WD-DCBP2-2026-11-26"
+        },
+        {
+          "blind_reading": "Block after the Brouwerian Reading ends with exactly the two named rows. Matches.",
+          "decl": "§ V header (L842-849)",
+          "elaborated_type": "see ChoiceCannotBe L851-913",
+          "git_blob_id": "953bde34e147d0c54c623905ba216f2382277ef7",
+          "id": "35f1c077-6d5a-57e9-8ce7-be08b120ca3a",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 844,
+          "line_sha256": "211619e25650e51d1a0af2a7b56d66dbb507189f111c18e4eaf7e422f693f253",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "prose block, not a declaration",
+          "run_id": "reconstruct-3f352e9702fd"
         },
         {
           "blind_reading": "For any partial machine step, labelling halted configurations c0 and others c1 is a lax map to a two-state motion, strict iff every run halts.",
@@ -136003,6 +136067,22 @@
           "run_id": "rc-8d5e325e-LimitMotion-2026-11-19"
         },
         {
+          "blind_reading": "Statement control, rfl-identical to continuous_iff_exists_list_supports's type; the theorem inhabits it. Matches.",
+          "decl": "ZeroParadox.ContinuousIffSupportsStatement",
+          "elaborated_type": "Prop := ∀ (f : (ℕ → Bool) → Bool), Continuous f ↔ ∃ S, MulAction.Supports (PairFlip ℕ) {a | a ∈ S} f (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "7d43aa7092c5a99ce62299fa515796c86a8a7d09",
+          "id": "4dda8105-f08d-577d-a80e-65aa3ac2680a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "d885ab7a114c632e627952b8d9d93f808b24a32febd2ed18d1e6095cc77e18a5",
+          "path": "ZeroParadox/Information/CrossingTrials.lean",
+          "registry_id": "52286273-4000-4d66-bb4c-4ed7b1c98a3d",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3f352e9702fd"
+        },
+        {
           "blind_reading": "Fin 3 and Bool have maximal elements.",
           "decl": "example@L837",
           "elaborated_type": "¬NoMaxOrder (Fin 3) ∧ ¬NoMaxOrder Bool",
@@ -160739,6 +160819,22 @@
           "run_id": "rc-be7d3578-GapDecoder-2026-11-21"
         },
         {
+          "blind_reading": "Footprint attribution and the two senses of invariant (pre- vs postcomposition) both verified by probe; rInv moves the selected point. Matches.",
+          "decl": "§ I.b header (L182-191)",
+          "elaborated_type": "see PoleChartSelection decl lines; § I.b all [propext, Classical.choice, Quot.sound], § I.a all none",
+          "git_blob_id": "206c245d495517845c65967dac1722a8db6d7f19",
+          "id": "5bcb35a6-6e77-5707-8957-5ebc0deb6ce5",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 184,
+          "line_sha256": "561546666b3b0496fbf9f76e7c6693944e37ed384f7ddf4326480d4407c819b6",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "prose block, not a declaration",
+          "run_id": "reconstruct-3f352e9702fd"
+        },
+        {
           "blind_reading": "On accessible vertices decor satisfies the decoration equation.",
           "decl": "ZeroParadox.decor_eq_collect_of_acc",
           "elaborated_type": "∀ {V : Type u_1} [inst : Quiver V] {U : Type u_2}\n  [inst_1 : ZeroParadox.ZPSemilattice U] [inst_2 : ZeroParadox.ValuationStructure U]\n  [inst_3 : ZeroParadox.DecorationUniverse U] (v : V),\n  Acc (ZeroParadox.ChildRel V) v →\n    ZeroParadox.DecorationUniverse.collect (ZeroParadox.decor '' ZeroParadox.apg_children v) = ZeroParadox.decor v",
@@ -169201,6 +169297,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "The swap has no fixed point on the orbit. Docstring matches.",
+          "decl": "ZeroParadox.poleOrbitSwapG_ne",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X) (s : ↑(poleOrbitG x₀)), poleOrbitSwapG x₀ s ≠ s (axioms: none)",
+          "git_blob_id": "206c245d495517845c65967dac1722a8db6d7f19",
+          "id": "60801222-5ff8-560d-9a82-cf7509dc0799",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "c49b0195c214f15d0e8ec7163af53324a0fd0c0ef56a6524260aba72df9ed590",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "4985bb23-613d-4a4a-9b12-8915132521a0",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3f352e9702fd"
         },
         {
           "blind_reading": "The underlying isomorphism of the continuous version is definitionally the plain conjugacy isomorphism.",
@@ -178163,6 +178275,22 @@
           "run_id": "rc-41399419-S4-BottomCannotBe-2026-11-25"
         },
         {
+          "blind_reading": "Swap of ∞ and some x₀ on the two-point orbit by a constructor match; rebuilt: sends ∞ ↦ some x₀, some x₀ ↦ ∞ (rfl), involutive; at x₀ = 0 equals poleOrbitSwap (probe). Docstring matches.",
+          "decl": "ZeroParadox.poleOrbitSwapG",
+          "elaborated_type": "{X : Type u_1} → (x₀ : X) → ↑(poleOrbitG x₀) → ↑(poleOrbitG x₀) := fun {X} x₀ s => if isInftyG ↑s = true then ⟨↑x₀, ⋯⟩ else ⟨∞, ⋯⟩ (axioms: none)",
+          "git_blob_id": "206c245d495517845c65967dac1722a8db6d7f19",
+          "id": "65847b09-d750-57c8-99bf-6c44bfb1e76e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7d1962cb2a2bac848e8cfb21578c0b6c272f9520677b64fce46721addf01680f",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "58e3eaa5-16a6-44c7-8ccf-e06b5f30bac3",
+          "registry_id_reason": null,
+          "run_id": "reconstruct-3f352e9702fd"
+        },
+        {
           "blind_reading": "Cantor: no surjection A → (A → Prop).",
           "decl": "example@L2538",
           "elaborated_type": "∀ {A : Type} (e : A → A → Prop), ¬Function.Surjective e",
@@ -178721,6 +178849,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-59b3cce5-WD2-DCBP1-2026-11-26"
+        },
+        {
+          "blind_reading": "A Boolean selector on T invariant under every pair flip exists iff T is empty. Gloss 'CARRIER: some selector over T is fixed by every flip iff T is empty' matches; rebuilt independently.",
+          "decl": "example L143 (zpExample_L143 in the scratch copy)",
+          "elaborated_type": "∀ {ι : Type u_1} [DecidableEq ι] (T : Set ι), (∃ g, ∀ (π : PairFlip ι), π • g = g) ↔ T = ∅ (axioms: propext, Quot.sound)",
+          "git_blob_id": "f4b139b549c64132ac228cfd1c86e5650db04dfe",
+          "id": "65d257dc-54c4-5d87-8811-c79507301a11",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 143,
+          "line_sha256": "a0fd025863f0434d520b50308d2c5ad6d7715e4476c864ed45f1fb63ee54b647",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example, not a registry declaration",
+          "run_id": "reconstruct-265e76fc6d99"
         },
         {
           "blind_reading": "Control: the one-point structure doubles both ways yet is degenerate.",
@@ -248051,6 +248195,22 @@
           "run_id": "rc-d7091882-DCBP3-2026-11-21"
         },
         {
+          "blind_reading": "Both topologies reached by Continuous/IsOpen on ℕ → Bool, same triple. Matches.",
+          "decl": "PurityCheck comment + #print axioms instTopologicalSpaceBool, Pi.topologicalSpace (L850-853)",
+          "elaborated_type": "instTopologicalSpaceBool, Pi.topologicalSpace: both [propext, Classical.choice, Quot.sound]; (inferInstance : TopologicalSpace (ℕ → Bool)) = Pi.topologicalSpace by rfl",
+          "git_blob_id": "4a02a3f3cdd709d949a478204338525d385f8dc2",
+          "id": "8e805224-08dc-5bdc-ad7b-7e4b94bd9319",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 850,
+          "line_sha256": "9048e32fc6178d35a0c4167f60c6bd520f9d1eacc25673fddbeda1440ef64677",
+          "path": "ZeroParadox/Information/CrossingTrials.lean",
+          "registry_id": null,
+          "registry_id_reason": "prose block, not a declaration",
+          "run_id": "reconstruct-265e76fc6d99"
+        },
+        {
           "blind_reading": "Triple negation equals single negation (as propositions, via propext).",
           "decl": "example@L487",
           "elaborated_type": "∀ (a : Prop), (¬¬¬a) = ¬a",
@@ -274819,6 +274979,22 @@
           "run_id": "bd-M3-2026-11-16"
         },
         {
+          "blind_reading": "The topology on Bool is reached by Continuous/IsOpen on ℕ → Bool; footprint as printed. Matches (Pi.topologicalSpace carries the same footprint too; comment does not claim sole source).",
+          "decl": "PurityCheck comment + #print axioms instTopologicalSpaceBool (L850-851)",
+          "elaborated_type": "instTopologicalSpaceBool : TopologicalSpace Bool := ⊥ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "7d43aa7092c5a99ce62299fa515796c86a8a7d09",
+          "id": "9ded3713-55b2-51a6-b83a-2ddb4f4fa347",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 850,
+          "line_sha256": "f6682713c7b36d05dedae758e0572e610166486396033f88907b9e6bb58cbaac",
+          "path": "ZeroParadox/Information/CrossingTrials.lean",
+          "registry_id": null,
+          "registry_id_reason": "prose block, not a declaration",
+          "run_id": "reconstruct-3f352e9702fd"
+        },
+        {
           "blind_reading": "plus A B packaged as an order homomorphism on relations.",
           "decl": "ZeroParadox.MemGraph.plusHom",
           "elaborated_type": "{m n : ℕ} →\n  ZeroParadox.MemGraph m → ZeroParadox.MemGraph n → (Fin m → Fin n → Prop) →o Fin m → Fin n → Prop",
@@ -282433,6 +282609,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "'data with an action only' and 'nothing here relates it to the second Fraenkel model' hold of the file. Matches.",
+          "decl": "module header (L1)",
+          "elaborated_type": "PairFlip ι: structure with bits; SMul instances only",
+          "git_blob_id": "8a534610efc6a459126b6f2edaa9a1b3f03d3b3f",
+          "id": "a2302df3-4fe5-5723-8bf4-773fdbba849f",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 1,
+          "line_sha256": "02a03f085456f0898c438951ed5ffcc075620aab6b6ca7eea97abb2f86cbe637",
+          "path": "ZeroParadox/Category/ChoiceSymmetry.lean",
+          "registry_id": null,
+          "registry_id_reason": "prose block, not a declaration",
+          "run_id": "reconstruct-3f352e9702fd"
         },
         {
           "blind_reading": "On Fin 3, a non-identity idempotent UP compatible with the setoid makes the class of 1 UP-fixed while 1 itself is not.",
@@ -295905,6 +296097,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "Postcomposition form now exact; selector constant on orbit and rInv moves selected point both probed. Matches.",
+          "decl": "#check poleOrbitSwap_no_invariant_section (gloss L906-911)",
+          "elaborated_type": "¬∃ s, (∀ q, Quot.mk (SwapRel poleOrbitSwap) (s q) = q) ∧ ∀ q, poleOrbitSwap (s q) = s q (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "47a31c08ff787c6b9270b69c34f3b1f233faa4d3",
+          "id": "a9b78a64-c9d7-5949-9f85-2c382751d078",
+          "is_example": false,
+          "key_kind": "prose_line",
+          "kind": "reading",
+          "line": 906,
+          "line_sha256": "2c22eab77ce24e246a036e2f0fb0c96b136613c7152f13156d2a3923ff7c43e2",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "registry_id": null,
+          "registry_id_reason": "#check gloss line, not a declaration",
+          "run_id": "reconstruct-265e76fc6d99"
         },
         {
           "blind_reading": "A sequence is a join-accumulation sequence (S(n+1) = S n join alpha n) iff its successor relation is monotone in the induced order.",
@@ -503890,6 +504098,78 @@
           "run_id": "reconstruct-fd934186d24b",
           "skipped": [],
           "started_utc": "2026-12-19T20:20:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "54a48545ec142a0cb47c70d0c5919e092e2c6ea2",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "953bde34e147d0c54c623905ba216f2382277ef7",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "8a534610efc6a459126b6f2edaa9a1b3f03d3b3f",
+              "path": "ZeroParadox/Category/ChoiceSymmetry.lean"
+            },
+            {
+              "git_blob_id": "7d43aa7092c5a99ce62299fa515796c86a8a7d09",
+              "path": "ZeroParadox/Information/CrossingTrials.lean"
+            },
+            {
+              "git_blob_id": "206c245d495517845c65967dac1722a8db6d7f19",
+              "path": "ZeroParadox/Valuation/PoleChartSelection.lean"
+            }
+          ],
+          "finished_utc": "2026-12-19T21:45:00+00:00",
+          "line_sha256": "ae79e066420d3778ac46a86d8a3694b83301c31c677c007e6a0243cf0d618e38",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "b7491bbe5510a1e75db235983bb55d0e0f788902",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/b7491bbe5510a1e75db235983bb55d0e0f788902.md"
+          },
+          "run_id": "reconstruct-3f352e9702fd",
+          "skipped": [],
+          "started_utc": "2026-12-19T21:20:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "ab28ac799f8f81c8679b8f35825d324b983133ac",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "47a31c08ff787c6b9270b69c34f3b1f233faa4d3",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "f4b139b549c64132ac228cfd1c86e5650db04dfe",
+              "path": "ZeroParadox/Category/ChoiceSymmetry.lean"
+            },
+            {
+              "git_blob_id": "4a02a3f3cdd709d949a478204338525d385f8dc2",
+              "path": "ZeroParadox/Information/CrossingTrials.lean"
+            },
+            {
+              "git_blob_id": "cf4329763fec9545317d884b60707817dc12f22b",
+              "path": "ZeroParadox/Valuation/PoleChartSelection.lean"
+            }
+          ],
+          "finished_utc": "2026-12-19T21:48:00+00:00",
+          "line_sha256": "88497c433c4c65665a2dc787ae5885b5ccab54a062e1de79ea1dda5f913ba8a6",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "2785e9144a7e3ba9392944b0ffa907d7b2d20cb3",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/2785e9144a7e3ba9392944b0ffa907d7b2d20cb3.md"
+          },
+          "run_id": "reconstruct-265e76fc6d99",
+          "skipped": [],
+          "started_utc": "2026-12-19T21:30:00+00:00"
         }
       ],
       "schema_version": "1"
@@ -504570,8 +504850,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7067,
-        "files": 312
+        "declarations": 7104,
+        "files": 313
       },
       "entries": [
         {
@@ -510822,6 +511102,41 @@
             ]
           },
           "reason": "Occurrence.lean completed to Miniature's shape: pole swap (flipPoles involution), the fan-out finding (determinism is what blocks the snap), uniqueness limit, and the capstone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "06568563-c8f4-4ac3-9f8c-aec4682a53e9",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuousIffSupports_classical",
+            "short": "cantorContinuousIffSupports_classical"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuousIffSupports_classical",
+            "short": "cantorContinuousIffSupports_classical",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -523669,6 +523984,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "122c2a2c-f461-444e-aa30-fdd8b3c5a9b6",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuous_of_prefixDetermined",
+            "short": "cantorContinuous_of_prefixDetermined"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuous_of_prefixDetermined",
+            "short": "cantorContinuous_of_prefixDetermined",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1239976e-056c-4bca-ae21-bda281a58fe5",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -525622,6 +525972,41 @@
             ]
           },
           "reason": "Lean 4.35 upgrade: new choice-free declarations (rulings 165, 168, 190)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "13e3d639-5a41-42c7-bc49-7840eaaab108",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.barPast",
+            "short": "barPast"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.barPast",
+            "short": "barPast",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -531422,6 +531807,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "19aa1c0e-31f0-4bd4-af0d-51592c200360",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.boolDisc",
+            "short": "boolDisc"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.boolDisc",
+            "short": "boolDisc",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "19b4ab9a-48ff-46ba-868a-4660ed029290",
           "new": {
             "file": "ZeroParadox/Information/CrossingTrials.lean",
@@ -533450,6 +533870,41 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1ba788d4-999a-4484-96c6-766806c71708",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorTop",
+            "short": "cantorTop"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorTop",
+            "short": "cantorTop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -546576,6 +547031,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "291ab132-7f58-4b78-b5ad-a104941eabeb",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BoolDiscEqStatement",
+            "short": "BoolDiscEqStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BoolDiscEqStatement",
+            "short": "BoolDiscEqStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2921e823-308c-44f5-88ac-051bfc350103",
           "new": {
             "file": "ZeroParadox/Multihomed/WeylTwist.lean",
@@ -551292,6 +551782,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2e3f7084-dcc6-414e-b554-7244a6561f7a",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PrefixDetermined",
+            "short": "PrefixDetermined"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PrefixDetermined",
+            "short": "PrefixDetermined",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2e414d63-5bf2-4d1c-a093-4e3608779e29",
           "new": {
             "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
@@ -551646,6 +552171,41 @@
             ]
           },
           "reason": "Dial § IV step-off event: the mass of snap_ae_of_firstStep's event for every carrier L (stepOff_mass), its a.e. iff, the linear-order atom corollary, the one-way dense corollary with the W control; Givens § II-1/II-3: 0 of Q_2 has no first step in lmSphN though GDiscrete holds, and two_charts_snap.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2e9a67dc-b044-497d-a26c-51d7ad8f02d5",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_of_cantorContinuousIffSupports",
+            "short": "ftd_of_cantorContinuousIffSupports"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_of_cantorContinuousIffSupports",
+            "short": "ftd_of_cantorContinuousIffSupports",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -553945,6 +554505,41 @@
             ]
           },
           "reason": "Die: orthogonal projection as a motion; UpOrthogonal premise, landings determine UP with it, oblique control without it, StrictIso blind to the angle (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "30c64591-3cd8-4ab5-a015-f5f56fd1c0c0",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixDetermined_iff_exists_list_supports",
+            "short": "prefixDetermined_iff_exists_list_supports"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.prefixDetermined_iff_exists_list_supports",
+            "short": "prefixDetermined_iff_exists_list_supports",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -563933,6 +564528,41 @@
             ]
           },
           "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3b399123-a78b-498d-810d-6c5fa9b3f1ed",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuous_iff_continuous",
+            "short": "cantorContinuous_iff_continuous"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuous_iff_continuous",
+            "short": "cantorContinuous_iff_continuous",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -576726,6 +577356,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4850531c-dad4-4f92-8f2f-5b1b3b8ce0ee",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuousIffSupports_iff_ucBool",
+            "short": "cantorContinuousIffSupports_iff_ucBool"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuousIffSupports_iff_ucBool",
+            "short": "cantorContinuousIffSupports_iff_ucBool",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "485186f6-da19-4106-b7cc-baebc94dba7e",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -579256,6 +579921,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4a8870f9-769f-49f9-92b8-6c9663d46376",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorCylinders",
+            "short": "cantorCylinders"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorCylinders",
+            "short": "cantorCylinders",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4a8a72a6-835d-4ade-abe4-ab14bdb42ce3",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -581395,6 +582095,41 @@
             ]
           },
           "reason": "die-sameness-1119: levels of the die isomorphism (StrictIso bare, HomeoIso, LipIso with continuity defaults), identities, the N/Q control, and lmIsoOfConj at the HomeoIso level. Tim ruling 2026-11-19 (three-structure chain)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c9ace1c-139e-45b7-b0a0-9c385dcd5206",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorCyl_subset_of_generateOpen",
+            "short": "cantorCyl_subset_of_generateOpen"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorCyl_subset_of_generateOpen",
+            "short": "cantorCyl_subset_of_generateOpen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -584386,6 +585121,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4f571a9d-051c-45eb-9934-a43690a10201",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.CantorTopEqStatement",
+            "short": "CantorTopEqStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.CantorTopEqStatement",
+            "short": "CantorTopEqStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4f5e1acd-26cc-4d8e-be00-79d0a20de697",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -586139,6 +586909,41 @@
           "verify": {
             "axioms": "[Quot.sound]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "50e5964c-a603-46a8-b709-5ca81462ac77",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuous_iff_pointwise",
+            "short": "cantorContinuous_iff_pointwise"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorContinuous_iff_pointwise",
+            "short": "cantorContinuous_iff_pointwise",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -590027,6 +590832,41 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5521b280-be9d-41a0-bc06-297db6675a9e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_agree",
+            "short": "seqPrefix_agree"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_agree",
+            "short": "seqPrefix_agree",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -594676,6 +595516,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "59253e88-5fee-451c-a8bd-b19ad3c2aea2",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_succ_dropLast",
+            "short": "seqPrefix_succ_dropLast"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_succ_dropLast",
+            "short": "seqPrefix_succ_dropLast",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "59276a24-a932-4fa5-898a-e7243f2c7bfc",
           "new": {
             "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
@@ -597363,6 +598238,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5beefc95-47c2-4f73-9907-ba095197230e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorCyl",
+            "short": "cantorCyl"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorCyl",
+            "short": "cantorCyl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5bf0305d-aa89-4274-9059-ee4a5f4168d2",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -599082,6 +599992,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5d8206de-af56-479e-9901-c40d629b56cd",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ucBool_classical",
+            "short": "ucBool_classical"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ucBool_classical",
+            "short": "ucBool_classical",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -602107,6 +603052,41 @@
             ]
           },
           "reason": "New experimental files ZeroParadox/Information/BrudnoBridge.lean (trials and MLRandom bridged to Milovanov's kolmogorov-complexity-lean, citing his Brudno and Levin-Schnorr theorems) and ZeroParadox/Information/SnapEpsilonZero.lean (snap_of_firstStep_MLRandom instantiated on WithBot Ordinal and on EpsilonOrZero, with an order isomorphism between them).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "60c89628-5ae1-4daf-8069-91c20911c5c2",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.boolDisc_eq",
+            "short": "boolDisc_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.boolDisc_eq",
+            "short": "boolDisc_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -609945,6 +610925,41 @@
             ]
           },
           "reason": "New experimental files ZeroParadox/Information/BrudnoBridge.lean (trials and MLRandom bridged to Milovanov's kolmogorov-complexity-lean, citing his Brudno and Levin-Schnorr theorems) and ZeroParadox/Information/SnapEpsilonZero.lean (snap_of_firstStep_MLRandom instantiated on WithBot Ordinal and on EpsilonOrZero, with an order isomorphism between them).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6892e973-3707-4b0f-8847-d045806c8bdd",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.generateOpen_of_cantorCyl_subset",
+            "short": "generateOpen_of_cantorCyl_subset"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.generateOpen_of_cantorCyl_subset",
+            "short": "generateOpen_of_cantorCyl_subset",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -634010,6 +635025,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "80b5413f-c13a-4ae6-89a0-ee1d663aaed0",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.UCDecBarred",
+            "short": "UCDecBarred"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.UCDecBarred",
+            "short": "UCDecBarred",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "80c89a68-f980-42fb-8add-3c1662274f33",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -650016,6 +651066,41 @@
             "role": []
           },
           "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "913d874f-c7cb-4dd2-a9cd-a0c850255203",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.CantorContinuous",
+            "short": "CantorContinuous"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.CantorContinuous",
+            "short": "CantorContinuous",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -670166,6 +671251,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a4e541f8-269c-4a65-bab7-d4dd10f458de",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.find_bar_congr",
+            "short": "find_bar_congr"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.find_bar_congr",
+            "short": "find_bar_congr",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a4ec109e-1373-4965-85bc-c68d8152cfbf",
           "new": {
             "file": "ZeroParadox/State/QubitSign.lean",
@@ -671005,6 +672125,41 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a641dcc3-ee8f-4952-9d79-a54496e2a5ee",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.BarredBy",
+            "short": "BarredBy"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.BarredBy",
+            "short": "BarredBy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -673857,6 +675012,41 @@
             "role": []
           },
           "reason": "PoleChartSelection: NEGATIVE result - chart selection at the built pole is axiom-free, refuting the naive 'choice = chart selection' reading; § II is a labelled conditional model",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a8ca456c-3203-4808-8fc5-2a499b254446",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_of_ucDecBarred",
+            "short": "ftd_of_ucDecBarred"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_of_ucDecBarred",
+            "short": "ftd_of_ucDecBarred",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -685495,6 +686685,41 @@
             ]
           },
           "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b38c558e-9683-40f3-a020-a928b5919e50",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_congr",
+            "short": "seqPrefix_congr"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.seqPrefix_congr",
+            "short": "seqPrefix_congr",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -700074,6 +701299,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c1b2903c-dc71-489e-8c72-b98d9dd93853",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pastBar",
+            "short": "pastBar"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pastBar",
+            "short": "pastBar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c1c5c5f3-378d-486c-94eb-bd04bed9a1ad",
           "new": {
             "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
@@ -705627,6 +706887,41 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c6d8a4f4-1952-4cb8-9481-c2a62d17df15",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PointwiseContinuous",
+            "short": "PointwiseContinuous"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PointwiseContinuous",
+            "short": "PointwiseContinuous",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -714540,6 +715835,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "cf6c35b3-699e-4213-89a7-0be944ab6791",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.CantorContinuousIffSupports",
+            "short": "CantorContinuousIffSupports"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.CantorContinuousIffSupports",
+            "short": "CantorContinuousIffSupports",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "cf714fd5-4c76-4cdb-8e3f-f0b4c828f5cf",
           "new": {
@@ -715492,6 +716822,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d05ff14b-cf96-4436-b04f-cd599f36d8b4",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ucDecBarred_of_ftd",
+            "short": "ucDecBarred_of_ftd"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ucDecBarred_of_ftd",
+            "short": "ucDecBarred_of_ftd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -727703,6 +729068,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "db6b8db5-73e1-44c5-9be6-7e3460e6781e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.UCBool",
+            "short": "UCBool"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.UCBool",
+            "short": "UCBool",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "db72b920-b665-4af9-baab-b5ce491460f0",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -736992,6 +738392,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e448cb00-dede-41f2-b655-9c826e680479",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorTop_eq",
+            "short": "cantorTop_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.cantorTop_eq",
+            "short": "cantorTop_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e44e8a77-3384-4aaf-89aa-7d35ec569428",
           "new": {
             "file": "ZeroParadox/Category/DieNucleus.lean",
@@ -737493,6 +738928,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e4c23600-f6ef-4706-b271-73d78c2050a8",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ucDecBarred_of_ucBool",
+            "short": "ucDecBarred_of_ucBool"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ucDecBarred_of_ucBool",
+            "short": "ucDecBarred_of_ucBool",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -747507,6 +748977,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ed62b585-8091-41f9-9295-49da10cb16b7",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_iff_ucDecBarred",
+            "short": "ftd_iff_ucDecBarred"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ftd_iff_ucDecBarred",
+            "short": "ftd_iff_ucDecBarred",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ed6e0e20-77e0-4e6a-bdb2-f88005001097",
           "new": {
             "file": "ZeroParadox/Valuation/Interleave.lean",
@@ -749310,6 +750815,41 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "eeb359bc-ab95-4bd7-a0bc-ca8e00aa7373",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.barPast_succ",
+            "short": "barPast_succ"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.barPast_succ",
+            "short": "barPast_succ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -765474,6 +767014,41 @@
             ]
           },
           "reason": "BendDie order ladder of turns; TwoAdicBend landing set at 0 and infinity, roots of unity of Q_2",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ff22ff03-a49f-4c8c-98c7-10b23a2aab1f",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.barredBy_pastBar",
+            "short": "barredBy_pastBar"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.barredBy_pastBar",
+            "short": "barredBy_pastBar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -267,6 +267,7 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Category/ChoiceCalibration.lean` - Exact calibrations of the choice index's cases 2 (given unique choice into `Bool`) to 7 and 9 to 13
 - `ZeroParadox/Category/ChoiceCannotBe.lean` - Machine-checked characterization index of the framework's relationship to `Classical.choice`
   - ride-along docs: `ZeroParadox/Category/ChoiceCannotBe.md` - Choice and the framework: the long form of the choice index
+- `ZeroParadox/Category/ChoiceCantorTopology.lean` - Continuity on Cantor space over choice-free topologies: the decidable fan theorem, measured
 - `ZeroParadox/Category/ChoiceSymmetry.lean` - Choice as symmetry breaking: invariant classes, unsupported selectors
   - ride-along docs: `ZeroParadox/Category/ChoiceSymmetry.md` - ChoiceSymmetry — invariant classes and unsupported selectors
 - `ZeroParadox/Category/CoalgebraForkPlace.lean` - The ZP-P W/M coalgebra fork places on the μ/ν root
