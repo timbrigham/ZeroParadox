@@ -1395,6 +1395,22 @@
           "run_id": "bd-B22-2026-11-16"
         },
         {
+          "blind_reading": "The two-point set {0, ∞} (#print).",
+          "decl": "ZeroParadox.zeroInfty",
+          "elaborated_type": "Set (OnePoint ℂ) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "00b73885-5bb4-5940-99e3-d3f2221ccf5a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "2036c00e381699b0f87a0ecb37238f627c6a578d66231d14a2a738cdfbba5150",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "6143d56a-4a2b-4145-8513-355328b44e9f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "At any fixed point y of any type, the trichotomy for every Prop-valued step relation is equivalent to excluded middle.",
           "decl": "example@L1481",
           "elaborated_type": "∀ {α : Type} (y : α),\n  (∀ (s : α → α → Prop), (ZeroParadox.Motion.ofTotal id ⋯ s).OverTrichotomy y) ↔ ZeroParadox.ExcludedMiddle",
@@ -13603,6 +13619,22 @@
           "run_id": "bd-M5-2026-11-16"
         },
         {
+          "blind_reading": "In ℚ_2, a root of unity of odd order lying in the open unit ball about 1 equals 1 (the geometric sum 1 + y + … + y^(b-1) is a unit).",
+          "decl": "ZeroParadox.tb_root_odd_eq_one",
+          "elaborated_type": "∀ {y : ℚ_[2]}, ‖y - 1‖ < 1 → ∀ {b : ℕ}, Odd b → y ^ b = 1 → y = 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "07b77e05-a334-566b-a689-a895524a0704",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "c3cd5a1dd616d88f878d9bbc12bb941db2497afc94198e66d3d4d32d431a6855",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "476898eb-61d2-444b-bd2a-22efca423392",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "A covering pair is a strict pair, so S 1 differs from S 0.",
           "decl": "example@L205",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (S : ℕ → L),\n  S 0 ⋖ S 1 → S 1 ≠ S 0",
@@ -14275,6 +14307,22 @@
           "run_id": "rc-b49b3bb1-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "Same, phrased with the homeomorphism wrapper; definitional restatement.",
+          "decl": "ZeroParadox.tumble_pi_eq_onePointInvHomeo",
+          "elaborated_type": "∀ (z : OnePoint ℂ), ZeroParadox.tumble Real.pi • z = ZeroParadox.onePointInvHomeo z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "0814eece-5b58-5417-8805-a2a255d53c00",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "535ace037d9c6f34795edf0cf2eb1c1d42fa3d5319eb1b20b4ea8211aac7c538",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "d442e3c1-f520-4ea7-9896-e5ed015624a5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "Among the distinguished point and the sequence terms only, the value top is attained exactly at the distinguished point; other points of α are unconstrained.",
           "decl": "ZeroParadox.floor_unique_at_top",
           "elaborated_type": "∀ {α : Type u_1} [I : ZeroParadox.InfinitudeFloor α] (x : α),\n  (x = ZeroParadox.InfinitudeFloor.floor ∨ ∃ n, x = ZeroParadox.InfinitudeFloor.member n) →\n    (ZeroParadox.InfinitudeFloor.cx x = ⊤ ↔ x = ZeroParadox.InfinitudeFloor.floor)",
@@ -14753,6 +14801,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8ef2632b-DCBP3-2026-11-21"
+        },
+        {
+          "blind_reading": "A rotation about the real axis preserves the pole pair {0, ∞} iff its angle is a multiple of π: the only rotations about an axis that preserve an orthogonal axis are the identity and the half turn. Non-instance θ = π/2 (next).",
+          "decl": "ZeroParadox.tumble_mapsTo_zeroInfty_iff",
+          "elaborated_type": "∀ (θ : ℝ), Set.MapsTo (fun x => ZeroParadox.tumble θ • x) ZeroParadox.zeroInfty ZeroParadox.zeroInfty ↔ ∃ k, θ = ↑k * Real.pi (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "08516246-d30e-50f6-8ed0-0a48554cbf63",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8b53e2394a1daad307bd88e624af60ffb11baf5e37beb1e441d9af16f9e37703",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "a6459dfb-ddf7-4bd3-b5ee-53647355e965",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "On Option N the involution swapping some 0 and none reverses the single step some 0 -> none.",
@@ -19011,6 +19075,22 @@
           "run_id": "rc-f53a7c9e-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "ω = exp(2πi/3).",
+          "decl": "ZeroParadox.bendOmega",
+          "elaborated_type": "ℂ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "0ab883e7-3e5c-519a-a2e0-daa1504d658d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "424337f7ac6dd02391e236593099bfb7df9e80e5416a59cc027c5a7659bced79",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "50ddc36b-9905-47d1-94b3-d8377539f043",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "In ordinalSuccMotion, a steps to succ a and the corner composite of a is UP of succ a.",
           "decl": "example@L1051",
           "elaborated_type": "∀ (a : Ordinal.{u}),\n  ZeroParadox.ordinalSuccMotion.step a (Order.succ a) ∧\n    ZeroParadox.ordinalCornerStep a ∈ ZeroParadox.ordinalSuccMotion.up (Order.succ a)",
@@ -22945,6 +23025,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-197f20e6-DCBP4-2026-11-19"
+        },
+        {
+          "blind_reading": "On P¹(ℚ_2) the only periodic scalings are by 1 and -1.",
+          "decl": "ZeroParadox.q2_periodic_scale",
+          "elaborated_type": "∀ {u : ℚ_[2]} (hu : u ≠ 0) {n : ℕ}, 0 < n → (∀ (x : OnePoint ℚ_[2]), (⇑(ZeroParadox.lmScale u hu))^[n] x = x) → u = 1 ∨ u = -1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "0d001877-44cb-5c2f-bd8c-5de4154f6031",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "c8578143e30356824445bf58569e7ce0efe4539e6d5adb25d11528fb7a72251c",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "6799581a-2a63-4625-a3c4-9d424cc311f2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "For Option.map f on Option σ, none is self-only forward and backward and is neither a sink nor a source.",
@@ -30803,6 +30899,22 @@
           "run_id": "rc-505b637f-WD-BottomCannotBe-2026-11-26"
         },
         {
+          "blind_reading": "ω ≠ 0.",
+          "decl": "ZeroParadox.bendOmega_ne_zero",
+          "elaborated_type": "ZeroParadox.bendOmega ≠ 0 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "11b03503-942c-5353-8873-d08bdb2cd371",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9697edd81644209a18adeeda1e5ad100f6d0bdedcc7cdd69924246d6ef6ae75b",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "c23bfd43-4344-4ea5-96aa-0a009b83198e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "A concrete type (phase 3: ℕ ⊕ Unit).",
           "decl": "ZeroParadox.BookkeepingCarrier",
           "elaborated_type": "Type",
@@ -31185,6 +31297,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "Any nontrivially normed field K: if c^n = 1 the n-th iterate of z ↦ cz on the projective line is the identity. Elementary; infrastructure.",
+          "decl": "ZeroParadox.bend_scale_iterate_eq_self",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {c : K} (hc : c ≠ 0) {n : ℕ}, c ^ n = 1 → ∀ (x : OnePoint K), (⇑(ZeroParadox.lmScale c hc))^[n] x = x (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "11e0add2-24b3-5134-bec8-0c98d601e70a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "40beecd8dea3a3c4b1c2722fa54a4cb4c94605fbe35a2c2ae95daeeca8817431",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "f528fdef-30a6-451b-bb87-98b360da6301",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "If every Option-UP motion with arbitrary relation has a data selector, every motion has a data selector.",
@@ -37747,6 +37875,22 @@
           "run_id": "rc-140aea6e-DIEP1-2026-11-19"
         },
         {
+          "blind_reading": "The rotation of the Riemann sphere by θ about the real axis lies in the group generated by scalings z ↦ cz and inversion z ↦ 1/z iff θ ∈ πℤ (identity for even multiples, inversion for odd). Upgrades tumble_of_mem_scaleInvGroup to an iff. Comment matches up to calling the iff 'the converse' (ordinary).",
+          "decl": "example@L264",
+          "elaborated_type": "∀ (θ : ℝ), MulAction.toPerm (ZeroParadox.tumble θ) ∈ ZeroParadox.scaleInvGroup ↔ ∃ k, θ = ↑k * Real.pi (re-elaborated as zpExample_L264)",
+          "git_blob_id": "0a94bc388b81dfed708f534b826f967f3ef73e03",
+          "id": "15d0c9c6-489e-5518-8c71-aaac9b7d460b",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 264,
+          "line_sha256": "e826ed7bb9b74c217120c980aa7cf33442ad3f5093ea4b9638ab462f6b41acbc",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
+        },
+        {
           "blind_reading": "In the ordinal tower motion, every landing steps only to itself.",
           "decl": "example@L1541",
           "elaborated_type": "∀ (y : Ordinal.{0}),\n  ZeroParadox.ordinalTowerMotion.IsLanding y → ZeroParadox.ordinalTowerMotion.SelfOnlyAt y",
@@ -42097,6 +42241,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP5-2026-11-19"
+        },
+        {
+          "blind_reading": "exp(2πi/n) for n : ℕ (at n = 0 it is exp(0) = 1 under Lean's division).",
+          "decl": "ZeroParadox.bendTurn",
+          "elaborated_type": "ℕ → ℂ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "18313b2d-fd15-541b-aa0f-d8aceb94d81c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e86f8e3978fbc9742de1700a89efda2e92d62805aa9ce3b10ca9134b1fd4e144",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "b4650d3f-cbac-4e37-8cba-019a444a023a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Definition; elaborated body: ∀ {α : Type u_1} (M : Motion α), M.HasLanding = ∃ y, M.IsLanding y",
@@ -48691,6 +48851,22 @@
           "run_id": "rc-8edea4ab-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "Image of ∞: ∞ when i sin(θ/2) = 0, else cos(θ/2)/(i sin(θ/2)) = a/c.",
+          "decl": "ZeroParadox.tumble_smul_infty",
+          "elaborated_type": "∀ (θ : ℝ), ZeroParadox.tumble θ • OnePoint.infty = if Complex.I * ↑(Real.sin (θ / 2)) = 0 then OnePoint.infty else ↑(↑(Real.cos (θ / 2)) / (Complex.I * ↑(Real.sin (θ / 2)))) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "1c2f05c1-b24b-52ae-a424-8bac921fcec2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "75af928dde4e9db23d5792f84495fef006a41488324c0e6909c105c2fcd572a6",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "26475ef1-71b4-4414-89f3-01244ad437ad",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "|zeta| = |zeta^2| = 1, zeta != zeta^2 and zeta != conj(zeta^2).",
           "decl": "ZeroParadox.bend_zeta_sq_conditions",
           "elaborated_type": "‖ZeroParadox.bendZeta‖ = 1 ∧\n  ‖ZeroParadox.bendZeta ^ 2‖ = 1 ∧\n    ZeroParadox.bendZeta ≠ ZeroParadox.bendZeta ^ 2 ∧ ZeroParadox.bendZeta ≠ (starRingEnd ℂ) (ZeroParadox.bendZeta ^ 2)",
@@ -54947,6 +55123,22 @@
           "run_id": "bd-B14-2026-11-16"
         },
         {
+          "blind_reading": "Sector index ⌊arg z · n / 2π⌋.",
+          "decl": "ZeroParadox.bendSectorN",
+          "elaborated_type": "ℕ → ℂ → ℤ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "1f978f34-d0dc-56bf-ab6d-18cc0e281cd2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8047d6a788140f18f6b3bb93407b5dbb2f7e0f248be2e4815ca641cbedad3ae4",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "381171f2-18ac-468c-b7fe-9dd149144efa",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "Bool, step a -> b iff a != b: true steps to false (bot of Bool); steps neither raise nor lower.",
           "decl": "example@L2990",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal (fun x => true) ⋯ fun a b => a ≠ b;\nM.step true ⊥ ∧ ¬M.StepRaises ∧ ¬M.StepLowers",
@@ -58961,6 +59153,22 @@
           "registry_id": "ba7f122a-145d-484d-a938-ae12850810f9",
           "registry_id_reason": null,
           "run_id": "rc-0070f2e0-UpAndOver-2026-11-21"
+        },
+        {
+          "blind_reading": "1 + 2^k is at 2-adic distance 2^(-k) from 1 and is never a root of unity: elements arbitrarily close to 1 that are not roots of unity (k = 0 instance elaborated: 1 + 1 = 2 at distance 1).",
+          "decl": "ZeroParadox.q2_near_one_not_root",
+          "elaborated_type": "∀ (k : ℕ), ‖1 + 2 ^ k - 1‖ = 2 ^ (-↑k) ∧ ∀ (n : ℕ), 0 < n → (1 + 2 ^ k) ^ n ≠ 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "21fd14ef-a001-58f6-ab51-e0ad755055d8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "57282ce686826da79a12d9a1e57293897a736ce0eb478459f5bff3271e4699b2",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "f72d324a-c786-405c-bccd-afda8949ca62",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "q |-> (q -> P) is antitone on Prop.",
@@ -72547,6 +72755,22 @@
           "run_id": "rc-a900a11d-GIVP2-2026-11-25"
         },
         {
+          "blind_reading": "The 2x2 complex matrix [[cos(θ/2), i sin(θ/2)], [i sin(θ/2), cos(θ/2)]] = exp(iθσ_x/2). Definition; docstring matches (#print).",
+          "decl": "ZeroParadox.tumbleMat",
+          "elaborated_type": "ℝ → Matrix (Fin 2) (Fin 2) ℂ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "2a32ff23-f933-5823-a833-410a0facbbcc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8c40997739e75802c10f39b0f87c00286c19b2b95508a2e8276005ca770899ff",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "a5d1cad1-24e7-4d8c-b8ff-50f2fc29b1be",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "On Fin 4 with a retraction lowering 1 and raising 2, the motion neither agrees nor opposes.",
           "decl": "example@L2866",
           "elaborated_type": "have M :=\n  ZeroParadox.Motion.ofTotal (fun x => if x = 1 then 0 else if x = 2 then 3 else x) ⋯ fun a b =>\n    a = 0 ∧ b = 1 ∨ a = 0 ∧ b = 2;\n¬M.Agree ∧ ¬M.Oppose",
@@ -83907,6 +84131,22 @@
           "run_id": "rc-f53a7c9e-BendDie-2026-11-19"
         },
         {
+          "blind_reading": "The orbit of 0 stays on the great circle through 0, i, ∞, -i (the imaginary axis plus ∞): the circle orthogonal to the rotation axis.",
+          "decl": "ZeroParadox.tumble_zero_on_meridian",
+          "elaborated_type": "∀ (θ : ℝ), ZeroParadox.tumble θ • ↑0 = OnePoint.infty ∨ ∃ t, ZeroParadox.tumble θ • ↑0 = ↑(↑t * Complex.I) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "310f1770-60e5-5eee-b3ca-5bf44f596585",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "130db51766a61dcc7b20547492ecfd68d59b66595f366ad415b05c95b0578c91",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "9ffb93ae-b0fe-48eb-be92-ea8b851fa23c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "Predecessor restricted to [3, infinity) steps 4 into 3, which is the least point there.",
           "decl": "example@L3457",
           "elaborated_type": "∃ (h : (ZeroParadox.Motion.ofFun Nat.pred).UpClosed (Set.Ici 3)),\n  ((ZeroParadox.Motion.ofFun Nat.pred).restrict (Set.Ici 3) h).step ⟨4, ⋯⟩ ⟨3, ⋯⟩ ∧ IsBot ⟨3, ⋯⟩ ∧ ⟨4, ⋯⟩ ≠ ⟨3, ⋯⟩",
@@ -87059,6 +87299,22 @@
           "run_id": "rc-d172aa5d-DCBP2-2026-11-22"
         },
         {
+          "blind_reading": "conj ω = ω².",
+          "decl": "ZeroParadox.bendOmega_conj",
+          "elaborated_type": "(starRingEnd ℂ) ZeroParadox.bendOmega = ZeroParadox.bendOmega ^ 2 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "32c283b6-a010-5b62-a005-3abe3416d516",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "44454e77fa6a71d00f9d4fba98eb70e878593ca893aa8100a58b9b3b83ca0cdc",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "e4326b2c-fd7e-4a4d-89a4-77316978b9e9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "Extended negation is an order isomorphism to the dual.",
           "decl": "ZeroParadox.negEIso",
           "elaborated_type": "WithBot (WithTop ℤ) ≃o (WithBot (WithTop ℤ))ᵒᵈ (axioms: propext, Classical.choice, Quot.sound)",
@@ -87905,6 +88161,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-197f20e6-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "For a nontrivial finite-order multiplier, the orbit of x converges iff x is 0 or ∞, and then to x: the limit retraction is defined exactly at the two fixed points.",
+          "decl": "ZeroParadox.scale_mem_limitRetraction_of_periodic",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [ProperSpace K] {d : K} (hd : d ≠ 0), d ≠ 1 → ∀ {n : ℕ}, 0 < n → d ^ n = 1 → ∀ (x q : OnePoint K), q ∈ ZeroParadox.limitRetraction (⇑(ZeroParadox.lmScale d hd)) x ↔ (x = ↑0 ∨ x = OnePoint.infty) ∧ q = x (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "332ffcd9-427f-52ed-a06e-a9350245d8b9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7286cb5da71e09867e3c4f63f7c37dbcd75d3237d7f66dab460028988177177a",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "05abb619-8ae4-4e07-93c6-5f17c21c0fcb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Halving (reversed doubling) lowers the 2-adic multiplicity by at least one per step, and the multiplicity of 0 is infinite.",
@@ -93377,6 +93649,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-55e0da61-DCBP1-2026-11-20"
+        },
+        {
+          "blind_reading": "Classification: among nonzero complex scalings with ξ of finite order, the limit motions of z ↦ ξz and z ↦ ξ'z on the Riemann sphere are strictly isomorphic exactly when ξ and ξ' have the same multiplicative order (an infinite-order ξ' has orderOf 0 and is never isomorphic). Non-vacuous: 1 vs -1. Its Statement comment matches, including the two cited declarations used by the proof.",
+          "decl": "example@L1193",
+          "elaborated_type": "∀ {ξ ξ' : ℂ} (h0 : ξ ≠ 0) (h0' : ξ' ≠ 0), IsOfFinOrder ξ → (Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ h0) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ' h0') ⋯)) ↔ orderOf ξ = orderOf ξ') (re-elaborated as zpExample_L1193)",
+          "git_blob_id": "6994183c47579125428194468aee2afc2860b9bc",
+          "id": "3657be8d-7bb2-52e4-af3b-29e75469732b",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1193,
+          "line_sha256": "a40f767ea887a733d9f279d8d5e8c995de8811ff19d115646dc437c9ce7f2094",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
         },
         {
           "blind_reading": "Cluster reading: towerTape [] x has a true bit iff x is not the all-zero point; its image is null under each Bernoulli(p) product measure, p>0; pointwise and almost-everywhere instances of an external lemma producing a two-step state sequence from bottom.",
@@ -115731,6 +116019,22 @@
           "run_id": "rc-8edea4ab-DIEP5-2026-11-19"
         },
         {
+          "blind_reading": "Nonzero.",
+          "decl": "ZeroParadox.bendTurn_ne_zero",
+          "elaborated_type": "∀ (n : ℕ), ZeroParadox.bendTurn n ≠ 0 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "42f89a50-7761-53f9-824d-384211abd42f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "cdd4f2dec1c0ba400ef04d197c507a4d36d94592791aa7d2bbe8223f7f328e66",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "d884e81f-f975-40ef-ab2b-ba7ddb47f0f9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "If S0 = bottom and S0 is covered by S1, the bottom has a cover (BotCovered).",
           "decl": "example@L4230",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (S : ℕ → L),\n  S 0 = ZeroParadox.ZPSemilattice.bot → S 0 ⋖ S 1 → ZeroParadox.BotCovered L",
@@ -116193,6 +116497,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-72faba06-Category-2026-11-25"
+        },
+        {
+          "blind_reading": "-1 is not a square in ℚ_2.",
+          "decl": "ZeroParadox.tb_sq_ne_neg_one",
+          "elaborated_type": "∀ (z : ℚ_[2]), z ^ 2 ≠ -1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "433d0937-b47d-5b76-9b76-08ef67f488a9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "4247e31e68849693a312f9088009b54442ccc796f9fa0af1f85ef92aae1ff088",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "666fe76d-d5e4-43f6-ae5d-bd6f395f762d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "On extended naturals with map x -> min x c (c finite) and successor relation, the motion returns to a landing, never reaches a third point, and is not induced by any closure-plus-covers structure.",
@@ -137459,6 +137779,22 @@
           "run_id": "rc-197f20e6-LimitMotion-2026-11-19"
         },
         {
+          "blind_reading": "Control: the quarter rotation (θ = π/2) does not preserve {0, ∞}.",
+          "decl": "ZeroParadox.tumble_half_pi_not_mapsTo",
+          "elaborated_type": "¬Set.MapsTo (fun x => ZeroParadox.tumble (Real.pi / 2) • x) ZeroParadox.zeroInfty ZeroParadox.zeroInfty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "4f338f21-e861-53f7-8c6b-3616d8a9b8bc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "c1c794b1db9b86d505b40fa847b01490168b594bd031949c2fd26362ebcc225f",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "c5d231f1-cd0e-4d7f-b134-35b2d1966cb2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "A strongly atomic partial order has every non-maximal element covered.",
           "decl": "example@L644",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] [IsStronglyAtomic α], ZeroParadox.EveryStepCovered α",
@@ -137921,6 +138257,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP5-2026-11-20"
+        },
+        {
+          "blind_reading": "Every scaling z ↦ cz fixes 0 and ∞, so preserves the pair.",
+          "decl": "ZeroParadox.lmScale_mapsTo_zeroInfty",
+          "elaborated_type": "∀ (c : ℂ) (hc : c ≠ 0), Set.MapsTo (⇑(ZeroParadox.lmScale c hc)) ZeroParadox.zeroInfty ZeroParadox.zeroInfty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "4f7dc7e2-b1af-5a56-9e94-39fa040d39a4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "3254d8272215541847d10c04222b7b33463befe6064a31f3380ce4516327d55c",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "73b414e1-87ec-4bf0-99f9-1d93398b88fd",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "A cover of zero with a 1 at k is unitEnd k.",
@@ -139137,6 +139489,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-27b90a3d-r2-DIEP4-2026-11-22"
+        },
+        {
+          "blind_reading": "-1 is a primitive square root of unity in ℂ.",
+          "decl": "ZeroParadox.bend_negOne_isPrimitiveRoot",
+          "elaborated_type": "IsPrimitiveRoot (-1) 2 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "50599ade-1467-52a2-b59e-26461ac6558e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "35f5300361677867df93170efd1789af89861a6b57f0ded7111edcc05615a28b",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "b407718e-a300-4e67-8f78-6f4b082f5ffc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Auto-generated case eliminator; no mathematical content.",
@@ -143633,6 +144001,22 @@
           "registry_id": "06bd9965-3866-40aa-a94c-5aee4d897994",
           "registry_id_reason": null,
           "run_id": "rc-505b637f-WD-Dial-2026-11-26"
+        },
+        {
+          "blind_reading": "The transposition of the points 1 and 2 of the sphere fixes the set {0, ∞} but is not in the scaling-and-inversion group: the set-stabilizer of {0, ∞} in the full permutation group is strictly larger than that group, so scaleInvGroup_le_stabilizer is strict. Comment matches; its clause about every element acting as k z^ε is proved only inside the proof (ordinary).",
+          "decl": "example@L314",
+          "elaborated_type": "Equiv.swap ↑1 ↑2 ∈ MulAction.stabilizer (Equiv.Perm (OnePoint ℂ)) ZeroParadox.zeroInfty ∧ Equiv.swap ↑1 ↑2 ∉ ZeroParadox.scaleInvGroup (re-elaborated as zpExample_L314)",
+          "git_blob_id": "0a94bc388b81dfed708f534b826f967f3ef73e03",
+          "id": "52e5a503-142a-5731-8ad6-a5ffb102afb8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 314,
+          "line_sha256": "86d043362df1e0bf1ef0bcabd1e5db9a53b08ee56bd17c8586c83f26888526e7",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
         },
         {
           "blind_reading": "The two-bit classification of an order by existence of a least and of a greatest element is unique.",
@@ -157811,6 +158195,22 @@
           "run_id": "rc-a900a11d-DCBP3-2026-11-25"
         },
         {
+          "blind_reading": "Its determinant is cos² + sin² = 1.",
+          "decl": "ZeroParadox.tumbleMat_det",
+          "elaborated_type": "∀ (θ : ℝ), (ZeroParadox.tumbleMat θ).det = 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "5ac734ea-2e44-52be-9230-4f9075c81862",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ff089bc6e443bd34a2e55c4960f9373bb83cd74a3258264a8716cff1c9aaf940",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "c6871d9a-17d5-4b06-b49d-7aedef4181cf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "On an empty carrier every existential pattern predicate of a structure fails.",
           "decl": "example@L493",
           "elaborated_type": "∀ {α : Type} [IsEmpty α] (M : ZeroParadox.Motion α),\n  ¬M.HasLanding ∧ ¬M.OverAtLanding ∧ ¬M.Corner ∧ ¬M.Elbow ∧ ¬M.Climb ∧ ¬M.Loop ∧ ¬M.OverToUndefined",
@@ -171299,6 +171699,22 @@
           "run_id": "rc-140aea6e-DIEP3-2026-11-19"
         },
         {
+          "blind_reading": "Rotation by 2π/3 is not strictly isomorphic to rotation by π (orders 3 ≠ 2).",
+          "decl": "ZeroParadox.bend_thirdturn_ne_halfturn",
+          "elaborated_type": "¬Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ZeroParadox.bendOmega ZeroParadox.bendOmega_ne_zero) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale (-1) ⋯) ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "622987d4-d87b-502b-95f4-8a3326233fda",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "87fd06685af08d21f47e19976712a1cc94b6e0f11ba2e1810385c6fe611b6a78",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "634c6dba-2fee-4e1e-ba66-7f6086c9dcb5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "In every nontrivially normed field under the norm preorder, 0 has no cover, and in particular in ℝ.",
           "decl": "example@L117",
           "elaborated_type": "(∀ (K : Type) [inst : NontriviallyNormedField K], ¬ZeroParadox.HasFirstStep 0) ∧\n  ¬ZeroParadox.HasFirstStep 0",
@@ -173107,6 +173523,22 @@
           "run_id": "rc-59b3cce5-WD2-Dial-2026-11-26"
         },
         {
+          "blind_reading": "Corollary: primitive roots of unity of different orders give non-isomorphic rotations.",
+          "decl": "ZeroParadox.bend_not_strictIso_of_primitive_ne",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] {n m : ℕ} {ζ ξ : K}, IsPrimitiveRoot ζ n → IsPrimitiveRoot ξ m → ∀ (hζ0 : ζ ≠ 0) (hξ0 : ξ ≠ 0), n ≠ m → ¬Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ζ hζ0) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ hξ0) ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "6349426e-6299-5585-97a6-7a9a11c9376c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a0bb60230f4928db35b59305534bd7967a0405aff6e92826cf5f0772d8b530a8",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "ced1517b-59e4-4062-90e0-4fcbd34a67d0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "For a nowhere-zero 2-adic sequence with strictly increasing valuations, the norm decays at least geometrically: ||S n|| <= ||S 0|| * 2^-n.",
           "decl": "ZeroParadox.t_iz_r1_t3_geometric_bound",
           "elaborated_type": "∀ (S : ℕ → ℚ_[2]),\n  (∀ (n : ℕ), S n ≠ 0) → (∀ (n : ℕ), (S n).valuation < (S (n + 1)).valuation) → ∀ (n : ℕ), ‖S n‖ ≤ ‖S 0‖ * 2⁻¹ ^ n",
@@ -174657,6 +175089,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "At θ = π the rotation is the inversion of the sphere (onePointInv: ∞ ↦ 0, 0 ↦ ∞, z ↦ z⁻¹ otherwise, #print). New § II heading 'tumble π is inversion z ↦ 1/z' matches.",
+          "decl": "ZeroParadox.tumble_pi_eq_onePointInv",
+          "elaborated_type": "∀ (z : OnePoint ℂ), ZeroParadox.tumble Real.pi • z = ZeroParadox.onePointInv z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "0a94bc388b81dfed708f534b826f967f3ef73e03",
+          "id": "64277d28-12f8-5571-ac14-1dbcc13de117",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "76222c4f5d1a2b6c8d481f29f24679b0a11ec9721bd3115d90f01c1d205ddd0f",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "7be84631-4767-4d2a-8b60-e2fa71ce0554",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
         },
         {
           "blind_reading": "Unit is densely ordered, has no atom, and vacuously has every non-maximal point covered.",
@@ -185441,6 +185889,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "reconstruct-2026-12-13-c2b"
+        },
+        {
+          "blind_reading": "If k is invertible mod n there is a bijection e : ℂ ≃ ℂ with e(ζz) = ζ^k e(z). Changed docstring now reads 'there exists a bijection e of ℂ (no continuity) with ...': matches the existential; the trailing sector clause describes the proof's construction (bendTurn n ^ ((k - 1) * bendSectorN n z) * z) and matches it.",
+          "decl": "ZeroParadox.bend_turn_conj_zpow",
+          "elaborated_type": "∀ {n : ℕ}, n ≠ 0 → ∀ {k k' t : ℤ}, k * k' = 1 + ↑n * t → ∃ e, ∀ (z : ℂ), e (ZeroParadox.bendTurn n * z) = ZeroParadox.bendTurn n ^ k * e z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6994183c47579125428194468aee2afc2860b9bc",
+          "id": "6a4a96e9-bad4-5ee1-a9ec-09b9fe54d429",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "54f3aa3940eced48af24d88e386ec17ef41600b133fddde45a206de6659acf4a",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "ae2e2f5b-280b-4ed5-8123-58837fac7ead",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
         },
         {
           "blind_reading": "shift_fixes_axis_iff restated with ballLine membership (bridge to BallLine § VI).",
@@ -211731,6 +212195,22 @@
           "run_id": "rc-9a9c98fc-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "The matrix as an element of GL(2, ℂ), acting on the Riemann sphere by Möbius transformations (Mathlib OnePoint.instGLAction, #check-verified).",
+          "decl": "ZeroParadox.tumble",
+          "elaborated_type": "ℝ → GL (Fin 2) ℂ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "7a19a1b5-a2f5-5a89-80fd-049bdfe53624",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ad3d4db1760086c4447f8be4c92e27aa59751cb6876cf31b86feb567eff82bb8",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "524ae621-387d-475b-8415-118024eb7f7a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "The existential climb pattern is monotone.",
           "decl": "ZeroParadox.Motion.climb_mono",
           "elaborated_type": "∀ {α : Type u} {M N : ZeroParadox.Motion α}, M ≤ N → M.Climb → N.Climb",
@@ -213121,6 +213601,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B12-2026-11-16"
+        },
+        {
+          "blind_reading": "Same for natural i coprime to n.",
+          "decl": "ZeroParadox.bend_turn_conj_pow",
+          "elaborated_type": "∀ {n : ℕ}, n ≠ 0 → ∀ {i : ℕ}, i.Coprime n → ∃ e, ∀ (z : ℂ), e (ZeroParadox.bendTurn n * z) = ZeroParadox.bendTurn n ^ i * e z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "7ab8618b-68c0-58ac-a4aa-fd30cf3e05d8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "4c8b12882dd4029e0e6988bb234cc62f25e25152bb8c4ad5d7e188e1dfc5fe74",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "db66acea-a66e-45b2-a0c5-7a1a3d14cce0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Auto-generated structure machinery for StrictIso (recursor/injectivity/sizeOf/noConfusion); no mathematical content.",
@@ -214657,6 +215153,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-27b90a3d-r2-DIEP4-2026-11-22"
+        },
+        {
+          "blind_reading": "That subgroup lies in the set-stabiliser of {0, ∞}: generators do, so the closure does. Converse (stabiliser in the group) not claimed and false as permutations (any permutation fixing 0 and ∞ is in the stabiliser).",
+          "decl": "ZeroParadox.scaleInvGroup_le_stabilizer",
+          "elaborated_type": "ZeroParadox.scaleInvGroup ≤ MulAction.stabilizer (Equiv.Perm (OnePoint ℂ)) ZeroParadox.zeroInfty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "7baee9c9-9236-5d7d-9b54-616d0dde7c66",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ba8ae35b4175c5fdd174955cfc5a52d0fb48a33fbfac75b918d5486a7258159c",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "12ece306-60b1-408b-b4f7-7d2957c601da",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Classically, every state of every transition system satisfies the trichotomy (no step / only a self-step / a step elsewhere).",
@@ -220657,6 +221169,22 @@
           "registry_id": "69cf52e1-d388-4a71-a611-7fd9ae85111e",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP6-2026-11-22"
+        },
+        {
+          "blind_reading": "Integer powers are n-periodic for n ≠ 0.",
+          "decl": "ZeroParadox.bendTurn_zpow_add",
+          "elaborated_type": "∀ {n : ℕ}, n ≠ 0 → ∀ (a m : ℤ), ZeroParadox.bendTurn n ^ (a + ↑n * m) = ZeroParadox.bendTurn n ^ a (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "7ee6b9c6-742c-5bcc-b3b9-dce053e71069",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "eaf8f51ebf23e4b5d095b66bf0cacbfd79e62f3c879878cbafbe59c0da7fd427",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "ab26a00c-3206-4a1d-9ea0-7039ea028702",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "In a ZPSemilattice the join step from bot reaches every point.",
@@ -227347,6 +227875,22 @@
           "run_id": "rc-6749c34a-DIEP6-2026-11-20"
         },
         {
+          "blind_reading": "Necessity direction of example L264; cited by the changed index line and the L262 comment.",
+          "decl": "ZeroParadox.tumble_of_mem_scaleInvGroup",
+          "elaborated_type": "∀ (θ : ℝ), MulAction.toPerm (ZeroParadox.tumble θ) ∈ ZeroParadox.scaleInvGroup → ∃ k, θ = ↑k * Real.pi (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "0a94bc388b81dfed708f534b826f967f3ef73e03",
+          "id": "82f3bc5d-dd77-53a5-9a71-24e56785f9d6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ee28a3efde5b2bcd9e6c2cd19b8ff33a15f00c87012e90ee0c6456e10c9d6378",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "2eba449d-dbe7-4837-a595-0d83652732fc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
+        },
+        {
           "blind_reading": "Ordinal successor motion agrees and does not loop; shift motion of a nonzero-coded program opposes and loops.",
           "decl": "example@L2895",
           "elaborated_type": "∀ (c : Nat.Partrec.Code),\n  Encodable.encode c ≠ 0 →\n    (ZeroParadox.ordinalSuccMotion.Agree ∧ ¬ZeroParadox.ordinalSuccMotion.Loop) ∧\n      (ZeroParadox.shiftMotion c).Oppose ∧ (ZeroParadox.shiftMotion c).Loop",
@@ -231057,6 +231601,22 @@
           "registry_id": "4b9cde57-d2db-4804-a0c8-5aeab2f325d4",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP3-2026-11-22"
+        },
+        {
+          "blind_reading": "Consequently each element maps {0, ∞} into itself.",
+          "decl": "ZeroParadox.scaleInvGroup_mapsTo_zeroInfty",
+          "elaborated_type": "∀ {g : Equiv.Perm (OnePoint ℂ)}, g ∈ ZeroParadox.scaleInvGroup → Set.MapsTo (⇑g) ZeroParadox.zeroInfty ZeroParadox.zeroInfty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "8527b0be-0020-5df1-aa94-21ccfdb044e0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8377e23f95f87921575c2fbc5cb9d07a91e4c3399d0324587035c848d78c6ca8",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "a658f0d5-bda9-4313-8e35-04e9a1637767",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "ℕ has no maximal element.",
@@ -244481,6 +245041,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-72faba06-Category-2026-11-25"
+        },
+        {
+          "blind_reading": "In ℂ any two primitive n-th roots of unity give strictly isomorphic rotation motions on the Riemann sphere. With bend_orderOf_eq_of_strictIso: finite-order rotations of P¹(ℂ) are classified up to strict isomorphism exactly by their order. The same-order direction looks generic over any proper nontrivially normed field (orbit transversal argument, uses choice); NOT elaborated here, so recorded as a lead, not a finding.",
+          "decl": "ZeroParadox.bend_strictIso_of_primitive_same",
+          "elaborated_type": "∀ {n : ℕ}, 0 < n → ∀ {ξ ξ' : ℂ}, IsPrimitiveRoot ξ n → IsPrimitiveRoot ξ' n → ∀ (h0 : ξ ≠ 0) (h0' : ξ' ≠ 0), Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ h0) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ' h0') ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "8d45e8f5-e9dc-556f-816a-7a467554c8da",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8a1710c936eda4e2916ea896c674651ac5b2ddb1218fe68e60634d8c1e7b1d1f",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "e2d9dd22-3927-4c0d-82d3-c217641cc69a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "In the converse structure, the corner pattern holds iff some point b has an edge into a landing and an up-value different from b.",
@@ -260483,6 +261059,22 @@
           "run_id": "rc-55e0da61-DCBP4-2026-11-20"
         },
         {
+          "blind_reading": "Subgroup of permutations of the Riemann sphere generated by all scalings and the inversion (#print: Subgroup.closure of those).",
+          "decl": "ZeroParadox.scaleInvGroup",
+          "elaborated_type": "Subgroup (Equiv.Perm (OnePoint ℂ)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "9668d2e2-5846-5aa6-a65f-3a5958456128",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0c093db18cdcb04f27b099891b9bd48802ee53709e307351e0e9b648ed5a8491",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "4861625a-65ab-428f-a1e2-5696b8feb86e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "On an empty carrier every existential motion premise fails.",
           "decl": "example@L488",
           "elaborated_type": "∀ {α : Type} [IsEmpty α] (M : ZeroParadox.Motion α),\n  ¬M.HasLanding ∧ ¬M.OverAtLanding ∧ ¬M.Corner ∧ ¬M.Elbow ∧ ¬M.Climb ∧ ¬M.Loop ∧ ¬M.OverToUndefined",
@@ -264227,6 +264819,22 @@
           "run_id": "bd-B03b-2026-11-16"
         },
         {
+          "blind_reading": "Any nontrivially normed field: for d ≠ 1 the fixed points of z ↦ dz on P¹(K) are exactly 0 and ∞. Control d = 1 fixes everything (scale_control_one, on ℂ).",
+          "decl": "ZeroParadox.scale_isFixedPt_iff",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {d : K} (hd : d ≠ 0), d ≠ 1 → ∀ (x : OnePoint K), Function.IsFixedPt (⇑(ZeroParadox.lmScale d hd)) x ↔ x = ↑0 ∨ x = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "987c5441-bdec-539e-a729-c7f771aa34ad",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "48b3036705d7ce83b94534f78f605fde2df4118290687cc75b86b11d16c536d1",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "3c7b9203-7959-41de-afba-1fcec221352b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "The Mathlib order from zpSemilatticeSup coincides with ZPSemilattice.le.",
           "decl": "example@L168",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (x y : L),\n  x ≤ y ↔ ZeroParadox.ZPSemilattice.le x y",
@@ -267313,6 +267921,22 @@
           "registry_id": "6b07f9e6-e77c-47ee-842e-dc63b8bf143a",
           "registry_id_reason": null,
           "run_id": "bd-B30-2026-11-16"
+        },
+        {
+          "blind_reading": "The rotation carries 0 to ∞ iff θ is an odd multiple of π. Non-instance θ = 0 (identity).",
+          "decl": "ZeroParadox.tumble_zero_eq_infty_iff",
+          "elaborated_type": "∀ (θ : ℝ), ZeroParadox.tumble θ • ↑0 = OnePoint.infty ↔ ∃ k, θ = (2 * ↑k + 1) * Real.pi (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "9a6f4fdd-bca0-54f7-b8c4-508b4056e042",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7231e9adc38258c541fadad1c879077bdda8db4b53ed27d0ded72ce99186cd64",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "508c3111-861d-4f2f-8820-ca75305e6b54",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Auto-generated unfolding equation of detSeq.",
@@ -277875,6 +278499,22 @@
           "run_id": "rc-1f3c67c9-DX-Dial-2026-11-26"
         },
         {
+          "blind_reading": "If f semiconjugates z ↦ cz to z ↦ dz on P¹(K) and some point maps to 1, then c^l = 1 implies d^l = 1. No injectivity needed; infrastructure.",
+          "decl": "ZeroParadox.bend_pow_eq_one_of_semiconj",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {c d : K} (hc : c ≠ 0) (hd : d ≠ 0) (f : OnePoint K → OnePoint K), (∀ (a : OnePoint K), f ((ZeroParadox.lmScale c hc) a) = (ZeroParadox.lmScale d hd) (f a)) → ∀ (y0 : OnePoint K), f y0 = ↑1 → ∀ {l : ℕ}, c ^ l = 1 → d ^ l = 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "a0618175-5e92-5fa3-b16b-bebb7af11b71",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "aed464b38d6f0e80de2e79b688e6fce57231c5c29384e84d437e9014a0ed7727",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "8bbca2ce-7603-4b94-9893-901bce210531",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "The Vladimirov operator on ℤ_p is equivariant under the whole isometry group of ℤ_p: D(f∘T) = (Df)∘T for every isometry T, every real α, every f.",
           "decl": "ZeroParadox.vladimirov_isometry_commute",
           "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (α : ℝ) {T : ℤ_[p] → ℤ_[p]},\n  Isometry T →\n    ∀ (f : ℤ_[p] → ℂ), (fun z => ZeroParadox.vladimirov α (f ∘ T) z) = fun z => ZeroParadox.vladimirov α f (T z)",
@@ -281681,6 +282321,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-59b3cce5-WD2-DCBP3-2026-11-26"
+        },
+        {
+          "blind_reading": "Same for natural i coprime to n. Changed docstring 'there exists a bijection e of ℂ with ...' matches.",
+          "decl": "ZeroParadox.bend_turn_conj_pow",
+          "elaborated_type": "∀ {n : ℕ}, n ≠ 0 → ∀ {i : ℕ}, i.Coprime n → ∃ e, ∀ (z : ℂ), e (ZeroParadox.bendTurn n * z) = ZeroParadox.bendTurn n ^ i * e z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "6994183c47579125428194468aee2afc2860b9bc",
+          "id": "a27422d4-bbe0-545e-8d11-3d77031bde91",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "d250b33242875c32064b6a81305674cb15fbc6296aca962aec7eaa671b0153e0",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "db66acea-a66e-45b2-a0c5-7a1a3d14cce0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
         },
         {
           "blind_reading": "The two-element type has cardinality two.",
@@ -286913,6 +287569,22 @@
           "registry_id": "629ab1ea-42df-4b19-aa0c-aa5070dcc490",
           "registry_id_reason": null,
           "run_id": "bd-B16-2026-11-16"
+        },
+        {
+          "blind_reading": "Multiplying a nonzero z by the k-th power of the turn shifts its sector index by k modulo n.",
+          "decl": "ZeroParadox.bend_sectorN_shift",
+          "elaborated_type": "∀ {n : ℕ}, n ≠ 0 → ∀ (k : ℤ) {z : ℂ}, z ≠ 0 → ∃ m, ZeroParadox.bendSectorN n (ZeroParadox.bendTurn n ^ k * z) = ZeroParadox.bendSectorN n z + k + ↑n * m (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "a5732f26-52dc-5ba4-b70b-b2d546232c1a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "dde3ff881626d1138e807d4170b204911395c32a824ab46547e334e189b80627",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "0934d6a1-7957-4b80-8cff-1be983fb8cd6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "At a point with no successors, no probability kernel is concentrated on its successors.",
@@ -300147,6 +300819,22 @@
           "run_id": "bd-B29-2026-11-16"
         },
         {
+          "blind_reading": "Agrees with Mathlib's form exp(2πi/n).",
+          "decl": "ZeroParadox.bendTurn_eq",
+          "elaborated_type": "∀ (n : ℕ), ZeroParadox.bendTurn n = Complex.exp (2 * ↑Real.pi * Complex.I / ↑n) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "acb6722c-a0ef-50cf-8788-6f4536ca3069",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "973d4d38247c793dec3659577aa18819f085640bd24ed3c4727207225e5d382e",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "7402dd58-cf20-432e-a88e-8b52be5fd203",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "For an involution sigma reversing a relation, y has no predecessor iff sigma y has no successor.",
           "decl": "example@L2006",
           "elaborated_type": "∀ {α : Type} (M : ZeroParadox.Motion α) (σ : α → α),\n  Function.Involutive σ →\n    (∀ (a b : α), M.step a b ↔ M.step (σ b) (σ a)) → ∀ (y : α), (∀ (a : α), ¬M.step a y) ↔ M.NoStepAt (σ y)",
@@ -302131,6 +302819,22 @@
           "run_id": "rc-0823929e-Miniature-2026-11-19"
         },
         {
+          "blind_reading": "The roots of unity of ℚ_2 are exactly ±1 (classical: μ(ℚ_2) = {±1}). Non-instance: ℂ, where i has order 4 (complex_control_I_root). Prior art: route to /prior-art-review for a Mathlib statement of p-adic roots of unity.",
+          "decl": "ZeroParadox.q2_eq_one_or_neg_one_of_pow_eq_one",
+          "elaborated_type": "∀ {u : ℚ_[2]} {n : ℕ}, 0 < n → u ^ n = 1 → u = 1 ∨ u = -1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "adc57f3f-1c29-503f-a292-7d27dc14419e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7614be7c4c5b6042e5effc3e283a7dd899e6c4f81961788326f3e4ccb541934b",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "48087610-db18-49a3-81a6-9bc998aa5eee",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "A topology on Bool defined in this module (phase 3: every set open, i.e. discrete, built field by field); axiom-free.",
           "decl": "ZeroParadox.Motion.handTopBool",
           "elaborated_type": "TopologicalSpace Bool",
@@ -302545,6 +303249,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP2-2026-11-20"
+        },
+        {
+          "blind_reading": "Control: the quarter rotation is outside the scaling-and-inversion group.",
+          "decl": "ZeroParadox.tumble_half_pi_not_mem",
+          "elaborated_type": "MulAction.toPerm (ZeroParadox.tumble (Real.pi / 2)) ∉ ZeroParadox.scaleInvGroup (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "adfdee37-4a43-5233-ad01-01631de0cf20",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "c60acdf7c59ad93df35d2338f3effe7a18ec0ba30005476732ea11a0630b3385",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "fbc70f38-c8ac-48d6-ae3f-db6d13446493",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "For every partial step map sigma -> Option sigma, its run motion (Mathlib StateTransition.eval closure, step b in f a) admits a total selector.",
@@ -304193,6 +304913,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP4-2026-11-19"
+        },
+        {
+          "blind_reading": "Rotation by ζ = exp(2πi/5) is strictly isomorphic to rotation by ζ²: the case n = 5 of bend_strictIso_of_primitive_same. Its Statement comment matches.",
+          "decl": "example@L1181",
+          "elaborated_type": "Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ZeroParadox.bendZeta ZeroParadox.bendZeta_ne_zero) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale (ZeroParadox.bendZeta ^ 2) ⋯) ⋯)) (re-elaborated as zpExample_L1181)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "aef4f02e-70d3-5ce1-9b18-a5d99ef4925c",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1181,
+          "line_sha256": "3e20a366a2b7b0ff7a96449c54966af4c57eb6822c6e537d98075f384c1912ec",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Quotient motion: identity UP and the image of the step relation on classes.",
@@ -313123,6 +313859,22 @@
           "run_id": "rc-140aea6e-DIEP4-2026-11-19"
         },
         {
+          "blind_reading": "The matrix is special unitary for every real θ: a one-parameter subgroup of SU(2), i.e. rotation of the sphere about the real (x) axis.",
+          "decl": "ZeroParadox.tumbleMat_mem_SU2",
+          "elaborated_type": "∀ (θ : ℝ), ZeroParadox.tumbleMat θ ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "b4020c78-fb7a-55d4-a037-97b2ce1c9971",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "b8c68b433ae2eb3260092c0db0ddd83ed9e33bdbbf36bcbbc9b978c9df0f7b0d",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "5cc65945-8afc-4cb8-a02e-1d242c7d9d7a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "Entry i of the block word is bit i of j below N and b afterwards.",
           "decl": "ZeroParadox.blockWord_getElem",
           "elaborated_type": "∀ (b : Bool) (N n j i : ℕ) (h : i < (ZeroParadox.blockWord b N n j).length),\n  (ZeroParadox.blockWord b N n j)[i] = if i < N then ZeroParadox.bitAt j i else b",
@@ -318513,6 +319265,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-59b3cce5-WD2-DCBP4-2026-11-26"
+        },
+        {
+          "blind_reading": "For d ≠ 1 (any order, any norm) the landing points of the scaling motion are exactly 0 and ∞. Landing = fixed point for every continuous map on a Hausdorff space (lm_isLanding_iff, already general), so this is scale_isFixedPt_iff transported; no added reach.",
+          "decl": "ZeroParadox.scale_isLanding_iff",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] {d : K} (hd : d ≠ 0), d ≠ 1 → ∀ (y : OnePoint K), (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale d hd) ⋯).IsLanding y ↔ y = ↑0 ∨ y = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "b71b3be4-fcf7-5f51-a39a-1acdea6a927a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "3d49b917e2df66d8eaf7969d2b2574c8344e5b80616ce9a011981ad26a5db803",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "0db50392-c0d3-4336-8b85-0831c1843ebc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Under the de-interleaving isomorphism N->2 ~ (N->2)^2, setting bit 2m to 1 sets bit m of the first component.",
@@ -349806,6 +350574,22 @@
           "run_id": "rc-8d5e325e-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "ω is a primitive cube root of unity (Mathlib Complex.isPrimitiveRoot_exp).",
+          "decl": "ZeroParadox.bendOmega_isPrimitiveRoot",
+          "elaborated_type": "IsPrimitiveRoot ZeroParadox.bendOmega 3 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "c283baed-e907-53f2-92d1-c662886231d9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "4c385c6373036036213b5a076754cbbdd9cbf338288bcb6981d8a2f244945168",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "4de6cf96-222a-43a1-bedf-2b50c162423d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "The one-point type and the nonnegative reals have no atom.",
           "decl": "example@L617",
           "elaborated_type": "¬ZeroParadox.BotCovered Unit ∧ ¬ZeroParadox.BotCovered NNReal",
@@ -354734,6 +355518,22 @@
           "run_id": "rc-197f20e6-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "Image of 0: ∞ when cos(θ/2) = 0, else i sin(θ/2)/cos(θ/2). Direct computation of (a·0+b)/(c·0+d).",
+          "decl": "ZeroParadox.tumble_smul_zero",
+          "elaborated_type": "∀ (θ : ℝ), ZeroParadox.tumble θ • ↑0 = if ↑(Real.cos (θ / 2)) = 0 then OnePoint.infty else ↑(Complex.I * ↑(Real.sin (θ / 2)) / ↑(Real.cos (θ / 2))) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "c5169a0d-d994-5d83-8be5-b6fd5083feba",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "428bf931c10ecb4a217783a013ec0384a18c13b197b6529a51105a4fbfb99e03",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "8e4f596f-c3e8-407c-83cc-bb0f2c3e4d20",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "The Markov chain path law is a probability measure.",
           "decl": "ZeroParadox.isProbabilityMeasure_runLaw",
           "elaborated_type": "∀ {α : Type u_1} [inst : MeasurableSpace α]\n  (K : ProbabilityTheory.Kernel α α) [inst_1 : ProbabilityTheory.IsMarkovKernel K] (x₀ : α),\n  MeasureTheory.IsProbabilityMeasure (ZeroParadox.runLaw K x₀)",
@@ -356940,6 +357740,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-59b3cce5-WD2-DCBP1-2026-11-26"
+        },
+        {
+          "blind_reading": "Over a proper nontrivially normed field, strictly isomorphic limit motions of two scalings have multipliers of equal multiplicative order: the order of the multiplier is a conjugacy invariant. Non-instance of the converse: none needed; c = 2, d = 3 share order 0 and are strictly isomorphic (example L475), so the invariant is not complete for infinite order.",
+          "decl": "ZeroParadox.bend_orderOf_eq_of_strictIso",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] {c d : K} (hc : c ≠ 0) (hd : d ≠ 0), Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale c hc) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale d hd) ⋯)) → orderOf c = orderOf d (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "c6413d6c-3b4d-57c8-b1b9-a70645107ee6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "792a3d8b7a0a892a7245624881404cb7e771e1f81cf19f361a7f007bab57c006",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "ff1c4d68-c7e9-49d8-890d-39be87f2c632",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Total selectors for every Prop-valued relation on Option of the naturals imply LPO.",
@@ -370558,6 +371374,22 @@
           "run_id": "bd-B02b-2026-11-16"
         },
         {
+          "blind_reading": "At θ = π the matrix is [[0, i],[i, 0]], acting as z ↦ i/(iz) = 1/z, the inversion of the extended plane (onePointInv sends ∞ to 0 and 0 to ∞, #print). Inversion is the half-turn about the real axis.",
+          "decl": "ZeroParadox.tumble_pi_eq_onePointInv",
+          "elaborated_type": "∀ (z : OnePoint ℂ), ZeroParadox.tumble Real.pi • z = ZeroParadox.onePointInv z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "ce0b8a34-feed-5f58-bfe3-54299d445ee7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "31e374b01ed5de3fe4902c6d910cfbc485b6cca2d5027fcff61c762a49c5ffdb",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "7be84631-4767-4d2a-8b60-e2fa71ce0554",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "Bool with UP constant true and OVER '!=': registered, totally selected, trichotomous everywhere, no fan-in.",
           "decl": "example@L1834",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal (fun x => true) ⋯ fun a b => a ≠ b;\nM.RegisteredDecidable ∧ M.SelectedTotal ∧ (∀ (y : Bool), M.OverTrichotomy y) ∧ ∀ (y : Bool), ¬M.FanIn y",
@@ -382606,6 +383438,22 @@
           "run_id": "rc-aae9308c-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "Inversion swaps 0 and ∞, so preserves the pair.",
+          "decl": "ZeroParadox.onePointInv_mapsTo_zeroInfty",
+          "elaborated_type": "Set.MapsTo (⇑ZeroParadox.onePointInvHomeo) ZeroParadox.zeroInfty ZeroParadox.zeroInfty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "d4bd6827-febc-5416-aa14-6832f938f461",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "421392890a1c6af768c4ac7204fad24857471ddfca86b7a2e20b61c9ea98a61f",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "49ab1c82-2613-4eba-8bf5-bd3b6ce9464a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "Predicate: every Boolean step relation on X (identity UP) has a total selector function.",
           "decl": "ZeroParadox.BoolStepSelected",
           "elaborated_type": "Type u → Prop",
@@ -384910,6 +385758,22 @@
           "run_id": "rc-aae9308c-DCBP5-2026-11-19"
         },
         {
+          "blind_reading": "Integer powers: exp(i k 2π/n).",
+          "decl": "ZeroParadox.bendTurn_zpow",
+          "elaborated_type": "∀ (n : ℕ) (k : ℤ), ZeroParadox.bendTurn n ^ k = Complex.exp (↑(↑k * (2 * Real.pi / ↑n)) * Complex.I) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "d6057c76-2a88-5c8e-9bb2-901f1ef1c43f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "b749e5032a64fd7563543bee5794521910b785cad4d216a852ca770aea98ee5b",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "a7fc20de-b71d-4fdf-a00b-7af82bd828bf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "The all-true sequence has limiting frequency p for no p < 1.",
           "decl": "example@L764",
           "elaborated_type": "∀ p < 1, ¬ZeroParadox.FreqBalanced p fun x => true",
@@ -385676,6 +386540,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0070f2e0-DCBP3-2026-11-21"
+        },
+        {
+          "blind_reading": "If k is invertible mod n there is a bijection e of ℂ (an Equiv, no continuity; binder type checked with pp.funBinderTypes) with e(ζz) = ζ^k e(z), ζ = exp(2πi/n): rotation by ζ is conjugate, as a set map, to rotation by ζ^k.",
+          "decl": "ZeroParadox.bend_turn_conj_zpow",
+          "elaborated_type": "∀ {n : ℕ}, n ≠ 0 → ∀ {k k' t : ℤ}, k * k' = 1 + ↑n * t → ∃ e, ∀ (z : ℂ), e (ZeroParadox.bendTurn n * z) = ZeroParadox.bendTurn n ^ k * e z (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "d6713eab-94bb-500e-8eeb-7e5a36417394",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "51a86874f2d0f34c59fa446f6f5683c776996a353a42b868d4892d113a5ff698",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "ae2e2f5b-280b-4ed5-8123-58837fac7ead",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Decodes a position into a (block, offset) pair.",
@@ -387980,6 +388860,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-DCBP1-2026-11-22"
+        },
+        {
+          "blind_reading": "Control: the quarter rotation is outside the scaling-and-inversion group. Subject of the changed DieCannotBe index line, which matches this type and correctly describes the two following examples.",
+          "decl": "ZeroParadox.tumble_half_pi_not_mem",
+          "elaborated_type": "MulAction.toPerm (ZeroParadox.tumble (Real.pi / 2)) ∉ ZeroParadox.scaleInvGroup (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "0a94bc388b81dfed708f534b826f967f3ef73e03",
+          "id": "d7d18f12-29d4-58e5-86fb-df5254768817",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "18838adda87fc0be405b04fac9b5179ab28605013ade201317a6fa8c887f277f",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "fbc70f38-c8ac-48d6-ae3f-db6d13446493",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
         },
         {
           "blind_reading": "Every landing of a run motion is a point with no step.",
@@ -391692,6 +392588,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "A rotation in that group has angle in πℤ (necessity only; the converse is not stated, and at θ = π it holds since tumble π is the inversion).",
+          "decl": "ZeroParadox.tumble_of_mem_scaleInvGroup",
+          "elaborated_type": "∀ (θ : ℝ), MulAction.toPerm (ZeroParadox.tumble θ) ∈ ZeroParadox.scaleInvGroup → ∃ k, θ = ↑k * Real.pi (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "d9c092c4-60b9-5b27-8758-c5b8410d2c4d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e811f08dcc41daa564e9641a573195870dc623d7c46f661d728eee145adb5535",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "2eba449d-dbe7-4837-a595-0d83652732fc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Bisimilarity is itself a bisimulation (hence the greatest one).",
@@ -399068,6 +399980,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-da18102f-DCBP2-2026-11-25"
+        },
+        {
+          "blind_reading": "Otherwise 0 goes to i tan(θ/2).",
+          "decl": "ZeroParadox.tumble_zero_of_cos_ne",
+          "elaborated_type": "∀ (θ : ℝ), Real.cos (θ / 2) ≠ 0 → ZeroParadox.tumble θ • ↑0 = ↑(Complex.I * ↑(Real.tan (θ / 2))) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+          "id": "dd752543-2d2d-563a-af49-13a42eed7b89",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "28820c264013f3ee3663b126c4545424b0373d60d5d6ba205adb76b1c70c4d61",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "2c8b9214-6587-4a7b-a499-10c0477e7a4b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "Each member covers the local floor in the Pi order.",
@@ -423646,6 +424574,22 @@
           "run_id": "rc-be7d3578-DCBP4-2026-11-21"
         },
         {
+          "blind_reading": "Control: i^4 = 1 with i ≠ ±1.",
+          "decl": "ZeroParadox.complex_control_I_root",
+          "elaborated_type": "Complex.I ^ 4 = 1 ∧ Complex.I ≠ 1 ∧ Complex.I ≠ -1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "eba43a4a-9e2a-580b-ba2c-8fe43e0cbb7e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "1412d6b4420e5fb32b2a798486175f25a4df0aeca0a085689c6f55aa2e02e1b3",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "09b90c5d-ac78-42bb-b71c-3b3a7893065f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "Any N-infinity point lying on a cycle of the predecessor relation x+1 -> x is top.",
           "decl": "example@L2611",
           "elaborated_type": "∀ (y : ℕ∞),\n  Relation.TransGen (ZeroParadox.Motion.ofFun fun x => x + 1).reverse.step y y → y = ⊤",
@@ -436142,6 +437086,22 @@
           "run_id": "rc-d172aa5d-DIEP7-2026-11-22"
         },
         {
+          "blind_reading": "Quantified form of the next by strong induction on n.",
+          "decl": "ZeroParadox.tb_pow_eq_one_aux",
+          "elaborated_type": "∀ (n : ℕ) (u : ℚ_[2]), 0 < n → u ^ n = 1 → u = 1 ∨ u = -1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "f2e595ff-a007-5962-8986-e6d3ecccd69b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "b6d31a586468f3f12b9b70757a17bb9dcf5d02b4e20f4be64e3295e41c6a441c",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "07e44dec-5f11-4dc1-9941-fda33d15078b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "The digit stream of x in Z_2 starts with n zeros iff 2^n divides x.",
           "decl": "ZeroParadox.ofNat_le_det_padicTape",
           "elaborated_type": "∀ (x : ℤ_[2]) (n : ℕ), ZeroParadox.NInf.ofNat n ≤ ZeroParadox.NInf.det (ZeroParadox.padicTape x) ↔ 2 ^ n ∣ x",
@@ -441038,6 +441998,22 @@
           "run_id": "rc-140aea6e-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "In ℂ, exp(2πi/n) → 1: roots of unity accumulate at 1 in ℂ, the contrast to ℚ_2 where they are {±1}.",
+          "decl": "ZeroParadox.complex_turns_tendsto_one",
+          "elaborated_type": "Filter.Tendsto (fun n => Complex.exp (2 * ↑Real.pi * Complex.I / ↑n)) Filter.atTop (nhds 1) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+          "id": "f59e1c3c-e6a9-5618-a7ee-1f0660560c83",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "67ee833a772afd7e8cb131571007be4296134d2ac25d4b91995e80d15a5eebd3",
+          "path": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+          "registry_id": "6dd9fc59-9d49-4d5c-b5bb-a8eaa6fd28c9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "In the order induced by a join (a <= b iff a join b = b), a != b together with a join b = b is exactly a < b.",
           "decl": "example@L4222",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (a b : L),\n  a ≠ b ∧ b ≠ a ∧ ZeroParadox.ZPSemilattice.join a b = b ↔ a < b",
@@ -445134,6 +446110,22 @@
           "run_id": "rc-d172aa5d-DCBP1-2026-11-22"
         },
         {
+          "blind_reading": "Rotation by 2π/3 is not strictly isomorphic to rotation by π/2 (orders 3 ≠ 4).",
+          "decl": "ZeroParadox.bend_thirdturn_ne_quarterturn",
+          "elaborated_type": "¬Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ZeroParadox.bendOmega ZeroParadox.bendOmega_ne_zero) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale Complex.I Complex.I_ne_zero) ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "f81659b7-d152-5cd6-b38d-a578d3f1cbc5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "dc9f3a0e8f7714d71dc7d888c1fff18205e19be285335126737f13688e41ad18",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "98664e28-5159-46d8-a928-68bdb2f53ace",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
           "blind_reading": "BotCovered is definitionally 'the bottom has a cover'.",
           "decl": "example@L606",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] [inst_1 : OrderBot α],\n  ZeroParadox.BotCovered α ↔ ZeroParadox.HasFirstStep ⊥",
@@ -445772,6 +446764,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-TwoRequirements-2026-11-21"
+        },
+        {
+          "blind_reading": "The scaling-and-inversion group preserves the set {0, ∞}; cited by the changed index line and by example L314, whose content is that the inclusion is strict.",
+          "decl": "ZeroParadox.scaleInvGroup_le_stabilizer",
+          "elaborated_type": "ZeroParadox.scaleInvGroup ≤ MulAction.stabilizer (Equiv.Perm (OnePoint ℂ)) ZeroParadox.zeroInfty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "0a94bc388b81dfed708f534b826f967f3ef73e03",
+          "id": "f87c4a8d-cfab-5bb3-b3df-fd02791b24e0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "e56947219d93198b6fe42018d0b63b42d915038d69982fdee852aafbffef4b3b",
+          "path": "ZeroParadox/Multihomed/Tumble.lean",
+          "registry_id": "12ece306-60b1-408b-b4f7-7d2957c601da",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1"
         },
         {
           "blind_reading": "Decidable equality on Ordinal.{0} yields WLPO (via weak excluded middle).",
@@ -449308,6 +450316,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-26e2ba68-DXII-DCBP2-2026-11-27"
+        },
+        {
+          "blind_reading": "Rotation by ω is strictly isomorphic to rotation by conj ω (via complex conjugation).",
+          "decl": "ZeroParadox.bend_thirdturn_iso_twothirds",
+          "elaborated_type": "Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ZeroParadox.bendOmega ZeroParadox.bendOmega_ne_zero) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ((starRingEnd ℂ) ZeroParadox.bendOmega) ⋯) ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+          "id": "fa6e4801-587c-5e22-b514-1e70416bdcf8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ce3c7a39fd9a11aff6b361d34d0ac5208bcbdec88d37d05f731284ec57505438",
+          "path": "ZeroParadox/Multihomed/BendDie.lean",
+          "registry_id": "6e725331-4618-474d-9317-677450572768",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-tumble"
         },
         {
           "blind_reading": "The fixed points of x |-> x + 1 on ENat are exactly {top}.",
@@ -501439,6 +502463,74 @@
           "run_id": "reconstruct-2026-12-13-c4",
           "skipped": [],
           "started_utc": "2026-12-13T21:04:27+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "88bd24ab9701fc1e0ecec9f8aa72acf5c259a6d5",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "5b312dfebcf7993133470a9f7d9928993b0fe838",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "5bff7516da0e8fe85fa9de61d31932c1d0eb19aa",
+              "path": "ZeroParadox/Multihomed/BendDie.lean"
+            },
+            {
+              "git_blob_id": "f621e053db2e4ae88a07f021707f32ad4d423da2",
+              "path": "ZeroParadox/Multihomed/TwoAdicBend.lean"
+            },
+            {
+              "git_blob_id": "e8d1f251b11e49798e8e0bd0f5e402d6867ab023",
+              "path": "ZeroParadox/Multihomed/Tumble.lean"
+            }
+          ],
+          "finished_utc": "2026-12-18T22:04:24+00:00",
+          "line_sha256": "9d7852abecf93d169ad7cde131dd2a76814c49a9e0d1746fd8222033e976e1a7",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "e572cee0a487cb25d4e252974b5e85ba91fe696b",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/e572cee0a487cb25d4e252974b5e85ba91fe696b.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-18-tumble",
+          "skipped": [],
+          "started_utc": "2026-12-18T21:46:55+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "55422c8faf75bbb84c72dabd020e88a4ba66d804",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "5011b130b5e447d2ac76525a06d752069c511ed1",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "6994183c47579125428194468aee2afc2860b9bc",
+              "path": "ZeroParadox/Multihomed/BendDie.lean"
+            },
+            {
+              "git_blob_id": "0a94bc388b81dfed708f534b826f967f3ef73e03",
+              "path": "ZeroParadox/Multihomed/Tumble.lean"
+            }
+          ],
+          "finished_utc": "2026-12-18T23:04:07+00:00",
+          "line_sha256": "21245fa1e62c1ec8c7771a91dc5921881869cc13a400f6cf8c1ed6ac2a5dec5c",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "9a229d65a4091718a2334b67ea6f91c4d723d96b",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/9a229d65a4091718a2334b67ea6f91c4d723d96b.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-18-tumble-r1",
+          "skipped": [],
+          "started_utc": "2026-12-18T22:57:40+00:00"
         }
       ],
       "schema_version": "1"
@@ -502119,8 +503211,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7004,
-        "files": 308
+        "declarations": 7033,
+        "files": 310
       },
       "entries": [
         {
@@ -512061,6 +513153,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "09877c36-4f2c-4b59-a88b-976851d095f0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_third_class",
+            "short": "q5_third_class"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_third_class",
+            "short": "q5_third_class",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "09892d73-7042-4dd4-a746-72f8524190db",
           "new": {
             "file": "ZeroParadox/Valuation/InfinitudeFloor.lean",
@@ -520668,6 +521797,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "11ee1f0c-ab5b-49a3-b213-3854a88f8a72",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_branch_iff_isFixedPt",
+            "short": "powOnePoint_branch_iff_isFixedPt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_branch_iff_isFixedPt",
+            "short": "powOnePoint_branch_iff_isFixedPt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "11f78c89-ebd0-46f2-b800-04e005df6437",
           "new": {
             "file": "ZeroParadox/Valuation/LocalTowers.lean",
@@ -523066,6 +524232,43 @@
             ]
           },
           "reason": "Dipole (pointwise north-south dynamics on the UP leg) in LimitMotion § VI: lmSinkOf, lmDipole, the OnePoint Q2 doubling/halving instance, OVER-level and reverse-partner facts, R and identity controls (Tim ruling 33, 2026-11-22)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1416e9e4-3095-4aea-9073-1d5e40fbdb2f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_periodic_two_classes",
+            "short": "q2_periodic_two_classes"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_periodic_two_classes",
+            "short": "q2_periodic_two_classes",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -563105,6 +564308,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3d152561-48e4-413d-9ee7-acbc93aba490",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint",
+            "short": "powOnePoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint",
+            "short": "powOnePoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3d1a0ce0-0466-4be1-b68e-af9dfd9a8bb6",
           "new": {
             "file": "ZeroParadox/Category/NextTimeCategorical.lean",
@@ -575918,6 +577158,43 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "49fc343f-f9c9-4b4b-a43e-f480bb491b74",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.turn_negOne_isOfFinOrder",
+            "short": "turn_negOne_isOfFinOrder"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.turn_negOne_isOfFinOrder",
+            "short": "turn_negOne_isOfFinOrder",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -603515,6 +604792,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6534eb4e-f1e6-484d-a77c-ca0994297504",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pow_fibre_zero",
+            "short": "pow_fibre_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pow_fibre_zero",
+            "short": "pow_fibre_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "65571598-fe5f-4b94-9942-d00f2c973e75",
           "new": {
             "file": "ZeroParadox/Information/AgreementPoint.lean",
@@ -615427,6 +616741,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "71c17282-faa5-4ef9-90cf-27f3aeb57bc0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_two_not_sq",
+            "short": "q2_two_not_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q2_two_not_sq",
+            "short": "q2_two_not_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "71cb0d84-eef3-4fca-abc7-fd8fefa98f36",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -622337,6 +623688,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7854c3ca-1d31-4046-bbdf-20a026bd2096",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_fibre_coe",
+            "short": "powOnePoint_fibre_coe"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_fibre_coe",
+            "short": "powOnePoint_fibre_coe",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "786d700d-bd19-42d6-b179-8b4fcae526d9",
           "new": {
             "file": "ZeroParadox/Category/DiagonalWitness.lean",
@@ -627926,6 +629314,43 @@
             ]
           },
           "reason": "Land TapeHalting: toComp (det w) halts exactly at the first firing, equals the slot run's crossing step, a.s. under trials p with 0 < p, and depth endVal (2026-11-10).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7eaf4351-5e6c-49f3-bcf1-5da105f27cb4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pow_fibre_ncard_of_ne_zero",
+            "short": "pow_fibre_ncard_of_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pow_fibre_ncard_of_ne_zero",
+            "short": "pow_fibre_ncard_of_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -636383,6 +637808,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "86991ee3-2638-4e75-8833-fa66440da5ce",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders_real",
+            "short": "torsionOrders_real"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders_real",
+            "short": "torsionOrders_real",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "869a4ef0-8f9c-465a-8ba8-0309b62f4278",
           "new": {
@@ -638387,6 +639849,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "88eb9203-0867-4e7b-9ea5-871b75273c26",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_fibre_ncard_one_iff",
+            "short": "powOnePoint_fibre_ncard_one_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_fibre_ncard_one_iff",
+            "short": "powOnePoint_fibre_ncard_one_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "88ed3fd8-9ef9-4da6-b30b-60426b38eb28",
           "new": {
             "file": "ZeroParadox/Order/UpAndOver.lean",
@@ -639328,6 +640827,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8a009e93-8ae8-4434-95ee-799cc801c7aa",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.turn_strictIso_of_primitive_same",
+            "short": "turn_strictIso_of_primitive_same"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.turn_strictIso_of_primitive_same",
+            "short": "turn_strictIso_of_primitive_same",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -649554,6 +651090,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "949142b4-477b-4ee7-86df-3f7ce3eb1d6f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders_complex",
+            "short": "torsionOrders_complex"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders_complex",
+            "short": "torsionOrders_complex",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "94b575ef-541e-43cc-9212-bc67c2e86719",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -654190,6 +655763,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "98c1d1af-12db-464f-a794-f3db3334fd7d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pow_scale_symm_iff",
+            "short": "pow_scale_symm_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pow_scale_symm_iff",
+            "short": "pow_scale_symm_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "98c48865-bf2d-4400-b931-187a31e70b83",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -656146,6 +657756,43 @@
             ]
           },
           "reason": "die-sameness round 1: upper control (HomeoIso without LipIso: R vs (-1,1); x2 vs x4 on R) ported from probe 39dd870c96, and measured choice members at the HomeoIso level (handTopBool vs Mathlib Bool, N)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9aa8b7aa-7c88-4983-abcb-3067f33d251e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders",
+            "short": "torsionOrders"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders",
+            "short": "torsionOrders",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -663035,6 +664682,43 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a0eff47d-2017-4740-a11e-9a6e22f85c1e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_exists_sq_eq_neg_one",
+            "short": "q5_exists_sq_eq_neg_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_exists_sq_eq_neg_one",
+            "short": "q5_exists_sq_eq_neg_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -677881,6 +679565,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b007cf75-a47a-4c2f-a45f-994be00207be",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders_q2",
+            "short": "torsionOrders_q2"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders_q2",
+            "short": "torsionOrders_q2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b00daab3-1bb0-4906-852f-0bf9697e5bc7",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -685763,6 +687484,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b77b7224-a84f-4e1e-b655-5c5e2576bf11",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders_q5_ne_q2",
+            "short": "torsionOrders_q5_ne_q2"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.torsionOrders_q5_ne_q2",
+            "short": "torsionOrders_q5_ne_q2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b77ba7cf-5daa-409b-ae66-fb8e91ae3e76",
           "new": {
             "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
@@ -692193,6 +693951,43 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bde7bae9-fec2-4974-828b-674eb710ad0b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_scale_symm_iff",
+            "short": "powOnePoint_scale_symm_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_scale_symm_iff",
+            "short": "powOnePoint_scale_symm_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -706682,6 +708477,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cc6fb088-85c7-4fee-a2fd-caa93866137d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_one_fibre_ncard",
+            "short": "powOnePoint_one_fibre_ncard"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_one_fibre_ncard",
+            "short": "powOnePoint_one_fibre_ncard",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cc715cc4-a6af-44e0-b8d6-12cadc4cda8b",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -708976,6 +710808,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ce56d769-d981-4b49-abaa-94a56a878630",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_zero_infty_iff",
+            "short": "powOnePoint_zero_infty_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_zero_infty_iff",
+            "short": "powOnePoint_zero_infty_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -712077,6 +713946,43 @@
             ]
           },
           "reason": "New experimental files ZeroParadox/Information/BrudnoBridge.lean (trials and MLRandom bridged to Milovanov's kolmogorov-complexity-lean, citing his Brudno and Levin-Schnorr theorems) and ZeroParadox/Information/SnapEpsilonZero.lean (snap_of_firstStep_MLRandom instantiated on WithBot Ordinal and on EpsilonOrZero, with an order isomorphism between them).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d12f4622-c466-47b3-a7d7-629aad43ca08",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.turn_strictIso_iff_orderOf_eq",
+            "short": "turn_strictIso_iff_orderOf_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.turn_strictIso_iff_orderOf_eq",
+            "short": "turn_strictIso_iff_orderOf_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -719157,6 +721063,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d7dc28cf-ec05-42c9-89a7-e0c34170d533",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_fibre_infty",
+            "short": "powOnePoint_fibre_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.powOnePoint_fibre_infty",
+            "short": "powOnePoint_fibre_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d7e8f93b-aaf9-4c5a-9eb5-f3719962900c",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -722301,6 +724244,43 @@
             ]
           },
           "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "da8a3a7b-ae4a-4055-ac17-41a66c3169d1",
+          "new": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pow_fibre_eq_orbit_bendTurn",
+            "short": "pow_fibre_eq_orbit_bendTurn"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/PowerMap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pow_fibre_eq_orbit_bendTurn",
+            "short": "pow_fibre_eq_orbit_bendTurn",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -728329,6 +730309,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e08dad0e-0e42-436f-bdec-39031e94d5c8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.four_mem_torsionOrders_q5",
+            "short": "four_mem_torsionOrders_q5"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.four_mem_torsionOrders_q5",
+            "short": "four_mem_torsionOrders_q5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e08e733b-594c-49b8-aa8e-74cd3a8d9f87",
           "new": {
             "file": "ZeroParadox/Valuation/PadicVladimirov.lean",
@@ -731195,6 +733212,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e3333d0b-813f-4927-97ae-c8490a4d9f77",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.turn_conj_pow_of_coprime",
+            "short": "turn_conj_pow_of_coprime"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.turn_conj_pow_of_coprime",
+            "short": "turn_conj_pow_of_coprime",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -736426,6 +738480,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e7fdc5e0-577c-45c7-a3a4-6ca97fea4d1b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.complex_periodic_classes",
+            "short": "complex_periodic_classes"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.complex_periodic_classes",
+            "short": "complex_periodic_classes",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e801ab71-6e17-4e8e-9b56-dc31c33ca264",
           "new": {
@@ -738119,6 +740210,43 @@
             ]
           },
           "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8fef687-df0c-4eba-b90a-54b5633eab21",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.turnFactPrimeFive",
+            "short": "turnFactPrimeFive"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.turnFactPrimeFive",
+            "short": "turnFactPrimeFive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -748359,6 +750487,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f2d8a595-6b0e-4a61-8214-dccfac8cde7d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.real_periodic_two_classes",
+            "short": "real_periodic_two_classes"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TurnOrder.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.real_periodic_two_classes",
+            "short": "real_periodic_two_classes",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Turn orders: over any nontrivially normed proper field K, periodic scalings on OnePoint K are strictly isomorphic (Motion.StrictIso) iff orderOf agrees; torsion orders of R and Q_2 are {1,2}, of C all n>0, Q_5 has order 4 (Hensel); die classes per field (ZeroParadox/Multihomed/TurnOrder.lean)",
           "verify": {
             "axioms": null,
             "sorry_free": null

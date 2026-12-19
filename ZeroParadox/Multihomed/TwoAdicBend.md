@@ -80,6 +80,7 @@ point of one with a point of the other.
   never a root of unity (`q2_near_one_not_root`), while in ℂ the turns `exp(2πi/n)` tend to `1`
   (`complex_turns_tendsto_one`); the control is `complex_control_I_root` (`i ^ 4 = 1`, `i ≠ ±1`).
   `Reading:` the 2-adic chart has, among multiplier maps, no turn other than the flip `×(-1)`.
+  The die classes this gives, against ℝ, ℂ and `ℚ_[5]`, are in `ZeroParadox/Multihomed/TurnOrder.lean`.
 
 Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
 
