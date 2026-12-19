@@ -19,9 +19,9 @@ isomorphism of limit motions is `Motion.StrictIso` (ZP shorthand: the die isomor
 - § III. `torsionOrders K` is the set of orders of elements of finite order of a field. ℝ and
   `ℚ_[2]` give `{1, 2}` (`torsionOrders_real`, `torsionOrders_q2`, the latter from
   `q2_eq_one_or_neg_one_of_pow_eq_one`); ℂ gives every positive order (`torsionOrders_complex`).
-  `ℚ_[5]` has a square root of `-1` (`q5_exists_sq_eq_neg_one`, Hensel's lemma at `2`), so `4` is a
-  torsion order (`four_mem_torsionOrders_q5`) and the sets for `ℚ_[5]` and `ℚ_[2]` differ
-  (`torsionOrders_q5_ne_q2`). The full set for `ℚ_[5]` is not computed here.
+  `ℚ_[5]` has a square root of `-1` (`q5_exists_sq_eq_neg_one`, Hensel's lemma from the approximate
+  root `2` of `X ^ 2 + 1` in `ℤ_[5]`), so `4` is a torsion order (`four_mem_torsionOrders_q5`)
+  and the sets for `ℚ_[5]` and `ℚ_[2]` differ (`torsionOrders_q5_ne_q2`). The full set for `ℚ_[5]` is not computed here.
 - § IV. Through § II: on `OnePoint ℝ` and `OnePoint ℚ_[2]` every periodic scaling falls in the class of
   `×1` or of `×(-1)`, and those differ (`real_periodic_two_classes`, `q2_periodic_two_classes`); on
   `OnePoint ℂ` there is one class per order (`complex_periodic_classes`); on `OnePoint ℚ_[5]` a scaling
@@ -56,7 +56,14 @@ Axiom footprints: the `PurityCheck` section at the end of `TurnOrder.lean`; ever
     `Padic.isOfFinOrder_iff_pow_sub_one_eq_one` (`p ≠ 2`, `x : ℚ_[p]`): `IsOfFinOrder x ↔
     x ^ (p - 1) = 1`, citing K. Conrad, "Hensel's lemma", Theorem 3.1; its test file states the case
     `ℚ_[5]` as `IsOfFinOrder x ↔ x ^ 4 = 1`.
-  These are stronger than § III at `ℚ_[5]`, which proves only that `4` occurs.
+  At an odd prime `p` both bound the orders from above: an element of finite order satisfies
+  `x ^ (p - 1) = 1`, so its order divides `p - 1`. § III runs the other direction at `ℚ_[5]`: it
+  exhibits an element of order `4` (`four_mem_torsionOrders_q5`) and bounds nothing. Neither
+  statement alone gives the other.
+- The same atlas-lean file at commit `110892e` has `Padic.isOfFinOrder_iff_eq_one_or_eq_neg_one`
+  (`x : ℚ_[2]`): `IsOfFinOrder x ↔ x = 1 ∨ x = -1`, credited in
+  `ZeroParadox/Multihomed/TwoAdicBend.md` at commit `00838df`. It is the closest prior art for
+  `q2_eq_one_or_neg_one_of_pow_eq_one` and so for `torsionOrders_q2`.
 - Corpus: `bend_orderOf_eq_of_strictIso`, `bend_strictIso_iff_conj_of_periodic`,
   `bend_scale_iterate_eq_self` (`ZeroParadox/Multihomed/BendDie.lean`);
   `q2_eq_one_or_neg_one_of_pow_eq_one` (`ZeroParadox/Multihomed/TwoAdicBend.lean`).

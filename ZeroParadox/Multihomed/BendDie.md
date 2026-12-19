@@ -69,7 +69,8 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XXXVI.
   recovers `bendFiveIso`'s pair at `n = 5`, and `bend_thirdturn_iso_twothirds` is the third turn
   against its conjugate `ω²` (`bendOmega_conj`). The second `example` after
   `bend_strictIso_of_primitive_same` combines the two theorems: for `ξ` of finite order, strictly
-  isomorphic iff `orderOf ξ = orderOf ξ'`. Over any such `K` that iff is
+  isomorphic iff `orderOf ξ = orderOf ξ'`. Over any nontrivially normed field `K` with
+  `ProperSpace K`, on `OnePoint K`, that iff is
   `turn_strictIso_iff_orderOf_eq` (`ZeroParadox/Multihomed/TurnOrder.lean`).
 
 Axiom footprints: the `PurityCheck` section at the end of `BendDie.lean`.

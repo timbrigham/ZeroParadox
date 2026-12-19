@@ -1,4 +1,4 @@
--- the order ladder of BendDie over any nontrivially normed field `K` with `ProperSpace K`: two periodic scalings `z ↦ c z` on `OnePoint K` give strictly isomorphic limit motions iff `orderOf c` agrees, and the orders of the elements of finite order per field: ℝ and `ℚ_[2]` have `{1, 2}`, ℂ every positive order, `ℚ_[5]` the order 4.
+-- the order ladder of BendDie over any nontrivially normed field `K` with `ProperSpace K`: two periodic scalings `z ↦ c z` on `OnePoint K` give strictly isomorphic limit motions iff `orderOf c` agrees, and the orders of the elements of finite order per field: ℝ and `ℚ_[2]` have `{1, 2}`, ℂ every positive order, `ℚ_[5]` has 4 among its orders (its full set is not computed).
 import ZeroParadox.Multihomed.TwoAdicBend
 import Mathlib.NumberTheory.Padics.Hensel
 import Mathlib.Tactic
@@ -200,7 +200,8 @@ theorem torsionOrders_complex : torsionOrders ℂ = {n | 0 < n} := by
 /-- `Statement:` `5` is prime, as the instance `ℚ_[5]` needs; local to this file. -/
 local instance turnFactPrimeFive : Fact (Nat.Prime 5) := ⟨by norm_num⟩
 
-/-- `Statement:` `ℚ_[5]` contains a square root of `-1` (Hensel's lemma, `hensels_lemma`, at `2`). -/
+/-- `Statement:` `ℚ_[5]` contains a square root of `-1` (Hensel's lemma, `hensels_lemma`, from the
+    approximate root `2` of `X ^ 2 + 1` in `ℤ_[5]`). -/
 theorem q5_exists_sq_eq_neg_one : ∃ z : ℚ_[5], z ^ 2 = -1 := by
   let F : Polynomial ℤ := Polynomial.X ^ 2 + 1
   have h5 : ‖(5 : ℤ_[5])‖ = 5⁻¹ := by
