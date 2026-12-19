@@ -350,6 +350,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/OrbitDie.lean` - The orbit family in the die: three "never lands" results as motions, with controls
   - ride-along docs: `ZeroParadox/Multihomed/OrbitDie.md` - OrbitDie — the orbit family as die motions
 - `ZeroParadox/Multihomed/PadicBridge.lean` - B2 (pipeline): the computational bottom maps to the 2-adic floor
+- `ZeroParadox/Multihomed/PowerMap.lean` - The power map on `OnePoint ℂ`: fibres, branch points and the turns
+  - ride-along docs: `ZeroParadox/Multihomed/PowerMap.md` - PowerMap — the power map on `OnePoint ℂ`: fibres, branch points and the turns
 - `ZeroParadox/Multihomed/RootCutObstruction.lean` - The ROOT cut is a strict, non-glueable μ/ν obstruction
 - `ZeroParadox/Multihomed/SeamConnectorFail.lean` - The seam #5 fails as a two-sided connector to the ν-LIMIT node #3
 - `ZeroParadox/Multihomed/SelfAppForkPlace.lean` - ZP-H tree, theory TH11 — placing the ZP-J selfApp fixed point on the μ/ν fork
@@ -367,6 +369,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/TreeT2.lean` - ZP-H tree, edge T2 — the within-ν edge: Markov attractor ↔ p-adic inverse-limit
 - `ZeroParadox/Multihomed/Tumble.lean` - The tumble: a one-parameter family of SU(2) Möbius maps on `OnePoint ℂ`
   - ride-along docs: `ZeroParadox/Multihomed/Tumble.md` - Tumble — a one-parameter family of SU(2) Möbius maps on `OnePoint ℂ`
+- `ZeroParadox/Multihomed/TurnOrder.lean` - Turn orders: the die isomorphism of periodic scalings over a normed field
+  - ride-along docs: `ZeroParadox/Multihomed/TurnOrder.md` - TurnOrder — the die isomorphism of periodic scalings over a normed field
 - `ZeroParadox/Multihomed/TwoAdicBend.lean` - The 2-adic bend: multiplier maps on `OnePoint ℚ_[2]` up to topological conjugacy
   - ride-along docs: `ZeroParadox/Multihomed/TwoAdicBend.md` - TwoAdicBend — multiplier maps on `OnePoint ℚ_[2]` up to topological conjugacy
 - `ZeroParadox/Multihomed/TwoFacesBot.lean` - Direction B — the two faces of ⊥ at the seam: VACUOUS (they coincide, but only as a bare singleton)
