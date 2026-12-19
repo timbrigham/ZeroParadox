@@ -18,6 +18,7 @@ import ZeroParadox.Reals.OrderedField
 import ZeroParadox.Valuation.PoleRegistration
 import ZeroParadox.Die
 import ZeroParadox.Information.CrossingTrials
+import ZeroParadox.Category.ChoiceCantorTopology
 import ZeroParadox.Information.TapeHalting
 import ZeroParadox.Valuation.TowerTape
 import ZeroParadox.Information.PoleWithinEnsemble
@@ -963,5 +964,11 @@ footprints are in `ZeroParadox/Category/ChoiceCalibration.lean`. -/
 -- Reading: the landing, decidable bar induction, is not among the taboos named in
 -- `ZeroParadox/Category/ChoiceCannotBe.md` § "Accidental versus essential", so § IV's premise is not
 -- stated for it and case 14 is not counted there.
+
+-- Statement: § IX's continuity iff over hand-built choice-free topologies is uniform continuity
+-- for Boolean tests, `UCBool` (`ZeroParadox/Category/ChoiceCantorTopology.lean`).
+#check @ZeroParadox.cantorContinuousIffSupports_iff_ucBool
+#check @ZeroParadox.ftd_of_cantorContinuousIffSupports -- Statement: that iff gives the decidable fan theorem
+#check @ZeroParadox.ftd_iff_ucDecBarred -- Statement: `FTD` is uniform continuity for decidably barred tests
 
 end ChoiceCannotBeIndex
