@@ -44,6 +44,8 @@ framework's standing temptation. The literature that separates them:
 >
 > **Cohen (1963)**, with Fraenkel–Mostowski: *full* AC is strictly stronger than excluded middle. This
 > is an independence result about ZF, **not** anything Diaconescu proved — do not attribute it to him.
+> The support computation of the second Fraenkel model, without the model and without an
+> independence claim: `ZeroParadox/Category/ChoiceSymmetry.lean`.
 
 So *full* choice is strictly stronger than excluded middle, which is in turn strictly stronger than the
 constructive base. **The restricted fragment is a different matter, and the distinction matters here.**

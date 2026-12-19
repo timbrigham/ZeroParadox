@@ -915,6 +915,22 @@
           "run_id": "rc-55e0da61-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "No square root of -1 in ℚ_[2] (restates tb_sq_ne_neg_one).",
+          "decl": "example@L179",
+          "elaborated_type": "¬∃ x, x ^ 2 = -1 (re-elaborated as zpExample_L179)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "007bede1-0305-531b-854a-b05d83c24140",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 179,
+          "line_sha256": "88bbf1b016059b27a2fdc316f8a2f1abb2434d2421daddcfe5a31f99ee30049b",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "unitEnd k is 0 off k.",
           "decl": "ZeroParadox.unitEnd_ne",
           "elaborated_type": "∀ {k n : ℕ}, n ≠ k → ZeroParadox.unitEnd k n = 0",
@@ -11747,6 +11763,22 @@
           "run_id": "bd-B19-2026-11-16"
         },
         {
+          "blind_reading": "Same-order direction for primitive n-th roots over general K; instance of the iff.",
+          "decl": "ZeroParadox.turn_strictIso_of_primitive_same",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] {n : ℕ}, 0 < n → ∀ {ξ ξ' : K}, IsPrimitiveRoot ξ n → IsPrimitiveRoot ξ' n → ∀ (h0 : ξ ≠ 0) (h0' : ξ' ≠ 0), Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ h0) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ' h0') ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "069b93ce-cfb4-52ff-a4a3-0eb4d18d7617",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "1da81267bcad1cf21d5209951dcc362e6df7464088be4abf1c01460466de3044",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "8a009e93-8ae8-4434-95ee-799cc801c7aa",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "A real-valued function of two real functions on the two-element type (body: the sum of p i · log(p i / q i), Kullback-Leibler divergence in nats).",
           "decl": "ZeroParadox.klDiv",
           "elaborated_type": "(ZeroParadox.BinaryState → ℝ) → (ZeroParadox.BinaryState → ℝ) → ℝ",
@@ -22369,6 +22401,22 @@
           "registry_id": "b1e0b02f-2996-4e2f-949e-81935f681f98",
           "registry_id_reason": null,
           "run_id": "bd-M5-2026-11-16"
+        },
+        {
+          "blind_reading": "For n > 0, the image of x under z ↦ z^n on OnePoint ℂ lies in {0, ∞} iff x does. Changed DieCannotBe index gloss L5642 ('for `0 < n`, `powOnePoint n x` is 0 of ℂ or ∞ of `OnePoint ℂ` iff `x` is 0 of ℂ or ∞ of `OnePoint ℂ`') now states both sides and matches: round-0 item #1 applied.",
+          "decl": "ZeroParadox.powOnePoint_zero_infty_iff",
+          "elaborated_type": "∀ {n : ℕ}, 0 < n → ∀ (x : OnePoint ℂ), ZeroParadox.powOnePoint n x = ↑0 ∨ ZeroParadox.powOnePoint n x = OnePoint.infty ↔ x = ↑0 ∨ x = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "315d7ef123238cce3140d09c1134e17bbe9d9952",
+          "id": "0c9cdab9-3c8f-51ab-8fef-91104dc0bbde",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "80ea89368fc2f8060f20ad52c16659f050310d2d29b3479ccd26e8ead1e11e8e",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "ce56d769-d981-4b49-abaa-94a56a878630",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder-r1"
         },
         {
           "blind_reading": "For p>0, almost every Bernoulli(p) sequence contains a true somewhere.",
@@ -47873,6 +47921,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP5-2026-11-19"
+        },
+        {
+          "blind_reading": "Local Fact (Nat.Prime 5) instance; no content.",
+          "decl": "ZeroParadox.turnFactPrimeFive",
+          "elaborated_type": "Fact (Nat.Prime 5) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "1b7f812f-03f1-53a3-b4a7-bfc2c7788446",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "889ab9b41249b4b497ba2b42632c1a715af107a76b74fbef1bab213f3145832e",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "e8fef687-df0c-4eba-b90a-54b5633eab21",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "bottom of Ordinal is strictly below epsilon-zero.",
@@ -75443,6 +75507,22 @@
           "run_id": "rc-27b90a3d-r2-DCBP4-2026-11-22"
         },
         {
+          "blind_reading": "Definition: z ↦ z^n on ℂ extended to OnePoint ℂ by OnePoint.map (∞ ↦ ∞).",
+          "decl": "ZeroParadox.powOnePoint",
+          "elaborated_type": "ℕ → OnePoint ℂ → OnePoint ℂ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "2bec7855-123b-58e7-8684-3366f8fba0ff",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7c686554f05d39d14f19aed6e9e478ffa6e11422a2b0713cab81590c88f07c6c",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "3d152561-48e4-413d-9ee7-acbc93aba490",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "Every proposition is a landing of the double-negation UP iff excluded middle.",
           "decl": "example@L1956",
           "elaborated_type": "(∀ (p : Prop),\n    (ZeroParadox.Motion.ofTotal (fun (q : Prop) => ¬¬q)\n          (fun (x : Prop) =>\n            propext\n              { mp := fun (h : ¬¬¬¬x) (hn : ¬x) => h fun (hnn : ¬¬x) => hnn hn,\n                mpr := fun (h : ¬¬x) (hnnn : ¬¬¬x) => hnnn h })\n          fun (a b : Prop) => b = ¬a).IsLanding\n      p) ↔\n  ZeroParadox.ExcludedMiddle",
@@ -80705,6 +80785,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "reconstruct-2026-12-13-c2a"
+        },
+        {
+          "blind_reading": "The fibre over 0 is {0} for n > 0.",
+          "decl": "ZeroParadox.pow_fibre_zero",
+          "elaborated_type": "∀ {n : ℕ}, 0 < n → {z | z ^ n = 0} = {0} (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "2f02732e-5420-501a-86f2-7919afaa32a9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "b568baf056f6a23005915b892f2396715617f709b014d3d4833ca6880b299855",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "6534eb4e-f1e6-484d-a77c-ca0994297504",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "Lax morphisms preserve existence of a fixed point of the partial map.",
@@ -90881,6 +90977,22 @@
           "registry_id": "9ad826a1-4ba1-4a2b-bc93-0db1c09c27e9",
           "registry_id_reason": null,
           "run_id": "bd-B14-2026-11-16"
+        },
+        {
+          "blind_reading": "For n ≥ 2 the one-point fibres are exactly those over 0 and ∞. Indexed at DieCannotBe L5640.",
+          "decl": "ZeroParadox.powOnePoint_fibre_ncard_one_iff",
+          "elaborated_type": "∀ {n : ℕ}, 2 ≤ n → ∀ (y : OnePoint ℂ), (ZeroParadox.powOnePoint n ⁻¹' {y}).ncard = 1 ↔ y = ↑0 ∨ y = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "34a09fd5-d376-5c7e-a288-2c9c1d1d3715",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "f66cc7abdb6bf252ece07db36e587e515c62e98a8caf688177adc687e1519ae6",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "88eb9203-0867-4e7b-9ea5-871b75273c26",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "Successor on N is monotone and moves every point (N is not a complete lattice, so Tarski does not apply).",
@@ -103155,6 +103267,22 @@
           "run_id": "rc-27b90a3d-r2-DCBP2-2026-11-22"
         },
         {
+          "blind_reading": "(cz)^n = z^n for all z iff c^n = 1; holds in any commutative monoid (sub-reader elaborated it), elementary.",
+          "decl": "ZeroParadox.pow_scale_symm_iff",
+          "elaborated_type": "∀ (n : ℕ) (c : ℂ), (∀ (z : ℂ), (c * z) ^ n = z ^ n) ↔ c ^ n = 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "3be354ac-57d6-5800-81e6-8b43d4aacd77",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ccab5ffe55e67591b3346be4e14a0cc7323bbaf054fa07e42d2b7a5ea37be597",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "98c1d1af-12db-464f-a794-f3db3334fd7d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "The map boundaryDouble on End (sequence shift prepending 0) is injective, non-surjective, with a unique fixed point; no choice.",
           "decl": "ZeroParadox.boundaryDouble_selfCopyRef",
           "elaborated_type": "ZeroParadox.SelfCopyRef ZeroParadox.boundaryDouble",
@@ -108961,6 +109089,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-Q3-2026-11-16"
+        },
+        {
+          "blind_reading": "2 is not a square in ℚ_[2]. Indexed at DieCannotBe L5675.",
+          "decl": "ZeroParadox.q2_two_not_sq",
+          "elaborated_type": "¬∃ x, x ^ 2 = 2 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "3f13c74c-839c-5a97-bfbb-ff2cedf66847",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a4e4548015594847973c62e5529a4e4ac912193d6b12e3921634fb6308cccbe4",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "71c17282-faa5-4ef9-90cf-27f3aeb57bc0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "Reversing the step relation is an order embedding (and order-reflecting) on systems.",
@@ -115811,6 +115955,22 @@
           "run_id": "bd-B03a-2026-11-16"
         },
         {
+          "blind_reading": "A nonempty fibre of z ↦ z^n is the orbit of z₀ under any primitive n-th root ξ (not only exp(2πi/n)).",
+          "decl": "example@L103",
+          "elaborated_type": "∀ {n : ℕ}, 0 < n → ∀ {ξ : ℂ}, IsPrimitiveRoot ξ n → ∀ {w z₀ : ℂ}, z₀ ^ n = w → ∀ (z : ℂ), z ^ n = w ↔ ∃ k < n, z = ξ ^ k * z₀ (re-elaborated as zpExample_L103)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "42d76e43-adf9-5445-82ac-e5693a385110",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 103,
+          "line_sha256": "e13103d7e4d26998138d13c394d1ca006f6b8cd10027e1a9595cd5c9db4b566f",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "For a primitive character of Z/p^n the ball integral over p^j Z_p is p^-j when n <= j and 0 when j < n.",
           "decl": "ZeroParadox.paChar_ball_integral_tradeoff",
           "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (n j : ℕ)\n  (φ : AddChar (ZMod (p ^ n)) ℂ),\n  φ.IsPrimitive →\n    ∫ (x : ℤ_[p]), {z | ‖z‖ ≤ ↑p ^ (-↑j)}.indicator (ZeroParadox.paChar n φ) x ∂ZeroParadox.haarZp =\n      if n ≤ j then ↑(↑p ^ j)⁻¹ else 0",
@@ -117313,6 +117473,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "2 is not of finite order in ℂ (|2| ≠ 1): the scaling c = 2 of the L151 control is no turn. Statement comment ('`2` is no root of unity in ℂ: it does not have finite order') matches. Elementary; not a DIFF-2 candidate.",
+          "decl": "example@L156",
+          "elaborated_type": "¬IsOfFinOrder 2 (re-elaborated as zpExample_L156; source types the literal (2 : ℂ))",
+          "git_blob_id": "315d7ef123238cce3140d09c1134e17bbe9d9952",
+          "id": "439d8e86-1765-5535-919e-58b1fe19746a",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 156,
+          "line_sha256": "957947d395314c6fe0263a5927f561e8a484e34ef6ba799eb3f32afdebe86d15",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-turnorder-r1"
         },
         {
           "blind_reading": "LPO gives the trichotomy for every Boolean step on Option N.",
@@ -119667,6 +119843,22 @@
           "run_id": "rc-72faba06-Padic-2026-11-25"
         },
         {
+          "blind_reading": "On OnePoint ℂ every order occurs and classes are by order; instance of the iff. Indexed at DieCannotBe L5635.",
+          "decl": "ZeroParadox.complex_periodic_classes",
+          "elaborated_type": "(∀ (n : ℕ), 0 < n → ∃ c, c ≠ 0 ∧ IsOfFinOrder c ∧ orderOf c = n) ∧ ∀ (c d : ℂ) (hc : c ≠ 0) (hd : d ≠ 0), IsOfFinOrder c → (Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale c hc) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale d hd) ⋯)) ↔ orderOf c = orderOf d) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "44ceba23-35f1-5688-816e-252c73b8e286",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "85fe7b004a15dd4117c14122646179e15824c861b5d8d8d21144f443be583161",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "e7fdc5e0-577c-45c7-a3a4-6ca97fea4d1b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "A named element of the two-element type.",
           "decl": "ZeroParadox.firstSt",
           "elaborated_type": "ZeroParadox.BinaryState",
@@ -121153,6 +121345,22 @@
           "registry_id": "b5a6b54e-94a6-4d65-89ed-69b2133140e0",
           "registry_id_reason": null,
           "run_id": "bd-D1-2026-11-16"
+        },
+        {
+          "blind_reading": "Control c = 2 for powOnePoint_branch_iff_isFixedPt at n = 2: a non-root-of-unity scaling has the same fixed points as the branch points.",
+          "decl": "example@L151",
+          "elaborated_type": "∀ (y : OnePoint ℂ), (ZeroParadox.powOnePoint 2 ⁻¹' {y}).ncard = 1 ↔ Function.IsFixedPt (⇑(ZeroParadox.lmScale 2 ⋯)) y (re-elaborated as zpExample_L151)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "45b66085-5da7-5a27-a414-799564b35721",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 151,
+          "line_sha256": "dd4f01bd47d691af8c72cf8cf91a6c818f52d80a3d46be64462fe3ef52d7386a",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "For successor on OnePoint N those two sets are {0, infinity} and {infinity}.",
@@ -129137,6 +129345,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DIEP4-2026-11-19"
+        },
+        {
+          "blind_reading": "Over w ≠ 0 the fibre of z ↦ z^n has n points; specialisation of Mathlib card_nthRoots.",
+          "decl": "ZeroParadox.pow_fibre_ncard_of_ne_zero",
+          "elaborated_type": "∀ {n : ℕ}, 0 < n → ∀ {w : ℂ}, w ≠ 0 → {z | z ^ n = w}.ncard = n (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "4a673420-507d-50a0-8eed-f3f015825ca9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "32c5332f64ef51bf52957cf9071523cc97a64fe86ddca5705d70a83f22b6c4ed",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "7eaf4351-5e6c-49f3-bcf1-5da105f27cb4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "Builds the structure from a total idempotent self-map and any relation.",
@@ -147329,6 +147553,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-da18102f-DCBP1-2026-11-25"
+        },
+        {
+          "blind_reading": "On OnePoint ℚ_[5] an order-4 scaling is strictly isomorphic to neither ×1 nor ×(-1). Indexed at DieCannotBe L5674.",
+          "decl": "ZeroParadox.q5_third_class",
+          "elaborated_type": "∃ c, ∃ (hc : c ≠ 0), IsOfFinOrder c ∧ orderOf c = 4 ∧ ¬Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale c hc) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 1 ⋯) ⋯)) ∧ ¬Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale c hc) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale (-1) ⋯) ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "54b6a424-2806-5d44-94a1-c5aba25250b7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "f12d829868341a2b48ebc441e818531698c74250202a702244333192cda6a154",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "09877c36-4f2c-4b59-a88b-976851d095f0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "The reals are densely ordered under two orders that print the same (elided instances).",
@@ -165555,6 +165795,22 @@
           "run_id": "bd-Q1-2026-11-16"
         },
         {
+          "blind_reading": "Definition: the set of orders of elements of finite order of a field.",
+          "decl": "ZeroParadox.torsionOrders",
+          "elaborated_type": "(K : Type u_1) → [Field K] → Set ℕ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "5ecc3e56-a77d-5356-abfd-08e9093a3598",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a60c74c9629091aa4b55b550c752e0b2dec74eee43e266a389ab91f5fae366b2",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "9aa8b7aa-7c88-4983-abcb-3067f33d251e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "On a finite type, if every periodic point of f equals b, then every orbit of f hits b after finitely many steps.",
           "decl": "ZeroParadox.orbit_reaches_unique_periodic_of_finite",
           "elaborated_type": "∀ {α : Type u_1} [Finite α] (f : α → α) (b : α), (∀ (x : α) (p : ℕ), 0 < p → f^[p] x = x → x = b) → ∀ (x : α), ∃ n, f^[n] x = b",
@@ -168561,6 +168817,22 @@
           "registry_id": "11006890-47ff-49ef-be66-813b8e8d34d0",
           "registry_id_reason": null,
           "run_id": "rc-0823929e-CollapseDie-2026-11-19"
+        },
+        {
+          "blind_reading": "ℚ_[2]: {1, 2}. Indexed at DieCannotBe L5673.",
+          "decl": "ZeroParadox.torsionOrders_q2",
+          "elaborated_type": "ZeroParadox.torsionOrders ℚ_[2] = {1, 2} (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "606363b9-1530-5fe1-af21-6f924cfc693c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "8fe09504bb31c2dff5a5d3d49ac7fabe3ed51c9960c83c6170614884d0cb83e0",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "b007cf75-a47a-4c2f-a45f-994be00207be",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "On Bool with constant-true retraction and the inequality relation as step, a loop exists.",
@@ -177793,6 +178065,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-ccf2f870-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "√-1 exists in ℚ_[5] (Hensel).",
+          "decl": "ZeroParadox.q5_exists_sq_eq_neg_one",
+          "elaborated_type": "∃ z, z ^ 2 = -1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "658c2d09-7f36-5e2a-87e3-eacb54288157",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ceb2539b2f449801860f75536e0a986e4166f8fbcca9f87e69f807ded6019add",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "a0eff47d-2017-4740-a11e-9a6e22f85c1e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "In a join-semilattice, (a != b, b != a, a join b = b) is equivalent to a < b in the induced order.",
@@ -204195,6 +204483,22 @@
           "run_id": "bd-Q1-2026-11-16"
         },
         {
+          "blind_reading": "Periodic scalings on OnePoint ℝ fall into exactly two strict-isomorphism classes (×1, ×(-1)); instance of the iff.",
+          "decl": "ZeroParadox.real_periodic_two_classes",
+          "elaborated_type": "(∀ (c : ℝ) (hc : c ≠ 0), IsOfFinOrder c → Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale c hc) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 1 ⋯) ⋯)) ∨ Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale c hc) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale (-1) ⋯) ⋯))) ∧ ¬Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 1 ⋯) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale (-1) ⋯) ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "757c6f61-df66-5318-a3ee-fa8df529e98e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "830d30b296bfdd179466f1d255540f27c8993246a862e47d6ed1e94a3c845b54",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "f2d8a595-6b0e-4a61-8214-dccfac8cde7d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "Every Markov kernel on a nonempty finite state space Fin n has a stationary distribution (existence of invariant measures for finite chains).",
           "decl": "ZeroParadox.markov_node_stationary_inhabited",
           "elaborated_type": "∀ {n : ℕ} [Nonempty (Fin n)] (f : Fin n → PMF (Fin n)),\n  ∃ μ, ZeroParadox.IsStationaryPMF f μ",
@@ -211123,6 +211427,22 @@
           "run_id": "bd-B29-2026-11-16"
         },
         {
+          "blind_reading": "Control n = 1: every fibre is one point.",
+          "decl": "ZeroParadox.powOnePoint_one_fibre_ncard",
+          "elaborated_type": "∀ (y : OnePoint ℂ), (ZeroParadox.powOnePoint 1 ⁻¹' {y}).ncard = 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "79868670-852f-52ca-8f54-a629922342bd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a882aa405a42817b9031eae81beba083f7f4ae73211ca75d6265381a1fd3ce42",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "cc6fb088-85c7-4fee-a2fd-caa93866137d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "Point 1 of the three-point system has two distinct predecessors.",
           "decl": "ZeroParadox.Motion.fin3Motion_fanIn_one",
           "elaborated_type": "ZeroParadox.Motion.fin3Motion.FanIn 1",
@@ -214865,6 +215185,22 @@
           "registry_id": "19cc458b-33f5-4773-870a-4eb01ff2f357",
           "registry_id_reason": null,
           "run_id": "bd-B30-2026-11-16"
+        },
+        {
+          "blind_reading": "√-1 exists in ℚ_[5]. Changed docstring '(Hensel's lemma, hensels_lemma, from the approximate root 2 of X ^ 2 + 1 in ℤ_[5])' matches the proof: hensels_lemma at F = X^2 + 1, a = 2, |F(2)| = |5| = 1/5 < 1 = |F'(2)|^2.",
+          "decl": "ZeroParadox.q5_exists_sq_eq_neg_one",
+          "elaborated_type": "∃ z, z ^ 2 = -1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "8ce0574dd634e8e47714676a407dfac22b643812",
+          "id": "7b833391-dafa-5012-9bdf-8a2d6437fdf8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "f79129cc2e610ef9de2437bae8cf993c982b8ea316ef88aaaf1a84a5f8e0b7cc",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "a0eff47d-2017-4740-a11e-9a6e22f85c1e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder-r1"
         },
         {
           "blind_reading": "Fan-in from non-injectivity for every endomap of the naturals implies Markov's principle.",
@@ -245203,6 +245539,22 @@
           "run_id": "rc-f53a7c9e-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "ℝ: {1, 2}.",
+          "decl": "ZeroParadox.torsionOrders_real",
+          "elaborated_type": "ZeroParadox.torsionOrders ℝ = {1, 2} (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "8d6827b2-5879-59ab-95f1-7eb27124bba8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "b91c4b1302b13db4f0aacfa02cd192bc39b48945796d879421184e823395da93",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "86991ee3-2638-4e75-8833-fa66440da5ce",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "Definition: the covers of b that are not in the range of a self-map P.",
           "decl": "ZeroParadox.coverSeeds",
           "elaborated_type": "{α : Type u_1} → [Preorder α] → (α → α) → α → Set α",
@@ -246403,6 +246755,22 @@
           "run_id": "rc-ccf2f870-BendDie-2026-11-19"
         },
         {
+          "blind_reading": "For n > 0, powOnePoint n x ∈ {0, ∞} iff x ∈ {0, ∞} ({0, ∞} completely invariant). Its DieCannotBe index gloss at L5642 is truncated: see DIFF-1 item #1.",
+          "decl": "ZeroParadox.powOnePoint_zero_infty_iff",
+          "elaborated_type": "∀ {n : ℕ}, 0 < n → ∀ (x : OnePoint ℂ), ZeroParadox.powOnePoint n x = ↑0 ∨ ZeroParadox.powOnePoint n x = OnePoint.infty ↔ x = ↑0 ∨ x = OnePoint.infty (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "8dfc4551-3d0e-5b4d-80ea-ad879cf6a55f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "883f69239dfe79b415df79da19c13b45b15861b9e3982370d8eed271e6e23dcc",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "ce56d769-d981-4b49-abaa-94a56a878630",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "Decidable closure-definedness for every motion on every type implies the boolean choice fragment.",
           "decl": "example@L1254",
           "elaborated_type": "(∀ (α : Type) (M : ZeroParadox.Motion α), M.RegisteredDecidable) → ZeroParadox.ChoiceFragment",
@@ -246625,6 +246993,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8edea4ab-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "ℂ: every positive order.",
+          "decl": "ZeroParadox.torsionOrders_complex",
+          "elaborated_type": "ZeroParadox.torsionOrders ℂ = {n | 0 < n} (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "8e124513-ce00-50ec-afbb-900c3dcc00c6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "89cabf0c67de50d3e35318d8c0c34b0ec87e43fbbb15b365f1e2ed2e68a918e3",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "949142b4-477b-4ee7-86df-3f7ce3eb1d6f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "0 is initial in the preorder category (N, <=).",
@@ -260097,6 +260481,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-505b637f-WD-DCBP2-2026-11-26"
+        },
+        {
+          "blind_reading": "Fibre over a finite point is the image of the ℂ fibre; unfolds OnePoint.map.",
+          "decl": "ZeroParadox.powOnePoint_fibre_coe",
+          "elaborated_type": "∀ (n : ℕ) (w : ℂ), ZeroParadox.powOnePoint n ⁻¹' {↑w} = OnePoint.some '' {z | z ^ n = w} (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "95d4fec8-e4e5-5c9e-b2a0-ac80f257bd9d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "f9e71b15b5154773a09866730288f10444496c72e7fe5a080db07040c181b982",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "7854c3ca-1d31-4046-bbdf-20a026bd2096",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "Inside the n-th restricted ordinal motion, nothing steps into the (n+1)-th iterate except vacuously, and that point is not the least element.",
@@ -277795,6 +278195,22 @@
           "run_id": "rc-d172aa5d-Kleene-2026-11-22"
         },
         {
+          "blind_reading": "Same on OnePoint ℚ_[2]; instance of the iff.",
+          "decl": "ZeroParadox.q2_periodic_two_classes",
+          "elaborated_type": "(∀ (c : ℚ_[2]) (hc : c ≠ 0), IsOfFinOrder c → Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale c hc) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 1 ⋯) ⋯)) ∨ Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale c hc) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale (-1) ⋯) ⋯))) ∧ ¬Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 1 ⋯) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale (-1) ⋯) ⋯)) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "9fe9c85f-efce-541e-91cf-64c3f96a93cd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "9492aef827dcc06abf1433d69679e59a81ac320a0b05157b2bf1cb73d9d06976",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "1416e9e4-3095-4aea-9073-1d5e40fbdb2f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "The constant-0 sequence has value 0 and the constant-1 sequence has value 1.",
           "decl": "example@L966",
           "elaborated_type": "(ZeroParadox.tapeReal fun x => false) = 0 ∧\n  (ZeroParadox.tapeReal fun x => true) = 1",
@@ -294755,6 +295171,22 @@
           "run_id": "rc-b49b3bb1-DCBP5-2026-11-20"
         },
         {
+          "blind_reading": "powOnePoint n ∘ lmScale c = powOnePoint n iff c^n = 1. Indexed at DieCannotBe L5641.",
+          "decl": "ZeroParadox.powOnePoint_scale_symm_iff",
+          "elaborated_type": "∀ (n : ℕ) {c : ℂ} (hc : c ≠ 0), ZeroParadox.powOnePoint n ∘ ⇑(ZeroParadox.lmScale c hc) = ZeroParadox.powOnePoint n ↔ c ^ n = 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "a98acdc2-2bc0-5fb8-b7c8-bd27d499bea9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a63d25aa526f9398307a957eb7ee019ec019249064a017c220e5d74407f6e85a",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "bde7bae9-fec2-4974-828b-674eb710ad0b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "The 2-adic integers are homeomorphic to Cantor space via binary digits.",
           "decl": "ZeroParadox.padicTapeHomeo",
           "elaborated_type": "ℤ_[2] ≃ₜ (ℕ → Bool)",
@@ -299315,6 +299747,22 @@
           "run_id": "bd-B31-2026-11-16"
         },
         {
+          "blind_reading": "For n ≥ 2 and any c ≠ 0, 1, the one-point fibres coincide with the fixed points of z ↦ cz (both are {0, ∞}); recorded honestly as such ('turn or not').",
+          "decl": "ZeroParadox.powOnePoint_branch_iff_isFixedPt",
+          "elaborated_type": "∀ {n : ℕ}, 2 ≤ n → ∀ {c : ℂ} (hc : c ≠ 0), c ≠ 1 → ∀ (y : OnePoint ℂ), (ZeroParadox.powOnePoint n ⁻¹' {y}).ncard = 1 ↔ Function.IsFixedPt (⇑(ZeroParadox.lmScale c hc)) y (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "abde438f-e2a3-5063-a39f-edd3bb18fb7a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "cbf4cb074e4e58acc86ca28683a1fac12e614eb4d5c298a1c80402d360234b4a",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "11ee1f0c-ab5b-49a3-b213-3854a88f8a72",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "A constant block equals the union over j of the cylinders of the j-th block word.",
           "decl": "ZeroParadox.constBlock_eq_iUnion",
           "elaborated_type": "∀ (b : Bool) (N n : ℕ),\n  ZeroParadox.constBlock b N n = ⋃ j, ZeroParadox.prefixCyl (ZeroParadox.blockWord b N n j)",
@@ -301777,6 +302225,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP3-2026-11-21"
+        },
+        {
+          "blind_reading": "Any commutative group: if i is coprime to orderOf u, translation by u is conjugate in Sym(G) to translation by u^i (witness a bijection G ≃ G). Non-instance elaborated by the sub-reader: Multiplicative (ZMod 2), u = ofAdd 1, i = 2 has no such E. Already claimed at this generality (docstring, TurnOrder.md § I).",
+          "decl": "ZeroParadox.turn_conj_pow_of_coprime",
+          "elaborated_type": "∀ {G : Type u_1} [inst : CommGroup G] (u : G) {i : ℕ}, (orderOf u).Coprime i → ∃ E, ∀ (a : G), E (u * a) = u ^ i * E a (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "ad2f6198-8bad-5f5e-b06a-12e161094951",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7f2ddba4ce97bed7269e3c594d5f561b172aa8c6dfc401ecf07ef08dcad5d321",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "e3333d0b-813f-4927-97ae-c8490a4d9f77",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "Decidable equality on ℕ∞ yields WLPO.",
@@ -315123,6 +315587,22 @@
           "run_id": "bd-M5-2026-11-16"
         },
         {
+          "blind_reading": "A nonempty fibre over w is one orbit of multiplication by exp(2πi/n); specialisation of Mathlib IsPrimitiveRoot.nthRoots_eq.",
+          "decl": "ZeroParadox.pow_fibre_eq_orbit_bendTurn",
+          "elaborated_type": "∀ {n : ℕ}, 0 < n → ∀ {w z₀ : ℂ}, z₀ ^ n = w → ∀ (z : ℂ), z ^ n = w ↔ ∃ k < n, z = ZeroParadox.bendTurn n ^ k * z₀ (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "b4b2085f-e934-5fc6-a368-c7e997e8c4b1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "008dd8f80fd3865ed1471c26c4a91860e962534701591289da23df7d1e57112f",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "da8a3a7b-ae4a-4055-ac17-41a66c3169d1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "The triple (one-point space, fD(0), fC(0)).",
           "decl": "ZeroParadox.globalZero",
           "elaborated_type": "ZeroParadox.GlobalZero",
@@ -322433,6 +322913,22 @@
           "registry_id": "ac008710-ff64-49b4-a471-15fc54935c4a",
           "registry_id_reason": null,
           "run_id": "rc-72faba06-CategoricalBridge-2026-11-25"
+        },
+        {
+          "blind_reading": "-1 has finite order in any ring; elementary.",
+          "decl": "ZeroParadox.turn_negOne_isOfFinOrder",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R], IsOfFinOrder (-1) (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "b9512812-23bd-50c2-9058-8cd16604895c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "bf6d8ecb911a77d0c15a44f50f35848917fb0f83307747dc2063469d904930ce",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "49fc343f-f9c9-4b4b-a43e-f480bb491b74",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "Definition; elaborated body: ∀ {α : Type u_1} (f : α → α) (hf : ∀ (x : α), f (f x) = f x) (s : α → α → Prop), ofTotal f hf s = { up := fun x => Part.some (f x), up_idem := ⋯, step := s }",
@@ -415742,6 +416238,22 @@
           "run_id": "bd-B15-2026-11-16"
         },
         {
+          "blind_reading": "The torsion-order sets of ℚ_[5] and ℚ_[2] differ.",
+          "decl": "ZeroParadox.torsionOrders_q5_ne_q2",
+          "elaborated_type": "ZeroParadox.torsionOrders ℚ_[5] ≠ ZeroParadox.torsionOrders ℚ_[2] (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "e69b9811-30f7-5c82-9d99-f1be0e275515",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "6cfdfba7494d97defb0806917e96ed219752d8722b48114c9cc114a09a838457",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "b77b7224-a84f-4e1e-b655-5c5e2576bf11",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "Projection onto span(e0) kills e1.",
           "decl": "ZeroParadox.th3_proj_e0_e1",
           "elaborated_type": "∀ (n : ℕ) (hn : 2 ≤ n),\n  (ℂ ∙ ZeroParadox.th3E0 n hn).starProjection (ZeroParadox.th3E1 n hn) = 0",
@@ -419132,6 +419644,22 @@
           "registry_id": "ff4a5ef8-05fa-4d75-8231-4a66ecd4cece",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP4-2026-11-19"
+        },
+        {
+          "blind_reading": "powOnePoint n ∘ lmScale c = powOnePoint n iff c^n = 1, any n, c ≠ 0. Changed index gloss L5641: first clause matches; second clause 'for 2 ≤ n, the one-point fibres are the fixed points of every lmScale c with c ≠ 0 and c ≠ 1' matches powOnePoint_branch_iff_isFixedPt (2 ≤ n → c ≠ 0 → c ≠ 1 → ∀ y, ncard = 1 ↔ IsFixedPt), whose hypotheses round 0's gloss had dropped.",
+          "decl": "ZeroParadox.powOnePoint_scale_symm_iff",
+          "elaborated_type": "∀ (n : ℕ) {c : ℂ} (hc : c ≠ 0), ZeroParadox.powOnePoint n ∘ ⇑(ZeroParadox.lmScale c hc) = ZeroParadox.powOnePoint n ↔ c ^ n = 1 (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "315d7ef123238cce3140d09c1134e17bbe9d9952",
+          "id": "e8b1aa03-9238-5668-8907-64191d6d1fa8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "2246bd7f8985f1960e18761c085f407ef175a779cdf4af37e21dc0269c4abd6d",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "bde7bae9-fec2-4974-828b-674eb710ad0b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder-r1"
         },
         {
           "blind_reading": "Cluster reading: A class of a point absorbing under multiplication with a self-map whose unique fixed point is that point; Q_2 instance (0, doubling); trivial facts about 0 in Q_2; intersection of 2-adic balls is {0}.",
@@ -427870,6 +428398,22 @@
           "run_id": "rc-d172aa5d-RiemannSphere-2026-11-22"
         },
         {
+          "blind_reading": "Over any nontrivially normed proper field K, for ξ of finite order, the limit motions of z ↦ ξz and z ↦ ξ'z on OnePoint K are strictly isomorphic iff orderOf ξ = orderOf ξ'. Indexed at DieCannotBe L5634. Lead (unsettled, not a finding): the content is cycle-type matching; weaker instances not measured.",
+          "decl": "ZeroParadox.turn_strictIso_iff_orderOf_eq",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] {ξ ξ' : K} (h0 : ξ ≠ 0) (h0' : ξ' ≠ 0), IsOfFinOrder ξ → (Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ h0) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ' h0') ⋯)) ↔ orderOf ξ = orderOf ξ') (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "eda1393d-20c2-5165-8121-b740fcdc3392",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "a31948b3c3a94fcad9b42a2157f9d93bdc9c00f93bffaa8466c675b12aea8fc9",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "d12f4622-c466-47b3-a7d7-629aad43ca08",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "Any homomorphism from relational halving into the graph of any self-map is constant.",
           "decl": "example@L160",
           "elaborated_type": "∀ {β : Type u_1} (g : β → β) (f : ℕ → β),\n  (∀ (a b : ℕ), ZeroParadox.odHalveNat.step a b → (ZeroParadox.Motion.ofFun g).step (f a) (f b)) → ∀ (n : ℕ), f n = f 0",
@@ -430236,6 +430780,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-DCBP2-2026-11-22"
+        },
+        {
+          "blind_reading": "Fibre over ∞ is {∞}; unfolds OnePoint.map.",
+          "decl": "ZeroParadox.powOnePoint_fibre_infty",
+          "elaborated_type": "∀ (n : ℕ), ZeroParadox.powOnePoint n ⁻¹' {OnePoint.infty} = {OnePoint.infty} (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+          "id": "eefe16d1-20c2-526f-b34f-bdcff2b7dc0d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "ea21288115c797d6d96fbebc03f8e7a431b888ac8938aff099118e8e60818e01",
+          "path": "ZeroParadox/Multihomed/PowerMap.lean",
+          "registry_id": "d7dc28cf-ec05-42c9-89a7-e0c34170d533",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "Auto-generated recursor; no content.",
@@ -451166,6 +451726,22 @@
           "run_id": "rc-9a9c98fc-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "4 is an order of a torsion element of ℚ_[5].",
+          "decl": "ZeroParadox.four_mem_torsionOrders_q5",
+          "elaborated_type": "4 ∈ ZeroParadox.torsionOrders ℚ_[5] (axioms: propext, Classical.choice, Quot.sound)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "faf292c3-2bd0-5ea9-b0d9-744addf274ae",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "40391e9edc0f6fc03620411f663390a72674f5bc58fa2769a2794d8a23bc2505",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": "e08dad0e-0e42-436f-bdec-39031e94d5c8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
           "blind_reading": "The Q_2 value of a cone leg at a point.",
           "decl": "ZeroParadox.legVal",
           "elaborated_type": "(S : CategoryTheory.Limits.Cone ZeroParadox.fB_functor) → ↑S.pt → ℕ → ℚ_[2]",
@@ -452748,6 +453324,22 @@
           "registry_id": "6993d3c5-0920-4a1f-94a6-4e6dfdb478b4",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP3-2026-11-20"
+        },
+        {
+          "blind_reading": "Any two primitive n-th roots of unity in ℂ give strictly isomorphic limit motions on OnePoint ℂ: the ℂ instance of turn_strictIso_of_primitive_same.",
+          "decl": "example@L134",
+          "elaborated_type": "∀ {n : ℕ}, 0 < n → ∀ {ξ ξ' : ℂ}, IsPrimitiveRoot ξ n → IsPrimitiveRoot ξ' n → ∀ (h0 : ξ ≠ 0) (h0' : ξ' ≠ 0), Nonempty ((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ h0) ⋯).StrictIso (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale ξ' h0') ⋯)) (re-elaborated as zpExample_L134)",
+          "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+          "id": "fbdb6f1b-fde7-51f3-8666-c510d1e97729",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 134,
+          "line_sha256": "c7dabbe21f5461e7710544cfe7ce034ce178b01b771b9b7a86c09c66646ccb50",
+          "path": "ZeroParadox/Multihomed/TurnOrder.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-18-turnorder"
         },
         {
           "blind_reading": "No map from bit lists to 2-adic integers semiconjugates partialAddOne to x |-> x+1.",
@@ -460310,6 +460902,39 @@
           "registry_id_reason": "the site is the declaration's own docstring. NO DISPOSITION WAS HANDED TO THE RECORDER for this item; left open for the caller (precedent rc-4d562371-arcf1-2026-12-01: open items recorded open, dispositioned by the caller afterwards).",
           "run_id": "gate-reconstruct-2026-12-13-c1",
           "signature": "elaborated types in C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rcc1_enum.log; counter-example C:\\Users\\timbr\\AppData\\Local\\Temp\\claude\\s\\117895640447\\scratchpad\\rcc1_r0.lean (exit 0)"
+        },
+        {
+          "decl": "#check @ZeroParadox.powOnePoint_zero_infty_iff index line (§ XXXVI)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4101f6fede2b244817fef140cdc1ca22e9c1cd50962f60c2ce3b2ede92e9d13d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "gate-reconstruct-2026-12-18-turnorder-r1",
+              "disposition": "applied",
+              "line_sha256": "2dd9cc31f44ec12fff4c7f031a1fbd5885ea8ec48bc858c3ea4944fa41e93097",
+              "reason": "fixed at ZeroParadox/DieCannotBe.lean blob a8c74fb8 (commit cbc4dbc9) L5642: the Statement gloss now reads 'for `0 < n`, `powOnePoint n x` is 0 of ℂ or ∞ of `OnePoint ℂ` iff `x` is 0 of ℂ or ∞ of `OnePoint ℂ`', matching the elaborated #check (DC-1) of powOnePoint_zero_infty_iff: ∀ {n}, 0 < n → ∀ x, powOnePoint n x = ↑0 ∨ powOnePoint n x = ∞ ↔ x = ↑0 ∨ x = ∞. Verified by run gate-reconstruct-2026-12-18-turnorder-r1.",
+              "utc": "2026-12-19T02:50:39+00:00"
+            }
+          ],
+          "git_blob_id": "6d4c2bfc310671a517eec3fcb2e7b11cc831855c",
+          "id": "gate-reconstruct-2026-12-18-turnorder#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "TRUNCATED Statement gloss (detector DC-1, read the elaborated #check): the sentence stops at 'iff `x` is' with no predicate, so the right-hand side of the iff (x = 0 ∨ x = ∞) is never stated; the next line (5643) is blank. The ride-along PowerMap.md L26 has the complete sentence ('iff `x` is in it'). Not a false claim; an incomplete one. ORDINARY.",
+          "line": 5642,
+          "line_sha256": "4101f6fede2b244817fef140cdc1ca22e9c1cd50962f60c2ce3b2ede92e9d13d",
+          "path": "ZeroParadox/DieCannotBe.lean",
+          "prose": "-- Statement: for `n > 0`, `powOnePoint n x` is 0 of ℂ or ∞ of `OnePoint ℂ` iff `x` is",
+          "registry_id": null,
+          "registry_id_reason": "prose location (index comment), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-18-turnorder",
+          "signature": "ZeroParadox.powOnePoint_zero_infty_iff : ∀ {n : ℕ}, 0 < n → ∀ (x : OnePoint ℂ), powOnePoint n x = ↑0 ∨ powOnePoint n x = OnePoint.infty ↔ x = ↑0 ∨ x = OnePoint.infty"
         },
         {
           "decl": "example@L255",
@@ -502531,6 +503156,70 @@
           "run_id": "gate-reconstruct-2026-12-18-tumble-r1",
           "skipped": [],
           "started_utc": "2026-12-18T22:57:40+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "2d8c7e09da3d64520e22bb088773953a3332d0c8",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "6d4c2bfc310671a517eec3fcb2e7b11cc831855c",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "fd1768cb46e6144523c2bdf6bddae0c246889c15",
+              "path": "ZeroParadox/Multihomed/PowerMap.lean"
+            },
+            {
+              "git_blob_id": "76065c4789f2109afa245badd56a781b80fdc9e2",
+              "path": "ZeroParadox/Multihomed/TurnOrder.lean"
+            }
+          ],
+          "finished_utc": "2026-12-19T02:35:39+00:00",
+          "line_sha256": "50848eead3fa4f994bfd6dd841c3736c5c74a067023359b4c51096267b3c57b8",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "29f1f4d3e5ce740a4a06f64d1d9835c07b61fbd4",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/29f1f4d3e5ce740a4a06f64d1d9835c07b61fbd4.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-18-turnorder",
+          "skipped": [],
+          "started_utc": "2026-12-19T02:19:01+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "cbc4dbc96e086d6509cd017c01368b0403f08c06",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "a8c74fb822dba669fb2d67026979d71998d42d01",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "315d7ef123238cce3140d09c1134e17bbe9d9952",
+              "path": "ZeroParadox/Multihomed/PowerMap.lean"
+            },
+            {
+              "git_blob_id": "8ce0574dd634e8e47714676a407dfac22b643812",
+              "path": "ZeroParadox/Multihomed/TurnOrder.lean"
+            }
+          ],
+          "finished_utc": "2026-12-19T02:50:39+00:00",
+          "line_sha256": "baa7e5531789d817eae72cd77540d1cad85f7798b2d10f96a92b8783900a52b6",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "ca22b358b2937267d25e16f0f42e37734a959d14",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/ca22b358b2937267d25e16f0f42e37734a959d14.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-18-turnorder-r1",
+          "skipped": [],
+          "started_utc": "2026-12-19T02:47:32+00:00"
         }
       ],
       "schema_version": "1"
@@ -503211,8 +503900,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7033,
-        "files": 310
+        "declarations": 7054,
+        "files": 311
       },
       "entries": [
         {
@@ -506110,6 +506799,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "03004e69-7d9f-4601-a0f6-12774246d522",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.swapRel_bool_section",
+            "short": "swapRel_bool_section"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.swapRel_bool_section",
+            "short": "swapRel_bool_section",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0300de66-a912-427d-8bd4-f26018b3be68",
           "new": {
             "file": "ZeroParadox/Category/RoundingDie.lean",
@@ -507259,6 +507983,41 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "042f6b92-b988-4890-b37d-d16da8aea650",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.swapRel_mk_eq",
+            "short": "swapRel_mk_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.swapRel_mk_eq",
+            "short": "swapRel_mk_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -514642,6 +515401,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0ade19f3-41a1-43c3-a770-54361782ea57",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_of_meets_pairs",
+            "short": "supports_of_meets_pairs"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_of_meets_pairs",
+            "short": "supports_of_meets_pairs",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0aded3b5-c6e8-4405-9eb4-4e34906c7972",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -514744,6 +515538,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0aef8b0d-9ab0-4654-9610-39d1390d8527",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox.PairFlip",
+            "qualified": "ZeroParadox.PairFlip.at",
+            "short": "at"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.PairFlip",
+            "qualified": "ZeroParadox.PairFlip.at",
+            "short": "at",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -518994,6 +519825,41 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0f16dc29-2df4-416f-99b0-44fefbede7e2",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.swapRel_no_invariant_section",
+            "short": "swapRel_no_invariant_section"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.swapRel_no_invariant_section",
+            "short": "swapRel_no_invariant_section",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -538137,6 +539003,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "226d91c4-717c-4fb6-97d6-c4cdbe4dcb81",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.SwapRel",
+            "short": "SwapRel"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.SwapRel",
+            "short": "SwapRel",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "22782b64-9fa0-40e7-85ea-84bc67c20c2c",
           "new": {
             "file": "ZeroParadox/Settheory/LawvereBridge.lean",
@@ -543361,6 +544264,41 @@
             ]
           },
           "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "27d29c06-adf7-499a-9d1c-bb0489550380",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_list_iff",
+            "short": "supports_list_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_list_iff",
+            "short": "supports_list_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -566984,6 +567922,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4020d3ff-bd78-4b45-8855-59782f4bdeb0",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox.PairFlip",
+            "qualified": "ZeroParadox.PairFlip.instSMulPair",
+            "short": "instSMulPair"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.PairFlip",
+            "qualified": "ZeroParadox.PairFlip.instSMulPair",
+            "short": "instSMulPair",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4031ea4c-947a-40a7-9a17-1f64089d30fb",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -582742,6 +583717,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "4f735367-52ec-4600-a3bb-16fb37910854",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_fst_bound_list",
+            "short": "exists_fst_bound_list"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_fst_bound_list",
+            "short": "exists_fst_bound_list",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4f836b53-8214-4bf1-a388-3c10e12b941e",
           "new": {
@@ -582879,6 +583891,43 @@
             ]
           },
           "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4fa68e15-410a-409b-9c88-9db1e1576332",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.PairFlip",
+            "short": "PairFlip"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.PairFlip",
+            "short": "PairFlip",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611370,6 +612419,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6be6e98c-f785-498c-bed9-3ed50b12b782",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_finset_nat",
+            "short": "not_supports_finset_nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_finset_nat",
+            "short": "not_supports_finset_nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6bec9c3c-55cc-41a1-9488-a18c4e3cccde",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -620128,6 +621212,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7537b874-2b33-418c-b77b-f49b09f308a9",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pairFlip_graph",
+            "short": "pairFlip_graph"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pairFlip_graph",
+            "short": "pairFlip_graph",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7539608c-50af-4fe2-adba-976a973806f1",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -623306,6 +624425,43 @@
             ]
           },
           "reason": "New files Die.lean + DieCannotBe.lean — the die: order-free Motion, switches, existence premises (provisional)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "78173fbb-2c81-4bb8-9f08-45910f563b4b",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.notSupportsFinsetNatStatement",
+            "short": "notSupportsFinsetNatStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.notSupportsFinsetNatStatement",
+            "short": "notSupportsFinsetNatStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -631773,6 +632929,41 @@
             "role": []
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "80a48afa-e60e-45a0-b4cc-892f785eba46",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.pairFlip_fst",
+            "short": "pairFlip_fst"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.pairFlip_fst",
+            "short": "pairFlip_fst",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -646474,6 +647665,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "904d5188-8052-4551-a5cd-698c57114e5a",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.swapRel_id_invariant_section",
+            "short": "swapRel_id_invariant_section"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.swapRel_id_invariant_section",
+            "short": "swapRel_id_invariant_section",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9053deb1-4462-4d4c-b49c-cb5369d2602a",
           "new": {
             "file": "ZeroParadox/Category/IgnoranceSeam.lean",
@@ -660863,6 +662089,43 @@
             ]
           },
           "reason": "ESSENTIAL CASES 7-13 (ChoiceCannotBe § IV): choice-free reductions to EM / MP / WEM, with escapes and a bounded-search control (Tim 2026-12-10)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9dcbf8fb-51d9-4e8b-931c-f66f4744f09c",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox.PairFlip",
+            "qualified": "ZeroParadox.PairFlip.instSMulSelector",
+            "short": "instSMulSelector"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.PairFlip",
+            "qualified": "ZeroParadox.PairFlip.instSMulSelector",
+            "short": "instSMulSelector",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -678897,6 +680160,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "af813f37-1f0d-4d75-88ff-43c0bb262b37",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_of_unbounded",
+            "short": "not_supports_of_unbounded"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_of_unbounded",
+            "short": "not_supports_of_unbounded",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "af840759-c43d-4931-bdfb-a7727c907c7f",
           "new": {
             "file": "ZeroParadox/Valuation/ScaleRealization.lean",
@@ -684254,6 +685552,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b477bdf7-cd32-4ede-ba47-30cf22209bee",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.notSupportsNatStatement",
+            "short": "notSupportsNatStatement"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.notSupportsNatStatement",
+            "short": "notSupportsNatStatement",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b4811639-f5d0-4aab-993f-f8f590e1f616",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -686591,6 +687926,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b68cd8f6-8068-4ffb-9ed8-67d4bc0c72cc",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_nat",
+            "short": "not_supports_nat"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_supports_nat",
+            "short": "not_supports_nat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b6af115b-d39d-44f8-9af0-b42b99a06a88",
           "new": {
             "file": "ZeroParadox/Multihomed/SnapFrameChange.lean",
@@ -688585,6 +689955,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b8b85d82-1944-45c7-97d7-e95c3f82365e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_finite_subfamily",
+            "short": "supports_finite_subfamily"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_finite_subfamily",
+            "short": "supports_finite_subfamily",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -746024,6 +747429,41 @@
             ]
           },
           "reason": "Land four probes: UltrametricView (isosceles from a centre, doubling on Z_2, homogeneity), PadicBallWave (ball integrals of p-adic characters), DieBranches (branches of the tree_of_square word tree), PadicWavelet (character times ball indicator: mean zero, orthogonality, D^alpha eigenfunction) (2026-11-20).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ee07705c-a755-48b3-887c-1a2e83e4cef8",
+          "new": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_meets_pair",
+            "short": "supports_meets_pair"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoiceSymmetry.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.supports_meets_pair",
+            "short": "supports_meets_pair",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): a free involution's quotient class is invariant and no section is fixed; in the second Fraenkel model's flip group, a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; no independence result (2026-12-19)",
           "verify": {
             "axioms": null,
             "sorry_free": null

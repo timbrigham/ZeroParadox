@@ -32,6 +32,7 @@ import ZeroParadox.Order.OrbitDichotomy
 import ZeroParadox.Settheory.ForkDuality
 import ZeroParadox.Category.ChoiceCalibration
 import ZeroParadox.Computability.ArrivalRungs
+import ZeroParadox.Category.ChoiceSymmetry
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
@@ -879,6 +880,13 @@ uniform legs proved by anonymous `example` are cited by section. -/
 -- gives excluded middle; classically it holds (`ZeroParadox/DieCannotBe.lean` § I). Not counted in § IV.
 #check @ZeroParadox.Motion.em_of_dne_corner
 #check @ZeroParadox.Motion.corner_of_not_not_classical -- Statement: `¬¬ Corner → Corner`, proved with `classical`
+-- Statement: symmetry, not a taboo: a list supports a selector of pairs iff it meets every pair; so a
+-- finite subfamily's selector is finitely supported and no selector over ℕ is
+-- (`ZeroParadox/Category/ChoiceSymmetry.lean`; no independence result).
+#check @ZeroParadox.supports_list_iff
+#check @ZeroParadox.supports_finite_subfamily -- Statement: a list of `(i, false)` supports it
+#check @ZeroParadox.not_supports_nat -- Statement: no list supports a selector over ℕ
+#check @ZeroParadox.swapRel_no_invariant_section -- Statement: no section is fixed by a free `σ`
 -- Reading: these reductions are what constructive reverse mathematics calls Brouwerian
 -- counterexamples, "T ⟹ P, where P is a general, constructively dubious statement such as LPO" (Diener,
 -- *Constructive Reverse Mathematics*, arXiv:1804.05495v3, p. 6, PDF page 7; cited, not claimed). No count of rows is
