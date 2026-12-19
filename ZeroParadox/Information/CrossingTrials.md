@@ -44,7 +44,9 @@ two-chart reading for § IV–VII and for fence 2 of the Lean header (`Reading:`
   (pointwise order) is the all-`false` tape. If a test `f : (ℕ → Bool) → Bool` is continuous, one
   prefix length `N`, the same for every tape, fixes its value (`prefixDetermined_of_continuous`, by
   compactness of `ℕ → Bool`); if one such `N` exists, `f` is continuous
-  (`continuous_of_prefixDetermined`). The tapes that fired at least once form an open set
+  (`continuous_of_prefixDetermined`). With the flips of coordinates acting by precomposition, `f` is
+  continuous iff a list of `ℕ × Bool` supports it (`continuous_iff_exists_list_supports`, through
+  `supports_iff_dependsOn`, `ZeroParadox/Category/ChoiceSymmetry.lean` § III). The tapes that fired at least once form an open set
   (`isOpen_fires_once`); its complement, the tapes that never fire, is closed and not open (a CONTROL
   `example`). If `f w = true` exactly when `w` has a `true`, `f` is not continuous at ⊥ of `ℕ → Bool`
   (`not_continuousAt_bot_of_decides_fires_once`), so no continuous test decides firing on every tape

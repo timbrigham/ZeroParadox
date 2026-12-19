@@ -1,5 +1,6 @@
 import ZeroParadox.Valuation.RiemannSphere
 import ZeroParadox.Category.ExcludedMiddleBridge
+import ZeroParadox.Category.ChoiceSymmetry
 
 set_option maxHeartbeats 400000
 
@@ -195,6 +196,35 @@ theorem poleSelect_rInv_invariant {s : Sphere} (hs : s ∈ poleOrbit) :
   · rw [rInv_infty]; rfl
   · rw [rInv_zero]; rfl
 
+/-- `Statement:` `rInv` restricted to the pole orbit `{∞, 0}` of `Sphere`. -/
+noncomputable def poleOrbitSwap : ↥poleOrbit → ↥poleOrbit := fun s =>
+  ⟨rInv s.1, by
+    rcases s.2 with h | h
+    · rw [h, rInv_infty]; exact Or.inr rfl
+    · rw [h, rInv_zero]; exact Or.inl rfl⟩
+
+/-- `Statement:` `rInv` fixes neither point of the pole orbit: on `{∞, 0}` it is a swap with no fixed
+point. -/
+theorem poleOrbitSwap_ne (s : ↥poleOrbit) : poleOrbitSwap s ≠ s := by
+  intro h
+  have h' := congrArg Subtype.val h
+  rcases s with ⟨s, hs⟩
+  rcases hs with e | e <;> subst e
+  · exact infty_ne_floor (by simpa [poleOrbitSwap, floorPole] using h'.symm)
+  · exact infty_ne_floor (by simp [poleOrbitSwap] at h')
+
+/-- `Statement:` no section of the quotient of the pole orbit by `rInv` is fixed by `rInv`
+(`swapRel_no_invariant_section`, `ZeroParadox/Category/ChoiceSymmetry.lean` § I). -/
+theorem poleOrbitSwap_no_invariant_section :
+    ¬ ∃ s : Quot (SwapRel poleOrbitSwap) → ↥poleOrbit,
+      (∀ q, Quot.mk _ (s q) = q) ∧ ∀ q, poleOrbitSwap (s q) = s q :=
+  swapRel_no_invariant_section poleOrbitSwap poleOrbitSwap_ne ⟨∞, Or.inl rfl⟩
+
+-- Statement: the two points of the pole orbit have one class in that quotient.
+example (s : ↥poleOrbit) :
+    Quot.mk (SwapRel poleOrbitSwap) (poleOrbitSwap s) = Quot.mk _ s :=
+  swapRel_mk_eq poleOrbitSwap s
+
 /-! ## § II — The conditional model: what the reading WOULD need
 
 **Everything in this section assumes what § I refutes.** The built pole's charts are distinguishable; here
@@ -343,6 +373,9 @@ open ZeroParadox
 #print axioms infty_ne_floor
 #print axioms chart_selection_is_free
 #print axioms poleSelect_rInv_invariant
+#print axioms poleOrbitSwap
+#print axioms poleOrbitSwap_ne
+#print axioms poleOrbitSwap_no_invariant_section
 
 -- Group C — § II. The decidable-selection contrast: `[propext]`.
 #print axioms builtChartAdmissible_decidable

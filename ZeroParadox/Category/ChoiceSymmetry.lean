@@ -1,5 +1,6 @@
--- choice as symmetry breaking, measured: for any self-map `σ`, `x` and `σ x` share a quotient class, and if `σ` fixes no point of a type with a point, no section is fixed by `σ`; under flips of each pair of `ι × Bool` (Russell's socks: pairs with nothing to tell their two elements apart; the second Fraenkel model's permutations, here only an action), a selector over `T` is supported by a list iff the list meets every pair over `T`, so a finite subfamily's selector has a finite support and no selector over an unbounded `T ⊆ ℕ` has one; no independence result.
+-- choice as symmetry breaking, measured: for any self-map `σ`, `x` and `σ x` share a quotient class, and if `σ` fixes no point of a type with a point, no section is fixed by `σ`; under flips of each pair of `ι × Bool` (Russell's socks: pairs with nothing to tell their two elements apart; the second Fraenkel model's permutations, here only an action), a selector over `T` is supported by a list iff the list meets every pair over `T`, so a finite subfamily's selector has a finite support and no selector over an unbounded `T ⊆ ℕ` has one; acting on tests `g : (ι → Bool) → β` by precomposition, `S` supports `g` iff `g` depends only on the coordinates `S` meets (Mathlib's `DependsOn`), and the test "some coordinate is `true`" has no finite support; no independence result.
 import Mathlib.GroupTheory.GroupAction.Support
+import Mathlib.Logic.Function.DependsOn
 import Mathlib.Data.Finset.Defs
 import Mathlib.Order.SetNotation
 
@@ -213,6 +214,23 @@ theorem not_supports_finset_nat (S : Finset (ℕ × Bool)) (f : ↥(Set.univ : S
     intro h
     exact not_supports_nat l f fun π hπ => h π fun a ha => hπ (Multiset.mem_coe.1 ha)
 
+/-- `Statement:` the restatement of `not_supports_finset_nat` with membership in the underlying
+multiset `S.val`: no `Finset`'s multiset of elements supports a selector of the whole family over
+`ℕ`. -/
+theorem not_supports_finset_val_nat (S : Finset (ℕ × Bool)) (f : ↥(Set.univ : Set ℕ) → Bool) :
+    ¬ MulAction.Supports (PairFlip ℕ) {a | a ∈ S.val} f := by
+  obtain ⟨s, _⟩ := S
+  induction s using Quot.inductionOn with
+  | h l =>
+    intro h
+    exact not_supports_nat l f fun π hπ => h π fun a ha => hπ (Multiset.mem_coe.2 ha)
+
+/-- `Statement:` the statement of `not_supports_finset_val_nat`, as a bare proposition (its
+statement control). -/
+def notSupportsFinsetValNatStatement : Prop :=
+  ∀ (S : Finset (ℕ × Bool)) (f : ↥(Set.univ : Set ℕ) → Bool),
+    ¬ MulAction.Supports (PairFlip ℕ) {a | a ∈ S.val} f
+
 /-- `Statement:` the statement of `not_supports_finset_nat`, as a bare proposition (its statement
 control). -/
 def notSupportsFinsetNatStatement : Prop :=
@@ -232,6 +250,77 @@ example (f : ↥(Set.univ : Set ℕ) → Bool) :
     letI : SMul Unit (↥(Set.univ : Set ℕ) → Bool) := ⟨fun _ g => g⟩
     MulAction.Supports Unit (∅ : Set (ℕ × Bool)) f :=
   fun _ _ => rfl
+
+/-! ## § III. Tests on tapes: support is dependence -/
+
+/-- `Statement:` a flip acts on a test `g : (ι → Bool) → β` by precomposition,
+`(π • g) w = g (fun i => xor (w i) (bits i))`. -/
+instance PairFlip.instSMulTest (ι β : Type*) : SMul (PairFlip ι) ((ι → Bool) → β) :=
+  ⟨fun π g w => g fun i => xor (w i) (π.bits i)⟩
+
+/-- `Statement:` `S` supports a test `g` iff `g` depends only on the coordinates `S` meets: tapes
+agreeing at every `i` with some `(i, b) ∈ S` get the same value (Mathlib's `DependsOn`). -/
+theorem supports_iff_dependsOn {ι β : Type*} (S : Set (ι × Bool)) (g : (ι → Bool) → β) :
+    MulAction.Supports (PairFlip ι) S g ↔ DependsOn g (Prod.fst '' S) := by
+  constructor
+  · intro h w w' hww'
+    have hfix : ∀ ⦃a⦄, a ∈ S → (⟨fun i => xor (w i) (w' i)⟩ : PairFlip ι) • a = a := by
+      intro a ha
+      show ((a.1, xor a.2 (xor (w a.1) (w' a.1))) : ι × Bool) = a
+      rw [hww' a.1 ⟨a, ha, rfl⟩, Bool.xor_self, Bool.xor_false]
+    have e := congrFun (h _ hfix) w
+    change g (fun i => xor (w i) (xor (w i) (w' i))) = g w at e
+    rw [← e]
+    congr 1
+    funext i
+    cases w i <;> cases w' i <;> rfl
+  · intro h π hπ
+    funext w
+    show g (fun i => xor (w i) (π.bits i)) = g w
+    refine h fun i ⟨a, ha, hai⟩ => ?_
+    subst hai
+    have e2 : xor a.2 (π.bits a.1) = a.2 := congrArg Prod.snd (hπ ha)
+    have e3 : π.bits a.1 = false := by
+      cases hpb : π.bits a.1 <;> cases hb : a.2 <;> simp_all
+    show xor (w a.1) (π.bits a.1) = w a.1
+    rw [e3, Bool.xor_false]
+
+/-- `Statement:` if `f w = true ↔ ∃ k, w k = true` for every tape `w`, no list supports `f`: the
+all-`false` tape, ⊥ of `ℕ → Bool` (pointwise order), and the tape `true` only at a bound of the
+list's coordinates agree on them and get different values. -/
+theorem not_supports_fires_once (f : (ℕ → Bool) → Bool)
+    (hf : ∀ w, f w = true ↔ ∃ k, w k = true) (S : List (ℕ × Bool)) :
+    ¬ MulAction.Supports (PairFlip ℕ) {a | a ∈ S} f := by
+  intro h
+  obtain ⟨N, hN⟩ := exists_fst_bound_list S
+  have e := (supports_iff_dependsOn _ f).1 h (x := fun _ => false) (y := fun k => decide (k = N))
+    (fun i ⟨a, ha, hai⟩ => by
+      subst hai
+      show false = decide (a.1 = N)
+      rw [decide_eq_false (Nat.ne_of_lt (hN a ha))])
+  have h1 : f (fun k => decide (k = N)) = true := (hf _).2 ⟨N, decide_eq_true rfl⟩
+  have h0 : f (fun _ => false) = false := by
+    cases hb : f (fun _ => false)
+    · rfl
+    · obtain ⟨k, hk⟩ := (hf _).1 hb; cases hk
+  rw [e, h1] at h0; cases h0
+
+-- Statement: CONTROL: the empty set supports every constant test.
+example {ι β : Type*} (b : β) :
+    MulAction.Supports (PairFlip ι) (∅ : Set (ι × Bool)) (fun _ : ι → Bool => b) :=
+  (supports_iff_dependsOn _ _).2 fun _ _ _ => rfl
+
+-- Statement: a test the empty set supports is constant.
+example {ι β : Type*} (g : (ι → Bool) → β)
+    (h : MulAction.Supports (PairFlip ι) (∅ : Set (ι × Bool)) g) (w w' : ι → Bool) : g w = g w' :=
+  (((supports_iff_dependsOn _ g).1 h).mono (Set.image_empty Prod.fst).subset).empty w w'
+
+-- Statement: CONTROL: "fired at stage 0", `w ↦ w 0`, is supported by the one-element list
+-- `[(0, false)]`.
+example : MulAction.Supports (PairFlip ℕ) {a | a ∈ [((0 : ℕ), false)]} fun w : ℕ → Bool => w 0 :=
+  (supports_iff_dependsOn _ _).2 (by
+    intro x y h
+    exact h 0 ⟨((0 : ℕ), false), List.mem_singleton_self _, rfl⟩)
 
 end ZeroParadox
 
@@ -256,11 +345,16 @@ open ZeroParadox
 #print axioms not_supports_of_unbounded
 #print axioms not_supports_nat
 #print axioms not_supports_finset_nat
+#print axioms not_supports_finset_val_nat
 -- The statement controls: the `Finset` form's statement carries `Classical.choice` through
 -- `Finset.instSetLike` (printed next), so `not_supports_finset_nat` is STATEMENT-CARRIED; the list
--- form's statement does not.
+-- form's statement and the restatement over `S.val` do not.
 #print axioms notSupportsFinsetNatStatement
+#print axioms notSupportsFinsetValNatStatement
 #print axioms notSupportsNatStatement
+#print axioms PairFlip.instSMulTest
+#print axioms supports_iff_dependsOn
+#print axioms not_supports_fires_once
 #print axioms Finset.instSetLike
 #print axioms MulAction.Supports
 end PurityCheck
