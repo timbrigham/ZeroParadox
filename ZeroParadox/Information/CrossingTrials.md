@@ -70,8 +70,10 @@ two-chart reading for § IV–VII and for fence 2 of the Lean header (`Reading:`
   a finite reading can confirm and never refute.
   Footprints: every § IX declaration measures `[propext, Classical.choice, Quot.sound]`, and so does
   `ContinuousTestStatement`, the bare proposition that some test on `ℕ → Bool` is continuous
-  (STATEMENT-CARRIED, `ZeroParadox/Category/ChoiceCannotBe.md`); a statement control for each § IX theorem is not recorded
-  here. `t_snap_of_fires_once` itself measures `[propext, Quot.sound]`.
+  (STATEMENT-CARRIED, `ZeroParadox/Category/ChoiceCannotBe.md`), and `ContinuousIffSupportsStatement`,
+  the statement control of `continuous_iff_exists_list_supports`; Mathlib's `instTopologicalSpaceBool`,
+  printed beside them, measures the same triple. No statement control is recorded for the other § IX
+  theorems. `t_snap_of_fires_once` itself measures `[propext, Quot.sound]`.
 
 ## Prior art
 
@@ -164,8 +166,22 @@ two-chart reading for § IV–VII and for fence 2 of the Lean header (`Reading:`
   subsets of `I → Bool` as `Profinite.NobelingProof.fin_comap_jointlySurjective` for a linearly
   ordered `I` (`Mathlib/Topology/Category/Profinite/Nobeling/Span.lean`, `ℤ`-valued, through a finite
   set of coordinates), a Mathlib form near `prefixDetermined_of_continuous`, which uses one prefix
-  length instead. The § IX statements as written were not located as of 2026-11-03,
-  searched as follows: `exact?` on the prefix form, on a `DependsOn` form and on `¬ IsClopen` of the
+  length instead. Closer, for `continuous_iff_exists_list_supports` and the § IX prefix form, and
+  read 2026-12-19 (cited in full, with that day's search for the flip-action form, in
+  `ZeroParadox/Category/ChoiceSymmetry.md`, prior art for § III):
+  TauCeti's `IsLocallyConstant.exists_finset_dependsOn` (TauCetiProject/TauCeti at commit
+  `e9109a66`), a locally constant function on a compact product depends on finitely many
+  coordinates; formal-papers' `TopologicalSpace.exists_finite_support_of_isClopen`
+  (google-deepmind/formal-papers at commit `6fbdced1`), clopen sets in a product of compact spaces
+  have finite coordinate support; TauCeti's Cantor-space descent `example` (commit `0e9d92a3`),
+  whose complement-of-a-point conjunct at ⊥ of `ℕ → Bool` is the dependence form of "fired at least
+  once" having no finite support, over Mathlib's `Profinite.indexCone_isLimit`; and on paper
+  J. M. Swart, arXiv:1703.10007v5, Lemma 2.30, p. 45, for finite `S`, `T` and countable `Λ` a map
+  `S^Λ → T` is continuous iff finitely many coordinates are relevant and it depends only on them (cited by
+  Latz and Swart, arXiv:2209.06017v1, Lemma 7, p. 10). The credit runs from each to here; what is
+  ours is the flip action and `MulAction.Supports` form. The § IX statements as written before
+  `continuous_iff_exists_list_supports` was added were not located as of 2026-11-03, searched as
+  follows: `exact?` on the prefix form, on a `DependsOn` form and on `¬ IsClopen` of the
   fired set (no hit, an uninformative null); LeanExplore, three phrasings (continuous map from Cantor
   space depends on a finite prefix; locally constant map on a compact product factors through finitely
   many coordinates; clopen subsets of Cantor space as finite unions of cylinders), which returned

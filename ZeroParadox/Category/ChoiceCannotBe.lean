@@ -843,8 +843,10 @@ example : ∀ (β : Type) [PartialOrder β] [BoundedOrder β], (⊥ : β) ⋖ �
 
 Each row before the Brouwerian-counterexample `Reading:` pairs a uniform principle's reduction with
 a per-instance member, except the corner row, whose second member is a classical proof; the block
-after that `Reading:` states the split as symmetry, with no reduction. Pointers only; the uniform
-legs proved by anonymous `example` are cited by section. -/
+after that `Reading:` states the split as symmetry, with no reduction (the supports of selectors and
+the section fixed by no fixed-point-free map), and ends with two rows that do not state the split:
+that section lemma at the pole orbit of `Sphere`, and support as dependence for tests on tapes.
+Pointers only; the uniform legs proved by anonymous `example` are cited by section. -/
 
 -- Statement: chart selection: free given a point (`chart_selection_is_freeG`, § I); uniform at the
 -- stipulated pole, the fragment (`uniformChartSelection_iff_choiceFragment`, § III).
@@ -903,7 +905,9 @@ legs proved by anonymous `example` are cited by section. -/
 #check @ZeroParadox.swapRel_no_invariant_section
 -- Statement: at the pole orbit `{∞, 0}` of `Sphere`, `rInv` fixes neither point, so no section of its
 -- quotient is fixed by `rInv` (`ZeroParadox/Valuation/PoleChartSelection.lean`); the INVERSION
--- witness, two distinct points exchanged, not the coincidence.
+-- witness, two distinct points exchanged, not the coincidence. Fixed means POSTcomposition,
+-- `rInv (s q) = s q`; the floor-end selector there is invariant under PREcomposition
+-- (`poleSelect_rInv_invariant`), a different condition, and both hold (§ I.b of that file).
 #check @ZeroParadox.poleOrbitSwap_no_invariant_section
 -- Statement: a set supports a test on tapes iff the test depends only on the coordinates it meets.
 #check @ZeroParadox.supports_iff_dependsOn
