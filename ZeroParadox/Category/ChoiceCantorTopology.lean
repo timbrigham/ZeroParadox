@@ -3,7 +3,7 @@ import ZeroParadox.Information.CrossingTrials
 import Mathlib.Tactic
 
 /-!
-# Continuity on Cantor space over choice-free topologies: the decidable fan theorem, measured
+# Boolean-valued continuity on Cantor space over choice-free topologies: the continuity iff implies the decidable fan theorem, which is equivalent to uniform continuity for decidably barred tests
 
 ## Engineer's Take
 
@@ -25,11 +25,24 @@ set_option maxHeartbeats 400000
 -- Reading (cited, not claimed): Diener, *Constructive Reverse Mathematics*, arXiv:1804.05495 v3,
 -- § 3.4: over Bishop-style constructive mathematics, "Every point-wise continuous function
 -- f : 2^ℕ → 2 is uniformly continuous" is listed as equivalent to the fan theorem for c-bars
--- (FAN_c), the ℕ-valued case being Berger, CiE 2006, LNCS 3988, pp. 35–39. Diener–Lubarsky,
--- "Separating the fan theorem and its weakenings", J. Symb. Logic 79(3), 2014 (arXiv:1510.02141),
--- separate FAN_Δ (`FTD`) from FAN_c over IZF. The § III reduction is Berger's (CiE 2005, as reported
--- in Diener § 3.3) adapted to a Boolean test. Closest formal analogue: Coq-HoTT
--- `theories/Misc/FanTheorem.v` @4fc04369, `uniform_continuity_fantheorem`, from the full fan theorem.
+-- (FAN_c), the ℕ-valued case being Berger, CiE 2006, LNCS 3988, pp. 35–39. Lubarsky–Diener,
+-- "Separating the fan theorem and its weakenings", J. Symb. Logic 79(3), 2014, 792–813
+-- (arXiv:1510.02141), separate FAN_Δ (`FTD`) from FAN_c over IZF.
+-- Reading (cited, not claimed): FAN_Δ is equivalent to "a function 2^ℕ → ℕ with a pointwise
+-- continuous modulus is uniformly continuous" (MUC), the half MUC → FAN_Δ taking the first-hit
+-- function min {n | ᾱn ∈ B} as its own modulus: J. Berger, "The fan theorem and uniform continuity", CiE 2005, New Computational
+-- Paradigms, pp. 18–22, as reported in Diener § 3.3, Prop. 3.3.7 (p. 63); stated as Props. 6–7 of
+-- J. Berger, "Brouwer's fan theorem", arXiv:2001.00064, p. 12. Formalized ℕ-valued in Agda by
+-- Chuangjie Xu, cj-xu/cj-xu.github.io@5acd5389 `teaching/agda17/FanTheorem/Fan.lagda` (2017),
+-- `Prop[MUC→Fanᴰ]` (through the postulated `Prop[uc→CH-uc]`) and `Prop[Fanᴰ→MUC]`; and Boolean-valued,
+-- by the bit at the first hit with that bit flipped, in sigilante/lean-ski@8f8a64d4
+-- `Ski/FanReverse.lean`, `FB`, `localO'_fanDelta`, `fanDelta_iff`, `fanDelta_iff'`, for oracle
+-- SKI-calculus functionals. `pastBar` and `ftd_of_ucDecBarred` are that first-hit bit-flip argument,
+-- for arbitrary Lean functions. This file adds the modulus packaged as a decidable bar on which the
+-- test is constant (`BarredBy`, `UCDecBarred`), the hand-built choice-free topologies (§ I), and the
+-- tie to `continuous_iff_exists_list_supports` (§ II). Coq-HoTT `theories/Misc/FanTheorem.v`
+-- @4fc04369, `uniform_continuity_fantheorem`, gets uniform continuity from the full fan theorem.
+-- The credit runs from Berger, Xu and lean-ski to here.
 
 namespace ZeroParadox
 
@@ -122,7 +135,8 @@ theorem cantorContinuous_of_prefixDetermined (f : (ℕ → Bool) → Bool) (h : 
   exact (cantorContinuous_iff_pointwise f).2 fun w => ⟨N, fun v hv => hN v w hv⟩
 
 -- Statement: CONTROL, membership is not everything: no test continuous over the hand-built
--- topologies has `f w = true ↔ ∃ k, w k = true`, at ⊥ of `ℕ → Bool` (pointwise order).
+-- topologies has `f w = true ↔ ∃ k, w k = true` for every tape `w`. The form at ⊥ of `ℕ → Bool`
+-- (pointwise order), over Mathlib's topologies, is `not_continuousAt_bot_of_decides_fires_once`.
 example : ¬ ∃ f : (ℕ → Bool) → Bool, CantorContinuous f ∧ ∀ w, f w = true ↔ ∃ k, w k = true := by
   rintro ⟨f, hc, hf⟩
   obtain ⟨n, hn⟩ := (cantorContinuous_iff_pointwise f).1 hc (fun _ => false)
@@ -302,9 +316,9 @@ theorem ucDecBarred_of_ucBool (hU : UCBool) : UCDecBarred := by
 theorem ftd_of_cantorContinuousIffSupports (h : CantorContinuousIffSupports) : FTD :=
   ftd_of_ucDecBarred (ucDecBarred_of_ucBool (cantorContinuousIffSupports_iff_ucBool.1 h))
 
--- Reading: the converse, `FTD → UCBool`, is not proved here. `UCBool` is listed equivalent to FAN_c
--- (Diener § 3.4), and FAN_Δ does not imply FAN_c over IZF (Diener–Lubarsky 2014); the gap is a
--- pointwise-continuous test's bar `{u | f is constant past u}` not being decidable.
+-- Reading: a choice-free converse, `FTD → UCBool`, is not proved here; `ucBool_classical` (§ IV)
+-- proves `UCBool` with `Classical.choice`. `UCBool` is listed equivalent to FAN_c (Diener § 3.4),
+-- and FAN_Δ does not imply FAN_c over IZF (Lubarsky–Diener 2014).
 
 /-! ## § IV. Agreement with Mathlib's topologies, and the classical proof -/
 
