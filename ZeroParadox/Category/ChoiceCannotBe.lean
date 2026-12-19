@@ -922,8 +922,8 @@ fragment), case 5 (`ZermeloAC`) and case 2 (weak excluded middle, given unique c
 § IV cases. Cases 3 and 12 reach excluded middle by new reductions, not converses of § IV's, which
 reach weak excluded middle. For case 1 only the arrow to excluded middle is proved, so it is not
 calibrated; case 8's equivalence of each of its four statements with Markov's principle is at § IV
-case 8, for example `mp_of_exists_startBit_iff` with `exists_startBit_iff_of_mp`. The proofs and
-footprints are in `ZeroParadox/Category/ChoiceCalibration.lean`. -/
+case 8, for example `mp_of_exists_startBit_iff` with `exists_startBit_iff_of_mp`. Proofs and
+footprints: `ZeroParadox/Category/ChoiceCalibration.lean`; case 14 and the continuity iff name their files. -/
 
 -- Statement: case 3, the cut-to-piece at ⊥, is excluded middle.
 #check @ZeroParadox.botCovered_botIntervalTwo_all_iff_em
@@ -950,8 +950,9 @@ footprints are in `ZeroParadox/Category/ChoiceCalibration.lean`. -/
 -- Statement: a pointwise-decided subset of a Kuratowski-finite set is Kuratowski-finite.
 #check @ZeroParadox.kfin_of_subset_decided
 
--- Statement: CASE 14, not counted in § IV: the ∀-closure of `Motion.arrives_of_forall_run`
--- (`ArrivesClosure`) gives decidable bar induction on the Baire spread.
+-- Statement: CASE 14 (proved in `ZeroParadox/Computability/ArrivalRungs.lean`), not counted in
+-- § IV: the ∀-closure of `Motion.arrives_of_forall_run` (`ArrivesClosure`) gives decidable bar
+-- induction on the Baire spread.
 #check @ZeroParadox.bid_of_arrivesClosure
 -- Statement: the escape: restricted to binary branching, run-to-arrival is the decidable fan theorem.
 #check @ZeroParadox.ftd_iff_arrivesBin
@@ -965,8 +966,9 @@ footprints are in `ZeroParadox/Category/ChoiceCalibration.lean`. -/
 -- `ZeroParadox/Category/ChoiceCannotBe.md` § "Accidental versus essential", so § IV's premise is not
 -- stated for it and case 14 is not counted there.
 
--- Statement: § IX's continuity iff over hand-built choice-free topologies is uniform continuity
--- for Boolean tests, `UCBool` (`ZeroParadox/Category/ChoiceCantorTopology.lean`).
+-- Statement: the continuity iff of `ZeroParadox/Information/CrossingTrials.lean` § IX, over
+-- hand-built choice-free topologies, is uniform continuity for Boolean tests, `UCBool`
+-- (`ZeroParadox/Category/ChoiceCantorTopology.lean`).
 #check @ZeroParadox.cantorContinuousIffSupports_iff_ucBool
 #check @ZeroParadox.ftd_of_cantorContinuousIffSupports -- Statement: that iff gives the decidable fan theorem
 #check @ZeroParadox.ftd_iff_ucDecBarred -- Statement: `FTD` is uniform continuity for decidably barred tests

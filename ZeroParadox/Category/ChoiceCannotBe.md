@@ -1,6 +1,6 @@
 # Choice and the framework: the long form of the choice index
 
-Long form of `ZeroParadox/Category/ChoiceCannotBe.lean`. Every § number below (§ I to § V) refers
+Long form of `ZeroParadox/Category/ChoiceCannotBe.lean`. Every § number below (§ I to § VI) refers
 to that file.
 
 ## Formal Overview (AI-assisted)
