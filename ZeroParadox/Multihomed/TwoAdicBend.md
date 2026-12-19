@@ -76,11 +76,12 @@ point of one with a point of the other.
 - § VII, roots of unity of `ℚ_[2]`. `u ^ n = 1` with `0 < n` gives `u = 1` or `u = -1`
   (`q2_eq_one_or_neg_one_of_pow_eq_one`): an odd root near `1` is `1` (`tb_root_odd_eq_one`), and
   `-1` is not a square (`tb_sq_ne_neg_one`). So on `OnePoint ℚ_[2]` the only periodic multiplier maps
-  are `×1` and `×(-1)` (`q2_periodic_scale`). `1 + 2 ^ k` is at distance `2 ^ (-k)` from `1` and is
+  are `×1` and `×(-1)` (`q2_periodic_scale`). The die classes that
+  `q2_eq_one_or_neg_one_of_pow_eq_one` gives, against ℝ, ℂ and `ℚ_[5]`, are in
+  `ZeroParadox/Multihomed/TurnOrder.lean`. `1 + 2 ^ k` is at distance `2 ^ (-k)` from `1` and is
   never a root of unity (`q2_near_one_not_root`), while in ℂ the turns `exp(2πi/n)` tend to `1`
   (`complex_turns_tendsto_one`); the control is `complex_control_I_root` (`i ^ 4 = 1`, `i ≠ ±1`).
   `Reading:` the 2-adic chart has, among multiplier maps, no turn other than the flip `×(-1)`.
-  The die classes this gives, against ℝ, ℂ and `ℚ_[5]`, are in `ZeroParadox/Multihomed/TurnOrder.lean`.
 
 Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
 

@@ -152,6 +152,11 @@ example (y : OnePoint ℂ) :
     (powOnePoint 2 ⁻¹' {y}).ncard = 1 ↔ IsFixedPt (lmScale (2 : ℂ) two_ne_zero) y :=
   powOnePoint_branch_iff_isFixedPt le_rfl two_ne_zero (by norm_num) y
 
+-- Statement: `2` is no root of unity in ℂ: it does not have finite order.
+example : ¬ IsOfFinOrder (2 : ℂ) := fun h => by
+  have := h.norm_eq_one
+  norm_num at this
+
 /-- `Statement:` for `0 < n`, `powOnePoint n x` is `0` of ℂ or `∞` of `OnePoint ℂ` iff `x` is. -/
 theorem powOnePoint_zero_infty_iff {n : ℕ} (hn : 0 < n) (x : OnePoint ℂ) :
     (powOnePoint n x = OnePoint.some 0 ∨ powOnePoint n x = OnePoint.infty) ↔
