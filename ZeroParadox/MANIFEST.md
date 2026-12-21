@@ -38,6 +38,10 @@ The index above is where the precise line between proved and conjectural is kept
 
 - `ZeroParadox/Order/AdjointTemplate.lean` - Adjoints of a self-map: when they exist, and where their iteration lands
   - ride-along docs: `ZeroParadox/Order/AdjointTemplate.md` - Adjoints of a self-map: prior art, controls and fences
+- `ZeroParadox/Order/Atlas.lean` - The atlas: the category of elements of a functor out of the free category on named generators
+  - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
+- `ZeroParadox/Order/AtlasDie.lean` - The atlas and the die: two representations, related
+  - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/ChoiceFreeWithTop.lean` - Choice-free orders on `WithTop α` and `WithBot α`
 - `ZeroParadox/Order/CoverGap.lean` - Covers are gaps in the value set: the 2-adic norm order, the real absolute-value order, and ℝ with one adjoined point
   - ride-along docs: `ZeroParadox/Order/CoverGap.md` - Covers are gaps in the value set: prior art, pointers and fences

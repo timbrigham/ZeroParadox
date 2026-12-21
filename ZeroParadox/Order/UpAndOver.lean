@@ -572,15 +572,9 @@ theorem deriv_add_one_eq_up_succ (o : Ordinal.{u}) :
   rw [Ordinal.deriv_add_one, Order.succ_eq_add_one]
   rfl
 
-/-- `Statement:` at a limit index `o`, no lower rung reaches `ε_ o` by one over-then-up step. -/
-theorem limit_rung_no_over_leg (o p : Ordinal.{u}) (ho : Order.IsSuccLimit o) (hp : p < o) :
-    ordinalUpAndOver.up (Order.succ (Ordinal.epsilon p)) ≠ Ordinal.epsilon o := by
-  rw [ordinalUpAndOver_up, ← succession_succ]
-  exact (succession_strictMono (ho.succ_lt hp)).ne
-
--- `Statement:` from every rung `ε_ p`, lower or not, one over-then-up step never reaches a limit
--- rung `ε_ o`.
-example (o p : Ordinal.{u}) (ho : Order.IsSuccLimit o) :
+/-- `Statement:` at a limit index `o`, no rung `ε_ p`, lower or not, reaches `ε_ o` by one
+    over-then-up step. -/
+theorem limit_rung_no_over_leg (o p : Ordinal.{u}) (ho : Order.IsSuccLimit o) :
     ordinalUpAndOver.up (Order.succ (Ordinal.epsilon p)) ≠ Ordinal.epsilon o := by
   rw [ordinalUpAndOver_up, ← succession_succ]
   intro h

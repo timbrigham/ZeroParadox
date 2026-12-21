@@ -101,6 +101,7 @@ import ZeroParadox.Order.HistoryTip
 import ZeroParadox.Order.HistoryReverse
 import ZeroParadox.Order.HistoryCode
 import ZeroParadox.Computability.ArrivalRungs
+import ZeroParadox.Order.AtlasDie
 
 set_option maxHeartbeats 400000
 
@@ -5773,5 +5774,11 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; for nonzero `x`, `d` with `v(x) ≠ v(d)`, `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)
 #check @ZeroParadox.ffSys_swaps                -- Statement: for `f ≠ 0`, `rShift f ∘ rLens f⁻¹ ∘ rShift f` exchanges `0` of `ℚ_[2]` and `∞`, and is `x ↦ -f² · x⁻¹` on nonzero `x` (`ffSys_coe`)
 #check @ZeroParadox.no_det_one_rScale_one      -- Statement: no determinant-one `g` in `GL (Fin 2) ℚ_[2]` acts as `rScale 1`, the obstruction being that `2` is not a square in `ℚ_[2]`; over `ℝ`, the determinant-one `diag(√2, √2⁻¹)` acts as `x ↦ 2 * x` (the `ℝ` control `example`); CONTROL `det_one_rScale_two`
+
+/-! ### § XLIII. The die atlas and its universe: a chart one level up, not small at its own -/
+-- Reading: the results are in `ZeroParadox/Order/AtlasDie.lean` § IV; fences in `ZeroParadox/Order/Atlas.md`.
+#check @ZeroParadox.dieAtlasChart              -- Statement: the die atlas of charts in `Type u`, with UP `Motion.Hom.id` at each chart, is a chart of `MotionChart.{u + 1}`
+#check @ZeroParadox.not_small_dieAtlas         -- Statement: `DieAtlas.{u}` is not `Small.{u}`
+#check @ZeroParadox.not_exists_chart_equiv     -- Statement: no chart of `MotionChart.{u}` has a carrier equivalent to `DieAtlas.{u}`
 
 end DieCannotBeIndex

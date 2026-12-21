@@ -70,9 +70,8 @@ landing `up b`, since `y < b ≤ up b` (the `example` in § II).
 - SHAPE across carriers, never a cross-type identity. `UpAndOver α` is a structure on one carrier;
   two instances on different carriers share the fields, and no `=` between their points is stated.
 - An over-then-up step from a rung `ε_ p` arrives at the successor rung `ε_ (succ p)` (`succession_succ`),
-  never at a limit rung, from a lower rung (`limit_rung_no_over_leg`) or from any rung (the `example`
-  after it); the cell of a limit rung is the rung alone
-  (`seed_eq_of_nfp_eq_epsilon_limit`).
+  never at a limit rung, from any rung, lower or not (`limit_rung_no_over_leg`); the cell of a limit
+  rung is the rung alone (`seed_eq_of_nfp_eq_epsilon_limit`).
 - The ordinals' least element 0 is not a landing: `bot_is_not_a_step` (0 is not a fixed point of
   `ω^·`). UP from 0 lands on ε₀ (`snapNucleus_bot`), and no fixed point of `ω^·` lies below ε₀
   (`nothing_between_is_a_step`); ε₀ ≠ 0 of `Ordinal` (`epsilon0_ne_zero`, `epsilon0_ne_bot`).
@@ -80,9 +79,20 @@ landing `up b`, since `y < b ≤ up b` (the `example` in § II).
   least element. `Statement:` CARRIER — whether the floor returned to is a new point depends on the chart:
   - In the ordinals the re-floored landing is a different point from every earlier floor
     (`succession_strictMono`, `Ordinal.epsilon_pos`).
-  - In the 2-adic chart, through `cnfToZp2` into the 2-adic integers ℤ_[2], the tower below ε₀
-    starts at 0, leaves it, and reapproaches the SAME 0 (`snap_arc_z2_loop`).
+  - In the 2-adic chart, for the FIRST ARC only: through `cnfToZp2` into the 2-adic integers ℤ_[2],
+    the tower below ε₀ starts at 0, leaves it, and reapproaches the SAME 0 (`snap_arc_z2_loop`).
+    `cnfToZp2` is defined on `NONote` (`ZeroParadox/Ordinal/Gentzen.lean`), and every notation
+    represents an ordinal below ε₀ (`repr_lt_epsilon0`, `ZeroParadox/Ordinal/PricedInterface.lean`), so
+    under `cnfToZp2` ε₀ and every later landing `ε_ o` have no image, and this map says nothing about
+    the arcs above them. Another map does give ε₀ a 2-adic value: the threshold map into `MachinePhase`
+    followed by `snapEmbed` sends ε₀ to 0 of ℤ_[2] (`snap_state_zp2_is_zero`,
+    `ZeroParadox/Ordinal/Incompleteness.lean`), a map value, not an identity.
   - Reading the occupant as a NEW bottom of a `ZPSemilattice` (the snap-arc chart) is C-DA2, a
     commitment, never a theorem; `t_iz_limit_is_new_null` proves the role half only.
 - Not in this file: the atlas over charts, the `WithBot` Phase instance, carrier enrichment as an
-  inverse system, and the universe climb.
+  inverse system, and the universe climb. The atlas over charts, with the `WithBot Ordinal` chart, is
+  in `ZeroParadox/Order/Atlas.lean`; the `WithBot` Phase instance, `phaseUpAndOver`, is in
+  `ZeroParadox/Multihomed/BoundaryOrder.lean`; the die atlas, its one-universe-up chart and its
+  failure to be small at its own level are in `ZeroParadox/Order/AtlasDie.lean`. The universe climb
+  as a construction iterated over levels is out of scope there too (`ZeroParadox/Order/Atlas.md`,
+  Fences).
