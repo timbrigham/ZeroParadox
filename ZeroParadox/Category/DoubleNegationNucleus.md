@@ -40,7 +40,7 @@ to `[propext]`. The result: **the modality that generates classical logic is its
 classical input** — where "generates classical logic" means precisely that its closed points are the
 regular elements, the Boolean core, and nothing more (see the Fence below). This matters here
 specifically because of the direction of Diaconescu's theorem —
-choice implies excluded middle, and Lean's own kernel derives `Classical.em` from `Classical.choice`
+choice implies excluded middle, and Lean's core library derives `Classical.em` from `Classical.choice`
 (`Init/Classical.lean`, whose docstring calls it "Diaconescu's theorem") by a two-predicate argument. Mathlib's proof of `compl_compl_inf_distrib` goes through that argument:
 `disjoint_assoc` and `disjoint_left_comm` are proved by `grind`, every dependency path from either one to
 `Classical.choice` passes through `Classical.propDecidable`, and `propDecidable` applies `Classical.choice`
@@ -49,8 +49,8 @@ Mathlib on 2026-12-21). `dneg_inf_distrib` uses neither lemma.
 
 **Fence.** `[propext]` is a fact about *this construction*, not about excluded middle. That `a ↦ aᶜᶜ` is a
 nucleus on any Heyting algebra is an intuitionistic theorem; it does not make excluded middle
-constructively valid, and the closed points are the regular elements precisely because the base in general
-is *not* Boolean. Nothing here derives LEM, and nothing here bears on whether any framework theorem
+constructively valid, and the closed points are the regular elements by definition on every Heyting algebra,
+Boolean or not (`dnegNucleus_isClosed_iff`, proved by `Iff.rfl`). Nothing here derives LEM, and nothing here bears on whether any framework theorem
 *requires* it (that is the essential-vs-accidental question, tracked separately).
 
 **What this is and is NOT (the excluded-middle / choice distinction).** This modality generates classical
