@@ -21,7 +21,7 @@ I really get the feeling we might be able to map choice.
 ## Formal Overview (AI-assisted)
 
 Calibrations of § IV cases of `ZeroParadox/Category/ChoiceCannotBe.lean`, each case's `_iff`
-indexed at that file's § VI; cases 1 and 8 are not calibrated here. Footprints in PurityCheck.
+indexed at that file's § VI; cases 1, 8, 14 and 15 are not calibrated here. Footprints in PurityCheck.
 -/
 
 set_option maxHeartbeats 400000

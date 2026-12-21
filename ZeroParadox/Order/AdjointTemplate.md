@@ -93,7 +93,8 @@ The capped successor shows that in `climb_never_finite` the injectivity hypothes
 - Footprints: `descent_lands`, `climb_lands_of_wfGT`, `template_descent` and
   `exists_lower_adjoint_of_wellFoundedLT` carry `Classical.choice`; the § I and § II theorems and
   `climb_never_finite` do not. The named controls (`jumpR`, `jumpNN`, `round_gc` and their lemmas) carry
-  it too. The purity block at the end of the `.lean` file is the record.
+  it too. The purity block at the end of the `.lean` file is the record. What a choice-free proof of
+  `descent_lands` or of its dual would prove is case 15 of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV.
 
 ## Instances in the corpus
 
