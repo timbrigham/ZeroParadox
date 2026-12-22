@@ -45,6 +45,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [Hilbert-beinghappy/lean-descriptive-set-theory](https://github.com/Hilbert-beinghappy/lean-descriptive-set-theory) | [AgreementPoint.md](/ZeroParadox/Information/AgreementPoint.md) |
 | [holgerdell/lean4-voter-model](https://github.com/holgerdell/lean4-voter-model) | [VoterDial.md](/ZeroParadox/Information/VoterDial.md) |
 | [Horsocrates/theory-of-systems-coq](https://github.com/Horsocrates/theory-of-systems-coq) | [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md), [QubitMerminSquare.md](/ZeroParadox/State/QubitMerminSquare.md), [ScaleChainComplexity.md](/ZeroParadox/Valuation/ScaleChainComplexity.md) |
+| [HoTT/Coq-HoTT](https://github.com/HoTT/Coq-HoTT) | [ChoicePrices.md](/ZeroParadox/Category/ChoicePrices.md) |
 | [iehality/Hydra](https://github.com/iehality/Hydra) | [AgreementPoint.md](/ZeroParadox/Information/AgreementPoint.md), [Epsilon0LeastFP.md](/ZeroParadox/Ordinal/Epsilon0LeastFP.md) |
 | [isabelle-prover/mirror-afp-devel](https://github.com/isabelle-prover/mirror-afp-devel) | [ChoicePrices.md](/ZeroParadox/Category/ChoicePrices.md), [ChoiceSymmetry.md](/ZeroParadox/Category/ChoiceSymmetry.md), [AgreementPoint.md](/ZeroParadox/Information/AgreementPoint.md), [CnfLogFibres.md](/ZeroParadox/Ordinal/CnfLogFibres.md), [NormalBand.md](/ZeroParadox/Ordinal/NormalBand.md) |
 | [jiamo/lambda-computability](https://github.com/jiamo/lambda-computability) | [OmegaRole.md](/ZeroParadox/Computability/OmegaRole.md) |

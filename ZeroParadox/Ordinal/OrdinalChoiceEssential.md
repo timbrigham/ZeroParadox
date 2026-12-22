@@ -32,8 +32,10 @@ the Lean file's § III).
 
 ## PRIOR ART — the mathematics here is KNOWN and is NOT claimed as new
 
-This is a **Lean formalization of a published taboo**. The mathematics is Kraus, Nordvall Forsberg
-and Xu's and is not claimed as new. Their Theorem 38 is a **paper proof**: it appears in their
+This is a **Lean formalization of a published taboo**. The mathematics is not claimed as new. That
+linearity of the ordinals gives excluded middle is stated by Crosilla for set-theoretic ordinals, and
+proved by Kraus, Nordvall Forsberg and Xu for extensional wellfounded orders in homotopy type
+theory; the proof formalized here is theirs. Their Theorem 38 is a **paper proof**: it appears in their
 Appendix D without their formalized-result marker, their formalization is scoped to Cantor normal
 forms and Brouwer trees, and their Agda index records the corresponding statement as commented out
 (`-- × (isTrichotomous O._<_ ↔ LEM) × (isConvex O._≤_ ↔ LEM)`, whose second clause is exactly the
@@ -41,6 +43,14 @@ connexity statement of Theorem 38(d)). Machine-checked results of this kind, for
 ordinal, are in Metamath's `iset.mm` and in robdockins/ordinals; their statements are at
 `ZeroParadox/Category/ChoicePrices.md` § "Prior art", "Case 1, compared by a relation".
 
+* **L. Crosilla, "Set Theory: Constructive and Intuitionistic ZF," Stanford Encyclopedia of
+  Philosophy, Summer 2015 edition**, supplement
+  ["Set-theoretic Principles Incompatible with Intuitionistic Logic"](https://plato.stanford.edu/archives/sum2015/entries/set-theory-constructive/incompatible-set-axs.html),
+  section "Constructive ordinals". An ordinal there is a transitive set of transitive sets, ordered by
+  membership. Linearity of an ordinal is trichotomy of its members by ∈ and =, and linearity of all
+  ordinals gives instances of excluded middle. The text calls the proof "an easy exercise" and names no
+  source for it; the supplement of the Winter 2009 edition has the same statement. Metamath's
+  `ordtriexmid`, a formal proof of the trichotomy form, cites this section.
 * **N. Kraus, F. Nordvall Forsberg, C. Xu, "Connecting Constructive Notions of Ordinals in
   Homotopy Type Theory," MFCS 2021, arXiv:2104.02549.** Theorem 1: for `Ord` (extensional
   wellfounded orders), "`<` is trichotomous iff `≤` is connex iff LEM holds." Theorem 38(d):
@@ -50,14 +60,14 @@ ordinal, are in Metamath's `iset.mm` and in robdockins/ordinals; their statement
 * **M. Escardó, TypeTopology, `Taboos.Decomposability` (2022)**, `Ordinal-decomposition-iff-WEM`:
   the type of ordinals "has no non-trivial decidable property unless weak excluded middle holds."
   This is the decidability-side companion to `em_of_wellOrder_comparable`.
-* **Escardó, TypeTopology, `Ordinals.Taboos`**, e.g.
+* **T. de Jong, TypeTopology, `Ordinals.Taboos` (2022)**, e.g.
   `EM-if-Every-Discrete-Ordinal-Is-Trichotomous`; and de Jong-Kraus-Nordvall Forsberg-Xu,
   "Constructive Ordinal Exponentiation," arXiv:2501.14542, **Lemma 54**
   in the current version (every order-preserving map between ordinals is a simulation iff LEM),
   which *is* marked formalized and whose proof credits Escardó's `Ordinals.OrdinalOfOrdinals` —
   neighbouring taboos in the same genre. The field's own word for these is **taboo**.
 
-**The mathematics is theirs and is not claimed as new.** What is added here is a Lean proof
+**The mathematics is not claimed as new.** What is added here is a Lean proof
 of it for well-orders compared through `InitialSeg`. Three differences from
 KNX are worth stating precisely, and none is a mathematical advance:
 

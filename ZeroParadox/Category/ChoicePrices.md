@@ -74,7 +74,8 @@ against `comparable_iff`; the work it joins is under "Case 1, compared by a rela
 A price written EM ∧ AC! has two separate items only if EM does not already give AC!. For Lean's choice-free fragment that is
 **open**: the sources below, each read in part, give neither a proof nor a refutation, and nothing in the table claims one. No proof
 and no refutation for Lean was located as of 2026-12-22, searched in theoremsearch (two informal phrasings), LeanExplore (one),
-GitHub code search in Lean (one query) and the open web (one query).
+the open web (one query) and GitHub code search in Lean (one query, `"unique choice" "excluded middle"`). That query returned four
+files; each was read, and none proves or refutes that excluded middle gives unique choice.
 
 * A neighbouring question, open for Lean: dbccpage/omega_codex at `ee60c403`, item OWE-200 (`dag/derivations/01_pregenesis/owe_200_readme.md`), asks which of
   excluded middle, its weak form, Boolean comprehension, unique choice into `Bool` and unique choice Lean proves from
@@ -174,16 +175,26 @@ ordinals, with no map from one to the other asked for, is known.
   Lemma 10.4.1 of the HoTT book; `ordtriexmid` (M. Carneiro and J. Kingdon, 2018), from trichotomy to φ ∨ ¬φ; `ordtri2or2exmid`
   (J. Kingdon, 2021), from comparability by ⊆ to φ ∨ ¬φ. An ordinal there is a transitive set of transitive sets (`df-iord`, `df-on`).
   By the comment at `df-exmid`, `EXMID` means that every proposition is decidable if full separation is assumed, and that every
-  bounded one is if bounded separation is assumed instead. What differs here: the statement ranges over well-orders on a `Type`,
-  matched by a bisimulation, not over transitive sets compared by inclusion. Both alternatives of `exmidontri2or` are weak, as here.
-  Neither statement was derived from the other here.
+  bounded one is if bounded separation is assumed instead. What differs here, from both equivalences: the statement ranges over
+  well-orders on a `Type`, matched by a bisimulation, not over transitive sets. The sets are compared by ⊆ in `exmidontri2or`, whose two
+  alternatives are weak, as here, and by ∈ and = in `exmidontri`. `sameRank_total_all_iff_em` was not derived here from either of the
+  two, nor either of them from it.
 * The arrow from excluded middle, in Lean: M. Carneiro, the paper above, § 2, p. 3, and § 7, p. 9; digama0/ConZF at
   `ac9f5938defe171bcdbef7e5469bc4a489392c17`, `ConZF/Ord.lean`, `IsOrd.trichotomy`. Ordinals are transitive sets of transitive sets, in a
   type of trees compared up to bisimulation, and excluded middle, as a hypothesis, orders them linearly by membership. Kirst and
   Rech's Thm 5.10, above, is this arrow with functions, for orders in a power type.
 * The arrow from excluded middle, in Agda: martinescardo/TypeTopology at `c3bb0ec5aff0119279d2520e56c433d705494137`,
-  `source/OrderedTypes/ZornsLemma.lagda` (K. O'Brien, 2024), `⊲-is-trichotomous`, a step inside a proof of Zorn's lemma: excluded
-  middle gives trichotomy of the ordinal of ordinals, in a module that assumes univalence and propositional truncations.
+  `source/Ordinals/Notions.lagda` (M. Escardó; the proof is dated 11 January 2021 there), `trichotomy`: with function extensionality,
+  excluded middle gives trichotomy of every well-order, there a proposition-valued, well-founded, extensional and transitive
+  relation. `source/Ordinals/WellOrderingPrinciple.lagda` (M. Escardó, 2022) applies it to the ordinal of ordinals, inside the proof
+  of `choice-function-gives-well-ordering`. `source/OrderedTypes/ZornsLemma.lagda` (Kelton OBrien, 2024), `⊲-is-trichotomous`,
+  reaches trichotomy of the ordinal of ordinals from excluded middle by another lemma, inside a proof of Zorn's lemma. The last two
+  modules assume univalence and propositional truncations.
+* The arrow from excluded middle, in Rocq: HoTT/Coq-HoTT at `87162471d24cac1e2fbad6c8d0877f8818f86f59`,
+  `theories/Sets/Ordinals.v`, `trichotomy_ordinal`: excluded middle gives a < b or a = b or b < a for any two points of one ordinal,
+  there a set with a proposition-valued, extensional, well-founded and transitive relation. `Ordinal_is_ordinal`: from propositional
+  resizing and univalence, the type of ordinals is itself an ordinal. `Reading:` the first applied to the second gives trichotomy of
+  the ordinals; that file does not state the combination.
 * An arrow to excluded middle, in Lean: zariuq/MeTTapedia at `adf800a1698f7b77b2258f08e96b78fa3ba36ec1`,
   `lean/mettapedia/Mettapedia/SetTheory/OpenTower/Strength/ClosedLevels.lean`, `em_of_closedRel_trichotomy`: from comparability, by
   membership or equality, of one `ClosedRel` set that has ∅ as a member with every `ClosedRel` set. `ClosedRel`
@@ -200,8 +211,8 @@ open-web query, which led to the Metamath theorems above; and `exact?` against t
 corpus that touch ordinals, well-orders, choice or excluded middle were also searched on that date, at their default branches, by a
 text pattern: declarations about totality, trichotomy or comparability, in source files that mention both excluded middle and
 ordinals, well-orders, simulations or bisimulations. For dbccpage/omega_codex and isabelle-prover/mirror-afp-devel it was GitHub
-code search only. The TypeTopology lemma above is among what the pattern search returned; the pattern misses a
-statement worded otherwise.
+code search only. HoTT/Coq-HoTT was not part of the pattern search; the file cited above was read. TypeTopology's `trichotomy` and
+`⊲-is-trichotomous`, above, are among what the pattern search returned; the pattern misses a statement worded otherwise.
 
 **Case 5.** Relational choice and the split are standard.
 * In Rocq: `RelationalChoice_on` and `fun_choice_iff_rel_choice_and_functional_rel_reification`, in the standard library's
