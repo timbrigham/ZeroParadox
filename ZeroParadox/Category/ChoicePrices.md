@@ -74,8 +74,8 @@ against `comparable_iff`; the work it joins is under "Case 1, compared by a rela
 A price written EM ∧ AC! has two separate items only if EM does not already give AC!. For Lean's choice-free fragment that is
 **open**: the sources below, each read in part, give neither a proof nor a refutation, and nothing in the table claims one. No proof
 and no refutation for Lean was located as of 2026-12-22, searched in theoremsearch (two informal phrasings), LeanExplore (one),
-the open web (one query) and GitHub code search in Lean (one query, `"unique choice" "excluded middle"`). That query returned four
-files; each was read, and none proves or refutes that excluded middle gives unique choice.
+the open web (one query) and GitHub code search in Lean (one query, `"unique choice" "excluded middle" language:Lean`). That query
+returned four files; each was read, and none proves or refutes that excluded middle gives unique choice.
 
 * A neighbouring question, open for Lean: dbccpage/omega_codex at `ee60c403`, item OWE-200 (`dag/derivations/01_pregenesis/owe_200_readme.md`), asks which of
   excluded middle, its weak form, Boolean comprehension, unique choice into `Bool` and unique choice Lean proves from
@@ -188,8 +188,8 @@ ordinals, with no map from one to the other asked for, is known.
   excluded middle gives trichotomy of every well-order, there a proposition-valued, well-founded, extensional and transitive
   relation. `source/Ordinals/WellOrderingPrinciple.lagda` (M. Escardó, 2022) applies it to the ordinal of ordinals, inside the proof
   of `choice-function-gives-well-ordering`. `source/OrderedTypes/ZornsLemma.lagda` (Kelton OBrien, 2024), `⊲-is-trichotomous`,
-  reaches trichotomy of the ordinal of ordinals from excluded middle by another lemma, inside a proof of Zorn's lemma. The last two
-  modules assume univalence and propositional truncations.
+  reaches trichotomy of the ordinal of ordinals from excluded middle through the same `trichotomy`, inside a proof of Zorn's lemma. The
+  last two modules assume univalence and propositional truncations.
 * The arrow from excluded middle, in Rocq: HoTT/Coq-HoTT at `87162471d24cac1e2fbad6c8d0877f8818f86f59`,
   `theories/Sets/Ordinals.v`, `trichotomy_ordinal`: excluded middle gives a < b or a = b or b < a for any two points of one ordinal,
   there a set with a proposition-valued, extensional, well-founded and transitive relation. `Ordinal_is_ordinal`: from propositional

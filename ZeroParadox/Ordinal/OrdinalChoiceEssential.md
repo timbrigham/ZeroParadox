@@ -33,9 +33,9 @@ the Lean file's § III).
 ## PRIOR ART — the mathematics here is KNOWN and is NOT claimed as new
 
 This is a **Lean formalization of a published taboo**. The mathematics is not claimed as new. That
-linearity of the ordinals gives excluded middle is stated by Crosilla for set-theoretic ordinals, and
-proved by Kraus, Nordvall Forsberg and Xu for extensional wellfounded orders in homotopy type
-theory; the proof formalized here is theirs. Their Theorem 38 is a **paper proof**: it appears in their
+linearity of the ordinals gives instances of excluded middle is stated by Crosilla for set-theoretic
+ordinals; that it gives excluded middle is proved by Kraus, Nordvall Forsberg and Xu for
+extensional wellfounded orders in homotopy type theory; the proof formalized here is theirs. Their Theorem 38 is a **paper proof**: it appears in their
 Appendix D without their formalized-result marker, their formalization is scoped to Cantor normal
 forms and Brouwer trees, and their Agda index records the corresponding statement as commented out
 (`-- × (isTrichotomous O._<_ ↔ LEM) × (isConvex O._≤_ ↔ LEM)`, whose second clause is exactly the
