@@ -24,8 +24,9 @@ Kuratowski row.
 * AC! (well-ordered): functional relation reification on well-ordered domains (`FRRWellOrdered`). **Open: does excluded middle
   alone give it?** This is the question whether excluded middle alone gives case 1, comparability of well-orders: the two are
   equivalent (the second `example` after `comparable_iff`). If excluded middle gave AC! at every type the answer would be yes
-  (the third `example`); the reverse is not proved. No proof and no refutation in Lean was located as of 2026-12-22, in this
-  corpus and by the searches recorded for case 1 below.
+  (the third `example`); the reverse is not proved. No proof and no refutation of the implication itself was located as of
+  2026-12-22, searched in this corpus for `FRRWellOrdered` and `WellOrdersComparable`, and outside it in theoremsearch (two informal
+  phrasings), LeanExplore (one), GitHub code search (one query each in Lean, Rocq and literate Agda) and the open web (one query).
 * RAC: relational choice (`RelationalChoice`).
 
 | case | price | price given EM | price given AC! | pointer |
@@ -37,7 +38,7 @@ Kuratowski row.
 | 5, a selector, as data | RAC ∧ AC! at every type, exact; that is `ZermeloAC` | RAC ∧ AC! at every type, exact; EM drops nothing, since RAC gives it | RAC, exact (AC! at every type) | `selectedData_all_iff_zermeloAC`, `zermeloAC_iff_relationalChoice_and_uniqueChoice`, `em_of_relationalChoice` and the `example` after it |
 | 6, `loopDeadEnds` is `Same` as `omegaLoop` | EM, exact | free | EM, exact | `loopDeadEnds_same_omegaLoop_all_iff_em` |
 | 7, the machine trichotomy | EM, exact | free | EM, exact | `machine_trichotomy_all_iff_em` |
-| 8, four statements on bit tapes | MP, exact, each | free | MP, exact, each | the four `example`s of case 8, `markovPrinciple_of_lpo`, `lpo_of_excludedMiddle` |
+| 8, four statements on bit tapes | MP, exact, each | free | MP, exact, each | the four `example`s after `shift_of_not_eventuallyConst_of_mp` in `ZeroParadox/Category/ChoiceCannotBe.lean` § IV, `markovPrinciple_of_lpo`, `lpo_of_excludedMiddle` |
 | 9, three distinct points | EM, exact | free | EM, exact | `three_of_not_runClose_all_iff_em` |
 | 10, `flipLoops` is an involution | EM, exact | free | EM, exact | `flipLoops_flipLoops_all_iff_em` |
 | 11, not accessible iff reached from a cycle | EM, exact | free | EM, exact | `not_acc_iff_reaches_cycle_all_iff_em` |
@@ -64,14 +65,14 @@ is not shown to be weaker, and what is proved is the opposite arrow (`frrWellOrd
 gives that restriction (the legend entry "AC! (well-ordered)"). Whether case 2 gives anything beyond WEM.
 
 **Beside the table.** Case 1 with the relation `SameRank` in place of an embedding is EM: `sameRank_total_all_iff_em`, to be read
-against `comparable_iff`. `Statement:` "every type that is not finite has a point" is EM
+against `comparable_iff`; the work it joins is under "Case 1, compared by a relation" below. `Statement:` "every type that is not finite has a point" is EM
 (`nonempty_of_not_finite_all_iff_em`); with "infinite" said as "ℕ maps in one-to-one" a point is there with no hypothesis (the
 `example` after it).
 
 ## Is unique choice really a second item? Open for Lean
 
 A price written EM ∧ AC! has two separate items only if EM does not already give AC!. For Lean's choice-free fragment that is
-**open** as of 2026-12-21, as far as located, and nothing in the table claims it. Each source below was read in part.
+**open**: the sources below, each read in part, give neither a proof nor a refutation, and nothing in the table claims one.
 
 * A neighbouring question, open for Lean: dbccpage/omega_codex at `ee60c403`, item OWE-200 (`dag/derivations/01_pregenesis/owe_200_readme.md`), asks which of
   excluded middle, its weak form, Boolean comprehension, unique choice into `Bool` and unique choice Lean proves from
@@ -130,6 +131,9 @@ of Fact 32.
 * Related: J. L. Goh, arXiv:1905.06868v1, Corollary 6.4, p. 22, has the same Weihrauch degree when an order-preserving embedding
   suffices; S. Sanders, arXiv:2602.06728, Theorem 2.7, p. 10, prices comparability of certain well-orderings on sets of reals in
   higher-order reverse mathematics. Each read in part.
+* In Agda: MPhoenix1/synthetic-proof-theory at `a2f1f97c32bcf5d72840340c4a5cbb00adc9cad8`,
+  `src/SPT/Cubical/OrdinalGeometry/Arithmetic/Comparison/Strength.agda`, `comparable` and `trichotomy`: over countable well-orders
+  presented with a comparison function and an enumeration, comparability, as data, is the limited principle of omniscience.
 
 `comparable_iff` is a result of that kind in another setting, and differs from Theorem 5.5 as follows. It is in Lean, where
 propositions are separate from data. It ranges over all well-orders on a `Type`, not only countable ones. Excluded middle is a
@@ -150,14 +154,33 @@ arrow to EM is taken over is at `ZeroParadox/Ordinal/OrdinalChoiceEssential.md`.
   the extensionality field of `preOrdinal`, on which that theorem rests.
 
 `comparable_iff` was not located as of 2026-12-22. Searched: theoremsearch, four informal phrasings and one formal; LeanExplore,
-two phrasings; the Reservoir package index; GitHub code search in Lean, Rocq, Agda and Isabelle; and the open web. One of the
-Lean code queries was refused by the rate limit and was not run again.
+two phrasings; the Reservoir package index; GitHub code search in Lean, Rocq, Agda and Isabelle; and the open web.
 
-`sameRank_total_all_iff_em` was not located as of 2026-12-22 either. Searched before it was added: theoremsearch, three informal
-phrasings and one formal; LeanExplore, two phrasings; the Reservoir index, two words; GitHub code search in Lean, Agda, Rocq and
-Isabelle; one open-web query; and `exact?` against this corpus and Mathlib. The located neighbours are the equivalence of Kraus,
-Nordvall Forsberg and Xu, stated with functions, and the Lean theorem above. The relation `SameRank` is bisimilarity of the two
-orders, a standard notion.
+**Case 1, compared by a relation.** `sameRank_total_all_iff_em` joins formalized work; that excluded middle is the price of comparing
+ordinals with no comparison function is known.
+* robdockins/ordinals at `439e04dcd61241b2cb3b6f26cbf6969633a8c9e9`, in Rocq with a Lean 4 port. `order_total_iff_EM`
+  (`Ordinal/Classical.v`; `lean/ConstructiveOrdinals/Classical.lean`): "x ≤ y or y < x", for every two ordinals, iff excluded
+  middle. The ordinals are trees and the two orders are propositions defined by recursion. `wf_order_type_simulates`
+  (`Ordinal/WellFounded.v`; `lean/ConstructiveOrdinals/WellFounded.lean`): ≤ between the ordinals of two well-founded relations
+  iff some total relation simulates the first relation in the second. What differs here: the statement ranges over well-orders on a
+  `Type`, not over trees; it matches back and forth, not by one-way simulation; and its second alternative is not strict. Neither
+  statement was derived from the other here.
+* The arrow from excluded middle, in Lean: M. Carneiro, the paper above, § 2, p. 3, and § 7, p. 9; digama0/ConZF at
+  `ac9f5938defe171bcdbef7e5469bc4a489392c17`, `ConZF/Ord.lean`, `IsOrd.trichotomy`. Ordinals are transitive sets of transitive sets, in a
+  type of trees compared up to bisimulation, and excluded middle, as a hypothesis, orders them linearly by membership. Kirst and
+  Rech's Thm 5.10, above, is this arrow with functions, for orders in a power type.
+* An arrow to excluded middle, in Lean: zariuq/MeTTapedia at `adf800a1698f7b77b2258f08e96b78fa3ba36ec1`,
+  `lean/mettapedia/Mettapedia/SetTheory/OpenTower/Strength/ClosedLevels.lean`, `em_of_closedRel_trichotomy`: from comparability, by
+  membership or equality, of one closed set that has ∅ as a member with every closed set.
+* With functions: the equivalence of Kraus, Nordvall Forsberg and Xu, and the formal-papers theorem, both above.
+
+`SameRank r s a b` says that some bisimulation of `r` and `s` relates the points `a` and `b`. This is pointed bisimilarity:
+`pbisimilar` in `Ordinal/Aczel.v`, `PBisimilar` in `lean/ConstructiveOrdinals/Aczel.lean`, of the Dockins development.
+
+The statement `sameRank_total_all_iff_em` itself was not located as of 2026-12-22. Searched: theoremsearch, three informal phrasings and
+one formal; LeanExplore, two phrasings; the Reservoir index, two words; GitHub code search in Lean, Agda, Rocq and Isabelle; one
+open-web query; and `exact?` against this corpus and Mathlib. The repositories cited in this corpus that touch ordinals,
+well-orders, choice or excluded middle were also searched, at their default branches, for declarations about totality of an order.
 
 **Case 5.** Relational choice and the split are standard.
 * In Rocq: `RelationalChoice_on` and `fun_choice_iff_rel_choice_and_functional_rel_reification`, in the standard library's
@@ -168,9 +191,9 @@ orders, a standard notion.
   which is unique choice (`relational_choice_and_plenitude_imply_functional_choice_r`), and back
   (`functional_choice_r_implies_relational_choice_r`, from functional choice into `τ → Prop`, and
   `functional_choice_r_implies_plenitude_r`), each at types admitted by that project's type classes. The same file derives a
-  transversal for every equivalence relation from relational choice and extensionality, with excluded middle in the proof
+  transversal for every equivalence relation from relational choice and extensionality
   (`relational_choice_and_extensionality_imply_transversal_choice`), and relational choice from transversals
-  (`transversal_choice_r_implies_relational_choice_r`), a neighbour of `exists_subset_bijOn_all_iff_relationalChoice`.
+  (`transversal_choice_r_implies_relational_choice_r`), with excluded middle in both proofs; a neighbour of `exists_subset_bijOn_all_iff_relationalChoice`.
 * Excluded middle: Fact 28, p. 5:12, of the FSCD paper: given propositional extensionality, excluded middle is equivalent to
   relational choice into `Bool` from every type. `em_of_relationalChoice` is one direction of it, from the stronger hypothesis of
   relational choice at every pair of types; its argument is `pred_ext_and_rel_choice_imp_EM` in the Rocq standard library's

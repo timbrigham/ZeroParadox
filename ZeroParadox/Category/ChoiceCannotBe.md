@@ -434,11 +434,10 @@ the table of prices, and what is open there: `ZeroParadox/Category/ChoicePrices.
 **Open, each with its first unjustified step.** No proof and no refutation of these was located as of 2026-12-21 in this
 corpus (`ZeroParadox/**/*.lean` and `*.md`), searched for the names `CutPiece`, `SelectorAt`, `ZermeloAt` and
 `PartialThird`, and for theorems taking `ExcludedMiddle` or `WeakExcludedMiddle` as a hypothesis; no search
-outside the corpus was run for them.
+outside the corpus was run for cases 3, 5 and 9. Case 1 has its own record, inside and outside the corpus, where its item points.
 * Case 1, `ExcludedMiddle → WellOrdersComparable`: it is equivalent to `ExcludedMiddle → FRRWellOrdered` (an `example`
-  after `ChoicePrices.comparable_iff`), and what is missing is that arrow. The question is stated in
-  `ZeroParadox/Category/ChoicePrices.md`, at the legend entry "AC! (well-ordered)" (corpus searched for `FRRWellOrdered` and
-  `WellOrdersComparable`, 2026-12-22).
+  after `ChoicePrices.comparable_iff`), and what is missing is that arrow. The question and its search record are in
+  `ZeroParadox/Category/ChoicePrices.md`, at the legend entry "AC! (well-ordered)".
 * Case 3, `WeakExcludedMiddle → CutPiece Prop`: it is equivalent to `WeakExcludedMiddle → ¬¬ ExcludedMiddle` (the
   `example` after `cutPiece_prop_iff`), and what is missing is that arrow.
 * Case 5, `SelectorAt α → ZermeloAt α` on the original carrier: making selections at different points agree when
