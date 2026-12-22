@@ -102,8 +102,8 @@ translates on is one import away in `ZeroParadox/Valuation/PadicTree.lean`.
 
 ## On the axiom footprint, which is easy to state wrongly
 
-Everything in this file reports `[propext, Classical.choice, Quot.sound]`. Two things must not be
-concluded from that.
+Most of the declarations printed in the PurityCheck section of
+`ZeroParadox/Valuation/RiemannSphere.lean` carry `Classical.choice`. Two things must not be concluded from that.
 
 **It is not introduced by anything p-adic.** `padicValNat p n` is defined as
 `(Nat.maxPowDvdDiv p n).fst`, and `Nat.maxPowDvdDiv` — a generic natural-number division helper with

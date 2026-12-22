@@ -273,6 +273,8 @@ The index above is where the precise line between proved and conjectural is kept
   - ride-along docs: `ZeroParadox/Category/ChoiceCannotBe.md` - Choice and the framework: the long form of the choice index
 - `ZeroParadox/Category/ChoiceCantorTopology.lean` - Boolean-valued tests on Cantor space over choice-free topologies: "continuous iff determined by finitely many coordinates" implies the decidable fan theorem; the decidable fan theorem is equivalent to uniform continuity for decidably barred tests
 - `ZeroParadox/Category/ChoicePerCarrier.lean` - Calibrations of the choice index's cases at one carrier against a local operator, some also over every carrier
+- `ZeroParadox/Category/ChoicePrices.lean` - What the choice index's cases cost: a logical principle, a function existence principle, or both
+  - ride-along docs: `ZeroParadox/Category/ChoicePrices.md` - What the choice index's cases cost: the table, prior art and what is open
 - `ZeroParadox/Category/ChoiceSymmetry.lean` - Choice as symmetry breaking: invariant classes, unsupported selectors
   - ride-along docs: `ZeroParadox/Category/ChoiceSymmetry.md` - ChoiceSymmetry — invariant classes and unsupported selectors
 - `ZeroParadox/Category/CoalgebraForkPlace.lean` - The ZP-P W/M coalgebra fork places on the μ/ν root
@@ -468,7 +470,7 @@ The index above is where the precise line between proved and conjectural is kept
   - ride-along docs: `ZeroParadox/Ordinal/CnfBridge.md` - CnfBridge — the CNF/ℤ₂ value bridge, at the construction level
 - `ZeroParadox/Ordinal/CnfLogFibres.lean` - The fibres of the ordinal log-depth encoding
   - ride-along docs: `ZeroParadox/Ordinal/CnfLogFibres.md` - The fibres of the ordinal log-depth encoding: prior art, directions and fences
-- `ZeroParadox/Ordinal/ConstructiveOrdinals.lean` - ZP-N: the ε₀ snap, constructively, on ordinal notations (choice-free)
+- `ZeroParadox/Ordinal/ConstructiveOrdinals.lean` - ZP-N: the ε₀ snap, constructively, on ordinal notations
   - ride-along docs: `ZeroParadox/Ordinal/ConstructiveOrdinals.md` - ZP-N, the ε₀ snap on ordinal notations: the probe, the result and its fences
 - `ZeroParadox/Ordinal/DyadicCollapse.lean` - The ω-tower's 2-adic collapse as eventual divisibility on ℕ (the ℕ restatement is choice-free; the `ℤ_[2]` bridges are not)
   - ride-along docs: `ZeroParadox/Ordinal/DyadicCollapse.md` - Prior art and citations for `ZeroParadox/Ordinal/DyadicCollapse.lean`

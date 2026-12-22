@@ -507230,8 +507230,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7462,
-        "files": 316
+        "declarations": 7506,
+        "files": 317
       },
       "entries": [
         {
@@ -509293,6 +509293,41 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "021a84b1-032a-4630-8dab-795eae550bd9",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.FRRWellOrdered",
+            "short": "FRRWellOrdered"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.FRRWellOrdered",
+            "short": "FRRWellOrdered",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -514082,6 +514117,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0663a197-c55a-43eb-823c-ed7ab494f690",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_bot_or_top",
+            "short": "notNot_bot_or_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_bot_or_top",
+            "short": "notNot_bot_or_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "066850ef-37d3-4172-8c97-957269654c0f",
           "new": {
             "file": "ZeroParadox/Order/DieJoints.lean",
@@ -516020,6 +516090,41 @@
             "role": []
           },
           "reason": "die-coalg-1028: motion as a Part x Set coalgebra (Die § XX) and observation as a parameter of a pair (Die § XXI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "084ee25e-d1ea-4549-b72f-9fb3af2d4972",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.zermeloAC_iff_relationalChoice_and_uniqueChoice",
+            "short": "zermeloAC_iff_relationalChoice_and_uniqueChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.zermeloAC_iff_relationalChoice_and_uniqueChoice",
+            "short": "zermeloAC_iff_relationalChoice_and_uniqueChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -523879,6 +523984,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0f056e7d-2c06-4827-9232-fba3c9200810",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.SameRank.symm",
+            "short": "symm"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.SameRank.symm",
+            "short": "symm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0f075c7c-50b1-4d1a-a0bf-66519f4c2415",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -530350,6 +530490,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "149aff32-2a7e-4e52-80fd-dd7eab421c07",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.relationalChoice_iff_predicates",
+            "short": "relationalChoice_iff_predicates"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.relationalChoice_iff_predicates",
+            "short": "relationalChoice_iff_predicates",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "149c4fe1-fb33-4328-aa99-05385990116d",
           "new": {
             "file": "ZeroParadox/Order/HistoryTree.lean",
@@ -530674,6 +530849,41 @@
             ]
           },
           "reason": "T-H3 conjuncts as die motions, with controls and two obstructions (ZeroParadox/Multihomed/TH3Die.lean; Tim: \"Land it\", 2026-11-18)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "150700c6-abb7-46eb-8dcc-e43238236575",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_cutPiece_prop_iff",
+            "short": "notNot_cutPiece_prop_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_cutPiece_prop_iff",
+            "short": "notNot_cutPiece_prop_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -533161,6 +533371,76 @@
             ]
           },
           "reason": "die-negswap-1111: negation on the double-negation layer as the pole swap (PoleCorners § VI); the corner's DNE reduction to excluded middle (Die § III); Escardó searchability against Bool-valued OVER (Die § XXIII); Tim 'Land it' 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "175e6752-e75b-4f61-932e-1166c012a264",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.le_of_sameRank_fun",
+            "short": "le_of_sameRank_fun"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.le_of_sameRank_fun",
+            "short": "le_of_sameRank_fun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "176f2a3b-dc45-418e-b466-8a8342d7637d",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.graphTop_not_le",
+            "short": "graphTop_not_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.graphTop_not_le",
+            "short": "graphTop_not_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -536588,6 +536868,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1aa7a0f7-55ae-4aa6-8245-fbf6709eaccc",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.graphTop_isWellOrder",
+            "short": "graphTop_isWellOrder"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.graphTop_isWellOrder",
+            "short": "graphTop_isWellOrder",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1ab05440-4c21-4457-99fe-301a06eea100",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -538359,6 +538674,41 @@
             ]
           },
           "reason": "Round 3: the no-go becomes a characterisation - Nonempty (InfinitudeFloor a) iff Infinite a",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1c75b449-dfb2-4402-9c68-eae8e10ea0df",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_startBit",
+            "short": "notNot_startBit"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_startBit",
+            "short": "notNot_startBit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -548189,6 +548539,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "26c3377f-c848-4ca1-97e1-9bc8a18bf7a7",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.em_of_relationalChoice",
+            "short": "em_of_relationalChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.em_of_relationalChoice",
+            "short": "em_of_relationalChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "26c571c9-eae9-447b-81e5-4f72584012cc",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -554496,6 +554881,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2cba69cf-86fc-4941-b136-650d7b0392f9",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_three_of_not_runClose",
+            "short": "notNot_three_of_not_runClose"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_three_of_not_runClose",
+            "short": "notNot_three_of_not_runClose",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2cbd3a4e-2f60-4f10-95db-6beb1eaf5442",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -559950,6 +560370,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "319d5488-da4f-4d72-96ac-42d907023a81",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_least_failure",
+            "short": "exists_least_failure"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_least_failure",
+            "short": "exists_least_failure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "31ba47d0-52e5-45ae-9450-102cef7c85c8",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -564142,6 +564597,41 @@
             ]
           },
           "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "35bc331d-4d7f-4a15-9eeb-1e2856da5c83",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_two_points_prop_iff",
+            "short": "notNot_two_points_prop_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_two_points_prop_iff",
+            "short": "notNot_two_points_prop_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -597413,6 +597903,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5509d8d1-7678-4a7b-9cbe-d204b1bd1852",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.comparable_of_em_of_frrWellOrdered",
+            "short": "comparable_of_em_of_frrWellOrdered"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.comparable_of_em_of_frrWellOrdered",
+            "short": "comparable_of_em_of_frrWellOrdered",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "55205151-425d-4cff-95c5-ff60150c5c17",
           "new": {
             "file": "ZeroParadox/Information/WalshCoin.lean",
@@ -606887,6 +607412,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5d5a9fe4-f332-4ed3-9ed2-90f8d1942cb3",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_machine_trichotomy",
+            "short": "notNot_machine_trichotomy"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_machine_trichotomy",
+            "short": "notNot_machine_trichotomy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5d5d9f1f-ddf2-42d8-a3e2-84b7ec4e44ff",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -610073,6 +610633,41 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6045ef08-8f02-43e5-a76a-4c9dc53bded9",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_orbit_dichotomy",
+            "short": "notNot_orbit_dichotomy"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_orbit_dichotomy",
+            "short": "notNot_orbit_dichotomy",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -619012,6 +619607,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "68dcba3f-4ecf-46dd-90e9-84d2507c5db0",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.sameRank_total_all_iff_em",
+            "short": "sameRank_total_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.sameRank_total_all_iff_em",
+            "short": "sameRank_total_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Comparing every two well-orders by the relation SameRank is excluded middle (ChoicePrices.lean, 2026-12-22)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "68f51cc1-5b74-4b06-86fa-d0a60e3dba0e",
           "new": {
             "file": "ZeroParadox/Settheory/Coalgebra.lean",
@@ -620296,6 +620926,41 @@
             ]
           },
           "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6a26270d-2091-4cd3-b22e-fa588e30cc08",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.nonempty_of_not_finite_all_iff_em",
+            "short": "nonempty_of_not_finite_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.nonempty_of_not_finite_all_iff_em",
+            "short": "nonempty_of_not_finite_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637107,6 +637772,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7ae2b244-326d-4ac8-b3e0-44c745317b3e",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_loopDeadEnds_same",
+            "short": "notNot_loopDeadEnds_same"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_loopDeadEnds_same",
+            "short": "notNot_loopDeadEnds_same",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7ae3bddc-caa6-411a-9a54-81de75fda851",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -637722,6 +638422,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7bb2f2f1-7b2e-40de-b561-f8b7ece3bb34",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_subset_bijOn_all_iff_relationalChoice",
+            "short": "exists_subset_bijOn_all_iff_relationalChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_subset_bijOn_all_iff_relationalChoice",
+            "short": "exists_subset_bijOn_all_iff_relationalChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -643189,6 +643924,41 @@
             ]
           },
           "reason": "SNAPML-EXISTS-PHI-1 (ruling D-1201-14): SnapEpsilonZero.lean restores the stage-0 conjunct in phase_snap_of_MLRandom and epsilonOrZero_snap_of_MLRandom and adds the hypothesis-free fixed-map companions phase_snap_of_fires and epsilonOrZero_snap_of_fires, their maps phaseSnapMap and epsilonOrZeroSnapMap, and firedRun_indep.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "806096d3-5954-46a8-a669-25d15e7588ac",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.SameRank",
+            "short": "SameRank"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.SameRank",
+            "short": "SameRank",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -665172,6 +665942,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9571d2d2-928f-4f19-a72e-9a6ebeccee9f",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.frrWellOrdered_of_comparable",
+            "short": "frrWellOrdered_of_comparable"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.frrWellOrdered_of_comparable",
+            "short": "frrWellOrdered_of_comparable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "95812e5c-cf49-4332-bf83-d7fa6b333244",
           "new": {
             "file": "ZeroParadox/Information/BrudnoBridge.lean",
@@ -665573,6 +666378,41 @@
             "role": []
           },
           "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "95c73f8b-c941-4a93-9256-09f84260ec91",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.SameRank.backForth",
+            "short": "backForth"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.SameRank.backForth",
+            "short": "backForth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -666093,6 +666933,41 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "964fa915-6339-407c-aa13-cc12379ba143",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.comparable_iff",
+            "short": "comparable_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.comparable_iff",
+            "short": "comparable_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -672511,6 +673386,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "9baaf1ce-28b8-4bb0-9be3-5939d678f054",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.decidedSearchChoice_of_uniqueChoice",
+            "short": "decidedSearchChoice_of_uniqueChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.decidedSearchChoice_of_uniqueChoice",
+            "short": "decidedSearchChoice_of_uniqueChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "9bb96cfb-2ea1-4457-b6bf-1ece0a3b5384",
           "new": {
@@ -673577,6 +674487,41 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9cd6484a-728d-406f-a404-197d657fa9f6",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_flipLoops_flipLoops",
+            "short": "notNot_flipLoops_flipLoops"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_flipLoops_flipLoops",
+            "short": "notNot_flipLoops_flipLoops",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -678251,6 +679196,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a0ab5598-175e-4800-b5de-bb588cd04460",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.sameRank_total_of_em",
+            "short": "sameRank_total_of_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.sameRank_total_of_em",
+            "short": "sameRank_total_of_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a0ae996d-89a1-4570-9cea-45d5f19085d5",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -680067,6 +681047,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a2e121b9-e9cf-44e5-982c-58d42feb6824",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.WellOrdersComparable",
+            "short": "WellOrdersComparable"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.WellOrdersComparable",
+            "short": "WellOrdersComparable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a2ed98de-1d61-430b-9a1f-d33ccb6db5ea",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -681784,6 +682799,41 @@
             ]
           },
           "reason": "QubitSign § IV: minus one as the order mirror (OrderIso.neg) and as the half turn on the first axis; no negation fixes the bottom of a nontrivial ZPSemilattice (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a4f1d9b5-4dad-42a3-9a43-19edfdf8b5d2",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.BackForth",
+            "short": "BackForth"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.BackForth",
+            "short": "BackForth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -700815,6 +701865,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b6046d9b-e6a8-415e-a3c2-e299b57ad462",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.SameRank.unique",
+            "short": "unique"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.SameRank.unique",
+            "short": "unique",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b60bfc0c-78e0-47f5-a548-fefff5fd7c0e",
           "new": {
             "file": "ZeroParadox/Information/StartBit.lean",
@@ -712359,6 +713444,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c0e2594e-4ed1-4326-9d48-e4d8c65b0dd9",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_fun_of_le_graphTop",
+            "short": "exists_fun_of_le_graphTop"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_fun_of_le_graphTop",
+            "short": "exists_fun_of_le_graphTop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c0e443cf-2d0a-40f0-bab4-0a939fcc7abe",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -717081,6 +718201,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c547ae38-173e-4fee-aa88-63de7e96306b",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_registeredDecidable_prop_iff",
+            "short": "notNot_registeredDecidable_prop_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_registeredDecidable_prop_iff",
+            "short": "notNot_registeredDecidable_prop_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c5491db3-4640-4c99-9ca1-91e6b03483a8",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -720684,6 +721839,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "c869d664-ff6d-436c-ae87-f8e1880ca923",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.nonempty_nInf_iso_iff",
+            "short": "nonempty_nInf_iso_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.nonempty_nInf_iso_iff",
+            "short": "nonempty_nInf_iso_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "c86f2b79-e3dd-4a55-b8a4-3609117edc99",
           "new": {
@@ -722668,6 +723858,41 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "caca2c6d-e4fc-4a52-9cd5-39a3d55eb381",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_fanIn_all_iff_em",
+            "short": "exists_fanIn_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_fanIn_all_iff_em",
+            "short": "exists_fanIn_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -725005,6 +726230,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "ccb6ce16-20e4-4603-9aa5-163088f937fa",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.graphTop",
+            "short": "graphTop"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.graphTop",
+            "short": "graphTop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "ccb7046a-dc83-4481-a9d7-c7d071eb5eb9",
           "new": {
@@ -725816,6 +727076,41 @@
             ]
           },
           "reason": "Lean 4.35 upgrade: new choice-free declarations (rulings 165, 168, 190)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cd4d3a2c-4903-40b9-96bf-6dab7f57ab69",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.DecidedSearchChoice",
+            "short": "DecidedSearchChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.DecidedSearchChoice",
+            "short": "DecidedSearchChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -732559,6 +733854,41 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d2e7b26f-09cf-4a2a-b324-7332433665b7",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.frrWellOrdered_of_uniqueChoice",
+            "short": "frrWellOrdered_of_uniqueChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.frrWellOrdered_of_uniqueChoice",
+            "short": "frrWellOrdered_of_uniqueChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -749754,6 +751084,41 @@
             ]
           },
           "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e26d5cb8-9dce-4c62-a1a4-902d8535147b",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.sameRank_of_backForth",
+            "short": "sameRank_of_backForth"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.sameRank_of_backForth",
+            "short": "sameRank_of_backForth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -769216,6 +770581,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f30ecf5b-f0bb-4393-ad48-93597b55b638",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_not_acc_iff_cycle",
+            "short": "notNot_not_acc_iff_cycle"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.notNot_not_acc_iff_cycle",
+            "short": "notNot_not_acc_iff_cycle",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f314ce21-8827-402f-b26f-850b8f5e37dd",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -770281,6 +771681,41 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f419575b-ca21-49dc-b188-5aded71966b5",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.RelationalChoice",
+            "short": "RelationalChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.RelationalChoice",
+            "short": "RelationalChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f420b103-b9b6-4272-a9ae-ffd0f37801aa",
           "new": {
             "file": "ZeroParadox/Order/HistorySplit.lean",
@@ -770678,6 +772113,41 @@
             ]
           },
           "reason": "Pole/zoom batch (D-1212-8): BallLine § VI scaling and translation on the line of balls about 0; BallTree § XVI the axis between the ends 0 and infinity, distance, translation length, fixed vertices (translation elliptic on the tree)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f47e3967-4907-4c47-a59a-a8b5db57748a",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.UniqueChoice",
+            "short": "UniqueChoice"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.UniqueChoice",
+            "short": "UniqueChoice",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -771383,6 +772853,41 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "f53e1ec7-7f13-4c4b-be57-d59de849ffb6",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_fanIn_nat_iff_mp",
+            "short": "exists_fanIn_nat_iff_mp"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.exists_fanIn_nat_iff_mp",
+            "short": "exists_fanIn_nat_iff_mp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "f5468db1-2925-4db3-8b0c-2628483db1ab",
           "new": {
@@ -771628,6 +773133,41 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f56f2ab4-cd25-4d96-8397-4d65879a3090",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.corner_loop_or_climb_all_iff_em",
+            "short": "corner_loop_or_climb_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.corner_loop_or_climb_all_iff_em",
+            "short": "corner_loop_or_climb_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
           "verify": {
             "axioms": null,
             "sorry_free": null
