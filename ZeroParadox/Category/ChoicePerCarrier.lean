@@ -1185,7 +1185,7 @@ theorem not_acc_iff_nn_cycleBelow {α : Type} [Finite α] (r : α → α → Pro
     ¬ Acc r a ↔ ¬¬ CycleBelow r a :=
   ⟨not_acc_imp_nn_cycle r, fun hnn ha => hnn fun hc => not_acc_of_cycleBelow r hc ha⟩
 
-/-- `Statement:` case 11 at one relation and point iff `CycleBelow r a` is `¬¬`-stable. -/
+/-- `Statement:` on a finite carrier, case 11 at one relation and point iff `CycleBelow r a` is `¬¬`-stable. -/
 theorem s11_iff_stable {α : Type} [Finite α] (r : α → α → Prop) (a : α) :
     S11 r a ↔ (¬¬ CycleBelow r a → CycleBelow r a) := by
   constructor

@@ -247,7 +247,7 @@ theorem le_of_sameRank_fun [IsWellOrder α r] [IsWellOrder β s] (f : α → β)
   · obtain ⟨a1, _, h2⟩ := (hf a).backForth.2 b hb
     exact ⟨a1, SameRank.unique a1 _ _ (hf a1) h2⟩
 
-/-- `Statement:` under excluded middle a predicate on a well-order that fails somewhere has a least failure. -/
+/-- `Statement:` under excluded middle a predicate on a well-order that does not hold everywhere has a least failure. -/
 theorem exists_least_failure (em : ExcludedMiddle) [IsWellOrder α r] (P : α → Prop) (h : ¬ ∀ a, P a) :
     ∃ a, ¬ P a ∧ ∀ a', r a' a → P a' := by
   rcases em (∃ a, ¬ P a ∧ ∀ a', r a' a → P a') with h1 | h1
@@ -301,6 +301,29 @@ theorem comparable_iff : WellOrdersComparable ↔ ExcludedMiddle ∧ FRRWellOrde
 example (uc : UniqueChoice) : WellOrdersComparable ↔ ExcludedMiddle :=
   comparable_iff.trans ⟨And.left, fun em => ⟨em, frrWellOrdered_of_uniqueChoice uc⟩⟩
 
+-- Statement: "excluded middle gives comparability of well-orders" iff "excluded middle gives functional
+-- relation reification on well-ordered domains". Neither side is proved or refuted here.
+example : (ExcludedMiddle → WellOrdersComparable) ↔ (ExcludedMiddle → FRRWellOrdered) :=
+  ⟨fun h em => (comparable_iff.1 (h em)).2, fun h em => comparable_iff.2 ⟨em, h em⟩⟩
+
+-- Statement: "excluded middle gives unique choice" would give both. The converse is not proved here.
+example (h : ExcludedMiddle → UniqueChoice) : ExcludedMiddle → WellOrdersComparable :=
+  fun em => comparable_iff.2 ⟨em, frrWellOrdered_of_uniqueChoice (h em)⟩
+
+/-- `Statement:` "`SameRank` is total on one side or on the other", over every two well-orders on a `Type`, iff
+excluded middle. -/
+theorem sameRank_total_all_iff_em :
+    (∀ (α β : Type) (r : α → α → Prop) (s : β → β → Prop) [IsWellOrder α r] [IsWellOrder β s],
+      (∀ a, ∃ b, SameRank r s a b) ∨ ∀ b, ∃ a, SameRank r s a b) ↔ ExcludedMiddle := by
+  refine ⟨fun H => comparablePt_iff_em.1 fun α r _ => (comparable_pt_carrier_iff r).2 ?_,
+    fun em _ _ _ _ _ _ => sameRank_total_of_em em⟩
+  have mn : ∀ a b, SameRank r (@emptyRelation Pt) a b → ∀ x, ¬ r x a := fun a b h x hx =>
+    (h.backForth.1 x hx).elim fun _ h1 => h1.1
+  rcases H α Pt r emptyRelation with h | h
+  · exact Or.inl fun x y => Std.Trichotomous.trichotomous (r := r) x y
+      ((h y).elim fun b hb => mn y b hb x) ((h x).elim fun b hb => mn x b hb y)
+  · exact Or.inr ((h PUnit.unit).imp fun a ha => mn a _ ha)
+
 /-! ## § III. Case 5: Zermelo choice is relational choice together with unique choice -/
 
 /-- `Statement:` relational choice iff on every `β` some relation has exactly one value inside each inhabited
@@ -316,6 +339,17 @@ theorem relationalChoice_iff_predicates : RelationalChoice ↔
   · intro h α β R hR
     obtain ⟨C, hC⟩ := h β
     exact ⟨fun a b => C (R a) b ∧ R a b, fun _ _ h => h.2, fun a => hC (R a) (hR a)⟩
+
+-- Statement: on each `β`, the predicate form is equivalent to the form in which the chosen value is unique among
+-- all values of the relation, which at `Bool` is the conclusion of Rocq's `AC_bool_subset_to_bool`.
+example (β : Type) :
+    (∃ C : (β → Prop) → β → Prop, ∀ P : β → Prop, (∃ b, P b) → ∃! b, C P b ∧ P b) ↔
+      ∃ R : (β → Prop) → β → Prop, ∀ P : β → Prop, (∃ b, P b) →
+        ∃ b, P b ∧ R P b ∧ ∀ b', R P b' → b = b' :=
+  ⟨fun ⟨C, h⟩ => ⟨fun P b => C P b ∧ P b, fun P hP => (h P hP).elim fun b hb hu =>
+      ⟨b, hb.2, hb, fun b' h' => (hu b' h').symm⟩⟩,
+   fun ⟨R, h⟩ => ⟨R, fun P hP => (h P hP).elim fun b ⟨hP, hR, hu⟩ =>
+      ⟨b, ⟨hR, hP⟩, fun b' h' => (hu b' h'.1).symm⟩⟩⟩
 
 /-- `Statement:` `ZermeloAC` iff relational choice and unique choice. -/
 theorem zermeloAC_iff_relationalChoice_and_uniqueChoice :
@@ -611,6 +645,7 @@ open ZeroParadox.ChoicePrices
 #print axioms sameRank_total_of_em
 #print axioms comparable_of_em_of_frrWellOrdered
 #print axioms comparable_iff
+#print axioms sameRank_total_all_iff_em
 #print axioms relationalChoice_iff_predicates
 #print axioms zermeloAC_iff_relationalChoice_and_uniqueChoice
 #print axioms em_of_relationalChoice

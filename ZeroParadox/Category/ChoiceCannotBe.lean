@@ -438,6 +438,9 @@ example {σ : Type} [PartialOrder σ] [OrderBot σ] [NoMaxOrder σ] :
 -- Statement: conversely, a `PSum (∃ n, r n = true) (∀ n, r n = false)` for every `r : ℕ → Bool`, LPO
 -- as data, gives an order isomorphism `NInf ≃o WithTop ℕ`; measured `[propext, Quot.sound]`.
 #check @ZeroParadox.NInf.isoOfLPOData
+-- Statement: exact form: an order isomorphism `NInf ≃o WithTop ℕ` exists iff LPO and `DecidedSearchChoice`
+-- (`ZeroParadox/Category/ChoicePrices.lean` § V).
+#check @ZeroParadox.ChoicePrices.nonempty_nInf_iso_iff
 
 -- The pole within a pole, limit form against value form, footprints from the home files' PurityChecks.
 -- Statement: the local floor's subtape is ⊥ of `ℕ → Bool`, `det` ⊤ of `NInf`; measured `[propext, Quot.sound]`.
@@ -891,9 +894,11 @@ example : ∀ (α : Type) [PartialOrder α] [WellFoundedGT α], ZeroParadox.PerC
 -- Statement: "a corner gives a loop or a climb" on every motion on every `β : Type` gives excluded middle
 -- (`[propext]`); the principle is a direction of `Motion.corner_iff_loop_or_climb_classical`.
 #check @ZeroParadox.Motion.em_of_corner_loop_or_climb
+#check @ZeroParadox.ChoicePrices.corner_loop_or_climb_all_iff_em -- Statement: exact form, an equivalence
 -- Statement: "if `g` is not one-to-one, some point has fan-in", for every `g : ℕ → ℕ`, gives Markov's
 -- principle (`[propext, Quot.sound]`); the principle is `Motion.exists_fanIn_ofFun_of_not_injective` at `ℕ`.
 #check @ZeroParadox.Motion.mp_of_exists_fanIn_nat
+#check @ZeroParadox.ChoicePrices.exists_fanIn_nat_iff_mp -- Statement: exact form, an equivalence
 -- Statement: a total test of definedness on `Part Unit` (`PoleDiscriminator`) gives excluded middle (no
 -- axioms); the principle is proved by `poleDiscriminator_of_classical`
 -- (`ZeroParadox/Valuation/PoleRegistration.lean`), and is inter-derivable with the choice fragment there.
@@ -992,6 +997,8 @@ no choice-free converse is proved, so they are not calibrated. -/
 -- reification on well-ordered domains (`ZeroParadox/Category/ChoicePrices.lean`; the table of prices:
 -- `ZeroParadox/Category/ChoicePrices.md`).
 #check @ZeroParadox.ChoicePrices.comparable_iff
+-- Statement: with the relation `SameRank` in place of an embedding, it is excluded middle.
+#check @ZeroParadox.ChoicePrices.sameRank_total_all_iff_em
 -- Statement: case 3, the cut-to-piece at ⊥, is excluded middle.
 #check @ZeroParadox.botCovered_botIntervalTwo_all_iff_em
 -- Statement: case 4, a decision of definedness on every motion, is the choice fragment.

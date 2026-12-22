@@ -94,7 +94,10 @@ paragraph and widened past Lean, because that is where the misses below came fro
    | `rocq-community/gaia` | Rocq | ordinal arithmetic after Bourbaki, epsilon numbers, fixed points of `a ^ ·` and their enumeration (`theories/ordinals/sset14.v`: `least_critical_pow`, `ord_epsilon_p9`, `ord_epsilon_p13`) | 2026-12-04 |
    | `cslib-community/cslib-frontier` | Lean | Kolmogorov complexity of computable maps, universal machines (`exists_complexity_universal_comp_le`) | 2026-12-01 |
    | `TauCetiProject/TauCeti` | Lean | locally constant maps on compact products depend on finitely many coordinates (`IsLocallyConstant.exists_finset_dependsOn`), finite-coordinate descent in Cantor space (`TauCeti/Examples/Topology/Spectral/Limits/Descent.lean`) | 2026-12-19 |
-   | `google-deepmind/formal-papers` | Lean | finite coordinate support of clopen sets in products of compact spaces (`exists_finite_support_of_isClopen`), Efimov coordinate support | 2026-12-19 |
+   | `google-deepmind/formal-papers` | Lean | finite coordinate support of clopen sets in products of compact spaces (`exists_finite_support_of_isClopen`), Efimov coordinate support; constructive ordinals and excluded middle (`lt_trichotomy_of_excludedMiddle`, `PaperLib/SetTheory/Ordinal/ConstructiveOrdinal/Basic.lean`, 2026-12-22) | 2026-12-19 |
+   | `dbccpage/omega_codex` | Lean | prices of Boolean comprehension and unique choice (`boolComp_iff`, `partialTests_iff_uniqueChoiceBool`), which choice principles Lean proves without `Classical.choice` (OWE-200) | 2026-12-22 |
+   | `the-omega-institute/omegamath` | Lean | logical principles that Lean's `Init` library gives; left inverses of injections as excluded middle and unique choice (`EmbeddingRange.existsIff`) | 2026-12-22 |
+   | `zwlgzwlg/Logical-Maps` | Lean | functional choice as relational choice and plenitude (unique choice), transversals of equivalence relations (`Classicism/Results/Records/Choice.lean`) | 2026-12-22 |
 
    **How the list grows:** every repository a `/prior-art-review` cites that the build-side search
    did not find is added here IN THE CHANGE THAT CITES IT, with its assistant, its overlap in a few

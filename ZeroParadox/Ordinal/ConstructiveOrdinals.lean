@@ -53,17 +53,15 @@ theorem omegaPow_no_fixedpoint (x : ONote) :
     ONote.cmp x (omegaPow x) = Ordering.lt :=
   exp_lt_term x 1 0
 
-/-- **The ω-tower is strictly increasing** (choice-free), via `cmp`. The snap stages climb without
-bound below ε₀. -/
+/-- Each ω-tower stage is strictly below the next in `cmp` (choice-free). -/
 theorem tower_strictMono (n : ℕ) :
     ONote.cmp (tower n) (tower (n + 1)) = Ordering.lt := by
   show ONote.cmp (tower n) (omegaPow (tower n)) = Ordering.lt
   exact omegaPow_no_fixedpoint (tower n)
 
 section PurityCheck
--- The payoff: these must be CHOICE-FREE (no Classical.choice) — the snap-from-below proved
--- syntactically on ONote, never touching repr/Ordinal. Contrast ZP-L's ε₀ results, all of which
--- carry Classical.choice (inherited from Mathlib's Ordinal).
+-- The first three are to stay CHOICE-FREE: the snap from below, on `ONote`, never touching
+-- `repr`/`Ordinal`. `tower_NF` carries `Classical.choice` through Mathlib's `NF`.
 #print axioms exp_lt_term
 #print axioms omegaPow_no_fixedpoint
 #print axioms tower_strictMono

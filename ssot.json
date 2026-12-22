@@ -507230,7 +507230,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7505,
+        "declarations": 7506,
         "files": 317
       },
       "entries": [
@@ -619596,6 +619596,41 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "68dcba3f-4ecf-46dd-90e9-84d2507c5db0",
+          "new": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "namespace": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.sameRank_total_all_iff_em",
+            "short": "sameRank_total_all_iff_em"
+          },
+          "old": {
+            "file": "ZeroParadox/Category/ChoicePrices.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ChoicePrices",
+            "qualified": "ZeroParadox.ChoicePrices.sameRank_total_all_iff_em",
+            "short": "sameRank_total_all_iff_em",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "Comparing every two well-orders by the relation SameRank is excluded middle (ChoicePrices.lean, 2026-12-22)",
           "verify": {
             "axioms": null,
             "sorry_free": null
