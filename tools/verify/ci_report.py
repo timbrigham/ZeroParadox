@@ -130,6 +130,8 @@ CHECKS = [
     # a check) while its promotion stays open with its blocker named. Inherits `POLE-2`: a
     # count nobody reads manufactures coverage that was never earned.
     ("check_divergent.py",  [],          COUNT, "phrases a diff RETIRED that survive on a published surface (no baseline; watch the number)"),
+    # The footprint table is not tracked, so on a runner without a Lean build this exits 3 (skipped).
+    ("check_axiom_sentences.py", [],     COUNT, "prose claims about axiom footprints that the measured table contradicts (advisory)"),
     # (`check_hashes` (GATE) and `check_codebox` (COUNT) left this table at v7.0 with the PDFs,
     #  the build scripts and `register.md` they read.)
 ]
@@ -164,7 +166,9 @@ SELFTESTS = ["check_briefs.py", "check_prose.py", "check_pov.py", "check_modal.p
              # rather than being remembered — the same mechanism that produced `check_fields`.
              "check_divergent.py",
              # Added 2026-12-15 with its CHECKS row and its pre-commit row in hooks.py.
-             "check_private_markers.py"]
+             "check_private_markers.py",
+             # Added 2026-12-21 with its CHECKS row (`AXSENT-1`).
+             "check_axiom_sentences.py"]
 
 
 def run(script, args):
@@ -227,10 +231,10 @@ def main(argv):
     w.append("| checker | mode | result | enforces |")
     w.append("|---|---|---|---|")
     for script, rc, mode, what in rows:
-        if mode == COUNT:
-            result = "reported"
-        elif rc == SKIPPED_RC:
+        if rc == SKIPPED_RC:
             result = "**skipped**"
+        elif mode == COUNT:
+            result = "reported"
         else:
             result = "pass" if rc == 0 else "**FAIL (%d)**" % rc
         w.append("| `%s` | %s | %s | %s |" % (script, mode, result, what))

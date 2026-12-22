@@ -1431,6 +1431,8 @@ PRE_PUSH_PLAN = [
     # worse than the failure being removed.
     ("check_frozen", "WARN", "RETIRED as a gate (dead topology) — still runs, still records; "
                              "claim_review rides on it and must keep being emitted"),
+    ("check_axiom_sentences", "WARN", "a prose axiom-footprint claim the measured table contradicts; "
+                                      "advisory, and says so when there is no current table"),
     ("check_checkers", "BLOCK", "every checker has passing controls, and something invokes it"),
     ("check_invariants", "BLOCK", "Engineer's Takes filled; LEAN_CUSTOM_REGISTRY count matches"),
     ("check_pov", "BLOCK", "POV claims declare a KIND; DENIALs never allowed"),
@@ -1541,6 +1543,8 @@ PRE_PUSH_EXPECT = [
     #   records, because `claim_review` rides on its emitter. Any exit is tolerated HERE, and that
     #   is the one row where `None` is correct rather than lazy.
     ("check_frozen", ("check_frozen.py", "--record"), None),
+    # Advisory (`AXSENT-1`): any exit is tolerated and nothing is recorded. 3 = no current table.
+    ("check_axiom_sentences", ("check_axiom_sentences.py",), None),
     ("check_checkers", ("check_checkers.py", "--block", "--record"), (0,)),
     ("check_invariants", ("check_invariants.py", "--record"), (0,)),
     ("check_pov", ("check_pov.py", "--block", "--record"), (0,)),
@@ -1973,6 +1977,11 @@ def _pre_push(stream):
         return 1
     print("  check_frozen: WARN-only (retired 2026-08-23, dead topology). Ran and recorded;")
     print("  claim_review emitted. A finding here is a reading list, not a block.")
+
+    _rc_ax = py("check_axiom_sentences.py")
+    if _rc_ax != 0:
+        print("  check_axiom_sentences: WARN, NOT MEASURED (exit %d; 3 = no current footprint table, "
+              "anything else is a crash). Not a pass." % _rc_ax)
 
     _rc_cc = recorded("check_checkers.py", "--block")
     if _rc_cc in NOT_RECORDED:
@@ -2467,14 +2476,16 @@ def _ctl_reconcile(m):
 
 def _ctl_invariant(m):
     s = m.advisory_skip_set()
-    v = m.skip_set_violations(s) if s is not None else ["the set could not be derived"]
+    v = m.skip_set_violations(s) if s is not None else ["no set was derived"]
     return not v, "derived set %s; violations: %s" % (sorted(s or ()), "; ".join(v) or "none")
 
 
 # ⚠ INDEPENDENTLY WRITTEN, NOT DERIVED: a control that re-derives its expectation from the producer
 # agrees by construction (`guards.py`'s own finding). If a legitimate change grows the set, this row
 # goes red and the literal is updated deliberately, in the same commit.
-_EXPECTED_SKIPPABLE = {"agent gate"}
+# `check_axiom_sentences` is WARN and records nothing, so it is skippable by class; it has no
+# `SKIP_SWITCHES` entry, so it runs on every push.
+_EXPECTED_SKIPPABLE = {"agent gate", "check_axiom_sentences"}
 
 
 def _ctl_literal(m):
