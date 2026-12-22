@@ -126,7 +126,7 @@ principles § IV's counted cases reduce to taboos (well-order comparability, spe
 `fixedPointFree_of_nontrivial`; `botCovered_botIntervalTwo_classical`;
 `Motion.registeredDecidable_of_classical`; `Motion.selectedTotal_of_classical`;
 `MemGraph.loopDeadEnds_same_omegaLoop`; and the theorems of cases 7 to 13 and 15), and of the proofs whose
-principles its rows without a number reduce, are **ESSENTIAL** on its premise, some are **STATEMENT-CARRIED** (the statement itself carries choice), and others are
+principles its rows after case 15 without a number reduce, are **ESSENTIAL** on its premise, some are **STATEMENT-CARRIED** (the statement itself carries choice), and others are
 **UNCLASSIFIED**, meaning nobody has tried. A count collapses those four into one number and loses the
 only distinction that carries information.
 
@@ -203,7 +203,7 @@ reason no count is recorded above, **do not quantify the examined fraction eithe
   Lean's choice-free
   fragment is not plain intuitionistic logic, so the § IV premise is what carries that non-provability
   over to it. Reaching a weaker taboo is a weaker implication and needs a stronger premise. **The
-  located cases, and the premise, are in § IV** (its rows without a number, and `em_of_wellOrder_comparable`, `wem_of_fixedPointFree`,
+  located cases, and the premise, are in § IV** (its rows after case 15 without a number, and `em_of_wellOrder_comparable`, `wem_of_fixedPointFree`,
   `wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`, `Motion.em_of_selectedData`,
   `MemGraph.em_of_loopDeadEnds_same_omegaLoop`, `em_of_machine_trichotomy`, the four Markov reductions of case 8, `Motion.em_of_three_of_not_runClose`, `MemGraph.em_of_flipLoops_flipLoops`, `Motion.em_of_not_acc_iff_reaches_cycle`, `wem_of_orbit_dichotomy`, `em_of_bot_covBy_top_two`, `PerCarrier.em_of_descentAt_all`). Detected by *reducing* — deriving a taboo from the
   principle — which is the mirror image of the accidental test: accidental is shown by re-proving
@@ -251,8 +251,8 @@ These are cited, not claimed.
 
 `ZeroParadox/Category/ChoiceCannotBe.lean` § VII points at `ZeroParadox/Category/ChoicePerCarrier.lean`, which states
 § IV cases at ONE carrier and compares each with an operator at that carrier. The organization is this project's;
-the method is not, nor are the operators credited below. `SelectorAt` (case 5) and `PartialThird` (case 9) are defined
-in that file, with no source cited. The nearest programme is M. H. Escardó, "Infinite sets that satisfy
+the method is not, nor are the operators credited below. Some operators are defined in that file with no source
+cited, `SelectorAt` (case 5) and `PartialThird` (case 9) among them. The nearest programme is M. H. Escardó, "Infinite sets that satisfy
 the principle of omniscience in any variety of constructive mathematics", J. Symbolic Logic 78(3) (2013), § 1 and
 Lemma 2.2 (numbering of the author's preprint, pp. 1 and 3): omniscience of one set `X`, which for `X = ℕ` is the limited
 principle of omniscience. Per-type definitions of omniscience principles are formalized in agda/cubical at `374ed762`
@@ -264,8 +264,9 @@ formula class is H. Diener, *Constructive Reverse Mathematics*, arXiv:1804.05495
 counter-carriers built from a proposition follow the taboo-carrier method of T. de Jong, TypeTopology
 `Ordinals/Taboos.lagda` at `c3bb0ec5` (read, not type-checked). These are cited, not claimed.
 
-The nearest table located is johnny-shaman/Sign at `3abcd34511542f7c65ac0ac2af03c2568f9fb74b`,
-`formal/lean/SignMath/Sorting.lean` (Lean; read, not type-checked; cited, not claimed). At one arbitrary pointed type it
+Two Lean developments located have parts of the table below (read, not type-checked; cited, not claimed).
+
+johnny-shaman/Sign at `3abcd34511542f7c65ac0ac2af03c2568f9fb74b`, `formal/lean/SignMath/Sorting.lean`. At one arbitrary pointed type it
 has one operator, equality with the base point decided (`DecidesPoint`), equivalent to surjectivity of a comparison map
 (`canon_surjective_iff`) and to a presentation as `Option X` (`decidesPoint_iff_plus`). Over every pointed type in `Type` that
 operator is excluded middle (`lem_iff_decidesPoint`), and its weak form weak excluded middle (`wlem_iff`). On a quotient of
@@ -273,8 +274,16 @@ operator is excluded middle (`lem_iff_decidesPoint`), and its weak form weak exc
 (`section_AP_iff`). A later section of the file derives the limited principle of omniscience and its weak form, as data,
 from sorting functions on delayed values, and conversely (from the weak form, on a finite type with decidable equality).
 
+the-omega-institute/omegamath at `93d7f72bbe69bc9efd3998a77985b37d11b93285`, `src/OmegaChecks/InitInventory/`.
+`Conditional.lean` pairs many declarations of Lean's `Init` library with a principle each gives under a stated condition,
+excluded middle and its weak form among the principles. Among the equivalences stated at one arbitrary carrier: at a field,
+`a⁻¹ = 0 ∨ a * a⁻¹ = 1` for every `a` is equivalent to decided equality (`inverseBranchesIffEquality`,
+`FieldNormalization.lean`); at a chain-complete order, closure of the admissible predicates under `∨` is equivalent to
+`BinaryUpperBounds` (`orIffUpperBounds`, `Order.lean`). On a field built from `P` given `¬¬ P` (`quotientField`),
+that a zero product has a zero factor gives `P` (`productZero`).
+
 A table that sets different theorems of one development each against its own operator at one carrier, and sorts the
-counter-carriers into the two kinds below, was not located as of 2026-12-21, that file included. Searched: theoremsearch, informal and formal; LeanExplore; the
+counter-carriers into the two kinds below, was not located as of 2026-12-21, the files named above included. Searched: theoremsearch, informal and formal; LeanExplore; the
 Reservoir package index; GitHub code search in Lean, Agda, Rocq and Isabelle; and the sources of
 jonwashburn/actual-mathematics-public, Eloitor/Constructive-Analysis-in-Lean, MPhoenix1/synthetic-proof-theory,
 uds-psl/coq-synthetic-computability and zariuq/MeTTapedia. The full sources of TypeTopology, agda-unimath and agda/cubical,
@@ -292,7 +301,8 @@ J. R. Moschovakis, "Note on Π⁰ₙ₊₁-LEM, Σ⁰ₙ₊₁-LEM and Σ⁰ₙ�
 half for one formula `R`, and uses that decidable predicates are `¬¬`-stable; it does not state the leg from the limited
 principle to the weak one. The uniform form is H. Ishihara 2006, § 6 Prop 10 item 1, p. 53, an equivalence; its
 right-to-left half is `lpo_of_wlpo_of_markovPrinciple` and its two left-to-right halves `wlpo_of_lpo` and
-`markovPrinciple_of_lpo` (`ZeroParadox/Category/LawvereTaboo.lean` § V). That Markov's principle does not give the limited
+`markovPrinciple_of_lpo` (`ZeroParadox/Category/LawvereTaboo.lean` § V); Sign's `Sorting.lean`, above, has it as
+`lpo_iff_wlpo_mp`. That Markov's principle does not give the limited
 principle uniformly is Diener § 7.1, the diagram on p. 101 (RUSS satisfies MP and ¬LPO; cited, not claimed);
 `uniform_mp_to_lpo_iff` locates the missing piece at decided equality with ⊥ of `ℕ → Bool`.
 
@@ -322,7 +332,8 @@ and the data form is the one `fixedPointFree_all_iff_wem_of_uniqueChoice` takes 
 (`FRR`, `ucAt_iff_frr`) is functional relation reification (`FunctionalRelReification_on` in the Rocq standard library's
 `theories/Logic/ChoiceFacts.v`, read at `f9dc4743`). The right-to-left half of the data-axis row concludes `DecAll`, the
 truncation of the conclusion `forall P:Prop, {P} + {~ P}` of that file's `constructive_definite_descr_excluded_middle`, from
-definite description at `Bool`, truncated, where that theorem assumes it at every type, as data; the file credits the idea of its proof to Chicli, Pottier and Simpson, and the citation
+excluded middle, which that theorem assumes too, and definite description at `Bool`, truncated, where that theorem assumes
+it at every type, as data; the file credits the idea of its proof to Chicli, Pottier and Simpson, and the citation
 is at the last `Reading:` of § II of `ZeroParadox/Category/ExcludedMiddleBridge.lean`.
 
 **Case 15, uniformly.** Over every partial order on a `Type` whose `<` is well-founded, each of these is excluded middle:
@@ -348,7 +359,7 @@ not claimed.
   `strongly_discrete__ML_RS_noetherian` in Rocq (`theories/noetherian_alt.v` of DmxLarchey/Hilbert-Basis-Theorem at
   `4a3e96e0`; read, not type-checked).
 * A neighbour, not the same statement: § 4.1 of `theories/Logic/ClassicalFacts.v` in the Rocq standard library at `831c10c4`
-  (read, not type-checked) proves "every inhabited predicate on `ℕ` has a least element" equivalent to excluded middle
+  (read, not type-checked) proves that every inhabited predicate on `ℕ` having a least element is equivalent to excluded middle
   (`unrestricted_minimization_entails_excluded_middle`, `excluded_middle_entails_unrestricted_minimization`).
 
 The equivalences with excluded middle over every such order were not located as of 2026-12-21, searched in those sources, in
