@@ -22,7 +22,13 @@ it would have handed us a stronger theorem (the density biconditional), a purer 
 free derivative/analyticity/continuity lemmas (`Real.sigmoid`), and the standard NAME for a thing
 described longhand ("critical slowing down").
 
-## 2. The three-step check, ~10 minutes
+## 2. The three-step check
+
+**0. Name the FIELD that owns the claim, before phrasing a query**, and search in that field's own
+vocabulary as well as ours. Then follow the nearest neighbour's citations both ways: what it cites, and
+what cites it. Measured 2026-12-22: "comparability of well orderings is equivalent to unique choice" did
+not return Kihara, Marcone and Pauly, arXiv:1812.01549, Theorem 5.5, which says that about countable well
+orderings in Weihrauch degrees. A neighbouring paper led to it.
 
 **1. Grep our own corpus.** *The cheapest miss, and it happened three times in one day* —
 `NatListRegime.lean` already had the `1 + X` coalgebra, `Miniature.lean` already had `enat_fp_iff`,
@@ -77,9 +83,13 @@ paragraph and widened past Lean, because that is where the misses below came fro
    `extension:lagda` and 862 with `extension:md`, all `incomplete_results: false`; `"module
    Cat.Functor" extension:md agda` returned 60, from the1lab/1lab's `src/Cat/Functor/*.lagda.md`.
 3. **Lean-only indexes:** Reservoir and LeanExplore, as § 2a rung 3 specifies.
-4. **Read the KNOWN-ADJACENT REPOSITORIES directly** — a `repo:<owner>/<repo>` query per phrasing,
-   then the tree or archive (below). These are repositories this project has already been found to
-   overlap; a search engine's ranking is not trusted to surface them.
+4. **Query EVERY REPOSITORY WE CITE, by name.** `python tools/verify/prior_art_repos.py queries <term>`
+   prints ready queries, several `repo:` qualifiers each; run all of them for each phrasing, then read the
+   tree or archive of a hit (below). A search engine's ranking is not trusted to surface these. The list is
+   derived from the corpus on each run and joined with the table below, which only adds what each overlaps
+   on. Code search reads the default branch as it is now, so a theorem added since we cited the repository
+   is in reach. Measured 2026-12-22: the table had 18 rows and the corpus cited 64 more repositories; one
+   of those, `robdockins/ordinals`, held the uncited closest result, and these queries return it.
 
    | repository | assistant | overlaps on | added |
    |---|---|---|---|
@@ -102,11 +112,18 @@ paragraph and widened past Lean, because that is where the misses below came fro
    | `digama0/ConZF` | Lean | sets as trees up to bisimulation without choice; excluded middle gives trichotomy of ordinals (`IsOrd.trichotomy`) | 2026-12-22 |
    | `MPhoenix1/synthetic-proof-theory` | Agda | presented countable ordinals; comparability and trichotomy iff the limited principle of omniscience (`Arithmetic/Comparison/Strength.agda`) | 2026-12-22 |
 
-   **How the list grows:** every repository a `/prior-art-review` cites that the build-side search
-   did not find is added here IN THE CHANGE THAT CITES IT, with its assistant, its overlap in a few
-   field terms, and the date. Pinned dependencies (Mathlib, batteries) are covered by steps 2 of § 2
+   **How the list grows:** citing a repository in the corpus, by link or by commit, puts it in the
+   queries. A row here is owed when a `/prior-art-review` cites a repository the build-side search did
+   not find, in the change that cites it: its assistant, its overlap in a few field terms, and the date. Pinned dependencies (Mathlib, batteries) are covered by steps 2 of § 2
    and are not listed. The list is a READING LIST, never coverage: a clean read of every row licenses
    nothing about the repositories not on it.
+4a. **Metamath is a DOWNLOAD, never a code search.** `exmidontri` returns 0 hits from GitHub code search
+   with `repo:metamath/set.mm`, `incomplete_results: false`, and is in the file (measured 2026-12-22).
+   Read the current commit of `metamath/set.mm`, fetch `iset.mm` (intuitionistic, 12 MB) and `set.mm`
+   (classical, 52 MB) from `https://raw.githubusercontent.com/metamath/set.mm/<commit>/<file>` into a new
+   empty scratchpad directory, and grep the COMMENTS in plain English ("equivalent to excluded middle"):
+   labels are abbreviations nobody would guess, and comments wrap across lines. Record the commit and the
+   byte count.
 5. **A tree or archive read beats a snippet.** A code-search snippet is a LEAD, cut to the matched
    lines and missing the section binders; a code-search miss is uninformative (§ 2a rung 3,
    2026-11-27: `Feller` returned 0 hits in a repository using it throughout). For any repository a
@@ -123,6 +140,13 @@ paragraph and widened past Lean, because that is where the misses below came fro
    by each query string, its hit count, its `incomplete_results` flag, and every repository read at
    its commit. Worked format: `ZeroParadox/Category/WellFoundedCoalgebra.md`, "Prior formalization".
    Never "absent", never "none exists".
+7. **AN UNFINISHED SEARCH BLOCKS THE BUILD.** The search note carries one table,
+   `| claim | rung | status | evidence |`, with a row for every claim at every rung `prior_art_repos.py`
+   names. Status is FOUND, NULL, N/A or NOT RUN, and the evidence cell says what was run or why it does
+   not apply. `python tools/verify/prior_art_repos.py check <note>` must exit 0 before the first line of
+   Lean. A timeout, a refusal or a rate limit is NOT RUN: retry it. If a service stays down, ask Tim;
+   WAIVED carries his words. Measured 2026-12-21: a note recorded that its formal phrasings had timed out
+   and that "a gate should re-run it", the build went ahead, and the gate failed it.
 
 **COST — measured 2026-11-28, THREE OF THREE.** Three overnight build agents each ran the three-step
 check before building (own corpus, pinned Mathlib plus `exact?`, a literature ladder), and every one
@@ -360,7 +384,10 @@ infinitely many*, *no finite middle*, *orbit*, *periodic point*. `Order/OrbitDic
 proved that shape, and its own header **named the framework's scale map as the checkable branch of
 it**; cross-references between the files, in both directions, were zero.
 
-**When a survey turns into a theorem, the prior-art clock restarts.** The search that justified the
+**When a survey turns into a theorem, the prior-art clock restarts, and so it does when a FIX adds
+one.** A fix brief that adds or strengthens a theorem carries steps 0 to 7 for that claim. Measured
+2026-12-22: a round-1 fix added `sameRank_total_all_iff_em`, and round 2 failed it on an uncited closest
+result in a repository we already cited. The search that justified the
 investigation does not cover the mathematics that came out of it. (The delta was real there, so the
 fix was a pointer, not a revert: the trunk assumes `Function.Injective s`, which the class does not
 supply.)

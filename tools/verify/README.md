@@ -45,6 +45,7 @@ the source was already stale.**
 | `check_prose.py` | **BLOCK** at commit and at push | prose caps: block size, docstring vs declaration, gloss labels |
 | `guards.py` | **BLOCK** at push | every enumerated ROUTE to a guarded property still behaves |
 | `check_axiom_sentences.py` | **WARN** at push, in the CI report as a count | a prose claim that a file or a named declaration is choice-free, axiom-free or at a stated list agrees with the measured table (`footprints.py --build`, after `lake build`). Exit 3 when that table is missing or stale: not measured, not a pass. **To make it block:** three consecutive content batches in which every contradiction it prints is read and is a false sentence, and a push path that rebuilds the table, since a block nobody can clear without a full build would be bypassed |
+| `prior_art_repos.py` | helper, never gates, never records | the build-side prior-art search: `repos` and `queries` derive the outside repositories to search from what the corpus cites; `check` exits 1 while a search note has a rung missing or NOT RUN, 3 when it has no table. No hook runs it: `tools/process/prior-art.md` § 2-CS step 7 does |
 | `union_inputs.py` | helper, never gates, never records | merges N parallel review batches into ONE set of `record.py` input files (later batch wins per path; a missing input is an error); `selftest` for its controls |
 
 Each prints its own invocation path; run with no arguments for a report.

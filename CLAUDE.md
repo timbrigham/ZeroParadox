@@ -596,17 +596,18 @@ RULE     four steps BEFORE building. (1) grep our own corpus. (2) grep the pinne
          for the CONCEPT and, for a Lean statement, RUN `exact?` (it searches statement
          SHAPE, reaching attribute-generated siblings with no source line). (3) CODE SEARCH,
          UNCONDITIONALLY: GitHub code search per assistant (Lean, Agda, Coq/Rocq, Isabelle)
-         plus the known-adjacent repos read at a commit (prior-art.md § 2-CS). (4) the
+         plus every repo we cite (`prior_art_repos.py queries`) and Metamath by download. (4) the
          literature LADDER: papers → `theoremsearch` (three phrasings, one `formality:
          "formal"`; ignore its score) → LeanExplore → open web → RETRIEVE. Every null is
          UNINFORMATIVE; only RETRIEVAL is VERIFICATION. Standard framing, once found, is
          ADOPTED, not worked around; check purity before swapping a proof. `/prior-art-review`
          is the deep gate, a fresh agent recording its verdict in the verdictLedger. If you
-         cannot yet state the claim, build first, then SEARCH BEFORE PROMOTING: a survey that
-         became a theorem restarts the clock.
+         cannot yet state the claim, build first, then SEARCH BEFORE PROMOTING: a survey or a FIX
+         that adds a theorem restarts the clock. A rung NOT RUN blocks the build:
+         `python tools/verify/prior_art_repos.py check <note>` exits 0 first.
 COST     an uncited closest prior art reads as unaware — the crank-triage failure; in one batch
          every build agent missed a public Lean/Agda/Rocq formalization that code search then
-         found. Searching first also yields stronger theorems, purer proofs and standard NAMES.
+         found.
 READ     tools/process/prior-art.md
 
 ## R-CONTEXT  What this repository is, and where a file belongs.
