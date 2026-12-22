@@ -986,9 +986,9 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 
 Each case's `_iff` pairs its ∀-closed principle with excluded middle, except case 1 (first row below), case 4 (the choice fragment), case 5
 (`ZermeloAC`), case 2 (weak excluded middle, given unique choice into `Bool`) and case 14 (its rows below);
-`machine_trichotomy_carrier_iff`, `covBy_Icc_eq_all_iff_em`, `kfinHereditary_all_iff_em` and `orbitStab_all_iff_em` are not §
-IV cases. Cases 3 and 12 reach excluded middle by new reductions, not converses of § IV's, which reach weak excluded middle.
-Case 8's equivalence of each of its four
+`sameRank_total_all_iff_em`, `machine_trichotomy_carrier_iff`, `covBy_Icc_eq_all_iff_em`, `kfinHereditary_all_iff_em` and
+`orbitStab_all_iff_em` are not § IV cases. Cases 3 and 12 reach excluded middle by new reductions, not converses of § IV's,
+which reach weak excluded middle. Case 8's equivalence of each of its four
 statements with Markov's principle is at § IV case 8. Proofs and footprints: `ZeroParadox/Category/ChoiceCalibration.lean`;
 cases 1, 14 and 15 and the continuity iff name their files. For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports`
 no choice-free converse is proved, so they are not calibrated. -/

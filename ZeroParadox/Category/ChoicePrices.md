@@ -21,8 +21,8 @@ Kuratowski row.
   assumed; where it says neither, none is used. At one codomain: into `Prop` it holds outright (`PerCarrier.ucProp`), and into ℕ
   it is AC! into `Bool` (`PerCarrier.ucAt_nat_iff_bool`). The same comparison for choice functions on inhabited predicates:
   `PerCarrier.zermeloAt_nat_iff_cf`.
-* AC! (well-ordered): functional relation reification on well-ordered domains (`FRRWellOrdered`). **Open: does excluded middle
-  alone give it?** This is the question whether excluded middle alone gives case 1, comparability of well-orders: the two are
+* AC! (well-ordered): functional relation reification on well-ordered domains (`FRRWellOrdered`). **Open: in Lean, does excluded
+  middle alone give it?** This is the question whether excluded middle alone gives case 1, comparability of well-orders: the two are
   equivalent (the second `example` after `comparable_iff`). If excluded middle gave AC! at every type the answer would be yes
   (the third `example`); the reverse is not proved. No proof and no refutation of the implication itself was located as of
   2026-12-22, searched in this corpus for `FRRWellOrdered` and `WellOrdersComparable`, and outside it in theoremsearch (two informal
@@ -72,7 +72,9 @@ against `comparable_iff`; the work it joins is under "Case 1, compared by a rela
 ## Is unique choice really a second item? Open for Lean
 
 A price written EM ∧ AC! has two separate items only if EM does not already give AC!. For Lean's choice-free fragment that is
-**open**: the sources below, each read in part, give neither a proof nor a refutation, and nothing in the table claims one.
+**open**: the sources below, each read in part, give neither a proof nor a refutation, and nothing in the table claims one. No proof
+and no refutation for Lean was located as of 2026-12-22, searched in theoremsearch (two informal phrasings), LeanExplore (one),
+GitHub code search in Lean (one query) and the open web (one query).
 
 * A neighbouring question, open for Lean: dbccpage/omega_codex at `ee60c403`, item OWE-200 (`dag/derivations/01_pregenesis/owe_200_readme.md`), asks which of
   excluded middle, its weak form, Boolean comprehension, unique choice into `Bool` and unique choice Lean proves from
@@ -132,8 +134,9 @@ of Fact 32.
   suffices; S. Sanders, arXiv:2602.06728, Theorem 2.7, p. 10, prices comparability of certain well-orderings on sets of reals in
   higher-order reverse mathematics. Each read in part.
 * In Agda: MPhoenix1/synthetic-proof-theory at `a2f1f97c32bcf5d72840340c4a5cbb00adc9cad8`,
-  `src/SPT/Cubical/OrdinalGeometry/Arithmetic/Comparison/Strength.agda`, `comparable` and `trichotomy`: over countable well-orders
-  presented with a comparison function and an enumeration, comparability, as data, is the limited principle of omniscience.
+  `src/SPT/Cubical/OrdinalGeometry/Arithmetic/Comparison/Strength.agda`, `comparable` and `trichotomy`: over countable well-orders,
+  each presented with an enumeration and a function that compares two of its own points, comparability, as data, is
+  the limited principle of omniscience.
 
 `comparable_iff` is a result of that kind in another setting, and differs from Theorem 5.5 as follows. It is in Lean, where
 propositions are separate from data. It ranges over all well-orders on a `Type`, not only countable ones. Excluded middle is a
@@ -157,21 +160,35 @@ arrow to EM is taken over is at `ZeroParadox/Ordinal/OrdinalChoiceEssential.md`.
 two phrasings; the Reservoir package index; GitHub code search in Lean, Rocq, Agda and Isabelle; and the open web.
 
 **Case 1, compared by a relation.** `sameRank_total_all_iff_em` joins formalized work; that excluded middle is the price of comparing
-ordinals with no comparison function is known.
+ordinals, with no map from one to the other asked for, is known.
 * robdockins/ordinals at `439e04dcd61241b2cb3b6f26cbf6969633a8c9e9`, in Rocq with a Lean 4 port. `order_total_iff_EM`
   (`Ordinal/Classical.v`; `lean/ConstructiveOrdinals/Classical.lean`): "x ≤ y or y < x", for every two ordinals, iff excluded
   middle. The ordinals are trees and the two orders are propositions defined by recursion. `wf_order_type_simulates`
   (`Ordinal/WellFounded.v`; `lean/ConstructiveOrdinals/WellFounded.lean`): ≤ between the ordinals of two well-founded relations
   iff some total relation simulates the first relation in the second. What differs here: the statement ranges over well-orders on a
-  `Type`, not over trees; it matches back and forth, not by one-way simulation; and its second alternative is not strict. Neither
-  statement was derived from the other here.
+  `Type`, not over trees; it matches back and forth, not by one-way simulation; and both its alternatives are weak, where the second
+  one there is strict. Neither statement was derived from the other here.
+* metamath/set.mm at `86387b870abebc4eba43e872bb622e9b2095eb82`, `iset.mm`, Metamath's intuitionistic database. `exmidontri2or`
+  (J. Kingdon, 2024): `EXMID` iff, for all ordinals x and y, x ⊆ y or y ⊆ x. `exmidontri` (the same author and date): `EXMID` iff,
+  for all ordinals x and y, x ∈ y or x = y or y ∈ x. One arrow each: `exmidontriim`, from `EXMID` to that trichotomy, given there as
+  Lemma 10.4.1 of the HoTT book; `ordtriexmid` (M. Carneiro and J. Kingdon, 2018), from trichotomy to φ ∨ ¬φ; `ordtri2or2exmid`
+  (J. Kingdon, 2021), from comparability by ⊆ to φ ∨ ¬φ. An ordinal there is a transitive set of transitive sets (`df-iord`, `df-on`).
+  By the comment at `df-exmid`, `EXMID` means that every proposition is decidable if full separation is assumed, and that every
+  bounded one is if bounded separation is assumed instead. What differs here: the statement ranges over well-orders on a `Type`,
+  matched by a bisimulation, not over transitive sets compared by inclusion. Both alternatives of `exmidontri2or` are weak, as here.
+  Neither statement was derived from the other here.
 * The arrow from excluded middle, in Lean: M. Carneiro, the paper above, § 2, p. 3, and § 7, p. 9; digama0/ConZF at
   `ac9f5938defe171bcdbef7e5469bc4a489392c17`, `ConZF/Ord.lean`, `IsOrd.trichotomy`. Ordinals are transitive sets of transitive sets, in a
   type of trees compared up to bisimulation, and excluded middle, as a hypothesis, orders them linearly by membership. Kirst and
   Rech's Thm 5.10, above, is this arrow with functions, for orders in a power type.
+* The arrow from excluded middle, in Agda: martinescardo/TypeTopology at `c3bb0ec5aff0119279d2520e56c433d705494137`,
+  `source/OrderedTypes/ZornsLemma.lagda` (K. O'Brien, 2024), `⊲-is-trichotomous`, a step inside a proof of Zorn's lemma: excluded
+  middle gives trichotomy of the ordinal of ordinals, in a module that assumes univalence and propositional truncations.
 * An arrow to excluded middle, in Lean: zariuq/MeTTapedia at `adf800a1698f7b77b2258f08e96b78fa3ba36ec1`,
   `lean/mettapedia/Mettapedia/SetTheory/OpenTower/Strength/ClosedLevels.lean`, `em_of_closedRel_trichotomy`: from comparability, by
-  membership or equality, of one closed set that has ∅ as a member with every closed set.
+  membership or equality, of one `ClosedRel` set that has ∅ as a member with every `ClosedRel` set. `ClosedRel`
+  (`lean/mettapedia/Mettapedia/SetTheory/OpenTower/InternalTower.lean`) says that a set is transitive and closed under union, power
+  set, and those images of its members, under a function on sets, that are subsets of it.
 * With functions: the equivalence of Kraus, Nordvall Forsberg and Xu, and the formal-papers theorem, both above.
 
 `SameRank r s a b` says that some bisimulation of `r` and `s` relates the points `a` and `b`. This is pointed bisimilarity:
@@ -179,8 +196,12 @@ ordinals with no comparison function is known.
 
 The statement `sameRank_total_all_iff_em` itself was not located as of 2026-12-22. Searched: theoremsearch, three informal phrasings and
 one formal; LeanExplore, two phrasings; the Reservoir index, two words; GitHub code search in Lean, Agda, Rocq and Isabelle; one
-open-web query; and `exact?` against this corpus and Mathlib. The repositories cited in this corpus that touch ordinals,
-well-orders, choice or excluded middle were also searched, at their default branches, for declarations about totality of an order.
+open-web query, which led to the Metamath theorems above; and `exact?` against this corpus and Mathlib. Repositories cited in this
+corpus that touch ordinals, well-orders, choice or excluded middle were also searched on that date, at their default branches, by a
+text pattern: declarations about totality, trichotomy or comparability, in source files that mention both excluded middle and
+ordinals, well-orders, simulations or bisimulations. For dbccpage/omega_codex and isabelle-prover/mirror-afp-devel it was GitHub
+code search only. The TypeTopology lemma above is among what the pattern search returned; the pattern misses a
+statement worded otherwise.
 
 **Case 5.** Relational choice and the split are standard.
 * In Rocq: `RelationalChoice_on` and `fun_choice_iff_rel_choice_and_functional_rel_reification`, in the standard library's

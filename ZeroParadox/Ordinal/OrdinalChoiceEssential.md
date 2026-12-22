@@ -37,9 +37,9 @@ and Xu's and is not claimed as new. Their Theorem 38 is a **paper proof**: it ap
 Appendix D without their formalized-result marker, their formalization is scoped to Cantor normal
 forms and Brouwer trees, and their Agda index records the corresponding statement as commented out
 (`-- × (isTrichotomous O._<_ ↔ LEM) × (isConvex O._≤_ ↔ LEM)`, whose second clause is exactly the
-connexity statement of Theorem 38(d)). **No machine-checked version of this taboo was located**, in
-their development or elsewhere. That is a report of one search, not a priority claim — the honest
-statement is that we did not find one, not that none exists.
+connexity statement of Theorem 38(d)). Machine-checked results of this kind, for other notions of
+ordinal, are in Metamath's `iset.mm` and in robdockins/ordinals; their statements are at
+`ZeroParadox/Category/ChoicePrices.md` § "Prior art", "Case 1, compared by a relation".
 
 * **N. Kraus, F. Nordvall Forsberg, C. Xu, "Connecting Constructive Notions of Ordinals in
   Homotopy Type Theory," MFCS 2021, arXiv:2104.02549.** Theorem 1: for `Ord` (extensional
@@ -57,8 +57,8 @@ statement is that we did not find one, not that none exists.
   which *is* marked formalized and whose proof credits Escardó's `Ordinals.OrdinalOfOrdinals` —
   neighbouring taboos in the same genre. The field's own word for these is **taboo**.
 
-**The mathematics is theirs and is not claimed as new.** What is added here is a machine-checked
-proof of it — we did not locate one elsewhere — together with the packaging. Three differences from
+**The mathematics is theirs and is not claimed as new.** What is added here is a Lean proof
+of it for well-orders compared through `InitialSeg`. Three differences from
 KNX are worth stating precisely, and none is a mathematical advance:
 
 1. KNX state connexity in the **data** form `(X ≤ Y) ⊎ (X ≥ Y)`. The hypothesis of
