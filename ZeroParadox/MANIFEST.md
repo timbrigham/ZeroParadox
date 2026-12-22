@@ -468,7 +468,7 @@ The index above is where the precise line between proved and conjectural is kept
   - ride-along docs: `ZeroParadox/Ordinal/CnfBridge.md` - CnfBridge — the CNF/ℤ₂ value bridge, at the construction level
 - `ZeroParadox/Ordinal/CnfLogFibres.lean` - The fibres of the ordinal log-depth encoding
   - ride-along docs: `ZeroParadox/Ordinal/CnfLogFibres.md` - The fibres of the ordinal log-depth encoding: prior art, directions and fences
-- `ZeroParadox/Ordinal/ConstructiveOrdinals.lean` - ZP-N: the ε₀ snap, constructively, on ordinal notations (choice-free)
+- `ZeroParadox/Ordinal/ConstructiveOrdinals.lean` - ZP-N: the ε₀ snap, constructively, on ordinal notations
   - ride-along docs: `ZeroParadox/Ordinal/ConstructiveOrdinals.md` - ZP-N, the ε₀ snap on ordinal notations: the probe, the result and its fences
 - `ZeroParadox/Ordinal/DyadicCollapse.lean` - The ω-tower's 2-adic collapse as eventual divisibility on ℕ (the ℕ restatement is choice-free; the `ℤ_[2]` bridges are not)
   - ride-along docs: `ZeroParadox/Ordinal/DyadicCollapse.md` - Prior art and citations for `ZeroParadox/Ordinal/DyadicCollapse.lean`

@@ -125,8 +125,8 @@ re-proof exists — the entries labelled ACCIDENTAL in § I), the footprints of 
 principles § IV's counted cases reduce to taboos (well-order comparability, spent in `InitialSeg.total`;
 `fixedPointFree_of_nontrivial`; `botCovered_botIntervalTwo_classical`;
 `Motion.registeredDecidable_of_classical`; `Motion.selectedTotal_of_classical`;
-`MemGraph.loopDeadEnds_same_omegaLoop`; and the theorems of cases 7 to 13 and 15), and of the proofs whose
-principles its rows after case 15 without a number reduce, are **ESSENTIAL** on its premise, some are **STATEMENT-CARRIED** (the statement itself carries choice), and others are
+`MemGraph.loopDeadEnds_same_omegaLoop`; and the theorems of cases 7 to 13 and 15), and of the framework's
+proofs whose principles its rows without a number reduce, are **ESSENTIAL** on its premise, some are **STATEMENT-CARRIED** (the statement itself carries choice), and others are
 **UNCLASSIFIED**, meaning nobody has tried. A count collapses those four into one number and loses the
 only distinction that carries information.
 
@@ -202,8 +202,8 @@ reason no count is recorded above, **do not quantify the examined fraction eithe
   Philosophy, revision of 2022-08-25, § 2, citing Bridges and Richman 1987, pp. 137-138, not read).
   Lean's choice-free
   fragment is not plain intuitionistic logic, so the § IV premise is what carries that non-provability
-  over to it. Reaching a weaker taboo is a weaker implication and needs a stronger premise. **The
-  located cases, and the premise, are in § IV** (its rows after case 15 without a number, and `em_of_wellOrder_comparable`, `wem_of_fixedPointFree`,
+  over to it. Reaching a weaker taboo is a weaker implication and needs a stronger premise. **Cases,
+  and the premise, are in § IV** (its rows without a number that reduce the principle of a framework proof, and `em_of_wellOrder_comparable`, `wem_of_fixedPointFree`,
   `wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`, `Motion.em_of_selectedData`,
   `MemGraph.em_of_loopDeadEnds_same_omegaLoop`, `em_of_machine_trichotomy`, the four Markov reductions of case 8, `Motion.em_of_three_of_not_runClose`, `MemGraph.em_of_flipLoops_flipLoops`, `Motion.em_of_not_acc_iff_reaches_cycle`, `wem_of_orbit_dichotomy`, `em_of_bot_covBy_top_two`, `PerCarrier.em_of_descentAt_all`). Detected by *reducing* — deriving a taboo from the
   principle — which is the mirror image of the accidental test: accidental is shown by re-proving
@@ -252,7 +252,7 @@ These are cited, not claimed.
 `ZeroParadox/Category/ChoiceCannotBe.lean` § VII points at `ZeroParadox/Category/ChoicePerCarrier.lean`, which states
 § IV cases at ONE carrier and compares each with an operator at that carrier. The organization is this project's;
 the method is not, nor are the operators credited below. Some operators are defined in that file with no source
-cited, `SelectorAt` (case 5) and `PartialThird` (case 9) among them. The nearest programme is M. H. Escardó, "Infinite sets that satisfy
+cited, `SelectorAt` (case 5) and `PartialThird` (case 9) among them. A related programme is M. H. Escardó, "Infinite sets that satisfy
 the principle of omniscience in any variety of constructive mathematics", J. Symbolic Logic 78(3) (2013), § 1 and
 Lemma 2.2 (numbering of the author's preprint, pp. 1 and 3): omniscience of one set `X`, which for `X = ℕ` is the limited
 principle of omniscience. Per-type definitions of omniscience principles are formalized in agda/cubical at `374ed762`
@@ -264,7 +264,16 @@ formula class is H. Diener, *Constructive Reverse Mathematics*, arXiv:1804.05495
 counter-carriers built from a proposition follow the taboo-carrier method of T. de Jong, TypeTopology
 `Ordinals/Taboos.lagda` at `c3bb0ec5` (read, not type-checked). These are cited, not claimed.
 
-Two Lean developments located have parts of the table below (read, not type-checked; cited, not claimed).
+Lean developments located beside the table below (read, not type-checked; cited, not claimed).
+
+dbccpage/omega_codex at `ee60c4034a970c9988065dfabeaf165e56e47adc`, `fm/lean/Math/WitnessedDifference/`, has the data-axis row.
+`LocatedCellPrices.lean`: a Boolean characteristic function for every predicate on every `Type` is excluded middle together
+with unique choice into `Bool` (`boolComp_iff`), and for every negated predicate it is weak excluded middle together with
+unique choice into `Bool` (`negBoolComp_iff`). These are `decAll_iff_em_and_ucBool` and `decNotAll_iff_wem_and_ucBool` here, by
+the two `example`s after the second and `ucAt_iff_frr`. `ChoicePrinciplePrices.lean`: a Boolean characteristic function for every pointwise decided
+predicate is unique choice into `Bool` (`partialTests_iff_uniqueChoiceBool`; compare `ucBool_iff_decidedChoice_all`), and choice
+over `Fin n` holds with no hypothesis (`fin_total_rel_has_selector`). The two files also have equivalences at one type, among them
+`edge_located_iff` and `pointed_initial_iff_decidableEq`.
 
 johnny-shaman/Sign at `3abcd34511542f7c65ac0ac2af03c2568f9fb74b`, `formal/lean/SignMath/Sorting.lean`. At one arbitrary pointed type it
 has one operator, equality with the base point decided (`DecidesPoint`), equivalent to surjectivity of a comparison map
@@ -279,8 +288,8 @@ the-omega-institute/omegamath at `93d7f72bbe69bc9efd3998a77985b37d11b93285`, `sr
 excluded middle and its weak form among the principles. Among the equivalences stated at one arbitrary carrier: at a field,
 `a⁻¹ = 0 ∨ a * a⁻¹ = 1` for every `a` is equivalent to decided equality (`inverseBranchesIffEquality`,
 `FieldNormalization.lean`); at a chain-complete order, closure of the admissible predicates under `∨` is equivalent to
-`BinaryUpperBounds` (`orIffUpperBounds`, `Order.lean`). On a field built from `P` given `¬¬ P` (`quotientField`),
-that a zero product has a zero factor gives `P` (`productZero`).
+`BinaryUpperBounds` (`orIffUpperBounds`, `Order.lean`). That a zero product has a zero factor,
+assumed over every field on a `Type`, gives `¬¬ P → P` (`productZero`), at a field built from `P` given `¬¬ P` (`quotientField`).
 
 A table that sets different theorems of one development each against its own operator at one carrier, and sorts the
 counter-carriers into the two kinds below, was not located as of 2026-12-21, the files named above included. Searched: theoremsearch, informal and formal; LeanExplore; the
@@ -324,7 +333,7 @@ principle uniformly is Diener § 7.1, the diagram on p. 101 (RUSS satisfies MP a
 | 12 | an invariant set is a subsingleton or infinite | "is a subsingleton" decided on the invariant sets of each admissible map | exact | `d12_iff_decided_subsingleton` |
 | 13 | under `⊥ ⋖ ⊤` in `β`, every point of `β` is ⊥ or ⊤ | decided equality | exact, no axioms | `two_iff_decEq`, `b13_iff_decEq` |
 | 15 | `descent_lands`'s conclusion at one order | a stopping step; on a well-founded order, Markov's principle along orbits | exact | `descentAt_iff_orbitStab`, `orbitStab_iff_orbitMP` |
-| data axis | a decision of every proposition | excluded middle plus unique choice into `Bool` | exact | `decAll_iff_em_and_ucBool`, `ucBool_iff_decidedChoice_all` |
+| data axis | a decision of every proposition | excluded middle plus unique choice into `Bool` | exact; in omega_codex, above | `decAll_iff_em_and_ucBool`, `ucBool_iff_decidedChoice_all` |
 
 "Admissible" in row 12 is `Admissible`. "Unique choice into `Bool`" is `UCAt Bool`, the truncation of the data `UCData Bool`,
 and the data form is the one `fixedPointFree_all_iff_wem_of_uniqueChoice` takes as its hypothesis; it is not `UCBool` of

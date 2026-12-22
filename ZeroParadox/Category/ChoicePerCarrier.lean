@@ -19,7 +19,7 @@ mathematics form itself... Like an inheritance?
 
 ## Formal Overview (AI-assisted)
 
-§ IV cases of `ZeroParadox/Category/ChoiceCannotBe.lean` at ONE carrier, against a known operator there, some also
+§ IV cases of `ZeroParadox/Category/ChoiceCannotBe.lean` at ONE carrier, against an operator there, some also
 uniformly (§ VI is its case 15); § I, the split of a decider, is not a § IV case. Index in its § VII, table and prior art in
 `ZeroParadox/Category/ChoiceCannotBe.md` § "Per-carrier calibrations". -/
 
@@ -1096,14 +1096,14 @@ def S11 {α : Type} (r : α → α → Prop) (a : α) : Prop := ¬ Acc r a ↔ C
 /-- `Statement:` case 11 at one finite carrier, over every relation and point. -/
 def S11Carrier (α : Type) [Finite α] : Prop := ∀ (r : α → α → Prop) (a : α), S11 r a
 
-/-- `Statement:` double negation commutes with a `∀` over `Fin n`. -/
+/-- `Statement:` over `Fin n`, `¬¬ P i` for every `i` gives `¬¬ ∀ i, P i`. -/
 theorem dn_forall_fin : ∀ (n : ℕ) (P : Fin n → Prop), (∀ i, ¬¬ P i) → ¬¬ ∀ i, P i
   | 0, _, _ => fun hn => hn (fun i => i.elim0)
   | n + 1, P, h => fun hn =>
       h 0 fun h0 => dn_forall_fin n (fun i => P i.succ) (fun i => h i.succ)
         (fun hall => hn (fun i => Fin.cases (motive := P) h0 hall i))
 
-/-- `Statement:` double negation commutes with a `∀` over a finite carrier. -/
+/-- `Statement:` over a finite carrier, `¬¬ P x` for every `x` gives `¬¬ ∀ x, P x`. -/
 theorem dn_forall_finite {α : Type} [hfin : Finite α] (P : α → Prop) (h : ∀ x, ¬¬ P x) :
     ¬¬ ∀ x, P x := fun hn => by
   cases hfin with
@@ -2146,6 +2146,18 @@ theorem decNotAll_iff_wem_and_ucBool : DecNotAll ↔ WeakExcludedMiddle ∧ UCAt
       | isFalse hnn => isTrue (hp.elim id (fun hn => absurd hn hnn))
   · rintro ⟨hw, ⟨uc⟩⟩
     exact ⟨fun p => dtdOfUCBool uc (¬p) (hw p)⟩
+
+-- Reading (cited, not claimed): the two theorems above are `boolComp_iff` and `negBoolComp_iff` of
+-- dbccpage/omega_codex, stated there with Boolean characteristic functions
+-- (`ZeroParadox/Category/ChoiceCannotBe.md` § "Per-carrier calibrations").
+-- Statement: `DecAll` is a Boolean characteristic function for every predicate on every `Type`.
+example : DecAll ↔ ∀ (X : Type) (p : X → Prop), ∃ f : X → Bool, ∀ x, p x ↔ f x = true :=
+  ⟨fun ⟨d⟩ _ p => ⟨fun x => @decide (p x) (d (p x)), fun x => (@decide_eq_true_iff (p x) (d (p x))).symm⟩,
+   fun h => (h Prop id).elim fun f hf => ⟨fun p => @decidable_of_iff _ (f p = true) (hf p).symm inferInstance⟩⟩
+-- Statement: and `DecNotAll` is one for every negated predicate.
+example : DecNotAll ↔ ∀ (X : Type) (p : X → Prop), ∃ f : X → Bool, ∀ x, ¬ p x ↔ f x = true :=
+  ⟨fun ⟨d⟩ _ p => ⟨fun x => @decide (¬ p x) (d (p x)), fun x => (@decide_eq_true_iff (¬ p x) (d (p x))).symm⟩,
+   fun h => (h Prop id).elim fun f hf => ⟨fun p => @decidable_of_iff _ (f p = true) (hf p).symm inferInstance⟩⟩
 
 /-- `Statement:` the choice fragment iff a decision for every proposition. -/
 theorem cf_iff_decAll : ChoiceFragment ↔ DecAll := by

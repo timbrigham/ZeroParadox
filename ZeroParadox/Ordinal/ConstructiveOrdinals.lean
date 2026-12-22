@@ -1,7 +1,7 @@
 import Mathlib.SetTheory.Ordinal.Notation
 
 /-!
-# ZP-N: the ε₀ snap, constructively, on ordinal notations (choice-free)
+# ZP-N: the ε₀ snap, constructively, on ordinal notations
 
 ## Engineer's Take
 

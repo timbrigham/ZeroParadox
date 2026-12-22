@@ -404,8 +404,8 @@ proved about where choice does work. -/
 #print axioms ZeroParadox.withTopOrderBotCF
 -- Statement: on `WithTop ℕ` the two preorders are definitionally equal.
 example : (WithTop.instPreorder : Preorder (WithTop ℕ)) = ZeroParadox.withTopPreorderCF := rfl
--- Statement: `BotCovered (WithTop σ) ↔ BotCovered σ`, elaborated under the corpus's instances; its
--- footprint, no axioms, is printed in `ZeroParadox/Die.lean`'s PurityCheck.
+-- Statement: with no maximal element in `σ`, `BotCovered (WithTop σ) ↔ BotCovered σ`, elaborated under the
+-- corpus's instances; its footprint, no axioms, is printed in `ZeroParadox/Die.lean`'s PurityCheck.
 #check @ZeroParadox.botCovered_withTop_iff
 -- Statement: the same proof term proves the same statement text elaborated under Mathlib's instances,
 -- whose elaborated type names `WithTop.instPartialOrder` and `WithTop.instOrderBot`, printed above.
@@ -461,8 +461,8 @@ example {σ : Type} [PartialOrder σ] [OrderBot σ] [NoMaxOrder σ] :
 #check @ZeroParadox.pole_within_ensemble_limit
 -- Statement: the same limit along the explicit tapes `fireAt n`; measured `[propext, Quot.sound]`.
 #check @ZeroParadox.pole_limit_explicit
--- Statement: `MLRandom` and `randFiring`, named in the random limit's statement, carry
--- `Classical.choice` (printed next), so no proof of that statement can drop it.
+-- Statement: `randFiring`, named in the random limit's statement, and `MLRandom`, named in its definition,
+-- carry `Classical.choice` (printed next), so no proof of that statement can drop it.
 #print axioms ZeroParadox.MLRandom
 #print axioms ZeroParadox.randFiring
 -- Reading: choice attaches to typicality, not to the limit: `MLRandom`'s type carries it (it takes a
@@ -691,7 +691,7 @@ example : ∀ (σ : Type) (f : σ → Option σ) (s : σ),
 
 -- Statement: ESSENTIAL CASE 8 — Markov's principle: each of four statements on bit tapes, if it holds
 -- for every tape, gives `∀ r : ℕ → Bool, ¬¬ (∃ n, r n = true) → ∃ n, r n = true`, which is
--- `MarkovPrinciple` (`ZeroParadox/Category/LawvereTaboo.lean` § V; next `example`), and whose place in
+-- `MarkovPrinciple` (`ZeroParadox/Category/LawvereTaboo.lean` § V; the `Iff.rfl` `example` below), and whose place in
 -- the LPO ladder is § II; Markov's principle gives each statement back, so each is EQUIVALENT to it.
 -- The four, with the footprints of the reduction and of its converse: `exists_startBit_iff`
 -- (`ZeroParadox/Information/StartBit.lean`), measured `[propext]` and `[propext, Quot.sound]`;
@@ -938,8 +938,8 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 -- Statement: the die's OVER leg, selection: a step given by a function, or an `Option`-valued one, is
 -- selected; a data selector on every motion on every `α : Type`, or a predecessor selector on the
 -- image of every step function, gives the fragment, a data selector gives excluded middle directly
--- (`Motion.em_of_selectedData`), and the two uniform selections are
--- inter-derivable (case 5, § IV; `ZeroParadox/DieCannotBe.lean` §§ X, XII).
+-- (`Motion.em_of_selectedData`), and data selectors of successors and of predecessors, each on every
+-- motion, are inter-derivable (case 5, § IV; `ZeroParadox/DieCannotBe.lean` §§ X, XII).
 #check @ZeroParadox.Motion.selectedTotal_of_fun
 #check @ZeroParadox.Motion.selectedTotal_of_option -- Statement: an `Option`-valued step is selected by `getD`
 -- Statement: the die's OVER leg, the trichotomy: an `Option`-valued step meets it with `DecidableEq`;
@@ -1117,7 +1117,8 @@ operators, the open items and the prior art: `ZeroParadox/Category/ChoiceCannotB
 -- Statement: "`¬¬`-stability of fixedness gives the stopping step", on every well-founded partial order on a
 -- `Type`, is a restricted independence of premise (`IPNegStable`).
 #check @ZeroParadox.PerCarrier.q2Principle_iff_ipNegStable
--- Statement: a decision of every proposition is excluded middle plus unique choice into `Bool`.
+-- Statement: a decision of every proposition is excluded middle plus unique choice into `Bool`; prior
+-- formalization, dbccpage/omega_codex: `ZeroParadox/Category/ChoiceCannotBe.md` § "Per-carrier calibrations".
 #check @ZeroParadox.PerCarrier.decAll_iff_em_and_ucBool
 -- Statement: unique choice into `Bool` is `DecidedChoice` at every carrier.
 #check @ZeroParadox.PerCarrier.ucBool_iff_decidedChoice_all
