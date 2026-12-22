@@ -35,6 +35,7 @@ import ZeroParadox.Category.ChoiceCalibration
 import ZeroParadox.Computability.ArrivalRungs
 import ZeroParadox.Category.ChoiceSymmetry
 import ZeroParadox.Category.ChoicePerCarrier
+import ZeroParadox.Category.ChoicePrices
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
@@ -978,15 +979,19 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 
 /-! ## § VI. Exact calibrations — pointers
 
-Each case's `_iff` pairs its ∀-closed principle with excluded middle, except case 4 (the choice fragment), case 5
+Each case's `_iff` pairs its ∀-closed principle with excluded middle, except case 1 (first row below), case 4 (the choice fragment), case 5
 (`ZermeloAC`), case 2 (weak excluded middle, given unique choice into `Bool`) and case 14 (its rows below);
 `machine_trichotomy_carrier_iff`, `covBy_Icc_eq_all_iff_em`, `kfinHereditary_all_iff_em` and `orbitStab_all_iff_em` are not §
 IV cases. Cases 3 and 12 reach excluded middle by new reductions, not converses of § IV's, which reach weak excluded middle.
-For case 1 only the arrow to excluded middle is proved, so it is not calibrated; case 8's equivalence of each of its four
+Case 8's equivalence of each of its four
 statements with Markov's principle is at § IV case 8. Proofs and footprints: `ZeroParadox/Category/ChoiceCalibration.lean`;
-cases 14 and 15 and the continuity iff name their files. For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports`
+cases 1, 14 and 15 and the continuity iff name their files. For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports`
 no choice-free converse is proved, so they are not calibrated. -/
 
+-- Statement: case 1, comparability of well-orders, is excluded middle together with functional relation
+-- reification on well-ordered domains (`ZeroParadox/Category/ChoicePrices.lean`; the table of prices:
+-- `ZeroParadox/Category/ChoicePrices.md`).
+#check @ZeroParadox.ChoicePrices.comparable_iff
 -- Statement: case 3, the cut-to-piece at ⊥, is excluded middle.
 #check @ZeroParadox.botCovered_botIntervalTwo_all_iff_em
 -- Statement: case 4, a decision of definedness on every motion, is the choice fragment.

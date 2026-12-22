@@ -428,13 +428,13 @@ equality of comparable elements gives (`decFix_of_decEqComparable`). Cases 6 and
 is decided outright and does not suffice (`selfQ q` above), and their escapes decide something else:
 `loopDeadEnds_same_omegaLoop_of_decidedMember` (case 6) and `flipLoops_flipLoops_of_decidedSoleSelf` (case 10).
 
+**Case 1, over every pair of well-orders**, is exact: `ChoicePrices.comparable_iff` (`ZeroParadox/Category/ChoicePrices.lean`;
+the table of prices, and what is open there: `ZeroParadox/Category/ChoicePrices.md`).
+
 **Open, each with its first unjustified step.** No proof and no refutation of these was located as of 2026-12-21 in this
 corpus (`ZeroParadox/**/*.lean` and `*.md`), searched for the names `CutPiece`, `SelectorAt`, `ZermeloAt` and
-`PartialThird`, for `≼i`, and for theorems taking `ExcludedMiddle` or `WeakExcludedMiddle` as a hypothesis; no search
+`PartialThird`, and for theorems taking `ExcludedMiddle` or `WeakExcludedMiddle` as a hypothesis; no search
 outside the corpus was run for them.
-* Case 1, `ExcludedMiddle →` comparability of a general pair of well-orders (the other arrow is
-  `em_of_wellOrder_comparable`): turning the total functional relation that builds the initial segment into a function,
-  which is unique choice; `ucAt_iff_frr` states unique choice in that form.
 * Case 3, `WeakExcludedMiddle → CutPiece Prop`: it is equivalent to `WeakExcludedMiddle → ¬¬ ExcludedMiddle` (the
   `example` after `cutPiece_prop_iff`), and what is missing is that arrow.
 * Case 5, `SelectorAt α → ZermeloAt α` on the original carrier: making selections at different points agree when
