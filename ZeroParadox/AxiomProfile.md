@@ -66,6 +66,8 @@ reading the source settles where they come from; necessity rests on the reductio
 | `wem_of_orbit_dichotomy` | `[propext, Quot.sound]` |
 | `bot_covBy_top_two` | `[propext, Classical.choice, Quot.sound]` |
 | `em_of_bot_covBy_top_two` | `[propext]` |
+| `descent_lands` | `[propext, Classical.choice, Quot.sound]` |
+| `PerCarrier.em_of_descentAt_all` | `[propext, Quot.sound]` |
 
 Every row is printed by `ZeroParadox/AxiomProfile.lean` § 0.
 
@@ -76,12 +78,13 @@ decision of where UP is defined (`Motion.registeredDecidable_of_classical`) and 
 (`Motion.selectedTotal_of_classical`, whose proof also calls `Classical.choose` directly), all in
 `ZeroParadox/Die.lean`; `MemGraph.loopDeadEnds_same_omegaLoop`
 (`ZeroParadox/Settheory/HypersetOrder.lean`) takes its choice from a `by_cases` on whether a node has a
-member, also written in framework source; and so do the theorems of cases 7 to 13 of
-`ZeroParadox/Category/ChoiceCannotBe.lean` § IV, from a `by_cases`, `by_contra` or
+member, also written in framework source; and so do the theorems of cases 7 to 13 and 15 of
+`ZeroParadox/Category/ChoiceCannotBe.lean` § IV (its § VI says why case 14 is not counted there),
+from a `by_cases`, `by_contra` or
 `Classical.byContradiction` each (`machine_trichotomy`, `exists_startBit_iff`, `tapeIso_fires_iff`,
 `exists_first_nonzero`, `shift_of_not_eventuallyConst`, `Motion.three_of_not_runClose`,
 `MemGraph.flipLoops_flipLoops`, `Motion.not_acc_iff_reaches_cycle`, `orbit_dichotomy`,
-`bot_covBy_top_two`). Four of those are inherited as well, through library lemmas their proofs call
+`bot_covBy_top_two`, `descent_lands`). Four of those are inherited as well, through library lemmas their proofs call
 that carry `Classical.choice`: `shift_of_not_eventuallyConst` through
 `Classical.not_not._simp_2` (an auto-generated name, declared in `Mathlib.Tactic.Push`, the equation
 form of Lean core's `Classical.not_not`, reached by the proof's `push Not`; measured 2026-12-11), `Motion.not_acc_iff_reaches_cycle` through Mathlib's
@@ -109,7 +112,7 @@ supplier, and composing them returns `[propext, Classical.choice, Quot.sound]`. 
 
 **Reductions, not measurements:** `wem_of_fixedPointFree`, `em_of_wellOrder_comparable`,
 `wem_of_botCovered_botIntervalTwo`, `Motion.em_of_registeredDecidable`, `Motion.em_of_selectedData`,
-`MemGraph.em_of_loopDeadEnds_same_omegaLoop`, and the reductions of cases 7 to 13 (the `em_`, `mp_`
+`MemGraph.em_of_loopDeadEnds_same_omegaLoop`, and the reductions of cases 7 to 13 and 15 (the `em_`, `mp_`
 and `wem_` rows of the table above from `em_of_machine_trichotomy` on) each reduce a principle to a taboo, and they are themselves choice-free — a reduction that used choice
 would establish nothing. What they make essential, and the premise it rests on, is stated once in
 `ZeroParadox/Category/ChoiceCannotBe.lean` § IV.
@@ -119,14 +122,14 @@ provenance: `fixedPointFree_of_nontrivial` and the die's `botCovered_botInterval
 `Motion.registeredDecidable_of_classical` and `Motion.selectedTotal_of_classical` spend the
 framework's own bare `classical` (the last also `Classical.choose`, directly), and
 `MemGraph.loopDeadEnds_same_omegaLoop` a `by_cases` written in framework source, and the theorems of
-cases 7 to 13 a `by_cases`, `by_contra` or `Classical.byContradiction` written there, four of them
+cases 7 to 13 and 15 a `by_cases`, `by_contra` or `Classical.byContradiction` written there, four of them
 also library lemmas' (above), while well-order comparability spends **Mathlib's**, in
 `InitialSeg.total`. **So, on § IV's premise, an
 inherited dependence can be essential**, and *inherited* is not a synonym for *removable*.
 
 | | own | inherited |
 |---|---|---|
-| **essential** (on § IV's premise) | `fixedPointFree_of_nontrivial`, `botCovered_botIntervalTwo_classical`, `Motion.registeredDecidable_of_classical`, `Motion.selectedTotal_of_classical`, `MemGraph.loopDeadEnds_same_omegaLoop`, the theorems of cases 7 to 13 | well-order comparability; beside their own, `shift_of_not_eventuallyConst`, `Motion.not_acc_iff_reaches_cycle`, `orbit_dichotomy`, `bot_covBy_top_two` |
+| **essential** (on § IV's premise) | `fixedPointFree_of_nontrivial`, `botCovered_botIntervalTwo_classical`, `Motion.registeredDecidable_of_classical`, `Motion.selectedTotal_of_classical`, `MemGraph.loopDeadEnds_same_omegaLoop`, the theorems of cases 7 to 13 and 15 | well-order comparability; beside their own, `shift_of_not_eventuallyConst`, `Motion.not_acc_iff_reaches_cycle`, `orbit_dichotomy`, `bot_covBy_top_two` |
 | **statement-carried** (statement control, measured 2026-10-08; for `Motion.RegisteredComputable`, its printed footprint in `ZeroParadox/Die.lean`) | — | `c3_irreversible`, `t4_snap_orthogonal`, `fD_functor`, `fC_functor`, `snap_dichotomy`, `quine_dichotomy`; in the die, `Motion.RegisteredComputable` |
 | **open** | — | the remaining analytic layers (e.g. `fB_functor`, whose statement is choice-free) |
 

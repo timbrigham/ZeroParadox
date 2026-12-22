@@ -22,11 +22,10 @@ choice. Scope, credit, the footprint and the fence: `ZeroParadox/Category/Double
 namespace ZeroParadox
 
 /-- **Double negation preserves meets** — a choice-free proof. Mathlib's `compl_compl_inf_distrib`
-    routes through `sup`/`compl_sup_distrib` and so carries `Classical.choice`. This proof stays on the
-    meet side throughout, using only `le_compl_iff_disjoint_right`, `disjoint_iff_inf_le`,
-    `compl_inf_self` and `inf_assoc` — all `[propext]`-only — which keeps the whole nucleus at
-    `[propext]`. The `sup`-free route is the essential constraint: `compl_sup_distrib` is where the
-    classical dependency enters. -/
+    carries `Classical.choice`: its `aᶜᶜ ⊓ bᶜᶜ ≤ (a ⊓ b)ᶜᶜ` half rewrites with `disjoint_assoc` and
+    `disjoint_left_comm`, which carry it, while the lemma its other half uses, `compl_sup_distrib`, is
+    `[propext]` (footprints in PurityCheck). This proof uses neither of the two, and keeps the whole
+    nucleus at `[propext]`. -/
 theorem dneg_inf_distrib {X : Type*} [HeytingAlgebra X] (a b : X) :
     (a ⊓ b)ᶜᶜ = aᶜᶜ ⊓ bᶜᶜ := by
   refine le_antisymm (le_inf (compl_le_compl (compl_le_compl inf_le_left))
@@ -74,6 +73,11 @@ end ZeroParadox
 section PurityCheck
 open ZeroParadox
 #print axioms dneg_inf_distrib
+-- Mathlib's version, the two rewrites that carry its choice, and the lemma that does not
+#print axioms compl_compl_inf_distrib
+#print axioms disjoint_assoc
+#print axioms disjoint_left_comm
+#print axioms compl_sup_distrib
 #print axioms dnegNucleus
 #print axioms dnegNucleus_isClosed_iff
 end PurityCheck

@@ -43,6 +43,7 @@ import ZeroParadox.Valuation.TowerTapeSnap
 import ZeroParadox.Valuation.CellsJoint
 import ZeroParadox.Order.OrbitDichotomy
 import ZeroParadox.Settheory.ForkDuality
+import ZeroParadox.Category.ChoicePerCarrier
 
 
 /-!
@@ -72,15 +73,15 @@ section FrameworkOwnChoice
 
 -- PROVENANCE: bare `classical`s written in framework source (`ZeroParadox/Category/Lawvere.lean`,
 -- `ZeroParadox/Die.lean`), and `by_cases`, `by_contra` and `Classical.byContradiction` written there
--- and in the home files of cases 6 to 13 of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV. Four of
+-- and in the home files of cases 6 to 13 and 15 of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV. Four of
 -- the proofs below also call a library lemma that carries `Classical.choice`, so their dependence is
 -- both own and inherited: `shift_of_not_eventuallyConst` `Classical.not_not._simp_2` (declared in
 -- `Mathlib.Tactic.Push`, the equation form of Lean core's `Classical.not_not`, reached by the proof's
 -- `push Not`, measured 2026-12-11); `Motion.not_acc_iff_reaches_cycle` Mathlib's
 -- `Finite.wellFounded_of_trans_of_irrefl`; `orbit_dichotomy` Mathlib's `Set.not_subsingleton_iff`,
 -- `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`; `bot_covBy_top_two` Mathlib's
--- `eq_or_ne`. The other eleven reach `Classical.choice` only through what is written in their source,
--- `Motion.selectedTotal_of_classical` also through a direct `Classical.choose` (measured 2026-12-10:
+-- `eq_or_ne`. The other twelve reach `Classical.choice` only through what is written in their source,
+-- `Motion.selectedTotal_of_classical` also through a direct `Classical.choose` (measured 2026-12-10, `descent_lands` 2026-12-21:
 -- every constant each proof reaches through framework source, each one outside it tested with
 -- `#print axioms`).
 #print axioms ZeroParadox.fixedPointFree_of_nontrivial   -- [propext, Classical.choice, Quot.sound]
@@ -98,8 +99,10 @@ section FrameworkOwnChoice
 #print axioms ZeroParadox.Motion.not_acc_iff_reaches_cycle -- [propext, Classical.choice, Quot.sound]
 #print axioms ZeroParadox.orbit_dichotomy                -- [propext, Classical.choice, Quot.sound]
 #print axioms ZeroParadox.bot_covBy_top_two              -- [propext, Classical.choice, Quot.sound]
+#print axioms ZeroParadox.descent_lands                  -- [propext, Classical.choice, Quot.sound]
 -- NECESSITY: one reduction to a taboo per principle, each CHOICE-FREE, about the ∀-closed principle
--- that each declaration above proves, in the same order.
+-- that each declaration above proves, in the same order; for `Motion.selectedTotal_of_classical` it is
+-- the data form `Motion.SelectedData`, which that theorem gives through `Motion.selectedData_of_selectedTotal`.
 #print axioms ZeroParadox.wem_of_fixedPointFree          -- [propext, Quot.sound]
 #print axioms ZeroParadox.wem_of_botCovered_botIntervalTwo -- [propext]
 #print axioms ZeroParadox.Motion.em_of_registeredDecidable -- does not depend on any axioms
@@ -115,6 +118,7 @@ section FrameworkOwnChoice
 #print axioms ZeroParadox.Motion.em_of_not_acc_iff_reaches_cycle -- [propext, Quot.sound]
 #print axioms ZeroParadox.wem_of_orbit_dichotomy         -- [propext, Quot.sound]
 #print axioms ZeroParadox.em_of_bot_covBy_top_two        -- [propext]
+#print axioms ZeroParadox.PerCarrier.em_of_descentAt_all -- [propext, Quot.sound]
 -- NECESSITY for well-order comparability, whose choice is MATHLIB's, so an INHERITED dependence can
 -- be essential too, on § IV's premise.
 #print axioms ZeroParadox.em_of_wellOrder_comparable     -- [propext, Quot.sound]
@@ -166,9 +170,10 @@ end ChoiceFreeStructural
 
 /-! ## III. Where `Classical.choice` enters — the analytic realizations (honest contrast)
 
-These realize the snap floor inside standard analytic structures and inherit `Classical.choice` from
-Mathlib's classically-built topology / inner-product / category / probability libraries. The
-dependence is in the realization, not in the core claim of Section I. -/
+All but `quine_dichotomy` realize the snap floor inside standard analytic structures and inherit
+`Classical.choice` from Mathlib's classically-built topology / inner-product / category / probability
+libraries; `quine_dichotomy` inherits it from Mathlib's `QPF.Cofix`. The dependence is in the realization,
+not in the core claim of Section I. -/
 section WhereChoiceEnters
 
 #print axioms ZeroParadox.c3_irreversible        -- [propext, Classical.choice, Quot.sound]  (p-adic topology)

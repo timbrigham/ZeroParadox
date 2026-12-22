@@ -1736,7 +1736,7 @@ example : Function.Injective (fun n : ℤ => n + 1) ∧
   ⟨fun _ _ h => by simpa using h, fun y => ⟨y - 1, show y = y - 1 + 1 by omega⟩⟩
 #check @ZeroParadox.Motion.exists_fanIn_ofFun_of_not_injective -- Statement: if `g` is not one-to-one, some point has fan-in; proved with `classical`
 #check @ZeroParadox.Motion.exists_fanIn_bool     -- Statement: on `Bool` the same, by cases (`[propext]`)
-#check @ZeroParadox.Motion.mp_of_exists_fanIn_nat -- Statement: the same for every `g : ℕ → ℕ` ⇒ Markov's principle (`[propext, Quot.sound]`); `ℕ` has decidable equality, and a choice-free proof of `exists_fanIn_ofFun_of_not_injective` on `ℕ` would be a choice-free proof of Markov's principle (ESSENTIAL in the sense of `ZeroParadox/Category/ChoiceCannotBe.md` given that Markov's principle is not derivable in the choice-free fragment; that premise is not one of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV's cases and is not proved here)
+#check @ZeroParadox.Motion.mp_of_exists_fanIn_nat -- Statement: the same for every `g : ℕ → ℕ` ⇒ Markov's principle (`[propext, Quot.sound]`); `ℕ` has decidable equality, and a choice-free proof of `exists_fanIn_ofFun_of_not_injective` on `ℕ` would be a choice-free proof of Markov's principle (ESSENTIAL in the sense of `ZeroParadox/Category/ChoiceCannotBe.md` given that Markov's principle is not derivable in the choice-free fragment; that premise is case 8's in `ZeroParadox/Category/ChoiceCannotBe.lean` § IV, and is not proved here)
 -- Statement: that reduction lands on `ZeroParadox.MarkovPrinciple`
 -- (`ZeroParadox/Category/LawvereTaboo.lean` § V).
 example (H : ∀ g : ℕ → ℕ, ¬ Function.Injective g → ∃ y, (ZeroParadox.Motion.ofFun g).FanIn y) :
@@ -2007,7 +2007,7 @@ example : let M := (ZeroParadox.Motion.ofTotal (fun _ : ℕ → Bool => ⊥) (fu
 -- Statement: where the uniform die statements land among the omniscience principles
 -- (`ZeroParadox/Category/LawvereTaboo.lean` § V): excluded middle from the corner split
 -- (`em_of_corner_loop_or_climb`, § I); weak excluded middle from the cut (`wem_of_botCovered_botIntervalTwo`,
--- § IV); LPO from the trichotomy and from a total selector over a `Bool`-valued step on `ℕ` (§§ X, XI);
+-- `ZeroParadox/Die.lean` § V); LPO from the trichotomy and from a total selector over a `Bool`-valued step on `ℕ` (§§ X, XI);
 -- Markov's principle from fan-in on `ℕ` (§ XII). Each lands on its principle and on the weaker ones
 -- the arrows there reach; here the cut's.
 example (h : ∀ (β : Type) [PartialOrder β] [OrderBot β], ZeroParadox.BotCovered β →
@@ -4059,7 +4059,8 @@ example {α : Type} (s : ℕ → α) (hinj : Function.Injective s) : Infinite α
 -- Reading: on finite membership graphs a forced ⊤ rank at the root is a property of the set (invariant
 -- under `Same`), stepping to itself is not. It is a termination fact (not accessible); it is not a
 -- complexity measure, not Tim's maximally-complex commitment (`ZeroParadox/BottomCannotBe.lean`,
--- last Reading), and no implication with `infinitude_forces_infinite_complexity` is proved either way.
+-- § "The infinitude in two charts: content and self", opened there as a COINCIDENCE), and
+-- no implication with `infinitude_forces_infinite_complexity` is proved either way.
 -- Statement: CONTROL, finiteness in `not_acc_iff_reaches_cycle`: on ℕ with `x` a member of `y` iff
 -- `x = y + 1`, 0 is not accessible and no point lies on a cycle.
 example : ¬ Acc (fun x y : ℕ => x = y + 1) 0 ∧
@@ -5606,7 +5607,7 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 -- Reading: CARRIER — each result beside its control in `ZeroParadox/Multihomed/LimitMotion.lean`;
 -- the carriers are joined only by homeomorphisms, and no equation across carriers is stated.
 #check @ZeroParadox.limitRetraction            -- Statement: the limit retraction of `g` (Abate–Bedford) restricted to convergent orbits, partial: defined at `x` exactly when the orbit of `x` converges, with value a limit, chosen; the limit is unique on a Hausdorff space, which `limitMotion` assumes
-#check @ZeroParadox.limitMotion                -- Statement: for continuous `g` on a Hausdorff space, UP is `limitRetraction g` and OVER is `y = g x`; without continuity UP is not idempotent (`lm_jumpMap_breaks_idem`)
+#check @ZeroParadox.limitMotion                -- Statement: for continuous `g` on a Hausdorff space, UP is `limitRetraction g` and OVER is `y = g x`; without continuity UP can fail to be idempotent (`lm_jumpMap_breaks_idem`, one discontinuous map)
 #check @ZeroParadox.lm_tendsto_iff_arrival_or_closure -- Statement: the orbit of `x` tends to `p` iff `x` arrives at `p` and `p` is a landing, or no stage is a fixed point and the stages have a stage closure containing `p`; exclusive (`lm_not_arrives_of_closure`)
 -- Statement: in `Ordinal`'s order topology `ordinalTowerMotion` is the limit motion of `α ↦ ω^α`, and that iff
 -- holds for it (the first `example` of `ZeroParadox/Multihomed/LimitMotion.lean` § V).

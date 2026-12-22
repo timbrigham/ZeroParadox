@@ -34,13 +34,14 @@ import ZeroParadox.Settheory.ForkDuality
 import ZeroParadox.Category.ChoiceCalibration
 import ZeroParadox.Computability.ArrivalRungs
 import ZeroParadox.Category.ChoiceSymmetry
+import ZeroParadox.Category.ChoicePerCarrier
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
 
 An index of the framework's relationship to `Classical.choice`, an ambient Lean axiom and not a
-framework object. Every indexed name is `#check`ed, so the `import`s recompile each home file; it
-creates no declarations. The `#check`s cannot overclaim; the comments can, so read every line that
+framework object. Indexed names are `#check`ed or printed with `#print axioms`, so the `import`s
+recompile each home file; it creates no declarations. The `#check`s cannot overclaim; the comments can, so read every line that
 is not a `#check` as unverified prose. Long form: `ZeroParadox/Category/ChoiceCannotBe.md`.
 
 ## Engineer's Take
@@ -65,14 +66,13 @@ footprint; `[propext]` means propositional extensionality only. -/
 #check @ZeroParadox.t_snap_derived
 
 -- The excluded-middle modality ITSELF is choice-free: `a ↦ aᶜᶜ` as a genuine `Nucleus`, `[propext]`.
--- The point of the direction fence: had this leaked `Classical.choice` it would have been routing
--- through Diaconescu to build the very thing Diaconescu delivers.
+-- How Mathlib's own proof reaches `Classical.choice`, and where Diaconescu's argument sits on that route:
+-- `ZeroParadox/Category/DoubleNegationNucleus.md`, "The constructive footprint".
 #check @ZeroParadox.dnegNucleus
 
--- The lemma that made it possible, and the worked ACCIDENTAL case. Mathlib's `compl_compl_inf_distrib`
--- proves meet-preservation via `sup`/`compl_sup_distrib` and reports `Classical.choice`; this re-proof
--- stays on the MEET side and measures `[propext]`. The `sup` route is where the classical dependency
--- enters — that is the localization, not a general principle.
+-- The lemma that made it possible, and the worked ACCIDENTAL case: Mathlib's `compl_compl_inf_distrib`
+-- proves the same statement and reports `Classical.choice`; this re-proof measures `[propext]`. Where the
+-- choice enters Mathlib's proof is in this lemma's docstring, with the footprints printed in its home file.
 #check @ZeroParadox.dneg_inf_distrib
 
 -- Selecting a chart at a two-ended pole: NO axioms. This is the direct refutation of the naive reading
@@ -273,8 +273,8 @@ example :
 Not "what choice is" — that is Lean's, not the framework's. What this corpus has actually measured or
 proved about where choice does work. -/
 
--- A CHOICE-CARRYING CASE, indexed on purpose. Everything in § I is a negative result, which risks
--- reading as "the framework is choice-free". It is not, and this entry is the counterweight.
+-- A CHOICE-CARRYING CASE, indexed on purpose. § I on its own risks reading as "the framework is
+-- choice-free". It is not, and this entry is the counterweight.
 -- Statement: `Nonempty (Cofix idPF_Coalgebra.Obj)` — the ν side is inhabited. Footprint measured
 -- `[propext, Classical.choice, Quot.sound]`.
 -- Measurement (2026-08-03, about the AMBIENT TYPES rather than about this declaration — hence no
@@ -327,8 +327,9 @@ proved about where choice does work. -/
 -- `ZeroParadox.encodeCode_self` measures NO axioms while `ZeroParadox.encode_self` carries the
 -- triple, although `encode = encodeCode` holds by `rfl`. Both are `rfl` and do no work.
 -- Home: `ZeroParadox/Computability/Kleene.lean` § VII declares the pair; its `PurityCheck`
--- section emits the two `#print axioms` lines. ⚠ Prose, not a `#check` — this index does not
--- import `Kleene.lean`, so read it as unverified here and check it there.
+-- section emits the two `#print axioms` lines, printed next as well.
+#print axioms ZeroParadox.encodeCode_self
+#print axioms ZeroParadox.encode_self
 -- ⛔ NO RULE about which declarations carry this footprint is stated here or in ZP-K § IV (a claim
 -- about those two sites, not a swept absence claim about the corpus). ZP-K § IV holds a dated
 -- measurement table instead, which is `ZeroParadox/Category/ChoiceCannotBe.md`'s § "No count is
@@ -338,7 +339,8 @@ proved about where choice does work. -/
 -- `no_snap_closure`: no idempotent endomap of the notation carrier has the ε-numbers as its closed
 -- points. Idempotence alone suffices; `no_snap_nucleus` is the `Nucleus`-typed corollary, and its
 -- quantifier ranges over an inhabited type: `idNucleus` is a nucleus on that carrier.
--- **READ THE OBSTRUCTION CORRECTLY — it is NOT about choice.** Every proof in that file is `[propext]`.
+-- **READ THE OBSTRUCTION CORRECTLY — it is NOT about choice.** The three declarations named above,
+-- `no_snap_closure`, `no_snap_nucleus` and `idNucleus`, measure `[propext]`.
 -- What blocks the counterpart is EXPRESSIVE REACH: the carrier cannot name what the closure produces,
 -- because ε₀ is the supremum of Cantor normal form rather than a member. So this does NOT make
 -- `snapNucleus`'s footprint accidental, does NOT make it essential, and does NOT show the snap nucleus
@@ -350,7 +352,7 @@ proved about where choice does work. -/
 #check @ZeroParadox.no_snap_nucleus
 #check @ZeroParadox.idNucleus
 
--- Statement: every infinite type carries a `SelfCopyRef` map; measured with `Classical.choice`, UNCLASSIFIED.
+-- Statement: every infinite `α : Type` carries a `SelfCopyRef` map; measured with `Classical.choice`, UNCLASSIFIED.
 -- Cited, not claimed: in set theory without choice the analogue is unprovable (Banakh,
 -- arXiv:2006.01613v4, Rem. 43.14); dependent choice gives a one-to-one, not-onto self-map
 -- (Prop. 43.12), and the unique fixed point is not in that result.
@@ -379,15 +381,16 @@ proved about where choice does work. -/
 -- order instances on the SAME object. `Prop.instBooleanAlgebra` discharges its `top_le_sup_compl` field
 -- with `Classical.em` and so carries `Classical.choice` IN ITS OWN TERM; `Prop.instHeytingAlgebra` is
 -- `[propext]`. A `Prop`-scoped statement that does not PIN its instance can silently resolve through the
--- Boolean one and acquire choice — which would make every choice-freeness claim about `Prop` vacuous.
--- Every `Prop`-scoped statement in `ZeroParadox/Category/ExcludedMiddleBridge.lean` pins
--- `@… Prop Prop.instHeytingAlgebra` explicitly for this reason. Pin the instance, or measure nothing.
+-- Boolean one and acquire choice. The theorems of `ZeroParadox/Category/ExcludedMiddleBridge.lean` about
+-- regular or closed points of `Prop` pin `Prop.instHeytingAlgebra` explicitly for this reason.
 #check @Prop.instHeytingAlgebra
 #check @Prop.instBooleanAlgebra
 
 -- STATEMENT-CARRIED IS INSTANCE-RELATIVE — one statement text, two definitionally equal instances,
 -- opposite footprints. The same hazard as the entry above, on `WithTop`: Mathlib's order instances
--- there go through `WithTop.le_def`, proved by `grind` (`ZeroParadox/Order/ChoiceFreeWithTop.lean`).
+-- there go through the `to_dual` form of `WithBot.le_def`, the preorder and partial order also through
+-- that of `WithBot.lt_def`, both proved by `grind` (dependencies of the instances printed next, traced
+-- in the pinned Mathlib on 2026-12-21).
 -- Statement: Mathlib's `WithTop` preorder, partial order and least element carry
 -- `[propext, Classical.choice, Quot.sound]` (printed next).
 #print axioms WithTop.instPreorder
@@ -420,8 +423,9 @@ example {σ : Type} [PartialOrder σ] [OrderBot σ] [NoMaxOrder σ] :
 -- Statement: `toComp (det w)` terminates iff some `w k = true`; measured `[propext, Quot.sound]`.
 #check @ZeroParadox.toComp_det_terminates_iff
 -- Statement: the exact halting step is the first firing; measured `[propext, Classical.choice, Quot.sound]`.
--- Reading: it enters at `toComp_results_iff` (Mathlib's `Computation.Results`); `det_eq_ofNat_iff`,
--- the same step on the `NInf` side, measures `[propext, Quot.sound]`. Statement-carried: not measured.
+-- Reading: it enters at `toComp_results_iff`, whose proof rewrites with Mathlib's `Nat.find_eq_iff`;
+-- `det_eq_ofNat_iff`, the same step on the `NInf` side, measures `[propext, Quot.sound]`. Not STATEMENT-CARRIED: the
+-- statement alone measures `[propext, Quot.sound]` (statement control, 2026-12-21).
 #check @ZeroParadox.toComp_det_results_iff
 #check @ZeroParadox.det_eq_ofNat_iff -- Statement: `det w = ofNat n` iff `n` is the first `true`
 -- Statement: `NInf ≃o ℕ∞` (`orderIsoWithTopClassical`), the map depth in `ℕ∞` is read through.
@@ -452,8 +456,8 @@ example {σ : Type} [PartialOrder σ] [OrderBot σ] [NoMaxOrder σ] :
 -- `NInf.lpo_of_enatIso`, `ZeroParadox/Valuation/DepthIsWait.lean`).
 
 -- The random limit against the explicit limit, footprints from the home file's PurityCheck.
--- Statement: random firing tapes with halting runs approach ⊥ of `ℕ → Bool` pointwise, `det` passing
--- every `ofNat N`; measured `[propext, Classical.choice, Quot.sound]`.
+-- Statement: for `0 < p` and `p < 1`, random firing tapes with halting runs approach ⊥ of `ℕ → Bool`
+-- pointwise, `det` passing every `ofNat N`; measured `[propext, Classical.choice, Quot.sound]`.
 #check @ZeroParadox.pole_within_ensemble_limit
 -- Statement: the same limit along the explicit tapes `fireAt n`; measured `[propext, Quot.sound]`.
 #check @ZeroParadox.pole_limit_explicit
@@ -466,8 +470,8 @@ example {σ : Type} [PartialOrder σ] [OrderBot σ] [NoMaxOrder σ] :
 
 /-! ## § IV. The ESSENTIAL cases — reductions to taboos, and the premise they rest on
 
-The arrow runs from each principle (cases 1 to 13 below) to its taboo, so each theorem speaks of the
-principle, not of any one proof of it. ESSENTIAL, in the sense of § "Accidental versus essential" of
+The arrow runs from each principle (cases 1 to 13 and case 15 below; case 14 is in § VI and is not
+counted here) to its taboo, so each theorem speaks of the principle, not of any one proof of it. ESSENTIAL, in the sense of § "Accidental versus essential" of
 `ZeroParadox/Category/ChoiceCannotBe.md`, means that no proof of the principle in Lean's choice-free
 fragment (the kernel with `propext` and `Quot.sound` as its only axioms) exists, GIVEN that the taboo
 the case reaches is not derivable in that fragment. That premise is not proved in this corpus; without
@@ -476,8 +480,9 @@ taboo. No case is an independence result, and none says the framework's overall 
 is essential. -/
 
 -- Each case is a reduction proved without `Classical.choice` (at most `[propext, Quot.sound]`), from a
--- classical principle the framework uses (cases 1 and 2) or states and proves (cases 3 to 13) to a
--- constructive taboo. For cases 3 to 5 the classical theorem is a class-level witness that no other
+-- classical principle the framework uses (cases 1 and 2) or states and proves (cases 3 to 13, and 15) to a
+-- constructive taboo. The numbers are labels, not a count of every essential case: further rows that meet
+-- the same rule and carry no number follow case 15, a list not claimed complete. For cases 3 to 5 the classical theorem is a class-level witness that no other
 -- framework proof names (name grep over `ZeroParadox/**/*.lean`, 2026-10-18: purity, index,
 -- non-vacuity and `ZeroParadox/AxiomProfile.lean` sites only). Case 1 from comparability of
 -- well-orders to excluded middle, case 2 from the fixed-point-free principle over arbitrary `Type` to
@@ -488,10 +493,11 @@ is essential. -/
 -- each node without a member being `Same` as `omegaLoop` to excluded middle, case 7 from the
 -- halted / looping-in-place / stepping-onward trichotomy of every `σ → Option σ` to excluded middle,
 -- case 8 from four statements on bit tapes to Markov's principle, case 9 from three distinct points
--- off every run with no landing to excluded middle, case 10 from `flipLoops` being an involution to
--- excluded middle, case 11 from "not accessible iff reached from a cycle" on every finite carrier to
--- excluded middle, case 12 from the orbit dichotomy to weak excluded middle, and case 13 from
--- `⊥ ⋖ ⊤` making every point of a bounded order ⊥ or ⊤ to excluded middle.
+-- wherever a sequence with no landing has two different UP values to excluded middle, case 10 from
+-- `flipLoops` being an involution to excluded middle, case 11 from "not accessible iff reached from a cycle" on every finite carrier to
+-- excluded middle, case 12 from the orbit dichotomy to weak excluded middle, case 13 from
+-- `⊥ ⋖ ⊤` making every point of a bounded order ⊥ or ⊤ to excluded middle, and case 15 from
+-- `descent_lands`'s conclusion on every well-founded partial order on a `Type` to excluded middle.
 -- Where both arrows are proved the case is exact, § VI: case 4's principle is equivalent to the
 -- choice fragment and case 5's to `ZermeloAC`, each of which gives excluded middle.
 
@@ -561,8 +567,8 @@ is essential. -/
 -- generalization.
 -- Statement: the piece at ⊥ of `Prop` gives some `a ≠ False` on whose down-set `{c | c → a}` every
 -- `c = False` is decided (`[propext]`); ⊥ of `Prop` is pinned to `Prop.instHeytingAlgebra` (§ III's
--- instance hazard), since under this file's imports an unpinned `OrderBot Prop` resolves through
--- `Prop.instCompleteLattice` and the statement then measures `[propext, Quot.sound]`.
+-- instance hazard); under this file's imports an unpinned `OrderBot Prop` resolves through
+-- `Prop.instCompleteLattice`.
 example (h : @ZeroParadox.BotIntervalTwo Prop _
     (@HeytingAlgebra.toOrderBot Prop Prop.instHeytingAlgebra)) :
     ∃ a : Prop, a ≠ False ∧ ∀ c : {c : Prop // c → a}, c.1 = False ∨ c.1 ≠ False := by
@@ -752,9 +758,9 @@ example : ∀ w : ℕ → Bool, ¬ ZeroParadox.EventuallyConstTape w → ∀ n :
 #check @ZeroParadox.exists_true_of_not_forall_lt_false
 -- Reading: the cost is the unbounded search, not the reading of a bit.
 
--- Statement: ESSENTIAL CASE 9 — if `three_of_not_runClose` (a run with no landing whose UP values
--- differ gives three distinct points) holds for every motion on every `α : Type`, excluded middle
--- holds; measured no axioms. Its hypothesis is the ∀-closure of `ZeroParadox/Die.lean`'s
+-- Statement: ESSENTIAL CASE 9 — if `three_of_not_runClose` (a sequence with no landing and two
+-- different UP values gives three distinct points) holds for every motion on every `α : Type`,
+-- excluded middle holds; measured no axioms. Its hypothesis is the ∀-closure of `ZeroParadox/Die.lean`'s
 -- `Motion.three_of_not_runClose`, whose `by_cases` on where UP is defined is written in framework
 -- source, and which instantiates to it (next `example`); so that theorem's `Classical.choice` is
 -- essential in the sense of the header above, and on its premise. The hypothesis alone measures no
@@ -801,8 +807,9 @@ example : ∀ (α : Type) (r : α → α → Prop) [Finite α] (a : α),
   fun _ r _ _ => ZeroParadox.Motion.not_acc_iff_reaches_cycle r
 #check @ZeroParadox.Motion.not_acc_iff_reaches_cycle -- Statement: the cycle form, proved with `by_contra`
 
--- Statement: ESSENTIAL CASE 12 — if `orbit_dichotomy` (an invariant set is a subsingleton or
--- infinite) holds over every `X : Type`, weak excluded middle holds; measured `[propext, Quot.sound]`.
+-- Statement: ESSENTIAL CASE 12 — if `orbit_dichotomy` (for a one-to-one self-map whose only periodic
+-- point is a fixed point, an invariant set is a subsingleton or infinite) holds over every `X : Type`,
+-- weak excluded middle holds; measured `[propext, Quot.sound]`.
 -- Its hypothesis is the ∀-closure of `ZeroParadox/Order/OrbitDichotomy.lean`'s `orbit_dichotomy`,
 -- whose `by_cases` is written in framework source and which also calls Mathlib's
 -- `Set.not_subsingleton_iff`, `Set.infinite_of_injective_forall_mem` and `instInfiniteNat`, each
@@ -810,8 +817,8 @@ example : ∀ (α : Type) (r : α → α → Prop) [Finite α] (a : α),
 -- that theorem's `Classical.choice` is essential in the sense of the header above, and on its premise
 -- for weak excluded middle. The hypothesis alone measures no axioms (statement control, 2026-12-10).
 #check @ZeroParadox.wem_of_orbit_dichotomy
--- Statement: on a quotient of `Option ℕ` whose equality is not ¬¬-stable, the same principle gives
--- excluded middle; the exact calibration is `orbit_dichotomy_all_iff_em` (§ VI).
+-- Statement: the same principle gives excluded middle, by a reduction on the quotient of `Option ℕ` by
+-- `propQuotSetoid q`; the exact calibration is `orbit_dichotomy_all_iff_em` (§ VI).
 #check @ZeroParadox.em_of_orbit_dichotomy
 -- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
 example : ∀ (X : Type) (s : X → X), Function.Injective s → ∀ p : X, s p = p →
@@ -839,6 +846,60 @@ example : ∀ (β : Type) [PartialOrder β] [BoundedOrder β], (⊥ : β) ⋖ �
 #check @ZeroParadox.bot_covBy_top_two -- Statement: two points, proved with `eq_or_ne`
 -- Statement: the escape: with `DecidableEq`, a cover `a ⋖ b` puts every point of `[a, b]` at `a` or
 -- `b` (the `DecidableEq` `example` in `ZeroParadox/Reals/OrderedField.lean`, before `em_of_covBy_Icc_eq`).
+
+-- Statement: ESSENTIAL CASE 15 — if `descent_lands`'s conclusion (`PerCarrier.DescentAt`) holds on
+-- every partial order on a `Type` whose `<` is well-founded, excluded middle holds; measured
+-- `[propext, Quot.sound]`. Its hypothesis is the ∀-closure of `ZeroParadox/Order/AdjointTemplate.lean`'s
+-- `descent_lands`, whose `by_cases` on `g a = a` is written in framework source, and which instantiates
+-- to it (next `example`); so that theorem's `Classical.choice` is essential in the sense of the header
+-- above, and on its premise. Like case 6's, that theorem is named by another framework proof,
+-- `template_descent`. The hypothesis alone measures no axioms (statement control, 2026-12-21).
+#check @ZeroParadox.PerCarrier.em_of_descentAt_all
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (α : Type) [PartialOrder α] [WellFoundedLT α], ZeroParadox.PerCarrier.DescentAt α :=
+  fun _ _ _ _ hm hd a => ZeroParadox.descent_lands hm hd a
+#check @ZeroParadox.descent_lands -- Statement: the landing, proved with `by_cases`
+-- Statement: the escape: on a well-founded order with fixedness decided for monotone deflationary maps,
+-- the same conclusion.
+#check @ZeroParadox.PerCarrier.descentAt_of_decFix
+-- Statement: and under `¬¬` the stopping step holds on every well-founded partial order on a `Type`, with
+-- no axioms.
+#check @ZeroParadox.PerCarrier.nnStop_of_wf
+-- Statement: case 15's order dual, no number of its own: `climb_lands_of_wfGT`'s conclusion
+-- (`PerCarrier.ClimbAt`) on every partial order on a `Type` whose `>` is well-founded is excluded middle;
+-- measured `[propext, Quot.sound]`. The hypothesis alone measures no axioms (statement control, 2026-12-21).
+#check @ZeroParadox.PerCarrier.climbAt_all_iff_em
+-- Statement: non-vacuity: the framework's classical proof supplies the hypothesis.
+example : ∀ (α : Type) [PartialOrder α] [WellFoundedGT α], ZeroParadox.PerCarrier.ClimbAt α :=
+  fun _ _ _ _ hm hi a => ZeroParadox.climb_lands_of_wfGT hm hi a
+#check @ZeroParadox.climb_lands_of_wfGT -- Statement: the dual landing, proved with `by_cases`
+-- Statement: the chain condition of the literature on Noetherian orders, "every descending sequence halts",
+-- on every well-founded partial order on a `Type`, is excluded middle; measured `[propext, Quot.sound]`.
+-- Citations: `ZeroParadox/Category/ChoiceCannotBe.md` § "Per-carrier calibrations".
+#check @ZeroParadox.PerCarrier.descendingHalts_all_iff_em
+-- Statement: its escape: on a well-founded order, decided equality of comparable elements, with no axioms.
+#check @ZeroParadox.PerCarrier.descendingHalts_of_decEqComparable
+
+-- Statement: further rows that meet this section's rule and carry no number; the list is not claimed
+-- complete. Each reduces a principle that a framework theorem proves with a `classical` or
+-- `Classical.byContradiction` written in its own source (`ZeroParadox/Die.lean` for the first three). The
+-- hypotheses alone measure no axioms, except the fan-in row's, `[propext]` (statement controls, 2026-12-21).
+-- Statement: `¬¬ Corner → Corner` on every motion on `Bool` gives excluded middle (`[propext]`); the
+-- principle is proved by `Motion.corner_of_not_not_classical` (§ V).
+#check @ZeroParadox.Motion.em_of_dne_corner
+-- Statement: "a corner gives a loop or a climb" on every motion on every `β : Type` gives excluded middle
+-- (`[propext]`); the principle is a direction of `Motion.corner_iff_loop_or_climb_classical`.
+#check @ZeroParadox.Motion.em_of_corner_loop_or_climb
+-- Statement: "if `g` is not one-to-one, some point has fan-in", for every `g : ℕ → ℕ`, gives Markov's
+-- principle (`[propext, Quot.sound]`); the principle is `Motion.exists_fanIn_ofFun_of_not_injective` at `ℕ`.
+#check @ZeroParadox.Motion.mp_of_exists_fanIn_nat
+-- Statement: a total test of definedness on `Part Unit` (`PoleDiscriminator`) gives excluded middle (no
+-- axioms); the principle is proved by `poleDiscriminator_of_classical`
+-- (`ZeroParadox/Valuation/PoleRegistration.lean`), and is inter-derivable with the choice fragment there.
+#check @ZeroParadox.em_of_poleDiscriminator
+-- Statement: the choice fragment gives excluded middle (`[propext, Quot.sound]`; prior art at § II); the
+-- principle is proved by `choiceFragment_of_classical` (§ III), which also calls `Exists.choose`.
+#check @ZeroParadox.em_of_choiceFragment
 
 /-! ## § V. Per instance free, uniform a taboo — pointers
 
@@ -886,9 +947,10 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 -- (`ZeroParadox/DieCannotBe.lean` § XI).
 #check @ZeroParadox.Motion.overTrichotomy_of_option
 -- Statement: the die's corner under double negation: `¬¬ Corner → Corner` on every motion on `Bool`
--- gives excluded middle; classically it holds (`ZeroParadox/DieCannotBe.lean` § I). Not counted in § IV.
+-- gives excluded middle; classically it holds (`ZeroParadox/DieCannotBe.lean` § I). It has no number in
+-- § IV, and is listed there after case 15.
 #check @ZeroParadox.Motion.em_of_dne_corner
-#check @ZeroParadox.Motion.corner_of_not_not_classical -- Statement: `¬¬ Corner → Corner`, proved with `classical`
+#check @ZeroParadox.Motion.corner_of_not_not_classical -- Statement: `¬¬ Corner → Corner`, proved with `Classical.byContradiction`
 -- Reading: these reductions are what constructive reverse mathematics calls Brouwerian
 -- counterexamples, "T ⟹ P, where P is a general, constructively dubious statement such as LPO" (Diener,
 -- *Constructive Reverse Mathematics*, arXiv:1804.05495v3, p. 6, PDF page 7; cited, not claimed). No count of rows is
@@ -897,8 +959,8 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 -- Reading: the same split as symmetry, with no reduction to a taboo: a finite subfamily's selector is
 -- fixed once finitely many pairs are, a selector of the whole family over ℕ by no list of them
 -- (`ZeroParadox/Category/ChoiceSymmetry.lean`; no independence result).
--- Statement: a list supports a selector of pairs iff it meets every pair; so a finite subfamily's
--- selector is finitely supported and no selector over ℕ is.
+-- Statement: with `[DecidableEq ι]`, a list supports a selector of pairs iff it meets every pair; so a
+-- finite subfamily's selector is finitely supported and no selector over ℕ is.
 #check @ZeroParadox.supports_list_iff
 #check @ZeroParadox.supports_finite_subfamily -- Statement: a list of `(i, false)` supports it
 #check @ZeroParadox.not_supports_nat -- Statement: no list supports a selector over ℕ
@@ -917,13 +979,13 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 /-! ## § VI. Exact calibrations — pointers
 
 Each case's `_iff` pairs its ∀-closed principle with excluded middle, except case 4 (the choice fragment), case 5
-(`ZermeloAC`) and case 2 (weak excluded middle, given unique choice into `Bool`); `machine_trichotomy_carrier_iff`,
-`covBy_Icc_eq_all_iff_em` and `kfinHereditary_all_iff_em` are not § IV cases. Cases 3 and 12 reach excluded middle by new
-reductions, not converses of § IV's, which reach weak excluded middle. For case 1 only the arrow to excluded middle is
-proved, so it is not calibrated; case 8's equivalence of each of its four statements with Markov's principle is at § IV
-case 8, for example `mp_of_exists_startBit_iff` with `exists_startBit_iff_of_mp`. Proofs and footprints:
-`ZeroParadox/Category/ChoiceCalibration.lean`; case 14 and the continuity iff name their files. For `bid_of_arrivesClosure`
-and `ftd_of_cantorContinuousIffSupports` no choice-free converse is proved, so they are not calibrated. -/
+(`ZermeloAC`), case 2 (weak excluded middle, given unique choice into `Bool`) and case 14 (its rows below);
+`machine_trichotomy_carrier_iff`, `covBy_Icc_eq_all_iff_em`, `kfinHereditary_all_iff_em` and `orbitStab_all_iff_em` are not §
+IV cases. Cases 3 and 12 reach excluded middle by new reductions, not converses of § IV's, which reach weak excluded middle.
+For case 1 only the arrow to excluded middle is proved, so it is not calibrated; case 8's equivalence of each of its four
+statements with Markov's principle is at § IV case 8. Proofs and footprints: `ZeroParadox/Category/ChoiceCalibration.lean`;
+cases 14 and 15 and the continuity iff name their files. For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports`
+no choice-free converse is proved, so they are not calibrated. -/
 
 -- Statement: case 3, the cut-to-piece at ⊥, is excluded middle.
 #check @ZeroParadox.botCovered_botIntervalTwo_all_iff_em
@@ -941,6 +1003,9 @@ and `ftd_of_cantorContinuousIffSupports` no choice-free converse is proved, so t
 #check @ZeroParadox.not_acc_iff_reaches_cycle_all_iff_em -- Statement: case 11 is excluded middle
 #check @ZeroParadox.orbit_dichotomy_all_iff_em -- Statement: case 12 is excluded middle
 #check @ZeroParadox.bot_covBy_top_two_all_iff_em -- Statement: case 13 is excluded middle
+-- Statement: case 15 is excluded middle (`ZeroParadox/Category/ChoicePerCarrier.lean` § VI).
+#check @ZeroParadox.PerCarrier.descentAt_all_iff_em
+#check @ZeroParadox.PerCarrier.orbitStab_all_iff_em -- Statement: so is its stopping step
 #check @ZeroParadox.covBy_Icc_eq_all_iff_em -- Statement: beside case 3, `CovBy.Icc_eq` is excluded middle
 -- Statement: case 2, given unique choice into `Bool`, is weak excluded middle.
 #check @ZeroParadox.fixedPointFree_all_iff_wem_of_uniqueChoice
@@ -954,7 +1019,7 @@ and `ftd_of_cantorContinuousIffSupports` no choice-free converse is proved, so t
 -- § IV: the ∀-closure of `Motion.arrives_of_forall_run` (`ArrivesClosure`) gives decidable bar
 -- induction on the Baire spread.
 #check @ZeroParadox.bid_of_arrivesClosure
--- Statement: the escape: restricted to binary branching, run-to-arrival is the decidable fan theorem.
+-- Statement: restricted to binary branching, run-to-arrival is the decidable fan theorem.
 #check @ZeroParadox.ftd_iff_arrivesBin
 -- Statement: restricted to countable branching, it is decidable bar induction.
 #check @ZeroParadox.bid_iff_arrivesEnum
@@ -972,5 +1037,90 @@ and `ftd_of_cantorContinuousIffSupports` no choice-free converse is proved, so t
 #check @ZeroParadox.cantorContinuousIffSupports_iff_ucBool
 #check @ZeroParadox.ftd_of_cantorContinuousIffSupports -- Statement: that iff gives the decidable fan theorem
 #check @ZeroParadox.ftd_iff_ucDecBarred -- Statement: `FTD` is uniform continuity for decidably barred tests
+
+/-! ## § VII. Per-carrier calibrations — pointers
+
+§ IV cases stated at ONE carrier, against an operator at that carrier, after the split of a decider; some rows range
+over every carrier instead. Case 7's carrier
+form is `machine_trichotomy_carrier_iff` (§ VI). Two kinds of counter-carrier are sorted in the long form: NOT SUFFICIENT, the expected operator holds and the case still
+costs a taboo; NOT NECESSARY, the case holds outright and the operator would be a taboo. Proofs and footprints: `ZeroParadox/Category/ChoicePerCarrier.lean`; the table of
+operators, the open items and the prior art: `ZeroParadox/Category/ChoiceCannotBe.md` § "Per-carrier calibrations". -/
+
+-- Statement: per proposition, `q ∨ ¬ q` is weak decidedness together with `¬¬`-stability.
+#check @ZeroParadox.PerCarrier.dec_iff_weak_and_stable
+-- Statement: per tape, the limited principle of omniscience is decided equality with ⊥ of `ℕ → Bool` plus Markov.
+#check @ZeroParadox.PerCarrier.lpoAt_iff_decBot_and_mpAt
+#check @ZeroParadox.PerCarrier.fpf_glue_iff -- Statement: case 2 at `Glue p` is `¬ p ∨ ¬¬ p`
+-- Statement: case 2 at `Glue p` is apartness of the glued point from one of the two ends.
+#check @ZeroParadox.PerCarrier.fpf_glue_iff_apart
+#check @ZeroParadox.PerCarrier.fpf_of_isolated -- Statement: one isolated point and a distinct partner give case 2
+#check @ZeroParadox.PerCarrier.fpf_propBool -- Statement: case 2 holds at `Prop × Bool`
+-- Statement: decided equality on `Prop × Bool` gives excluded middle.
+#check @ZeroParadox.PerCarrier.em_of_decEq_propBool
+-- Statement: case 3 at one order is: a cover of its ⊥ gives a cover with a decided first interval.
+#check @ZeroParadox.PerCarrier.cutPiece_carrier_iff
+-- Statement: decided equality on the down-set of one cover of the order's ⊥ gives case 3.
+#check @ZeroParadox.PerCarrier.cutPiece_of_decided_downset
+-- Statement: case 3 at `Prop` is weak excluded middle together with `¬¬` of excluded middle.
+#check @ZeroParadox.PerCarrier.cutPiece_prop_iff
+-- Statement: case 4 at one carrier is a truncated decision of every predicate on it.
+#check @ZeroParadox.PerCarrier.registeredDecidable_carrier_iff
+#check @ZeroParadox.PerCarrier.registeredDecidable_bool_iff_em -- Statement: case 4 at `Bool` is excluded middle
+#check @ZeroParadox.PerCarrier.selectedData_carrier_iff -- Statement: case 5 at one carrier is `SelectorAt`
+-- Statement: case 5 at `(α → Prop) × Option α` gives a Zermelo choice function on `α`.
+#check @ZeroParadox.PerCarrier.zermeloAt_of_selectedData_shift
+-- Statement: case 6 at one graph is "has a member" decided at every node reached from the root.
+#check @ZeroParadox.PerCarrier.loopDeadEnds_same_omegaLoop_carrier_iff
+-- Statement: "has a member" decided at every node gives case 6.
+#check @ZeroParadox.PerCarrier.loopDeadEnds_same_omegaLoop_of_decidedMember
+#check @ZeroParadox.PerCarrier.unreach_same -- Statement: case 6 holds at `unreach q` for every `q`
+-- Statement: "has a member" decided at every node of `unreach q` is `q ∨ ¬ q`.
+#check @ZeroParadox.PerCarrier.decidedMember_unreach_iff
+#check @ZeroParadox.PerCarrier.startBit_tape_iff -- Statement: case 8 (`exists_startBit_iff`) at a tape is Markov there
+#check @ZeroParadox.PerCarrier.tapeIso_fires_at_iff -- Statement: the same for `tapeIso_fires_iff`
+#check @ZeroParadox.PerCarrier.first_nonzero_at_iff -- Statement: the same for `exists_first_nonzero`
+-- Statement: `shift_of_not_eventuallyConst` at the transformed tape `firedOdd r` is Markov at `r`.
+#check @ZeroParadox.PerCarrier.shift_transform_iff
+#check @ZeroParadox.PerCarrier.runCloseThree_of_dne_three -- Statement: `¬¬`-stable `Three α` gives case 9 at `α`
+#check @ZeroParadox.PerCarrier.partialThird_of_runCloseThree -- Statement: case 9 at `α` gives `PartialThird α`
+-- Statement: case 9 at `Bool ⊕ PLift q` is `¬¬ q → q`.
+#check @ZeroParadox.PerCarrier.runCloseThree_sumPLift_iff
+-- Statement: case 10 at one graph is `SoleSelf` `¬¬`-stable at each node, decided at each self-member.
+#check @ZeroParadox.PerCarrier.flipLoops_flipLoops_carrier_iff
+#check @ZeroParadox.PerCarrier.flipLoops_flipLoops_of_decidedSoleSelf -- Statement: decided `SoleSelf` gives case 10
+-- Statement: "case 10 at a graph decides its self-loops", for every graph, is excluded middle (at `bothQ q`).
+#check @ZeroParadox.PerCarrier.involution_imp_decidedLoops_iff_em
+-- Statement: "decided self-loops give case 10", for every graph, is weak excluded middle.
+#check @ZeroParadox.PerCarrier.decidedLoops_imp_involution_iff_wem
+-- Statement: on a finite carrier, not accessible is `¬¬` a cycle below.
+#check @ZeroParadox.PerCarrier.not_acc_iff_nn_cycleBelow
+-- Statement: on a finite carrier, case 11 at one relation and point is `¬¬`-stability of a cycle below.
+#check @ZeroParadox.PerCarrier.s11_iff_stable
+-- Statement: case 12 at one carrier is a decided subsingleton test on admissible invariant sets.
+#check @ZeroParadox.PerCarrier.d12_iff_decided_subsingleton
+-- Statement: `Option ℕ` has decided equality, and case 12 there is weak excluded middle.
+#check @ZeroParadox.PerCarrier.optionNat_decEq_and_d12_iff_wem
+-- Statement: under `⊥ ⋖ ⊤`, case 13's two-point conclusion is decided equality.
+#check @ZeroParadox.PerCarrier.b13_iff_decEq
+-- Statement: equality with ⊥ of `NN` is decided, and case 13 there is excluded middle.
+#check @ZeroParadox.PerCarrier.nn_decEqBot_and_b13_iff_em
+-- Statement: case 1 against the one-point order `Pt`, over every well-order on `Type`, is excluded middle.
+#check @ZeroParadox.PerCarrier.comparablePt_iff_em
+-- Statement: comparability of the decidable well-order `lpoRel c` with `Pt` decides `∃ n, c n = true`.
+#check @ZeroParadox.PerCarrier.lpo_of_comparable
+-- Statement: `descent_lands`'s conclusion at one partial order is: every orbit of a monotone deflationary
+-- map reaches a fixed point.
+#check @ZeroParadox.PerCarrier.descentAt_iff_orbitStab
+-- Statement: on a well-founded carrier, that stopping step is Markov's principle along orbits.
+#check @ZeroParadox.PerCarrier.orbitStab_iff_orbitMP
+#check @ZeroParadox.PerCarrier.orbitStab_qcar_iff -- Statement: the stopping step on `QCar q` is `q`
+-- Statement: "`¬¬`-stability of fixedness gives the stopping step", on every well-founded partial order on a
+-- `Type`, is a restricted independence of premise (`IPNegStable`).
+#check @ZeroParadox.PerCarrier.q2Principle_iff_ipNegStable
+-- Statement: a decision of every proposition is excluded middle plus unique choice into `Bool`.
+#check @ZeroParadox.PerCarrier.decAll_iff_em_and_ucBool
+-- Statement: unique choice into `Bool` is `DecidedChoice` at every carrier.
+#check @ZeroParadox.PerCarrier.ucBool_iff_decidedChoice_all
+#check @ZeroParadox.PerCarrier.zermeloAt_bool_iff_cf -- Statement: a Zermelo choice function on `Bool` is the choice fragment
 
 end ChoiceCannotBeIndex
