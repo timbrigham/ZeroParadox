@@ -87,7 +87,8 @@ paragraph and widened past Lean, because that is where the misses below came fro
    prints ready queries, several `repo:` qualifiers each; run all of them for each phrasing, then read the
    tree or archive of a hit (below). A search engine's ranking is not trusted to surface these. The list is
    derived from the corpus on each run and joined with the table below, which only adds what each overlaps
-   on. Code search reads the default branch as it is now, so a theorem added since we cited the repository
+   on. The same command rewrites the public list, `tools/process/related-projects.md`; commit it with the
+   change that cites a new project. Code search reads the default branch as it is now, so a theorem added since we cited the repository
    is in reach. Measured 2026-12-22: the table had 18 rows and the corpus cited 64 more repositories; one
    of those, `robdockins/ordinals`, held the uncited closest result, and these queries return it.
 

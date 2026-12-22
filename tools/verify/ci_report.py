@@ -132,6 +132,8 @@ CHECKS = [
     ("check_divergent.py",  [],          COUNT, "phrases a diff RETIRED that survive on a published surface (no baseline; watch the number)"),
     # The footprint table is not tracked, so on a runner without a Lean build this exits 3 (skipped).
     ("check_axiom_sentences.py", [],     COUNT, "prose claims about axiom footprints that the measured table contradicts (advisory)"),
+    # Not in SELFTESTS: `page --check` runs its own controls first and fails with them.
+    ("prior_art_repos.py", ["page", "--check"], GATE, "the generated list of related projects matches the corpus's citations"),
     # (`check_hashes` (GATE) and `check_codebox` (COUNT) left this table at v7.0 with the PDFs,
     #  the build scripts and `register.md` they read.)
 ]
