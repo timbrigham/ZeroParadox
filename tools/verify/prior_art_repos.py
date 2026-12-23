@@ -17,7 +17,7 @@ A backticked `owner/name` with no link and no commit is POSSIBLE: printed apart 
 GitHub ignores a `repo:` that does not exist (measured 2026-12-22).
 
 CANNOT SEE: a repository named only in prose, with no backticks, link or commit; whether a
-search was a good one; a lead nobody wrote down. Exit 0 from `check` says every rung was answered. It never says nothing exists. Code search reads each default branch now, not the commit we cited, and it skips
+search was a good one; a lead nobody wrote down, or one written outside a pipe table. Exit 0 from `check` says every rung was answered. It never says nothing exists. Code search reads each default branch now, not the commit we cited, and it skips
 large files: `metamath/set.mm` returns nothing for a theorem it contains, so that rung is a download.
 """
 import json
@@ -161,15 +161,11 @@ def table_rows(text, head):
 
 
 def strays(text):
-    """Table rows saying NOT OPENED or NOT RUN that neither table reads: a blank line or another header cut them off."""
+    """Every line with two or more pipes that contains NOT OPENED or NOT RUN and is not a row either table reads."""
     read = table_rows(text, LEAD_HEAD) + table_rows(text, RUNG_HEAD)
-    out = []
-    for line in text.splitlines():
-        if line.strip().startswith('|'):
-            cells = [c.strip() for c in line.strip().strip('|').split('|')]
-            if cells not in read and {'NOT OPENED', 'NOT RUN'} & {c.upper() for c in cells}:
-                out.append('unread table row: %s' % ' | '.join(cells)[:80])
-    return out
+    return ['line outside both tables: %s' % line.strip()[:80] for line in text.splitlines()
+            if line.count('|') > 1 and re.search(r'NOT (?:OPENED|RUN)', line, re.I)
+            and [c.strip() for c in line.strip().strip('|').split('|')] not in read]
 
 
 def judge_leads(text, found):
@@ -267,6 +263,10 @@ def selftest():
             ('a lead not opened, after a blank line', hit + good + '\n| Paper C | 1 | web | NOT OPENED | later |\n'),
             ('a lead not opened, another header', hit + good + '\n| paper | claim | step | status | why |\n'
              '|---|---|---|---|---|\n| Paper C | 1 | web | NOT OPENED | later |\n'),
+            ('a lead not opened, no leading pipe', hit + good + 'Paper C | 1 | web | NOT OPENED | later |\n'),
+            ('a lead not opened, in a quote', hit + good + '> | Paper C | 1 | web | NOT OPENED | later |\n'),
+            ('a lead not opened, bold, cut off', hit + good + '\n| Paper C | 1 | web | **NOT OPENED** | later |\n'),
+            ('a rung NOT RUN (cause), cut off', hit + good + '\n| 2 | web | NOT RUN (timeout) | q |\n'),
             ('a lead dismissed with no reason', hit + good + '| Paper C | 1 | web | DISMISSED |  |\n'),
         ], unfinished, True, 'FAIL'),
         ('  MUST SUPPRESS: an unfinished search', [
