@@ -221,9 +221,8 @@ code search only. HoTT/Coq-HoTT was not part of the pattern search; the file cit
 * In Lean: google-deepmind/formal-papers-2024 at `386f845dce130a8604f86e8df99303918c544a9f`,
   `arxiv/2404.18351/Papers/arxiv_2404_18351/MainTheorem.lean`, `dependentChoice_iff_choiceGraph_and_uniqueChoice`: the split for
   families of types. Every family of nonempty types has a section, iff every such family has a total single-valued graph and unique
-  choice holds; unique choice there concludes that a section exists, not that it satisfies the relation. What differs here: the left
-  side is a choice function on the inhabited predicates of each type, and relational choice is between two types, not over a family.
-  Neither was derived from the other here.
+  choice holds. Here the split is stated without families: a choice function on the inhabited predicates of each type, and relations
+  between two types. That is a difference of form; none in strength is claimed.
 * In Lean: zwlgzwlg/Logical-Maps at `b14b597811df13d53cbf2413f20af4d5bc245c23`,
   `logical-maps/topics/classicism/lean/Classicism/Results/Records/Choice.lean`. Functional choice from relational choice and plenitude,
   which is unique choice (`relational_choice_and_plenitude_imply_functional_choice_r`), and back
@@ -247,14 +246,23 @@ the parts read of `ChoiceFacts.v`, `Diaconescu.v`, the FSCD paper, Martin-Löf's
 **The `NInf` row.** M. H. Escardó, TypeTopology `Taboos/LPO.lagda` (retrieved 2026-10-30): if the canonical map from ℕ + 𝟙 to ℕ∞ is an
 equivalence then LPO holds (`ι𝟙-is-equiv-gives-LPO`), and with function extensionality the converse (`LPO-gives-ι𝟙-is-equiv`). LPO there is a
 decision, data, so no second item appears.
+* With an order: `source/Ordinals/ConvergentSequence.lagda` in the same library (M. Escardó, 2018; read at `604f15d8`), assuming univalence:
+  ℕ∞ ⊴ ω + 1, as ordinals, iff LPO (`ℕ∞-⊴-ω+𝟙-gives-LPO`, `LPO-gives-ℕ∞-⊴-ω+𝟙-gives`), and LPO gives an equivalence of the two ordinals
+  (`ℕ∞-is-successor₁`). LPO there is the same decision, as data.
 * With a bijection in place of an order isomorphism: C. Pradic, arXiv:2507.05028v2, § 1.1, p. 2, remarks that ℕ∞ ≅ ℕ is equivalent
-  to LPO. `nnnninfen` in `iset.mm` (J. Kingdon, 2025), at the commit cited under case 1, proves it as equinumerosity of ω and ℕ∞, in set
-  theory, crediting that remark.
+  to LPO. `nnnninfen` in metamath/set.mm at `86387b870abebc4eba43e872bb622e9b2095eb82`, `iset.mm` (J. Kingdon, 2025), proves it as
+  equinumerosity of ω and ℕ∞, in set theory, crediting that remark.
 * For the restriction in `DecidedSearchChoice`, compare Fact 30 of the FSCD paper, and G. Vafeiadou, "A comparison of minimal systems for
   constructive analysis", arXiv:1808.00383v1, Corollary 3.3, p. 8: over two systems of two-sorted intuitionistic arithmetic, countable
   unique choice is equivalent to quantifier-free countable choice together with a schema, that every decidable predicate on ℕ has a
   characteristic function. `DecidedSearchChoice` asks for a characteristic function of one predicate, on the tapes where it is decided.
+  Two neighbours with unique choice into `Bool` in full: `AUC_LPO_SLPO`, in the Rocq code of the FSCD paper
+  (inria-cambium/not-choosing-is-still-a-choice at `7bdf6483`, `theories/choices.v`), where unique choice from `nat -> bool` into `bool`
+  turns LPO into a decision, inhabited; and `uniqueChoiceBool_iff_decided_readout`, in dbccpage/omega_codex at `ee60c403`,
+  `fm/lean/Math/WitnessedDifference/LocatedCellPrices.lean`, where unique choice into `Bool` holds iff one function to `Bool` reads off
+  every decided proposition.
 
-**"Every type that is not finite has a point".** A neighbour of `nonempty_of_not_finite_all_iff_em`: `exmidn0m` in `iset.mm`
-(J. Kingdon, 2023), at the same commit: `EXMID` iff every set is empty or inhabited. The hypothesis here is "not finite", and the
-statement ranges over types, not sets.
+**"Every type that is not finite has a point".** Two neighbours of `nonempty_of_not_finite_all_iff_em`. H. Diener, *Constructive Reverse
+Mathematics*, arXiv:1804.05495v3, Proposition 1.1.1, p. 10: excluded middle iff every subset of {0} that is not empty is inhabited.
+`exmidn0m` in `iset.mm` (J. Kingdon, 2023), at the commit just cited: `EXMID` iff every set is empty or inhabited. The hypothesis here
+is "not finite", and the statement ranges over types, not sets.
