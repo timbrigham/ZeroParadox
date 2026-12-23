@@ -160,6 +160,18 @@ def table_rows(text, head):
     return rows
 
 
+def strays(text):
+    """Table rows saying NOT OPENED or NOT RUN that neither table reads: a blank line or another header cut them off."""
+    read = table_rows(text, LEAD_HEAD) + table_rows(text, RUNG_HEAD)
+    out = []
+    for line in text.splitlines():
+        if line.strip().startswith('|'):
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            if cells not in read and {'NOT OPENED', 'NOT RUN'} & {c.upper() for c in cells}:
+                out.append('unread table row: %s' % ' | '.join(cells)[:80])
+    return out
+
+
 def judge_leads(text, found):
     """Problems in the leads table. `found` is the claims with a FOUND rung; each needs a lead."""
     problems, covered = [], set()
@@ -202,7 +214,7 @@ def judge(text):
         if status == 'FOUND' and claim not in found:
             found.append(claim)
         got.add(rung)
-    problems += judge_leads(text, found)
+    problems += judge_leads(text, found) + strays(text)
     for claim, got in seen.items():
         problems += ['%s: %s has no row' % (claim, r) for r in RUNGS if r not in got]
     return len(seen), problems, notes
@@ -252,6 +264,9 @@ def selftest():
             ('FOUND, leads name another claim', hit + leads + '| Paper A | 2 | web | OPENED | Theorem 3 |\n'),
             ('a lead not opened', hit + good + '| Paper C | 1 | web | NOT OPENED | later |\n'),
             ('a lead with a blank status', hit + good + '| Paper C | 1 | web |  | x |\n'),
+            ('a lead not opened, after a blank line', hit + good + '\n| Paper C | 1 | web | NOT OPENED | later |\n'),
+            ('a lead not opened, another header', hit + good + '\n| paper | claim | step | status | why |\n'
+             '|---|---|---|---|---|\n| Paper C | 1 | web | NOT OPENED | later |\n'),
             ('a lead dismissed with no reason', hit + good + '| Paper C | 1 | web | DISMISSED |  |\n'),
         ], unfinished, True, 'FAIL'),
         ('  MUST SUPPRESS: an unfinished search', [

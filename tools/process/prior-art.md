@@ -141,9 +141,8 @@ paragraph and widened past Lean, because that is where the misses below came fro
    its commit. Worked format: `ZeroParadox/Category/WellFoundedCoalgebra.md`, "Prior formalization".
    Never "absent", never "none exists".
 6a. **FOLLOW CITATIONS BOTH WAYS, from two papers per claim:** the nearest paper located, and the ORIGINAL
-   source of the result, the one the nearest papers credit. Read what each cites and what cites it. The
-   original matters more: its citing list is where a restatement in another field turns up. OpenAlex, by
-   title: `https://api.openalex.org/works?search=<title>` gives the work's id, then
+   source of the result, the one the nearest papers credit. Read what each cites and what cites it.
+   Do not skip the original for the nearest. OpenAlex, by title: `https://api.openalex.org/works?search=<title>` gives the work's id, then
    `https://api.openalex.org/works?filter=cites:<id>&per-page=200`. Semantic Scholar, by arXiv number:
    `https://api.semanticscholar.org/graph/v1/paper/arXiv:<id>/citations?fields=title,year,externalIds&limit=500`,
    and `/references` for the other direction. Check that the title returned is the paper you meant; both
@@ -158,7 +157,7 @@ paragraph and widened past Lean, because that is where the misses below came fro
    reason about this claim. "Classical" or "another field" is not a reason by itself: say what the paper states.
    Measured 2026-12-22: a replayed search was shown arXiv:1812.01549 twice, opened it neither time and did not
    mention it, and the check passed.
-7. **AN UNFINISHED SEARCH BLOCKS THE BUILD.** The search note carries one table,
+7. **AN UNFINISHED SEARCH BLOCKS THE BUILD.** The search note carries a rung table,
    `| claim | rung | status | evidence |`, with a row for every claim at every rung `prior_art_repos.py`
    names. Status is FOUND, NULL, N/A or NOT RUN, and the evidence cell says what was run or why it does
    not apply. The leads table of step 6b goes in the same note; a lead still NOT OPENED, or a FOUND with no lead
