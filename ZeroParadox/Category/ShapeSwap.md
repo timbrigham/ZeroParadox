@@ -36,7 +36,7 @@ gives the law.
 | the law ⇒ "`E` is `{b}`" is decided | `∅`, `{b}` | WEM, exact | `inv_imp_dec_iff_wem` |
 | the law ⇒ "`E` is `A`" is `¬¬`-stable | inhabited, different | gives EM | `em_of_inv_imp_stable` |
 | the law ⇒ membership in `E` is decided | inhabited, different, with a third inhabited subset | gives EM | `em_of_recover_third` |
-| the law ⇒ membership in `E` is decided | `∅`, `B`, with an inhabited subset other than `B` | gives EM | `em_of_recover_third_empty` |
+| the law ⇒ membership in `E` is decided | `∅` and an inhabited `B`, with an inhabited subset other than `B` | gives EM | `em_of_recover_third_empty` |
 | the law ⇒ membership in `E` is decided | `∅` and the full subset of `Unit` | WEM, exact | `recover_unit_iff_wem` |
 
 "Exact": both arrows are proved. "Gives EM": only the arrow to EM is stated.
@@ -49,7 +49,7 @@ exchange, and the control in § VII gets EM from the identity in the same way.
 | statement | pointer |
 |---|---|
 | the relational swap of `a ≠ b`, followed by itself, is the identity iff `a` and `b` are isolated | `transposeRel_inv_iff_isolated` |
-| a function that exchanges `a` and `b`, fixes the rest and is an involution makes `a` isolated, over every `Type`: EM, exact | `isolated_of_swapFn_iff_em`, with the witness `isSwapFn_notSet` |
+| for `a ≠ b`, a function that exchanges them, fixes the rest and is an involution makes `a` isolated, over every `Type`: EM, exact | `isolated_of_swapFn_iff_em`, with the witness `isSwapFn_notSet` |
 | such a function exists on `Prop` for `True` and `False`: EM, exact | `swapFn_prop_iff_em` |
 
 `Reading:` the first two rows differ in what is given. The relation is defined by cases on equality with `a` and `b`; a
@@ -57,7 +57,7 @@ function with the same values need not come from such a definition.
 
 ## Prior art
 
-Cited, not claimed. Agda, Rocq and Metamath sources were read, not type-checked. "Not located" below means as of 2026-12-23,
+Cited, not claimed. Outside formal sources were read, not type-checked. "Not located" below means as of 2026-12-23,
 searched as listed at the end.
 
 **The law at one subset.** The split "is `A`, is `B`, or neither" is known. A. B. Booij, M. H. Escardó, P. L. Lumsdaine and
@@ -77,7 +77,7 @@ of `∅` and a singleton on a finite type was already in this corpus (`flipCol_f
 * The case split behind this shape is in Metamath: metamath/set.mm at `414fbc0e`, `iset.mm`, `exmidsssnc`: for a set `B`, excluded
   middle iff every subset of `{B}` is `∅` or `{B}`.
 * For `X` a point the map is negation on propositions: martinescardo/TypeTopology at `604f15d8`, `Higgs/Rigidity`.
-* What is added here: one definable map, on the powerset of any `X`, without univalence, as an equivalence.
+* What is added here: one definable map, for `∅` and an inhabited `B`, without univalence, as an equivalence (`total_empty_iff_em`).
 
 **One set with two points: EM.** Not located.
 
@@ -85,7 +85,8 @@ of `∅` and a singleton on a finite type was already in this corpus (`flipCol_f
 * nLab, "De Morgan topos": a list of conditions on a topos equivalent to `¬φ ∨ ¬¬φ` for every formula `φ`, among them that every
   `¬¬`-sheaf is decidable.
 * T. de Jong, arXiv:2301.12405v8, Theorem 6.2.24 (p. 140): for a universe 𝓥, there is a nontrivial locally small `δ_𝓥`-complete
-  poset with decidable equality iff WEM holds in 𝓥.
+  poset with decidable equality iff WEM holds in 𝓥. In Lean: google-deepmind/formal-papers-2023 at `b8813007`,
+  `arxiv/2301.12405/Papers/arxiv_2301_12405/PredicativityPosets.lean`, `nontrivial_decEq_iff_weakExcludedMiddle`.
 * Booij et al., Theorem 6 (p. 6), assuming function extensionality for functions into the empty type: WEM iff some family of maps
   `X → 2`, one for each type `X` and invariant under equivalence, takes different values at two isolated points `x : X` and `y : Y`.
 * T. de Jong, arXiv:2112.14052, Proposition 2.21: deciding equality with the least element of a nontrivial pointed dcpo gives WEM;
@@ -104,8 +105,8 @@ page reproduces part of it.
 **The relational swap.** That isolated points give an involutive swap is known: TypeTopology at `604f15d8`, `Factorial/Swap.lagda`,
 `swap-involutive`; agda-unimath at `6ccc9c78`, `is-involution-transposition-isolated-elements`. The converse was not located. It is a
 short consequence of the relation having a value at every point (`transposeRel_total_iff`). A text near it, dbccpage/omega_codex at
-`ee60c403`, `fm/lean/Aleph/0.4.4.0.96.PostMergeReviewChecks.lean`, says that decidable equality suffices for the transposition and is
-not proved to be needed.
+`ee60c403`, `fm/lean/Aleph/0.4.4.0.96.PostMergeReviewChecks.lean`, says that decidable equality buys the
+transposition, uniformly in the type, and that on `Nat → Bool` a fixed-point-free involution uses none.
 
 **A function that swaps two points.** The equivalence of `isolated_of_swapFn_iff_em` was not located, nor was its witness, the subsets
 of `Bool` with at most one element.

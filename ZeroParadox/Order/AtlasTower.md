@@ -11,7 +11,7 @@ The mathematics here is known. What is added is the instances linking it to this
 
 | side | construction | general tower | p-adic tower |
 |---|---|---|---|
-| colimit | gluing: classes of points under the generators | `tower_eqvGen`: one class, if level 0 has at most one point | `padic_eqvGen`: one class |
+| colimit | gluing: classes of points under the generators | `tower_eqvGen`: any two points in one class, if level 0 has at most one point | `padic_eqvGen`: one class |
 | limit | sections: one compatible point per level | `towerSectionsEquiv` | `padicSectionsEquiv`: ℤ_[p] |
 
 ## Credits
