@@ -75715,6 +75715,22 @@
           "run_id": "rc-197f20e6-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "On a three-element type there are two different self-maps without fixed points. []",
+          "decl": "example@L198",
+          "elaborated_type": "∃ f g, (∀ (x : Option Bool), f x ≠ x) ∧ (∀ (x : Option Bool), g x ≠ x) ∧ f ≠ g",
+          "git_blob_id": "6bf1d61e6ca1064dd1137f92377c101926a53ae9",
+          "id": "2a4f4e81-aa52-51ab-94d1-aed80559497a",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 198,
+          "line_sha256": "ce4a52ba52d2b50ebce3062a13d7410c10e3d68aea2310bb433757b87a5a6c34",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r1"
+        },
+        {
           "blind_reading": "The two-element choice fragment (a choice function on inhabited predicates of Bool) makes UP-definedness decidable for every motion on every type.",
           "decl": "example@L1240",
           "elaborated_type": "ZeroParadox.ChoiceFragment → ∀ {α : Type} (M : ZeroParadox.Motion α), M.RegisteredDecidable",
@@ -431326,6 +431342,22 @@
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp3"
         },
         {
+          "blind_reading": "For any type X and point x0, the pair {infinity, x0} in the one-point extension of X has exactly one self-map with no fixed point, the exchange of the two points. []",
+          "decl": "ZeroParadox.forall_eq_poleOrbitSwapG_iff",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X) (f : ↑(ZeroParadox.poleOrbitG x₀) → ↑(ZeroParadox.poleOrbitG x₀)), (∀ (s : ↑(ZeroParadox.poleOrbitG x₀)), f s = ZeroParadox.poleOrbitSwapG x₀ s) ↔ ∀ (s : ↑(ZeroParadox.poleOrbitG x₀)), f s ≠ s",
+          "git_blob_id": "6bf1d61e6ca1064dd1137f92377c101926a53ae9",
+          "id": "e5feb377-8e48-54f2-8f9e-636fd471b447",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 182,
+          "line_sha256": "a1ba58d4c36b0151ac23122ddb8ba7e9f8c4da9fb2e9976fb14a9e1e02bf9036",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "d5c46a14-9ca9-48a4-977f-0cf9c9a50783",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r1"
+        },
+        {
           "blind_reading": "No motion on Unit has fan-in anywhere.",
           "decl": "example@L1626",
           "elaborated_type": "∀ (M : ZeroParadox.Motion Unit) (y : Unit), ¬M.FanIn y",
@@ -482484,6 +482516,72 @@
           "signature": "#check rows L981 poleOrbitSwap_no_invariant_section, L983 poleOrbitSwap_eq_poleOrbitSwapG, L985 forall_eq_poleOrbitSwapG_iff, L987 supports_iff_dependsOn"
         },
         {
+          "decl": "file header, smuggling notice",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "cfbed07b9a32c2847ff3bcf9ce6817235da4ef620bef7006d34f643373732be0",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "ca932f9f6b172e8067975de5197cbf1260c650b5d87ac3a6363b772758d71b66",
+              "reason": "ordinary (other): The claim is true up to propext, the file itself prints and states the footprint, and no Classical.choice is involved.",
+              "utc": "2026-12-23T13:29:36+00:00"
+            }
+          ],
+          "git_blob_id": "6bf1d61e6ca1064dd1137f92377c101926a53ae9",
+          "id": "gate-reconstruct-2026-12-23-polebridge-r1#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Axiom footprint misstated: select_of_decidable measures [propext], as the Group C comment of the same file (L451) says. The sentence predates this change and is outside the lines under review; the reader met it in phase 3.",
+          "line": 47,
+          "line_sha256": "cfbed07b9a32c2847ff3bcf9ce6817235da4ef620bef7006d34f643373732be0",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "`builtChartAdmissible_decidable` and `select_of_decidable` make the\ncontrast machine-checkable: when the chart predicate *is* decidable — as it is at the built pole —\nselection is free, with no axioms.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r1",
+          "signature": "select_of_decidable : ∀ (S : ZeroParadox.Chart → Prop) [inst : DecidablePred S], (∃ b, S b) → ∃ b, S b ∧ b = if S true then true else false [propext]"
+        },
+        {
+          "decl": "ZeroParadox.chart_selection_is_freeG",
+          "diff_kind": "scope_widened",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5bf4872371d542662fe2abd0db12b3a4faae3d4665a93e4877af4c5d950e8583",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "c3fc7d168420bf94da07049d01b46c05addc984bf8af17b5cef929169528e5f9",
+              "reason": "ordinary (scope_widened): Only the empty X falls outside, where there is no floor and so no pole orbit.",
+              "utc": "2026-12-23T13:29:36+00:00"
+            }
+          ],
+          "git_blob_id": "6bf1d61e6ca1064dd1137f92377c101926a53ae9",
+          "id": "gate-reconstruct-2026-12-23-polebridge-r1#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The type takes x₀ : X, so OnePoint X for empty X is not covered (ChoiceCannotBe.lean L80-81 says so). The sentence predates this change. bd-M2-2026-11-16#20 (ordinary, carried) is on the same sentence for a different reason.",
+          "line": 152,
+          "line_sha256": "5bf4872371d542662fe2abd0db12b3a4faae3d4665a93e4877af4c5d950e8583",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "is **refuted** for every one-point compactification.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r1",
+          "signature": "chart_selection_is_freeG : ∀ {X : Type u_1} (x₀ : X), ∃ f, (∀ s ∈ ZeroParadox.poleOrbitG x₀, f s ∈ ZeroParadox.poleOrbitG x₀) ∧ ∀ s ∈ ZeroParadox.poleOrbitG x₀, ∀ t ∈ ZeroParadox.poleOrbitG x₀, f s = f t"
+        },
+        {
           "decl": "example@L255",
           "diff_kind": "other",
           "dispositions": [
@@ -526165,6 +526263,34 @@
           "run_id": "gate-reconstruct-2026-12-23-polebridge-r0",
           "skipped": [],
           "started_utc": "2026-12-23T12:57:11+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "3989828ab8d4cb681524dfc15f547a16cae33227",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "6bf1d61e6ca1064dd1137f92377c101926a53ae9",
+              "path": "ZeroParadox/Valuation/PoleChartSelection.lean"
+            },
+            {
+              "git_blob_id": "99bdad8d8bc245309efa8aa1f1bc0ec881440da7",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-23T13:29:36+00:00",
+          "line_sha256": "2d9a0f20fe32be701fc5708fc3a635290e5fb6163562beb51335e58712aed059",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "f2b7a53685b0788c878fb501a3e3ba66862267a7",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/f2b7a53685b0788c878fb501a3e3ba66862267a7.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r1",
+          "skipped": [],
+          "started_utc": "2026-12-23T13:14:50+00:00"
         }
       ],
       "schema_version": "1"
