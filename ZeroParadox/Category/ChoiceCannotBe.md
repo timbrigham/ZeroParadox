@@ -347,7 +347,7 @@ is at the last `Reading:` of § II of `ZeroParadox/Category/ExcludedMiddleBridge
 
 **Case 12, at one map.** `d12At_iff` puts no hypothesis on the equality of the carrier, and
 `d12At_iff_of_eventuallyPeriodic` has the same equivalence for a map that need not be one-to-one, with a fixed point and no
-other eventually periodic point. The device that gives weak excluded middle in its forward half, a set defined with a
+other eventually periodic point. The device that gives the weak-excluded-middle part of its forward half, a set defined with a
 proposition, is standard (Diener, *Constructive Reverse Mathematics*, arXiv:1804.05495v3, proof of Prop 1.1.1, p. 11); the decided
 equality comes from an orbit instead (`decided_and_of_d12At`). Neighbours, cited, not claimed:
 * zariuq/MeTTapedia at `adf800a1698f7b77b2258f08e96b78fa3ba36ec1`,
@@ -444,7 +444,7 @@ For case 10 at `selfQ q`, which is `¬¬ q → q` (`flipLoops_selfQ_iff`), a uni
 `Higgs/Rigidity.lagda` at `c3bb0ec5` (read, not type-checked; cited, not claimed): an automorphism of `Ω` other than the
 identity gives excluded middle (`Ω-automorphism-distinct-from-𝕚𝕕-gives-EM`). That file attributes its main lemma to
 D. Higgs and cites P. T. Johnstone (1979) and P. Freyd (1987); neither was read here.
-The law of case 10 for two subsets `A` and `B`, either different and both inhabited, or `A` empty and `B` inhabited:
+The law of case 10 for two subsets `A` and `B`, either both inhabited, or `A` empty:
 `ZeroParadox/Category/ShapeSwap.md`.
 
 **Escapes.** Case 2: one isolated point (`fpf_of_isolated`), taken as data (`Isolated`), so it is compared with

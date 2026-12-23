@@ -115,7 +115,7 @@ point of its carrier. `Atlas.Via φ f a b` says that the path `f` of generators 
 - The climb, one step at each level: `climb` and `climb_strict` (`ZeroParadox/Order/AtlasDie.lean`
   § IV). For the universe itself this is known: Mathlib `Function.not_surjective_Type` (`Mathlib/Logic/Function/Basic.lean`) and
   `not_small_type` (`Mathlib/Logic/Small/Defs.lean`); in Agda, `Lift-doesnt-have-section` in
-  martinescardo/TypeTopology at commit 604f15d8 (`BuraliForti.lagda`; Bezem, Coquand, Dybjer and
+  martinescardo/TypeTopology at commit 604f15d8 (`source/Ordinals/BuraliForti.lagda`; Bezem, Coquand, Dybjer and
   Escardó). What is added is the instance for `DieAtlas`.
 - Carrier enrichment as an inverse system, a tower of refinements read as an atlas:
   `ZeroParadox/Order/AtlasTower.lean`.

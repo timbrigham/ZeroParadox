@@ -38,6 +38,7 @@ One-way bounds:
 | S | `ExcludedMiddle`; `ChoiceFragment` | `em_of_scrAll`; `choiceFragment_of_scrAll` |
 | E | `DecAll`; functional relation reification from ℕ | `decAll_of_natEmb`; `frr_nat_of_natEmb` |
 | F | `ExcludedMiddle` | `em_of_fixFree` |
+| F, for the types that embed ℕ only | `ExcludedMiddle` | `em_of_fixFree_on_natEmb` |
 | `NatEmbToSCR` (ℕ embeds ⟹ a `SelfCopyRef` map) | `ExcludedMiddle` | `em_of_natEmbToSCR` |
 | `DedNotOnto` | ¬¬ `DecAll` | `nn_decAll_of_dedNotOnto` |
 | `CountableChoice` ∧ `DecAll` | E | `natEmb_of_cc_decAll` |
@@ -85,6 +86,14 @@ arXiv:2610.29752v1, Theorem 9.4). The claim is for ZFA only: no transfer to ZF w
 * **Higgs's involution theorem.** `higgs` is Denis Higgs's theorem that a one-to-one self-map of the truth values is an involution.
   martinescardo/TypeTopology at `604f15d8` has it in Agda as `higgs-involution-theorem` (`source/Higgs/InvolutionTheorem.lagda`),
   attributing the proof to Scedrov. Added here: its use in `nn_decAll_of_dedNotOnto`.
+* **The tower behind the upper bound.** `closedTower_cmp`: with excluded middle, if `s` only adds, then for generated `A` and `B`,
+  `B ⊆ A` or `s A ⊆ B`. This is known. G. Smolka, S. Schäfer and C. Doczkal, "Transfinite Constructions in Classical Type
+  Theory", ITP 2015, assume excluded middle and prove, for a partial order, an increasing function and suprema, that towers are
+  linearly ordered (Theorem 37); their Coq file `bourbaki.v` (https://www.ps.uni-saarland.de/extras/itp15/) has the comparison
+  itself, `Bourbaki`, and says its proof follows Bourbaki 1949, which was not read. In Isabelle:
+  `HOL/Library/Bourbaki_Witt_Fixpoint.thy`, by A. Lochbihler, which follows that paper. In Mathlib: `ChainClosure.total`
+  (`Mathlib/Order/CompleteLattice/Chain.lean`), in a file ported from Isabelle, for the step `SuccChain`. The proof here is the
+  argument of the two private lemmas before it, for any `s` that only adds, with excluded middle as a hypothesis.
 * **Truth values and finiteness.** Metamath's `iset.mm` has `pw1fin` (the set of truth values is finite iff excluded middle holds)
   and `pw1ninf` (the naturals never embed in it), the facts behind testing E at `Prop`. Added here: `decAll_of_natEmb`, whose
   conclusion is `DecAll`, the truncation of a decision of every proposition.
