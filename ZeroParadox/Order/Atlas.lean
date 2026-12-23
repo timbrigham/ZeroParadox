@@ -20,7 +20,7 @@ sounds like exactly what we would need to unify all the other areas into using a
 
 ## Formal Overview (AI-assisted)
 § I: the category of elements of `Paths.lift φ`, for `φ` from the generator quiver into `Type`; its
-colimit theorem holds for any functor into `Type`, not only `Paths.lift φ`. § II: the collapse control. § III: an instance on `Ordinal` and `WithBot Ordinal`.
+colimit theorem holds for any functor into `Type`, not only `Paths.lift φ`; its sections are the limit side. § II: the collapse control. § III: an instance on `Ordinal` and `WithBot Ordinal`.
 The die relation: `ZeroParadox/Order/AtlasDie.lean`. Prior art and fences: `ZeroParadox/Order/Atlas.md`.
 -/
 
@@ -149,6 +149,27 @@ theorem eqvGen_iff_ιColimitType {J : Type*} [Category J] (F : J ⥤ Type*) (j j
       | symm _ _ _ ih => exact .symm _ _ ih
       | trans _ _ _ _ _ ih1 ih2 => exact .trans _ _ _ ih1 ih2
     exact this _ _ h
+
+/-- `Statement:` limit side: a choice of one point per chart is a section of `Paths.lift φ` iff every
+    generator carries the chosen point to the chosen point. -/
+theorem mem_sections_iff (s : ∀ X : V, φ.obj X) :
+    (show ∀ X : Paths V, (Paths.lift φ).obj X from s) ∈ (Paths.lift φ).sections ↔
+      ∀ ⦃X Y : V⦄ (e : X ⟶ Y), Via φ ((Paths.of V).map e) (s X) (s Y) := by
+  constructor
+  · intro h X Y e
+    exact h ((Paths.of V).map e)
+  · intro h X Y f
+    exact go h f
+where
+  go (h : ∀ ⦃X Y : V⦄ (e : X ⟶ Y), Via φ ((Paths.of V).map e) (s X) (s Y)) {X : V} :
+      ∀ {Y : V} (p : Quiver.Path X Y), (Paths.lift φ).map p (s X) = s Y
+    | _, .nil => rfl
+    | _, .cons p e => (congrArg (φ.map e) (go h p)).trans (h e)
+
+/-- `Statement:` a generator from a chart to itself fixes the chosen point of every section. -/
+theorem section_fixed {s : ∀ X : Paths V, (Paths.lift φ).obj X} (hs : s ∈ (Paths.lift φ).sections)
+    {X : V} (e : X ⟶ X) : φ.map e (s X) = s X :=
+  hs ((Paths.of V).map e)
 
 end Atlas
 
@@ -440,6 +461,14 @@ theorem eqvGen_zero_epsilon_iff (o : Ordinal.{0}) :
     have := step (n + 1)
     rwa [ordinalCornerStep_iterate] at this
 
+/-- `Statement:` limit side: `Paths.lift twoChartMap` has no section, since the generator `overOrd`
+    acts as `Order.succ` on `Ordinal`, which fixes no point. -/
+theorem twoAtlas_sections_empty : (Paths.lift twoChartMap).sections = ∅ := by
+  refine Set.eq_empty_of_forall_notMem fun s hs => ?_
+  let o : Ordinal.{0} := s TwoChart.ord
+  have h : Order.succ o = o := Atlas.section_fixed twoChartMap hs TwoGen.overOrd
+  exact (Order.lt_succ o).ne' h
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -457,6 +486,8 @@ open ZeroParadox
 #print axioms Atlas.hom_preserves
 #print axioms Atlas.eqvGen_preserves
 #print axioms Atlas.eqvGen_iff_ιColimitType
+#print axioms Atlas.mem_sections_iff
+#print axioms Atlas.section_fixed
 #print axioms TwoChart
 #print axioms TwoChart.carrier
 #print axioms phaseCover
@@ -479,5 +510,6 @@ open ZeroParadox
 #print axioms rank_lt_epsilon_of_eqvGen_zero
 #print axioms not_eqvGen_zero_epsilon_limit
 #print axioms eqvGen_zero_epsilon_iff
+#print axioms twoAtlas_sections_empty
 
 end PurityCheck

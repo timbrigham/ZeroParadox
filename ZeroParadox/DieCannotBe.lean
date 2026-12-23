@@ -102,6 +102,8 @@ import ZeroParadox.Order.HistoryReverse
 import ZeroParadox.Order.HistoryCode
 import ZeroParadox.Computability.ArrivalRungs
 import ZeroParadox.Order.AtlasDie
+import ZeroParadox.Order.AtlasTower
+import ZeroParadox.Category.ShapeSwap
 
 set_option maxHeartbeats 400000
 
@@ -1611,6 +1613,7 @@ example (y : Ordinal.{0}) (hy : ZeroParadox.ordinalTowerMotion.IsLanding y) :
     ZeroParadox.ordinalTowerMotion.SelfOnlyAt y := by
   have h := (ZeroParadox.ordinalTowerMotion_isLanding_iff y).1 hy
   exact ⟨h.symm, fun b hb => hb.trans h⟩
+#check @ZeroParadox.ShapeSwap.motion_inv_iff      -- Statement: exchanging the step sets `∅` and `{y}` undoes itself at the step set of `y` iff `SelfOnlyAt y` is `¬¬`-stable and, if `y` steps somewhere, decided
 -- Statement: `LeavesAt` member, `NoStepAt` and `SelfOnlyAt` non-member: on `Bool` with OVER `≠`, at
 -- `true`.
 example : let M := ZeroParadox.Motion.ofTotal (fun _ : Bool => true) (fun _ => rfl) (fun a b => a ≠ b)
@@ -4801,6 +4804,7 @@ example :
 #check @ZeroParadox.symWalk_lumps                -- Statement: along every additive map `φ` between discrete abelian groups, the symmetric walk `symWalk s` lumps to `symWalk (φ s)` (`ZeroParadox/Information/Dial.lean` § XIV)
 #check @ZeroParadox.symWalk_reversible           -- Statement: on a discrete abelian group, for every `s` and every measure `μ` (not only a probability measure) with `μ.map (· + s) = μ`, the symmetric walk `symWalk s` is reversible w.r.t. `μ` (Mathlib `Kernel.IsReversible`) (`ZeroParadox/Information/Dial.lean` § XIV)
 #check @ZeroParadox.zoom_rot_lumps               -- Statement: the rotation `x ↦ x + 1` on `ZMod (2^(n+1))` lumps along `zoom n` (forget the top binary digit) to the rotation on `ZMod (2^n)`
+#check @ZeroParadox.topBit_eq_uniformOn_cell     -- Statement: `topBit (2 ^ n) c` is the uniform law on the fibre of `zoom n` through `c`
 #check @ZeroParadox.shr8_not_lumps               -- Statement: CONTROL, the right shift on `ZMod 8` lumps along `zoom 2` to no kernel on `ZMod 4`
 #check @ZeroParadox.zoom_last_step_erases_arrow  -- Statement: the rotation on `ZMod 4` is reversible w.r.t. no probability measure and lumps along `zoom 1` to the flip on `ZMod 2`, reversible w.r.t. the uniform law
 #check @ZeroParadox.parity4_eq_zoom              -- Statement: on `Fin 4 = ZMod 4`, `parity4 x` is `decide (zoom 1 x = 1)`
@@ -5781,5 +5785,6 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.dieAtlasChart              -- Statement: the die atlas of charts in `Type u`, with UP `Motion.Hom.id` at each chart, is a chart of `MotionChart.{u + 1}`
 #check @ZeroParadox.not_small_dieAtlas         -- Statement: `DieAtlas.{u}` is not `Small.{u}`
 #check @ZeroParadox.not_exists_chart_equiv     -- Statement: no chart of `MotionChart.{u}` has a carrier equivalent to `DieAtlas.{u}`
+#check @ZeroParadox.climb_strict               -- Statement: `climb` is injective, and no map `DieAtlas.{u} → DieAtlas.{u + 1}` is surjective
 
 end DieCannotBeIndex

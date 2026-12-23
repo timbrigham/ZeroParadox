@@ -22,6 +22,7 @@ import ZeroParadox.Computability.LogStepPoles
 import ZeroParadox.Computability.IterateComplexity
 import ZeroParadox.Information.EnsembleTape
 import ZeroParadox.Information.ConservationRandomInput
+import ZeroParadox.Computability.SelfCopyPrice
 
 /-!
 # Machine-checked characterization index of COMPUTATION — what it can and cannot be
@@ -571,6 +572,9 @@ example {σ : Type} (f : σ → Option σ) :
 --   § IV); `MachinePhase`, which carries `machinePhaseKleene`, admits none
 --   (the `example` below).
 #check @ZeroParadox.infinite_iff_exists_selfCopyRef
+
+-- Statement: the price of the infinite-to-map direction, asked of every `Type`, an equivalence.
+#check @ZeroParadox.SelfCopyPrice.scrAll_iff
 
 -- Statement: for finite `α : Type`, no `SelfCopyRef` map exists.
 #check @ZeroParadox.no_selfCopyRef_of_finite

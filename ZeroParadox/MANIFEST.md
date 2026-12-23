@@ -42,6 +42,8 @@ The index above is where the precise line between proved and conjectural is kept
   - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasDie.lean` - The atlas and the die: two representations, related
   - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
+- `ZeroParadox/Order/AtlasTower.lean` - Towers as atlases: the gluing, the sections, and the p-adic instance
+  - ride-along docs: `ZeroParadox/Order/AtlasTower.md` - Towers as atlases: prior art, controls and fences
 - `ZeroParadox/Order/ChoiceFreeWithTop.lean` - Choice-free orders on `WithTop α` and `WithBot α`
 - `ZeroParadox/Order/CoverGap.lean` - Covers are gaps in the value set: the 2-adic norm order, the real absolute-value order, and ℝ with one adjoined point
   - ride-along docs: `ZeroParadox/Order/CoverGap.md` - Covers are gaps in the value set: prior art, pointers and fences
@@ -329,6 +331,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Category/SeamNotColimit.lean` - The seam is NOT a colimit (coproduct) apex over the μ-bottoms
 - `ZeroParadox/Category/SeamUniqueness.lean` - Seam uniqueness extended: is any OTHER bottom a zero object?
   - ride-along docs: `ZeroParadox/Category/SeamUniqueness.md` - Which named bottom is a zero object: the per-bottom obstructions and the fence
+- `ZeroParadox/Category/ShapeSwap.lean` - Exchanging two subsets without excluded middle: when the exchange undoes itself
+  - ride-along docs: `ZeroParadox/Category/ShapeSwap.md` - Exchanging two subsets without excluded middle: tables and prior art
 - `ZeroParadox/Category/TopNoGo.lean` - In TopCat the empty space is not isomorphic to the one-point space
 - `ZeroParadox/Category/TreeSeam.lean` - ZP-H tree — the #5 straddle resolved: the Hilbert bottom is the μ=ν seam
 - `ZeroParadox/Category/WellFoundedCoalgebra.lean` - The next time operator: μ/ν as an INTRINSIC property, not a construction
@@ -459,6 +463,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Computability/RootCutTrichotomy.lean` - The root cut is a TRICHOTOMY (leaf × recursive position)
 - `ZeroParadox/Computability/SelfApp.lean` - ZPJ — Abstract Self-Application Bridge
   - ride-along docs: `ZeroParadox/Computability/SelfApp.md` - SelfApp — ride-along documentation
+- `ZeroParadox/Computability/SelfCopyPrice.lean` - The price of a self-copy map with exactly one fixed point, on every infinite type
+  - ride-along docs: `ZeroParadox/Computability/SelfCopyPrice.md` - The price of a self-copy map with exactly one fixed point: the table, prior art and what is open
 - `ZeroParadox/Computability/SelfCopyReference.lean` - Self-copying self-reference: infinite ⟺ a one-to-one, not-onto self-map with exactly one fixed point
 - `ZeroParadox/Computability/StationaryUnique.lean` - One irreducible kernel, the cyclic shift, has a unique stationary distribution (node #2)
 - `ZeroParadox/Computability/UniversalChoiceFree.lean` - A universal code for `Nat.Partrec.Code`, choice-free

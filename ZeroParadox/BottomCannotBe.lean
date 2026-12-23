@@ -84,6 +84,7 @@ import ZeroParadox.Information.WalshCoin
 import ZeroParadox.Information.WalshTensor
 import ZeroParadox.Valuation.BallTree
 import ZeroParadox.Order.Atlas
+import ZeroParadox.Order.AtlasTower
 import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.Order.FixedPoints
 import Mathlib.SetTheory.Ordinal.FixedPoint
@@ -238,6 +239,9 @@ example : ∀ x : NNReal, ¬ ZeroParadox.HasFirstStep x := ZeroParadox.no_firstS
 #check @ZeroParadox.rank_lt_epsilon_of_eqvGen_zero
 -- Statement: 0 of `Ordinal` and `ε_ o` lie in one class iff `o < ω`.
 #check @ZeroParadox.eqvGen_zero_epsilon_iff
+-- Statement: `x : ℤ_[2]` reads 0 at every level iff `x = 0`, and `x = 0` iff `q2Val x = ⊤` in `ℕ∞`
+-- (`ZeroParadox/Order/AtlasTower.lean`).
+#check @ZeroParadox.reads_zero_everywhere_iff
 -- Statement: CARRIER. `NInf.det` sends ⊥ of `ℕ → Bool` (the all-`false` tape) to ⊤ of `NInf` and ⊤ of
 -- `ℕ → Bool` to ⊥ of `NInf` (`ZeroParadox/Die.lean` § XXV).
 #check @ZeroParadox.NInf.det_poles

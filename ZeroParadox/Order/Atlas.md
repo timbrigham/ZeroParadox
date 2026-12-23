@@ -1,6 +1,7 @@
 # The atlas: prior art, controls and fences
 
-Ride-along for `ZeroParadox/Order/Atlas.lean` and `ZeroParadox/Order/AtlasDie.lean`. The Lean files hold
+Ride-along for `ZeroParadox/Order/Atlas.lean` and `ZeroParadox/Order/AtlasDie.lean`; the tower atlas has
+its own, `ZeroParadox/Order/AtlasTower.md`. The Lean files hold
 the declarations, the Engineer's Takes and a `Statement:` per declaration. This file holds the standard
 framing, the controls and the fences.
 
@@ -28,6 +29,14 @@ point of its carrier. `Atlas.Via φ f a b` says that the path `f` of generators 
   "Über die Existenz der freien Algebren"*, arXiv:2412.20286v2, Lemma 3.2, which opens "For B small,":
   "[...] the colimit of a functor P : B → Set may be given by the connected components of the element
   category 1/P of P". `Atlas.eqvGen_iff_ιColimitType` carries no smallness hypothesis.
+- The limit side is a different construction on the same diagram: the **sections** of `Paths.lift φ`,
+  Mathlib's `Functor.sections` (`Atlas.mem_sections_iff`, `Atlas.section_fixed`). Both facts are known:
+  Gershuni, arXiv:2612.11522v1, Observation 2.7 and Remark 2.8; in Lean, elazarg/multitubes at commit
+  c9b71c59454cb06b6d60e0f966f2ac9dc85b59d0, `Transport.isSection_iff_pathFunctor_section` and
+  `IsSection.holonomy_eq`; in Rocq, `tuple_compat_paths` and `tuple_iso` in jwiegley/category-theory at
+  commit 07b6166e (`Instance/Sets/Cone.v`); and Fong and Spivak, *Seven Sketches in Compositionality*,
+  arXiv:1803.05316, Theorem 3.95. These were read, not elaborated here. What is added is the instances
+  `twoAtlas_sections_empty` and `dieAtlas_sections_empty`.
 - The category of elements is the Grothendieck construction of a `Type`-valued functor. The same object
   is formalized in Agda (`agda-categories`, `Categories.Category.Construction.Elements`), in Rocq
   (Coq-HoTT `theories/Categories/Grothendieck/ToSet/Core.v`; UniMath
@@ -103,4 +112,10 @@ point of its carrier. `Atlas.Via φ f a b` says that the path `f` of generators 
   and no chart of `MotionChart.{u}` has a carrier equivalent to it (`not_exists_chart_equiv`). So the
   die atlas is strictly too large for its own universe, and the climb to `MotionChart.{u + 1}` is
   forced, not a convention.
-- Out of scope: enrichment, and the universe climb as a construction iterated over levels.
+- The climb, one step at each level: `climb` and `climb_strict` (`ZeroParadox/Order/AtlasDie.lean`
+  § IV). For the universe itself this is known: Mathlib `Function.not_surjective_Type` (`Mathlib/Logic/Function/Basic.lean`) and
+  `not_small_type` (`Mathlib/Logic/Small/Defs.lean`); in Agda, `Lift-doesnt-have-section` in
+  martinescardo/TypeTopology at commit 604f15d8 (`BuraliForti.lagda`; Bezem, Coquand, Dybjer and
+  Escardó). What is added is the instance for `DieAtlas`.
+- Towers of refinements as atlases: `ZeroParadox/Order/AtlasTower.lean`.
+- Out of scope: one statement iterating the climb over all levels.

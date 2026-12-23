@@ -93,6 +93,7 @@ landing `up b`, since `y < b ≤ up b` (the `example` in § II).
   inverse system, and the universe climb. The atlas over charts, with the `WithBot Ordinal` chart, is
   in `ZeroParadox/Order/Atlas.lean`; the `WithBot` Phase instance, `phaseUpAndOver`, is in
   `ZeroParadox/Multihomed/BoundaryOrder.lean`; the die atlas, its one-universe-up chart and its
-  failure to be small at its own level are in `ZeroParadox/Order/AtlasDie.lean`. The universe climb
-  as a construction iterated over levels is out of scope there too (`ZeroParadox/Order/Atlas.md`,
-  Fences).
+  failure to be small at its own level are in `ZeroParadox/Order/AtlasDie.lean`, with the climb, one
+  step at each level (`climb`, `climb_strict`); towers of refinements as atlases are in
+  `ZeroParadox/Order/AtlasTower.lean`. One statement iterating the climb over all levels is out of scope
+  there too (`ZeroParadox/Order/Atlas.md`, Fences).
