@@ -986,18 +986,19 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 
 Each case's `_iff` pairs its ∀-closed principle with excluded middle, except case 1 (first row below), case 4 (the choice fragment), case 5
 (`ZermeloAC`), case 2 (weak excluded middle, given unique choice into `Bool`) and case 14 (its rows below);
-`machine_trichotomy_carrier_iff`, `covBy_Icc_eq_all_iff_em`, `kfinHereditary_all_iff_em` and `orbitStab_all_iff_em` are not §
-IV cases. Cases 3 and 12 reach excluded middle by new reductions, not converses of § IV's, which reach weak excluded middle.
-Case 8's equivalence of each of its four
+`sameRank_total_all_iff_em`, `machine_trichotomy_carrier_iff`, `covBy_Icc_eq_all_iff_em`, `kfinHereditary_all_iff_em` and
+`orbitStab_all_iff_em` are not § IV cases. Cases 3 and 12 reach excluded middle by new reductions, not converses of § IV's,
+which reach weak excluded middle. Case 8's equivalence of each of its four
 statements with Markov's principle is at § IV case 8. Proofs and footprints: `ZeroParadox/Category/ChoiceCalibration.lean`;
-cases 1, 14 and 15 and the continuity iff name their files. For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports`
-no choice-free converse is proved, so they are not calibrated. -/
+the rows of cases 1, 14 and 15, `sameRank_total_all_iff_em`, `orbitStab_all_iff_em` and the continuity iff name their files.
+For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports` no choice-free converse is proved, so they are not calibrated. -/
 
 -- Statement: case 1, comparability of well-orders, is excluded middle together with functional relation
 -- reification on well-ordered domains (`ZeroParadox/Category/ChoicePrices.lean`; the table of prices:
 -- `ZeroParadox/Category/ChoicePrices.md`).
 #check @ZeroParadox.ChoicePrices.comparable_iff
--- Statement: with the relation `SameRank` in place of an embedding, it is excluded middle.
+-- Statement: with the relation `SameRank` in place of an embedding, it is excluded middle
+-- (`ZeroParadox/Category/ChoicePrices.lean`).
 #check @ZeroParadox.ChoicePrices.sameRank_total_all_iff_em
 -- Statement: case 3, the cut-to-piece at ⊥, is excluded middle.
 #check @ZeroParadox.botCovered_botIntervalTwo_all_iff_em
@@ -1017,7 +1018,8 @@ no choice-free converse is proved, so they are not calibrated. -/
 #check @ZeroParadox.bot_covBy_top_two_all_iff_em -- Statement: case 13 is excluded middle
 -- Statement: case 15 is excluded middle (`ZeroParadox/Category/ChoicePerCarrier.lean` § VI).
 #check @ZeroParadox.PerCarrier.descentAt_all_iff_em
-#check @ZeroParadox.PerCarrier.orbitStab_all_iff_em -- Statement: so is its stopping step
+-- Statement: so is its stopping step (`ZeroParadox/Category/ChoicePerCarrier.lean` § VI).
+#check @ZeroParadox.PerCarrier.orbitStab_all_iff_em
 #check @ZeroParadox.covBy_Icc_eq_all_iff_em -- Statement: beside case 3, `CovBy.Icc_eq` is excluded middle
 -- Statement: case 2, given unique choice into `Bool`, is weak excluded middle.
 #check @ZeroParadox.fixedPointFree_all_iff_wem_of_uniqueChoice
