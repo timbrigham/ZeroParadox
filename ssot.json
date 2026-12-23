@@ -126499,6 +126499,22 @@
           "run_id": "rc-d7091882-DCBP1-2026-11-21"
         },
         {
+          "blind_reading": "On the 2-adic projective line, x to 1/x restricted to {infinity, 0} is that transposition, as an equality of functions. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.poleOrbitSwap_eq_poleOrbitSwapG",
+          "elaborated_type": "ZeroParadox.poleOrbitSwap = ZeroParadox.poleOrbitSwapG 0",
+          "git_blob_id": "9b050d2d4f90f90fd003dce1bb653e039005d458",
+          "id": "45fc3d15-6821-5a5f-8c1d-f09e26214b5d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 267,
+          "line_sha256": "f74ae71aae991488c3c474216cf838a938276bae5b87bc24b44066f248ed06ed",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "5ea50916-6dba-4062-9d48-2312f2aed71a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r0"
+        },
+        {
           "blind_reading": "cornerId is injective and zero is entered only from, and steps only to, itself.",
           "decl": "example@L1729",
           "elaborated_type": "Function.Injective ZeroParadox.Pole.cornerId ∧\n  (∀ (a : ZeroParadox.Pole),\n      (ZeroParadox.Motion.ofFun ZeroParadox.Pole.cornerId).step a ZeroParadox.Pole.zero → a = ZeroParadox.Pole.zero) ∧\n    ∀ (b : ZeroParadox.Pole),\n      (ZeroParadox.Motion.ofFun ZeroParadox.Pole.cornerId).step ZeroParadox.Pole.zero b → b = ZeroParadox.Pole.zero",
@@ -269635,6 +269651,22 @@
           "run_id": "rc-6749c34a-DIEP6-2026-11-20"
         },
         {
+          "blind_reading": "For any type X and point x0, a self-map of the two-point set {infinity, x0} in the one-point extension of X agrees at every point with the transposition iff it has no fixed point. []",
+          "decl": "ZeroParadox.forall_eq_poleOrbitSwapG_iff",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X) (f : ↑(ZeroParadox.poleOrbitG x₀) → ↑(ZeroParadox.poleOrbitG x₀)), (∀ (s : ↑(ZeroParadox.poleOrbitG x₀)), f s = ZeroParadox.poleOrbitSwapG x₀ s) ↔ ∀ (s : ↑(ZeroParadox.poleOrbitG x₀)), f s ≠ s",
+          "git_blob_id": "9b050d2d4f90f90fd003dce1bb653e039005d458",
+          "id": "95317529-0761-5342-b0a2-3d172ee33856",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 180,
+          "line_sha256": "1d387858baceef724cfef00d2e2c0902d2e7206535752966ebd3c29f29c89c10",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "d5c46a14-9ca9-48a4-977f-0cf9c9a50783",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r0"
+        },
+        {
           "blind_reading": "projection: the underlying function carries steps to steps (strict map structure).",
           "decl": "ZeroParadox.Motion.Hom.map_step",
           "elaborated_type": "∀ {α : Type u_1} {β : Type u_2} {M : ZeroParadox.Motion α}\n  {N : ZeroParadox.Motion β} (self : M.Hom N) {a b : α}, M.step a b → N.step (self.toFun a) (self.toFun b)",
@@ -331761,6 +331793,22 @@
           "registry_id": "06c269b0-69af-406b-a8b3-dae9fa3fb0da",
           "registry_id_reason": null,
           "run_id": "bd-B24-2026-11-16"
+        },
+        {
+          "blind_reading": "The quotient of {infinity, 0} by 1/x has no section with values fixed by 1/x; the type of poleOrbitSwap_no_invariant_section. [propext, Classical.choice, Quot.sound]",
+          "decl": "example@L278",
+          "elaborated_type": "¬∃ s, (∀ (q : Quot (ZeroParadox.SwapRel ZeroParadox.poleOrbitSwap)), Quot.mk (ZeroParadox.SwapRel ZeroParadox.poleOrbitSwap) (s q) = q) ∧ ∀ (q : Quot (ZeroParadox.SwapRel ZeroParadox.poleOrbitSwap)), ZeroParadox.poleOrbitSwap (s q) = s q",
+          "git_blob_id": "9b050d2d4f90f90fd003dce1bb653e039005d458",
+          "id": "b6a8da48-ec17-55b8-913d-3305fd235297",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 278,
+          "line_sha256": "3e5eafe9eb4d9d8f6fc39c3b24815e3e9f26829c89e4b0be2aa767600ed9e2e4",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r0"
         },
         {
           "blind_reading": "Every ordinal o is the coerced bottom of some o-dependent subtype (the printed coercion hides the type; read as the bottom of the up-set of o).",
@@ -420350,6 +420398,22 @@
           "run_id": "rc-0070f2e0-DCBP1-2026-11-21"
         },
         {
+          "blind_reading": "On three points uniqueness fails: two different self-maps without fixed points exist. [propext, Classical.choice, Quot.sound]",
+          "decl": "example@L196",
+          "elaborated_type": "∃ f g, (∀ (x : Fin 3), f x ≠ x) ∧ (∀ (x : Fin 3), g x ≠ x) ∧ f ≠ g",
+          "git_blob_id": "9b050d2d4f90f90fd003dce1bb653e039005d458",
+          "id": "dfcc1f1f-d4cd-55a0-b56c-32e0f09e684c",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 196,
+          "line_sha256": "52f356bcad69d2b785a472166bc44556a9d408997c1eb0f6ff42b9d15d202f84",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r0"
+        },
+        {
           "blind_reading": "A predicate on types: every Boolean predicate is true somewhere or false everywhere (LPO for X).",
           "decl": "ZeroParadox.Omniscient",
           "elaborated_type": "Type u → Prop",
@@ -482354,6 +482418,72 @@
           "signature": "ZeroParadox.ftd_of_cantorContinuousIffSupports and ZeroParadox.ftd_iff_ucDecBarred, #check'd at L1052 and L1053"
         },
         {
+          "decl": "§ I.b header comment",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "cfdea2ff992e7a8e5761599dd391b4b3e4eafbb856ec9f3d2f99641a4e0f1508",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "ad54cf3f1a567a6a8dcf3fc42dd7aad8a634f3a888288eb3b8c04ded5b39cf67",
+              "reason": "ordinary (other): The example is a control on Fin 3, not one of the selection results the sentence is about, and those measure no axioms.",
+              "utc": "2026-12-23T13:08:08+00:00"
+            }
+          ],
+          "git_blob_id": "9b050d2d4f90f90fd003dce1bb653e039005d458",
+          "id": "gate-reconstruct-2026-12-23-polebridge-r0#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "True of every named § I.a constant, not of the new control example at L196, which is in § I.a and measures propext, Classical.choice, Quot.sound (no #print axioms line shows it). The footprint is the proof's: with fun h => absurd (congrFun h 0) (by decide) for the last by decide, the same statement measures [propext] (elaborated by the reader and by the caller). L81-82 (\"they are axiom-free\") is touched the same way.",
+          "line": 211,
+          "line_sha256": "cfdea2ff992e7a8e5761599dd391b4b3e4eafbb856ec9f3d2f99641a4e0f1508",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "§ I.a, the carrier abstracted, is\naxiom-free, the swap included",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r0",
+          "signature": "example@L196 : ∃ f g, (∀ (x : Fin 3), f x ≠ x) ∧ (∀ (x : Fin 3), g x ≠ x) ∧ f ≠ g [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "§ V header comment",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "3d4a30df7a7a945159bec25b8988e08deedbc8f95211b9c2534bf1591e93bab4",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "298c6ff383790e2dea7ae304acc7313d300779825a34360aca2bc96507a795ec",
+              "reason": "ordinary (other): A count in a header; no mathematical statement is affected, and each new row carries its own backed gloss.",
+              "utc": "2026-12-23T13:08:08+00:00"
+            }
+          ],
+          "git_blob_id": "ba70b64f7eacaaf23af49ec6fbf6b983da0c10ab",
+          "id": "gate-reconstruct-2026-12-23-polebridge-r0#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "The block now ends with four such rows; the two added by this commit do not state the split and are neither counted nor named. Accurate at d0b87a72.",
+          "line": 915,
+          "line_sha256": "3d4a30df7a7a945159bec25b8988e08deedbc8f95211b9c2534bf1591e93bab4",
+          "path": "ZeroParadox/Category/ChoiceCannotBe.lean",
+          "prose": "and ends with two rows that do not state the split:\nthat section lemma at the pole orbit of `Sphere`, and support as dependence for tests on tapes.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r0",
+          "signature": "#check rows L981 poleOrbitSwap_no_invariant_section, L983 poleOrbitSwap_eq_poleOrbitSwapG, L985 forall_eq_poleOrbitSwapG_iff, L987 supports_iff_dependsOn"
+        },
+        {
           "decl": "example@L255",
           "diff_kind": "other",
           "dispositions": [
@@ -526007,6 +526137,34 @@
           "run_id": "gate-reconstruct-2026-12-22-case12-r3",
           "skipped": [],
           "started_utc": "2026-12-23T04:57:54+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "c9a940e4cde569d2e68f793543b0b75c3044172c",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "9b050d2d4f90f90fd003dce1bb653e039005d458",
+              "path": "ZeroParadox/Valuation/PoleChartSelection.lean"
+            },
+            {
+              "git_blob_id": "ba70b64f7eacaaf23af49ec6fbf6b983da0c10ab",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-23T13:08:08+00:00",
+          "line_sha256": "83c10ba442f8a6c6cf94b2a97168fbda824c9dbd186ffd0eb98c6b2e995d2110",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "961b4ceb6efd31680c90f924b998803ad853fb08",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/961b4ceb6efd31680c90f924b998803ad853fb08.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-23-polebridge-r0",
+          "skipped": [],
+          "started_utc": "2026-12-23T12:57:11+00:00"
         }
       ],
       "schema_version": "1"

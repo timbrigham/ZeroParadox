@@ -173,9 +173,11 @@ theorem poleOrbitSwapG_ne {X : Type*} (x₀ : X) (s : ↥(poleOrbitG x₀)) :
   · exact infty_ne_floorG x₀ h'
 
 /-- `Statement:` a self-map of the pole orbit agrees with the swap at every point iff it fixes no point.
-`Reading:` an elementary fact about two points, not new here. In Lean, for permutations of `Fin 2`:
-google-deepmind/formal-papers@147a587f, `Equiv.Perm.mem_derangements_fin_two_iff`; in Agda, for the
-swap of any two-element type: UniMath/agda-unimath@6ccc9c78, `compute-swap-2-Element-Type` and
+`Reading:` an elementary fact about two points, not new here. On paper: Mangel and Rijke,
+arXiv:2301.10011v1, p. 5, the uniqueness step in the proof of Proposition 11. In Lean, for
+permutations of `Fin 2`: google-deepmind/formal-papers@147a587f,
+`Equiv.Perm.mem_derangements_fin_two_iff`; in Agda, for the swap of any two-element type:
+UniMath/agda-unimath@6ccc9c78, `compute-swap-2-Element-Type` and
 `has-no-fixed-points-swap-2-Element-Type` (sources read, not elaborated here). -/
 theorem forall_eq_poleOrbitSwapG_iff {X : Type*} (x₀ : X)
     (f : ↥(poleOrbitG x₀) → ↥(poleOrbitG x₀)) :
@@ -193,8 +195,12 @@ theorem forall_eq_poleOrbitSwapG_iff {X : Type*} (x₀ : X)
 
 -- Statement: CONTROL: on three points the map is not determined: two self-maps, neither with a fixed
 -- point, that differ.
-example : ∃ f g : Fin 3 → Fin 3, (∀ x, f x ≠ x) ∧ (∀ x, g x ≠ x) ∧ f ≠ g :=
-  ⟨fun x => x + 1, fun x => x + 2, by decide, by decide, by decide⟩
+example : ∃ f g : Option Bool → Option Bool, (∀ x, f x ≠ x) ∧ (∀ x, g x ≠ x) ∧ f ≠ g :=
+  ⟨fun | .none => .some true | .some true => .some false | .some false => .none,
+    fun | .none => .some false | .some false => .some true | .some true => .none,
+    fun | .none => nofun | .some true => nofun | .some false => nofun,
+    fun | .none => nofun | .some true => nofun | .some false => nofun,
+    fun h => nomatch congrFun h .none⟩
 
 /-- `Statement:` footprint-attribution control for § I.b's `poleOrbitSwap_no_invariant_section` (its
 conclusion holds): on the pole orbit of any `OnePoint X`, no section of the quotient by the swap is

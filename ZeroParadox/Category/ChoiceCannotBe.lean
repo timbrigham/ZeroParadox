@@ -912,8 +912,9 @@ example : ∀ (α : Type) [PartialOrder α] [WellFoundedGT α], ZeroParadox.PerC
 Each row before the Brouwerian-counterexample `Reading:` pairs a uniform principle's reduction with
 a per-instance member, except the corner row, whose second member is a classical proof; the block
 after that `Reading:` states the split as symmetry, with no reduction (the supports of selectors and
-the section fixed by no fixed-point-free map), and ends with two rows that do not state the split:
-that section lemma at the pole orbit of `Sphere`, and support as dependence for tests on tapes.
+the section fixed by no fixed-point-free map), and ends with rows that do not state the split:
+that section lemma at the pole orbit of `Sphere`, which map the swap there is and what determines
+it, and support as dependence for tests on tapes.
 Pointers only; the uniform legs proved by anonymous `example` are cited by section. -/
 
 -- Statement: chart selection: free given a point (`chart_selection_is_freeG`, § I); uniform at the

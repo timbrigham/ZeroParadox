@@ -108,7 +108,9 @@ control `ContinuousIffSupportsStatement` measures `[propext, Classical.choice, Q
 by `Continuous` on `ℕ → Bool`, not by compactness. Each direction's statement mentions `Continuous`
 on `ℕ → Bool` too, and `continuous_of_prefixDetermined`, which uses no compactness, measures the same
 triple. Which of the topology instances that `Continuous` reaches carry the choice is not attributed
-here, so no single instance is named as its source; a choice-free restatement is not attempted.
+here, so no single instance is named as its source. The statement over hand-built topologies,
+`CantorContinuousIffSupports` (`ZeroParadox/Category/ChoiceCantorTopology.lean` § II), measures no
+axioms; its proof there, `cantorContinuousIffSupports_classical` (§ IV), measures the triple.
 
 ## Prior art
 
