@@ -218,6 +218,12 @@ code search only. HoTT/Coq-HoTT was not part of the pattern search; the file cit
 * In Rocq: `RelationalChoice_on` and `fun_choice_iff_rel_choice_and_functional_rel_reification`, in the standard library's
   `theories/Logic/ChoiceFacts.v` (read at `f9dc4743`), and Fact 27, p. 5:12, of the FSCD paper.
   `zermeloAC_iff_relationalChoice_and_uniqueChoice` is that split with Zermelo's form in place of the functional one.
+* In Lean: google-deepmind/formal-papers-2024 at `386f845dce130a8604f86e8df99303918c544a9f`,
+  `arxiv/2404.18351/Papers/arxiv_2404_18351/MainTheorem.lean`, `dependentChoice_iff_choiceGraph_and_uniqueChoice`: the split for
+  families of types. Every family of nonempty types has a section, iff every such family has a total single-valued graph and unique
+  choice holds; unique choice there concludes that a section exists, not that it satisfies the relation. What differs here: the left
+  side is a choice function on the inhabited predicates of each type, and relational choice is between two types, not over a family.
+  Neither was derived from the other here.
 * In Lean: zwlgzwlg/Logical-Maps at `b14b597811df13d53cbf2413f20af4d5bc245c23`,
   `logical-maps/topics/classicism/lean/Classicism/Results/Records/Choice.lean`. Functional choice from relational choice and plenitude,
   which is unique choice (`relational_choice_and_plenitude_imply_functional_choice_r`), and back
@@ -240,4 +246,15 @@ the parts read of `ChoiceFacts.v`, `Diaconescu.v`, the FSCD paper, Martin-Löf's
 
 **The `NInf` row.** M. H. Escardó, TypeTopology `Taboos/LPO.lagda` (retrieved 2026-10-30): if the canonical map from ℕ + 𝟙 to ℕ∞ is an
 equivalence then LPO holds (`ι𝟙-is-equiv-gives-LPO`), and with function extensionality the converse (`LPO-gives-ι𝟙-is-equiv`). LPO there is a
-decision, data, so no second item appears. For the restriction in `DecidedSearchChoice`, compare Fact 30 of the FSCD paper.
+decision, data, so no second item appears.
+* With a bijection in place of an order isomorphism: C. Pradic, arXiv:2507.05028v2, § 1.1, p. 2, remarks that ℕ∞ ≅ ℕ is equivalent
+  to LPO. `nnnninfen` in `iset.mm` (J. Kingdon, 2025), at the commit cited under case 1, proves it as equinumerosity of ω and ℕ∞, in set
+  theory, crediting that remark.
+* For the restriction in `DecidedSearchChoice`, compare Fact 30 of the FSCD paper, and G. Vafeiadou, "A comparison of minimal systems for
+  constructive analysis", arXiv:1808.00383v1, Corollary 3.3, p. 8: over two systems of two-sorted intuitionistic arithmetic, countable
+  unique choice is equivalent to quantifier-free countable choice together with a schema, that every decidable predicate on ℕ has a
+  characteristic function. `DecidedSearchChoice` asks for a characteristic function of one predicate, on the tapes where it is decided.
+
+**"Every type that is not finite has a point".** A neighbour of `nonempty_of_not_finite_all_iff_em`: `exmidn0m` in `iset.mm`
+(J. Kingdon, 2023), at the same commit: `EXMID` iff every set is empty or inhabited. The hypothesis here is "not finite", and the
+statement ranges over types, not sets.
