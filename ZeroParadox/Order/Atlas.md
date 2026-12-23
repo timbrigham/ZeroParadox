@@ -34,8 +34,8 @@ point of its carrier. `Atlas.Via φ f a b` says that the path `f` of generators 
   Gershuni, arXiv:2612.11522v1, Observation 2.7 and Remark 2.8; in Lean, elazarg/multitubes at commit
   c9b71c59454cb06b6d60e0f966f2ac9dc85b59d0, `Transport.isSection_iff_pathFunctor_section` and
   `IsSection.holonomy_eq`; in Rocq, `tuple_compat_paths` and `tuple_iso` in jwiegley/category-theory at
-  commit 07b6166e (`Instance/Sets/Cone.v`); and Fong and Spivak, *Seven Sketches in Compositionality*,
-  arXiv:1803.05316, Theorem 3.95. These were read, not elaborated here. What is added is the instances
+  commit 07b6166e (`Instance/Sets/Cone.v`); and, for the first fact over a finite graph, Fong and
+  Spivak, *Seven Sketches in Compositionality*, arXiv:1803.05316, Theorem 3.95. These were read, not elaborated here. What is added is the instances
   `twoAtlas_sections_empty` and `dieAtlas_sections_empty`.
 - The category of elements is the Grothendieck construction of a `Type`-valued functor. The same object
   is formalized in Agda (`agda-categories`, `Categories.Category.Construction.Elements`), in Rocq
@@ -117,5 +117,6 @@ point of its carrier. `Atlas.Via φ f a b` says that the path `f` of generators 
   `not_small_type` (`Mathlib/Logic/Small/Defs.lean`); in Agda, `Lift-doesnt-have-section` in
   martinescardo/TypeTopology at commit 604f15d8 (`BuraliForti.lagda`; Bezem, Coquand, Dybjer and
   Escardó). What is added is the instance for `DieAtlas`.
-- Towers of refinements as atlases: `ZeroParadox/Order/AtlasTower.lean`.
+- Carrier enrichment as an inverse system, a tower of refinements read as an atlas:
+  `ZeroParadox/Order/AtlasTower.lean`.
 - Out of scope: one statement iterating the climb over all levels.
