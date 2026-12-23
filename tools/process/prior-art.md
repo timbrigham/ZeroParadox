@@ -25,8 +25,7 @@ described longhand ("critical slowing down").
 ## 2. The three-step check
 
 **0. Name the FIELD that owns the claim, before phrasing a query**, and search in that field's own
-vocabulary as well as ours. Then follow the nearest neighbour's citations both ways: what it cites, and
-what cites it. Measured 2026-12-22: "comparability of well orderings is equivalent to unique choice" did
+vocabulary as well as ours. Then follow citations both ways, § 2-CS step 6a. Measured 2026-12-22: "comparability of well orderings is equivalent to unique choice" did
 not return Kihara, Marcone and Pauly, arXiv:1812.01549, Theorem 5.5, which says that about countable well
 orderings in Weihrauch degrees. A neighbouring paper led to it.
 
@@ -141,10 +140,29 @@ paragraph and widened past Lean, because that is where the misses below came fro
    by each query string, its hit count, its `incomplete_results` flag, and every repository read at
    its commit. Worked format: `ZeroParadox/Category/WellFoundedCoalgebra.md`, "Prior formalization".
    Never "absent", never "none exists".
+6a. **FOLLOW CITATIONS BOTH WAYS, from two papers per claim:** the nearest paper located, and the ORIGINAL
+   source of the result, the one the nearest papers credit. Read what each cites and what cites it. The
+   original matters more: its citing list is where a restatement in another field turns up. OpenAlex, by
+   title: `https://api.openalex.org/works?search=<title>` gives the work's id, then
+   `https://api.openalex.org/works?filter=cites:<id>&per-page=200`. Semantic Scholar, by arXiv number:
+   `https://api.semanticscholar.org/graph/v1/paper/arXiv:<id>/citations?fields=title,year,externalIds&limit=500`,
+   and `/references` for the other direction. Check that the title returned is the paper you meant; both
+   indexes have gaps, and HTTP 429 means wait and retry. Record it as the `citations` rung: each paper, what it
+   cites, what it is cited by, with counts. Measured 2026-12-22: the citing list of Friedman and Hirst, *Weak
+   comparability of well orderings and reverse mathematics* (1990), contains arXiv:1812.01549; the lists of
+   three later neighbours, arXiv:1009.1528, 2104.02549 and 2208.03844, do not.
+6b. **WRITE EVERY LEAD DOWN WHEN YOU SEE IT**, in the search note, before the next query:
+   `| lead | claim | seen in | status | reason |`. A lead is any returned paper, repository or declaration
+   whose title or snippet is in the field that owns the claim, or uses the claim's own terms, whichever step
+   returned it. Status starts NOT OPENED and ends OPENED, with what it states and where, or DISMISSED, with a
+   reason about this claim. "Classical" or "another field" is not a reason by itself: say what the paper states.
+   Measured 2026-12-22: a replayed search was shown arXiv:1812.01549 twice, opened it neither time and did not
+   mention it, and the check passed.
 7. **AN UNFINISHED SEARCH BLOCKS THE BUILD.** The search note carries one table,
    `| claim | rung | status | evidence |`, with a row for every claim at every rung `prior_art_repos.py`
    names. Status is FOUND, NULL, N/A or NOT RUN, and the evidence cell says what was run or why it does
-   not apply. `python tools/verify/prior_art_repos.py check <note>` must exit 0 before the first line of
+   not apply. The leads table of step 6b goes in the same note; a lead still NOT OPENED, or a FOUND with no lead
+   beside it, fails the check. `python tools/verify/prior_art_repos.py check <note>` must exit 0 before the first line of
    Lean. A timeout, a refusal or a rate limit is NOT RUN: retry it. If a service stays down, ask Tim;
    WAIVED carries his words. Measured 2026-12-21: a note recorded that its formal phrasings had timed out
    and that "a gate should re-run it", the build went ahead, and the gate failed it.

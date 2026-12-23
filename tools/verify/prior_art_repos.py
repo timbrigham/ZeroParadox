@@ -5,8 +5,10 @@
                    puts it on the list.
   queries TERM...  the same list packed into GitHub code-search queries, several `repo:` qualifiers each.
                    Rewrites the public page too, so a search never leaves it behind.
-  check NOTE.md    reads the note's `| claim | rung | status | evidence |` table. Exit 1 when a required
-                   rung is missing, NOT RUN, or has no evidence for some claim. Exit 3 when there is no table.
+  check NOTE.md    reads the note's `| claim | rung | status | evidence |` table and its
+                   `| lead | claim | seen in | status | reason |` table. Exit 1 when a required rung is missing,
+                   NOT RUN, or has no evidence for some claim, or when a lead is neither OPENED nor DISMISSED
+                   with a reason. Exit 3 when there is no rung table.
   page             writes the public page, `tools/process/related-projects.md`. With --check, writes
                    nothing, runs the controls, and exits 1 when one fails or the page is out of date.
   selftest         controls.
@@ -15,7 +17,7 @@ A backticked `owner/name` with no link and no commit is POSSIBLE: printed apart 
 GitHub ignores a `repo:` that does not exist (measured 2026-12-22).
 
 CANNOT SEE: a repository named only in prose, with no backticks, link or commit; whether a
-search was a good one. Exit 0 from `check` says every rung was answered. It never says nothing exists. Code search reads each default branch now, not the commit we cited, and it skips
+search was a good one; a lead nobody wrote down. Exit 0 from `check` says every rung was answered. It never says nothing exists. Code search reads each default branch now, not the commit we cited, and it skips
 large files: `metamath/set.mm` returns nothing for a theorem it contains, so that rung is a download.
 """
 import json
@@ -45,8 +47,11 @@ NOT_REPO_OWNERS = {'timbrigham', 'sponsors', 'copilot'}
 FILE_SUFFIX = re.compile(r'\.(?:lean|md|py|v|lagda|agda|thy|json|yml|pdf|txt|tex|yaml|c)$', re.I)
 
 RUNGS = ('corpus', 'mathlib', 'field', 'papers', 'code-search', 'known-repos', 'metamath',
-         'theoremsearch', 'theoremsearch-formal', 'reservoir', 'web')
+         'theoremsearch', 'theoremsearch-formal', 'reservoir', 'web', 'citations')
 DONE = {'FOUND', 'NULL', 'N/A', 'WAIVED'}
+RUNG_HEAD = ['claim', 'rung', 'status', 'evidence']
+LEAD_HEAD = ['lead', 'claim', 'seen in', 'status', 'reason']
+LEAD_DONE = {'OPENED', 'DISMISSED'}
 
 
 def is_path(name):
@@ -141,20 +146,42 @@ def pack(names, term):
     return out + [cur] if cur != term else out
 
 
-def judge(text):
-    """(claims, problems, notes). claims is None when there is no table."""
+def table_rows(text, head):
+    """Rows of every table with this header, in order."""
     rows, inside = [], False
     for line in text.splitlines():
         cells = [c.strip() for c in line.strip().strip('|').split('|')] if line.strip().startswith('|') else []
-        if [c.lower() for c in cells[:4]] == ['claim', 'rung', 'status', 'evidence']:
+        if [c.lower() for c in cells[:len(head)]] == head:
             inside = True
-        elif inside and not cells:
+        elif not cells:
             inside = False
         elif inside and not set(''.join(cells)) <= set('-: '):
             rows.append(cells)
+    return rows
+
+
+def judge_leads(text, found):
+    """Problems in the leads table. `found` is the claims with a FOUND rung; each needs a lead."""
+    problems, covered = [], set()
+    for c in table_rows(text, LEAD_HEAD):
+        if len(c) != 5:
+            problems.append('lead row has %d cells, not 5: %s' % (len(c), ' | '.join(c)[:80]))
+            continue
+        lead, claim, seen_in, status, reason = c
+        covered |= {claim} | {x.strip() for x in claim.split(',')}
+        if status.upper() not in LEAD_DONE:
+            problems.append('lead %s is %s, not OPENED or DISMISSED' % (lead[:70], status or 'blank'))
+        elif not (lead and claim and seen_in and reason):
+            problems.append('lead %s has an empty cell' % (lead[:70] or '(unnamed)'))
+    return problems + ['%s: a rung says FOUND and no lead names this claim' % c for c in found if c not in covered]
+
+
+def judge(text):
+    """(claims, problems, notes). claims is None when there is no rung table."""
+    rows = table_rows(text, RUNG_HEAD)
     if not rows:
         return None, [], []
-    problems, notes, seen = [], [], {}
+    problems, notes, seen, found = [], [], {}, []
     for c in rows:
         if len(c) != 4:
             problems.append('row has %d cells, not 4: %s' % (len(c), ' | '.join(c)[:80]))
@@ -167,9 +194,15 @@ def judge(text):
             problems.append('%s: %s is %s' % (claim, rung, status or 'blank'))
         elif not evidence:
             problems.append('%s: %s says %s with no evidence' % (claim, rung, status))
+        elif rung == 'citations' and status in ('FOUND', 'NULL') and not (
+                re.search(r'\bcites\b', evidence, re.I) and re.search(r'\bcited by\b', evidence, re.I)):
+            problems.append('%s: citations evidence must give both directions, "cites" and "cited by"' % claim)
         elif status in ('WAIVED', 'N/A'):
             notes.append('%s: %s %s: %s' % (claim, rung, status, evidence))
+        if status == 'FOUND' and claim not in found:
+            found.append(claim)
         got.add(rung)
+    problems += judge_leads(text, found)
     for claim, got in seen.items():
         problems += ['%s: %s has no row' % (claim, r) for r in RUNGS if r not in got]
     return len(seen), problems, notes
@@ -177,7 +210,10 @@ def judge(text):
 
 def selftest():
     full = '| claim | rung | status | evidence |\n|---|---|---|---|\n' + ''.join(
-        '| 1 | %s | NULL | q |\n' % r for r in RUNGS)
+        '| 1 | %s | NULL | %s |\n' % (r, 'P cites 3; cited by 4' if r == 'citations' else 'q') for r in RUNGS)
+    hit = full.replace('| web | NULL', '| web | FOUND')
+    leads = '\n| lead | claim | seen in | status | reason |\n|---|---|---|---|---|\n'
+    good = leads + '| Paper A | 1, 2 | web | OPENED | Theorem 3 |\n| Paper B | 1 | web | DISMISSED | finite orders only |\n'
     here = Path(__file__)
     waived = full.replace('| web | NULL', '| web | WAIVED')
     packed = pack(['o%d/%s' % (i, 'r' * 40) for i in range(12)], 'term')
@@ -211,9 +247,16 @@ def selftest():
             ('no evidence', full.replace('| web | NULL | q |', '| web | NULL |  |')),
             ('a second claim with one row', full + '| 2 | web | NULL | q |\n'),
             ('no table', 'prose only'),
+            ('citations in one direction', full.replace('P cites 3; cited by 4', 'P cites 3')),
+            ('FOUND with no leads table', hit),
+            ('FOUND, leads name another claim', hit + leads + '| Paper A | 2 | web | OPENED | Theorem 3 |\n'),
+            ('a lead not opened', hit + good + '| Paper C | 1 | web | NOT OPENED | later |\n'),
+            ('a lead with a blank status', hit + good + '| Paper C | 1 | web |  | x |\n'),
+            ('a lead dismissed with no reason', hit + good + '| Paper C | 1 | web | DISMISSED |  |\n'),
         ], unfinished, True, 'FAIL'),
         ('  MUST SUPPRESS: an unfinished search', [
             ('every rung answered', full),
+            ('FOUND, every lead settled', hit + good),
             ('a waiver', waived),
         ], unfinished, False, 'FAIL'),
         ('  Must hold: list, page and queries', [
@@ -251,7 +294,7 @@ def main(argv):
         for p in problems:
             print('  OPEN  ' + p)
         print('%d claims, %d rungs each, %d open. %s' % (claims, len(RUNGS), len(problems),
-              'Do not build yet.' if problems else 'Every rung answered; a null is still uninformative.'))
+              'Do not build yet.' if problems else 'Every rung and lead answered; a null is still uninformative.'))
         return 1 if problems else 0
     if cmd == 'page':
         check = argv[1:] == ['--check']
