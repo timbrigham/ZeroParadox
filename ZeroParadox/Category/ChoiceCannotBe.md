@@ -330,7 +330,7 @@ principle uniformly is Diener § 7.1, the diagram on p. 101 (RUSS satisfies MP a
 | 9 | case 9 over every motion on `α`, `RunCloseThree α` | implied by `¬¬`-stability of `Three α`; implies `PartialThird α` | one way each; exact at `Bool ⊕ PLift q`, where it is `¬¬ q → q` | `runCloseThree_of_dne_three`, `partialThird_of_runCloseThree`, `runCloseThree_sumPLift_iff` |
 | 10 | `flipLoops` is an involution | `¬¬`-stability of `SoleSelf`, decided at self-members | exact | `flipLoops_flipLoops_carrier_iff` |
 | 11 | on a finite carrier, not accessible iff a cycle below | `¬¬`-stability of `CycleBelow` | exact per relation and point | `not_acc_iff_nn_cycleBelow`, `s11_iff_stable` |
-| 12 | an invariant set is a subsingleton or infinite | for each admissible map, equality with its fixed point decided, and a subsingleton carrier or weak excluded middle | exact | `d12At_iff`, `d12_iff`, `d12_iff_decided_subsingleton` |
+| 12 | an invariant set is a subsingleton or infinite | for each admissible map, equality with its fixed point decided, and a subsingleton carrier or weak excluded middle | exact | `d12At_iff`, `d12_iff`; as a decided "is a subsingleton", `d12_iff_decided_subsingleton` |
 | 13 | under `⊥ ⋖ ⊤` in `β`, every point of `β` is ⊥ or ⊤ | decided equality | exact, no axioms | `two_iff_decEq`, `b13_iff_decEq` |
 | 15 | `descent_lands`'s conclusion at one order | a stopping step; on a well-founded order, Markov's principle along orbits | exact | `descentAt_iff_orbitStab`, `orbitStab_iff_orbitMP` |
 | data axis | a decision of every proposition | excluded middle plus unique choice into `Bool` | exact; in omega_codex, above | `decAll_iff_em_and_ucBool`, `ucBool_iff_decidedChoice_all` |
@@ -347,8 +347,9 @@ is at the last `Reading:` of § II of `ZeroParadox/Category/ExcludedMiddleBridge
 
 **Case 12, at one map.** `d12At_iff` puts no hypothesis on the equality of the carrier, and
 `d12At_iff_of_eventuallyPeriodic` has the same equivalence for a map that need not be one-to-one, with a fixed point and no
-other eventually periodic point. The device in its forward half, a set
-defined with a proposition, is standard (Diener, *Constructive Reverse Mathematics*, arXiv:1804.05495v3, proof of Prop 1.1.1, p. 11). Neighbours, cited, not claimed:
+other eventually periodic point. The device that gives weak excluded middle in its forward half, a set defined with a
+proposition, is standard (Diener, *Constructive Reverse Mathematics*, arXiv:1804.05495v3, proof of Prop 1.1.1, p. 11); the decided
+equality comes from an orbit instead (`decided_and_of_d12At`). Neighbours, cited, not claimed:
 * zariuq/MeTTapedia at `adf800a1698f7b77b2258f08e96b78fa3ba36ec1`,
   `lean/mettapedia/Mettapedia/OSLF/NativeTypes/GeneratedLogic/SetMembershipExcludedMiddle.lean` (read, not type-checked):
   `emptyOrNonEmpty_weakMiddle_proofTerms`, at each hereditary term with a member (`IsHF`), the sentence that every split of the set
@@ -361,8 +362,8 @@ defined with a proposition, is standard (Diener, *Constructive Reverse Mathemati
   maps into it, and no map of the set to itself is given.
 * T. de Jong, arXiv:2106.05064v5, Prop 22, p. 7: in a nontrivial pointed dcpo, if equality with the least element is decidable then weak
   excluded middle follows.
-* T. de Jong and M. H. Escardó, arXiv:2102.08812, Thm 37, p. 10: there is a nontrivial locally small δ-complete poset with
-  decidable equality iff weak excluded middle holds.
+* T. de Jong and M. H. Escardó, arXiv:2102.08812v5, Thm 37, p. 10: for a universe 𝓥, there is a nontrivial locally
+  small `δ_𝓥`-complete poset with decidable equality iff weak excluded middle in 𝓥 holds.
 
 Neither `d12At_iff` nor `d12At_iff_of_eventuallyPeriodic` was located outside this project as of 2026-12-22, searched in Mathlib (`exact?` included),
 theoremsearch, LeanExplore, the Reservoir index, GitHub code search in Lean, Agda, Rocq and Isabelle, Metamath's `iset.mm`, the open web, and the citations
@@ -443,7 +444,8 @@ For case 10 at `selfQ q`, which is `¬¬ q → q` (`flipLoops_selfQ_iff`), a uni
 `Higgs/Rigidity.lagda` at `c3bb0ec5` (read, not type-checked; cited, not claimed): an automorphism of `Ω` other than the
 identity gives excluded middle (`Ω-automorphism-distinct-from-𝕚𝕕-gives-EM`). That file attributes its main lemma to
 D. Higgs and cites P. T. Johnstone (1979) and P. Freyd (1987); neither was read here.
-Case 10 for any two subsets: `ZeroParadox/Category/ShapeSwap.md`.
+The law of case 10 for two subsets `A` and `B`, either different and both inhabited, or `A` empty and `B` inhabited:
+`ZeroParadox/Category/ShapeSwap.md`.
 
 **Escapes.** Case 2: one isolated point (`fpf_of_isolated`), taken as data (`Isolated`), so it is compared with
 `DecidableEq` and not with the proposition `DecEqP`. Case 3: decided equality on the down-set of one cover
