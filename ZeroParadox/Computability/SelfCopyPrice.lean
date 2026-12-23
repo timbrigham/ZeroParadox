@@ -408,14 +408,16 @@ theorem seqIndex_some {x : α} {n : ℕ} (h : seqIndex d e x = some n) : e n = x
     rw [← this]; exact @Nat.find_spec _ (fun n => d (e n = x)) k
   | isFalse k => rw [hd] at h; cases h
 
-/-- `Statement:` `α ⊕ ℕ` into `α`: `e n` goes to `e (2 * n)`, `n` in ℕ to `e (2 * n + 1)`, the rest stays. -/
+/-- `Statement:` `α ⊕ ℕ` into `α`: for `e` one-to-one, `e n` goes to `e (2 * n)`, `n` in ℕ to `e (2 * n + 1)`, and
+the rest stays. -/
 def absorbTo : α ⊕ ℕ → α
   | .inl x => match seqIndex d e x with
     | some n => e (2 * n)
     | none => x
   | .inr n => e (2 * n + 1)
 
-/-- `Statement:` `α` into `α ⊕ ℕ`: `e (2 * n)` goes to `e n`, `e (2 * n + 1)` to `n` in ℕ, the rest stays. -/
+/-- `Statement:` `α` into `α ⊕ ℕ`: for `e` one-to-one, `e (2 * n)` goes to `e n`, `e (2 * n + 1)` to `n` in ℕ, and
+the rest stays. -/
 def absorbFrom (x : α) : α ⊕ ℕ :=
   match seqIndex d e x with
   | some n => if n % 2 = 0 then .inl (e (n / 2)) else .inr (n / 2)
@@ -813,8 +815,8 @@ variable (em : ExcludedMiddle) (h1 : ∀ A e, A e → s A e)
   (h2 : ∀ A B : E → Prop, (∀ e, A e → B e) → (∀ e, B e → s A e) → B = A ∨ B = s A)
 include em h1 h2
 
-/-- `Statement:` if `s` only adds and nothing lies strictly between `A` and `s A`, then for generated `A` and `B`,
-`B ⊆ A` or `s A ⊆ B`. -/
+/-- `Statement:` given excluded middle, if `s` only adds and nothing lies strictly between `A` and `s A`, then for
+generated `A` and `B`, `B ⊆ A` or `s A ⊆ B`. -/
 theorem closedTower_cmp {A : E → Prop} (hA : ClosedTower s A) :
     ∀ B, ClosedTower s B → (∀ e, B e → A e) ∨ (∀ e, s A e → B e) := by
   induction hA with
@@ -854,7 +856,7 @@ theorem closedTower_cmp {A : E → Prop} (hA : ClosedTower s A) :
       · exact Or.inr fun e he => ⟨B, hB, k e he⟩
       · exact Or.inl fun e ⟨B, hB, he⟩ => (ihD B hB).elim (fun l => l e he) fun l => absurd ⟨B, hB, l⟩ k
 
-/-- `Statement:` under the same hypotheses, any two generated predicates are comparable by inclusion. -/
+/-- `Statement:` under the same hypotheses, excluded middle included, any two generated predicates are comparable by inclusion. -/
 theorem closedTower_total {A B : E → Prop} (hA : ClosedTower s A) (hB : ClosedTower s B) :
     (∀ e, B e → A e) ∨ (∀ e, A e → B e) :=
   (closedTower_cmp s em h1 h2 hA B hB).imp id fun k e he => k e (h1 _ _ he)

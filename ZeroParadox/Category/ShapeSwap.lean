@@ -388,8 +388,8 @@ theorem same_step_iff_selfOnlyAt {α : Type*} (M : Motion α) (y : α) :
 example {α : Type*} (M : Motion α) (y : α) : Same (M.step y) (fun _ => False) ↔ M.NoStepAt y :=
   same_empty_iff _
 
-/-- `Statement:` at a point `y` of a motion on any carrier, exchanging the step sets `∅` and `{y}` undoes itself
-iff `SelfOnlyAt y` is `¬¬`-stable and, if `y` steps to some point, decided. -/
+/-- `Statement:` at a point `y` of a motion on any carrier, exchanging `∅` and `{y}` undoes itself at the step set
+of `y` iff `SelfOnlyAt y` is `¬¬`-stable and, if `y` steps to some point, decided. -/
 theorem motion_inv_iff {α : Type*} (M : Motion α) (y : α) :
     UndoesAt (fun _ => False) (· = y) (M.step y) ↔
       ((¬¬ M.SelfOnlyAt y → M.SelfOnlyAt y) ∧

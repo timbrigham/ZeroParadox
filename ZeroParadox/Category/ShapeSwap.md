@@ -24,7 +24,7 @@ gives the law.
 | shapes | the law at every subset | pointer |
 |---|---|---|
 | `∅` and an inhabited `B` | EM | `total_empty_iff_em` |
-| `{a}` and `{b}`, both points isolated (equality with each is decided) | WEM | `total_singletons_iff_wem` |
+| `{a}` and `{b}`, `a ≠ b`, both points isolated (equality with each is decided) | WEM | `total_singletons_iff_wem` |
 | `A` with two different points, `B` inhabited and different | EM | `total_twoPoint_iff_em` |
 | `∅` and `{0}` in ℕ, at the `Bool`-valued subsets only | WLPO | `decided_nat_iff_wlpo` |
 
@@ -86,7 +86,8 @@ of `∅` and a singleton on a finite type was already in this corpus (`flipCol_f
   `¬¬`-sheaf is decidable.
 * T. de Jong, arXiv:2301.12405v8, Theorem 6.2.24 (p. 140): for a universe 𝓥, there is a nontrivial locally small `δ_𝓥`-complete
   poset with decidable equality iff WEM holds in 𝓥. In Lean: google-deepmind/formal-papers-2023 at `b8813007`,
-  `arxiv/2301.12405/Papers/arxiv_2301_12405/PredicativityPosets.lean`, `nontrivial_decEq_iff_weakExcludedMiddle`.
+  `arxiv/2301.12405/Papers/arxiv_2301_12405/PredicativityPosets.lean`, `nontrivial_decEq_iff_weakExcludedMiddle`;
+  its proof uses `Classical.indefiniteDescription`.
 * Booij et al., Theorem 6 (p. 6), assuming function extensionality for functions into the empty type: WEM iff some family of maps
   `X → 2`, one for each type `X` and invariant under equivalence, takes different values at two isolated points `x : X` and `y : Y`.
 * T. de Jong, arXiv:2112.14052, Proposition 2.21: deciding equality with the least element of a nontrivial pointed dcpo gives WEM;
@@ -110,7 +111,7 @@ transposition, uniformly in the type, and that on `Nat → Bool` a fixed-point-f
 
 **A function that swaps two points.** The equivalence of `isolated_of_swapFn_iff_em` was not located, nor was its witness, the subsets
 of `Bool` with at most one element.
-* Near it, on propositions: Booij et al., Theorem 16; TypeTopology `Higgs/Rigidity`,
+* Near it: on types, Booij et al., Theorem 16; on propositions, TypeTopology `Higgs/Rigidity`,
   `Ω-automorphism-that-maps-⊤-to-⊥-gives-EM`.
 * Near its conclusion: nLab, "excluded middle": excluded middle iff every pointed set is free.
 * Two known involutions exchange points that are not assumed isolated, but move other points, so they do not meet the hypothesis:
