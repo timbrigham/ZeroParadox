@@ -69,9 +69,9 @@ statements. Form numbers are Howard and Rubin's as Banerjee gives them; the Howa
   arXiv:2109.05914v4, § 1.2.1).
 
 **Dependent choice, a cited consequence, not kernel-checked.** In ZFA, dependent choice does not give the no-fixed-point
-principle. This combines two published theorems about one model, the countable partition model: EPWFP fails there (Banerjee,
-arXiv:2109.05914v4, Theorem 4.8(2)), and dependent choice holds there (Venkataramani, arXiv:2610.29752v1, Theorem 9.4). The claim
-is for ZFA only: no transfer to ZF was located as of 2026-12-23, searched as below.
+principle. This combines two theorems, cited at their arXiv versions, about one model, the countable partition model: EPWFP
+fails there (Banerjee, arXiv:2109.05914v4, Theorem 4.8(2)), and dependent choice holds there (Venkataramani,
+arXiv:2610.29752v1, Theorem 9.4). The claim is for ZFA only: no transfer to ZF was located as of 2026-12-23, searched as below.
 
 ## Prior art
 
