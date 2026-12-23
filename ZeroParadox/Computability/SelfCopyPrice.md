@@ -87,7 +87,7 @@ is for ZFA only: no transfer to ZF was located as of 2026-12-23, searched as bel
   attributing the proof to Scedrov. Added here: its use in `nn_decAll_of_dedNotOnto`.
 * **Truth values and finiteness.** Metamath's `iset.mm` has `pw1fin` (the set of truth values is finite iff excluded middle holds)
   and `pw1ninf` (the naturals never embed in it), the facts behind testing E at `Prop`. Added here: `decAll_of_natEmb`, whose
-  conclusion is a decision as data.
+  conclusion is `DecAll`, the truncation of a decision of every proposition.
 * **Finite or infinite.** Metamath's `inffiexmid`: if every set is finite or has the naturals embedded in it, excluded middle
   holds. Its hypothesis is a disjunction; that of `em_of_natEmb` is an implication from "not finite".
 * **A map that moves a point.** TypeTopology at `604f15d8`, `Ω-automorphism-apart-from-id-gives-EM` (`source/Higgs/Rigidity.lagda`):

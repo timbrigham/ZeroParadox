@@ -14,7 +14,7 @@ the project has.
 ## Formal Overview (AI-assisted)
 
 `swapCol A B` is the transposition of two subsets `A` and `B` in the powerset of a type, written with and, or, not.
-Excluded middle, its weak form and WLPO are hypotheses or sides of an equivalence. Tables: `ZeroParadox/Category/ShapeSwap.md`.
+Excluded middle, its weak form and WLPO: hypotheses, conclusions or sides of an iff. Tables: `ZeroParadox/Category/ShapeSwap.md`.
 -/
 
 set_option maxHeartbeats 400000
