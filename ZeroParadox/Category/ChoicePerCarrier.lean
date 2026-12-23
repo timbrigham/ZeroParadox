@@ -1314,6 +1314,169 @@ theorem em_q_of_d12_propQuot (q : Prop) (h : D12 (Quotient (propQuotSetoid q))) 
     · exact Or.inl hq
   · exact Or.inr fun hq => hne (Quotient.sound (Or.inr hq))
 
+/-- `Statement:` case 12's conclusion for one map `s`. -/
+def D12At {X : Type} (s : X → X) : Prop :=
+  ∀ S : Set X, (∀ x ∈ S, s x ∈ S) → S.Subsingleton ∨ S.Infinite
+
+/-- `Statement:` for a map fixing `p`, case 12's conclusion gives both: equality with `p` is decided;
+and either `X` is a subsingleton or weak excluded middle holds. -/
+theorem decided_and_of_d12At {X : Type} {s : X → X} {p : X} (hp : s p = p) (d : D12At s) :
+    (∀ x, x = p ∨ x ≠ p) ∧ ((∀ x y : X, x = y) ∨ WeakExcludedMiddle) := by
+  refine ⟨fun x => ?_, ?_⟩
+  · let S : Set X := {y | y = p ∨ ∃ n : ℕ, y = s^[n] x}
+    have hS : ∀ y ∈ S, s y ∈ S := by
+      rintro y (rfl | ⟨n, rfl⟩)
+      · exact Or.inl hp
+      · exact Or.inr ⟨n + 1, (Function.iterate_succ_apply' s n x).symm⟩
+    rcases d S hS with hsub | hinf
+    · exact Or.inl (hsub (Or.inr ⟨0, rfl⟩ : x ∈ S) (Or.inl rfl : p ∈ S))
+    · refine Or.inr fun hxp => hinf (finite_of_all_eq p (Or.inl rfl) ?_)
+      rintro y (rfl | ⟨n, rfl⟩)
+      · rfl
+      · subst hxp; exact Function.iterate_fixed hp n
+  · rcases d Set.univ (fun _ _ => trivial) with hX | hX
+    · exact Or.inl fun x y => hX trivial trivial
+    · refine Or.inr fun q => ?_
+      have hS : ∀ y ∈ ({y | y = p ∨ q} : Set X), s y ∈ ({y | y = p ∨ q} : Set X) := by
+        rintro y (rfl | hq)
+        · exact Or.inl hp
+        · exact Or.inr hq
+      rcases d _ hS with hsub | hinf
+      · exact Or.inl fun hq =>
+          hX (finite_of_all_eq p trivial fun y _ => hsub (Or.inr hq) (Or.inl rfl))
+      · refine Or.inr fun hnq => hinf (finite_of_all_eq p (Or.inl rfl) ?_)
+        rintro y (rfl | hq)
+        · rfl
+        · exact absurd hq hnq
+
+/-- `Statement:` for a map fixing `p` with no other eventually periodic point, case 12's conclusion holds
+iff both hold: equality with `p` is decided; and either `X` is a subsingleton or weak excluded middle
+holds. The map need not be one-to-one. -/
+theorem d12At_iff_of_eventuallyPeriodic {X : Type} {s : X → X} {p : X} (hp : s p = p)
+    (hev : ∀ (x : X) (m n : ℕ), m < n → s^[m] x = s^[n] x → x = p) :
+    D12At s ↔ (∀ x, x = p ∨ x ≠ p) ∧ ((∀ x y : X, x = y) ∨ WeakExcludedMiddle) := by
+  refine ⟨decided_and_of_d12At hp, ?_⟩
+  rintro ⟨hdec, hX | wem⟩ S hS
+  · exact Or.inl fun a _ b _ => hX a b
+  · rcases wem (∃ x ∈ S, x ≠ p) with hn | hnn
+    · have all : ∀ x ∈ S, x = p := fun x hx => (hdec x).resolve_right fun hne => hn ⟨x, hx, hne⟩
+      exact Or.inl fun a ha b hb => (all a ha).trans (all b hb).symm
+    · refine Or.inr fun hfin => hnn ?_
+      rintro ⟨x, hx, hne⟩
+      cases hfin with | @intro N e =>
+      have horb : ∀ n : ℕ, s^[n] x ∈ S := by
+        intro n
+        induction n with
+        | zero => exact hx
+        | succ k ih => rw [Function.iterate_succ_apply']; exact hS _ ih
+      obtain ⟨i, j, hij, -, he⟩ :=
+        natPigeonhole N (fun i => (e ⟨s^[i] x, horb i⟩).val) (fun i _ => (e _).isLt)
+      exact hne (hev x i j hij (congrArg Subtype.val (e.injective (Fin.ext he))))
+
+/-- `Statement:` an admissible map has no eventually periodic point but its fixed point. -/
+theorem eventuallyPeriodic_eq_of_admissible {X : Type} {s : X → X} {p : X} (h : Admissible s p)
+    (x : X) (m n : ℕ) (hmn : m < n) (e : s^[m] x = s^[n] x) : x = p := by
+  have e2 : s^[m] x = s^[m] (s^[n - m] x) := by
+    rw [← Function.iterate_add_apply, Nat.add_sub_cancel' (Nat.le_of_lt hmn)]; exact e
+  exact h.2.2 x (n - m) (Nat.sub_pos_of_lt hmn) (h.1.iterate m e2).symm
+
+/-- `Statement:` for one admissible map fixing `p`, case 12's conclusion holds iff both hold: equality
+with `p` is decided; and either `X` is a subsingleton or weak excluded middle holds. -/
+theorem d12At_iff {X : Type} {s : X → X} {p : X} (h : Admissible s p) :
+    D12At s ↔ (∀ x, x = p ∨ x ≠ p) ∧ ((∀ x y : X, x = y) ∨ WeakExcludedMiddle) :=
+  d12At_iff_of_eventuallyPeriodic h.2.1 (eventuallyPeriodic_eq_of_admissible h)
+
+/-- `Statement:` case 12 at `X`, exactly, over the admissible maps on `X`. -/
+theorem d12_iff {X : Type} : D12 X ↔ ∀ (s : X → X) (p : X), Admissible s p →
+    (∀ x, x = p ∨ x ≠ p) ∧ ((∀ x y : X, x = y) ∨ WeakExcludedMiddle) :=
+  ⟨fun d s p h => (d12At_iff h).1 (d s h.1 p h.2.1 h.2.2),
+   fun H s hs p hp hper => (d12At_iff ⟨hs, hp, hper⟩).2 (H s p ⟨hs, hp, hper⟩)⟩
+
+/-- `Statement:` for one admissible map fixing `p`, on a carrier with a point other than `p`, case 12's
+conclusion holds iff equality with `p` is decided and weak excluded middle holds. -/
+theorem d12At_iff_of_ne {X : Type} {s : X → X} {p x₀ : X} (h : Admissible s p) (hx : x₀ ≠ p) :
+    D12At s ↔ (∀ x, x = p ∨ x ≠ p) ∧ WeakExcludedMiddle :=
+  (d12At_iff h).trans
+    (and_congr_right fun _ => ⟨fun o => o.elim (fun e => (hx (e _ _)).elim) id, Or.inr⟩)
+
+/-- `Statement:` on the quotient of `Option ℕ` by `propQuotSetoid q`, case 12's conclusion for
+`propQuotShift q` holds iff both hold: `q ∨ ¬ q`; and `q` or weak excluded middle. -/
+theorem d12At_propQuotShift_iff (q : Prop) :
+    D12At (propQuotShift q) ↔ (q ∨ ¬ q) ∧ (q ∨ WeakExcludedMiddle) := by
+  have a : Admissible (propQuotShift q) (Quotient.mk (propQuotSetoid q) none) :=
+    ⟨propQuotShift_injective q, rfl, propQuotShift_per q⟩
+  have key : ∀ a b : Option ℕ,
+      (Quotient.mk (propQuotSetoid q) a = Quotient.mk (propQuotSetoid q) b) ↔ (a = b ∨ q) :=
+    fun a b => ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩
+  refine (d12At_iff a).trans ⟨?_, ?_⟩
+  · rintro ⟨h1, h2⟩
+    refine ⟨?_, h2.imp_left fun h => ((key none (some 0)).1 (h _ _)).resolve_left nofun⟩
+    exact (h1 (Quotient.mk _ (some 0))).imp
+      (fun h => ((key (some 0) none).1 h).resolve_left nofun)
+      (fun h hq => h ((key (some 0) none).2 (Or.inr hq)))
+  · rintro ⟨h1, h2⟩
+    refine ⟨fun x => ?_, h2.imp_left fun hq x y => ?_⟩
+    · induction x using Quotient.inductionOn with | _ b =>
+      rcases h1 with hq | hq
+      · exact Or.inl ((key _ _).2 (Or.inr hq))
+      · cases b with
+        | none => exact Or.inl rfl
+        | some n => exact Or.inr fun h => ((key _ _).1 h).elim nofun hq
+    · induction x using Quotient.inductionOn with | _ b =>
+      induction y using Quotient.inductionOn with | _ c =>
+      exact (key _ _).2 (Or.inr hq)
+
+-- Statement: on one point the conclusion holds outright.
+example : D12At (id : Unit → Unit) := fun _ _ => Or.inl fun _ _ _ _ => rfl
+
+-- Statement: on `Option ℕ`, for the successor map fixing `none`, the conclusion is weak excluded middle.
+example : D12At (Option.map Nat.succ) ↔ WeakExcludedMiddle :=
+  (d12At_iff_of_ne optionSucc_admissible (x₀ := some 0) nofun).trans
+    ⟨And.right, fun w => ⟨fun _ => Decidable.em _, w⟩⟩
+
+-- Statement: a map that is not one-to-one, where the conclusion is weak excluded middle: `none` stays, `0`
+-- and `1` both go to `2`, and every other `n` goes to `n + 1`.
+example : let s : Option ℕ → Option ℕ := Option.map fun n => n + 1 + (1 - n)
+    ¬ Function.Injective s ∧ (D12At s ↔ WeakExcludedMiddle) := by
+  intro s
+  have grow : ∀ n k : ℕ, ∃ j, k + n ≤ j ∧ s^[n] (some k) = some j := by
+    intro n k
+    induction n with
+    | zero => exact ⟨k, Nat.le_refl k, rfl⟩
+    | succ n ih =>
+      obtain ⟨j, hj, e⟩ := ih
+      exact ⟨j + 1 + (1 - j), by omega, by rw [Function.iterate_succ_apply', e]; rfl⟩
+  refine ⟨fun h => absurd (@h (some 0) (some 1) rfl) nofun,
+    (d12At_iff_of_eventuallyPeriodic (p := none) rfl fun x m n hmn e => ?_).trans
+      ⟨fun h => h.2.resolve_left fun a => absurd (a none (some 0)) nofun,
+       fun w => ⟨fun _ => Decidable.em _, Or.inr w⟩⟩⟩
+  cases x with
+  | none => rfl
+  | some k =>
+    obtain ⟨j, -, ej⟩ := grow m k
+    obtain ⟨i, hi, ei⟩ := grow (n - m) j
+    rw [← Nat.sub_add_cancel (Nat.le_of_lt hmn), Function.iterate_add_apply, ej, ei] at e
+    have := Option.some.inj e
+    omega
+
+-- Statement: `Nat.pred`, which is not one-to-one, fixes `0`, its only periodic point, and the conclusion
+-- fails for it.
+example : ¬ Function.Injective Nat.pred ∧ Nat.pred 0 = 0 ∧
+    (∀ x n : ℕ, 0 < n → Nat.pred^[n] x = x → x = 0) ∧ ¬ D12At Nat.pred := by
+  refine ⟨fun h => absurd (@h 0 1 rfl) nofun, rfl, fun x n hn h => ?_, fun h => ?_⟩
+  · have it : ∀ n x : ℕ, Nat.pred^[n] x = x - n := by
+      intro n
+      induction n with
+      | zero => intro x; rfl
+      | succ n ih => intro x; rw [Function.iterate_succ_apply, ih, Nat.pred_eq_sub_one]; omega
+    rw [it] at h; omega
+  · rcases h {n | n ≤ 1} (fun x hx => Nat.le_trans (Nat.pred_le x) hx) with h | h
+    · exact absurd (h (Nat.zero_le 1 : (0 : ℕ) ∈ {n | n ≤ 1}) (Nat.le_refl 1 : (1 : ℕ) ∈ {n | n ≤ 1}))
+        nofun
+    · exact h (Finite.intro (α := {n : ℕ | n ≤ 1}) (n := 2)
+        ⟨fun x => ⟨x.1, Nat.lt_succ_of_le x.2⟩, fun i => ⟨i.1, Nat.le_of_lt_succ i.2⟩,
+          fun _ => rfl, fun _ => rfl⟩)
+
 /-! ## § VI. A stopping step: `descent_lands` -/
 
 section StopStep
@@ -2582,6 +2745,14 @@ open ZeroParadox.PerCarrier
 #print axioms optionSucc_admissible
 #print axioms optionNat_decEq_and_d12_iff_wem
 #print axioms em_q_of_d12_propQuot
+#print axioms D12At
+#print axioms decided_and_of_d12At
+#print axioms d12At_iff_of_eventuallyPeriodic
+#print axioms eventuallyPeriodic_eq_of_admissible
+#print axioms d12At_iff
+#print axioms d12_iff
+#print axioms d12At_iff_of_ne
+#print axioms d12At_propQuotShift_iff
 #print axioms DescentAt
 #print axioms OrbitStab
 #print axioms DecFix

@@ -991,7 +991,7 @@ Each case's `_iff` pairs its ∀-closed principle with excluded middle, except c
 which reach weak excluded middle. Case 8's equivalence of each of its four
 statements with Markov's principle is at § IV case 8. Proofs and footprints: `ZeroParadox/Category/ChoiceCalibration.lean`;
 the rows of cases 1, 14 and 15, `sameRank_total_all_iff_em`, `orbitStab_all_iff_em` and the continuity iff name their files.
-For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports` no choice-free converse is proved, so they are not calibrated. -/
+For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports` (`ChoiceCantorTopology.lean`) no choice-free converse is proved. -/
 
 -- Statement: case 1, comparability of well-orders, is excluded middle together with functional relation
 -- reification on well-ordered domains (`ZeroParadox/Category/ChoicePrices.lean`; the table of prices:
@@ -1050,7 +1050,7 @@ For `bid_of_arrivesClosure` and `ftd_of_cantorContinuousIffSupports` no choice-f
 -- (`ZeroParadox/Category/ChoiceCantorTopology.lean`).
 #check @ZeroParadox.cantorContinuousIffSupports_iff_ucBool
 #check @ZeroParadox.ftd_of_cantorContinuousIffSupports -- Statement: that iff gives the decidable fan theorem
-#check @ZeroParadox.ftd_iff_ucDecBarred -- Statement: `FTD` is uniform continuity for decidably barred tests
+#check @ZeroParadox.ftd_iff_ucDecBarred -- Statement: `FTD` is uniform continuity for decidably barred tests (same file)
 
 /-! ## § VII. Per-carrier calibrations — pointers
 
@@ -1112,6 +1112,11 @@ operators, the open items and the prior art: `ZeroParadox/Category/ChoiceCannotB
 #check @ZeroParadox.PerCarrier.s11_iff_stable
 -- Statement: case 12 at one carrier is a decided subsingleton test on admissible invariant sets.
 #check @ZeroParadox.PerCarrier.d12_iff_decided_subsingleton
+-- Statement: for one admissible map, case 12's conclusion holds iff both hold: equality with the fixed
+-- point is decided; and either the carrier is a subsingleton or weak excluded middle holds.
+#check @ZeroParadox.PerCarrier.d12At_iff
+-- Statement: the same for any map with a fixed point and no other eventually periodic point.
+#check @ZeroParadox.PerCarrier.d12At_iff_of_eventuallyPeriodic
 -- Statement: `Option ℕ` has decided equality, and case 12 there is weak excluded middle.
 #check @ZeroParadox.PerCarrier.optionNat_decEq_and_d12_iff_wem
 -- Statement: under `⊥ ⋖ ⊤`, case 13's two-point conclusion is decided equality.

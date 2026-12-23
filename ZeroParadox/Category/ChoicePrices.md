@@ -221,8 +221,8 @@ code search only. HoTT/Coq-HoTT was not part of the pattern search; the file cit
 * In Lean: google-deepmind/formal-papers-2024 at `386f845dce130a8604f86e8df99303918c544a9f`,
   `arxiv/2404.18351/Papers/arxiv_2404_18351/MainTheorem.lean`, `dependentChoice_iff_choiceGraph_and_uniqueChoice`: the split for
   families of types. Every family of nonempty types has a section, iff every such family has a total single-valued graph and unique
-  choice holds. Here the split is stated without families: a choice function on the inhabited predicates of each type, and relations
-  between two types. That is a difference of form; none in strength is claimed.
+  choice holds. Here the split is stated without families: a choice function on the inhabited predicates of each type, relations
+  between two types, and a choice function on the uniquely satisfied predicates of each type. That is a difference of form; none in strength is claimed.
 * In Lean: zwlgzwlg/Logical-Maps at `b14b597811df13d53cbf2413f20af4d5bc245c23`,
   `logical-maps/topics/classicism/lean/Classicism/Results/Records/Choice.lean`. Functional choice from relational choice and plenitude,
   which is unique choice (`relational_choice_and_plenitude_imply_functional_choice_r`), and back
@@ -256,7 +256,7 @@ decision, data, so no second item appears.
   constructive analysis", arXiv:1808.00383v1, Corollary 3.3, p. 8: over two systems of two-sorted intuitionistic arithmetic, countable
   unique choice is equivalent to quantifier-free countable choice together with a schema, that every decidable predicate on ℕ has a
   characteristic function. `DecidedSearchChoice` asks for a characteristic function of one predicate, on the tapes where it is decided.
-  Two neighbours with unique choice into `Bool` in full: `AUC_LPO_SLPO`, in the Rocq code of the FSCD paper
+  Two neighbours that do not restrict unique choice to decided tapes: `AUC_LPO_SLPO`, in the Rocq code of the FSCD paper
   (inria-cambium/not-choosing-is-still-a-choice at `7bdf6483`, `theories/choices.v`), where unique choice from `nat -> bool` into `bool`
   turns LPO into a decision, inhabited; and `uniqueChoiceBool_iff_decided_readout`, in dbccpage/omega_codex at `ee60c403`,
   `fm/lean/Math/WitnessedDifference/LocatedCellPrices.lean`, where unique choice into `Bool` holds iff one function to `Bool` reads off
@@ -264,5 +264,5 @@ decision, data, so no second item appears.
 
 **"Every type that is not finite has a point".** Two neighbours of `nonempty_of_not_finite_all_iff_em`. H. Diener, *Constructive Reverse
 Mathematics*, arXiv:1804.05495v3, Proposition 1.1.1, p. 10: excluded middle iff every subset of {0} that is not empty is inhabited.
-`exmidn0m` in `iset.mm` (J. Kingdon, 2023), at the commit just cited: `EXMID` iff every set is empty or inhabited. The hypothesis here
+`exmidn0m` in `iset.mm` (J. Kingdon, 2023), at the metamath/set.mm commit cited above for `nnnninfen`: `EXMID` iff every set is empty or inhabited. The hypothesis here
 is "not finite", and the statement ranges over types, not sets.
