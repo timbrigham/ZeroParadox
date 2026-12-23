@@ -44,7 +44,7 @@ proposition `p` and is therefore not decidable. Excluded middle then falls out o
 Diaconescu. This is **assumed, not derived**. § II is a conditional model of what the reading would need,
 never a fact about `OnePoint ℚ_[2]`. `builtChartAdmissible_decidable` and `select_of_decidable` make the
 contrast machine-checkable: when the chart predicate *is* decidable — as it is at the built pole —
-selection is free, with no axioms.
+selection needs no choice: the one axiom is `propext`.
 
 **Why § I is stated generically first (a measured subtlety, and the reason for the file's shape).** A
 first draft stated § I only at `ℚ_[2]`. Every statement then measured
@@ -149,7 +149,7 @@ is a function that is constant on the pole orbit and returns a canonical element
 witnessed by `poleSelectG`, a constructor match.
 
 The naive chart-selection reading — that reading the pole as definitely the floor or definitely `∞` is
-itself an act of choice — is **refuted** for every one-point compactification. -/
+itself an act of choice — is **refuted** for the one-point compactification of every `X` with a point `x₀`. -/
 theorem chart_selection_is_freeG {X : Type*} (x₀ : X) :
     ∃ f : OnePoint X → OnePoint X,
       (∀ s ∈ poleOrbitG x₀, f s ∈ poleOrbitG x₀) ∧

@@ -13,7 +13,7 @@ the project has.
 
 ## Formal Overview (AI-assisted)
 
-`swapCol A B` is the transposition of two subsets `A` and `B` in the powerset of a type, written with and, or, not.
+`swapCol A B` is the transposition of two subsets `A` and `B` in the powerset of a type, written with and, or, not and `Same`.
 Excluded middle, its weak form and WLPO: hypotheses, conclusions or sides of an iff. Tables: `ZeroParadox/Category/ShapeSwap.md`.
 -/
 
@@ -67,16 +67,16 @@ abbrev UndoesAt (A B E : X → Prop) : Prop := Same (swapCol A B (swapCol A B E)
 
 variable {A B E F : X → Prop}
 
-/-- `Statement:` for different `A` and `B`, `A` goes to `B`. -/
-theorem swapCol_left (hAB : ¬ Same A B) (h : Same E A) : Same (swapCol A B E) B := fun _ =>
+/-- `Statement:` `A` goes to `B`. -/
+theorem swapCol_left (h : Same E A) : Same (swapCol A B E) B := fun x =>
   ⟨fun k => k.elim (fun k => absurd h k.2.1)
-     (fun k => k.elim And.right fun k => absurd (h.symm.trans k.1) hAB),
+     (fun k => k.elim And.right fun k => (k.1 x).1 ((h x).2 k.2)),
    fun k => Or.inr (Or.inl ⟨h, k⟩)⟩
 
-/-- `Statement:` for different `A` and `B`, `B` goes to `A`. -/
-theorem swapCol_right (hAB : ¬ Same A B) (h : Same E B) : Same (swapCol A B E) A := fun _ =>
+/-- `Statement:` `B` goes to `A`. -/
+theorem swapCol_right (h : Same E B) : Same (swapCol A B E) A := fun x =>
   ⟨fun k => k.elim (fun k => absurd h k.2.2)
-     (fun k => k.elim (fun k => absurd (k.1.symm.trans h) hAB) And.right),
+     (fun k => k.elim (fun k => (k.1 x).1 ((h x).2 k.2)) And.right),
    fun k => Or.inr (Or.inr ⟨h, k⟩)⟩
 
 /-- `Statement:` a subset that is neither `A` nor `B` stays. -/
@@ -96,12 +96,12 @@ example (A B E : X → Prop) : Same (swapCol A B E) (swapCol B A E) := fun _ =>
 
 /-! ## § II. The criterion at one subset -/
 
-/-- `Statement:` for different `A` and `B`, if `E` is `A`, or `B`, or neither, the exchange undoes itself at `E`. -/
-theorem inv_of_threeWay (hAB : ¬ Same A B) (h : ThreeWay (Same E A) (Same E B)) :
+/-- `Statement:` if `E` is `A`, or `B`, or neither, the exchange undoes itself at `E`. -/
+theorem inv_of_threeWay (h : ThreeWay (Same E A) (Same E B)) :
     UndoesAt A B E := by
   rcases h with h | h | h
-  · exact (swapCol_right hAB (swapCol_left hAB h)).trans h.symm
-  · exact (swapCol_left hAB (swapCol_right hAB h)).trans h.symm
+  · exact (swapCol_right (swapCol_left h)).trans h.symm
+  · exact (swapCol_left (swapCol_right h)).trans h.symm
   · have e := swapCol_neither h
     exact (swapCol_neither ⟨fun k => h.1 (e.symm.trans k), fun k => h.2 (e.symm.trans k)⟩).trans e
 
@@ -110,9 +110,9 @@ theorem threeWay_of_mem {x : X} (h : swapCol A B E x) : ThreeWay (Same E A) (Sam
   h.elim (fun k => Or.inr (Or.inr k.2)) fun k => k.elim (fun k => Or.inl k.1)
     fun k => Or.inr (Or.inl k.1)
 
-/-- `Statement:` for different inhabited `A` and `B`: the exchange undoes itself at `E` iff, if `E` has a
-member, `E` is `A`, or `B`, or neither. -/
-theorem inv_iff_inhabited (hAB : ¬ Same A B) (hA : ∃ a, A a) (hB : ∃ b, B b) :
+/-- `Statement:` for inhabited `A` and `B`: the exchange undoes itself at `E` iff, if `E` has a member, `E` is
+`A`, or `B`, or neither. -/
+theorem inv_iff_inhabited (hA : ∃ a, A a) (hB : ∃ b, B b) :
     UndoesAt A B E ↔ ((∃ x, E x) → ThreeWay (Same E A) (Same E B)) := by
   obtain ⟨a, ha⟩ := hA
   obtain ⟨b, hb⟩ := hB
@@ -122,43 +122,55 @@ theorem inv_iff_inhabited (hAB : ¬ Same A B) (hA : ∃ a, A a) (hB : ∃ b, B b
     · exact threeWay_of_mem ((h.1 a).2 ha)
     · exact threeWay_of_mem ((h.1 b).2 hb)
   exact ⟨fun H ⟨x, hx⟩ => key x ((H x).2 hx), fun H x =>
-    ⟨fun h => (inv_of_threeWay hAB (key x h) x).1 h, fun h => (inv_of_threeWay hAB (H ⟨x, h⟩) x).2 h⟩⟩
+    ⟨fun h => (inv_of_threeWay (key x h) x).1 h, fun h => (inv_of_threeWay (H ⟨x, h⟩) x).2 h⟩⟩
 
-/-- `Statement:` for `A` empty and `B` inhabited: the exchange undoes itself at `E` iff "`E` is `B`" is
-`¬¬`-stable and, if `E` has a member, decided. -/
-theorem inv_iff_empty (hA : ∀ x, ¬ A x) (hB : ∃ b, B b) :
+/-- `Statement:` for `A` empty: the exchange undoes itself at `E` iff "`E` is `B`" is `¬¬`-stable and, if `E` has
+a member, decided. -/
+theorem inv_iff_empty (hA : ∀ x, ¬ A x) :
     UndoesAt A B E ↔
       ((¬¬ Same E B → Same E B) ∧ ((∃ x, E x) → Same E B ∨ ¬ Same E B)) := by
-  have hAB : ¬ Same A B := fun h => hB.elim fun b hb => hA b ((h b).2 hb)
   constructor
   · intro H
-    have stab : ¬¬ Same E B → Same E B := fun hnn => by
-      refine H.symm.trans (swapCol_left hAB fun x => ⟨?_, fun h => absurd h (hA x)⟩)
-      rintro (h | h | h)
-      · exact absurd h.2.2 hnn
-      · exact absurd (fun k => hAB (h.1.symm.trans k)) hnn
-      · exact h.2
+    have stab : ¬¬ Same E B → Same E B := fun hnn x => by
+      constructor
+      · intro hx
+        rcases (H x).2 hx with k | k | k
+        · rcases k.1 with j | j | j
+          · exact absurd j.2.2 hnn
+          · exact j.2
+          · exact absurd j.2 (hA x)
+        · exact k.2
+        · exact absurd k.2 (hA x)
+      · intro hb
+        refine (H x).1 (Or.inr (Or.inl ⟨fun y => ⟨fun s => ?_, fun a => absurd a (hA y)⟩, hb⟩))
+        rcases s with j | j | j
+        · exact absurd j.2.2 hnn
+        · exact absurd (fun e : Same E B => hA y ((j.1 y).1 ((e y).2 j.2))) hnn
+        · exact j.2
     refine ⟨stab, fun ⟨x, hx⟩ => ?_⟩
-    have nA : ¬ Same E A := fun k => hA x ((k x).1 hx)
-    rcases (H x).2 hx with h | h | h
-    · exact (threeWay_of_mem h.1).elim (fun k => absurd k nA) (Or.imp id And.right)
-    · exact Or.inl (stab fun hn => hA x ((h.1 x).1 (Or.inl ⟨hx, nA, hn⟩)))
-    · exact absurd h.2 (hA x)
+    rcases (H x).2 hx with k | k | k
+    · rcases k.1 with j | j | j
+      · exact Or.inr j.2.2
+      · exact absurd ((j.1 x).1 hx) (hA x)
+      · exact Or.inl j.1
+    · exact Or.inl (stab fun hn => hA x ((k.1 x).1
+        (Or.inl ⟨hx, fun e => hA x ((e x).1 hx), hn⟩)))
+    · exact absurd k.2 (hA x)
   · rintro ⟨stab, dec⟩ x
-    constructor
-    · intro h
-      refine (inv_of_threeWay hAB ?_ x).1 h
-      rcases h with h | h | h
-      · exact threeWay_of_mem h.1
-      · refine Or.inr (Or.inl (stab fun hn => ?_))
-        have nE : ∀ y, ¬ E y := fun y hy =>
-          hA y ((h.1 y).1 (Or.inl ⟨hy, fun j => hA y ((j y).1 hy), hn⟩))
-        have eA : Same E A := fun y => ⟨fun k => absurd k (nE y), fun k => absurd k (hA y)⟩
-        exact hA x ((h.1 x).1 (Or.inr (Or.inl ⟨eA, h.2⟩)))
-      · exact absurd h.2 (hA x)
-    · intro h
-      exact (inv_of_threeWay hAB
-        (threeWay_of_decided (Or.inr fun j => hA x ((j x).1 h)) (dec ⟨x, h⟩)) x).2 h
+    have go : (∃ y, E y) → UndoesAt A B E := fun ⟨y, hy⟩ =>
+      inv_of_threeWay ((dec ⟨y, hy⟩).elim (fun h => Or.inr (Or.inl h))
+        fun h => Or.inr (Or.inr ⟨fun e => hA y ((e y).1 hy), h⟩))
+    refine ⟨fun k => ?_, fun hx => (go ⟨x, hx⟩ x).2 hx⟩
+    rcases k with k | k | k
+    · rcases k.1 with j | j | j
+      · exact j.1
+      · exact absurd (swapCol_left j.1) k.2.2
+      · exact absurd j.2 (hA x)
+    · refine (stab fun hn => ?_ : Same E B) x |>.2 k.2
+      have hE : ∀ y, ¬ E y := fun y hy => hA y ((k.1 y).1
+        (Or.inl ⟨hy, fun e => hA y ((e y).1 hy), hn⟩))
+      exact hA x ((k.1 x).1 (Or.inr (Or.inl ⟨fun y => ⟨fun h => absurd h (hE y), fun h => absurd h (hA y)⟩, k.2⟩)))
+    · exact absurd k.2 (hA x)
 
 end Col
 
@@ -167,17 +179,16 @@ end Col
 section Total
 variable {X : Type*} {A B : X → Prop}
 
-/-- `Statement:` excluded middle, assumed, gives the law at every subset, for different `A` and `B`. -/
-theorem inv_of_em (em : ExcludedMiddle) (hAB : ¬ Same A B) (E : X → Prop) : UndoesAt A B E :=
-  inv_of_threeWay hAB (threeWay_of_decided (em _) (em _))
+/-- `Statement:` excluded middle, assumed, gives the law at every subset. -/
+theorem inv_of_em (em : ExcludedMiddle) (E : X → Prop) : UndoesAt A B E :=
+  inv_of_threeWay (threeWay_of_decided (em _) (em _))
 
 /-- `Statement:` for `A` empty and `B` inhabited: the law at every subset gives excluded middle (left to
 right), and excluded middle, assumed, gives the law (right to left). -/
 theorem total_empty_iff_em (hA : ∀ x, ¬ A x) (hB : ∃ b, B b) :
     (∀ E : X → Prop, UndoesAt A B E) ↔ ExcludedMiddle := by
-  have hAB : ¬ Same A B := fun h => hB.elim fun b hb => hA b ((h b).2 hb)
-  refine ⟨fun H => em_of_dne fun q hnn => ?_, fun em => inv_of_em em hAB⟩
-  have s := ((inv_iff_empty hA hB).1 (H fun x => B x ∧ q)).1
+  refine ⟨fun H => em_of_dne fun q hnn => ?_, fun em => inv_of_em em⟩
+  have s := ((inv_iff_empty hA).1 (H fun x => B x ∧ q)).1
     (fun hn => hnn fun hq => hn fun x => ⟨And.left, fun h => ⟨h, hq⟩⟩)
   exact hB.elim fun b hb => ((s b).2 hb).2
 
@@ -186,16 +197,16 @@ gives weak excluded middle (left to right), and weak excluded middle, assumed, g
 theorem total_singletons_iff_wem {a b : X} (hab : a ≠ b)
     (ia : ∀ x : X, x = a ∨ x ≠ a) (ib : ∀ x : X, x = b ∨ x ≠ b) :
     (∀ E : X → Prop, UndoesAt (· = a) (· = b) E) ↔ WeakExcludedMiddle := by
-  have hAB : ¬ Same (fun x : X => x = a) (· = b) := fun h => hab ((h a).1 rfl)
   constructor
   · intro H r
-    rcases (inv_iff_inhabited hAB ⟨a, rfl⟩ ⟨b, rfl⟩).1 (H fun x => x = a ∨ (x = b ∧ r))
+    rcases (inv_iff_inhabited (A := (· = a)) (B := (· = b)) ⟨a, rfl⟩ ⟨b, rfl⟩).1
+      (H fun x => x = a ∨ (x = b ∧ r))
       ⟨a, Or.inl rfl⟩ with t | t | t
     · exact Or.inl fun hr => hab ((t b).1 (Or.inr ⟨rfl, hr⟩)).symm
     · exact absurd ((t a).1 (Or.inl rfl)) hab
     · exact Or.inr fun hr => t.1 fun _ => ⟨fun k => k.elim id fun k => absurd k.2 hr, Or.inl⟩
   · intro wem E
-    refine (inv_iff_inhabited hAB ⟨a, rfl⟩ ⟨b, rfl⟩).2 fun ⟨x, hx⟩ => ?_
+    refine (inv_iff_inhabited (A := (· = a)) (B := (· = b)) ⟨a, rfl⟩ ⟨b, rfl⟩).2 fun ⟨x, hx⟩ => ?_
     have dec : ∀ c : X, (∀ y : X, y = c ∨ y ≠ c) → Same E (· = c) ∨ ¬ Same E (· = c) := fun c ic =>
       (wem (Same E (· = c))).elim Or.inr fun hnn => Or.inl (by
         have all : ∀ y, E y → y = c := fun y hy =>
@@ -203,26 +214,48 @@ theorem total_singletons_iff_wem {a b : X} (hab : a ≠ b)
         exact fun y => ⟨all y, fun hy => by rw [show y = c from hy, ← all x hx]; exact hx⟩)
     exact threeWay_of_decided (dec a ia) (dec b ib)
 
+/-- `Statement:` for `{a}` and `{b}`, `a ≠ b`: if the law holds at every subset, equality with `a` is decided. -/
+theorem isolated_of_total_singletons {a b : X} (hab : a ≠ b)
+    (H : ∀ E : X → Prop, UndoesAt (· = a) (· = b) E) (x : X) : x = a ∨ x ≠ a := by
+  rcases (inv_iff_inhabited (A := (· = a)) (B := (· = b)) ⟨a, rfl⟩ ⟨b, rfl⟩).1 (H (· = x))
+    ⟨x, rfl⟩ with t | t | t
+  · exact Or.inl ((t x).1 rfl)
+  · exact Or.inr fun e => hab (e.symm.trans ((t x).1 rfl))
+  · exact Or.inr fun e => t.1 fun _ => by rw [e]
+
+/-- `Statement:` for `{a}` and `{b}`, `a ≠ b`: the law at every subset gives that equality with `a` and with `b`
+is decided and weak excluded middle holds (left to right); these three, assumed, give the law (right to left). -/
+theorem total_singletons_iff {a b : X} (hab : a ≠ b) :
+    (∀ E : X → Prop, UndoesAt (· = a) (· = b) E) ↔
+      (∀ x : X, x = a ∨ x ≠ a) ∧ (∀ x : X, x = b ∨ x ≠ b) ∧ WeakExcludedMiddle := by
+  refine ⟨fun H => ?_, fun h => (total_singletons_iff_wem hab h.1 h.2.1).2 h.2.2⟩
+  have sy : ∀ F : X → Prop, Same (swapCol (· = b) (· = a) F) (swapCol (· = a) (· = b) F) :=
+    fun _ _ => or_congr (and_congr Iff.rfl and_comm) or_comm
+  have ia := isolated_of_total_singletons hab H
+  have ib := isolated_of_total_singletons hab.symm fun E =>
+    (sy _).trans ((swapCol_congr (sy E)).trans (H E))
+  exact ⟨ia, ib, (total_singletons_iff_wem hab ia ib).1 H⟩
+
 /-- `Statement:` for different `A` and `B`, `A` with two different points and `B` inhabited: the law at every
 subset gives excluded middle (left to right), and excluded middle, assumed, gives the law (right to left). -/
 theorem total_twoPoint_iff_em (hAB : ¬ Same A B) {a a' : X} (haa : a' ≠ a) (ha : A a) (ha' : A a')
     (hB : ∃ b, B b) : (∀ E : X → Prop, UndoesAt A B E) ↔ ExcludedMiddle := by
-  refine ⟨fun H r => ?_, fun em => inv_of_em em hAB⟩
+  refine ⟨fun H r => ?_, fun em => inv_of_em em⟩
   have full : r → Same (fun x => A x ∧ (x = a ∨ r)) A :=
     fun hr _ => ⟨And.left, fun h => ⟨h, Or.inr hr⟩⟩
-  rcases (inv_iff_inhabited hAB ⟨a, ha⟩ hB).1 (H fun x => A x ∧ (x = a ∨ r))
+  rcases (inv_iff_inhabited ⟨a, ha⟩ hB).1 (H fun x => A x ∧ (x = a ∨ r))
     ⟨a, ha, Or.inl rfl⟩ with t | t | t
   · exact Or.inl (((t a').2 ha').2.elim (fun k => absurd k haa) id)
   · exact Or.inr fun hr => hAB ((full hr).symm.trans t)
   · exact Or.inr fun hr => t.1 (full hr)
 
-/-- `Statement:` for different inhabited `A` and `B`: if at every `E` where the exchange undoes itself "`E` is
-`A`" is `¬¬`-stable, excluded middle holds. -/
-theorem em_of_inv_imp_stable (hAB : ¬ Same A B) (hA : ∃ a, A a) (hB : ∃ b, B b)
+/-- `Statement:` for inhabited `A` and `B`: if at every `E` where the exchange undoes itself "`E` is `A`" is
+`¬¬`-stable, excluded middle holds. -/
+theorem em_of_inv_imp_stable (hA : ∃ a, A a) (hB : ∃ b, B b)
     (H : ∀ E : X → Prop, UndoesAt A B E → ¬¬ Same E A → Same E A) : ExcludedMiddle :=
   em_of_dne fun q hnn => by
     have e : q → Same (fun x => A x ∧ q) A := fun hq _ => ⟨And.left, fun h => ⟨h, hq⟩⟩
-    have s := H (fun x => A x ∧ q) ((inv_iff_inhabited hAB hA hB).2 fun ⟨_, hx⟩ => Or.inl (e hx.2))
+    have s := H (fun x => A x ∧ q) ((inv_iff_inhabited hA hB).2 fun ⟨_, hx⟩ => Or.inl (e hx.2))
       fun hn => hnn fun hq => hn (e hq)
     exact hA.elim fun a ha => ((s a).2 ha).2
 
@@ -234,7 +267,7 @@ theorem stable_imp_inv_iff_wem {X : Type*} {b c : X} (hcb : c ≠ b) :
     (∀ E : X → Prop, (¬¬ Same E (· = b) → Same E (· = b)) → UndoesAt (fun _ => False) (· = b) E)
       ↔ WeakExcludedMiddle := by
   have crit := fun E : X → Prop => inv_iff_empty (A := fun _ : X => False) (B := fun x => x = b)
-    (E := E) (fun _ => id) ⟨b, rfl⟩
+    (E := E) (fun _ => id)
   constructor
   · intro H q
     have r : Same (fun x => x = b ∨ (x = c ∧ q)) (· = b) ↔ ¬ q :=
@@ -251,7 +284,7 @@ theorem inv_imp_dec_iff_wem {X : Type*} (b : X) :
     (∀ E : X → Prop, UndoesAt (fun _ => False) (· = b) E → Same E (· = b) ∨ ¬ Same E (· = b))
       ↔ WeakExcludedMiddle := by
   have crit := fun E : X → Prop => inv_iff_empty (A := fun _ : X => False) (B := fun x => x = b)
-    (E := E) (fun _ => id) ⟨b, rfl⟩
+    (E := E) (fun _ => id)
   constructor
   · intro H q
     have r : Same (fun x => x = b ∧ ¬ q) (· = b) ↔ ¬ q :=
@@ -273,7 +306,7 @@ WLPO, assumed, gives the law there (right to left). -/
 theorem decided_nat_iff_wlpo :
     (∀ e : ℕ → Bool, UndoesAt (fun _ => False) (· = 0) fun n => e n = true) ↔ WLPO := by
   have crit := fun E : ℕ → Prop => inv_iff_empty (A := fun _ : ℕ => False) (B := fun x => x = 0)
-    (E := E) (fun _ => id) ⟨0, rfl⟩
+    (E := E) (fun _ => id)
   constructor
   · intro H t
     have c : Same (fun n : ℕ => (n.casesOn true t : Bool) = true) (· = 0) ↔ ∀ n, t n = false := by
@@ -305,11 +338,11 @@ theorem em_of_recover (Φ : (X → Prop) → Prop) {s : X} (hs : S s)
     (hΦ : ∀ q : Prop, Φ fun x => S x ∧ q) (H : ∀ E, Φ E → ∀ x, E x ∨ ¬ E x) : ExcludedMiddle :=
   fun q => (H _ (hΦ q) s).imp And.right fun h hq => h ⟨hs, hq⟩
 
-/-- `Statement:` for different inhabited `A` and `B`, and `S` different from both: the exchange undoes itself at
+/-- `Statement:` for inhabited `A` and `B`, and `S` different from both: the exchange undoes itself at
 `{x ∈ S | q}`, for every `q`. -/
-theorem inv_third (hAB : ¬ Same A B) (hA : ∃ a, A a) (hB : ∃ b, B b)
+theorem inv_third (hA : ∃ a, A a) (hB : ∃ b, B b)
     (hSA : ¬ Same S A) (hSB : ¬ Same S B) (q : Prop) : UndoesAt A B fun x => S x ∧ q :=
-  (inv_iff_inhabited hAB hA hB).2 fun ⟨_, hx⟩ =>
+  (inv_iff_inhabited hA hB).2 fun ⟨_, hx⟩ =>
     have e : Same S fun x => S x ∧ q := fun _ => ⟨fun h => ⟨h, hx.2⟩, And.left⟩
     Or.inr (Or.inr ⟨fun k => hSA (e.trans k), fun k => hSB (e.trans k)⟩)
 
@@ -319,14 +352,14 @@ theorem inv_third_empty (hA : ∀ x, ¬ A x) (hB : ∃ b, B b) (hSB : ¬ Same S 
     UndoesAt A B fun x => S x ∧ q := by
   have n : ¬ Same (fun x => S x ∧ q) B := fun k => hB.elim fun b hb =>
     hSB fun x => ⟨fun h => (k x).1 ⟨h, ((k b).2 hb).2⟩, fun h => ((k x).2 h).1⟩
-  exact (inv_iff_empty hA hB).2 ⟨fun h => absurd n h, fun _ => Or.inr n⟩
+  exact (inv_iff_empty hA).2 ⟨fun h => absurd n h, fun _ => Or.inr n⟩
 
-/-- `Statement:` for different inhabited `A` and `B`, and an inhabited `S` different from both: if the law at `E`
+/-- `Statement:` for inhabited `A` and `B`, and an inhabited `S` different from both: if the law at `E`
 gives decided membership in `E`, for every `E`, excluded middle holds. -/
-theorem em_of_recover_third {s : X} (hs : S s) (hAB : ¬ Same A B)
+theorem em_of_recover_third {s : X} (hs : S s)
     (hA : ∃ a, A a) (hB : ∃ b, B b) (hSA : ¬ Same S A) (hSB : ¬ Same S B)
     (H : ∀ E, UndoesAt A B E → ∀ x, E x ∨ ¬ E x) : ExcludedMiddle :=
-  em_of_recover _ hs (inv_third hAB hA hB hSA hSB) H
+  em_of_recover _ hs (inv_third hA hB hSA hSB) H
 
 /-- `Statement:` for `A` empty, `B` inhabited, and an inhabited `S` different from `B`: if the law at `E` gives
 decided membership in `E`, for every `E`, excluded middle holds. -/
@@ -343,10 +376,10 @@ theorem recover_unit_iff_wem :
   have c : ∀ E : Unit → Prop, Same E (fun _ => True) ↔ E () :=
     fun E => ⟨fun h => (h ()).2 trivial, fun h _ => ⟨fun _ => trivial, fun _ => h⟩⟩
   refine Iff.trans ⟨fun H q hs => ?_, fun H E h x => ?_⟩ stable_imp_dec_iff_wem
-  · refine H (fun _ => q) ((inv_iff_empty (fun _ => id) ⟨(), trivial⟩).2 ⟨fun hnn => ?_, ?_⟩) ()
+  · refine H (fun _ => q) ((inv_iff_empty (fun _ => id)).2 ⟨fun hnn => ?_, ?_⟩) ()
     · exact (c _).2 (hs fun hn => hnn fun h => hn ((c _).1 h))
     · exact fun ⟨_, h⟩ => Or.inl ((c _).2 h)
-  · have s := ((inv_iff_empty (fun _ => id) ⟨(), trivial⟩).1 h).1
+  · have s := ((inv_iff_empty (fun _ => id)).1 h).1
     exact H (E x) fun hnn => (c E).1 (s fun hn => hnn fun hx => hn ((c E).2 hx))
 
 end Recover
@@ -374,7 +407,7 @@ example {n : ℕ} (E : Fin n → Prop) (b : Fin n) :
       ((¬¬ Only E b → Only E b) ∧ (E b → Only E b ∨ ¬ Only E b)) := by
   have h : Same (flipCol (flipCol E b) b) _ :=
     (flipCol_same_swapCol _ b).trans (swapCol_congr (flipCol_same_swapCol E b))
-  refine Iff.trans ⟨h.symm.trans, h.trans⟩ ((inv_iff_empty (B := (· = b)) (fun _ => id) ⟨b, rfl⟩).trans
+  refine Iff.trans ⟨h.symm.trans, h.trans⟩ ((inv_iff_empty (B := (· = b)) (fun _ => id)).trans
     (and_congr_right fun _ => ⟨fun k hb => k ⟨b, hb⟩, fun k ⟨x, hx⟩ => ?_⟩))
   exact (Decidable.em (x = b)).elim (fun e => k (e ▸ hx)) fun e => Or.inr fun j => e ((j x).1 hx)
 
@@ -384,7 +417,7 @@ theorem same_step_iff_selfOnlyAt {α : Type*} (M : Motion α) (y : α) :
   ⟨fun h => ⟨(h y).2 rfl, fun b => (h b).1⟩,
    fun h b => ⟨h.2 b, fun k => by rw [show b = y from k]; exact h.1⟩⟩
 
--- Statement: and it is `∅` iff no step leaves `y`.
+-- Statement: and it is `∅` iff `y` has no step at all, not even to itself.
 example {α : Type*} (M : Motion α) (y : α) : Same (M.step y) (fun _ => False) ↔ M.NoStepAt y :=
   same_empty_iff _
 
@@ -395,7 +428,7 @@ theorem motion_inv_iff {α : Type*} (M : Motion α) (y : α) :
       ((¬¬ M.SelfOnlyAt y → M.SelfOnlyAt y) ∧
         ((∃ z, M.step y z) → M.SelfOnlyAt y ∨ ¬ M.SelfOnlyAt y)) :=
   have e := same_step_iff_selfOnlyAt M y
-  (inv_iff_empty (B := (· = y)) (fun _ => id) ⟨y, rfl⟩).trans (and_congr
+  (inv_iff_empty (B := (· = y)) (fun _ => id)).trans (and_congr
     (imp_congr (not_congr (not_congr e)) e) (imp_congr Iff.rfl (or_congr e (not_congr e))))
 
 /-! ## § VI. Exchanging two points of a type -/
@@ -532,11 +565,11 @@ example (A B E : Empty → Prop) : UndoesAt A B E ∧ ∀ x, E x ∨ ¬ E x :=
   ⟨fun x => x.elim, fun x => x.elim⟩
 
 -- Statement: over `Fin n`, with membership in each decided, the law holds; over `ℕ`: `decided_nat_iff_wlpo`.
-example {n : ℕ} (A B E : Fin n → Prop) [DecidablePred A] [DecidablePred B] [DecidablePred E]
-    (hAB : ¬ Same A B) : UndoesAt A B E := by
+example {n : ℕ} (A B E : Fin n → Prop) [DecidablePred A] [DecidablePred B] [DecidablePred E] :
+    UndoesAt A B E := by
   have d : ∀ F : Fin n → Prop, [DecidablePred F] → Same E F ∨ ¬ Same E F := fun F _ => by
     unfold Same; exact Decidable.em _
-  exact inv_of_threeWay hAB (threeWay_of_decided (d A) (d B))
+  exact inv_of_threeWay (threeWay_of_decided (d A) (d B))
 
 /-- `Statement:` the formula of `swapCol` with any two properties `P`, `Q` of subsets as the tests. -/
 def swapPred {X : Type*} (P Q : (X → Prop) → Prop) (A B E : X → Prop) : X → Prop := fun x =>
@@ -593,6 +626,8 @@ open ZeroParadox.ShapeSwap
 #print axioms inv_of_em
 #print axioms total_empty_iff_em
 #print axioms total_singletons_iff_wem
+#print axioms isolated_of_total_singletons
+#print axioms total_singletons_iff
 #print axioms total_twoPoint_iff_em
 #print axioms em_of_inv_imp_stable
 #print axioms stable_imp_inv_iff_wem

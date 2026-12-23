@@ -11,8 +11,8 @@ a hypothesis, a conclusion or a side of an equivalence, never an axiom used.
 
 | shapes | pointer |
 |---|---|
-| `A`, `B` inhabited and different | `inv_iff_inhabited` |
-| `A` empty, `B` inhabited | `inv_iff_empty` |
+| `A`, `B` inhabited | `inv_iff_inhabited` |
+| `A` empty | `inv_iff_empty` |
 | `∅` and `{b}` on `Fin n`: `flipLoops`, case 10 of `ZeroParadox/Category/ChoiceCannotBe.lean` § IV | `flipCol_same_swapCol` and the `example` deriving `flipCol_flipCol_iff` |
 | `∅` and `{y}`, at the step set of a motion | `motion_inv_iff` |
 
@@ -24,7 +24,8 @@ gives the law.
 | shapes | the law at every subset | pointer |
 |---|---|---|
 | `∅` and an inhabited `B` | EM | `total_empty_iff_em` |
-| `{a}` and `{b}`, `a ≠ b`, both points isolated (equality with each is decided) | WEM | `total_singletons_iff_wem` |
+| `{a}` and `{b}`, `a ≠ b` | both points isolated (equality with each is decided), and WEM | `total_singletons_iff` |
+| `{a}` and `{b}`, `a ≠ b`, both points assumed isolated | WEM | `total_singletons_iff_wem` |
 | `A` with two different points, `B` inhabited and different | EM | `total_twoPoint_iff_em` |
 | `∅` and `{0}` in ℕ, at the `Bool`-valued subsets only | WLPO | `decided_nat_iff_wlpo` |
 
@@ -34,8 +35,8 @@ gives the law.
 |---|---|---|---|
 | "`E` is `{b}`" is `¬¬`-stable ⇒ the law | `∅`, `{b}`, with a point `c ≠ b` | WEM, exact | `stable_imp_inv_iff_wem` |
 | the law ⇒ "`E` is `{b}`" is decided | `∅`, `{b}` | WEM, exact | `inv_imp_dec_iff_wem` |
-| the law ⇒ "`E` is `A`" is `¬¬`-stable | inhabited, different | gives EM | `em_of_inv_imp_stable` |
-| the law ⇒ membership in `E` is decided | inhabited, different, with a third inhabited subset | gives EM | `em_of_recover_third` |
+| the law ⇒ "`E` is `A`" is `¬¬`-stable | inhabited | gives EM | `em_of_inv_imp_stable` |
+| the law ⇒ membership in `E` is decided | inhabited, with an inhabited subset different from both | gives EM | `em_of_recover_third` |
 | the law ⇒ membership in `E` is decided | `∅` and an inhabited `B`, with an inhabited subset other than `B` | gives EM | `em_of_recover_third_empty` |
 | the law ⇒ membership in `E` is decided | `∅` and the full subset of `Unit` | WEM, exact | `recover_unit_iff_wem` |
 
@@ -61,7 +62,8 @@ Cited, not claimed. Outside formal sources were read, not type-checked. "Not loc
 searched as listed at the end.
 
 **The law at one subset.** The split "is `A`, is `B`, or neither" is known. A. B. Booij, M. H. Escardó, P. L. Lumsdaine and
-M. Shulman, arXiv:1701.05617, p. 9, state it for the universe of types, under excluded middle; UniMath/agda-unimath at
+M. Shulman, arXiv:1701.05617, p. 9, state it for the universe of types and two non-equivalent types, assuming excluded middle,
+propositional truncation and function extensionality; UniMath/agda-unimath at
 `6ccc9c78`, `foundation/transpositions-isolated-elements.lagda.md`,
 `is-in-split-full-subtype-distinct-isolated-elements`, has it for two isolated points. What is added here is the law at one
 subset as an equivalence, with no classical principle assumed (`inv_iff_inhabited`, `inv_iff_empty`); that was not located. The case
@@ -81,7 +83,7 @@ of `∅` and a singleton on a finite type was already in this corpus (`flipCol_f
 
 **One set with two points: EM.** Not located.
 
-**Two isolated singletons: WEM.** Not located. Known results near it, none of which mentions an exchange:
+**Two singletons: isolated points and WEM.** Not located, with the points assumed isolated or not. Known results near it, none of which mentions an exchange:
 * nLab, "De Morgan topos": a list of conditions on a topos equivalent to `¬φ ∨ ¬¬φ` for every formula `φ`, among them that every
   `¬¬`-sheaf is decidable.
 * T. de Jong, arXiv:2301.12405v8, Theorem 6.2.24 (p. 140): for a universe 𝓥, there is a nontrivial locally small `δ_𝓥`-complete

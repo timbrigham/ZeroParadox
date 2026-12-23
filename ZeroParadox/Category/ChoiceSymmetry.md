@@ -81,8 +81,8 @@ selector over `T` is fixed by every flip iff `T` is empty (the `example` after t
 `swapRel_no_invariant_section` at `rInv` restricted to the orbit, which fixes neither point
 (`poleOrbitSwap_ne`). Two distinct points exchanged, not the coincidence witness of the pole. Its
 footprint, `[propext, Classical.choice, Quot.sound]`, is the carrier's, as for every § I.b statement
-there: `rInv` restricted to the orbit is the swap of `∞` and `x₀`, defined on the pole orbit `{∞, x₀}`
-of any `OnePoint X`, at `x₀ = 0` (`poleOrbitSwap_eq_poleOrbitSwapG`), and the general statement,
+there: `rInv` restricted to the orbit is the case `x₀ = 0` (`poleOrbitSwap_eq_poleOrbitSwapG`) of the swap
+of `∞` and `x₀`, defined on the pole orbit `{∞, x₀}` of any `OnePoint X`, and the general statement,
 `poleOrbitSwapG_no_invariant_section` (§ I.a of that file), measures no axioms. `Reading:` contrast
 `poleSelect_rInv_invariant` in the same file: that selector is constant on the `rInv` orbit, `poleSelect (rInv s) = poleSelect s`, which makes it a function of the class;
 `rInv` still moves the point it selects. The condition here, `σ ∘ s = s`, asks that the selected

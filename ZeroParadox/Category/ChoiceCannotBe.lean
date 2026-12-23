@@ -1121,6 +1121,9 @@ operators, the open items and the prior art: `ZeroParadox/Category/ChoiceCannotB
 -- Statement: the exchange of `∅` and an inhabited `B` undoes itself at every subset iff excluded middle
 -- (`ZeroParadox/Category/ShapeSwap.lean`).
 #check @ZeroParadox.ShapeSwap.total_empty_iff_em
+-- Statement: for `a ≠ b`, the exchange of `{a}` and `{b}` undoes itself at every subset iff equality with `a` and
+-- with `b` is decided and weak excluded middle holds.
+#check @ZeroParadox.ShapeSwap.total_singletons_iff
 -- Statement: on a finite carrier, not accessible is `¬¬` a cycle below.
 #check @ZeroParadox.PerCarrier.not_acc_iff_nn_cycleBelow
 -- Statement: on a finite carrier, case 11 at one relation and point is `¬¬`-stability of a cycle below.

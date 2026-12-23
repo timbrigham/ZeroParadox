@@ -812,54 +812,61 @@ inductive ClosedTower : (E → Prop) → Prop
   | union (C : (E → Prop) → Prop) : (∀ A, C A → ClosedTower A) → ClosedTower (fun e => ∃ A, C A ∧ A e)
 
 variable (em : ExcludedMiddle) (h1 : ∀ A e, A e → s A e)
-  (h2 : ∀ A B : E → Prop, (∀ e, A e → B e) → (∀ e, B e → s A e) → B = A ∨ B = s A)
-include em h1 h2
+include em h1
 
-/-- `Statement:` given excluded middle, if `s` only adds and nothing lies strictly between `A` and `s A`, then for
-generated `A` and `B`, `B ⊆ A` or `s A ⊆ B`. -/
-theorem closedTower_cmp {A : E → Prop} (hA : ClosedTower s A) :
+/-- `Statement:` given excluded middle, if `s` only adds, and every generated `B ⊆ A` is `A` or has `s B ⊆ A`, then
+for every generated `B`, `B ⊆ A` or `s A ⊆ B`. -/
+theorem closedTower_cmp_of_ext {A : E → Prop}
+    (hA : ∀ B, ClosedTower s B → (∀ e, B e → A e) → B = A ∨ ∀ e, s B e → A e) :
     ∀ B, ClosedTower s B → (∀ e, B e → A e) ∨ (∀ e, s A e → B e) := by
-  induction hA with
-  | step A hA ih =>
-    intro B hB
-    induction hB with
-    | step B hB ihB =>
-      rcases ihB with k | k
-      · rcases ih _ (ClosedTower.step B hB) with l | l
-        · exact Or.inl fun e he => h1 _ _ (l e he)
-        · rcases ih _ hB with m | m
-          · rcases h2 B A m (fun e he => l e (h1 _ _ he)) with n | n
-            · exact Or.inl fun e he => by rw [n]; exact he
-            · exact Or.inl fun e he => h1 _ _ (by rw [n]; exact he)
-          · have : B = s A := funext fun e => propext ⟨k e, m e⟩
-            exact Or.inr fun e he => by rw [this]; exact he
-      · exact Or.inr fun e he => h1 _ _ (k e he)
-    | union C hC ihC =>
-      rcases em (∃ D, C D ∧ ∀ e, s (s A) e → D e) with ⟨D, hD, k⟩ | k
-      · exact Or.inr fun e he => ⟨D, hD, k e he⟩
-      · exact Or.inl fun e ⟨D, hD, he⟩ => (ihC D hD).elim (fun l => l e he) fun l => absurd ⟨D, hD, l⟩ k
+  intro B hB
+  induction hB with
+  | step B hB ih =>
+    rcases ih with k | k
+    · rcases hA B hB k with rfl | l
+      · exact Or.inr fun _ h => h
+      · exact Or.inl l
+    · exact Or.inr fun e he => h1 _ _ (k e he)
   | union C hC ih =>
-    intro B hB
-    induction hB with
-    | step B hB ihB =>
-      rcases ihB with k | k
-      · rcases em (∃ A, C A ∧ ∀ e, s B e → A e) with ⟨A, hA, l⟩ | l
-        · exact Or.inl fun e he => ⟨A, hA, l e he⟩
-        · have sub : ∀ e, (∃ A, C A ∧ A e) → s B e := fun e ⟨A, hA, he⟩ =>
-            (ih A hA _ (ClosedTower.step B hB)).elim (fun m => absurd ⟨A, hA, m⟩ l) fun m => m e (h1 _ _ he)
-          rcases h2 B _ k sub with n | n
-          · exact Or.inr fun e he => by rw [← n]; exact he
-          · exact Or.inl fun e he => by rw [n]; exact he
-      · exact Or.inr fun e he => h1 _ _ (k e he)
-    | union D hD ihD =>
-      rcases em (∃ B, D B ∧ ∀ e, s (fun e => ∃ A, C A ∧ A e) e → B e) with ⟨B, hB, k⟩ | k
-      · exact Or.inr fun e he => ⟨B, hB, k e he⟩
-      · exact Or.inl fun e ⟨B, hB, he⟩ => (ihD B hB).elim (fun l => l e he) fun l => absurd ⟨B, hB, l⟩ k
+    rcases em (∃ D, C D ∧ ∀ e, s A e → D e) with ⟨D, hD, k⟩ | k
+    · exact Or.inr fun e he => ⟨D, hD, k e he⟩
+    · exact Or.inl fun e ⟨D, hD, he⟩ => (ih D hD).elim (fun l => l e he) fun l => absurd ⟨D, hD, l⟩ k
+
+/-- `Statement:` given excluded middle, if `s` only adds, then for generated `A` and `B` with `B ⊆ A`, `B` is `A` or
+`s B ⊆ A`. -/
+theorem closedTower_ext {A : E → Prop} (hA : ClosedTower s A) :
+    ∀ B, ClosedTower s B → (∀ e, B e → A e) → B = A ∨ ∀ e, s B e → A e := by
+  have anti : ∀ {P Q : E → Prop}, (∀ e, P e → Q e) → (∀ e, Q e → P e) → P = Q :=
+    fun h k => funext fun e => propext ⟨h e, k e⟩
+  induction hA with
+  | step A _ ih =>
+    intro B hB hBA
+    rcases closedTower_cmp_of_ext s em h1 ih B hB with k | k
+    · rcases ih B hB k with rfl | l
+      · exact Or.inr fun _ h => h
+      · exact Or.inr fun e he => h1 _ _ (l e he)
+    · exact Or.inl (anti hBA k)
+  | union C hC ih =>
+    intro B hB hBU
+    rcases em (∃ D, C D ∧ ∀ e, B e → D e) with ⟨D, hD, k⟩ | k
+    · rcases ih D hD B hB k with rfl | l
+      · rcases closedTower_cmp_of_ext s em h1 (ih B hD) _ (ClosedTower.union C hC) with m | m
+        · exact Or.inl (anti hBU m)
+        · exact Or.inr m
+      · exact Or.inr fun e he => ⟨D, hD, l e he⟩
+    · exact Or.inl (anti hBU fun e ⟨D, hD, he⟩ =>
+        (closedTower_cmp_of_ext s em h1 (ih D hD) B hB).elim (fun l => absurd ⟨D, hD, l⟩ k)
+          fun l => l e (h1 _ _ he))
+
+/-- `Statement:` given excluded middle, if `s` only adds, then for generated `A` and `B`, `B ⊆ A` or `s A ⊆ B`. -/
+theorem closedTower_cmp {A : E → Prop} (hA : ClosedTower s A) :
+    ∀ B, ClosedTower s B → (∀ e, B e → A e) ∨ (∀ e, s A e → B e) :=
+  closedTower_cmp_of_ext s em h1 (closedTower_ext s em h1 hA)
 
 /-- `Statement:` under the same hypotheses, excluded middle included, any two generated predicates are comparable by inclusion. -/
 theorem closedTower_total {A B : E → Prop} (hA : ClosedTower s A) (hB : ClosedTower s B) :
     (∀ e, B e → A e) ∨ (∀ e, A e → B e) :=
-  (closedTower_cmp s em h1 h2 hA B hB).imp id fun k e he => k e (h1 _ _ he)
+  (closedTower_cmp s em h1 hA B hB).imp id fun k e he => k e (h1 _ _ he)
 
 end Tower
 
@@ -888,12 +895,6 @@ theorem exists_maximal_pairing (ac : ZermeloAC) (α : Type) :
   have em := em_of_zermeloAC ac
   obtain ⟨c⟩ := ac (α × α)
   have h1 : ∀ A e, A e → addPair c A e := fun _ _ => Or.inl
-  have h2 : ∀ A B : α × α → Prop, (∀ e, A e → B e) → (∀ e, B e → addPair c A e) → B = A ∨ B = addPair c A := by
-    intro A B hAB hB
-    rcases em (∃ h : ∃ e, FreePair A e, B (c (FreePair A) h).1) with ⟨h, k⟩ | k
-    · exact Or.inr (funext fun e => propext ⟨hB e, fun he => he.elim (hAB e) fun ⟨h', q⟩ => q ▸ k⟩)
-    · exact Or.inl (funext fun e => propext ⟨fun he => (hB e he).elim id fun ⟨h', q⟩ =>
-        absurd ⟨h', q ▸ he⟩ k, hAB e⟩)
   have good : ∀ A, ClosedTower (addPair c) A → IsPairing A := by
     intro A hA
     induction hA with
@@ -917,7 +918,7 @@ theorem exists_maximal_pairing (ac : ZermeloAC) (α : Type) :
     | union C hC ih =>
       refine ⟨fun e ⟨A, hA, he⟩ => (ih A hA).1 e he, ?_⟩
       rintro e e' x ⟨A, hA, he⟩ ⟨B, hB, he'⟩ hx hx'
-      rcases closedTower_total (addPair c) em h1 h2 (hC A hA) (hC B hB) with k | k
+      rcases closedTower_total (addPair c) em h1 (hC A hA) (hC B hB) with k | k
       · exact (ih A hA).2 e e' x he (k _ he') hx hx'
       · exact (ih B hB).2 e e' x (k _ he) he' hx hx'
   have hM : ClosedTower (addPair c) (fun e => ∃ A, ClosedTower (addPair c) A ∧ A e) :=
@@ -1140,6 +1141,8 @@ open ZeroParadox.SelfCopyPrice
 #print axioms em_gap_of_cc
 #print axioms scrAll_iff_of_cc
 #print axioms scrAll_iff_fixFree
+#print axioms closedTower_cmp_of_ext
+#print axioms closedTower_ext
 #print axioms closedTower_cmp
 #print axioms closedTower_total
 #print axioms exists_maximal_pairing
