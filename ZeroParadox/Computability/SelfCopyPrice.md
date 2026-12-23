@@ -79,16 +79,19 @@ is for ZFA only: no transfer to ZF was located as of 2026-12-23, searched as bel
   existence of permutations of infinite sets without fixed points in set theory without choice", Acta Math. Hungar. 157, 281-300.
   That paper was not read; it is cited through Banerjee, whose Lemma 4.4 credits to its Theorem 3.1 that Form 3 (2m = m) gives
   ISAE and ISAE gives EPWFP. Added here: the conjunction with E, and its equivalence with S.
+* **The permutation form, classically, in Lean.** `exists_derangement_of_nontrivial`, a private lemma in google-deepmind/formal-papers
+  at commit 820146a0f38fccf07517ea32af5a3bb91f4d3ddc, `PaperLib/Combinatorics/VertexSpan/Metric.lean`: every type with two different
+  points has a permutation without fixed points. Its proof is classical; here the principles used are hypotheses.
 * **Higgs's involution theorem.** `higgs` is Denis Higgs's theorem that a one-to-one self-map of the truth values is an involution.
-  TypeTopology has it in Agda as `higgs-involution-theorem` (`source/Higgs/InvolutionTheorem.lagda`), attributing the proof to
-  Scedrov. Added here: its use in `nn_decAll_of_dedNotOnto`.
+  martinescardo/TypeTopology at `604f15d8` has it in Agda as `higgs-involution-theorem` (`source/Higgs/InvolutionTheorem.lagda`),
+  attributing the proof to Scedrov. Added here: its use in `nn_decAll_of_dedNotOnto`.
 * **Truth values and finiteness.** Metamath's `iset.mm` has `pw1fin` (the set of truth values is finite iff excluded middle holds)
   and `pw1ninf` (the naturals never embed in it), the facts behind testing E at `Prop`. Added here: `decAll_of_natEmb`, whose
-  conclusion is a decision as data.
+  conclusion is `DecAll`, the truncation of a decision of every proposition.
 * **Finite or infinite.** Metamath's `inffiexmid`: if every set is finite or has the naturals embedded in it, excluded middle
   holds. Its hypothesis is a disjunction; that of `em_of_natEmb` is an implication from "not finite".
-* **A map that moves a point.** TypeTopology's `Ω-automorphism-apart-from-id-gives-EM` (`source/Higgs/Rigidity.lagda`): an
-  automorphism of the truth values that moves some point gives excluded middle. It concerns one type; `em_of_fixFree` takes F at
+* **A map that moves a point.** TypeTopology at `604f15d8`, `Ω-automorphism-apart-from-id-gives-EM` (`source/Higgs/Rigidity.lagda`):
+  an automorphism of the truth values that moves some point gives excluded middle. It concerns one type; `em_of_fixFree` takes F at
   every infinite type.
 * **Injections and surjections.** C. Pradic and C. E. Brown, arXiv:1904.09193, Proposition 1.2: if an injection from an inhabited A
   to B always gives a surjection from B to A, excluded middle holds. A neighbour with a different hypothesis.
@@ -106,7 +109,7 @@ Not determined in this file; no claim is made either way:
 
 * whether excluded middle gives `DecAll`, and so, over countable choice, whether it gives E (`em_gap_of_cc`);
 * whether `DedNotOnto` alone gives excluded middle;
-* whether F gives E without countable choice;
+* whether F gives E when `CountableChoice` or `UCAt Bool` is not assumed (`scrAll_iff_fixFree` assumes both);
 * whether `NatEmbToSCR` gives `UCAt Bool`;
 * whether F, or `DecAll`, gives `FixFreePerm` without unique choice.
 

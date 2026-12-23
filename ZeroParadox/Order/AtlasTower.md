@@ -11,7 +11,7 @@ The mathematics here is known. What is added is the instances linking it to this
 
 | side | construction | general tower | p-adic tower |
 |---|---|---|---|
-| colimit | gluing: classes of points under the generators | `tower_eqvGen` | `padic_eqvGen`: one class |
+| colimit | gluing: classes of points under the generators | `tower_eqvGen`: one class, if level 0 has at most one point | `padic_eqvGen`: one class |
 | limit | sections: one compatible point per level | `towerSectionsEquiv` | `padicSectionsEquiv`: ℤ_[p] |
 
 ## Credits
@@ -21,13 +21,14 @@ The mathematics here is known. What is added is the instances linking it to this
   `Types.sections.equivFixedPoints` (`Mathlib/CategoryTheory/Limits/Shapes/SingleObj.lean`).
 - The tree of residues: Schmidt and Stewart, Trans. AMS 349 (1997) 605–639, pp. 605 and 607. Its vertices
   are the elements of the `ℤ/pⁿ` and its edges the reduction maps. In print there: the rooted tree
-  (`padic_eqvGen`), exactly `p` edges ending at each vertex (`ncard_cell`), and the bijection of the
-  infinite stalks with the p-adic integers (`padicSectionsEquiv`).
+  (`padic_eqvGen` is its connectedness), exactly `p` edges ending at each vertex (`ncard_cell`), and the
+  bijection of the infinite stalks with the p-adic integers (`padicSectionsEquiv`).
 - The equivalence in Lean: competemath/tengoku at commit f36978f2651c18f2313d570cf9e6c8172171f38f,
   `PadicInt.compatSeqEquiv`, on step-wise compatible sequences, the form used here; and
   TauCetiProject/TauCeti at commit 0670fb5269bc23cb10717fced45ebb3c279a9910,
-  `PadicInt.inverseLimitRingEquiv`, a ring equivalence, which is stronger. The proof here uses Mathlib's
-  `PadicInt.lift` and `PadicInt.ext_of_toZModPow` (`Mathlib/NumberTheory/Padics/RingHoms.lean`).
+  `PadicInt.inverseLimitRingEquiv`. Both are ring equivalences, which is stronger than the bijection
+  here. The proof here uses Mathlib's `PadicInt.lift` and `PadicInt.ext_of_toZModPow`
+  (`Mathlib/NumberTheory/Padics/RingHoms.lean`).
 - The fibre count in Lean: `fiber` in lefttosolve2/open-math-agents at commit ab480a13;
   `primePowerCast_fiber_card` in plby/lean-proofs at commit 8822f7dd; `card_filter_castHom_eq` in
   google-deepmind/formal-papers-2024 at commit 386f845d. Mathlib's `AddMonoidHom.card_fiber_eq_of_mem_range`

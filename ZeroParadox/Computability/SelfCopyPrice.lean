@@ -14,7 +14,7 @@ used in the process of creation.
 
 ## Formal Overview (AI-assisted)
 
-Prices `exists_selfCopyRef_of_infinite`, asked of every `Type`: `scrAll_iff`. Every choice principle is a hypothesis.
+Prices `exists_selfCopyRef_of_infinite`, asked of every `Type`: `scrAll_iff`. Choice principles: hypotheses, conclusions or sides of an iff.
 Table, classification, prior art, what is open: `ZeroParadox/Computability/SelfCopyPrice.md`.
 -/
 
@@ -141,13 +141,13 @@ theorem em_of_scrAll (h : SCRAll) : ExcludedMiddle :=
 theorem em_of_natEmb (h : NatEmb) : ExcludedMiddle :=
   em_of_nonempty fun α hα => (h α hα).elim fun e _ => ⟨e 0⟩
 
-/-- `Statement:` if `Prop` is finite, every proposition has a decision, as data. -/
+/-- `Statement:` if `Prop` is finite, there is a decision of every proposition, truncated. -/
 theorem decAll_of_finite_prop (hf : Finite Prop) : DecAll := by
   cases hf with | @intro n E =>
   exact ⟨fun p => decidable_of_iff (E p = E True)
     ⟨fun k => of_eq_true (E.injective k), fun hp => congrArg E (eq_true hp)⟩⟩
 
-/-- `Statement:` E gives a decision of every proposition, as data. -/
+/-- `Statement:` E gives a decision of every proposition, truncated. -/
 theorem decAll_of_natEmb (h : NatEmb) : DecAll := by
   have em := em_of_natEmb h
   have hnot : ¬ Infinite Prop := fun hi => by
