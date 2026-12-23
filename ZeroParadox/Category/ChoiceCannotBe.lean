@@ -36,6 +36,8 @@ import ZeroParadox.Computability.ArrivalRungs
 import ZeroParadox.Category.ChoiceSymmetry
 import ZeroParadox.Category.ChoicePerCarrier
 import ZeroParadox.Category.ChoicePrices
+import ZeroParadox.Category.ShapeSwap
+import ZeroParadox.Computability.SelfCopyPrice
 
 /-!
 # Machine-checked characterization index of the framework's relationship to `Classical.choice`
@@ -353,7 +355,8 @@ proved about where choice does work. -/
 #check @ZeroParadox.no_snap_nucleus
 #check @ZeroParadox.idNucleus
 
--- Statement: every infinite `α : Type` carries a `SelfCopyRef` map; measured with `Classical.choice`, UNCLASSIFIED.
+-- Statement: every infinite `α : Type` carries a `SelfCopyRef` map; measured with `Classical.choice`,
+-- ESSENTIAL (`SelfCopyPrice.em_of_scrAll`).
 -- Cited, not claimed: in set theory without choice the analogue is unprovable (Banakh,
 -- arXiv:2006.01613v4, Rem. 43.14); dependent choice gives a one-to-one, not-onto self-map
 -- (Prop. 43.12), and the unique fixed point is not in that result.
@@ -885,9 +888,10 @@ example : ∀ (α : Type) [PartialOrder α] [WellFoundedGT α], ZeroParadox.PerC
 #check @ZeroParadox.PerCarrier.descendingHalts_of_decEqComparable
 
 -- Statement: further rows that meet this section's rule and carry no number; the list is not claimed
--- complete. Each reduces a principle that a framework theorem proves with a `classical` or
--- `Classical.byContradiction` written in its own source (`ZeroParadox/Die.lean` for the first three). The
--- hypotheses alone measure no axioms, except the fan-in row's, `[propext]` (statement controls, 2026-12-21).
+-- complete. Each reduces a principle that a framework theorem proves with a `classical`, a
+-- `Classical.byContradiction` or, for the self-copy row, a `Classical.arbitrary` written in its own source
+-- (`ZeroParadox/Die.lean` for the first three). The hypotheses alone measure no axioms, except the fan-in
+-- row's, `[propext]` (statement controls, 2026-12-21; the self-copy row's, 2026-12-23).
 -- Statement: `¬¬ Corner → Corner` on every motion on `Bool` gives excluded middle (`[propext]`); the
 -- principle is proved by `Motion.corner_of_not_not_classical` (§ V).
 #check @ZeroParadox.Motion.em_of_dne_corner
@@ -906,6 +910,9 @@ example : ∀ (α : Type) [PartialOrder α] [WellFoundedGT α], ZeroParadox.PerC
 -- Statement: the choice fragment gives excluded middle (`[propext, Quot.sound]`; prior art at § II); the
 -- principle is proved by `choiceFragment_of_classical` (§ III), which also calls `Exists.choose`.
 #check @ZeroParadox.em_of_choiceFragment
+-- Statement: the self-copy principle, exact form, an equivalence; its reduction to excluded middle is
+-- `SelfCopyPrice.em_of_scrAll`, and the principle is proved by `exists_selfCopyRef_of_infinite` (§ III).
+#check @ZeroParadox.SelfCopyPrice.scrAll_iff
 
 /-! ## § V. Per instance free, uniform a taboo — pointers
 
@@ -1111,6 +1118,9 @@ operators, the open items and the prior art: `ZeroParadox/Category/ChoiceCannotB
 #check @ZeroParadox.PerCarrier.involution_imp_decidedLoops_iff_em
 -- Statement: "decided self-loops give case 10", for every graph, is weak excluded middle.
 #check @ZeroParadox.PerCarrier.decidedLoops_imp_involution_iff_wem
+-- Statement: the exchange of `∅` and an inhabited `B` undoes itself at every subset iff excluded middle
+-- (`ZeroParadox/Category/ShapeSwap.lean`).
+#check @ZeroParadox.ShapeSwap.total_empty_iff_em
 -- Statement: on a finite carrier, not accessible is `¬¬` a cycle below.
 #check @ZeroParadox.PerCarrier.not_acc_iff_nn_cycleBelow
 -- Statement: on a finite carrier, case 11 at one relation and point is `¬¬`-stability of a cycle below.

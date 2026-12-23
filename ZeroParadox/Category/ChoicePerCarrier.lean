@@ -890,6 +890,7 @@ theorem flipCol_iff_of (hnO : ¬ Only E b) (hb : E b) (y : Fin n) : flipCol E b 
 theorem only_flipCol_of_none (hN : ∀ y, ¬ E y) : Only (flipCol E b) b := fun y =>
   ⟨fun h => h.elim (fun h => absurd h.1 (hN y)) And.left, fun h => Or.inr ⟨h, hN⟩⟩
 
+-- For any two subsets: `ZeroParadox/Category/ShapeSwap.lean`, `inv_iff_empty` and `inv_iff_inhabited`.
 /-- `Statement:` flipping twice restores the column iff `Only E b` is `¬¬`-stable and decided when
 `b ∈ E`. -/
 theorem flipCol_flipCol_iff :

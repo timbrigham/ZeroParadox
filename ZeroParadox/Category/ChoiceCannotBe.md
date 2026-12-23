@@ -443,6 +443,7 @@ For case 10 at `selfQ q`, which is `¬¬ q → q` (`flipLoops_selfQ_iff`), a uni
 `Higgs/Rigidity.lagda` at `c3bb0ec5` (read, not type-checked; cited, not claimed): an automorphism of `Ω` other than the
 identity gives excluded middle (`Ω-automorphism-distinct-from-𝕚𝕕-gives-EM`). That file attributes its main lemma to
 D. Higgs and cites P. T. Johnstone (1979) and P. Freyd (1987); neither was read here.
+Case 10 for any two subsets: `ZeroParadox/Category/ShapeSwap.md`.
 
 **Escapes.** Case 2: one isolated point (`fpf_of_isolated`), taken as data (`Isolated`), so it is compared with
 `DecidableEq` and not with the proposition `DecEqP`. Case 3: decided equality on the down-set of one cover
@@ -453,6 +454,9 @@ is decided outright and does not suffice (`selfQ q` above), and their escapes de
 
 **Case 1, over every pair of well-orders**, is exact: `ChoicePrices.comparable_iff` (`ZeroParadox/Category/ChoicePrices.lean`;
 the table of prices, and what is open there: `ZeroParadox/Category/ChoicePrices.md`).
+
+**The self-copy principle, over every infinite `Type`**, is exact: `SelfCopyPrice.scrAll_iff`
+(`ZeroParadox/Computability/SelfCopyPrice.lean`; the table, and what is open there: `ZeroParadox/Computability/SelfCopyPrice.md`).
 
 **Open, each with its first unjustified step.** No proof and no refutation of these was located as of 2026-12-21 in this
 corpus (`ZeroParadox/**/*.lean` and `*.md`), searched for the names `CutPiece`, `SelectorAt`, `ZermeloAt` and

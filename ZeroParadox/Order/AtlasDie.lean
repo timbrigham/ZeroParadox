@@ -13,7 +13,7 @@ I get the feeling that both of these might be viable representations.
 
 ## Formal Overview (AI-assisted)
 § I: `ZeroParadox/Order/Atlas.lean` § III through `ZeroParadox/Die.lean`. § II: ⊥ against die maps.
-§ III: motions as the vertices, strict die maps as the generators. § IV: a motion on an atlas's points; the die atlas is not small at its own level.
+§ III: motions as the vertices, strict die maps as the generators. § IV: a motion on an atlas's points; the die atlas is not small at its own level; it injects into the die atlas one universe up (`climb`).
 Prior art and fences: `ZeroParadox/Order/Atlas.md`.
 -/
 
@@ -241,6 +241,26 @@ theorem not_exists_chart_equiv :
   rintro ⟨c, ⟨e⟩⟩
   exact not_small_dieAtlas ⟨⟨c.carrier, ⟨e.symm⟩⟩⟩
 
+/-- `Statement:` a point of `DieAtlas.{u}` as a point of `DieAtlas.{u + 1}`, in the chart
+    `dieAtlasChart.{u}`. -/
+def climb (x : DieAtlas.{u}) : DieAtlas.{u + 1} :=
+  (Paths.lift motionChartMap.{u + 1}).elementsMk
+    ((Paths.of MotionChart.{u + 1}).obj dieAtlasChart.{u}) x
+
+/-- `Statement:` for every universe `u`, `climb` is injective, and no map from `DieAtlas.{u}` to
+    `DieAtlas.{u + 1}` is surjective. -/
+theorem climb_strict : Function.Injective climb.{u} ∧
+    ¬ ∃ f : DieAtlas.{u} → DieAtlas.{u + 1}, Function.Surjective f := by
+  refine ⟨fun x y h => ?_, fun ⟨f, hf⟩ => not_small_dieAtlas.{u + 1} (small_of_surjective hf)⟩
+  unfold climb at h
+  injection h
+
+/-- `Statement:` limit side: the die atlas has no section, since the chart `trivialMotionChart` has
+    an empty carrier. -/
+theorem dieAtlas_sections_empty : (Paths.lift motionChartMap.{u}).sections = ∅ :=
+  Set.eq_empty_of_forall_notMem fun s _ =>
+    (show PEmpty.{u + 1} from s trivialMotionChart.{u}).elim
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -272,5 +292,8 @@ open ZeroParadox
 #print axioms dieAtlasChart
 #print axioms not_small_dieAtlas
 #print axioms not_exists_chart_equiv
+#print axioms climb
+#print axioms climb_strict
+#print axioms dieAtlas_sections_empty
 
 end PurityCheck
