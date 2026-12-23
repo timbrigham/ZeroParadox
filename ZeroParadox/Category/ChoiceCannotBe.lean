@@ -979,6 +979,10 @@ Pointers only; the uniform legs proved by anonymous `example` are cited by secti
 -- under PREcomposition (`poleSelect_rInv_invariant`), a different condition. Both hold: the selector
 -- is constant on the orbit, and `rInv` moves the point it selects (§ I.b of that file).
 #check @ZeroParadox.poleOrbitSwap_no_invariant_section
+-- Statement: that restriction of `rInv` is the swap of `∞` and `x₀` at `x₀ = 0`.
+#check @ZeroParadox.poleOrbitSwap_eq_poleOrbitSwapG
+-- Statement: a self-map of the pole orbit `{∞, x₀}` agrees with the swap iff it fixes no point.
+#check @ZeroParadox.forall_eq_poleOrbitSwapG_iff
 -- Statement: a set supports a test on tapes iff the test depends only on the coordinates it meets.
 #check @ZeroParadox.supports_iff_dependsOn
 

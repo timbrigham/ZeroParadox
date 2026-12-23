@@ -526687,7 +526687,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7514,
+        "declarations": 7516,
         "files": 317
       },
       "entries": [
@@ -628102,6 +628102,43 @@
             ]
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5ea50916-6dba-4062-9d48-2312f2aed71a",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwap_eq_poleOrbitSwapG",
+            "short": "poleOrbitSwap_eq_poleOrbitSwapG"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleOrbitSwap_eq_poleOrbitSwapG",
+            "short": "poleOrbitSwap_eq_poleOrbitSwapG",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "bridge"
+            ]
+          },
+          "reason": "PoleChartSelection (2026-12-23): a self-map of the pole orbit agrees with the swap iff it fixes no point (no axioms); rInv restricted to the pole orbit {∞, 0} is the generic swap at x₀ = 0; INVERSION, two distinct points exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -756661,6 +756698,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d5c46a14-9ca9-48a4-977f-0cf9c9a50783",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_eq_poleOrbitSwapG_iff",
+            "short": "forall_eq_poleOrbitSwapG_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.forall_eq_poleOrbitSwapG_iff",
+            "short": "forall_eq_poleOrbitSwapG_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "PoleChartSelection (2026-12-23): a self-map of the pole orbit agrees with the swap iff it fixes no point (no axioms); rInv restricted to the pole orbit {∞, 0} is the generic swap at x₀ = 0; INVERSION, two distinct points exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -63,7 +63,7 @@ does its statement control `ContinuousIffSupportsStatement`
 `Continuous` on `ℕ → Bool`; Mathlib's `instTopologicalSpaceBool` and `Pi.topologicalSpace`, both of
 which it reaches, each measure the same triple (printed in that file's `PurityCheck`), and which
 instances carry the choice is not attributed here; the supports side uses only `MulAction.Supports`
-over a list under the action on tests, as does the statement of `not_supports_fires_once`. Both
+over a list under the action on tests, as does the conclusion of `not_supports_fires_once`. Both
 directions of
 `supports_iff_dependsOn` and `not_supports_fires_once` measure `[propext, Quot.sound]`.
 
@@ -81,7 +81,8 @@ selector over `T` is fixed by every flip iff `T` is empty (the `example` after t
 `swapRel_no_invariant_section` at `rInv` restricted to the orbit, which fixes neither point
 (`poleOrbitSwap_ne`). Two distinct points exchanged, not the coincidence witness of the pole. Its
 footprint, `[propext, Classical.choice, Quot.sound]`, is the carrier's, as for every § I.b statement
-there: its generalization to the swap of `∞` and `x₀` on the pole orbit `{∞, x₀}` of any `OnePoint X`,
+there: `rInv` restricted to the orbit is the swap of `∞` and `x₀`, defined on the pole orbit `{∞, x₀}`
+of any `OnePoint X`, at `x₀ = 0` (`poleOrbitSwap_eq_poleOrbitSwapG`), and the general statement,
 `poleOrbitSwapG_no_invariant_section` (§ I.a of that file), measures no axioms. `Reading:` contrast
 `poleSelect_rInv_invariant` in the same file: that selector is constant on the `rInv` orbit, `poleSelect (rInv s) = poleSelect s`, which makes it a function of the class;
 `rInv` still moves the point it selects. The condition here, `σ ∘ s = s`, asks that the selected
@@ -106,7 +107,7 @@ No proof of `continuous_iff_exists_list_supports` as stated can be choice-free: 
 control `ContinuousIffSupportsStatement` measures `[propext, Classical.choice, Quot.sound]`, carried
 by `Continuous` on `ℕ → Bool`, not by compactness. Each direction's statement mentions `Continuous`
 on `ℕ → Bool` too, and `continuous_of_prefixDetermined`, which uses no compactness, measures the same
-triple. Which of the topology instances that `Continuous` reaches carry the choice is not measured
+triple. Which of the topology instances that `Continuous` reaches carry the choice is not attributed
 here, so no single instance is named as its source; a choice-free restatement is not attempted.
 
 ## Prior art
@@ -218,7 +219,7 @@ here, so no single instance is named as its source; a choice-free restatement is
     `f`-relevant if some two inputs differing only at `j` get different values; the proof goes through
     compactness (Tychonoff). J. N. Latz and J. M. Swart, arXiv:2209.06017v1, Lemma 7 ("Continuous
     maps"), p. 10, read 2026-12-19, states it for finite discrete `L`, `V` and cites [Swa22, Lemma
-    4.13], an earlier version of the same notes whose numbering was not checked. At `S = T = Bool`,
+    4.13], an earlier version of the same notes. At `S = T = Bool`,
     `j` is relevant iff the flip at `j` moves `f`; `continuous_iff_exists_list_supports` has the
     shape of Lemma 2.30 at `Λ = ℕ`, with a supporting list in place of `ℛ(f)`. The credit runs from
     Swart to here.

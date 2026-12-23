@@ -172,6 +172,30 @@ theorem poleOrbitSwapG_ne {X : Type*} (x₀ : X) (s : ↥(poleOrbitG x₀)) :
   · exact infty_ne_floorG x₀ h'.symm
   · exact infty_ne_floorG x₀ h'
 
+/-- `Statement:` a self-map of the pole orbit agrees with the swap at every point iff it fixes no point.
+`Reading:` an elementary fact about two points, not new here. In Lean, for permutations of `Fin 2`:
+google-deepmind/formal-papers@147a587f, `Equiv.Perm.mem_derangements_fin_two_iff`; in Agda, for the
+swap of any two-element type: UniMath/agda-unimath@6ccc9c78, `compute-swap-2-Element-Type` and
+`has-no-fixed-points-swap-2-Element-Type` (sources read, not elaborated here). -/
+theorem forall_eq_poleOrbitSwapG_iff {X : Type*} (x₀ : X)
+    (f : ↥(poleOrbitG x₀) → ↥(poleOrbitG x₀)) :
+    (∀ s, f s = poleOrbitSwapG x₀ s) ↔ ∀ s, f s ≠ s := by
+  refine ⟨fun h s hs => poleOrbitSwapG_ne x₀ s ((h s).symm.trans hs), fun h s => ?_⟩
+  have key : ∀ t : ↥(poleOrbitG x₀), t ≠ s → t = poleOrbitSwapG x₀ s := by
+    rcases s with ⟨s, hs⟩
+    rintro ⟨t, ht⟩ hne
+    rcases hs with e | e <;> subst e <;> rcases ht with e | e <;> subst e
+    · exact absurd rfl hne
+    · rfl
+    · rfl
+    · exact absurd rfl hne
+  exact key (f s) (h s)
+
+-- Statement: CONTROL: on three points the map is not determined: two self-maps, neither with a fixed
+-- point, that differ.
+example : ∃ f g : Fin 3 → Fin 3, (∀ x, f x ≠ x) ∧ (∀ x, g x ≠ x) ∧ f ≠ g :=
+  ⟨fun x => x + 1, fun x => x + 2, by decide, by decide, by decide⟩
+
 /-- `Statement:` footprint-attribution control for § I.b's `poleOrbitSwap_no_invariant_section` (its
 conclusion holds): on the pole orbit of any `OnePoint X`, no section of the quotient by the swap is
 fixed by the swap. -/
@@ -238,12 +262,23 @@ theorem poleOrbitSwap_ne (s : ↥poleOrbit) : poleOrbitSwap s ≠ s := by
   · exact infty_ne_floor (by simpa [poleOrbitSwap, floorPole] using h'.symm)
   · exact infty_ne_floor (by simp [poleOrbitSwap] at h')
 
+/-- `Statement:` `rInv` on the pole orbit is § I.a's swap at `x₀ = 0`: it fixes neither point
+(`poleOrbitSwap_ne`), and only the swap does that (`forall_eq_poleOrbitSwapG_iff`). -/
+theorem poleOrbitSwap_eq_poleOrbitSwapG : poleOrbitSwap = poleOrbitSwapG (0 : ℚ_[2]) :=
+  funext ((forall_eq_poleOrbitSwapG_iff (0 : ℚ_[2]) poleOrbitSwap).2 poleOrbitSwap_ne)
+
 /-- `Statement:` no section of the quotient of the pole orbit by `rInv` is fixed by `rInv`
 (`swapRel_no_invariant_section`, `ZeroParadox/Category/ChoiceSymmetry.lean` § I). -/
 theorem poleOrbitSwap_no_invariant_section :
     ¬ ∃ s : Quot (SwapRel poleOrbitSwap) → ↥poleOrbit,
       (∀ q, Quot.mk _ (s q) = q) ∧ ∀ q, poleOrbitSwap (s q) = s q :=
   swapRel_no_invariant_section poleOrbitSwap poleOrbitSwap_ne ⟨∞, Or.inl rfl⟩
+
+-- Statement: the same theorem, from § I.a's at `x₀ = 0` through `poleOrbitSwap_eq_poleOrbitSwapG`.
+example : ¬ ∃ s : Quot (SwapRel poleOrbitSwap) → ↥poleOrbit,
+    (∀ q, Quot.mk _ (s q) = q) ∧ ∀ q, poleOrbitSwap (s q) = s q := by
+  rw [poleOrbitSwap_eq_poleOrbitSwapG]
+  exact poleOrbitSwapG_no_invariant_section (0 : ℚ_[2])
 
 -- Statement: the two points of the pole orbit have one class in that quotient.
 example (s : ↥poleOrbit) :
@@ -393,6 +428,7 @@ open ZeroParadox
 #print axioms chart_selection_is_freeG
 #print axioms poleOrbitSwapG
 #print axioms poleOrbitSwapG_ne
+#print axioms forall_eq_poleOrbitSwapG_iff
 #print axioms poleOrbitSwapG_no_invariant_section
 
 -- Group B — § I.b, instantiated at `ℚ_[2]`; footprint inherited from the carrier.
@@ -403,6 +439,7 @@ open ZeroParadox
 #print axioms poleSelect_rInv_invariant
 #print axioms poleOrbitSwap
 #print axioms poleOrbitSwap_ne
+#print axioms poleOrbitSwap_eq_poleOrbitSwapG
 #print axioms poleOrbitSwap_no_invariant_section
 
 -- Group C — § II. The decidable-selection contrast: `[propext]`.
