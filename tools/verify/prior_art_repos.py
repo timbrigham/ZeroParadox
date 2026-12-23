@@ -13,8 +13,7 @@
   selftest         controls.
 
 POSSIBLE names are printed apart, get no row on the page, and are queried too, since GitHub ignores a
-`repo:` that does not exist (measured 2026-12-22). They are a backticked `owner/name`, and any
-`owner/name` with a commit-like number in the 160 characters after it.
+`repo:` that does not exist (measured 2026-12-22). They come from the TICKED and LOOSE patterns in `cited`.
 
 CANNOT SEE: a repository named only in prose, with no backticks, and no link or commit near it; whether a
 search was a good one; a lead nobody wrote down, or one written outside a pipe table. Exit 0 from `check` says every rung was answered. It never says nothing exists. Code search reads each default branch now, not the commit we cited, and it skips
@@ -285,7 +284,7 @@ def selftest():
             ('a commit in parentheses is POSSIBLE', set(cited([('a', 'some/thing (commit 0123abc)')])[1]) == {'some/thing'}),
             ('a path before the commit is POSSIBLE',
              set(cited([('a', 'some/thing\n(`B/C.lean` at `0123abc`)')])[1]) == {'some/thing'}),
-            ('no commit near it is not POSSIBLE', not cited([('a', 'some/thing or other')])[1]),
+            ('no backticks, no commit: not POSSIBLE', not cited([('a', 'some/thing or other')])[1]),
             ('a table row is read', set(table('   | `x/y` | Lean | z | d |')) == {'x/y'}),
             ('every naming file, no longer name', joined['x/y'][1] == {'t', 'a'}),
             ('page row; uncited project omitted', sheet.endswith(
