@@ -26,6 +26,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [chrisflav/bruhat-tits](https://github.com/chrisflav/bruhat-tits) | [BallTree.lean](/ZeroParadox/Valuation/BallTree.lean), [BoundaryGap.lean](/ZeroParadox/Valuation/BoundaryGap.lean), [PadicTree.lean](/ZeroParadox/Valuation/PadicTree.lean) |
 | [cj-xu/cj-xu.github.io](https://github.com/cj-xu/cj-xu.github.io) | [ChoiceCantorTopology.lean](/ZeroParadox/Category/ChoiceCantorTopology.lean) |
 | [cmbant/reasoner](https://github.com/cmbant/reasoner) | [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md) |
+| [cmu-l3/reuF2F](https://github.com/cmu-l3/reuF2F) | [HenonTwo.md](/ZeroParadox/Valuation/HenonTwo.md) |
 | [competemath/tengoku](https://github.com/competemath/tengoku) | [AtlasTower.md](/ZeroParadox/Order/AtlasTower.md) |
 | [corpetty/information-book](https://github.com/corpetty/information-book) | [IterateComplexity.md](/ZeroParadox/Computability/IterateComplexity.md), [ConservationRandomInput.md](/ZeroParadox/Information/ConservationRandomInput.md) |
 | [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier) | [IterateComplexity.md](/ZeroParadox/Computability/IterateComplexity.md), [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md), [QubitMerminSquare.md](/ZeroParadox/State/QubitMerminSquare.md), [KolmogorovComputableBounds.md](/ZeroParadox/Valuation/KolmogorovComputableBounds.md), [ScaleChainComplexity.md](/ZeroParadox/Valuation/ScaleChainComplexity.md) |

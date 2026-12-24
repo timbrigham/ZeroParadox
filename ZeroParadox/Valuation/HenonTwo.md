@@ -6,26 +6,33 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XLV.
 ## Formal Overview (AI-assisted)
 
 The map is `F a (x, y) = (a - y - x², x)` on pairs of 2-adic numbers, a permutation of the plane. `J a` is the set
-of points whose full orbit, forwards and backwards, is bounded (the filled Julia set). Sizes are 2-adic absolute values.
+of points whose full orbit, forwards and backwards, is bounded (the filled Julia set). Sizes are 2-adic absolute values;
+the distance between two points of the plane is the larger of the two coordinate distances.
 
-- For `‖a‖ > 4` (§ III): `J a` is nonempty iff `a` is a square (`nonempty_iff`). For `a = c²` with `‖c‖ ≥ 4`, `J a` is
-  homeomorphic to the two-sided sequences of two symbols, with `F a` acting as the shift (`full_shift`). The symbol
-  at time `n` says whether the orbit is nearer `c` than `-c`.
-- For `‖a‖ = 4` (§ IV): `4a` is `1` or `3` modulo `4` (`four_cases`). In the first case `J a` is the set of pairs
-  with both coordinates of size `2` (`J_four`); in the second it is empty (`J_four_empty`). The map keeps every distance
-  between points of `J a` (`S_isometry`), and no homeomorphism onto the two-symbol sequences carries it to the
-  shift (`not_shift`).
-- For `a = c²` with `‖c‖ = 2` (§ V): the four points with coordinates `±c` form a cycle of length four. Every point of
-  `J a` is within `1/2` of one of them. Four steps move it by exactly its distance from that point, and twelve steps
-  by at most half that distance (`full_turn`). The four are the only points of `J a` that four steps return
-  exactly (`closed_turn_iff`).
-- § VI: naming `c` and `-c` by the two points of `Pole` makes those four points the four maps of
-  `ZeroParadox/Valuation/PoleCorners.lean`, and one step of `F` a quarter turn through them (`F_cornerPt`,
-  `quarter_cycle`). Exchanging the two symbols runs the turn backwards (`trade_quarter_trade`).
+- For every `a` (§ IV): the map on `J a` is conjugate, by a homeomorphism, to the shift on two-sided sequences of two
+  symbols iff `a = c²` for some `c` with `‖c‖ ≥ 4` (`shift_iff`).
+- For `‖a‖ > 4` (§ III): `J a` is nonempty iff `a` is a square (`nonempty_iff`). For `a = c²` the symbol at time `n` says
+  whether the orbit is nearer `c` than `-c` (`full_shift`).
+- For `‖a‖ ≤ 4` (§ IV): the map keeps every distance between points of `J a` (`S_isometry`), and no isometry is
+  conjugate to that shift (`isometry_not_shift`). The set `J a`, by size:
+  - `‖a‖ = 4`: `4a` is `1` or `3` modulo `4` (`four_cases`). In the first case `J a` is the set of pairs with both
+    coordinates of size `2` (`J_four`); in the second it is empty (`J_four_empty`). The first case contains nonsquares,
+    `5/4` for one (`five_quarters`).
+  - `‖a‖ = 2`: `J a` is empty (`J_two_empty`).
+  - `‖a‖ ≤ 1`: `J a` is the set of pairs of 2-adic integers (`J_small`).
+- For `a = c²` with `‖c‖ = 2` (§ V): every point of `J a` is within `1/2` of one of the four points with coordinates
+  `±c`. Four steps move it by exactly its distance from that point, and twelve steps by at most half that distance
+  (`full_turn`). Those four are the only points of the plane that four steps return exactly (`closed_turn_iff`).
+- § VI: for every `c`, naming `c` and `-c` by the two points of `Pole` turns the points with coordinates `±c` into the
+  four maps of `ZeroParadox/Valuation/PoleCorners.lean`, and one step of `F` into a quarter turn through them
+  (`F_cornerPt`, `quarter_cycle`). Exchanging the term before and the term now runs the turn backwards
+  (`trade_quarter_trade`), and turns `F a` into its inverse on the whole plane, for every `a` (`flip_F`). Exchanging the
+  names of `c` and `-c` commutes with the turn (`quarter_names`).
 
-`Reading:` INVARIANT. Which of `c` and `-c` is called zero is a choice of labels; the cycle of four does not depend on it.
+`Reading:` INVARIANT. Which of `c` and `-c` is called zero is a choice of labels, and so is which point of `Pole` marks the
+term before; the cycle of four depends on neither.
 
-Not proved here: anything for `‖a‖ < 4`; any other coefficient of `y`; the lengths of the longer cycles at `‖a‖ = 4`.
+Not proved here: any coefficient of `y` other than `-1`; whether `‖a‖ = 4` has cycles longer than four.
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -34,33 +41,49 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 Searched 2026-12-24. A null result says nothing about what exists. The papers marked "not read" are cited from
 their abstracts or from the papers named.
 
-The same map, odd residue characteristic:
+The two-sided shift for a quadratic map of the plane:
 
+- C. Petsche, "Attractors associated to a family of hyperbolic p-adic plane automorphisms", arXiv:1810.06708, Theorem 1:
+  over a complete, locally compact non-archimedean field of any residue characteristic, with `q` the order of the residue
+  field, `(x, y) ↦ (α y + β (x^q - x), x)` with `0 < |α| < 1` and `|β| = q` is conjugate on its attractor to the full
+  two-sided shift on the residue field.
+- C. F. Woodcock and N. P. Smart, "p-adic chaos and random number generation", Experiment. Math. 7 (1998), 333–342 (not
+  read): that conjugacy on the pairs of `p`-adic integers for `α = 1`, `β = 1/p`, according to Petsche, p. 3.
+- Over `ℚ_[2]` both are standard Hénon maps `(u, v) ↦ (A + α v - u², u)` with `‖A‖ = 16`, after an affine change of
+  coordinates (`horseshoe_coords`, `horseshoe_size`). § III has `α = -1`, which neither covers, and every `‖A‖ > 4`.
 - K. Allen, D. DeMark and C. Petsche, "Non-Archimedean Hénon maps, attractors, and horseshoes", arXiv:1610.04271,
-  Theorems 1 and 28. The closest prior art. Over a locally compact non-archimedean field of odd residue characteristic,
-  for `(x, y) ↦ (a + b y - x², x)` with `a` large, the filled Julia set is empty iff `a` is not a square, and for `a` a
-  square the map on it is topologically conjugate to the two-sided shift on two symbols. They say that
-  the case of residue characteristic 2 "would also be very interesting to consider". § III is that statement over
-  `ℚ_[2]` for `b = -1`; at `‖a‖ = 4` it fails (`J_four`, `not_shift`).
-
+  Theorems 1 and 28: the same map, in odd residue characteristic. Over a locally compact non-archimedean field, for
+  `(x, y) ↦ (a + b y - x², x)` with `|a| > max(1, |b|²)`, the filled Julia set is empty iff `a` is not a square, and for
+  `a` a square the map on it is topologically conjugate to the two-sided shift on two symbols. They say that the case of
+  residue characteristic 2 "would also be very interesting to consider", and that much of their work would apply there
+  with suitable modifications. § III is that statement over `ℚ_[2]` for `b = -1`, with `‖a‖ > 4` in place of their
+  `|a| > 1`; at `‖a‖ = 4` both halves fail (`five_quarters`, `not_shift`).
 - D. K. Arrowsmith and F. Vivaldi, "Some p-adic representations of the Smale horseshoe", Phys. Lett. A 176 (1993),
   292–294 (not read): `p`-adic automorphisms related to horseshoe dynamics, for maps other than the standard Hénon map,
   according to Allen, DeMark and Petsche, § 1.
+
+For `‖a‖ ≤ 4` (§ IV), where `J a` is not empty, the mechanism is good reduction, at `‖a‖ = 4` after a translation. It is
+in Allen, DeMark and Petsche, Theorem 1 (b), for this map in odd residue characteristic; in Benedetto, Briend and Perdry, Theorem 1.1 (2), in one variable;
+and in the proof of Theorem 6 of Dremov, Shabat and Vytnova, in one variable, for residue characteristic 2, where the
+filled Julia set is a unit disc on which the map does not expand distances.
+
+- S. Marcello, "Sur la dynamique p-adique arithmétique des automorphismes de l'espace affine", arXiv:math/0310417, Theorem A:
+  one bound for the periods of all maps in a group of automorphisms of the plane over a `p`-adic field. Whether the
+  maps with `‖a‖ = 4` belong to that group was not checked.
 
 One variable:
 
 - R. Benedetto, J.-Y. Briend and H. Perdry, "Dynamique des polynômes quadratiques sur les corps locaux", J. Théor. Nombres
   Bordeaux 19 (2007), 325–336, Theorem 1.1: over a complete non-archimedean field, the residue characteristic 2 included,
   a quadratic polynomial either has an empty Julia set or is topologically conjugate on it to the one-sided shift on two
-  symbols. Theorem 1.2 decides the case over a local field.
+  symbols. Theorem 1.2 decides the case over a local field of characteristic other than 2.
 - V. Dremov, G. Shabat and P. Vytnova, "On the chaotic properties of quadratic maps over non-archimedean fields",
   AIP Conf. Proc. 826 (2006), 43–54, Theorem 6: in residue characteristic 2, `x ↦ x² + c` has positive topological entropy
   iff `|4c| > 1` and `1 - 4c` is a square.
 - A. Fan and L. Liao, arXiv:1706.01227, Theorem 1.2: for `|a| > 1` the map `x ↦ a x + 1/x` over the 2-adic numbers has a
   full shift on two symbols iff `1 - a` is a square, and otherwise every point goes to infinity.
-- C. F. Woodcock and N. P. Smart, "p-adic chaos and random number generation", Experiment. Math. 7 (1998), 333–342
-  (not read; cited from arXiv:2611.37793, Theorem 1, and from Benedetto, Briend and Perdry): `x ↦ (xᵖ - x)/p` on the
-  `p`-adic integers is conjugate to the one-sided shift on `p` symbols.
+- Woodcock and Smart, as above (not read; cited from arXiv:2611.37793, Theorem 1, and from Benedetto, Briend and Perdry):
+  `x ↦ (xᵖ - x)/p` on the `p`-adic integers is conjugate to the one-sided shift on `p` symbols.
 - E. Thiran, D. Verstegen and J. Weyers, "p-adic dynamics", J. Statist. Phys. 54 (1989), 893–913 (not read): the
   quadratic map over the `p`-adic numbers, for `p ≠ 2` according to Benedetto, Briend and Perdry.
 - A. Fan, L. Liao, Y. Wang and D. Zhou, "p-adic repellers in ℚ_p are subshifts of finite type", C. R. Acad. Sci. Paris 344
@@ -69,10 +92,13 @@ One variable:
 In Lean:
 
 - google-deepmind/formal-papers-2025 at commit `2b76ada`, `arxiv/2509.08251/Papers/arxiv_2509_08251/ThreeDimHenon.lean`,
-  `henon2D_conjugate_twoShift`: the real Hénon map, on its maximal invariant set, conjugate to the two-sided shift on
-  two symbols. In the same repository, `arxiv/2511.20535` treats a different 2-variable map over the `p`-adic numbers,
-  `(x, y) ↦ (x y + c, x)`, and `arxiv/2507.02133` the filled Julia sets of one-variable polynomials over `ℂ_[p]`.
+  `henon2D_conjugate_twoShift`: over the reals, `(x, y) ↦ (a - x² - y, x)` with `a > 5 + 2√5`, on its maximal invariant
+  set, is conjugate to the two-sided shift on two symbols. In the same repository, `arxiv/2511.20535` treats a different
+  2-variable map over the `p`-adic numbers, `(x, y) ↦ (x y + c, x)`, and `arxiv/2507.02133` the filled Julia sets of
+  one-variable polynomials over `ℂ_[p]`.
 - google-deepmind/formal-papers-2022 at commit `3945eb9`, `arxiv/2212.06672`, `theorem_4_smale_horseshoe`: a real
   Hénon map in several dimensions with a compact invariant set that maps onto the two-symbol shift.
+- cmu-l3/reuF2F at commit `230023d`, `lean/reuF2F/allen2018non.lean`: defines `(x, y) ↦ (a + b y - x², x)` over a field and
+  its filled Julia set over a normed field, and states Conjecture 1 of Allen, DeMark and Petsche with the proof left as `sorry`.
 
 The Lean sources above were read in part at the commit named, not built.
