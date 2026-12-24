@@ -766,37 +766,54 @@ theorem S_isometry (ha : ‖a‖ ≤ 4) : Isometry (S a) := by
   · exact max_le (le_max_right _ _) (h2.trans (max_le (le_max_left _ _) (hs.trans (le_max_right _ _))))
 
 open Filter Topology in
-/-- `Statement:` no map of a pseudometric space that increases no distance is carried to the two-sided two-symbol shift by
-a homeomorphism. -/
-theorem nonexpanding_not_shift {X : Type*} [PseudoMetricSpace X] {T : X → X} (hT : LipschitzWith 1 T) :
-    ¬ ∃ e : X ≃ₜ (ℤ → Bool), ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1) := by
+/-- `Statement:` for a map that increases no distance, a backward orbit that converges to a fixed point has every term at
+distance `0` from that point. -/
+theorem backward_orbit {X : Type*} [PseudoMetricSpace X] {T : X → X} (hT : LipschitzWith 1 T) {q : X} (hq : T q = q)
+    {x : ℕ → X} (hx : ∀ k, T (x (k + 1)) = x k) (lim : Tendsto x atTop (𝓝 q)) (k : ℕ) : dist (x k) q = 0 := by
+  have hm : Monotone fun k => dist (x k) q := monotone_nat_of_le_succ fun k => by
+    have h := hT.dist_le_mul (x (k + 1)) q
+    rw [hx, hq] at h; simpa using h
+  have h0 : Tendsto (fun k => dist (x k) q) atTop (𝓝 0) := by simpa using lim.dist (tendsto_const_nhds (x := q))
+  exact le_antisymm (hm.ge_of_tendsto h0 k) dist_nonneg
+
+open Filter Topology in
+/-- `Statement:` no map of a pseudometric space that increases no distance is carried by a homeomorphism to the one-sided
+shift, for any T0 alphabet with two or more symbols. -/
+theorem nonexpanding_not_one_sided {X A : Type*} [PseudoMetricSpace X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
+    {T : X → X} (hT : LipschitzWith 1 T) : ¬ ∃ e : X ≃ₜ (ℕ → A), ∀ (p : X) (n : ℕ), e (T p) n = e p (n + 1) := by
+  classical
   rintro ⟨e, he⟩
-  let d : ℤ → ℤ → Bool := fun j n => decide (n = j)
-  let z : ℤ → Bool := fun _ => false
-  have hz : T (e.symm z) = e.symm z := e.injective (by funext n; rw [he]; simp [z])
-  have hd : ∀ j, T (e.symm (d j)) = e.symm (d (j - 1)) := fun j =>
-    e.injective (by funext n; rw [he]; simp [d, eq_sub_iff_add_eq])
-  have hle : ∀ k : ℕ, dist (e.symm (d 0)) (e.symm z) ≤ dist (e.symm (d k)) (e.symm z) := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      refine ih.trans ?_
-      have h1 := hT.dist_le_mul (e.symm (d ((k + 1 : ℕ) : ℤ))) (e.symm z)
-      rw [hd, hz] at h1
-      simpa using h1
-  have lim : Tendsto (fun k : ℕ => d (k : ℤ)) atTop (𝓝 z) := by
-    rw [tendsto_pi_nhds]
-    intro n
+  obtain ⟨u, v, huv⟩ := exists_pair_ne A
+  let r : ℕ → ℕ → A := fun j n => if n = j then v else u
+  have lim : Tendsto r atTop (𝓝 fun _ => u) := by
+    rw [tendsto_pi_nhds]; intro n
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_gt_atTop n] with k hk
+    simp [r, hk.ne]
+  have h := backward_orbit hT (q := e.symm fun _ => u) (e.injective (by funext n; simp [he])) (x := fun k => e.symm (r k))
+    (fun k => e.injective (by funext n; simp [he, r])) ((e.symm.continuous.tendsto _).comp lim) 0
+  have := congrFun ((Metric.inseparable_iff.2 h).map e.continuous).eq 0
+  exact huv (by simpa [r] using this.symm)
+
+open Filter Topology in
+/-- `Statement:` no map of a pseudometric space that increases no distance is carried by a homeomorphism to the two-sided
+shift, for any T0 alphabet with two or more symbols. -/
+theorem nonexpanding_not_shift {X A : Type*} [PseudoMetricSpace X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
+    {T : X → X} (hT : LipschitzWith 1 T) : ¬ ∃ e : X ≃ₜ (ℤ → A), ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1) := by
+  classical
+  rintro ⟨e, he⟩
+  obtain ⟨u, v, huv⟩ := exists_pair_ne A
+  let r : ℕ → ℤ → A := fun j n => if n = j then v else u
+  have lim : Tendsto r atTop (𝓝 fun _ => u) := by
+    rw [tendsto_pi_nhds]; intro n
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop n.toNat] with k hk
     have : n ≠ (k : ℤ) := by omega
-    simp [d, z, this]
-  have h2 : Tendsto (fun k : ℕ => dist (e.symm (d (k : ℤ))) (e.symm z)) atTop (𝓝 0) := by
-    simpa using ((e.symm.continuous.tendsto z).comp lim).dist (tendsto_const_nhds (x := e.symm z))
-  have h0 : dist (e.symm (d 0)) (e.symm z) = 0 := le_antisymm (ge_of_tendsto' h2 hle) dist_nonneg
-  have := congrFun ((Metric.inseparable_iff.2 h0).map e.continuous).eq 0
-  simp [d, z] at this
+    simp [r, this]
+  have h := backward_orbit hT (q := e.symm fun _ => u) (e.injective (by funext n; simp [he])) (x := fun k => e.symm (r k))
+    (fun k => e.injective (by funext n; simp [he, r])) ((e.symm.continuous.tendsto _).comp lim) 0
+  have := congrFun ((Metric.inseparable_iff.2 h).map e.continuous).eq 0
+  exact huv (by simpa [r] using this.symm)
 
 /-- `Statement:` no isometry of a pseudometric space is carried to the two-sided two-symbol shift by a homeomorphism. -/
 theorem isometry_not_shift {X : Type*} [PseudoMetricSpace X] {T : X → X} (hT : Isometry T) :
@@ -1199,6 +1216,8 @@ open ZeroParadox.HenonTwo
 #print axioms J_norm
 #print axioms sq_sub_le
 #print axioms S_isometry
+#print axioms backward_orbit
+#print axioms nonexpanding_not_one_sided
 #print axioms nonexpanding_not_shift
 #print axioms isometry_not_shift
 #print axioms not_shift
