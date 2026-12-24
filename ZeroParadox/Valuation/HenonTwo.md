@@ -6,16 +6,23 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XLV.
 ## Formal Overview (AI-assisted)
 
 The map is `F a (x, y) = (a - y - x², x)` on pairs of 2-adic numbers, a permutation of the plane. `J a` is the set
-of points whose full orbit, forwards and backwards, is bounded (the filled Julia set). Sizes are 2-adic absolute values;
-the distance between two points of the plane is the larger of the two coordinate distances.
+of points whose full orbit, forwards and backwards, is bounded (the filled Julia set); it is compact for every `a`
+(`compact_J`). Sizes are 2-adic absolute values; the distance between two points of the plane is the larger of the two
+coordinate distances.
 
 - For every `a` (§ IV): the map on `J a` is conjugate, by a homeomorphism, to the shift on two-sided sequences of two
   symbols iff `a = c²` for some `c` with `‖c‖ ≥ 4` (`shift_iff`).
+- For every `a`, rigid or the full shift (§ IV): the map keeps every distance between points of `J a` iff it is not
+  conjugate on `J a` to that shift (`isometry_iff_not_shift`). Where `J a` is empty the first side holds with nothing to
+  test, so the count is three (`three_cases`): `J a` is empty; or it is not, `‖a‖ ≤ 4`, and the map keeps every distance;
+  or `a = c²` with `‖c‖ ≥ 4`, the full shift. No two of the three hold together: in the third `‖a‖ ≥ 16`, and `J a` is
+  not empty (`nonempty_iff`).
 - For `‖a‖ > 4` (§ III): `J a` is nonempty iff `a` is a square (`nonempty_iff`). For `a = c²` the map
   on `J a` is conjugate to the shift (`full_shift`); the conjugacy built in the proof is `sym`, whose symbol at time `n`
   says whether the orbit is nearer `c` than `-c`.
-- For `‖a‖ ≤ 4` (§ IV): the map keeps every distance between points of `J a` (`S_isometry`), and no isometry is
-  conjugate to that shift (`isometry_not_shift`). The set `J a`, by size:
+- For `‖a‖ ≤ 4` (§ IV): the map keeps every distance between points of `J a` (`S_isometry`), and no isometry, nor any
+  map that increases no distance, is conjugate to that shift (`isometry_not_shift`, `nonexpanding_not_shift`). The set
+  `J a`, by size:
   - `‖a‖ = 4`: `4a` is `1` or `3` modulo `4` (`four_cases`). In the first case `J a` is the set of pairs with both
     coordinates of size `2` (`J_four`); in the second it is empty (`J_four_empty`). The first case contains nonsquares,
     `5/4` for one (`five_quarters`).
@@ -48,6 +55,12 @@ their abstracts or from the papers named.
 
 The two-sided shift for a polynomial automorphism of the plane:
 
+- R. Devaney and Z. Nitecki, "Shift automorphisms in the Hénon mapping", Comm. Math. Phys. 67 (1979), 137–146: over the
+  reals, `(x, y) ↦ (A + B y - x², x)` with `B ≠ 0`; at `B = -1` this is the formula of `F`. Theorem, p. 138, at `B = -1`:
+  the nonwandering set is empty for `A < -1`, lies in a square about the origin for `A ≥ -1`, maps onto the two-sided
+  shift on two symbols for `A ≥ 8`, and for `A > 5 + 2√5` the map on it is conjugate to that shift. The same page has the
+  reversal: the inverse map is conjugate to the map with parameters `A/B²`, `1/B` by `x → -B y`, `y → -B x`, which at
+  `B = -1` is the exchange of coordinates in `flip_F`.
 - C. Petsche, "Attractors associated to a family of hyperbolic p-adic plane automorphisms", arXiv:1810.06708, Theorem 1:
   over a complete, locally compact non-archimedean field of any residue characteristic, with `q` the order of the residue
   field, `(x, y) ↦ (α y + β (x^q - x), x)` with `0 < |α| < 1` and `|β| = q` is conjugate on its attractor to the full
@@ -57,12 +70,12 @@ The two-sided shift for a polynomial automorphism of the plane:
 - Over `ℚ_[2]` both are standard Hénon maps `(u, v) ↦ (A + α v - u², u)` with `‖A‖ = 16`, after an affine change of
   coordinates (`horseshoe_coords`, `horseshoe_size`). § III has `α = -1`, which neither covers, and every `‖A‖ > 4`.
 - K. Allen, D. DeMark and C. Petsche, "Non-Archimedean Hénon maps, attractors, and horseshoes", arXiv:1610.04271,
-  Theorems 1 and 28: the same map, in odd residue characteristic. Over a locally compact non-archimedean field, for `(x,
-  y) ↦ (a + b y - x², x)` with `b ≠ 0` and `|a| > max(1, |b|²)`, the filled Julia set is empty iff `a` is not a square,
-  and for `a` a square the map on it is topologically conjugate to the two-sided shift on two symbols. They say that the
-  case of residue characteristic 2 "would also be very interesting to consider", and that much of their work would apply
-  there with suitable modifications. § III is that statement over `ℚ_[2]` for `b = -1`, with `‖a‖ > 4` in place of their
-  `|a| > 1`; at `‖a‖ = 4` both halves fail (`five_quarters`, `not_shift`).
+  Theorems 1 and 28: the same map, in odd residue characteristic. Over a locally compact non-archimedean field, for
+  `(x, y) ↦ (a + b y - x², x)` with `b ≠ 0` and `|a| > max(1, |b|²)`, the filled Julia set is empty iff `a` is not a
+  square, and for `a` a square the map on it is topologically conjugate to the two-sided shift on two symbols. They say
+  that the case of residue characteristic 2 "would also be very interesting to consider", and that much of their work
+  would apply there with suitable modifications. § III is that statement over `ℚ_[2]` for `b = -1`, with `‖a‖ > 4` in
+  place of their `|a| > 1`; at `‖a‖ = 4` both halves fail (`five_quarters`, `not_shift`).
 - D. K. Arrowsmith and F. Vivaldi, "Some p-adic representations of the Smale horseshoe", Phys. Lett. A 176 (1993),
   292–294 (not read): `p`-adic automorphisms related to horseshoe dynamics, for maps other than the standard Hénon map,
   according to Allen, DeMark and Petsche, § 1.
@@ -73,16 +86,18 @@ Perdry, Theorem 1.1 (2), in one variable; and in the proof of Theorem 6 of Dremo
 for residue characteristic 2 and `|4c| ≤ 1`, where the filled Julia set is the part in the field of a unit disc about a
 fixed point, possibly in a quadratic extension, and the map does not expand distances on it.
 
-- S. Marcello, "Sur la dynamique p-adique arithmétique des automorphismes de l'espace affine", arXiv:math/0310417, Theorem A:
-  one bound for the periods of all maps in a group of automorphisms of the plane over a `p`-adic field. Whether the
-  maps with `‖a‖ = 4` belong to that group was not checked.
+- S. Marcello, "Sur la dynamique p-adique arithmétique des automorphismes de l'espace affine", arXiv:math/0310417,
+  Theorem A: one bound for the periods of all maps in a group of automorphisms of the plane over a `p`-adic field.
+  Whether the maps with `‖a‖ = 4` belong to that group was not checked.
 
 One variable:
 
-- R. Benedetto, J.-Y. Briend and H. Perdry, "Dynamique des polynômes quadratiques sur les corps locaux", J. Théor. Nombres
-  Bordeaux 19 (2007), 325–336, Theorem 1.1: over a complete non-archimedean field, the residue characteristic 2 included,
-  a quadratic polynomial either has an empty Julia set or is topologically conjugate on it to the one-sided shift on two
-  symbols. Theorem 1.2 decides the case over a local field of characteristic other than 2.
+- R. Benedetto, J.-Y. Briend and H. Perdry, "Dynamique des polynômes quadratiques sur les corps locaux", J. Théor.
+  Nombres Bordeaux 19 (2007), 325–336, Theorem 1.1: over a complete non-archimedean field, the residue characteristic 2
+  included, a quadratic polynomial either has an empty Julia set or is topologically conjugate on it to the one-sided
+  shift on two symbols. Its three cases, p. 327: the filled Julia set is empty; it is a closed unit disc; or the map on
+  it is that shift. `three_cases` has the same shape for the map of two variables. Theorem 1.2 decides the case over a
+  local field of characteristic other than 2.
 - V. Dremov, G. Shabat and P. Vytnova, "On the chaotic properties of quadratic maps over non-archimedean fields",
   AIP Conf. Proc. 826 (2006), 43–54, Theorem 6: in residue characteristic 2, `x ↦ x² + c` has positive topological entropy
   iff `|4c| > 1` and `1 - 4c` is a square.
@@ -95,8 +110,17 @@ One variable:
 - A. Fan, L. Liao, Y. Wang and D. Zhou, "p-adic repellers in ℚ_p are subshifts of finite type", C. R. Acad. Sci. Paris 344
   (2007), 219–224 (not read).
 
+Maps that increase no distance:
+
+- H. Freudenthal and W. Hurewicz, "Dehnungen, Verkürzungen, Isometrien", Fund. Math. 26 (1936), 120–122, Satz Ib: in a
+  totally bounded metric space, a map that increases no distance and has dense image is an isometry. For metric spaces
+  `nonexpanding_not_shift` follows from it and `isometry_not_shift`; the proof here is direct.
+
 In Lean:
 
+- google-deepmind/formal-papers at commit `da9b15a`, `PaperLib/Analysis/Normed/Plasticity.lean`,
+  `isometry_of_surjective_lipschitzWith_one_of_totallyBounded`: the theorem of Freudenthal and Hurewicz for a surjective
+  map of a pseudometric space.
 - google-deepmind/formal-papers-2025 at commit `2b76ada`, `arxiv/2509.08251/Papers/arxiv_2509_08251/ThreeDimHenon.lean`,
   `henon2D_conjugate_twoShift`: over the reals, `(x, y) ↦ (a - x² - y, x)` with `a > 5 + 2√5`, on the maximal invariant
   set of a square about the origin, is conjugate to the two-sided shift on two symbols. In the same repository,
