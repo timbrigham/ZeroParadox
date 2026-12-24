@@ -154,7 +154,7 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Valuation/PlaceForcing.lean` - ZP-H Direction A, Cycle A2 — the archimedean place is the product-formula balancer
 - `ZeroParadox/Valuation/PlaceMetric.lean` - ZP-H Direction A, Cycle A3 — the place is load-bearing in the DYNAMICS: ⊥ as a place-relative limit
 - `ZeroParadox/Valuation/PolarityFlip.lean` - 2-adic inversion negates the valuation (a cited Mathlib fact + one tower corollary)
-- `ZeroParadox/Valuation/PoleChartSelection.lean` - Chart selection at the pole: free on the built sphere; one selector for every predicate gives excluded middle
+- `ZeroParadox/Valuation/PoleChartSelection.lean` - Chart selection at the pole: free on the built sphere; one selector for every inhabited predicate gives excluded middle
 - `ZeroParadox/Valuation/PoleCompletion.lean` - The pole completion: the floor is a genuine self-application fixed point (the Quine atom on the tree)
 - `ZeroParadox/Valuation/PoleCorners.lean` - The four corners: 0 and ∞ have exactly four representations to each other
   - ride-along docs: `ZeroParadox/Valuation/PoleCorners.md` - The pole: two points, and the chart claim

@@ -26,7 +26,7 @@ gives the law.
 | `∅` and an inhabited `B` | EM | `total_empty_iff_em` |
 | `{a}` and `{b}`, `a ≠ b` | both points isolated (equality with each is decided), and WEM | `total_singletons_iff` |
 | `{a}` and `{b}`, `a ≠ b`, both points assumed isolated | WEM | `total_singletons_iff_wem` |
-| `A` with two different points, `B` inhabited and different | EM | `total_twoPoint_iff_em` |
+| `A` with two different points, `B` inhabited | EM | `total_twoPoint_iff_em` |
 | `∅` and `{0}` in ℕ, at the `Bool`-valued subsets only | WLPO | `decided_nat_iff_wlpo` |
 
 ## What an implication at every subset costs
@@ -36,13 +36,13 @@ gives the law.
 | "`E` is `{b}`" is `¬¬`-stable ⇒ the law | `∅`, `{b}`, with a point `c ≠ b` | WEM, exact | `stable_imp_inv_iff_wem` |
 | the law ⇒ "`E` is `{b}`" is decided | `∅`, `{b}` | WEM, exact | `inv_imp_dec_iff_wem` |
 | the law ⇒ "`E` is `A`" is `¬¬`-stable | inhabited | gives EM | `em_of_inv_imp_stable` |
-| the law ⇒ membership in `E` is decided | inhabited, with an inhabited subset different from both | gives EM | `em_of_recover_third` |
-| the law ⇒ membership in `E` is decided | `∅` and an inhabited `B`, with an inhabited subset other than `B` | gives EM | `em_of_recover_third_empty` |
+| the law ⇒ membership in `E` is decided | inhabited | EM, exact | `recover_inhabited_iff_em` |
+| the law ⇒ membership in `E` is decided | `∅` and any `B`, with an inhabited subset other than `B` | gives EM | `em_of_recover_third_empty` |
 | the law ⇒ membership in `E` is decided | `∅` and the full subset of `Unit` | WEM, exact | `recover_unit_iff_wem` |
 
 "Exact": both arrows are proved. "Gives EM": only the arrow to EM is stated.
 
-`Reading:` the two membership rows giving EM say little about the exchange: `em_of_recover`, which proves them, mentions no
+`Reading:` the two membership rows with EM say little about the exchange: `em_of_recover`, which proves them, mentions no
 exchange, and the control in § VII gets EM from the identity in the same way.
 
 ## Two points of a type

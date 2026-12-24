@@ -236,18 +236,22 @@ theorem total_singletons_iff {a b : X} (hab : a ≠ b) :
     (sy _).trans ((swapCol_congr (sy E)).trans (H E))
   exact ⟨ia, ib, (total_singletons_iff_wem hab ia ib).1 H⟩
 
-/-- `Statement:` for different `A` and `B`, `A` with two different points and `B` inhabited: the law at every
-subset gives excluded middle (left to right), and excluded middle, assumed, gives the law (right to left). -/
-theorem total_twoPoint_iff_em (hAB : ¬ Same A B) {a a' : X} (haa : a' ≠ a) (ha : A a) (ha' : A a')
+/-- `Statement:` for `A` with two different points and `B` inhabited: the law at every subset gives excluded middle
+(left to right), and excluded middle, assumed, gives the law (right to left). -/
+theorem total_twoPoint_iff_em {a a' : X} (haa : a' ≠ a) (ha : A a) (ha' : A a')
     (hB : ∃ b, B b) : (∀ E : X → Prop, UndoesAt A B E) ↔ ExcludedMiddle := by
   refine ⟨fun H r => ?_, fun em => inv_of_em em⟩
-  have full : r → Same (fun x => A x ∧ (x = a ∨ r)) A :=
-    fun hr _ => ⟨And.left, fun h => ⟨h, Or.inr hr⟩⟩
-  rcases (inv_iff_inhabited ⟨a, ha⟩ hB).1 (H fun x => A x ∧ (x = a ∨ r))
-    ⟨a, ha, Or.inl rfl⟩ with t | t | t
-  · exact Or.inl (((t a').2 ha').2.elim (fun k => absurd k haa) id)
-  · exact Or.inr fun hr => hAB ((full hr).symm.trans t)
-  · exact Or.inr fun hr => t.1 (full hr)
+  have full : ∀ c, r → Same (fun x => A x ∧ (x = c ∨ r)) A :=
+    fun _ hr _ => ⟨And.left, fun h => ⟨h, Or.inr hr⟩⟩
+  have crit := fun c (hc : A c) => (inv_iff_inhabited ⟨a, ha⟩ hB).1
+    (H fun x => A x ∧ (x = c ∨ r)) ⟨c, hc, Or.inl rfl⟩
+  rcases crit a ha with t | t | t
+  · exact Or.inl (((t a').2 ha').2.resolve_left haa)
+  · rcases crit a' ha' with u | u | u
+    · exact Or.inl (((u a).2 ha).2.resolve_left haa.symm)
+    · exact Or.inl (((u a).2 ((t a).1 ⟨ha, Or.inl rfl⟩)).2.resolve_left haa.symm)
+    · exact Or.inr fun hr => u.1 (full a' hr)
+  · exact Or.inr fun hr => t.1 (full a hr)
 
 /-- `Statement:` for inhabited `A` and `B`: if at every `E` where the exchange undoes itself "`E` is `A`" is
 `¬¬`-stable, excluded middle holds. -/
@@ -338,35 +342,36 @@ theorem em_of_recover (Φ : (X → Prop) → Prop) {s : X} (hs : S s)
     (hΦ : ∀ q : Prop, Φ fun x => S x ∧ q) (H : ∀ E, Φ E → ∀ x, E x ∨ ¬ E x) : ExcludedMiddle :=
   fun q => (H _ (hΦ q) s).imp And.right fun h hq => h ⟨hs, hq⟩
 
-/-- `Statement:` for inhabited `A` and `B`, and `S` different from both: the exchange undoes itself at
-`{x ∈ S | q}`, for every `q`. -/
+/-- `Statement:` for inhabited `A` and `B`, and `S` that is `A`, or is `B`, or is neither: the exchange undoes itself
+at `{x ∈ S | q}`, for every `q`. -/
 theorem inv_third (hA : ∃ a, A a) (hB : ∃ b, B b)
-    (hSA : ¬ Same S A) (hSB : ¬ Same S B) (q : Prop) : UndoesAt A B fun x => S x ∧ q :=
+    (t : ThreeWay (Same S A) (Same S B)) (q : Prop) : UndoesAt A B fun x => S x ∧ q :=
   (inv_iff_inhabited hA hB).2 fun ⟨_, hx⟩ =>
-    have e : Same S fun x => S x ∧ q := fun _ => ⟨fun h => ⟨h, hx.2⟩, And.left⟩
-    Or.inr (Or.inr ⟨fun k => hSA (e.trans k), fun k => hSB (e.trans k)⟩)
+    have e : Same (fun x => S x ∧ q) S := fun _ => ⟨And.left, fun h => ⟨h, hx.2⟩⟩
+    t.imp e.trans (Or.imp e.trans fun k =>
+      ⟨fun j => k.1 (e.symm.trans j), fun j => k.2 (e.symm.trans j)⟩)
 
-/-- `Statement:` for `A` empty, `B` inhabited, and `S` different from `B`: the exchange undoes itself at
-`{x ∈ S | q}`, for every `q`. -/
-theorem inv_third_empty (hA : ∀ x, ¬ A x) (hB : ∃ b, B b) (hSB : ¬ Same S B) (q : Prop) :
+/-- `Statement:` for `A` empty and `S` different from `B`: the exchange undoes itself at `{x ∈ S | q}`, for every `q`. -/
+theorem inv_third_empty (hA : ∀ x, ¬ A x) (hSB : ¬ Same S B) (q : Prop) :
     UndoesAt A B fun x => S x ∧ q := by
-  have n : ¬ Same (fun x => S x ∧ q) B := fun k => hB.elim fun b hb =>
-    hSB fun x => ⟨fun h => (k x).1 ⟨h, ((k b).2 hb).2⟩, fun h => ((k x).2 h).1⟩
-  exact (inv_iff_empty hA).2 ⟨fun h => absurd n h, fun _ => Or.inr n⟩
+  have n : q → ¬ Same (fun x => S x ∧ q) B := fun hq k =>
+    hSB fun x => ⟨fun h => (k x).1 ⟨h, hq⟩, fun h => ((k x).2 h).1⟩
+  refine (inv_iff_empty hA).2 ⟨fun nn => ?_, fun ⟨_, hx⟩ => Or.inr (n hx.2)⟩
+  have nq : ¬ q := fun hq => nn (n hq)
+  exact fun x => ⟨fun h => absurd h.2 nq, fun b => (nn fun k => nq ((k x).2 b).2).elim⟩
 
-/-- `Statement:` for inhabited `A` and `B`, and an inhabited `S` different from both: if the law at `E`
-gives decided membership in `E`, for every `E`, excluded middle holds. -/
-theorem em_of_recover_third {s : X} (hs : S s)
-    (hA : ∃ a, A a) (hB : ∃ b, B b) (hSA : ¬ Same S A) (hSB : ¬ Same S B)
-    (H : ∀ E, UndoesAt A B E → ∀ x, E x ∨ ¬ E x) : ExcludedMiddle :=
-  em_of_recover _ hs (inv_third hA hB hSA hSB) H
+/-- `Statement:` for inhabited `A` and `B`: "if the law holds at `E`, membership in `E` is decided", for every `E`,
+gives excluded middle (left to right); excluded middle, assumed, gives it (right to left). -/
+theorem recover_inhabited_iff_em (hA : ∃ a, A a) (hB : ∃ b, B b) :
+    (∀ E : X → Prop, UndoesAt A B E → ∀ x, E x ∨ ¬ E x) ↔ ExcludedMiddle :=
+  ⟨fun H => hA.elim fun _ ha =>
+    em_of_recover (S := A) _ ha (inv_third hA hB (Or.inl fun _ => Iff.rfl)) H, fun em _ _ _ => em _⟩
 
-/-- `Statement:` for `A` empty, `B` inhabited, and an inhabited `S` different from `B`: if the law at `E` gives
-decided membership in `E`, for every `E`, excluded middle holds. -/
-theorem em_of_recover_third_empty {s : X} (hs : S s) (hA : ∀ x, ¬ A x)
-    (hB : ∃ b, B b) (hSB : ¬ Same S B)
+/-- `Statement:` for `A` empty and an inhabited `S` different from `B`: if the law at `E` gives decided membership
+in `E`, for every `E`, excluded middle holds. -/
+theorem em_of_recover_third_empty {s : X} (hs : S s) (hA : ∀ x, ¬ A x) (hSB : ¬ Same S B)
     (H : ∀ E, UndoesAt A B E → ∀ x, E x ∨ ¬ E x) : ExcludedMiddle :=
-  em_of_recover _ hs (inv_third_empty hA hB hSB) H
+  em_of_recover _ hs (inv_third_empty hA hSB) H
 
 /-- `Statement:` on `Unit`, for `∅` and the full subset: "if the law holds at `E`, membership in `E` is decided",
 for every `E`, gives weak excluded middle (left to right); weak excluded middle, assumed, gives it (right to left). -/
@@ -637,7 +642,7 @@ open ZeroParadox.ShapeSwap
 #print axioms em_of_recover
 #print axioms inv_third
 #print axioms inv_third_empty
-#print axioms em_of_recover_third
+#print axioms recover_inhabited_iff_em
 #print axioms em_of_recover_third_empty
 #print axioms recover_unit_iff_wem
 #print axioms flipCol_same_swapCol

@@ -5,7 +5,7 @@ import ZeroParadox.Category.ChoiceSymmetry
 set_option maxHeartbeats 400000
 
 /-!
-# Chart selection at the pole: free on the built sphere; one selector for every predicate gives excluded middle
+# Chart selection at the pole: free on the built sphere; one selector for every inhabited predicate gives excluded middle
 
 ## Engineer's Take
 
@@ -232,7 +232,7 @@ example (s : ↥poleOrbit) :
     Quot.mk (SwapRel poleOrbitSwap) (poleOrbitSwap s) = Quot.mk _ s :=
   swapRel_mk_eq poleOrbitSwap s
 
-/-! ## § II — What gives excluded middle: one selector for every predicate
+/-! ## § II — What gives excluded middle: one selector for every inhabited predicate
 
 A predicate on `Chart` says which of two charts are admissible. Selecting from one predicate with a known admissible
 chart costs nothing, whether or not the predicate is decided. `UniformChartSelection` asks for more: one function that
@@ -324,7 +324,7 @@ theorem builtChart_selection_settled :
 
 **Proved.** At the pole `{∞, x₀}`, and so at `Sphere`, selection is free (`chart_selection_is_freeG`). One selector for
 every inhabited predicate on `Chart` gives excluded middle (`em_of_uniformChartSelection`).
-**The gap** is that demand for every predicate: the family `poleAdmissible p`, for undecided `p` too, still has a free
+**The gap** is that demand for every inhabited predicate: the family `poleAdmissible p`, for undecided `p` too, still has a free
 selector (`poleAdmissible_selector`). At the built pole the ends are told apart by constructor (`isInftyG`).
 **What would close it.** (a) First, a pole where a uniform `Bool` test for the ends gives excluded middle: `Part Unit`, by
 `em_of_poleDiscriminator` (`ZeroParadox/Valuation/PoleRegistration.lean`). Second, a proof that such a pole is the
