@@ -63,6 +63,8 @@ In Lean:
 - google-deepmind/formal-papers-2025 at commit `2b76ada`, `arxiv/2509.08251/Papers/arxiv_2509_08251/ThreeDimHenon.lean`,
   `henon2D_conjugate_twoShift`: the real Hénon map, on its maximal invariant set, conjugate to the two-sided shift on
   two symbols. In the same repository, `arxiv/2511.20535` treats a different 2-variable map over the `p`-adic numbers,
-  `(x, y) ↦ (x y + c, x)`.
+  `(x, y) ↦ (x y + c, x)`, and `arxiv/2507.02133` the filled Julia sets of one-variable polynomials over `ℂ_[p]`.
+- google-deepmind/formal-papers-2022 at commit `3945eb9`, `arxiv/2212.06672`, `theorem_4_smale_horseshoe`: a real
+  Hénon map in several dimensions with a compact invariant set that maps onto the two-symbol shift.
 
 The Lean sources above were read in part at the commit named, not built.
