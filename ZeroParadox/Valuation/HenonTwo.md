@@ -23,7 +23,8 @@ coordinate distances.
 - For `‖a‖ ≤ 4` (§ IV): the map keeps every distance between points of `J a` (`S_isometry`), and no isometry, nor any
   map that increases no distance, is conjugate to that shift (`isometry_not_shift`, `nonexpanding_not_shift`).
   `nonexpanding_not_shift` holds for every T0 alphabet with two or more symbols, and `nonexpanding_not_one_sided` is the
-  same statement for the shift on one-sided sequences. Both are cases of the next item. The set `J a`, by size:
+  same statement for the shift on one-sided sequences. Both follow from the next item, because a map conjugate to one of
+  these shifts has a fixed point. The set `J a`, by size:
   - `‖a‖ = 4`: `4a` is `1` or `3` modulo `4` (`four_cases`). In the first case `J a` is the set of pairs with both
     coordinates of size `2` (`J_four`); in the second it is empty (`J_four_empty`). The first case contains nonsquares,
     `5/4` for one (`five_quarters`).
@@ -33,8 +34,8 @@ coordinate distances.
   two-sided or the one-sided shift, for any T0 alphabet with two or more symbols (`stable_not_shift`,
   `stable_not_one_sided`). Lyapunov stable means that every neighbourhood of the point contains all forward iterates of
   every point near enough to it; no metric is used. For a map that increases no distance every fixed point is stable
-  (`stable_of_nonexpanding`). The R0 condition, which every pseudometric space meets, cannot be dropped from the one-sided
-  statement (`stable_sierpinski`).
+  (`stable_of_nonexpanding`). The R0 condition, which every pseudometric space meets, cannot be dropped from either
+  statement (`stable_sierpinski`, `stable_sierpinski_two_sided`).
 - For `a = c²` with `‖c‖ = 2` (§ V): every point of `J a` is within `1/2` of one of the four points with coordinates
   `±c`. Four steps move it by exactly its distance from that point, and twelve steps by at most half that distance
   (`full_turn`). Those four are the only points of the plane that four steps return exactly (`closed_turn_iff`).
@@ -121,6 +122,16 @@ One variable:
 
 Stable points and shifts:
 
+- C. Good, R. Leek and J. Mitchell, "Equicontinuity, transitivity and sensitivity: the Auslander-Yorke dichotomy
+  revisited", arXiv:1903.09060, Theorem 2.22, p. 12: let a continuous map of a Hausdorff space be topologically transitive
+  and have a point of topological equicontinuity. Then those points are exactly the points with dense orbit. The iterates
+  are forward, and neither a metric nor compactness is assumed. For Hausdorff alphabets `stable_not_shift` and
+  `stable_not_one_sided` follow from it: the full shift is transitive, a Lyapunov-stable fixed point is a point of
+  topological equicontinuity, and a fixed point of a Hausdorff space with more than one point has no dense orbit. The
+  proofs here use neither transitivity nor a Hausdorff condition.
+- E. Kontorovich and M. Megrelishvili, "A note on sensitivity of semigroup actions", arXiv:math/0607440, Lemma 3.3,
+  pp. 3–4: in a topologically transitive metric system every equicontinuity point has a dense orbit. The space need not be
+  compact, and the iterates of one map, forward only, are a case.
 - E. Akin and E. Glasner, "WAP Systems and Labeled Subshifts", arXiv:1410.4753, Lemma 1.22, p. 21: in an expansive metric
   system, a point is an equicontinuity point iff it is isolated. They call it obvious, and note that every subshift is
   expansive. Their equicontinuity points are for all iterates of a homeomorphism, forward and backward; the stability in
@@ -170,8 +181,8 @@ In Lean:
 - TauCeti, github.com/TauCetiProject/TauCeti at commit `4cab274`, `TauCeti/Dynamics/Expansive.lean`,
   `Isometry.not_isExpansive`: no isometric permutation of a space with a non-isolated point is expansive.
   `TauCeti/Dynamics/SymbolicDynamics/Expansive.lean`, `Subshift.isExpansiveAction_self`: the two-sided full shift on a
-  discrete alphabet is expansive. `IsExpansiveAction.congr`, in the first file, carries expansiveness across a uniform conjugacy. The proof of
-  `isometry_not_shift` here does not use expansiveness.
+  discrete alphabet is expansive. `IsExpansiveAction.congr`, in the first file, carries expansiveness across a uniform
+  conjugacy. The proof of `isometry_not_shift` here does not use expansiveness.
 - TauCeti, at the same commit, `TauCeti/Dynamics/Entropy/Equicontinuous.lean`,
   `coverEntropy_univ_eq_zero_of_lipschitzWith_one`: a map of a nonempty compact space that increases no distance has
   topological entropy `0`; and `TauCeti/Dynamics/Entropy/FullShift.lean`, `coverEntropy_shift_int` and
@@ -179,13 +190,14 @@ In Lean:
   the number of symbols. With the invariance of topological entropy under conjugacy, they are another route to
   `nonexpanding_not_shift` and `nonexpanding_not_one_sided` for those alphabets.
 - google-deepmind/formal-papers at commit `da9b15a`, `PaperLib/Dynamics/Topological/Expansivity.lean`,
-  `isPositivelyExpansive_oneSidedShift`: the one-sided shift on a discrete alphabet is positively expansive for the usual
-  metric; and `isPositivelyExpansive_iff_of_homeomorph_compactSpace`: on compact spaces a conjugacy keeps that property.
-  If a map that increases no distance is positively expansive, the distances between distinct points have a common positive
-  lower bound, so a compact space that has such a map is finite. That is another route to `nonexpanding_not_one_sided`, for a
+  `isPositivelyExpansive_oneSidedShift`: the one-sided shift on a discrete alphabet is positively expansive for the
+  metric `(1/2)^n`, with `n` the first place where two sequences differ; and
+  `isPositivelyExpansive_iff_of_homeomorph_compactSpace`: on compact spaces a conjugacy keeps that property. If a map
+  that increases no distance is positively expansive, the distances between distinct points have a common positive lower
+  bound, so a compact space that has such a map is finite. That is another route to `nonexpanding_not_one_sided`, for a
   finite discrete alphabet. TauCeti, at the commit above, `TauCeti/Dynamics/SymbolicDynamics/Expansive.lean`,
   `isPositivelyExpansive_shift_piNat`, also has the one-sided shift on a discrete alphabet positively expansive, for the
-  metric `(1/2)^n`, with `n` the first place where two sequences differ.
+  same metric.
 - cmu-l3/reuF2F at commit `230023d`, `lean/reuF2F/allen2018non.lean`: defines `(x, y) ↦ (a + b y - x², x)`, `b ≠ 0`,
   over a field and its filled Julia set over a normed field, and states Conjecture 1 of Allen, DeMark and Petsche with
   the proof left as `sorry`.
