@@ -41,7 +41,6 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Order/Atlas.lean` - The atlas: the category of elements of a functor out of the free category on named generators
   - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasDie.lean` - The atlas and the die: two representations, related
-  - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasTower.lean` - Towers as atlases: the gluing, the sections, and the p-adic instance
   - ride-along docs: `ZeroParadox/Order/AtlasTower.md` - Towers as atlases: prior art, controls and fences
 - `ZeroParadox/Order/ChoiceFreeWithTop.lean` - Choice-free orders on `WithTop α` and `WithBot α`
@@ -388,6 +387,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/TwoAdicBend.lean` - The 2-adic bend: multiplier maps on `OnePoint ℚ_[2]` up to topological conjugacy
   - ride-along docs: `ZeroParadox/Multihomed/TwoAdicBend.md` - TwoAdicBend — multiplier maps on `OnePoint ℚ_[2]` up to topological conjugacy
 - `ZeroParadox/Multihomed/TwoFacesBot.lean` - Direction B — the two faces of ⊥ at the seam: VACUOUS (they coincide, but only as a bare singleton)
+- `ZeroParadox/Multihomed/TwoSolenoids.lean` - Two dyadic solenoids in the 3-sphere, exchanged by one flip that reverses the motion
+  - ride-along docs: `ZeroParadox/Multihomed/TwoSolenoids.md` - TwoSolenoids — two dyadic solenoids in the 3-sphere, exchanged by one flip that reverses the motion
 - `ZeroParadox/Multihomed/WallSpanRobust.lean` - Spans into the ordinals: the wall bites on non-well-founded apexes (#1 vs #2, #2 taken as ℝ)
 - `ZeroParadox/Multihomed/WeylTwist.lean` - Twisted commutation from an eigenfunction of a pullback: a common shape of the Walsh, 2-adic and logarithmic-spiral twist identities
   - ride-along docs: `ZeroParadox/Multihomed/WeylTwist.md` - Twisted commutation from an eigenfunction of a pullback: sources and search record
