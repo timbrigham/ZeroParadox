@@ -100,6 +100,16 @@ arXiv:2610.29752v1, Theorem 9.4). The claim is for ZFA only: no transfer to ZF w
   * For classes of sets: ProofWiki, "G-Tower is Nest/Lemma 2" (https://proofwiki.org/wiki/G-Tower_is_Nest/Lemma_2).
   * The proof here is the argument of the two private lemmas before `ChainClosure.total`, for any `s` that only adds. Excluded
     middle is a hypothesis, and the axioms are `propext` and `Quot.sound`.
+* **Excluded middle in the tower's linear order.** `closedTower_total_iff_em`: the linear order, asked of every type and every
+  step that only adds, is excluded middle, exactly; one step on `Bool` is enough (`closedTower_fillStep_total_iff_em`). The
+  equivalence was not located, as of 2026-12-23. Searched: this corpus, the pinned Mathlib, theoremsearch, LeanExplore, the Reservoir
+  index, GitHub code search in Lean, Agda, Rocq and Isabelle, 23 downloaded repositories, Metamath's `iset.mm`, the open web.
+  * Near it: F. Dacar, "A modified version of the proof of Bourbaki–Witt theorem in Lang's *Algebra*"
+    (https://dis.ijs.si/france/notes/Lang--Bourbaki-Witt.pdf), gives the form of both uses of excluded middle in the proof that the
+    tower is a chain; whether they can be avoided is not discussed there.
+  * For ordinals: N. Kraus, F. Nordvall Forsberg and C. Xu, arXiv:2104.02549: in homotopy type theory, `≤` on the ordinals is connex
+    iff excluded middle holds. In Metamath's `iset.mm`, `exmidontri2or`: excluded middle iff any two ordinals are comparable by
+    inclusion (cited in `ZeroParadox/Category/ChoicePrices.md`). In this corpus, for well-orders: `ZeroParadox.em_of_wellOrder_comparable`.
 * **Truth values and finiteness.** Metamath's `iset.mm` has `pw1fin` (the set of truth values is finite iff excluded middle holds)
   and `pw1ninf` (the naturals never embed in it), the facts behind testing E at `Prop`. Added here: `decAll_of_natEmb`, whose
   conclusion is `DecAll`, the truncation of a decision of every proposition.
