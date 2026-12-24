@@ -82,6 +82,7 @@ import ZeroParadox.Multihomed.TwoAdicBend
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
+import ZeroParadox.Multihomed.TwoSolenoids
 import ZeroParadox.Multihomed.WeylTwist
 import ZeroParadox.DieSameness
 import ZeroParadox.Computability.GapDecoder
@@ -5786,5 +5787,12 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.not_small_dieAtlas         -- Statement: `DieAtlas.{u}` is not `Small.{u}`
 #check @ZeroParadox.not_exists_chart_equiv     -- Statement: no chart of `MotionChart.{u}` has a carrier equivalent to `DieAtlas.{u}`
 #check @ZeroParadox.climb_strict               -- Statement: `climb` is injective, and no map `DieAtlas.{u} → DieAtlas.{u + 1}` is surjective
+
+/-! ### § XLIV. One flip exchanging two dyadic solenoids in the 3-sphere -/
+-- Reading: INVERSION — the results are in `ZeroParadox/Multihomed/TwoSolenoids.lean`; credits and what is
+-- not proved in `ZeroParadox/Multihomed/TwoSolenoids.md`.
+#check @ZeroParadox.TwoSolenoids.one_flip      -- Statement: on the unit sphere of `ℂ²`, for `1 < c`, the coordinate swap `R` conjugates `F c` to its inverse and carries the pulling set onto the pushing set; the two are disjoint, and every point off the pushing set ends up in every open set around the pulling set
+#check @ZeroParadox.TwoSolenoids.pull_is_solenoid -- Statement: for `2 ≤ c` the pulling set is homeomorphic to the inverse limit of circles under squaring, `F c` acting as squaring; the pushing set likewise, with the inverse of `F c` (`push_is_solenoid`)
+#check @ZeroParadox.TwoSolenoids.hopf_flipR    -- Statement: the Hopf map `(a, b) ↦ a / b` into `OnePoint ℂ` carries `R` to `onePointInv`, `z ↦ 1/z`; for `c ≠ 0` no map of `OnePoint ℂ` is covered by `F c` (`F_not_descend`)
 
 end DieCannotBeIndex
