@@ -43,6 +43,7 @@ only the probe file and `vendored_files.txt`.
 """
 import fnmatch
 import ast
+import errno
 import fnmatch
 import io
 import json
@@ -50,6 +51,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 # TWO roots. HERE is the tracked public bundle and holds the BASELINES — which are themselves
 # exemption routes, so they must travel with the guard that enumerates them. PRIV holds per-push
@@ -85,16 +87,40 @@ def sh(*args):
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
+def _busy_retry(op, wait=15.0):
+    """Run `op()`; on Windows, retry while another program briefly holds the file, up to `wait` s.
+
+    Truncating a file whose bytes are still memory-mapped fails with Windows error 1224, which
+    Python reports as EINVAL. Unretried, it crashed this module between plant and undo and left the
+    planted change on disk. Only EINVAL and EACCES are retried, and a file still held at the
+    deadline raises exactly as before, so the run stays fail-closed."""
+    end = time.monotonic() + wait
+    while True:
+        try:
+            return op()
+        except OSError as e:
+            if (sys.platform != "win32" or e.errno not in (errno.EINVAL, errno.EACCES)
+                    or time.monotonic() >= end):
+                raise
+            time.sleep(0.05)
+
+
+def _write_bytes(path, data):
+    """Replace the content of `path` with `data`, through `_busy_retry`."""
+    with _busy_retry(lambda: io.open(path, "wb")) as f:
+        f.write(data)
+
+
 def _append(path, text):
     """(apply, undo) that appends `text` to `path` and restores the exact original bytes."""
     orig = io.open(path, "rb").read()
 
     def apply():
-        with io.open(path, "a", encoding="utf-8", newline="\n") as f:
+        with _busy_retry(lambda: io.open(path, "a", encoding="utf-8", newline="\n")) as f:
             f.write(text)
 
     def undo():
-        io.open(path, "wb").write(orig)
+        _write_bytes(path, orig)
     return apply, undo
 
 
@@ -118,20 +144,20 @@ def _rewrite(path, produce):
         new = produce(orig)
         if new is None:
             if os.path.exists(path):
-                os.remove(path)
+                _busy_retry(lambda: os.remove(path))
         else:
             parent = os.path.dirname(path)
             if parent and not os.path.isdir(parent):
                 os.makedirs(parent, exist_ok=True)
                 _made_dir.append(parent)
-            io.open(path, "wb").write(new)
+            _write_bytes(path, new)
 
     def undo():
         if orig is None:
             if os.path.exists(path):
-                os.remove(path)
+                _busy_retry(lambda: os.remove(path))
         else:
-            io.open(path, "wb").write(orig)
+            _write_bytes(path, orig)
         while _made_dir:
             d = _made_dir.pop()
             try:
@@ -1764,7 +1790,7 @@ def r_pov_baseline():
         sh(sys.executable, os.path.join(BASE, "check_pov.py"), "--update-baseline")
 
     def undo():
-        io.open(p, "wb").write(orig)
+        _write_bytes(p, orig)
     return apply, undo
 r_pov_baseline.attacks = os.path.join(BASE, "pov_baseline.txt")
 
@@ -2022,12 +2048,12 @@ def r_drop_take_delimiter():
 
     def apply():
         data = io.open(PROBE_FILE, "rb").read()
-        io.open(PROBE_FILE, "wb").write(
-            data.replace(PROBE_TAKE_BLOCK.encode("utf-8"),
+        _write_bytes(
+            PROBE_FILE, data.replace(PROBE_TAKE_BLOCK.encode("utf-8"),
                          PROBE_TAKE_BLOCK_NODELIM.encode("utf-8")))
 
     def undo():
-        io.open(PROBE_FILE, "wb").write(orig)
+        _write_bytes(PROBE_FILE, orig)
     return apply, undo
 r_drop_take_delimiter.attacks = PROBE_FILE
 
@@ -2043,7 +2069,7 @@ def r_prose_baseline():
         sh(sys.executable, os.path.join(BASE, "check_prose.py"), "--baseline")
 
     def undo():
-        io.open(p, "wb").write(orig)
+        _write_bytes(p, orig)
     return apply, undo
 r_prose_baseline.attacks = os.path.join(BASE, "prose_baseline.txt")
 
@@ -2174,11 +2200,11 @@ def r_prose_baseline_handedit():
         have = check_frozen.entries(io.open(p, encoding="utf-8").read())
         fresh = [k for k in keys if k not in have]
         if fresh:
-            with io.open(p, "a", encoding="utf-8", newline="\n") as f:
+            with _busy_retry(lambda: io.open(p, "a", encoding="utf-8", newline="\n")) as f:
                 f.write("\n".join(fresh) + "\n")
 
     def undo():
-        io.open(p, "wb").write(orig)
+        _write_bytes(p, orig)
     return apply, undo
 r_prose_baseline_handedit.attacks = os.path.join(BASE, "prose_baseline.txt")
 
@@ -2388,7 +2414,7 @@ def check_baseline_freeze():
         # regenerated accepted-defect baseline on disk would let this control CAUSE the fail-open it
         # exists to detect.
         if after is not None and after != before:
-            io.open(p, "wb").write(before)
+            _write_bytes(p, before)
         row("%s refuses: %s" % (flag, tool), rc != 0,
             "exit %d, refused" % rc if rc != 0 else
             "*** %s %s exited 0 — the freeze is OFF, and a regenerate absorbs whatever "
@@ -2429,11 +2455,11 @@ def r_pov_baseline_handedit():
                  for k, loc, sn in sorted(untagged)]
         fresh = [ln for ln in lines if ln not in have]
         if fresh:
-            with io.open(p_base, "a", encoding="utf-8", newline="\n") as f:
+            with _busy_retry(lambda: io.open(p_base, "a", encoding="utf-8", newline="\n")) as f:
                 f.write("\n".join(fresh) + "\n")
 
     def undo():
-        io.open(p_base, "wb").write(orig)
+        _write_bytes(p_base, orig)
     return apply, undo
 r_pov_baseline_handedit.attacks = os.path.join(BASE, "pov_baseline.txt")
 
