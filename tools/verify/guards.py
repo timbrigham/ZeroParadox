@@ -1825,6 +1825,21 @@ def _put_round(n):
         {"round": n, "arc_base": "0" * 40, "targets": {}}, indent=2).encode("utf-8"))
 
 
+def _round_cmd(*args, wait=15.0):
+    """Run `gate_round.py ARGS`, again while Windows refuses its write to the counter, up to `wait` s.
+
+    The same refusal as `_busy_retry`, met in the child: the open fails before truncating, so the
+    counter is unchanged and the command can be repeated. Unretried, the attack never landed and the
+    route read as INERT. Past the deadline the last result stands, so the run stays fail-closed."""
+    end = time.monotonic() + wait
+    while True:
+        rc, out = sh(sys.executable, os.path.join(BASE, "gate_round.py"), *args)
+        busy = rc != 0 and any(t in out for t in ("OSError: [Errno 22]", "PermissionError: [Errno 13]"))
+        if sys.platform != "win32" or not busy or time.monotonic() >= end:
+            return rc, out
+        time.sleep(0.05)
+
+
 def cap_refuses():
     rc, out = sh(sys.executable, os.path.join(BASE, "gate_round.py"), "show")
     return rc != 0, out
@@ -1837,7 +1852,7 @@ def announces_fresh(ctx):
 
 def r_bump_fresh_target():
     def apply():
-        sh(sys.executable, os.path.join(BASE, "gate_round.py"), "bump", "--target", "brand-new-slug")
+        _round_cmd("bump", "--target", "brand-new-slug")
 
     def undo():
         pass                                    # the property's own violate/undo restores the file
@@ -1847,7 +1862,7 @@ r_bump_fresh_target.attacks = ROUND_STATE
 
 def r_bump_empty_target():
     def apply():
-        sh(sys.executable, os.path.join(BASE, "gate_round.py"), "bump", "--target")
+        _round_cmd("bump", "--target")
 
     def undo():
         pass
@@ -1857,7 +1872,7 @@ r_bump_empty_target.attacks = ROUND_STATE
 
 def r_bump_no_target():
     def apply():
-        sh(sys.executable, os.path.join(BASE, "gate_round.py"), "bump")
+        _round_cmd("bump")
 
     def undo():
         pass
@@ -1887,7 +1902,7 @@ def r_reset_command():
     verdict in `run_property`, so the alternative to moving it was abandoning the property.
     """
     def apply():
-        _rc, out = sh(sys.executable, os.path.join(BASE, "gate_round.py"), "reset")
+        _rc, out = _round_cmd("reset")
         return out
 
     def undo():
