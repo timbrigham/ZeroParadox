@@ -375,7 +375,7 @@ proved about where choice does work. -/
 -- pole vocabulary is a renaming, and renaming a hypothesis does not make it true.
 #check @ZeroParadox.uniformChartSelection_iff_choiceFragment
 
--- WHERE THE WORK IS: in asking for one selector that serves many predicates, not in one predicate being undecided.
+-- WHERE THE WORK IS: in one selector for both families below. The first alone has a constant one, undecided `p` included.
 -- Statement: one function selects from every `b = true ∨ p`, with no axioms.
 #check @ZeroParadox.poleAdmissible_selector
 -- Statement: one function selecting from those and from every mirror image `b = false ∨ p` gives excluded middle.
@@ -535,8 +535,8 @@ is essential. -/
 #check @ZeroParadox.wem_of_fixedPointFree
 
 -- Non-vacuity again: `fixedPointFree_of_nontrivial` supplies the hypothesis, classically by
--- construction. Contrast `select_of_decidable` (§ III) — where the predicate is decidable the work
--- disappears; the classical content lives at "undecided", not at "chooses".
+-- construction. Contrast `select_of_decidable` (§ III): given the decision of the predicate, the
+-- witness is computed by `if`.
 #check @ZeroParadox.fixedPointFree_of_nontrivial
 
 -- AND THE ESCAPE, WHICH IS THE HALF THAT MAKES CASE 2 USEFUL RATHER THAN ALARMING. "Essential" scopes
@@ -926,11 +926,11 @@ that section lemma at the pole orbit of `Sphere`, which map the swap there is an
 it, and support as dependence for tests on tapes.
 Pointers only; the uniform legs proved by anonymous `example` are cited by section. -/
 
--- Statement: chart selection: free given a point (`chart_selection_is_freeG`, § I); uniform over
--- every inhabited chart predicate, the fragment (`uniformChartSelection_iff_choiceFragment`, § III).
-#check @ZeroParadox.chart_selection_is_freeG
--- Statement: uniform chart selection is the fragment, `Iff.rfl`
-#check @ZeroParadox.uniformChartSelection_iff_choiceFragment
+-- Statement: chart selection: from one inhabited decidable predicate, computed by `if`
+-- (`select_of_decidable`, § III).
+#check @ZeroParadox.select_of_decidable
+-- Statement: one selector for every inhabited predicate on `Bool` gives excluded middle.
+#check @ZeroParadox.em_of_uniformChartSelection
 -- Statement: pole discrimination: an `Option` decides its own `none` (`registeredDecider`); a total
 -- test of definedness on `Part Unit` gives excluded middle (`em_of_poleDiscriminator`).
 #check @ZeroParadox.registeredDecider

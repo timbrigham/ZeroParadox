@@ -38,7 +38,7 @@ One-way bounds:
 | S | `ExcludedMiddle`; `ChoiceFragment` | `em_of_scrAll`; `choiceFragment_of_scrAll` |
 | E | `DecAll`; functional relation reification from ℕ | `decAll_of_natEmb`; `frr_nat_of_natEmb` |
 | F | `ExcludedMiddle` | `em_of_fixFree` |
-| F, for the types that embed ℕ only | `ExcludedMiddle` | `em_of_fixFree_on_natEmb` |
+| F, only for the types that ℕ embeds in | `ExcludedMiddle` | `em_of_fixFree_on_natEmb` |
 | `NatEmbToSCR` (ℕ embeds ⟹ a `SelfCopyRef` map) | `ExcludedMiddle` | `em_of_natEmbToSCR` |
 | `DedNotOnto` | ¬¬ `DecAll` | `nn_decAll_of_dedNotOnto` |
 | `CountableChoice` ∧ `DecAll` | E | `natEmb_of_cc_decAll` |
