@@ -777,43 +777,114 @@ theorem backward_orbit {X : Type*} [PseudoMetricSpace X] {T : X → X} (hT : Lip
   exact le_antisymm (hm.ge_of_tendsto h0 k) dist_nonneg
 
 open Filter Topology in
-/-- `Statement:` no map of a pseudometric space that increases no distance is carried by a homeomorphism to the one-sided
+/-- `Statement:` let `q` be a point such that every neighbourhood `U` of `q` contains all forward iterates of every point
+near enough to `q`. If points `x k` tend to `q` and `k` steps carry `x k` to one point `c`, the same for all `k`, then `c`
+lies in every neighbourhood of `q`. -/
+theorem stable_specializes {X : Type*} [TopologicalSpace X] {T : X → X} {q c : X}
+    (hs : ∀ U ∈ 𝓝 q, ∀ᶠ p in 𝓝 q, ∀ n : ℕ, T^[n] p ∈ U) {x : ℕ → X} (hx : ∀ k, T^[k] (x k) = c)
+    (lim : Tendsto x atTop (𝓝 q)) : c ⤳ q :=
+  specializes_iff_pure.2 fun U hU => by
+    obtain ⟨k, hk⟩ := (lim.eventually (hs U hU)).exists
+    simpa [hx k] using hk k
+
+open Topology in
+/-- `Statement:` for a map that increases no distance, every fixed point is Lyapunov stable. -/
+theorem stable_of_nonexpanding {X : Type*} [PseudoMetricSpace X] {T : X → X} (hT : LipschitzWith 1 T) {q : X}
+    (hq : T q = q) : ∀ U ∈ 𝓝 q, ∀ᶠ p in 𝓝 q, ∀ n : ℕ, T^[n] p ∈ U := fun U hU => by
+  obtain ⟨ε, hε, h⟩ := Metric.mem_nhds_iff.1 hU
+  filter_upwards [Metric.ball_mem_nhds q hε] with p hp n
+  have := (hT.iterate n).dist_le_mul p q
+  rw [Function.iterate_fixed hq] at this
+  exact h ((by simpa using this : dist (T^[n] p) q ≤ dist p q).trans_lt hp)
+
+open Filter Topology in
+/-- `Statement:` on an R0 space, a map with a Lyapunov-stable fixed point is not carried by a homeomorphism to the one-sided
 shift, for any T0 alphabet with two or more symbols. -/
-theorem nonexpanding_not_one_sided {X A : Type*} [PseudoMetricSpace X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
-    {T : X → X} (hT : LipschitzWith 1 T) : ¬ ∃ e : X ≃ₜ (ℕ → A), ∀ (p : X) (n : ℕ), e (T p) n = e p (n + 1) := by
+theorem stable_not_one_sided {X A : Type*} [TopologicalSpace X] [R0Space X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
+    {T : X → X} {q : X} (hq : T q = q) (hs : ∀ U ∈ 𝓝 q, ∀ᶠ p in 𝓝 q, ∀ n : ℕ, T^[n] p ∈ U) :
+    ¬ ∃ e : X ≃ₜ (ℕ → A), ∀ (p : X) (n : ℕ), e (T p) n = e p (n + 1) := by
   classical
   rintro ⟨e, he⟩
-  obtain ⟨u, v, huv⟩ := exists_pair_ne A
-  let r : ℕ → ℕ → A := fun j n => if n = j then v else u
-  have lim : Tendsto r atTop (𝓝 fun _ => u) := by
+  have it : ∀ (k : ℕ) p n, e (T^[k] p) n = e p (n + k) := fun k => by
+    induction k with
+    | zero => simp
+    | succ k ih => intro p n; rw [Function.iterate_succ_apply', he, ih]; exact congrArg _ (by ring)
+  have cst : ∀ n, e q n = e q 0 := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [← he, hq, ih]
+  obtain ⟨v, hv⟩ := exists_ne (e q 0)
+  let r : ℕ → ℕ → A := fun j n => if n = j then v else e q 0
+  have lim : Tendsto r atTop (𝓝 (e q)) := by
     rw [tendsto_pi_nhds]; intro n
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop n] with k hk
-    simp [r, hk.ne]
-  have h := backward_orbit hT (q := e.symm fun _ => u) (e.injective (by funext n; simp [he])) (x := fun k => e.symm (r k))
-    (fun k => e.injective (by funext n; simp [he, r])) ((e.symm.continuous.tendsto _).comp lim) 0
-  have := congrFun ((Metric.inseparable_iff.2 h).map e.continuous).eq 0
-  exact huv (by simpa [r] using this.symm)
+    simp [r, hk.ne, cst n]
+  have lim' := (e.symm.continuous.tendsto _).comp lim
+  rw [e.symm_apply_apply] at lim'
+  have h := stable_specializes hs (x := fun k => e.symm (r k)) (c := e.symm (r 0))
+    (fun k => e.injective (by funext n; simp [it, r])) lim'
+  exact hv (by simpa [r] using congrFun (h.inseparable.map e.continuous).eq 0)
 
 open Filter Topology in
-/-- `Statement:` no map of a pseudometric space that increases no distance is carried by a homeomorphism to the two-sided
+/-- `Statement:` on an R0 space, a map with a Lyapunov-stable fixed point is not carried by a homeomorphism to the two-sided
 shift, for any T0 alphabet with two or more symbols. -/
-theorem nonexpanding_not_shift {X A : Type*} [PseudoMetricSpace X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
-    {T : X → X} (hT : LipschitzWith 1 T) : ¬ ∃ e : X ≃ₜ (ℤ → A), ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1) := by
+theorem stable_not_shift {X A : Type*} [TopologicalSpace X] [R0Space X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
+    {T : X → X} {q : X} (hq : T q = q) (hs : ∀ U ∈ 𝓝 q, ∀ᶠ p in 𝓝 q, ∀ n : ℕ, T^[n] p ∈ U) :
+    ¬ ∃ e : X ≃ₜ (ℤ → A), ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1) := by
   classical
   rintro ⟨e, he⟩
-  obtain ⟨u, v, huv⟩ := exists_pair_ne A
-  let r : ℕ → ℤ → A := fun j n => if n = j then v else u
-  have lim : Tendsto r atTop (𝓝 fun _ => u) := by
+  have it : ∀ (k : ℕ) p n, e (T^[k] p) n = e p (n + k) := fun k => by
+    induction k with
+    | zero => simp
+    | succ k ih => intro p n; rw [Function.iterate_succ_apply', he, ih]; exact congrArg _ (by push_cast; ring)
+  have s : ∀ n, e q (n + 1) = e q n := fun n => by rw [← he, hq]
+  have cst : ∀ n : ℤ, e q n = e q 0 := fun n => by
+    induction n using Int.induction_on with
+    | zero => rfl
+    | succ n ih => rw [s, ih]
+    | pred n ih => rw [← ih, ← s]; exact congrArg _ (by ring)
+  obtain ⟨v, hv⟩ := exists_ne (e q 0)
+  let r : ℕ → ℤ → A := fun j n => if n = j then v else e q 0
+  have lim : Tendsto r atTop (𝓝 (e q)) := by
     rw [tendsto_pi_nhds]; intro n
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop n.toNat] with k hk
     have : n ≠ (k : ℤ) := by omega
-    simp [r, this]
-  have h := backward_orbit hT (q := e.symm fun _ => u) (e.injective (by funext n; simp [he])) (x := fun k => e.symm (r k))
-    (fun k => e.injective (by funext n; simp [he, r])) ((e.symm.continuous.tendsto _).comp lim) 0
-  have := congrFun ((Metric.inseparable_iff.2 h).map e.continuous).eq 0
-  exact huv (by simpa [r] using this.symm)
+    simp [r, this, cst n]
+  have lim' := (e.symm.continuous.tendsto _).comp lim
+  rw [e.symm_apply_apply] at lim'
+  have h := stable_specializes hs (x := fun k => e.symm (r k)) (c := e.symm (r 0))
+    (fun k => e.injective (by funext n; simp [it, r])) lim'
+  exact hv (by simpa [r] using congrFun (h.inseparable.map e.continuous).eq 0)
+
+open Topology in
+/-- `Statement:` for the one-sided shift on sequences of truth values with the Sierpinski topology, a T0 alphabet, the
+constant sequence `False`, a fixed point, is Lyapunov stable. So `stable_not_one_sided` fails without its R0 condition. -/
+theorem stable_sierpinski : ∀ U ∈ 𝓝 (fun _ : ℕ => False), ∀ᶠ p in 𝓝 (fun _ : ℕ => False), ∀ n : ℕ,
+    (fun s : ℕ → Prop => fun k => s (k + 1))^[n] p ∈ U := by
+  have h : 𝓝 (fun _ : ℕ => False) = ⊤ := by rw [nhds_pi]; simp [nhds_false, Filter.pi]
+  intro U hU
+  rw [h, Filter.mem_top] at hU
+  simp [hU]
+
+/-- `Statement:` no map of a pseudometric space that increases no distance is carried by a homeomorphism to the one-sided
+shift, for any T0 alphabet with two or more symbols. -/
+theorem nonexpanding_not_one_sided {X A : Type*} [PseudoMetricSpace X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
+    {T : X → X} (hT : LipschitzWith 1 T) : ¬ ∃ e : X ≃ₜ (ℕ → A), ∀ (p : X) (n : ℕ), e (T p) n = e p (n + 1) := by
+  rintro ⟨e, he⟩
+  obtain ⟨u⟩ : Nonempty A := inferInstance
+  have hq : T (e.symm fun _ => u) = e.symm fun _ => u := e.injective (by funext n; simp [he])
+  exact stable_not_one_sided hq (stable_of_nonexpanding hT hq) ⟨e, he⟩
+
+/-- `Statement:` no map of a pseudometric space that increases no distance is carried by a homeomorphism to the two-sided
+shift, for any T0 alphabet with two or more symbols. -/
+theorem nonexpanding_not_shift {X A : Type*} [PseudoMetricSpace X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
+    {T : X → X} (hT : LipschitzWith 1 T) : ¬ ∃ e : X ≃ₜ (ℤ → A), ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1) := by
+  rintro ⟨e, he⟩
+  obtain ⟨u⟩ : Nonempty A := inferInstance
+  have hq : T (e.symm fun _ => u) = e.symm fun _ => u := e.injective (by funext n; simp [he])
+  exact stable_not_shift hq (stable_of_nonexpanding hT hq) ⟨e, he⟩
 
 /-- `Statement:` no isometry of a pseudometric space is carried to the two-sided two-symbol shift by a homeomorphism. -/
 theorem isometry_not_shift {X : Type*} [PseudoMetricSpace X] {T : X → X} (hT : Isometry T) :
@@ -1217,6 +1288,11 @@ open ZeroParadox.HenonTwo
 #print axioms sq_sub_le
 #print axioms S_isometry
 #print axioms backward_orbit
+#print axioms stable_specializes
+#print axioms stable_of_nonexpanding
+#print axioms stable_not_one_sided
+#print axioms stable_not_shift
+#print axioms stable_sierpinski
 #print axioms nonexpanding_not_one_sided
 #print axioms nonexpanding_not_shift
 #print axioms isometry_not_shift
