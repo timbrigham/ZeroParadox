@@ -41,7 +41,6 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Order/Atlas.lean` - The atlas: the category of elements of a functor out of the free category on named generators
   - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasDie.lean` - The atlas and the die: two representations, related
-  - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasTower.lean` - Towers as atlases: the gluing, the sections, and the p-adic instance
   - ride-along docs: `ZeroParadox/Order/AtlasTower.md` - Towers as atlases: prior art, controls and fences
 - `ZeroParadox/Order/ChoiceFreeWithTop.lean` - Choice-free orders on `WithTop α` and `WithBot α`
@@ -114,6 +113,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Valuation/ForkPoleProbe.lean` - Probe: is the μ/ν fork independent of the pole?
 - `ZeroParadox/Valuation/FullCopy.lean` - Full copies at 0 of `ℚ_[2]`, carried by inversion to ∞ of the 2-adic sphere
   - ride-along docs: `ZeroParadox/Valuation/FullCopy.md` - Prior art and citations for `ZeroParadox/Valuation/FullCopy.lean`
+- `ZeroParadox/Valuation/HenonTwo.lean` - The area-preserving Hénon map over the 2-adic numbers
+  - ride-along docs: `ZeroParadox/Valuation/HenonTwo.md` - HenonTwo — the area-preserving Hénon map over the 2-adic numbers
 - `ZeroParadox/Valuation/IndependenceProbe.lean` - Probe: are the chain axis and the branching axis independent?
 - `ZeroParadox/Valuation/InfinitudeFloor.lean` - The floor's infinite complexity AS an infinitude of zeros (research spike)
   - ride-along docs: `ZeroParadox/Valuation/InfinitudeFloor.md` - What the requirements class pins down, and why non-degeneracy must be an inequation
