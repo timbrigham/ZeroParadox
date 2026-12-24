@@ -42,8 +42,8 @@ gives the law.
 
 "Exact": both arrows are proved. "Gives EM": only the arrow to EM is stated.
 
-`Reading:` the two membership rows with EM say little about the exchange: `em_of_recover`, which proves them, mentions no
-exchange, and the control in § VII gets EM from the identity in the same way.
+`Reading:` the two membership rows with EM say little about the exchange: `em_of_recover`, which proves their arrow to EM,
+mentions no exchange, and the control in § VII gets EM from the identity in the same way.
 
 ## Two points of a type
 

@@ -95,8 +95,10 @@ arXiv:2610.29752v1, Theorem 9.4). The claim is for ZFA only: no transfer to ZF w
   * In Rocq, G. Smolka, S. Schäfer and C. Doczkal, "Transfinite Constructions in Classical Type Theory", ITP 2015: assuming
     excluded middle, towers are linearly ordered (Theorem 37). Their file `bourbaki.v`
     (https://www.ps.uni-saarland.de/extras/itp15/) has the comparison itself, `Bourbaki`, and says its proof follows Bourbaki
-    1949, which was not read. In Isabelle, `HOL/Library/Bourbaki_Witt_Fixpoint.thy`, by A. Lochbihler, follows Smolka, Schäfer and
-    Doczkal.
+    1949, which was not read. Also in Rocq, D. Pous, damien-pous/partial-orders at
+    `bbb1759fe428349f3b9c3dacda182decc7ff5699`, `theories/lfp.v`, module `BourbakiWitt`: from excluded middle, the comparison
+    (`linear_chain_strong`) and the linear order (`linear_chain`), for an extensive map on a partial order. In Isabelle,
+    `HOL/Library/Bourbaki_Witt_Fixpoint.thy`, by A. Lochbihler, follows Smolka, Schäfer and Doczkal.
   * For classes of sets: ProofWiki, "G-Tower is Nest/Lemma 2" (https://proofwiki.org/wiki/G-Tower_is_Nest/Lemma_2).
   * The proof here is the argument of the two private lemmas before `ChainClosure.total`, for any `s` that only adds. Excluded
     middle is a hypothesis, and the axioms are `propext` and `Quot.sound`.
@@ -104,12 +106,18 @@ arXiv:2610.29752v1, Theorem 9.4). The claim is for ZFA only: no transfer to ZF w
   step that only adds, is excluded middle, exactly; one step on `Bool` is enough (`closedTower_fillStep_total_iff_em`). The
   equivalence was not located, as of 2026-12-23. Searched: this corpus, the pinned Mathlib, theoremsearch, LeanExplore, the Reservoir
   index, GitHub code search in Lean, Agda, Rocq and Isabelle, 23 downloaded repositories, Metamath's `iset.mm`, the open web.
-  * Near it: F. Dacar, "A modified version of the proof of Bourbaki–Witt theorem in Lang's *Algebra*"
+  * Closest found: the same file of D. Pous. His proof uses excluded middle through one lemma, `choose`, and the file shows that the lemma
+    gives excluded middle, already on `bool`. It does not state that the linear order itself gives it back, which is what is
+    proved here.
+  * A. Bauer and P. L. Lumsdaine, "On the Bourbaki–Witt principle in toposes", arXiv:1201.0340, § 3.3: Lang proves, "classically
+    but without choice", that his least closed subset is a chain. No equivalence with excluded middle is stated for that step.
+  * F. Dacar, "A modified version of the proof of Bourbaki–Witt theorem in Lang's *Algebra*"
     (https://dis.ijs.si/france/notes/Lang--Bourbaki-Witt.pdf), gives the form of both uses of excluded middle in the proof that the
-    tower is a chain; whether they can be avoided is not discussed there.
+    tower is a chain; no result there says whether they are necessary.
   * For ordinals: N. Kraus, F. Nordvall Forsberg and C. Xu, arXiv:2104.02549: in homotopy type theory, `≤` on the ordinals is connex
     iff excluded middle holds. In Metamath's `iset.mm`, `exmidontri2or`: excluded middle iff any two ordinals are comparable by
-    inclusion (cited in `ZeroParadox/Category/ChoicePrices.md`). In this corpus, for well-orders: `ZeroParadox.em_of_wellOrder_comparable`.
+    inclusion (cited in `ZeroParadox/Category/ChoicePrices.md`). In this corpus, for well-orders, the
+    arrow to excluded middle: `em_of_wellOrder_comparable`; the exact form: `ChoicePrices.comparable_iff`.
 * **Truth values and finiteness.** Metamath's `iset.mm` has `pw1fin` (the set of truth values is finite iff excluded middle holds)
   and `pw1ninf` (the naturals never embed in it), the facts behind testing E at `Prop`. Added here: `decAll_of_natEmb`, whose
   conclusion is `DecAll`, the truncation of a decision of every proposition.
