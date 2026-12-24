@@ -52,7 +52,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [google-deepmind/formal-papers-2016](https://github.com/google-deepmind/formal-papers-2016) | [AdjointTemplate.md](/ZeroParadox/Order/AdjointTemplate.md) |
 | [google-deepmind/formal-papers-2023](https://github.com/google-deepmind/formal-papers-2023) | [ShapeSwap.md](/ZeroParadox/Category/ShapeSwap.md) |
 | [google-deepmind/formal-papers-2024](https://github.com/google-deepmind/formal-papers-2024) | [ChoicePrices.md](/ZeroParadox/Category/ChoicePrices.md), [TwoSolenoids.md](/ZeroParadox/Multihomed/TwoSolenoids.md), [WeylTwist.md](/ZeroParadox/Multihomed/WeylTwist.md), [AtlasTower.md](/ZeroParadox/Order/AtlasTower.md) |
-| [google-deepmind/formal-papers-2025](https://github.com/google-deepmind/formal-papers-2025) | [HistoryTree.md](/ZeroParadox/Order/HistoryTree.md) |
+| [google-deepmind/formal-papers-2025](https://github.com/google-deepmind/formal-papers-2025) | [TwoSolenoids.md](/ZeroParadox/Multihomed/TwoSolenoids.md), [HistoryTree.md](/ZeroParadox/Order/HistoryTree.md) |
 | [GuardianEngineAI/corpus](https://github.com/GuardianEngineAI/corpus) | [AxiomLedger.lean](/ZeroParadox/Meta/AxiomLedger.lean), [Audit.lean](/ZeroParadox/Vendored/CorpusAudit/Audit.lean), [AuditChecks.lean](/ZeroParadox/Vendored/CorpusAudit/AuditChecks.lean), [Relation.lean](/ZeroParadox/Vendored/CorpusAudit/Relation.lean) |
 | [Hilbert-beinghappy/lean-descriptive-set-theory](https://github.com/Hilbert-beinghappy/lean-descriptive-set-theory) | [AgreementPoint.md](/ZeroParadox/Information/AgreementPoint.md) |
 | [holgerdell/lean4-voter-model](https://github.com/holgerdell/lean4-voter-model) | [VoterDial.md](/ZeroParadox/Information/VoterDial.md) |
