@@ -117,8 +117,9 @@ Maps that increase no distance:
 
 - H. Freudenthal and W. Hurewicz, "Dehnungen, Verkürzungen, Isometrien", Fund. Math. 26 (1936), 120–122, Satz Ib: in a
   totally bounded metric space, a map that increases no distance and has dense image is an isometry. For a metric space and
-  the two-sided shift on two symbols, `nonexpanding_not_shift` follows from it and `isometry_not_shift`; the proof here is
-  direct.
+  the two-sided shift on two symbols, `nonexpanding_not_shift` follows from it and `isometry_not_shift`. For a compact T0
+  alphabet it gives `nonexpanding_not_one_sided` without that lemma: the map would be an isometry, so injective, and the
+  one-sided shift on two or more symbols is not. The proofs here are direct and do not assume the alphabet compact.
 - M. Foreman and B. Weiss, "Odometer Based Systems", arXiv:2009.10162, Proposition 14: an isometry of an infinite compact
   metric space is not expansive, and the shift on a compact two-sided subshift is. They call the first part trivial.
 
@@ -126,7 +127,8 @@ In Lean:
 
 - google-deepmind/formal-papers at commit `da9b15a`, `PaperLib/Analysis/Normed/Plasticity.lean`,
   `isometry_of_surjective_lipschitzWith_one_of_totallyBounded`: the theorem of Freudenthal and Hurewicz for a surjective
-  map of a pseudometric space.
+  map of a totally bounded pseudometric space. `PaperLib/Dynamics/Topological/UtzFinite.lean`,
+  `not_bijective_oneSidedShift`: the one-sided shift on two or more symbols is not bijective.
 - google-deepmind/formal-papers-2025 at commit `2b76ada`, `arxiv/2509.08251/Papers/arxiv_2509_08251/ThreeDimHenon.lean`,
   `henon2D_conjugate_twoShift`: over the reals, `(x, y) ↦ (a - x² - y, x)` with `a > 5 + 2√5`, on the maximal invariant
   set of a square about the origin, is conjugate to the two-sided shift on two symbols. In the same repository,
@@ -158,8 +160,10 @@ In Lean:
 - google-deepmind/formal-papers at commit `da9b15a`, `PaperLib/Dynamics/Topological/Expansivity.lean`,
   `isPositivelyExpansive_oneSidedShift`: the one-sided shift on a discrete alphabet is positively expansive for the usual
   metric; and `isPositivelyExpansive_iff_of_homeomorph_compactSpace`: on compact spaces a conjugacy keeps that property.
-  A positively expansive map that increases no distance keeps distinct points a fixed distance apart, so a compact space
-  that has one is finite. That is a third route to `nonexpanding_not_one_sided`, for a finite discrete alphabet.
+  If a map that increases no distance is positively expansive, the distances between distinct points have a common positive
+  lower bound, so a compact space that has such a map is finite. That is another route to `nonexpanding_not_one_sided`, for a
+  finite discrete alphabet. TauCeti, at the commit above, `TauCeti/Dynamics/SymbolicDynamics/Expansive.lean`,
+  `isPositivelyExpansive_shift_piNat`, also has the one-sided shift positively expansive, for the metric `(1/2)^n`.
 - cmu-l3/reuF2F at commit `230023d`, `lean/reuF2F/allen2018non.lean`: defines `(x, y) ↦ (a + b y - x², x)`, `b ≠ 0`,
   over a field and its filled Julia set over a normed field, and states Conjecture 1 of Allen, DeMark and Petsche with
   the proof left as `sorry`.
