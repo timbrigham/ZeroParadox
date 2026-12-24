@@ -1571,6 +1571,22 @@
           "run_id": "rc-a346c837-DCBP2-2026-11-25"
         },
         {
+          "blind_reading": "the exchange is symmetric in A and B. []",
+          "decl": "example@L94",
+          "elaborated_type": "∀ {X : Type u_1} (A B E : X → Prop), ZeroParadox.ShapeSwap.Same (ZeroParadox.ShapeSwap.swapCol A B E) (ZeroParadox.ShapeSwap.swapCol B A E)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "00c51af6-f6dc-56bc-8723-f480143078c2",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 94,
+          "line_sha256": "4e22a0fbbace1d937d642bdfd0e6f4dfc9b1b4c9ee31a13bddb4c50fc125639d",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "A real constant (by t1b_jsd it equals log 2; body unseen in phase 1).",
           "decl": "ZeroParadox.jsdPQ",
           "elaborated_type": "ℝ",
@@ -7585,6 +7601,22 @@
           "registry_id": "a35a019d-9163-48af-b520-c928ffaf354b",
           "registry_id_reason": null,
           "run_id": "bd-B06-2026-11-16"
+        },
+        {
+          "blind_reading": "the singleton subset {c} of Bool. []",
+          "decl": "ZeroParadox.ShapeSwap.ptSet",
+          "elaborated_type": "Bool → ZeroParadox.ShapeSwap.SubsingletonSet",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "0410cd15-6f5e-5594-99de-071781fbacca",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 498,
+          "line_sha256": "01570d6fb97abb393ba3659b7e171f11577e2f74e1f51ccbffc82dde280acae4",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "b5c130b4-cc56-4690-b3d9-a8f8fe864327",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The nowhere-defined partial map has no step at any point.",
@@ -15891,6 +15923,22 @@
           "run_id": "bd-B03a-2026-11-16"
         },
         {
+          "blind_reading": "the \"only b\" predicate on Fin n is sameness with the singleton {b}, for columns on Fin n. []",
+          "decl": "example@L402",
+          "elaborated_type": "∀ {n : ℕ} (E : Fin n → Prop) (b : Fin n), ZeroParadox.PerCarrier.Only E b ↔ ZeroParadox.ShapeSwap.Same E fun x => x = b",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "0897766c-6a3e-5337-bb52-5583ca240ccd",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 402,
+          "line_sha256": "6236f9147c89da1c75e04fd2667499eeac13d62a5a10965944a8be247f97e214",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "The closure shape already implies no orbit point is a fixed point of g.",
           "decl": "example@L268",
           "elaborated_type": "∀ {X : Type u} [inst : TopologicalSpace X] [inst_1 : T2Space X] {g : X → X}\n  {hg : Continuous g} (x : X) {c : Part X},\n  (ZeroParadox.limitMotion g hg).StageClosure (Set.range fun n => g^[n] x) c → ∀ (n : ℕ), g (g^[n] x) ≠ g^[n] x",
@@ -16801,6 +16849,22 @@
           "registry_id": "13f4d810-23c1-48d9-b902-8aef77713b98",
           "registry_id_reason": null,
           "run_id": "rc-72faba06-SemilatticeInstance-2026-11-25"
+        },
+        {
+          "blind_reading": "the family is closed under s. []",
+          "decl": "ZeroParadox.SelfCopyPrice.ClosedTower.step",
+          "elaborated_type": "∀ {E : Type} {s : (E → Prop) → E → Prop} (A : E → Prop), ZeroParadox.SelfCopyPrice.ClosedTower s A → ZeroParadox.SelfCopyPrice.ClosedTower s (s A)",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "090b8cc3-3c61-58f4-ac9b-754b3f3ac2b9",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 811,
+          "line_sha256": "7c4ae8eb4a85a209cb4abf700496d5b51612d1197155a93eda85eaebc0092b04",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": null,
+          "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Field inversion on Q_2 is discontinuous at 0. Gloss matches.",
@@ -23603,6 +23667,22 @@
           "run_id": "rc-da18102f-DCBP1-2026-11-25"
         },
         {
+          "blind_reading": "with A empty, B inhabited and S not B, the exchange undoes at \"S and q\" for every q. []",
+          "decl": "ZeroParadox.ShapeSwap.inv_third_empty",
+          "elaborated_type": "∀ {X : Type u_1} {A B S : X → Prop}, (∀ (x : X), ¬A x) → (∃ b, B b) → ¬ZeroParadox.ShapeSwap.Same S B → ∀ (q : Prop), ZeroParadox.ShapeSwap.UndoesAt A B fun x => S x ∧ q",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "0caccea4-3613-5685-b671-38f870502275",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 351,
+          "line_sha256": "aeffec5f86d93e511c90f3f2f6cec0931c15833ccada1a8367b4def49da07371",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "1e9eb7c5-622e-4632-9da2-324d98e17d38",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "A well-founded relation has no point stepping only to itself.",
           "decl": "example@L2675",
           "elaborated_type": "∀ {α : Type} {r : α → α → Prop}, WellFounded r → ∀ (y : α), ¬(ZeroParadox.Motion.ofTotal id ⋯ r).SelfOnlyAt y",
@@ -26787,6 +26867,22 @@
           "run_id": "rc-9a9c98fc-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "for any property of columns that every S-restricted-by-a-proposition column has (S with a point), if the property implies pointwise decidability then EM. []",
+          "decl": "ZeroParadox.ShapeSwap.em_of_recover",
+          "elaborated_type": "∀ {X : Type u_1} {S : X → Prop} (Φ : (X → Prop) → Prop) {s : X}, S s → (∀ (q : Prop), Φ fun x => S x ∧ q) → (∀ (E : X → Prop), Φ E → ∀ (x : X), E x ∨ ¬E x) → ZeroParadox.ExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "0e742fb9-ef98-580a-84a1-6e43869ff039",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 337,
+          "line_sha256": "29e921519e4ade365a12373a8378d1e56b6eb19ed31acfa9094fbf3f89cabc8d",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "72bd3193-3fc3-4fc1-9e03-62212248f11f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "With the empty step relation, the identity sequence is not a run, so no run closure holds.",
           "decl": "example@L965",
           "elaborated_type": "∀ (c : Part ℕ), ¬(ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => False).RunClosure id c",
@@ -28737,6 +28833,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-f53a7c9e-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "if p excludes q, the three-way alternative holds iff p and q are both decided. []",
+          "decl": "ZeroParadox.ShapeSwap.threeWay_iff_decided",
+          "elaborated_type": "∀ {p q : Prop}, (p → ¬q) → (ZeroParadox.ShapeSwap.ThreeWay p q ↔ (p ∨ ¬p) ∧ (q ∨ ¬q))",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "0f8f0e90-be0f-53cf-84a6-0d0dd50cb65d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 36,
+          "line_sha256": "90cdd10eb7ee9c41acd2cb90d2aa57bb1e6be49d8502531c408492e14c7c5dd1",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "e84837fe-8023-484e-a48f-f92046d09d69",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Zero-extension affine maps stay at [] (instances).",
@@ -31233,6 +31345,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "value at the added point. []",
+          "decl": "ZeroParadox.poleSelectG_infty",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X), ZeroParadox.poleSelectG x₀ OnePoint.infty = ↑x₀",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "10ea9c77-b8b4-5afc-891b-696332c9cebf",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 124,
+          "line_sha256": "d0f5233a09dcddd4ab93e845a876b26796fb1c3e7b0b719eb494297d50df7b9f",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The successor on the naturals is monotone and moves every point.",
@@ -35697,6 +35825,22 @@
           "registry_id": "08757dd3-933b-4bc8-aff5-48295380177e",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-Disjunctive-2026-11-22"
+        },
+        {
+          "blind_reading": "on the empty type the exchange undoes at every column and every column is decided at every point. []",
+          "decl": "example@L564",
+          "elaborated_type": "∀ (A B E : Empty → Prop), ZeroParadox.ShapeSwap.UndoesAt A B E ∧ ∀ (x : Empty), E x ∨ ¬E x",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "137a6d35-5186-5eb0-8c25-c76f0c799c31",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 564,
+          "line_sha256": "9146de7170d7c40e182d623b219318dc95ff0dc0e29254d21ac0255333301876",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Left unit law for composition of strict morphisms (definitional).",
@@ -40563,6 +40707,22 @@
           "run_id": "rc-0823929e-DCBP5-2026-11-19"
         },
         {
+          "blind_reading": "true satisfies the predicate and false does not. [propext]",
+          "decl": "ZeroParadox.builtChart_selection_settled",
+          "elaborated_type": "ZeroParadox.builtChartAdmissible true ∧ ¬ZeroParadox.builtChartAdmissible false",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "1628113b-f689-55ce-bf60-284b16e6fd44",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 376,
+          "line_sha256": "48c916a0e06c353fdf3bb76471c9dc19daeeaa435a2362ccb219a7d91a240dad",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "91712239-c4b2-4b62-958c-a087eb5dbb83",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "That bijection sends the class of a to r a.",
           "decl": "ZeroParadox.Motion.collapseEquiv_mk",
           "elaborated_type": "∀ {α : Type u_1} {r : α → α} (hr : ∀ (x : α), r (r x) = r x) (a : α),\n  ↑((ZeroParadox.Motion.collapseEquiv hr) ⟦a⟧) = r a",
@@ -44963,6 +45123,22 @@
           "run_id": "rc-6749c34a-DIEP1-2026-11-20"
         },
         {
+          "blind_reading": "sameness is symmetric. []",
+          "decl": "ZeroParadox.ShapeSwap.Same.symm",
+          "elaborated_type": "∀ {X : Type u_1} {E F : X → Prop}, ZeroParadox.ShapeSwap.Same E F → ZeroParadox.ShapeSwap.Same F E",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "18708ca4-f727-5a0a-bf1d-617ba38607c2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 51,
+          "line_sha256": "7c6520e012338bfb3f0e53dd720f58ddcad254cb512b3da5619c698b899219c3",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "23520924-b802-4ae7-a6ca-6cd3d38d8683",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Reflexive-transitive reachability under the interleaving product relation is componentwise reachability.",
           "decl": "ZeroParadox.Motion.rtg_gameAdd_iff",
           "elaborated_type": "∀ {α β : Type u} {R : α → α → Prop} {S : β → β → Prop} {p q : α × β},\n  Relation.ReflTransGen (Prod.GameAdd R S) p q ↔ Relation.ReflTransGen R p.1 q.1 ∧ Relation.ReflTransGen S p.2 q.2",
@@ -48641,6 +48817,22 @@
           "registry_id": "7c429c49-584d-4497-8995-0b52259768e9",
           "registry_id_reason": null,
           "run_id": "rc-197f20e6-CollapseDie-2026-11-19"
+        },
+        {
+          "blind_reading": "given EM and s inflationary, for members A, B: B is inside A or s A is inside B. [propext, Quot.sound]",
+          "decl": "ZeroParadox.SelfCopyPrice.closedTower_cmp",
+          "elaborated_type": "∀ {E : Type} (s : (E → Prop) → E → Prop), ZeroParadox.ExcludedMiddle → (∀ (A : E → Prop) (e : E), A e → s A e) → ∀ {A : E → Prop}, ZeroParadox.SelfCopyPrice.ClosedTower s A → ∀ (B : E → Prop), ZeroParadox.SelfCopyPrice.ClosedTower s B → (∀ (e : E), B e → A e) ∨ ∀ (e : E), s A e → B e",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "1aa41bab-cfda-56cf-b2ec-23e41160ef11",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 862,
+          "line_sha256": "7588f3ad1e96923ef0314b06085580dee09422bffe1d2cdb574af08adafb8339",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "9d3f48c5-44e0-45f5-ba60-e4e9917ad3e0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "A map from partial naturals to Option N that is some n exactly when n is the value yields excluded middle.",
@@ -60339,6 +60531,22 @@
           "run_id": "rc-0070f2e0-UpAndOver-2026-11-21"
         },
         {
+          "blind_reading": "the test is false at every old point. []",
+          "decl": "ZeroParadox.isInftyG_coe",
+          "elaborated_type": "∀ {X : Type u_1} (x : X), ZeroParadox.isInftyG ↑x = false",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "20d0db52-05e4-5c9a-a1d7-d8d6c7eb820e",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 100,
+          "line_sha256": "a3720114ff9089778bce79aea75203f2d7a93c8e2416c322603f1730fbe21088",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "There is no map g with g v <= x iff index(x) <= v, i.e. the sublevel sets of the index are not principal up-sets.",
           "decl": "ZeroParadox.endVal_no_lower_adjoint",
           "elaborated_type": "¬∃ g, ∀ (v : ℕ∞) (x : ZeroParadox.End), g v ≤ x ↔ ZeroParadox.endVal x ≤ v",
@@ -64673,6 +64881,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-21-choice-percarrier-r3-dcbp2"
+        },
+        {
+          "blind_reading": "two predicates agree at every point (pointwise iff). []",
+          "decl": "ZeroParadox.ShapeSwap.Same",
+          "elaborated_type": "{X : Type u_1} → (X → Prop) → (X → Prop) → Prop",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "235a53af-bc22-5a90-a374-132d545a06d0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 48,
+          "line_sha256": "e4c88260a596aefd1d088f664d9b20591c44305b05d90df9bcf555217c3878f1",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "c69403ea-d1de-442d-9394-be1be9d219ac",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "For a three-outcome transition function (halted / idle / step b), halted or idle at s means s has no step in the induced relation (both collapse to the same no-step fate).",
@@ -73571,6 +73795,22 @@
           "run_id": "bd-B19-2026-11-16"
         },
         {
+          "blind_reading": "if A has two distinct points, B is inhabited and A is not the same as B, the exchange undoes at every column iff EM. []",
+          "decl": "ZeroParadox.ShapeSwap.total_twoPoint_iff_em",
+          "elaborated_type": "∀ {X : Type u_1} {A B : X → Prop}, ¬ZeroParadox.ShapeSwap.Same A B → ∀ {a a' : X}, a' ≠ a → A a → A a' → (∃ b, B b) → ((∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt A B E) ↔ ZeroParadox.ExcludedMiddle)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "28478c3f-8725-5f6a-a5ac-61f53eeec173",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 241,
+          "line_sha256": "0d0219ebe1d6e99472715f4955b87db715aaedf4310a4902b1839901712de3ed",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "820cc384-89c9-4c74-9392-9c9aec0bcf59",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Successor on ℤ has no source, no sink and no fixed point.",
           "decl": "example@L2179",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun a b => b = a + 1;\n(∀ (y : ℤ), ¬M.reverse.NoStepAt y) ∧ (∀ (y : ℤ), ¬M.NoStepAt y) ∧ ∀ (y : ℤ), ¬M.SelfOnlyAt y",
@@ -75107,6 +75347,22 @@
           "run_id": "rc-gap3-opus"
         },
         {
+          "blind_reading": "a pair with distinct coordinates, neither covered by A. []",
+          "decl": "ZeroParadox.SelfCopyPrice.FreePair",
+          "elaborated_type": "{α : Type} → (α × α → Prop) → α × α → Prop",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "294babdd-3838-5e52-8311-f9f4e9828f3d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 880,
+          "line_sha256": "f69d440946c94a6b157605d8966bf813e490246b49452d00fffd9ab6c89a6659",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "c4f61ca7-28f7-4655-a325-758e447395ca",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "If g s is halted or idle in a three-valued step codomain, s has no step.",
           "decl": "example@L2355",
           "elaborated_type": "∀ {σ : Type} (g : σ → ZeroParadox.TriStep σ) (s : σ),\n  g s = ZeroParadox.TriStep.halted ∨ g s = ZeroParadox.TriStep.idle →\n    (ZeroParadox.Motion.ofTotal id ⋯ fun a b => g a = ZeroParadox.TriStep.step b).NoStepAt s",
@@ -75825,6 +76081,22 @@
           "registry_id": "a6f7d418-f934-4190-a383-05295be08782",
           "registry_id_reason": null,
           "run_id": "rc-be7d3578-TwoRequirements-2026-11-21"
+        },
+        {
+          "blind_reading": "the least family of subsets of E closed under an operation s and under unions of arbitrary subfamilies (so containing the empty set). []",
+          "decl": "ZeroParadox.SelfCopyPrice.ClosedTower",
+          "elaborated_type": "{E : Type} → ((E → Prop) → E → Prop) → (E → Prop) → Prop",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "29b90843-199e-594c-8efa-fbd2cdcfebab",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 810,
+          "line_sha256": "7a443b26aea14fd8c3286f08265a84efb598ac5d6dd8a9294be17fc32c269fdd",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "9e3fa91d-e297-493c-952d-35a9419b7639",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Self-step in evalStepMotion F is exactly Kleene fixed point of F.",
@@ -93939,6 +94211,22 @@
           "run_id": "w8r1-reconstruct-2026-11-15"
         },
         {
+          "blind_reading": "for A empty and B = {b}, \"undoing at E implies that E = {b} is decided\", over all E, is equivalent to WEM. []",
+          "decl": "ZeroParadox.ShapeSwap.inv_imp_dec_iff_wem",
+          "elaborated_type": "∀ {X : Type u_1} (b : X), (∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt (fun x => False) (fun x => x = b) E → (ZeroParadox.ShapeSwap.Same E fun x => x = b) ∨ ¬ZeroParadox.ShapeSwap.Same E fun x => x = b) ↔ ZeroParadox.WeakExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "33b547b6-c98e-5959-82aa-b3d31b2988d8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 283,
+          "line_sha256": "3c1cf40a68b9dd9350146b45a702a678fec82e0e41297e9e0b5f5c0df4595dca",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "2e5e9cfd-c0cd-41ba-9ee2-73d3005b6966",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "The exact-drop section is neither monotone nor antitone.",
           "decl": "ZeroParadox.NInf.exactS_not_mono",
           "elaborated_type": "¬Antitone ZeroParadox.NInf.exactS ∧ ¬Monotone ZeroParadox.NInf.exactS",
@@ -97155,6 +97443,22 @@
           "run_id": "rc-8edea4ab-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "an inhabited decidable predicate on the Booleans has a member given by the formula \"true if true is in it, else false\". [propext]",
+          "decl": "ZeroParadox.select_of_decidable",
+          "elaborated_type": "∀ (S : ZeroParadox.Chart → Prop) [inst : DecidablePred S], (∃ b, S b) → ∃ b, S b ∧ b = if S true then true else false",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "358dca64-edd7-5cbb-9dfc-d787d8eb5b13",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 316,
+          "line_sha256": "50f81afcfd910f04245bcde32280c6de78d132bc6b774aad058229dce0d2caa5",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "9517c8e6-d0a0-4719-8e69-919388097c83",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Cluster reading: Abstract class: a pointed (semilattice) carrier with a self-map and an N-infinity valued function, infinite exactly at the base point and increasing by 1 under the map off the base point; consequence: the base point is the unique fixed point. Concrete Z_2 instances: 2-adic valuation (top at 0), order-reversal against the norm, doubling.",
           "decl": "ZeroParadox.q2Scale_unique_fp",
           "elaborated_type": "∀ (x : ℤ_[2]), 2 * x = x → x = 0",
@@ -98177,6 +98481,22 @@
           "registry_id": "5d76cff6-e38f-488d-9727-f687d80c7849",
           "registry_id_reason": null,
           "run_id": "rc-72faba06-CategoricalBridge-2026-11-25"
+        },
+        {
+          "blind_reading": "the transposition relation has an output at x iff x is a, or x is b, or x is neither. []",
+          "decl": "ZeroParadox.ShapeSwap.transposeRel_total_iff",
+          "elaborated_type": "∀ {α : Type u_1} (a b x : α), (∃ y, ZeroParadox.ShapeSwap.transposeRel a b x y) ↔ ZeroParadox.ShapeSwap.ThreeWay (x = a) (x = b)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "3625d70e-7687-5627-ab82-93332fe3b348",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 444,
+          "line_sha256": "e80024d41979e192ac8932d42196c03b91d45040f7c97d6b6bd84258ece8628b",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "4e1f9a93-6b35-49fe-8bf5-2e955a350fea",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "For c nonzero, the twist intertwines multiplication by c with multiplication by c·e^{iα log|c|}.",
@@ -100497,6 +100817,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "if E is not exactly {b} but contains b, the flip changes nothing. []",
+          "decl": "ZeroParadox.PerCarrier.flipCol_iff_of",
+          "elaborated_type": "∀ {n : ℕ} (E : Fin n → Prop) (b : Fin n), ¬ZeroParadox.PerCarrier.Only E b → E b → ∀ (y : Fin n), ZeroParadox.PerCarrier.flipCol E b y ↔ E y",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "373e7f8f-e098-5fc3-b9de-d97758ff9b02",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 886,
+          "line_sha256": "5ca9ff56a8e28adbc397d4839f6d9712f9afdd7628d265713b964361c14e4339",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "9ec6cf2d-ba3a-466a-a338-5d946388cf1c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "D3 cannot be dropped from loeb_axiom_of_loeb_diagonal; the same model also has ⊢ box A → A and ⊬ A, so D3 cannot be dropped from loeb either.",
@@ -107939,6 +108275,22 @@
           "run_id": "rc-8d5e325e-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "Zermelo choice gives on every small type a set of disjoint pairs that leaves at most one point uncovered. [propext, Quot.sound]",
+          "decl": "ZeroParadox.SelfCopyPrice.exists_maximal_pairing",
+          "elaborated_type": "ZeroParadox.ZermeloAC → ∀ (α : Type), ∃ M, ZeroParadox.SelfCopyPrice.IsPairing M ∧ ∀ (x y : α), ¬ZeroParadox.SelfCopyPrice.Covered M x → ¬ZeroParadox.SelfCopyPrice.Covered M y → x = y",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "3b84b5f4-926f-579a-b4a9-7fd6696f236c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 893,
+          "line_sha256": "1e4b919efd2a059f83d5d49abc82e7030fed5e231e431fb8d273539af9fa0cbf",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "a313424f-c495-429c-a864-c413439ea631",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Branch of s in the complement-relabelled sqWord tree equals the sqWord branch of the complemented tape.",
           "decl": "ZeroParadox.notTree_branch",
           "elaborated_type": "∀ {α : Type u_1} (j : α × α → α) (r a : α) (s : ℕ → Bool),\n  ZeroParadox.wordBranch (fun l => ZeroParadox.Motion.sqWord j r a (List.map not l)) s =\n    ZeroParadox.wordBranch (ZeroParadox.Motion.sqWord j r a) fun n => !s n",
@@ -112321,6 +112673,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-72faba06-CategoricalBridge-2026-11-25"
+        },
+        {
+          "blind_reading": "the successor set of y is {y} iff y steps to itself and to nothing else. []",
+          "decl": "ZeroParadox.ShapeSwap.same_step_iff_selfOnlyAt",
+          "elaborated_type": "∀ {α : Type u_1} (M : ZeroParadox.Motion α) (y : α), (ZeroParadox.ShapeSwap.Same (M.step y) fun x => x = y) ↔ M.SelfOnlyAt y",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "3dc76925-e897-5abf-a323-a55d14f540ff",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 415,
+          "line_sha256": "2794d96a0739e913d029116c6cefdf58a057cd4e2baf02c75d3478f0a621436a",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "fd54804a-88ad-463c-8904-43723ed433f9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "On a finite type an injective g has a total, functional reverse.",
@@ -117091,6 +117459,22 @@
           "run_id": "rc-27b90a3d-r2-Disjunctive-2026-11-22"
         },
         {
+          "blind_reading": "the exchange of the two elements of the pair, as a function defined by the Boolean test. []",
+          "decl": "ZeroParadox.poleOrbitSwapG",
+          "elaborated_type": "{X : Type u_1} → (x₀ : X) → ↑(ZeroParadox.poleOrbitG x₀) → ↑(ZeroParadox.poleOrbitG x₀)",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "40312dd4-b8d7-514c-9efb-236c4347b004",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 162,
+          "line_sha256": "4b439190f97eaf1baca5a70c54ed7d4ecd489017ace7ac9df535ceb4044d6a1e",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "58e3eaa5-16a6-44c7-8ccf-e06b5f30bac3",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Trichotomy at infinity of N-infinity for all Prop-valued steps implies excluded middle.",
           "decl": "example@L1489",
           "elaborated_type": "(∀ (s : ZeroParadox.NInf → ZeroParadox.NInf → Prop),\n    (ZeroParadox.Motion.ofTotal id ⋯ s).OverTrichotomy ZeroParadox.NInf.infty) →\n  ZeroParadox.ExcludedMiddle",
@@ -117697,6 +118081,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0070f2e0-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "on a finite type a point is not accessible iff it is not not the case that a cycle lies below it. (read as an index row of ChoiceCannotBe.lean) [propext, Quot.sound]",
+          "decl": "ZeroParadox.PerCarrier.not_acc_iff_nn_cycleBelow",
+          "elaborated_type": "∀ {α : Type} [Finite α] (r : α → α → Prop) (a : α), ¬Acc r a ↔ ¬¬ZeroParadox.PerCarrier.CycleBelow r a",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "40998044-f8d3-51e8-8c26-d34917533e1d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1186,
+          "line_sha256": "963a1c992c9c3b9e951b1f366c13474d9c2fb9fd685459205c917fb657abead3",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "b347aa73-b167-4c47-aa7d-df4b12946688",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Any ENat-valued d with the +1 law and d = 0 when x 0 != 0 equals endVal.",
@@ -128627,6 +129027,22 @@
           "run_id": "rc-8d5e325e-DIEP4-2026-11-19"
         },
         {
+          "blind_reading": "flipping twice returns E iff \"exactly {b}\" is stable and, when b is in E, decided. []",
+          "decl": "ZeroParadox.PerCarrier.flipCol_flipCol_iff",
+          "elaborated_type": "∀ {n : ℕ} (E : Fin n → Prop) (b : Fin n), (∀ (x : Fin n), ZeroParadox.PerCarrier.flipCol (ZeroParadox.PerCarrier.flipCol E b) b x ↔ E x) ↔ (¬¬ZeroParadox.PerCarrier.Only E b → ZeroParadox.PerCarrier.Only E b) ∧ (E b → ZeroParadox.PerCarrier.Only E b ∨ ¬ZeroParadox.PerCarrier.Only E b)",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "463070e4-7ba9-598f-b902-e8f6f23cdf25",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 897,
+          "line_sha256": "0f28d50db02d44e82b2275e5c8f1c6510c47401d344ed8d4f91707862dc4b3fc",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "9d20c20a-eb44-43df-8bd1-bb746c59fbf0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Corner is monotone.",
           "decl": "ZeroParadox.Motion.corner_mono",
           "elaborated_type": "∀ {α : Type u} {M N : ZeroParadox.Motion α}, M ≤ N → M.Corner → N.Corner",
@@ -129169,6 +129585,22 @@
           "registry_id": "40b6a06b-d1d2-4605-91ff-46373d23cdfd",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP7-2026-11-22"
+        },
+        {
+          "blind_reading": "precompose an at-most-one-element subset of Bool with Boolean negation. []",
+          "decl": "ZeroParadox.ShapeSwap.notSet",
+          "elaborated_type": "ZeroParadox.ShapeSwap.SubsingletonSet → ZeroParadox.ShapeSwap.SubsingletonSet",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "4675327f-ea53-528f-8137-b906e5875204",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 501,
+          "line_sha256": "4553c8925920a1b6c6907ba99b7d4a22b3db39bb69534bf6e452eeaf420c3653",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "bda9bf81-894d-470e-bf7f-775bc8880524",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Auxiliary: the two cells are incomparable.",
@@ -140787,6 +141219,22 @@
           "run_id": "rc-6749c34a-BottomInvariant-2026-11-20"
         },
         {
+          "blind_reading": "given EM and s inflationary, the family is linearly ordered by inclusion. [propext, Quot.sound]",
+          "decl": "ZeroParadox.SelfCopyPrice.closedTower_total",
+          "elaborated_type": "∀ {E : Type} (s : (E → Prop) → E → Prop), ZeroParadox.ExcludedMiddle → (∀ (A : E → Prop) (e : E), A e → s A e) → ∀ {A B : E → Prop}, ZeroParadox.SelfCopyPrice.ClosedTower s A → ZeroParadox.SelfCopyPrice.ClosedTower s B → (∀ (e : E), B e → A e) ∨ ∀ (e : E), A e → B e",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "4cc15ed7-fab4-59f8-8bf7-9e252dc1ba05",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 867,
+          "line_sha256": "b434eae5d3724f5d4b5c284ddafcbaafdda96a9be6a9628ecf5e1799cc9c6178",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "7bf073cf-eee0-4bc5-8428-22a96b47b8cb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Literal conjunction of the Bool² and Bool³ facts.",
           "decl": "ZeroParadox.arity_is_uncaptured",
           "elaborated_type": "binary_branch ∧ ternary_branch (conjunction of their types)",
@@ -141217,6 +141665,22 @@
           "registry_id": "16c001f5-a94a-4116-bdef-0c6d4da34dd7",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-TwoAdicBend-2026-11-20"
+        },
+        {
+          "blind_reading": "with decidable equality the transposition relation squares to the identity. []",
+          "decl": "example@L559",
+          "elaborated_type": "∀ {α : Type u_1} [DecidableEq α] (a b x z : α), (∃ y, ZeroParadox.ShapeSwap.transposeRel a b x y ∧ ZeroParadox.ShapeSwap.transposeRel a b y z) ↔ z = x",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "4d071ce0-9d4e-58b0-a276-29e3e0afbeb0",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 559,
+          "line_sha256": "c4f0a3980a354185f549596e31a2bd0b8d745a623abade74fb441abf41531d67",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The bottom has a cover iff the order has an atom.",
@@ -144931,6 +145395,22 @@
           "run_id": "rc-d172aa5d-DCBP2-2026-11-22"
         },
         {
+          "blind_reading": "the sets {true} and {false} are different elements of that type. []",
+          "decl": "ZeroParadox.ShapeSwap.ptSet_ne",
+          "elaborated_type": "ZeroParadox.ShapeSwap.ptSet true ≠ ZeroParadox.ShapeSwap.ptSet false",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "4efc3c0c-3bbe-588d-b6ea-3d20f8ac343e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 510,
+          "line_sha256": "bab70ef5cd90696fb039f3cb851e90ffb02f17e76b181c453da05ec487a15586",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "bcdd0c8e-079f-4d1b-9d27-fb6cd2561411",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "The involution exchanging 0 and infinity on OnePoint N reverses the single-edge relation 0 -> infinity.",
           "decl": "example@L2132",
           "elaborated_type": "have σ := fun o =>\n  match o with\n  | none => some 0\n  | some 0 => none\n  | some n.succ => some (n + 1);\nFunction.Involutive σ ∧ ∀ (a b : OnePoint ℕ), a = some 0 ∧ b = none ↔ σ b = some 0 ∧ σ a = none",
@@ -147555,6 +148035,22 @@
           "run_id": "rc-d7091882-DCBP3-2026-11-21"
         },
         {
+          "blind_reading": "the Booleans. []",
+          "decl": "ZeroParadox.Chart",
+          "elaborated_type": "Type",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "50a543d6-11c8-52be-b449-66edb4caa3ac",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 304,
+          "line_sha256": "617498b67dea0c2f8bdf3eb873b62897478d8023d99e11890e2b216db309f968",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "31dd59b9-af46-4334-b2b4-7dc14e0076ea",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "If x inevitably reaches y, every infinite run of the step relation starting at x visits y.",
           "decl": "ZeroParadox.Motion.exists_run_eq_of_arrives",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {y x : α},\n  M.Arrives y x → ∀ (s : ℕ → α), M.IsRun s → s 0 = x → ∃ n, s n = y",
@@ -147681,6 +148177,22 @@
           "registry_id": "aa43a66a-6ad0-470b-a89b-542bca50ae74",
           "registry_id_reason": null,
           "run_id": "rc-72faba06-Loeb-2026-11-25"
+        },
+        {
+          "blind_reading": "the test takes different values at the added point and at a given old point. []",
+          "decl": "ZeroParadox.isInftyG_separates",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X), ZeroParadox.isInftyG OnePoint.infty ≠ ZeroParadox.isInftyG ↑x₀",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "50c3474d-22e8-5aa5-82d4-704418a0c989",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 104,
+          "line_sha256": "874f031c8ed052d61b18398d3364e510f5456ca61c285882cd85ef20a2ed6659",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "0e6d2ded-f0da-4634-b14c-0fa28af3e64b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "A DAG with one source and one sink need not admit a reversing involution.",
@@ -153859,6 +154371,22 @@
           "run_id": "bd-M1-2026-11-16"
         },
         {
+          "blind_reading": "precomposition with Boolean negation on the subsets of Bool with at most one element is an involution exchanging {true} and {false} and fixing every subset different from both. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ShapeSwap.isSwapFn_notSet",
+          "elaborated_type": "ZeroParadox.ShapeSwap.IsSwapFn ZeroParadox.ShapeSwap.notSet (ZeroParadox.ShapeSwap.ptSet true) (ZeroParadox.ShapeSwap.ptSet false)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "53f98c46-560d-566e-a77f-f1c70c52b5ad",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 516,
+          "line_sha256": "008ab5d75c8c283c405ae92d44de2546149f7b48cabd792b665073a164bb48cd",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "06a6f543-3014-44a4-88ea-06cea9102bfe",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "On Bool with step 'distinct', constant-true UP has a loop at true, while identity UP has a loop nowhere (looping depends on UP, not just the step).",
           "decl": "example@L4908",
           "elaborated_type": "(ZeroParadox.Motion.ofTotal (fun x => true) ⋯ fun a b => a ≠ b).LoopAt true ∧\n  ∀ (y : Bool), ¬(ZeroParadox.Motion.ofTotal id ⋯ fun a b => a ≠ b).LoopAt y",
@@ -153969,6 +154497,22 @@
           "registry_id": "27d4d1f3-7a91-460f-90f7-4a0023f391f0",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP1-2026-11-22"
+        },
+        {
+          "blind_reading": "over all finite pointed graphs, \"every self-loop decided implies flipping twice returns the graph\" is equivalent to WEM. (read as an index row of ChoiceCannotBe.lean) [propext, Quot.sound]",
+          "decl": "ZeroParadox.PerCarrier.decidedLoops_imp_involution_iff_wem",
+          "elaborated_type": "(∀ (n : ℕ) (A : ZeroParadox.MemGraph n), (∀ (i : Fin n), A.edge i i ∨ ¬A.edge i i) → A.flipLoops.flipLoops = A) ↔ ZeroParadox.WeakExcludedMiddle",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "5403feea-431a-5374-97a9-4a793d2e1297",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1084,
+          "line_sha256": "9f3406850a4f924295f0b9cccae51d51e47b528b1e498e7f16e58f96e60622ba",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "802571e4-e177-4cb2-a334-83ebfd7dca4d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "If every Rosolini partial natural is the image of a conatural number, the limited principle of omniscience (LPO) holds.",
@@ -159297,6 +159841,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "on Fin n, for decidable A, B, E, the exchange undoes at E. []",
+          "decl": "example@L568",
+          "elaborated_type": "∀ {n : ℕ} (A B E : Fin n → Prop) [DecidablePred A] [DecidablePred B] [DecidablePred E], ZeroParadox.ShapeSwap.UndoesAt A B E",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "57057560-4173-5103-8208-cd712a309c43",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 568,
+          "line_sha256": "4660569c0181983ade6ea8b2e76444fad22a70b40e058f52ddc010b71b2213e1",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "In WithBot Ordinal, bottom, 0 and epsilon-zero are pairwise distinct.",
@@ -166451,6 +167011,22 @@
           "run_id": "rc-c8a2c52d-DCBP2-2026-11-18"
         },
         {
+          "blind_reading": "if E is empty the flip is exactly {b}. []",
+          "decl": "ZeroParadox.PerCarrier.only_flipCol_of_none",
+          "elaborated_type": "∀ {n : ℕ} (E : Fin n → Prop) (b : Fin n), (∀ (y : Fin n), ¬E y) → ZeroParadox.PerCarrier.Only (ZeroParadox.PerCarrier.flipCol E b) b",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "5aa5c704-ced6-5120-8c31-fd531618ffcf",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 890,
+          "line_sha256": "c4b2c12552821dd22ebad1c97dac8efb43a63999eb826136a38e9a92e71c5da2",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "bb673abc-eb63-4d1c-8878-a71b224d04fe",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Reflexivity of the raw code numbering; no content (axiom-free).",
           "decl": "ZeroParadox.encodeCode_self",
           "elaborated_type": "∀ (c : Nat.Partrec.Code), c.encodeCode = c.encodeCode",
@@ -172419,6 +172995,22 @@
           "run_id": "rc-27b90a3d-r2-DCBP5-2026-11-22"
         },
         {
+          "blind_reading": "send the added point to the chosen old point and leave everything else. []",
+          "decl": "ZeroParadox.poleSelectG",
+          "elaborated_type": "{X : Type u_1} → X → OnePoint X → OnePoint X",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "5db4c156-efa6-51ac-8d81-19b44d9b6d9a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 121,
+          "line_sha256": "390f0ed0c9d2621b8bc2066c0ccfde5b2161786e6927b0f2d3742d8faa7189f6",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "f62c96de-ba2c-426a-9d3d-030067df84a2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "The Markov chain path law is a probability measure.",
           "decl": "ZeroParadox.isProbabilityMeasure_runLaw",
           "elaborated_type": "∀ {α : Type u_1} [inst : MeasurableSpace α]\n  (K : ProbabilityTheory.Kernel α α) [inst_1 : ProbabilityTheory.IsMarkovKernel K] (x₀ : α),\n  MeasureTheory.IsProbabilityMeasure (ZeroParadox.runLaw K x₀)",
@@ -172993,6 +173585,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-ccf2f870-DCBP5-2026-11-19"
+        },
+        {
+          "blind_reading": "the column with the self-loop at b flipped: keep E unless it is exactly {b}; add b when E is empty. []",
+          "decl": "ZeroParadox.PerCarrier.flipCol",
+          "elaborated_type": "{n : ℕ} → (Fin n → Prop) → Fin n → Fin n → Prop",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "5e07b6d4-2146-5698-b47a-8b940978314e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 872,
+          "line_sha256": "ddc0ff061ac4ce20ca66b75245f1a6ae2924928bc0cf4836a4f7031f52f071c2",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "8199e72a-6c00-4f6b-937e-0bc08774dfcb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Mathlib's natural-number 2-adic valuation assigns 0 to both 0 and 1.",
@@ -174035,6 +174643,22 @@
           "run_id": "rc-b49b3bb1-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "the test is true at the added point. []",
+          "decl": "ZeroParadox.isInftyG_infty",
+          "elaborated_type": "∀ {X : Type u_1}, ZeroParadox.isInftyG OnePoint.infty = true",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "5e9aafc9-0ee0-5496-802e-a673f06b148f",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 98,
+          "line_sha256": "c83419944940b796f280e59219d19fcd929fbc6b3f2173a33e133dfe322e12c8",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "A strict morphism with the back condition is a coalgebra morphism for the Part x Set functor.",
           "decl": "ZeroParadox.Motion.Hom.toCoalgHom",
           "elaborated_type": "{α β : Type u} →\n  {M : ZeroParadox.Motion α} →\n    {N : ZeroParadox.Motion β} → (φ : M.Hom N) → M.StepBack N φ.toFun → (M.toCoalgebra ⟶ N.toCoalgebra)",
@@ -174849,6 +175473,22 @@
           "registry_id": "2fa7b56f-f36d-4faa-897d-1e1e59a44a2b",
           "registry_id_reason": null,
           "run_id": "rc-a900a11d-GIVP1-2026-11-25"
+        },
+        {
+          "blind_reading": "if E is A then the exchange gives B. []",
+          "decl": "ZeroParadox.ShapeSwap.swapCol_left",
+          "elaborated_type": "∀ {X : Type u_1} {A B E : X → Prop}, ZeroParadox.ShapeSwap.Same E A → ZeroParadox.ShapeSwap.Same (ZeroParadox.ShapeSwap.swapCol A B E) B",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "5f05009c-a2e4-55a5-9589-7fc9c0b009d6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 71,
+          "line_sha256": "a0bc132c37b7a3a430f2d9a51b5c84655265f5c8ca20f7fb8d51b8a2e99d7af7",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "aeca1e72-69c0-4863-a727-f8f2ae0728f2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Statement control: assuming a computable map N -> N exists yields True (vacuous).",
@@ -176721,6 +177361,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-197f20e6-Miniature-2026-11-19"
+        },
+        {
+          "blind_reading": "on a finite type, \"not accessible iff a cycle lies below\" at a point holds iff \"a cycle lies below\" is stable there. (read as an index row of ChoiceCannotBe.lean) [propext, Quot.sound]",
+          "decl": "ZeroParadox.PerCarrier.s11_iff_stable",
+          "elaborated_type": "∀ {α : Type} [Finite α] (r : α → α → Prop) (a : α), ZeroParadox.PerCarrier.S11 r a ↔ ¬¬ZeroParadox.PerCarrier.CycleBelow r a → ZeroParadox.PerCarrier.CycleBelow r a",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "5fe72e8f-6cd7-5b75-b202-fa85e5f5dc00",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1191,
+          "line_sha256": "9dd08c38e2fdb692ae8a63bf496d1315fa113b1ad5cff041ff4edfeb64711895",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "c0df84ee-000b-4a7a-bba0-a003d4f2227d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "An exact tagging map from partial naturals back to the compactification is a two-sided inverse of toPart.",
@@ -180881,6 +181537,22 @@
           "registry_id": "9c3806be-c2db-482b-8de1-1f4e0f0f55ef",
           "registry_id_reason": null,
           "run_id": "rc-c803ecb4-Surprisal-2026-11-21"
+        },
+        {
+          "blind_reading": "the exchange is the general operation with tests \"is A\" and \"is B\", by definition. []",
+          "decl": "example@L579",
+          "elaborated_type": "∀ {X : Type u_1} (A B E : X → Prop), ZeroParadox.ShapeSwap.swapCol A B E = ZeroParadox.ShapeSwap.swapPred (fun x => ZeroParadox.ShapeSwap.Same x A) (fun x => ZeroParadox.ShapeSwap.Same x B) A B E",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "62196bf9-b7cb-5168-89e0-812dddc219d6",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 579,
+          "line_sha256": "fff4b286f576e0dd1b91d41f42e1524f5137a2d8d5ebadd9d4bfea53601eb8c7",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The squares sequence has infinitely many 1s yet fails to avoid the fair-coin zero-block tests.",
@@ -199811,6 +200483,22 @@
           "run_id": "bd-M5-2026-11-16"
         },
         {
+          "blind_reading": "for Boolean-valued columns on the naturals, the exchange of the empty column and {0} undoes at all of them iff WLPO. [propext]",
+          "decl": "ZeroParadox.ShapeSwap.decided_nat_iff_wlpo",
+          "elaborated_type": "(∀ (e : ℕ → Bool), ZeroParadox.ShapeSwap.UndoesAt (fun x => False) (fun x => x = 0) fun n => e n = true) ↔ ZeroParadox.WLPO",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "6c8e1008-2a27-5cf0-b670-eda091d9b7ff",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 306,
+          "line_sha256": "84f9c64b034fdd7edebcf7c3c4757e1e578936deb20f3cdac68226de62dc2f99",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "a188dca5-f833-44f5-b9b6-6e2ab931ec02",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "A self-printing universal code differs from Code.zero on input <index(succ)+1, 0>.",
           "decl": "example@L803",
           "elaborated_type": "∀ {c : Nat.Partrec.Code},\n  ZeroParadox.SelfPrints c ∧ ZeroParadox.Universal c →\n    c.eval (Nat.pair (Encodable.encode Nat.Partrec.Code.succ + 1) 0) ≠\n      Nat.Partrec.Code.zero.eval (Nat.pair (Encodable.encode Nat.Partrec.Code.succ + 1) 0)",
@@ -201681,6 +202369,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP4-2026-11-20"
+        },
+        {
+          "blind_reading": "the pairs of A have distinct coordinates, and two pairs sharing a coordinate value are equal. []",
+          "decl": "ZeroParadox.SelfCopyPrice.IsPairing",
+          "elaborated_type": "{α : Type} → (α × α → Prop) → Prop",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "6d943930-0093-53fc-ac7e-ec534b3ad287",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 887,
+          "line_sha256": "13fa84ee6f1eeaf97d3fdb846da8dd524dee6883aaa7351274738ca2dd8f28f1",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "112f9b68-4b23-4e5f-875d-3f80097e5acc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Field: kappa-invariant.",
@@ -205683,6 +206387,22 @@
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r1"
         },
         {
+          "blind_reading": "for inhabited A and B and a column S that is neither, the exchange undoes at \"S and q\" for every proposition q. []",
+          "decl": "ZeroParadox.ShapeSwap.inv_third",
+          "elaborated_type": "∀ {X : Type u_1} {A B S : X → Prop}, (∃ a, A a) → (∃ b, B b) → ¬ZeroParadox.ShapeSwap.Same S A → ¬ZeroParadox.ShapeSwap.Same S B → ∀ (q : Prop), ZeroParadox.ShapeSwap.UndoesAt A B fun x => S x ∧ q",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "701bcb11-564b-5773-8fe7-d1d4415176fd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 343,
+          "line_sha256": "dad1b08a089f4ed4e1331bc11b382b6bcb63cee018ab5b76fa7cb232c2c4293a",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "b722a75c-332d-427e-95ee-59e689fa674f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Decoder equals Mathlib's ofNatCode (this equation carries choice).",
           "decl": "ZeroParadox.ofNatCodeCF_eq_ofNatCode",
           "elaborated_type": "ZeroParadox.ofNatCodeCF = Nat.Partrec.Code.ofNatCode",
@@ -208225,6 +208945,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r4"
+        },
+        {
+          "blind_reading": "with A empty, B inhabited and an S with a point that is not B, if undoing always implies pointwise decidability then EM. []",
+          "decl": "ZeroParadox.ShapeSwap.em_of_recover_third_empty",
+          "elaborated_type": "∀ {X : Type u_1} {A B S : X → Prop} {s : X}, S s → (∀ (x : X), ¬A x) → (∃ b, B b) → ¬ZeroParadox.ShapeSwap.Same S B → (∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt A B E → ∀ (x : X), E x ∨ ¬E x) → ZeroParadox.ExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "7157f067-c3c6-58b9-b58f-fdd338b05cac",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 366,
+          "line_sha256": "4aaad9b1c759f75562cf32133104d79d5cc8a183624e47cf1086e34bf916bbe5",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "c0353319-a614-4d57-86dd-a62c722967ed",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Kleene's second recursion theorem (Mathlib fixed_point2, renamed): every partial-recursive F : Code -> (N ->. N) has a code c with eval c = F c. Carries Classical.choice.",
@@ -213139,6 +213875,22 @@
           "run_id": "bd-M5-2026-11-16"
         },
         {
+          "blind_reading": "with A empty and B inhabited, the exchange undoes at every column iff EM. []",
+          "decl": "ZeroParadox.ShapeSwap.total_empty_iff_em",
+          "elaborated_type": "∀ {X : Type u_1} {A B : X → Prop}, (∀ (x : X), ¬A x) → (∃ b, B b) → ((∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt A B E) ↔ ZeroParadox.ExcludedMiddle)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "744239ca-c918-51e2-b2fc-f2c911eada85",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 188,
+          "line_sha256": "c83099581f7ada1be9bbd4f6edd5bb1260cc98e3d63b2749f34c4ebe17d69b25",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "90120670-ca7b-415f-8700-72c49ba2f171",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Bottom-covered is definitionally bottom having a first step.",
           "decl": "example@L613",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] [inst_1 : OrderBot α],\n  ZeroParadox.BotCovered α ↔ ZeroParadox.HasFirstStep ⊥",
@@ -216337,6 +217089,22 @@
           "registry_id": "61b56063-d212-4b7b-800d-4113607f7f7f",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP7-2026-11-20"
+        },
+        {
+          "blind_reading": "for two propositions: p holds, or q holds, or both fail. []",
+          "decl": "ZeroParadox.ShapeSwap.ThreeWay",
+          "elaborated_type": "Prop → Prop → Prop",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "760854a9-d610-5f05-8331-2b0c87adb9fb",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 29,
+          "line_sha256": "c20fcd8e053cdd24f0f8104e2f1ae99ddfa36f30435e78faaf16d086c9eab40d",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "f75b5a03-9e1e-4206-8622-027dbaaa87b9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The one-point structure with identity retraction and a self-step.",
@@ -220563,6 +221331,22 @@
           "run_id": "rc-8edea4ab-DIEP2-2026-11-19"
         },
         {
+          "blind_reading": "the map sends the pair into itself. []",
+          "decl": "ZeroParadox.poleSelectG_mem_orbit",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X) {s : OnePoint X}, s ∈ ZeroParadox.poleOrbitG x₀ → ZeroParadox.poleSelectG x₀ s ∈ ZeroParadox.poleOrbitG x₀",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "78589e05-75ac-5a56-8fd5-cae1a501dddb",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 132,
+          "line_sha256": "ed8f113ecdcb47180e443d7e5cdebdbe85c3c16262e4ce635bd47e6809db3cf1",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "88f02590-6ab8-4392-bb13-ffc6adf6c8eb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Probe Prop with only a Partrec2 hypothesis; carries choice.",
           "decl": "ZeroParadox.stmtPartrec₂Hyp",
           "elaborated_type": "Prop",
@@ -222833,6 +223617,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-505b637f-WD-DCBP5-2026-11-26"
+        },
+        {
+          "blind_reading": "the map is constant on the pair. []",
+          "decl": "ZeroParadox.poleSelectG_constant_on_orbit",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X) {s t : OnePoint X}, s ∈ ZeroParadox.poleOrbitG x₀ → t ∈ ZeroParadox.poleOrbitG x₀ → ZeroParadox.poleSelectG x₀ s = ZeroParadox.poleSelectG x₀ t",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "79a0440e-56a5-57d2-84bf-b730ddea2143",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 142,
+          "line_sha256": "4762e3b5a6a621494408bd31ae8864c2cac58eccf863fde574fe5c3fd6710208",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "f795e61a-faea-4b1a-a25d-1fe5d044aec9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The fork carries a ZPCategory structure: the class is inhabited.",
@@ -231953,6 +232753,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-197f20e6-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "a function on Prop that exchanges True and False, fixes everything different from both and is an involution exists iff EM. [propext]",
+          "decl": "ZeroParadox.ShapeSwap.swapFn_prop_iff_em",
+          "elaborated_type": "(∃ g, ZeroParadox.ShapeSwap.IsSwapFn g True False) ↔ ZeroParadox.ExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "7e2cc1f7-733e-5253-9320-28ad50dae60c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 544,
+          "line_sha256": "af8c0bf2a1544e9c499012f8a68bce4f88d513868f8737f01e1c78ee1bece262",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "cfb5baca-59ae-4a90-8129-df36e66c66ef",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "In any motion, if y is a landing, y steps to b, and b projects to z != b, then b != y.",
@@ -248595,6 +249411,22 @@
           "run_id": "bd-B15-2026-11-16"
         },
         {
+          "blind_reading": "some map sends the pair into itself and is constant on it, for any X and any point. []",
+          "decl": "ZeroParadox.chart_selection_is_freeG",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X), ∃ f, (∀ s ∈ ZeroParadox.poleOrbitG x₀, f s ∈ ZeroParadox.poleOrbitG x₀) ∧ ∀ s ∈ ZeroParadox.poleOrbitG x₀, ∀ t ∈ ZeroParadox.poleOrbitG x₀, f s = f t",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "874c8279-8b33-5079-86a7-0e819b002d19",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 153,
+          "line_sha256": "7ab76533c5c7ffc823d1a00e0c557bbb152a50eae10e0f5a75172169aa4f2697",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "6881b2ad-cdd2-4ab5-8b7f-3629c944fb94",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "With decidable equality, an atom gives a two-point initial interval; axiom-free.",
           "decl": "ZeroParadox.botCovered_botIntervalTwo",
           "elaborated_type": "∀ {α : Type u} [inst : PartialOrder α] [inst_1 : OrderBot α]\n  [DecidableEq α], ZeroParadox.BotCovered α → ZeroParadox.BotIntervalTwo α",
@@ -253347,6 +254179,22 @@
           "run_id": "rc-0823929e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "for distinct a, b, the transposition relation squares to the identity everywhere iff a and b are each decidably separated from every point. []",
+          "decl": "ZeroParadox.ShapeSwap.transposeRel_inv_iff_isolated",
+          "elaborated_type": "∀ {α : Type u_1} {a b : α}, a ≠ b → ((∀ (x z : α), (∃ y, ZeroParadox.ShapeSwap.transposeRel a b x y ∧ ZeroParadox.ShapeSwap.transposeRel a b y z) ↔ z = x) ↔ (∀ (x : α), x = a ∨ x ≠ a) ∧ ∀ (x : α), x = b ∨ x ≠ b)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "8a3e3698-e8be-5a94-be5b-97f6be66f84d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 479,
+          "line_sha256": "b90b495f1b384a0718afcebd8853b42b97221c08a3d31a36d3203a3eef956968",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "73bfb224-d856-4549-a646-0bcb70f1cbb4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "For edges 0->1, 1->2, 0->2 on Fin 3, 0 is not covered by 2 in the reachability preorder.",
           "decl": "example@L590",
           "elaborated_type": "¬0 ⋖ 2",
@@ -253361,6 +254209,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-27b90a3d-r2-DCBP1-2026-11-22"
+        },
+        {
+          "blind_reading": "over all finite pointed graphs, \"flipping loops twice returns the graph implies every self-loop is decided\" is equivalent to EM. (read as an index row of ChoiceCannotBe.lean) [propext, Quot.sound]",
+          "decl": "ZeroParadox.PerCarrier.involution_imp_decidedLoops_iff_em",
+          "elaborated_type": "(∀ (n : ℕ) (A : ZeroParadox.MemGraph n), A.flipLoops.flipLoops = A → ∀ (i : Fin n), A.edge i i ∨ ¬A.edge i i) ↔ ZeroParadox.ExcludedMiddle",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "8a42c047-661d-54e9-a0a1-d88b3c04c15a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1065,
+          "line_sha256": "8496260a21064c67c420def3e0af1087a1580ad1acecd2e111e017ad45d1157c",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "21c33d38-3431-47db-8dbc-707c571a4493",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "A two-element type has exactly four self-maps.",
@@ -253937,6 +254801,22 @@
           "registry_id": "b3fcdfb7-6a44-475e-be83-3d49014bb5de",
           "registry_id_reason": null,
           "run_id": "rc-be7d3578-GapDecoder-2026-11-21"
+        },
+        {
+          "blind_reading": "if p and q are each decided then the three-way alternative holds. []",
+          "decl": "ZeroParadox.ShapeSwap.threeWay_of_decided",
+          "elaborated_type": "∀ {p q : Prop}, p ∨ ¬p → q ∨ ¬q → ZeroParadox.ShapeSwap.ThreeWay p q",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "8a9d071b-9c12-5737-ad9e-5c97fc79b8d6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 32,
+          "line_sha256": "e38ee6e1eb4490ba00a5e174e2031b1b710f2f2b43b99eea65a3cd061a4e1f89",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "ff82657e-b565-4925-a273-e161e4928b89",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "A halted configuration has no successor and is its own evaluation.",
@@ -257251,6 +258131,22 @@
           "run_id": "rc-140aea6e-DIEP1-2026-11-19"
         },
         {
+          "blind_reading": "for distinct a, b the exchange of {a} and {b} undoes at every column iff a and b are each decidably separated from every point and WEM holds. []",
+          "decl": "ZeroParadox.ShapeSwap.total_singletons_iff",
+          "elaborated_type": "∀ {X : Type u_1} {a b : X}, a ≠ b → ((∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt (fun x => x = a) (fun x => x = b) E) ↔ (∀ (x : X), x = a ∨ x ≠ a) ∧ (∀ (x : X), x = b ∨ x ≠ b) ∧ ZeroParadox.WeakExcludedMiddle)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "8c7c51ab-40ae-5d23-8ba0-2429da261ef6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 228,
+          "line_sha256": "d152b63cfa3d7d00d8455ed5704b3d887505116254f8ecbccb79a0b1d7e5acb7",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "b217c237-45ca-4bd0-aacb-bab21a6f2a35",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "An element different from every finite element is infinity (constructive).",
           "decl": "ZeroParadox.NInf.eq_infty_of_ne_ofNat",
           "elaborated_type": "∀ (x : ZeroParadox.NInf),\n  (∀ (k : ℕ), x ≠ ZeroParadox.NInf.ofNat k) → x = ZeroParadox.NInf.infty",
@@ -259923,6 +260819,22 @@
           "run_id": "rc-8edea4ab-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "for a Boolean c and a decidable p, \"c is true iff p\" iff the exclusive-or of c and p is false. [propext]",
+          "decl": "ZeroParadox.ShapeSwap.eq_true_iff_iff_bne",
+          "elaborated_type": "∀ (c : Bool) (p : Prop) [d : Decidable p], (c = true ↔ p) ↔ (c != decide p) = false",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "8de9cd26-241e-5382-b204-2081c3a8425d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 298,
+          "line_sha256": "c784ce8a91def1f6e19adcb5029d0b60c7a65eb755a22dde6110d1a96ba10be6",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "b54699cb-1fa1-4ded-a8c4-ec04712dddea",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "In a run motion a configuration that loops in place is self-only and not a sink.",
           "decl": "example@L2238",
           "elaborated_type": "∀ {σ : Type} (f : σ → Option σ) (s : σ),\n  ZeroParadox.LoopsInPlace f s → (ZeroParadox.runMotion f).SelfOnlyAt s ∧ ¬(ZeroParadox.runMotion f).NoStepAt s",
@@ -261697,6 +262609,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-Periodicity-2026-11-21"
+        },
+        {
+          "blind_reading": "for a step relation M, the exchange of \"nothing\" and \"only y\" undoes at the successor set of y iff \"y steps only to itself\" is stable and, when y steps anywhere, decided. []",
+          "decl": "ZeroParadox.ShapeSwap.motion_inv_iff",
+          "elaborated_type": "∀ {α : Type u_1} (M : ZeroParadox.Motion α) (y : α), ZeroParadox.ShapeSwap.UndoesAt (fun x => False) (fun x => x = y) (M.step y) ↔ (¬¬M.SelfOnlyAt y → M.SelfOnlyAt y) ∧ ((∃ z, M.step y z) → M.SelfOnlyAt y ∨ ¬M.SelfOnlyAt y)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "8ec55f59-b76a-5201-996c-224f09b64401",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 426,
+          "line_sha256": "956fd3233441aa2b65181b595739adca72563bf95563758317311dda01ff5bc1",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "f560924e-4ddf-45a6-83e4-3f2645cff955",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "On List Bool, partialAddOne fixes exactly [] and partialDouble is fixed-point-free.",
@@ -268513,6 +269441,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-f53a7c9e-DCBP4-2026-11-19"
+        },
+        {
+          "blind_reading": "for distinct a, b, if the exchange of {a} and {b} undoes at every column then a is decidably separated from every point. []",
+          "decl": "ZeroParadox.ShapeSwap.isolated_of_total_singletons",
+          "elaborated_type": "∀ {X : Type u_1} {a b : X}, a ≠ b → (∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt (fun x => x = a) (fun x => x = b) E) → ∀ (x : X), x = a ∨ x ≠ a",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "926aa68d-b4dd-5e3b-bbad-13b6b69a0cf0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 218,
+          "line_sha256": "56b33585c7462b780fecc814ad69e882e742c825373302fa68206be56ae4f344",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "fbda1c00-43de-49f7-9342-2cd2bbd99aa1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "In ℕ, 2 is not an atom of the up-set of 0 but is an atom of the up-set of 1: atomhood depends on the base point.",
@@ -277939,6 +278883,22 @@
           "run_id": "bd-B12-2026-11-16"
         },
         {
+          "blind_reading": "given EM and s inflationary, if every member B inside A is A or has s B inside A, then every member B is inside A or contains s A. []",
+          "decl": "ZeroParadox.SelfCopyPrice.closedTower_cmp_of_ext",
+          "elaborated_type": "∀ {E : Type} (s : (E → Prop) → E → Prop), ZeroParadox.ExcludedMiddle → (∀ (A : E → Prop) (e : E), A e → s A e) → ∀ {A : E → Prop}, (∀ (B : E → Prop), ZeroParadox.SelfCopyPrice.ClosedTower s B → (∀ (e : E), B e → A e) → B = A ∨ ∀ (e : E), s B e → A e) → ∀ (B : E → Prop), ZeroParadox.SelfCopyPrice.ClosedTower s B → (∀ (e : E), B e → A e) ∨ ∀ (e : E), s A e → B e",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "97b4de3e-7225-55cc-9841-654c6cf35e52",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 819,
+          "line_sha256": "8a61275bb6ff3907a163facf3bacc7d762673a42d46364d4e3f15b355b3c04fa",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "12a957a1-a98a-43a3-821b-ad3aede68cd1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Option ℕ with the single edge some 0 -> none: the stepping source is some 0, the entered sink is none, and some 1 is both source and sink.",
           "decl": "example@L2205",
           "elaborated_type": "have M :=\n  ZeroParadox.Motion.ofTotal id (fun (x : OnePoint ℕ) => rfl) fun (a b : OnePoint ℕ) => a = ↑0 ∧ b = OnePoint.infty;\n{y : OnePoint ℕ | M.reverse.NoStepAt y ∧ ∃ (b : OnePoint ℕ), M.step y b} = {↑0} ∧\n  {y : OnePoint ℕ | M.NoStepAt y ∧ ∃ (a : OnePoint ℕ), M.step a y} = {OnePoint.infty} ∧\n    M.reverse.NoStepAt ↑1 ∧ M.NoStepAt ↑1",
@@ -284131,6 +285091,22 @@
           "run_id": "rc-d172aa5d-RiemannSphere-2026-11-22"
         },
         {
+          "blind_reading": "sameness is transitive. []",
+          "decl": "ZeroParadox.ShapeSwap.Same.trans",
+          "elaborated_type": "∀ {X : Type u_1} {E F G : X → Prop}, ZeroParadox.ShapeSwap.Same E F → ZeroParadox.ShapeSwap.Same F G → ZeroParadox.ShapeSwap.Same E G",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "9b6b299e-ba16-572e-9ee8-9312bdb208fb",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 54,
+          "line_sha256": "357189f4af92687cd6c51b4247671e044c09b102f6ccb99c9392e447f046d977",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "ba3af0cc-bfce-46a3-b216-97531003f9e7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Control on Bool with identity closure and the complete step relation: the whole carrier is closed under both closure and steps, while {false} is not closed under steps.",
           "decl": "example@L3513",
           "elaborated_type": "(ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True).Closed Set.univ ∧\n  ¬(ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True).StepClosed {false} (re-elaborated as zpExample_L3513)",
@@ -288899,6 +289875,22 @@
           "run_id": "rc-55e0da61-DCBP2-2026-11-20"
         },
         {
+          "blind_reading": "on Fin n the column flip at b is the exchange of the empty column and the singleton {b}. []",
+          "decl": "ZeroParadox.ShapeSwap.flipCol_same_swapCol",
+          "elaborated_type": "∀ {n : ℕ} (E : Fin n → Prop) (b : Fin n), ZeroParadox.ShapeSwap.Same (ZeroParadox.PerCarrier.flipCol E b) (ZeroParadox.ShapeSwap.swapCol (fun x => False) (fun x => x = b) E)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "9dcfc2ba-2fda-538d-8cd2-c9da3ebc0c33",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 390,
+          "line_sha256": "149748ef7acfc14376d7232b79f5598b4ff782dd980ccb81dbc0a6770e115d9b",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "8f45a4d9-34ea-42ae-98d2-8f55585b3254",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "In any QuineAtomHost, y is a reflexive singleton (y ∈ y and y's only member is y) iff y is the host's bot.",
           "decl": "ZeroParadox.quineAtomHost_quine_role_iff",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.QuineAtomHost L] (y : L), (ZeroParadox.Motion.ofTotal id ⋯ fun a b => ZeroParadox.QuineAtomHost.mem b a).SelfOnlyAt y ↔ y = ZeroParadox.QuineAtomHost.bot",
@@ -290273,6 +291265,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-140aea6e-DCBP4-2026-11-19"
+        },
+        {
+          "blind_reading": "under EM the exchange undoes at every column, for any A and B. []",
+          "decl": "ZeroParadox.ShapeSwap.inv_of_em",
+          "elaborated_type": "∀ {X : Type u_1} {A B : X → Prop}, ZeroParadox.ExcludedMiddle → ∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt A B E",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "9e76a729-7619-5eb2-a3bb-ab597d98f391",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 183,
+          "line_sha256": "c0e4ed838c813f43b8630376e87d2a014770b425d4cfe903fa56ef1c48372414",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "ab52fa20-282a-4031-9711-c5c04a4006b1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Accessibility is inherited backward along r-chains: if c r-reaches a and a is accessible then c is accessible.",
@@ -292145,6 +293153,22 @@
           "registry_id": "996c0bd5-6aa7-4975-886c-a13cec6f306c",
           "registry_id_reason": null,
           "run_id": "bd-B28-2026-11-16"
+        },
+        {
+          "blind_reading": "add to A the pair that a choice function picks from the free pairs, when there is one. []",
+          "decl": "ZeroParadox.SelfCopyPrice.addPair",
+          "elaborated_type": "{α : Type} → ((S : α × α → Prop) → (∃ b, S b) → { b // S b }) → (α × α → Prop) → α × α → Prop",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "9f7cb5d2-0db1-5e8c-ba37-9ca32904d9b4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 883,
+          "line_sha256": "d9e0736294238a88b2671c39f20a561cd7355358d2ac6e9d73be779467cf36c2",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "8aa9fe37-31e0-4a5e-b948-15ac43a8b6e8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The join-semilattice structure on Bool given by or, bottom false.",
@@ -294497,6 +295521,22 @@
           "registry_id": "cd27636f-6f1c-48d0-9081-af8b27636082",
           "registry_id_reason": null,
           "run_id": "bd-B12-2026-11-16"
+        },
+        {
+          "blind_reading": "with constantly false tests on an inhabited type, \"one application returns E implies E decided\" gives EM. (One application, not two.) []",
+          "decl": "example@L589",
+          "elaborated_type": "∀ {X : Type u_1} (s : X) (A B : X → Prop), (∀ (E : X → Prop), ZeroParadox.ShapeSwap.Same (ZeroParadox.ShapeSwap.swapPred (fun x => False) (fun x => False) A B E) E → ∀ (x : X), E x ∨ ¬E x) → ZeroParadox.ExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "a0d42265-9a6a-5522-be2a-fcc4eaee9025",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 589,
+          "line_sha256": "19acdd02fdcf04a0267f902e56e1faa7672912848de27d4c76cf212505fae529",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The dichotomy at s: every subset mapped into itself by s has at most one element or is not finite. A definition. []",
@@ -296929,6 +297969,22 @@
           "registry_id": "a88ee4e3-080b-4a13-a4fc-f999a0592a9b",
           "registry_id_reason": null,
           "run_id": "rc-b49b3bb1-PadicWavelet-2026-11-20"
+        },
+        {
+          "blind_reading": "flipping a Fin n column twice at b returns it iff \"only b\" is stable and, if b is in the column, decided. []",
+          "decl": "example@L405",
+          "elaborated_type": "∀ {n : ℕ} (E : Fin n → Prop) (b : Fin n), (∀ (x : Fin n), ZeroParadox.PerCarrier.flipCol (ZeroParadox.PerCarrier.flipCol E b) b x ↔ E x) ↔ (¬¬ZeroParadox.PerCarrier.Only E b → ZeroParadox.PerCarrier.Only E b) ∧ (E b → ZeroParadox.PerCarrier.Only E b ∨ ¬ZeroParadox.PerCarrier.Only E b)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "a1ff80ac-c886-598a-a44c-2809aa405d0e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 405,
+          "line_sha256": "34d751a7ae6536d4d9e2eb438449068685b9d721fa87e246e432a4dfdd2fb325",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The pair (value c0, state c0).",
@@ -301811,6 +302867,22 @@
           "run_id": "rc-d172aa5d-DIEP6-2026-11-22"
         },
         {
+          "blind_reading": "\"on every small type, whenever some involution exchanges two distinct points a, b and fixes the rest, a is decidably separated from every point\" is equivalent to EM. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ShapeSwap.isolated_of_swapFn_iff_em",
+          "elaborated_type": "(∀ (α : Type) (a b : α) (g : α → α), a ≠ b → ZeroParadox.ShapeSwap.IsSwapFn g a b → ∀ (x : α), x = a ∨ x ≠ a) ↔ ZeroParadox.ExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "a48a7014-1232-54ee-b8dd-e9f233cdfd9a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 532,
+          "line_sha256": "91cfecda203aebfb0419f4a8adcd6efe725243c81e64efe50f01eb40c60b99c2",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "b417c270-6633-4446-b6cb-9877590ba212",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "A binary sequence that is not eventually constant has base-2 value strictly in (0,1) and not dyadic.",
           "decl": "ZeroParadox.interior_of_not_eventuallyConst",
           "elaborated_type": "∀ {w : ℕ → Bool},\n  ¬ZeroParadox.EventuallyConstTape w →\n    0 < ZeroParadox.tapeReal w ∧ ZeroParadox.tapeReal w < 1 ∧ ¬ZeroParadox.IsDyadic (ZeroParadox.tapeReal w)",
@@ -303843,6 +304915,22 @@
           "run_id": "bd-B16-2026-11-16"
         },
         {
+          "blind_reading": "the exchange: keep E if E is neither A nor B, return B if E is A, return A if E is B, written as one disjunction with no case choice. []",
+          "decl": "ZeroParadox.ShapeSwap.swapCol",
+          "elaborated_type": "{X : Type u_1} → (X → Prop) → (X → Prop) → (X → Prop) → X → Prop",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "a5b4558f-80e0-52f5-aec2-87e49bde2e2f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 62,
+          "line_sha256": "d7ffafd6834aed52318af3e2725a19001d04d1b07dfc0dce3b2517ca70166a49",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "40457fcf-195e-4145-b5aa-dc10c8da9211",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Predicate: the 2-adic valuation of S n equals the natural number depths n for every n.",
           "decl": "ZeroParadox.IsDepthChain",
           "elaborated_type": "(ℕ → ℚ_[2]) → (ℕ → ℕ) → Prop",
@@ -304291,6 +305379,22 @@
           "run_id": "rc-cfdfd529-Surprisal-2026-11-21"
         },
         {
+          "blind_reading": "the flipped column is empty iff E is not not exactly {b}. []",
+          "decl": "ZeroParadox.PerCarrier.none_flipCol_iff",
+          "elaborated_type": "∀ {n : ℕ} (E : Fin n → Prop) (b : Fin n), (∀ (y : Fin n), ¬ZeroParadox.PerCarrier.flipCol E b y) ↔ ¬¬ZeroParadox.PerCarrier.Only E b",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "a5eeb7a0-e1a8-59b2-8e5c-e5f0e4efa769",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 875,
+          "line_sha256": "a3fe43dd824c410131c5358318a54b3e27fc61da767a2921fae2636fc9c6dc6f",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "8738c386-1bdd-4086-ac11-b4a9770a32ef",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "The nowhere-defined partial map on Bool has no step anywhere.",
           "decl": "example@L2714",
           "elaborated_type": "∀ (y : Bool), (ZeroParadox.Motion.ofPartialFun fun x => none).NoStepAt y",
@@ -304465,6 +305569,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-26e2ba68-DXII-Dial-2026-11-27"
+        },
+        {
+          "blind_reading": "that predicate is decidable. []",
+          "decl": "ZeroParadox.builtChartAdmissible_decidable",
+          "elaborated_type": "DecidablePred ZeroParadox.builtChartAdmissible",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "a606d2cc-4cb4-5905-996d-eb8bab5a8c1b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 310,
+          "line_sha256": "32b0fcfd180fd8781042ccf063287d6edc3ab6df07459f5c3ed38d908706d162",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "d0262e93-f311-4ed0-a7d0-91716a6db63e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "L2 norm of that indicator is p^{-n/2}.",
@@ -307763,6 +308883,22 @@
           "run_id": "rc-be7d3578-DCBP4-2026-11-21"
         },
         {
+          "blind_reading": "the two-element set of the added point and the chosen old point. []",
+          "decl": "ZeroParadox.poleOrbitG",
+          "elaborated_type": "{X : Type u_1} → X → Set (OnePoint X)",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "a7d6ef4c-2df6-58a5-86cb-479092f04847",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 116,
+          "line_sha256": "505b3286196a5a8b1f10c09e4d9351643bb553788ea5c7b6066f62a7d9f3e108",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "0a57f293-7791-4d86-b542-693071b6664f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Inversion x -> x^-1 maps the valuation-n shell onto the valuation-(-n) shell.",
           "decl": "ZeroParadox.ballLine_inv_shell",
           "elaborated_type": "∀ (n : ℤ),\n  (fun x => x⁻¹) '' (ZeroParadox.ballLine n \\ ZeroParadox.ballLine (n + 1)) =\n    ZeroParadox.ballLine (-n) \\ ZeroParadox.ballLine (-n + 1)",
@@ -308369,6 +309505,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-55e0da61-DCBP5-2026-11-20"
+        },
+        {
+          "blind_reading": "for inhabited A and B, undoing at E iff, whenever E has a point, E is A, or is B, or is neither. []",
+          "decl": "ZeroParadox.ShapeSwap.inv_iff_inhabited",
+          "elaborated_type": "∀ {X : Type u_1} {A B E : X → Prop}, (∃ a, A a) → (∃ b, B b) → (ZeroParadox.ShapeSwap.UndoesAt A B E ↔ (∃ x, E x) → ZeroParadox.ShapeSwap.ThreeWay (ZeroParadox.ShapeSwap.Same E A) (ZeroParadox.ShapeSwap.Same E B))",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "a839bf3d-2adc-571e-bf86-0eacd18c2c65",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 115,
+          "line_sha256": "9d3ef38e0d4e349b2807c4d0206e5651d84c61cd70eb746bd94e211d1cb9bc09",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "0cd74b0c-22db-49f0-87f6-8a9d0b522a22",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Under the shift on bit tapes, the all-false tape has two distinct reverse successors.",
@@ -310419,6 +311571,22 @@
           "run_id": "rc-9a9c98fc-LimitMotion-2026-11-19"
         },
         {
+          "blind_reading": "if E is A, or B, or neither, then the exchange undoes at E, with no condition on A and B. []",
+          "decl": "ZeroParadox.ShapeSwap.inv_of_threeWay",
+          "elaborated_type": "∀ {X : Type u_1} {A B E : X → Prop}, ZeroParadox.ShapeSwap.ThreeWay (ZeroParadox.ShapeSwap.Same E A) (ZeroParadox.ShapeSwap.Same E B) → ZeroParadox.ShapeSwap.UndoesAt A B E",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "a94cc8ad-0e1a-5504-99b5-ca26d359db48",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 100,
+          "line_sha256": "6c832a57438fc3f51aec2ae0a8190ed5d9c39d81ccc01303e642e1eed251e084",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "320e5d57-46e4-46ec-bc99-40e881d1fbdf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "A predicate on a motion and two points (body unseen in phase 1); preserved by strict isomorphisms.",
           "decl": "ZeroParadox.lmSinkOf",
           "elaborated_type": "{α : Type u} → ZeroParadox.Motion α → α → α → Prop",
@@ -310881,6 +312049,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-DCBP2-2026-11-22"
+        },
+        {
+          "blind_reading": "the exchange respects sameness in its column argument. []",
+          "decl": "ZeroParadox.ShapeSwap.swapCol_congr",
+          "elaborated_type": "∀ {X : Type u_1} {A B E F : X → Prop}, ZeroParadox.ShapeSwap.Same E F → ZeroParadox.ShapeSwap.Same (ZeroParadox.ShapeSwap.swapCol A B E) (ZeroParadox.ShapeSwap.swapCol A B F)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "a994c7d5-142d-51ab-927d-e19738424da1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 88,
+          "line_sha256": "b0786175c94296b79ecf0ab197a304de1c0686e3ea6a620060c3ac8e73d2ea30",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "35c9b621-735a-41d4-9470-50663a4ee840",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "every infinite type has a reference self-copy iff every infinite type has an injective non-surjective self-map and every infinite type has an injective self-map without fixed point. [propext, Quot.sound]",
@@ -318851,6 +320035,22 @@
           "run_id": "bd-B23-2026-11-16"
         },
         {
+          "blind_reading": "x is a coordinate of some pair in A. []",
+          "decl": "ZeroParadox.SelfCopyPrice.Covered",
+          "elaborated_type": "{α : Type} → (α × α → Prop) → α → Prop",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "ad829a30-1cbd-53d6-8f76-460c247e294d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 877,
+          "line_sha256": "aef47978c56b4c0bf47f98d9ed046a50c7d83eedef072cf82fde99a63a5a4515",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "1516e3bb-1d1b-44b5-8adf-18832ecde80a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "If x is in eval c n, the machine from ev c n k reaches ret x k, for every continuation k.",
           "decl": "ZeroParadox.codeRun_complete",
           "elaborated_type": "∀ (c : Nat.Partrec.Code) (n x : ℕ), x ∈ c.eval n → ∀ (k : ZeroParadox.CodeCont), ZeroParadox.CodeReaches (ZeroParadox.CodeState.ev c n k) (ZeroParadox.CodeState.ret x k)",
@@ -319569,6 +320769,22 @@
           "registry_id": "d209eb99-8d88-4672-980e-fe189661d60a",
           "registry_id_reason": null,
           "run_id": "rc-b4bee0fb-P-BottomTotality-2026-11-25"
+        },
+        {
+          "blind_reading": "the successor set of y is the same as the empty column iff y has no step. []",
+          "decl": "example@L421",
+          "elaborated_type": "∀ {α : Type u_1} (M : ZeroParadox.Motion α) (y : α), (ZeroParadox.ShapeSwap.Same (M.step y) fun x => False) ↔ M.NoStepAt y",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "ade6512c-6197-5460-9762-e63d5a2302cf",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 421,
+          "line_sha256": "7ad416142c20f8ae1219b41d8676e694e24748e7ded175081c23b7a5f880e556",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "No path between any two distinct points of Q_2.",
@@ -341971,6 +343187,22 @@
           "run_id": "rc-140aea6e-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "every old point is left alone. []",
+          "decl": "ZeroParadox.poleSelectG_coe",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ x : X), ZeroParadox.poleSelectG x₀ ↑x = ↑x",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "ba53dc44-5799-5cb2-a57c-3f8d92976e9d",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 127,
+          "line_sha256": "a520fc233d0a7af2c91a3ac66f24178e77e06dad486a5fcc6d90dab7a761e1b7",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": null,
+          "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Global cover property without an atom holds iff the order is a singleton at bottom.",
           "decl": "example@L718",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] [inst_1 : OrderBot α],\n  ZeroParadox.EveryStepCovered α ∧ ¬ZeroParadox.BotCovered α ↔ ∀ (a : α), a = ⊥",
@@ -362878,6 +364110,22 @@
           "run_id": "rc-d172aa5d-DIEP3-2026-11-22"
         },
         {
+          "blind_reading": "the same operation with two arbitrary tests P, Q on columns in place of \"is A\" and \"is B\". []",
+          "decl": "ZeroParadox.ShapeSwap.swapPred",
+          "elaborated_type": "{X : Type u_1} → ((X → Prop) → Prop) → ((X → Prop) → Prop) → (X → Prop) → (X → Prop) → (X → Prop) → X → Prop",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "bf19652a-ff49-5eda-93ec-97a01e829c0a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 575,
+          "line_sha256": "60c703e83614ab636c709f97b74881172e5768a2cb7803ce4ffef7ade51167c6",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "e75b246c-7e43-453b-b81c-98d3fcdd4686",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "On Fin 3 with UP double complement, the middle point is not a landing.",
           "decl": "example@L1980",
           "elaborated_type": "¬(ZeroParadox.Motion.ofTotal (fun x => xᶜᶜ) ⋯ fun x x_1 => False).IsLanding 1",
@@ -365310,6 +366558,22 @@
           "run_id": "reconstruct-2026-12-13-c2b"
         },
         {
+          "blind_reading": "at-most-one-element subsets of Bool with the same members are equal. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ShapeSwap.subsingletonSet_ext",
+          "elaborated_type": "∀ {E F : ZeroParadox.ShapeSwap.SubsingletonSet}, ZeroParadox.ShapeSwap.Same ↑E ↑F → E = F",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "c081de79-852a-5624-af51-60703743d6a1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 506,
+          "line_sha256": "f5c6df1f4328eb12231ad409fd96db12b5375082e2012c127776325ccec2aeba",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "be4b707f-b745-46b9-a14e-3023177ecf2d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Auto-generated: equal lax maps have equal underlying functions.",
           "decl": "ZeroParadox.Motion.LaxHom.mk.inj",
           "elaborated_type": "∀ {α : Type u_1} {β : Type u_2} {M : ZeroParadox.Motion α}\n  {N : ZeroParadox.Motion β} {toFun : α → β} {map_step : ∀ {a b : α}, M.step a b → N.step (toFun a) (toFun b)}\n  {map_up : M.UpLax N toFun} {toFun_1 : α → β} {map_step_1 : ∀ {a b : α}, M.step a b → N.step (toFun_1 a) (toFun_1 b)}\n  {map_up_1 : M.UpLax N toFun_1},\n  { toFun := toFun, map_step := map_step, map_up := map_up } =\n      { toFun := toFun_1, map_step := map_step_1, map_up := map_up_1 } →\n    toFun = toFun_1",
@@ -366460,6 +367724,22 @@
           "registry_id": "df854703-7af2-4772-9313-a65b07a38df8",
           "registry_id_reason": null,
           "run_id": "rc-be7d3578-PoleCompletion-2026-11-21"
+        },
+        {
+          "blind_reading": "given EM and s inflationary, for members A and B with B inside A, B equals A or s B is inside A. [propext, Quot.sound]",
+          "decl": "ZeroParadox.SelfCopyPrice.closedTower_ext",
+          "elaborated_type": "∀ {E : Type} (s : (E → Prop) → E → Prop), ZeroParadox.ExcludedMiddle → (∀ (A : E → Prop) (e : E), A e → s A e) → ∀ {A : E → Prop}, ZeroParadox.SelfCopyPrice.ClosedTower s A → ∀ (B : E → Prop), ZeroParadox.SelfCopyPrice.ClosedTower s B → (∀ (e : E), B e → A e) → B = A ∨ ∀ (e : E), s B e → A e",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "c1155070-9e1c-5f30-905b-4db160b0b71e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 837,
+          "line_sha256": "68a99703d460e595ad0d8dd23d0d4b2084a90f6a26fe79559b91f470419d8728",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": "c612c3e7-c94f-41de-9b6a-8679fd097d35",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "Multiplication by 2 on the 2-adic integers is a measurable embedding.",
@@ -367838,6 +369118,22 @@
           "run_id": "rc-59b3cce5-WD2-Dial-2026-11-26"
         },
         {
+          "blind_reading": "on the one-point type with A empty and B full, \"undoing at E implies E is decided at each point\" is equivalent to WEM. []",
+          "decl": "ZeroParadox.ShapeSwap.recover_unit_iff_wem",
+          "elaborated_type": "(∀ (E : Unit → Prop), ZeroParadox.ShapeSwap.UndoesAt (fun x => False) (fun x => True) E → ∀ (x : Unit), E x ∨ ¬E x) ↔ ZeroParadox.WeakExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "c1d6fa4e-5a2a-5dfb-af79-b03eff4b387a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 373,
+          "line_sha256": "62475ebc7cba858fb5aad519461404a10c643142a89bcb059995c87941c57c7e",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "f466a6ec-6817-4362-b191-b6407b218059",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Step-compatibility with an equivalence relation is the same as the two-sided (forth and back) bisimulation condition for it.",
           "decl": "example@L4280",
           "elaborated_type": "∀ {α : Type} (M : ZeroParadox.Motion α) (s : Setoid α), M.StepCompat s ↔ ∀ (a a' : α), s a a' → (∀ (b : α), M.step a b → ∃ b', M.step a' b' ∧ s b b') ∧ ∀ (b' : α), M.step a' b' → ∃ b, M.step a b ∧ s b b'",
@@ -368300,6 +369596,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-9a9c98fc-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "a column is the same as the empty one iff it has no point. []",
+          "decl": "ZeroParadox.ShapeSwap.same_empty_iff",
+          "elaborated_type": "∀ {X : Type u_1} (E : X → Prop), (ZeroParadox.ShapeSwap.Same E fun x => False) ↔ ∀ (x : X), ¬E x",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "c20fa082-4813-5419-9246-dd5854f91456",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 58,
+          "line_sha256": "e05d0771095d712c6d91be0387bd11d6e725bea6e8d10920044db2faa5092921",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "51c7135c-97de-49a5-8476-8b706514629e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The absolute values of nonzero reals are exactly the positive reals.",
@@ -375678,6 +376990,22 @@
           "run_id": "rc-505b637f-WD-DCBP2-2026-11-26"
         },
         {
+          "blind_reading": "for inhabited A and B, if undoing at E always makes \"E is the same as A\" double-negation stable, then EM. []",
+          "decl": "ZeroParadox.ShapeSwap.em_of_inv_imp_stable",
+          "elaborated_type": "∀ {X : Type u_1} {A B : X → Prop}, (∃ a, A a) → (∃ b, B b) → (∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt A B E → ¬¬ZeroParadox.ShapeSwap.Same E A → ZeroParadox.ShapeSwap.Same E A) → ZeroParadox.ExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "c5c24f21-1270-5264-b75c-b96d43064a6f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 254,
+          "line_sha256": "9d71bc4e43a3245591d60487b30cc3fab314fc98643ebb11e9a74ecda4daccd0",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "03fa7aba-c9cc-401b-9056-dab8d02e9f91",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "The ordinal omega-power tower motion (UP = next fixed point of alpha -> omega^alpha at or above the input, total) carries a decision, as data, of where UP is defined; immediate because UP is total, so it says nothing specific to ordinals.",
           "decl": "example@L1252",
           "elaborated_type": "ZeroParadox.ordinalTowerMotion.RegisteredDecidable (re-elaborated as zpExample_L1252)",
@@ -377260,6 +378588,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-26e2ba68-DXII-Dial-2026-11-27"
+        },
+        {
+          "blind_reading": "with A and B inhabited and an S with a point that is neither, if undoing always implies pointwise decidability then EM. []",
+          "decl": "ZeroParadox.ShapeSwap.em_of_recover_third",
+          "elaborated_type": "∀ {X : Type u_1} {A B S : X → Prop} {s : X}, S s → (∃ a, A a) → (∃ b, B b) → ¬ZeroParadox.ShapeSwap.Same S A → ¬ZeroParadox.ShapeSwap.Same S B → (∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt A B E → ∀ (x : X), E x ∨ ¬E x) → ZeroParadox.ExcludedMiddle",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "c68b3d55-bb4e-54b4-9b21-45ae4cd6926f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 359,
+          "line_sha256": "1bdfa095fba7b6bc2cd94c092c43c21696ddacb481981638c39db0086b994fa5",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "1aaec0eb-ff79-4f3b-9bee-01fbd8ebc333",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "For the code evaluation-step motion (identity UP), the UP-respecting quotient by eval-equivalence equals the plain quotient.",
@@ -380572,6 +381916,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-41399419-S4-BottomCannotBe-2026-11-25"
+        },
+        {
+          "blind_reading": "the predicate \"is true\" on the Booleans. []",
+          "decl": "ZeroParadox.builtChartAdmissible",
+          "elaborated_type": "ZeroParadox.Chart → Prop",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "c870ea1a-8590-55fc-8e4e-130c3cfce367",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 308,
+          "line_sha256": "47021ab5b23f3d0e9c2b4a88b03aa49a382262809d4f410d2cba555362e39cf8",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "7e74a1a3-0f43-4590-ba26-5e4cc80ecca6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "slotKernel 0 is subordinate to slotMotion, slotMotion has a step from false elsewhere, yet the leave mass at false is 0.",
@@ -385150,6 +386510,22 @@
           "run_id": "rc-505b637f-WD-BottomCannotBe-2026-11-26"
         },
         {
+          "blind_reading": "a column that is neither A nor B is left the same by the exchange. []",
+          "decl": "ZeroParadox.ShapeSwap.swapCol_neither",
+          "elaborated_type": "∀ {X : Type u_1} {A B E : X → Prop}, ¬ZeroParadox.ShapeSwap.Same E A ∧ ¬ZeroParadox.ShapeSwap.Same E B → ZeroParadox.ShapeSwap.Same (ZeroParadox.ShapeSwap.swapCol A B E) E",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "cadff230-cb50-58d3-971a-2ff3f2cc330c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 83,
+          "line_sha256": "ac6d1c6610a8a74377ece84efcfda58338e4997524dc3ff36610fa29a9ac68c9",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "02c56a60-f0d1-4219-b1ac-5fe902c345b5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "For a state sequence starting at bottom with S 1 != S 0, only bottom steps into bottom in the run relation and no later term returns to bottom.",
           "decl": "example@L4252",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (S : ℕ → L),\n  ZeroParadox.ZPSemilattice.IsStateSequence S →\n    S 0 = ZeroParadox.ZPSemilattice.bot →\n      S 1 ≠ S 0 →\n        have M := ZeroParadox.Motion.ofTotal id ⋯ fun a b => ∃ n, a = S n ∧ b = S (n + 1);\n        (∀ (a : L), M.step a ZeroParadox.ZPSemilattice.bot → a = ZeroParadox.ZPSemilattice.bot) ∧\n          ∀ (n : ℕ), S (n + 1) ≠ ZeroParadox.ZPSemilattice.bot",
@@ -386588,6 +387964,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-140aea6e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "the relation on a type that sends a to b, b to a, and any x known to differ from both to itself; no value is promised at an undecided x. []",
+          "decl": "ZeroParadox.ShapeSwap.transposeRel",
+          "elaborated_type": "{α : Type u_1} → α → α → α → α → Prop",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "cba0d3d2-76a0-528a-91ec-b1812dadfb7d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 440,
+          "line_sha256": "3018614f22f8615136c2e15c3fd4c4a4decb37586681a4979ec79c9754197b4b",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "758d7bf3-01bd-4040-ac13-70e1851a3d19",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "For an equivalence relation, the one-sided transfer condition on successors is equivalent to the two-sided (bisimulation) transfer condition.",
@@ -389054,6 +390446,22 @@
           "run_id": "reconstruct-2026-12-13-c4"
         },
         {
+          "blind_reading": "the type of subsets of Bool with at most one element. []",
+          "decl": "ZeroParadox.ShapeSwap.SubsingletonSet",
+          "elaborated_type": "Type",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "ccfd016e-dc1a-5e2a-9039-30ebe529d744",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 495,
+          "line_sha256": "315271f629d28936ade4053a2fc60b59100a9dda4b4b183eb61ac8dc98a27727",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "d8a27353-dd97-4a34-81e3-ebe82a082f26",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Bool and Fin 3 have a unique atom.",
           "decl": "example@L804",
           "elaborated_type": "ZeroParadox.UniqueBotCover Bool ∧ ZeroParadox.UniqueBotCover (Fin 3)",
@@ -389404,6 +390812,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B06-2026-11-16"
+        },
+        {
+          "blind_reading": "the same existence statement for the 2-adic sphere and the pair {infinity, 0}; its type already mentions objects with full classical axioms. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.chart_selection_is_free",
+          "elaborated_type": "∃ f, (∀ s ∈ ZeroParadox.poleOrbit, f s ∈ ZeroParadox.poleOrbit) ∧ ∀ s ∈ ZeroParadox.poleOrbit, ∀ t ∈ ZeroParadox.poleOrbit, f s = f t",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "cd3ad4ed-eca4-5fff-9025-4de4882b13af",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 238,
+          "line_sha256": "3adfbed96c8b12c489e2d0b3882b4ec615979d065f1faf353deb35c177f95af8",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "1a9c07fd-ee93-4d17-adb6-e694dbc6c9ce",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The alternating 0,1 sequence on ℕ is not monotone and its reversed edge relation goes from 0 to 1.",
@@ -400396,6 +401820,22 @@
           "registry_id": "aae6af49-3f61-4500-96f5-661141ee8711",
           "registry_id_reason": null,
           "run_id": "bd-M3-2026-11-16"
+        },
+        {
+          "blind_reading": "applying the exchange of A and B twice to E gives a column the same as E. []",
+          "decl": "ZeroParadox.ShapeSwap.UndoesAt",
+          "elaborated_type": "{X : Type u_1} → (X → Prop) → (X → Prop) → (X → Prop) → Prop",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "d2dfbe14-07db-5eea-9502-1832f950241e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 66,
+          "line_sha256": "a64d3d6f2a928a4e4dc9bffb709cc4e17e0808c455b7abc079f2ab5ec5cc5ebe",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "8827117a-6c9e-48e2-99d2-289510a4ec6b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "On Bool with identity UP and the single step false to true, true is bisimilar to itself and false is not bisimilar to true.",
@@ -417742,6 +419182,22 @@
           "run_id": "bd-B02b-2026-11-16"
         },
         {
+          "blind_reading": "g sends a to b and b to a, fixes every point different from both, and is an involution. []",
+          "decl": "ZeroParadox.ShapeSwap.IsSwapFn",
+          "elaborated_type": "{α : Type u_1} → (α → α) → α → α → Prop",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "dbe37feb-0ed3-5d8e-82c4-55eb3f006e13",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 489,
+          "line_sha256": "82b42cae1c3acb9a95f822dc367415ba8557a69316c23eb206835a27e22bac69",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "182ed028-5ecb-417f-a80c-aaf23071c017",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Exactly one nonnegative real (namely 1/2, lying in (0,1]) has binary entropy log 2; for every partial decoder with prefix-free domain, almost every fair-coin sequence is incompressible for it up to a constant; the all-false sequence is not fair-coin Martin-Löf random yet lies in the closure of the fair-coin ML-random sequences containing a true bit.",
           "decl": "ZeroParadox.tape_totality_two_faces",
           "elaborated_type": "(∃ p,\n    Real.binEntropy ↑p = Real.log 2 ∧ 0 < p ∧ p ≤ 1 ∧ ∀ (q : NNReal), Real.binEntropy ↑q = Real.log 2 → q = p) ∧\n  (∀ (D : List Bool → Option (List Bool)),\n      ZeroParadox.PrefixFree {d | (D d).isSome = true} →\n        ∀ᵐ (w : ℕ → Bool) ∂ZeroParadox.fairTape,\n          ∃ c, ∀ (d x : List Bool), D d = some x → w ∈ ZeroParadox.prefixCyl x → x.length < d.length + c) ∧\n    ¬ZeroParadox.MLRandom ZeroParadox.fairTape ⊥ ∧ ⊥ ∈ closure (ZeroParadox.randFiring (1 / 2) ⋯)",
@@ -420302,6 +421758,22 @@
           "run_id": "rc-27b90a3d-r2-Kleene-2026-11-22"
         },
         {
+          "blind_reading": "with both tests constantly false the general exchange does nothing. []",
+          "decl": "ZeroParadox.ShapeSwap.swapPred_false",
+          "elaborated_type": "∀ {X : Type u_1} (A B E : X → Prop), ZeroParadox.ShapeSwap.Same (ZeroParadox.ShapeSwap.swapPred (fun x => False) (fun x => False) A B E) E",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "dd241465-48eb-59ab-bbc9-cad7910fc963",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 582,
+          "line_sha256": "06b5df4d35f1f6be21dfb2cca71458afe5d8fed78d97356863641659bfd372b1",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "c55e35a9-7ff8-440b-80ea-74bdbf82c758",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Some interval (carrier elided in print) does not have order type eps0 lifted; the (eps0, eps1) cell has width eps1.",
           "decl": "example@L224",
           "elaborated_type": "(Ordinal.type fun x1 x2 => x1 < x2) ≠ Ordinal.lift.{u + 1, u} (Ordinal.epsilon 0)",
@@ -421052,6 +422524,22 @@
           "registry_id": "bf458d0d-29f7-42ee-bc81-046b0f77acf3",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP5-2026-11-22"
+        },
+        {
+          "blind_reading": "the added point differs from every old point. []",
+          "decl": "ZeroParadox.infty_ne_floorG",
+          "elaborated_type": "∀ {X : Type u_1} (x₀ : X), OnePoint.infty ≠ ↑x₀",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "dd702448-c151-5369-86d5-ad0d150e8439",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 111,
+          "line_sha256": "8a274d7417f6e1e0fcba64744befb7938902461ddd2aecc34b5f5eff83b0a01d",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "d22a3729-e586-4034-a7df-169e307a47c1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "No involution reverses < on the ordinals.",
@@ -430574,6 +432062,22 @@
           "run_id": "rc-8d5e325e-DIEP3-2026-11-19"
         },
         {
+          "blind_reading": "for A empty and B = {b} on a type with a second point, \"stability of E = {b} implies undoing at E\", over all E, is equivalent to WEM. []",
+          "decl": "ZeroParadox.ShapeSwap.stable_imp_inv_iff_wem",
+          "elaborated_type": "∀ {X : Type u_1} {b c : X}, c ≠ b → ((∀ (E : X → Prop), ((¬¬ZeroParadox.ShapeSwap.Same E fun x => x = b) → ZeroParadox.ShapeSwap.Same E fun x => x = b) → ZeroParadox.ShapeSwap.UndoesAt (fun x => False) (fun x => x = b) E) ↔ ZeroParadox.WeakExcludedMiddle)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "e2888435-86d6-52d0-afc2-315d48212466",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 266,
+          "line_sha256": "33c644f7820232b48de9a8315aaace005eb7826bbd1e7428a24fc053344a2fbb",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "0b5daec7-9320-4908-bfc9-ba5701db613c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "For a bounded-below partial order exactly one of three coverage cases occurs, with cases one and three incompatible.",
           "decl": "example@L714",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] [inst_1 : OrderBot α],\n  (¬ZeroParadox.BotCovered α ∨\n      ZeroParadox.BotCovered α ∧ ¬ZeroParadox.EveryStepCovered α ∨ ZeroParadox.EveryStepCovered α ∧ ¬IsMax ⊥) ∧\n    ¬(¬ZeroParadox.BotCovered α ∧ ZeroParadox.EveryStepCovered α ∧ ¬IsMax ⊥)",
@@ -436830,6 +438334,22 @@
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp3"
         },
         {
+          "blind_reading": "the family is closed under the union of any subfamily; no chain condition is asked. []",
+          "decl": "ZeroParadox.SelfCopyPrice.ClosedTower.union",
+          "elaborated_type": "∀ {E : Type} {s : (E → Prop) → E → Prop} (C : (E → Prop) → Prop), (∀ (A : E → Prop), C A → ZeroParadox.SelfCopyPrice.ClosedTower s A) → ZeroParadox.SelfCopyPrice.ClosedTower s fun e => ∃ A, C A ∧ A e",
+          "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+          "id": "e5fba193-f999-5f3d-8ef7-2ba925a7113c",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 812,
+          "line_sha256": "d0ec0e3a6d848b0a429a926085482a8fa38e1561c0c9d1780f702fe3b1361b81",
+          "path": "ZeroParadox/Computability/SelfCopyPrice.lean",
+          "registry_id": null,
+          "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "For any type X and point x0, the pair {infinity, x0} in the one-point extension of X has exactly one self-map with no fixed point, the exchange of the two points. []",
           "decl": "ZeroParadox.forall_eq_poleOrbitSwapG_iff",
           "elaborated_type": "∀ {X : Type u_1} (x₀ : X) (f : ↑(ZeroParadox.poleOrbitG x₀) → ↑(ZeroParadox.poleOrbitG x₀)), (∀ (s : ↑(ZeroParadox.poleOrbitG x₀)), f s = ZeroParadox.poleOrbitSwapG x₀ s) ↔ ∀ (s : ↑(ZeroParadox.poleOrbitG x₀)), f s ≠ s",
@@ -440254,6 +441774,22 @@
           "run_id": "rc-d172aa5d-LimitMotion-2026-11-22"
         },
         {
+          "blind_reading": "a column on Fin n has exactly the member b. []",
+          "decl": "ZeroParadox.PerCarrier.Only",
+          "elaborated_type": "{n : ℕ} → (Fin n → Prop) → Fin n → Prop",
+          "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+          "id": "e7fb19a7-00fb-5076-bdcc-69cd6caad77c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 869,
+          "line_sha256": "c6f324da725c8a388f55f49049c562552cc7707514c6bc4e0b3acc3e3e54e0d3",
+          "path": "ZeroParadox/Category/ChoicePerCarrier.lean",
+          "registry_id": "fb55ed76-fc56-433d-bcdc-ebeac9184b41",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "If a sequence starts at bottom and its first step is a covering relation (nothing strictly between S 0 and S 1), then the semilattice has an atom (bottom is covered). Immediate from the definition.",
           "decl": "example@L4468",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (S : ℕ → L),\n  S 0 = ZeroParadox.ZPSemilattice.bot → S 0 ⋖ S 1 → ZeroParadox.BotCovered L (re-elaborated as zpExample_L4468)",
@@ -441390,6 +442926,22 @@
           "run_id": "rc-9a9c98fc-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "for distinct a, b, each decidably separated from every point, the exchange of {a} and {b} undoes at every column iff WEM. []",
+          "decl": "ZeroParadox.ShapeSwap.total_singletons_iff_wem",
+          "elaborated_type": "∀ {X : Type u_1} {a b : X}, a ≠ b → (∀ (x : X), x = a ∨ x ≠ a) → (∀ (x : X), x = b ∨ x ≠ b) → ((∀ (E : X → Prop), ZeroParadox.ShapeSwap.UndoesAt (fun x => x = a) (fun x => x = b) E) ↔ ZeroParadox.WeakExcludedMiddle)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "e89ea13e-c577-5fd9-801f-1e94de343e96",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 197,
+          "line_sha256": "223c6ed3b6a76216cf6371a62e0f5dc33021d86c1421b1252b0480315b127ee7",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "7cb2a95d-3a19-4b10-919b-b320fd033d32",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Inductive all-paths (inevitable) reachability: x reaches y on every maximal path, with x required to have a successor at each non-target step (least fixed point of P or (EX and AX)).",
           "decl": "ZeroParadox.Motion.Arrives",
           "elaborated_type": "{α : Type u} → ZeroParadox.Motion α → α → α → Prop",
@@ -442398,6 +443950,22 @@
           "run_id": "bd-B02b-2026-11-16"
         },
         {
+          "blind_reading": "if the exchanged column has any member, then E is A, or E is B, or E is neither. []",
+          "decl": "ZeroParadox.ShapeSwap.threeWay_of_mem",
+          "elaborated_type": "∀ {X : Type u_1} {A B E : X → Prop} {x : X}, ZeroParadox.ShapeSwap.swapCol A B E x → ZeroParadox.ShapeSwap.ThreeWay (ZeroParadox.ShapeSwap.Same E A) (ZeroParadox.ShapeSwap.Same E B)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "e92f8f42-f299-51ab-b5d5-2d384a3003ca",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 109,
+          "line_sha256": "f206f3ab7391016a4010f98ee3aff19f6ac0ad47d05bb03062724abfdf211e2c",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "6373c46b-4f0d-40ef-bbb6-f99a242fdff7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "For a function, inevitable reachability of y from x is exactly: some iterate of g at x equals y.",
           "decl": "ZeroParadox.Motion.arrives_ofFun_iff",
           "elaborated_type": "∀ {α : Type u} (g : α → α) (y x : α),\n  (ZeroParadox.Motion.ofFun g).Arrives y x ↔ ∃ n, g^[n] x = y",
@@ -443212,6 +444780,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "reconstruct-2026-12-13-c2b"
+        },
+        {
+          "blind_reading": "with tests (always true, always false) applying twice returns E iff E is B. []",
+          "decl": "example@L596",
+          "elaborated_type": "∀ {X : Type u_1} (A B E : X → Prop), ZeroParadox.ShapeSwap.Same (ZeroParadox.ShapeSwap.swapPred (fun x => True) (fun x => False) A B (ZeroParadox.ShapeSwap.swapPred (fun x => True) (fun x => False) A B E)) E ↔ ZeroParadox.ShapeSwap.Same E B",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "e99f50d1-243d-5e34-8dbc-8c35e65310c6",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 596,
+          "line_sha256": "10e8f8964bfa05d86c4f03b1966b33b4c302c622f3d1119a8de080715c023ba9",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "An endomap is an idempotent element of the composition monoid exactly when f(f x) = f x for every x.",
@@ -448828,6 +450412,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-6749c34a-DIEP3-2026-11-20"
+        },
+        {
+          "blind_reading": "if E is B then the exchange gives A. []",
+          "decl": "ZeroParadox.ShapeSwap.swapCol_right",
+          "elaborated_type": "∀ {X : Type u_1} {A B E : X → Prop}, ZeroParadox.ShapeSwap.Same E B → ZeroParadox.ShapeSwap.Same (ZeroParadox.ShapeSwap.swapCol A B E) A",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "ec96163b-c847-5874-8006-152b131150c2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 77,
+          "line_sha256": "4967fbcaad0e09b3bd8d4dd05768643f5c9f42530b9e0d62f1410c7bd1c3b340",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "3056db7b-19ca-4863-8580-91c5c72e0ea4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "a loop generator fixes the section value. [propext, Quot.sound]",
@@ -457550,6 +459150,22 @@
           "run_id": "rc-c803ecb4-Surprisal-2026-11-21"
         },
         {
+          "blind_reading": "a point with the \"isolated\" datum is decidably separated from every point. []",
+          "decl": "example@L486",
+          "elaborated_type": "∀ {β : Type} {a : β} (d : ZeroParadox.PerCarrier.Isolated a) (x : β), x = a ∨ x ≠ a",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "f114ef9e-49d9-5527-ac71-b87d20e5b94d",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 486,
+          "line_sha256": "59027f6270ef74e9bf337c234bf461ff69460e5c0e629981f7d61a2c8be48e76",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Cantor space is point-homogeneous via involutive homeomorphisms.",
           "decl": "ZeroParadox.homog_cantor",
           "elaborated_type": "∀ (x y : ℕ → Bool), ∃ e, e x = y ∧ Function.Involutive ⇑e",
@@ -459692,6 +461308,22 @@
           "registry_id": "0a45c133-0c38-4930-94cd-d11e4d2e23fa",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-LimitMotion-2026-11-19"
+        },
+        {
+          "blind_reading": "the transposition relation composed with itself is the identity at x iff x is a, or x is b, or x is neither. []",
+          "decl": "ZeroParadox.ShapeSwap.transposeRel_inv_iff",
+          "elaborated_type": "∀ {α : Type u_1} (a b x : α), (∀ (z : α), (∃ y, ZeroParadox.ShapeSwap.transposeRel a b x y ∧ ZeroParadox.ShapeSwap.transposeRel a b y z) ↔ z = x) ↔ ZeroParadox.ShapeSwap.ThreeWay (x = a) (x = b)",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "f26692d2-e555-5eaa-93a8-fb853cca825d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 453,
+          "line_sha256": "8fc2aa86f69581c6dbdc3b40df5132b4cda2ff29d266dfb04c3783b178ace95e",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "ac250e4b-e084-429c-bdb1-9de1cd8f6c5a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
         },
         {
           "blind_reading": "The corner composite maps the base of view n to the base of view n+1 (definitional iterate).",
@@ -472318,6 +473950,22 @@
           "run_id": "bd-B21-2026-11-16"
         },
         {
+          "blind_reading": "when A is empty, undoing at E iff \"E is B\" is stable and, when E has a point, decided. []",
+          "decl": "ZeroParadox.ShapeSwap.inv_iff_empty",
+          "elaborated_type": "∀ {X : Type u_1} {A B E : X → Prop}, (∀ (x : X), ¬A x) → (ZeroParadox.ShapeSwap.UndoesAt A B E ↔ (¬¬ZeroParadox.ShapeSwap.Same E B → ZeroParadox.ShapeSwap.Same E B) ∧ ((∃ x, E x) → ZeroParadox.ShapeSwap.Same E B ∨ ¬ZeroParadox.ShapeSwap.Same E B))",
+          "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+          "id": "f9326f65-58d1-5f0f-9ebd-3a5fa12a7be7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 129,
+          "line_sha256": "7d230c10cc6659f02be9eef2f6806a32e2cdad9969e3bc2fae03ccf35159027e",
+          "path": "ZeroParadox/Category/ShapeSwap.lean",
+          "registry_id": "ccfc036f-aed5-4af5-929e-24c8216ab346",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "Predicate: every Boolean relation on the type decides at each point between no step, only a self-step, or a step elsewhere.",
           "decl": "ZeroParadox.BoolStepTrichotomy",
           "elaborated_type": "Type u → Prop",
@@ -484574,6 +486222,22 @@
           "run_id": "rc-d172aa5d-DIEP4-2026-11-22"
         },
         {
+          "blind_reading": "the Boolean test \"is the added point\" on X with one point added. []",
+          "decl": "ZeroParadox.isInftyG",
+          "elaborated_type": "{X : Type u_1} → OnePoint X → Bool",
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "ffc79767-430c-5a74-b1d6-58005e6c1870",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 94,
+          "line_sha256": "1106e8438a481ba03f3643527890ebbe2a6a0f207edf65c6178d4c24df52d575",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "registry_id": "9dcf4187-1673-42c9-b57a-fb65c7286f8f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1"
+        },
+        {
           "blind_reading": "lfp = gfp of id on Fix(f) iff lfp f = gfp f.",
           "decl": "ZeroParadox.meta_collapse_iff_object_collapse",
           "elaborated_type": "∀ {α : Type u_1} [inst : CompleteLattice α] (f : α →o α),\n  OrderHom.lfp OrderHom.id = OrderHom.gfp OrderHom.id ↔ OrderHom.lfp f = OrderHom.gfp f",
@@ -488576,6 +490240,362 @@
           "registry_id_reason": "prose line, not a registry declaration",
           "run_id": "gate-reconstruct-2026-12-22-price-table2-r2",
           "signature": "ZeroParadox.ftd_of_cantorContinuousIffSupports and ZeroParadox.ftd_iff_ucDecBarred, #check'd at L1052 and L1053"
+        },
+        {
+          "decl": "file header, smuggling notice",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "674a4546d1e29b942aba54a8d566bf7f0134fddc1808f889165d2d54ce61a9f5",
+              "reason": null,
+              "utc": null
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-1. The hypothesis ranges over all predicates on Bool; neither its definition nor the theorem's type mentions poleAdmissible. For the family poleAdmissible p alone a uniform selector exists with no axioms, the constant true (probe family_free, recompiled by the caller). The proof of em_of_choiceFragment compares b = true ∨ p with b = false ∨ p; the second is not named in this file. Same claim outside the selection: L298-300, L330, L351-363, L389-390 of this file; ChoiceCannotBe.md L78-79; more loosely ChoiceCannotBe.lean L379-380.",
+          "line": 41,
+          "line_sha256": "674a4546d1e29b942aba54a8d566bf7f0134fddc1808f889165d2d54ce61a9f5",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "§ II inserts the non-constructivity *by hypothesis*, at exactly one place: the chart-admissibility predicate `poleAdmissible p` … Excluded middle then falls out of a uniform selector by Diaconescu.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "UniformChartSelection := ChoiceFragment (∃ ch, ∀ S : Bool → Prop, (∃ b, S b) → S (ch S)); em_of_uniformChartSelection : ZeroParadox.UniformChartSelection → ZeroParadox.ExcludedMiddle [propext, Quot.sound]; poleAdmissible p := fun b => b = true ∨ p"
+        },
+        {
+          "decl": "file header, Formal Overview",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "33a3894106c0cdcfb38d98f158f9270621c56c56738449a7b1140815f80348d8",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "79efb838841c2046575447e02ae5bbcc0a33cd5622d76a9236c77adbdf59ff50",
+              "reason": "ordinary (other): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#10",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-10, footprint, cause. The footprint is right; the cause is not Zero: the type former Padic alone reports all three axioms, and so does OnePoint (Padic p) with no zero in it (probe). Same at L216-217 and L416-417, outside the selection.",
+          "line": 52,
+          "line_sha256": "33a3894106c0cdcfb38d98f158f9270621c56c56738449a7b1140815f80348d8",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "its very `Zero` instance is noncomputable and classical, so the type `OnePoint ℚ_[2]` drags those axioms in",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "chart_selection_is_free : ∃ f, (∀ s ∈ ZeroParadox.poleOrbit, f s ∈ ZeroParadox.poleOrbit) ∧ ∀ s ∈ ZeroParadox.poleOrbit, ∀ t ∈ ZeroParadox.poleOrbit, f s = f t [propext, Classical.choice, Quot.sound]; Padic [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "section PurityCheck, comment over builtChartAdmissible_decidable",
+          "diff_kind": "wording",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9178dd1a21ba932b384e13cbfed2012beba0070b1d21880462f01e6d02f9329b",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "9641a03483062981f151fa0850e39584738f850535eaa289551ac8746af364ea",
+              "reason": "ordinary (wording): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#11",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-11, footprint comment. The first name under it, builtChartAdmissible_decidable, reports no axioms.",
+          "line": 451,
+          "line_sha256": "9178dd1a21ba932b384e13cbfed2012beba0070b1d21880462f01e6d02f9329b",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "The decidable-selection contrast: `[propext]`.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "builtChartAdmissible_decidable : DecidablePred ZeroParadox.builtChartAdmissible [] ; select_of_decidable : ∀ (S : ZeroParadox.Chart → Prop) [inst : DecidablePred S], (∃ b, S b) → ∃ b, S b ∧ b = if S true then true else false [propext]"
+        },
+        {
+          "decl": "file header, Formal Overview (also L84-89, L147-152)",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "cc9a86ab0c0b0c339ee1ba162ef49d5fd03f5aacb1bac14682aea008a28fbb3c",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "e68a807ffcacd935b2b03ad63f3ca6bc8f049086b8d8ba62f7c551f89295a2ee",
+              "reason": "ordinary (overclaim): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-2, genericity. The statement holds of every subset with a known member, by a constant function, and also on a glued pair where a Boolean test separating the ends would refute the gluing proposition (probe glued_pole_free). So a discriminator is not what separates § I from § II, and the type says nothing about \"canonical\". Same reading at ChoiceCannotBe.lean L81-83, outside the selection.",
+          "line": 25,
+          "line_sha256": "cc9a86ab0c0b0c339ee1ba162ef49d5fd03f5aacb1bac14682aea008a28fbb3c",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "Distinguishing them is a pattern match, so a canonical selector exists",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "chart_selection_is_freeG : ∀ {X : Type u_1} (x₀ : X), ∃ f, (∀ s ∈ ZeroParadox.poleOrbitG x₀, f s ∈ ZeroParadox.poleOrbitG x₀) ∧ ∀ s ∈ ZeroParadox.poleOrbitG x₀, ∀ t ∈ ZeroParadox.poleOrbitG x₀, f s = f t []"
+        },
+        {
+          "decl": "§ I.a section comment",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ba3aac565d7f4cc736d4646107f6ed304cc6184f1ceacae9b5edf39ecf069035",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "4e9292103bfbbf084c9470df2c53ccec70d604c9b9c60800e00e4d9f998830d3",
+              "reason": "ordinary (other): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-3, source, direction. By the reader's reading of the paper, that corollary goes from splitting epimorphisms in Sh(T) to open sets being clopen, the opposite direction; the quoted direction is half of the theorem on p. 176. Page, number and \"one direction\" are right.",
+          "line": 84,
+          "line_sha256": "ba3aac565d7f4cc736d4646107f6ed304cc6184f1ceacae9b5edf39ecf069035",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "\"Selection is free once a decidable discriminator is present\" has a recognized topological shadow in Diaconescu's second corollary (1975, p. 178)",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "chart_selection_is_freeG : ∀ {X : Type u_1} (x₀ : X), ∃ f, (∀ s ∈ ZeroParadox.poleOrbitG x₀, f s ∈ ZeroParadox.poleOrbitG x₀) ∧ ∀ s ∈ ZeroParadox.poleOrbitG x₀, ∀ t ∈ ZeroParadox.poleOrbitG x₀, f s = f t []"
+        },
+        {
+          "decl": "ZeroParadox.builtChartAdmissible",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "12172f70528c19ef844ab9d57bbb235b384c98d6dba8684f15daa187911119bd",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "1d1a4d8befd7c448de557139dacdd0b8f2cc2a6e3b8e783a2f23bcc472196f79",
+              "reason": "ordinary (overclaim): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-4, scope. No declaration links it to OnePoint X or Sphere. It admits only the ∞ end, while the selector of § I returns the floor end (probe ends_mismatch).",
+          "line": 306,
+          "line_sha256": "12172f70528c19ef844ab9d57bbb235b384c98d6dba8684f15daa187911119bd",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "**The built pole's chart-admissibility predicate**, abstracted … This is the § I situation.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "builtChartAdmissible : ZeroParadox.Chart → Prop [] := fun b => b = true"
+        },
+        {
+          "decl": "ZeroParadox.select_of_decidable",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5638e40eaa18108e7413c02f01c4987a48aebf30f48023b8f7fe0a995903cbb7",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "bbf973e4f338a4fc3abc256e80c99b1b1131b79b2a90c60f3729813696584420",
+              "reason": "ordinary (overclaim): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#5",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-5, genericity. § I is about a function on OnePoint X constant on a pair; it is not an instance of this statement.",
+          "line": 313,
+          "line_sha256": "5638e40eaa18108e7413c02f01c4987a48aebf30f48023b8f7fe0a995903cbb7",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "This is the general form of § I, and it is the reason the built pole imposes nothing.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "select_of_decidable : ∀ (S : ZeroParadox.Chart → Prop) [inst : DecidablePred S], (∃ b, S b) → ∃ b, S b ∧ b = if S true then true else false [propext]"
+        },
+        {
+          "decl": "ZeroParadox.builtChart_selection_settled",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "d127e335527bfa2663883c0a92aa8a201721d62dd09651b96de9a904d1501d93",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "f46054ec8e1b5f0f57a9e25854d8fc79d7df67bd9e9b8329150fff5b0c0e483e",
+              "reason": "ordinary (overclaim): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#6",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-6, reach. The type mentions neither poleAdmissible nor decidability; builtChartAdmissible is poleAdmissible False (probe built_is_member).",
+          "line": 373,
+          "line_sha256": "d127e335527bfa2663883c0a92aa8a201721d62dd09651b96de9a904d1501d93",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "the separating statement.** The undetermined pole is *not* the built pole's situation",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "builtChart_selection_settled : ZeroParadox.builtChartAdmissible true ∧ ¬ZeroParadox.builtChartAdmissible false [propext]"
+        },
+        {
+          "decl": "file header, Formal Overview",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "fb2a1d86b8b669b545b5e37edebf05fa9a2dfd61ccddfdd3bb7be09f0dc21130",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "9e22173435cc3f04e5c7c6d620cf2757b63cd420c64d13edc9ad03142fe588fc",
+              "reason": "ordinary (overclaim): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#7",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-7, necessity. The half about undecided membership is supported by select_of_decidable. The equation with \"indistinguishable\" has no declaration: the charts are true and false of Bool.",
+          "line": 32,
+          "line_sha256": "fb2a1d86b8b669b545b5e37edebf05fa9a2dfd61ccddfdd3bb7be09f0dc21130",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "Selection forces a decision only when the two charts are **indistinguishable from inside** — when membership in the chart-admissibility predicate is *undecided*.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "select_of_decidable : ∀ (S : ZeroParadox.Chart → Prop) [inst : DecidablePred S], (∃ b, S b) → ∃ b, S b ∧ b = if S true then true else false [propext]"
+        },
+        {
+          "decl": "ZeroParadox.isInftyG",
+          "diff_kind": "overclaim",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "074e847eb8479c7069db27ec7cd8976f10098a10d23471b2960672e3aa5408f7",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "182658ea8bcfee23efd0e33ba79b178889d5cddd7eff9aef38607f15aaef4ef7",
+              "reason": "ordinary (overclaim): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#8",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-8, necessity. A decision of x = x₀ for each x is enough (probe floorTest); no declaration states a need.",
+          "line": 92,
+          "line_sha256": "074e847eb8479c7069db27ec7cd8976f10098a10d23471b2960672e3aa5408f7",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "\"is this affine point the floor?\", which needs `DecidableEq X`",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "isInftyG : {X : Type u_1} → OnePoint X → Bool []"
+        },
+        {
+          "decl": "file header, Formal Overview (also L93)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "d63acbfcedd2ea2aaee768e6ca5a479aa25df8086bfa00b04ef63cca2ab3a671",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "the delegated reconstruct caller, following the earlier runs' use of the 2026-11-16 burn-down ruling (\"Auto-carry ordinary, hold bedrock\", tim_rulings_2026-11-01.md L329); the coordinator may still choose to fix it",
+              "disposition": "carried",
+              "line_sha256": "dd96c43ecd392769fb780d00cade9ab5aa37ae629aecf083ea2c2f194061673b",
+              "reason": "ordinary (other): Graded ORDINARY by the reader.",
+              "utc": "2026-12-24T00:00:18+00:00"
+            }
+          ],
+          "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+          "id": "gate-reconstruct-2026-12-23-atlasfu-r1#9",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "D1-9, absence claim. No declaration is named, and none the reader received states it.",
+          "line": 63,
+          "line_sha256": "d63acbfcedd2ea2aaee768e6ca5a479aa25df8086bfa00b04ef63cca2ab3a671",
+          "path": "ZeroParadox/Valuation/PoleChartSelection.lean",
+          "prose": "**Not free**: no `DecidableEq` on a completion.",
+          "registry_id": null,
+          "registry_id_reason": "prose line, not a registry declaration",
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "signature": "no declaration is named"
         },
         {
           "decl": "comment after only_flipCol_of_none",
@@ -532906,6 +534926,46 @@
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r4",
           "skipped": [],
           "started_utc": "2026-12-23T21:26:38+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "c5cf4d320be9b531b8773da33a101a2f7c2d7080",
+          "diff1_count": 11,
+          "examined": [
+            {
+              "git_blob_id": "3b6293ad9f4c1c066d94b4cb9c0816111b0b0a2c",
+              "path": "ZeroParadox/Category/ChoiceCannotBe.lean"
+            },
+            {
+              "git_blob_id": "66ccf11ada02056f57296ab58db79eb49b6c1462",
+              "path": "ZeroParadox/Category/ChoicePerCarrier.lean"
+            },
+            {
+              "git_blob_id": "101fb18d4364d4f7685560bd3c321777c873f897",
+              "path": "ZeroParadox/Category/ShapeSwap.lean"
+            },
+            {
+              "git_blob_id": "cfd53f268da602ba8ff3611da9649286a0721736",
+              "path": "ZeroParadox/Computability/SelfCopyPrice.lean"
+            },
+            {
+              "git_blob_id": "5cf0e2493b2ded97679244040fd3dda459a8c9bd",
+              "path": "ZeroParadox/Valuation/PoleChartSelection.lean"
+            }
+          ],
+          "finished_utc": "2026-12-24T00:00:18+00:00",
+          "line_sha256": "ca029d02544e45b24ba2173ce350443221ec634ec7b04764e482748b298fa06a",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "b633a987332b7613730b5380ab5550cfd65c0704",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/b633a987332b7613730b5380ab5550cfd65c0704.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-23-atlasfu-r1",
+          "skipped": [],
+          "started_utc": "2026-12-23T23:33:18+00:00"
         }
       ],
       "schema_version": "1"
@@ -533586,7 +535646,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7692,
+        "declarations": 7694,
         "files": 320
       },
       "entries": [
@@ -554919,6 +556979,43 @@
             ]
           },
           "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "12ce93f0-55d8-4d96-bdd3-d0424f99bfbd",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.poleAdmissible_selector",
+            "short": "poleAdmissible_selector"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.poleAdmissible_selector",
+            "short": "poleAdmissible_selector",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Pole chart selection: where excluded middle comes from (2026-12-23)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -604633,6 +606730,43 @@
             ]
           },
           "reason": "Landing 2026-12-09: HistoryCode.lean (binary constant-weight codes on the stack tree: prepend is the pushHist step, lengthening iff, first-letter split, shortening, A(n+1,d,w+1) <= A(n,d,w+1)+A(n,d,w), complement, Echols certificate A(24,10,8) >= 39 by decide).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "415930a0-3071-4027-8749-befa55f7e3f1",
+          "new": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_selector_and_mirror",
+            "short": "em_of_selector_and_mirror"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.em_of_selector_and_mirror",
+            "short": "em_of_selector_and_mirror",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "category"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Pole chart selection: where excluded middle comes from (2026-12-23)",
           "verify": {
             "axioms": null,
             "sorry_free": null

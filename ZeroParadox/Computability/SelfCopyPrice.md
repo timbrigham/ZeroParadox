@@ -87,13 +87,19 @@ arXiv:2610.29752v1, Theorem 9.4). The claim is for ZFA only: no transfer to ZF w
   martinescardo/TypeTopology at `604f15d8` has it in Agda as `higgs-involution-theorem` (`source/Higgs/InvolutionTheorem.lagda`),
   attributing the proof to Scedrov. Added here: its use in `nn_decAll_of_dedNotOnto`.
 * **The tower behind the upper bound.** `closedTower_cmp`: with excluded middle, if `s` only adds, then for generated `A` and `B`,
-  `B ⊆ A` or `s A ⊆ B`. This is known. G. Smolka, S. Schäfer and C. Doczkal, "Transfinite Constructions in Classical Type
-  Theory", ITP 2015, assume excluded middle and prove, for a partial order, an increasing function and suprema, that towers are
-  linearly ordered (Theorem 37); their Coq file `bourbaki.v` (https://www.ps.uni-saarland.de/extras/itp15/) has the comparison
-  itself, `Bourbaki`, and says its proof follows Bourbaki 1949, which was not read. In Isabelle:
-  `HOL/Library/Bourbaki_Witt_Fixpoint.thy`, by A. Lochbihler, which follows that paper. In Mathlib: `ChainClosure.total`
-  (`Mathlib/Order/CompleteLattice/Chain.lean`), in a file ported from Isabelle, for the step `SuccChain`. The proof here is the
-  argument of the two private lemmas before it, for any `s` that only adds, with excluded middle as a hypothesis.
+  `B ⊆ A` or `s A ⊆ B`. This is known.
+  * In Mathlib, `Mathlib/Order/BourbakiWitt.lean`, by F. Mortimore, following Lang's *Algebra*: for any `f` with `x ≤ f x` on a
+    partial order where every nonempty chain has a supremum, `IsExtremePt.bot_eq_of_le_or_map_le` with
+    `IsExtremePt.mem_bot_iff_isExtremePt` gives the comparison, and `IsExtremePt.bot_isChain` the linear order. For the step
+    `SuccChain` only: `ChainClosure.total` (`Mathlib/Order/CompleteLattice/Chain.lean`), in a file ported from Isabelle.
+  * In Rocq, G. Smolka, S. Schäfer and C. Doczkal, "Transfinite Constructions in Classical Type Theory", ITP 2015: assuming
+    excluded middle, towers are linearly ordered (Theorem 37). Their file `bourbaki.v`
+    (https://www.ps.uni-saarland.de/extras/itp15/) has the comparison itself, `Bourbaki`, and says its proof follows Bourbaki
+    1949, which was not read. In Isabelle, `HOL/Library/Bourbaki_Witt_Fixpoint.thy`, by A. Lochbihler, follows Smolka, Schäfer and
+    Doczkal.
+  * For classes of sets: ProofWiki, "G-Tower is Nest/Lemma 2" (https://proofwiki.org/wiki/G-Tower_is_Nest/Lemma_2).
+  * The proof here is the argument of the two private lemmas before `ChainClosure.total`, for any `s` that only adds. Excluded
+    middle is a hypothesis, and the axioms are `propext` and `Quot.sound`.
 * **Truth values and finiteness.** Metamath's `iset.mm` has `pw1fin` (the set of truth values is finite iff excluded middle holds)
   and `pw1ninf` (the naturals never embed in it), the facts behind testing E at `Prop`. Added here: `decAll_of_natEmb`, whose
   conclusion is `DecAll`, the truncation of a decision of every proposition.

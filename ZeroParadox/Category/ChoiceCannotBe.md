@@ -17,8 +17,8 @@ general.
 
 `Statement:` CARRIER. On every one-point compactification `OnePoint X` of an inhabited `X`, given a point
 `x₀ : X`, a selector constant on the pole orbit of `x₀` exists with no axioms (`chart_selection_is_freeG`,
-which takes `x₀` as an argument, so empty `X` is not covered); at the stipulated undetermined pole a
-uniform selector is, by definition, the choice fragment (`uniformChartSelection_iff_choiceFragment`).
+which takes `x₀` as an argument, so empty `X` is not covered); one selector for every inhabited predicate
+on `Bool` is, by definition, the choice fragment (`uniformChartSelection_iff_choiceFragment`).
 
 The ordinary English word "choice" — an act of picking, adopting a point of view, selecting a chart —
 and the Lean axiom `Classical.choice` are **not the same thing**, and conflating them is this
@@ -75,8 +75,9 @@ claimed here. Every evocative reading in the framework's prose — "choice is wh
 self-dual split", "reading the pole as the floor is an act of choice" — is a **model** of the
 choice-versus-no-choice distinction, never the axiom itself. Where such a reading has been made precise
 (`ZeroParadox/Valuation/PoleChartSelection.lean`), the honest result was that the built object **refutes** the naive
-form: selection there is free, and the non-constructivity in the conditional model is *inserted by
-stipulation* at `poleAdmissible`, not discovered in the pole. The same distinction is drawn in
+form: selection there is free. Excluded middle comes from an assumed principle, one selector for every
+inhabited predicate on `Bool` (`em_of_uniformChartSelection`), not from a pole being undecided
+(`poleAdmissible_selector`). The same distinction is drawn in
 `ZeroParadox/Category/DoubleNegationNucleus.lean` (the double-negation nucleus is the *excluded-middle*
 modality, not choice) and `ZeroParadox/Category/ExcludedMiddleBridge.lean` (excluded middle does not make
 every Heyting algebra Boolean; the scope is `Prop`).
