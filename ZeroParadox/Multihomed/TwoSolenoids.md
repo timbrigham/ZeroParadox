@@ -11,7 +11,8 @@ The carrier is Mathlib's unit sphere of `EuclideanSpace ℂ (Fin 2)`, a round 3-
 `F c = R * G c`.
 The two solid rings are `|a| ≤ |b|` (`inner`) and `|b| ≤ |a|` (`outer`). The pulling set `pull c` is what is
 left of the first after every number of steps of `F c`; the pushing set `push c` is what is left of the second
-after every number of steps of its inverse. For `1 < c` they are, in the standard terms, an attractor and a repeller.
+after every number of steps of its inverse. For `1 < c` they are, in the standard terms, an attractor and a repeller
+(`F_inner`, `one_flip`).
 
 - § I. For any two involutions `R` and `g` of a type, `R` conjugates `R * g` to its inverse
   (`flip_reverses`), and carries the core of a set `N` onto the core of `R '' N` for the inverse map
@@ -63,7 +64,8 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
   swap after a second involution, the shape of `F c = R * G c`: J. Déserti, arXiv:1708.01569, Lemma 4.6; A. Gómez
   and J. D. Meiss, "Reversible polynomial automorphisms of the plane: the involutory case", Phys. Lett. A 312
   (2003), 49–58, pages 51 and 55. With a general
-  function in place of the polynomial: M. Gonchenko, S. Gonchenko and K. Safonov, arXiv:2006.02542, § 2.
+  function in place of the polynomial, in the exchanged coordinates: M. Gonchenko, S. Gonchenko and K. Safonov,
+  arXiv:2006.02542, § 2.
 - The same reversal in Lean, for a map of real 4-space: google-deepmind/formal-papers-2025 at commit `2b76ada`,
   `arxiv/2509.08251/Papers/arxiv_2509_08251/HenonMaps.lean`, `henonMapIIIInv_eq_swap_conj`.
 - J. Hubbard, P. Papadopol and V. Veselov, arXiv:math/9709227, Theorem XI.1: a composition of Hénon mappings
@@ -117,7 +119,7 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
 
 - Hubbard and Oberste-Vorth, the paper above, Theorem 3.1 and Proposition 3.6: for a map of degree `d` of a solid
   torus, a circle-valued function carried to its `d`-th power by the map; for their solenoidal mappings, the
-  values of that function at the past times give a homeomorphism from the attractor to the inverse limit. `ang_F`
+  values of that function along the orbit give a homeomorphism from the attractor to the inverse limit. `ang_F`
   and `code` are that construction for `F c`, with `d = 2`.
 - google-deepmind/formal-papers-2024 at commit `386f845`,
   `arxiv/2411.14297/Papers/arxiv_2411_14297/SolenoidMap.lean`, formalizing I. del Amo,
