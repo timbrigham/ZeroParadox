@@ -7,13 +7,15 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XLIV.
 
 The carrier is Mathlib's unit sphere of `EuclideanSpace ℂ (Fin 2)`, a round 3-sphere, with points written
 `(a, b)`. Two involutions act on it: `R` swaps the coordinates, and `G c` sends `(a, b)` to
-`(-a - 2c b²/‖b‖, b)` divided by its norm. The motion is `F c = R * G c`.
+`(-a - 2c b²/‖b‖, b)` divided by its norm, the middle term being `0` at `b = 0`. The motion is
+`F c = R * G c`.
 
 - § I. For any two involutions `R` and `g` of a type, `R` conjugates `R * g` to its inverse
   (`flip_reverses`), and carries the core of a set `N` onto the core of `R '' N` for the inverse map
   (`flip_core`). The core of `N` is what is left of `N` after every number of steps.
-- § II. For a homeomorphism that carries a compact set into itself, every point off the repelling core
-  ends up in every open set around the attracting one (`runs_to_core`).
+- § II. In a Hausdorff space, let `f` be a continuous permutation that carries a compact set `N` into itself,
+  and let `M` be a set that covers the space together with `N`. Every point off the core of `M` for the
+  inverse of `f` ends up in every open set around the core of `N` for `f` (`runs_to_core`).
 - § III. For `1 < c` (`one_flip`): `R` conjugates `F c` to its inverse, carries the pulling set `pull c`
   onto the pushing set `push c`, the two are disjoint, and every point off `push c` runs to `pull c`.
   `R` is an isometry of the round sphere (`isometry_flipR`).
@@ -25,12 +27,14 @@ The carrier is Mathlib's unit sphere of `EuclideanSpace ℂ (Fin 2)`, a round 3-
   and of its image under `z ↦ 1/z`, the disk around `∞` (`mem_inner_iff_hopf`, `mem_outer_iff_hopf`).
   Two points have the same image iff a unit complex number carries one to the other (`hopf_eq_iff`).
   For `c ≠ 0` no map of `OnePoint ℂ` is covered by `F c` (`F_not_descend`).
+- § VI. For `c ≠ 0`, `F c` is not smooth: it takes some smooth curve to one with no derivative at a point
+  (`F_not_smooth`).
 
 `Reading:` INVERSION. The flip exchanges two disjoint sets and is, one level down, the exchange of `0` and
 `∞` on `OnePoint ℂ`. It does not identify them.
 
-Not proved here: that the cores are solenoids for `1 < c < 2`; that `F c` is smooth or its cores
-hyperbolic; that `F c` is one of the maps of the prior art below.
+Not proved here: that the cores are solenoids for `1 < c < 2`; that `F c` is conjugate to one of the maps
+of the prior art below.
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -38,44 +42,63 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 Searched 2026-12-24. A null result says nothing about what exists. The papers marked "abstract only" were not read.
 
-The pair of solenoids and the exchange of the two rings:
+The pair of solenoids, the exchange of the two rings, and the reversal:
 
+- J. H. Hubbard and R. W. Oberste-Vorth, "Hénon mappings in the complex domain I: the global topology of
+  dynamical space", Publ. Math. IHÉS 79 (1994), 5–46, doi:10.1007/bf02698886, pages 20–23. The closest
+  prior art. The unit sphere of `ℂ²` is two solid tori exchanged by `(u, v) ↦ (v, u)`; a homeomorphism `h_d`
+  of the 3-sphere, a conjugate of that swap composed with a rotation, has one attracting and one repelling
+  solenoid, and "is conjugate to its inverse" (Proposition 4.3). That the conjugating map can be taken to be
+  an involution is not stated there. Here: a closed formula on the round sphere, with the coordinate swap
+  itself conjugating `F c` to its inverse, and ranges of `c`.
+- J. Hubbard, P. Papadopol and V. Veselov, arXiv:math/9709227, Theorem XI.1: a composition of Hénon mappings
+  extends to a 3-sphere at infinity, with an attracting and a repelling solenoid, the map conjugate to the
+  shift on one and to its inverse on the other. That is the shape of § IV. In the coordinates `x = b`, `y = a`,
+  `F c` is `(x, y) ↦ (-2c x²/‖x‖ - y, x)` divided by its norm (`zb_F`, `za_F`), the form
+  `(x, y) ↦ (p(x) - a y, x)` of a Hénon mapping with `a = 1` and `-2c x²/‖x‖` in place of the polynomial.
+  Not proved here: that `F c` is conjugate to one of their maps.
 - J. C. Gibbons, "One-dimensional basic sets in the three-sphere", Trans. AMS 164 (1972), 163–178.
   Diffeomorphisms of the 3-sphere with one solenoid as source and one as sink (Theorem 3.5), the double
   covering on both sides included, and an involution of the 3-sphere exchanging the two solid pieces,
-  built from `(r, θ, φ) ↦ (1/r, θ, φ)` (Proposition 1.3). His maps are smooth; `F c` is shown here only to
-  be a homeomorphism. Not located in his text: that the involution conjugates the map to its inverse, or
-  carries one solenoid onto the other.
+  built from `(r, θ, φ) ↦ (1/r, θ, φ)` (Proposition 1.3). His maps are smooth; `F c` is not for `c ≠ 0`
+  (`F_not_smooth`).
+- J. C. Gibbons, "A note on one-dimensional attracting sets in the three-sphere", Proc. AMS 31 (1972),
+  620–622: when the non-wandering set is zero- and one-dimensional sinks and sources, it is one sink and one
+  source of the same dimension.
+- S. Smale, "Differential dynamical systems", Bull. AMS 73 (1967), 747–817 (text not read): cited by
+  Hubbard and Oberste-Vorth for solenoids as hyperbolic attractors in the 3-sphere.
 - B. Jiang, Y. Ni and S. Wang, "3-manifolds that admit knotted solenoids as attractors",
   arXiv:math/0403427, Theorem 2: a closed orientable 3-manifold has a diffeomorphism whose non-wandering
   set is a union of finitely many Smale solenoids iff it is a lens space `L(p, q)` with `p ≠ 0`, and the
   set can then be chosen to be two explicit `(p + 1)`-adic solenoids, `p + 1 ≠ 0, ±1`. The 3-sphere is
-  the case `p = 1`.
-- V. Medvedev and O. Pochinka, Chaos 36 (2026) 063107, doi:10.1063/5.0329480 (abstract only): on the
+  the case `p = 1`. Their introduction credits the 2-adic solenoid to Vietoris, 1927.
+- N. Isaenkova and E. Zhuzhoma, arXiv:1405.5064, Theorem 3: a family of diffeomorphisms of the 3-sphere
+  starting from one with a solenoid attractor and a solenoid repeller.
+- T. Medvedev and O. Pochinka, Chaos 36 (2026) 063107, doi:10.1063/5.0329480 (abstract only): on the
   3-sphere, every such map is associated with an exchangeable braid.
-- J. C. Gibbons, "A note on one-dimensional attracting sets in the three-sphere", Proc. AMS 31 (1972),
-  620–621 (abstract only).
 
 § I, two involutions:
 
-- That a reversible map is a composition of two involutions is credited to G. D. Birkhoff, "The restricted
-  problem of three bodies", Rend. Circ. Mat. Palermo 39 (1915), in J. Kang, arXiv:1410.3997, Remark 2.1.
-- TauCeti, github.com/TauCetiProject/TauCeti at commit `f55e3bd`:
-  `TauCeti.conj_mul_eq_inv_of_mul_self_eq_one` (`TauCeti/Algebra/Group/Basic.lean`) has the content of
-  `flip_reverses`, and `Function.Involutive.semiconj_mul`
-  (`TauCeti/GroupTheory/Perm/Cycle/Reversal.lean`) the step of `flip_pow`.
+- A map conjugated to its inverse by an involution is called strongly reversible, and is the same thing as a
+  composite of two involutions: N. Gill, A. G. O'Farrell and I. Short, arXiv:0710.3997, introduction.
+- J. Kang, arXiv:1410.3997, Remark 2.1, credits the observation for reversible maps to G. D. Birkhoff, "The
+  restricted problem of three bodies", Rend. Circ. Mat. Palermo 39 (1915).
+- TauCeti, github.com/TauCetiProject/TauCeti at commit `f55e3bd`, `TauCeti/Algebra/Group/Basic.lean`:
+  `TauCeti.conj_mul_eq_inv_of_mul_self_eq_one` has the content of `flip_reverses`, and
+  `TauCeti.semiconjBy_mul_zpow_neg_of_mul_self_eq_one` that of `flip_pow`.
 
 § IV, the attractor as the dyadic solenoid:
 
-- google-deepmind/formal-papers-2024 at commit `386f845`, `SolenoidMap.lean`, formalizing I. del Amo,
+- google-deepmind/formal-papers-2024 at commit `386f845`,
+  `arxiv/2411.14297/Papers/arxiv_2411_14297/SolenoidMap.lean`, formalizing I. del Amo,
   G. Datseris and M. Holland, arXiv:2411.14297: in Lean, the attractor of a map of a solid torus is
   homeomorphic to the dyadic solenoid, the map corresponding to the shift (`solenoidConjugacy`,
   `solenoidConjugacy_semiconj`). § IV here is that statement for `F c` on the 3-sphere, and for the second set.
 - The dyadic solenoid itself in Lean: google-deepmind/formal-papers at commit `c6d284c`,
   `PaperLib/Dynamics/Ergodic/DyadicSolenoid.lean`; D. R. MacIver, in LeanPool/lean-pool at commit `7cac327`,
   `LeanPool/TopologyByExample/Spaces/DyadicSolenoid.lean`.
-- D. V. Chistyakov, arXiv:math/0202089, Theorems 8 and 9: explicit embeddings of `p`-adic solenoids in
-  Euclidean 3-space.
+- D. V. Chistyakov, arXiv:math/0202089, Theorem 8: explicit embeddings of `p`-adic solenoids in Euclidean
+  3-space.
 
 § V, the Hopf map:
 
@@ -91,6 +114,4 @@ The pair of solenoids and the exchange of the two rings:
 - S. Antoniou and S. Lambropoulou, arXiv:1603.03644, Remark 6: the nested tori over parallels of the 2-sphere,
   and the two core curves over its poles.
 
-The Lean sources above were read at the commits named, not built. Not located as of 2026-12-24, in the
-searches and texts above: one involution that both conjugates such a map to its inverse and carries one
-solenoid onto the other.
+The Lean sources above were read at the commits named, not built.
