@@ -41,11 +41,13 @@ and the one edge that made a checker a library — `check_figures`/`check_negati
 `check_modal` for `tracked_md`, `normalize_separators` and `strip_module_docstring` — is what moving
 those three functions here removes. **Do not add a local import to this file.**
 """
+import errno
 import io
 import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 # --------------------------------------------------------------------------- roots
@@ -1169,6 +1171,101 @@ def load_baseline(path, field0=False):
     return out
 
 
+HOLD_LOG = Path(__file__).resolve().parent / 'file_holds.log'      # ignored by `*.log`
+
+
+def file_holders(path):
+    """The programs Windows reports as using `path`: `[(pid, name, exe)]`, or None if it cannot say.
+
+    Asks the Restart Manager, which needs no admin rights. An EMPTY list means it was asked and named
+    nobody (a kernel driver or a scanner may not be listed); None means the question failed."""
+    if sys.platform != 'win32':
+        return None
+    try:
+        import ctypes as C
+        from ctypes import wintypes as W
+
+        class Proc(C.Structure):
+            _fields_ = [('pid', W.DWORD), ('started', W.FILETIME)]
+
+        class Info(C.Structure):
+            _fields_ = [('proc', Proc), ('name', W.WCHAR * 256), ('service', W.WCHAR * 64),
+                        ('kind', C.c_int), ('status', W.ULONG), ('session', W.DWORD),
+                        ('restartable', W.BOOL)]
+
+        rm, k = C.WinDLL('rstrtmgr'), C.WinDLL('kernel32')
+        k.OpenProcess.restype = W.HANDLE
+        k.OpenProcess.argtypes = [W.DWORD, W.BOOL, W.DWORD]
+        k.CloseHandle.argtypes = [W.HANDLE]
+        k.QueryFullProcessImageNameW.argtypes = [W.HANDLE, W.DWORD, W.LPWSTR, C.POINTER(W.DWORD)]
+
+        def exe(pid):
+            h = k.OpenProcess(0x1000, False, pid)            # PROCESS_QUERY_LIMITED_INFORMATION
+            if not h:
+                return '?'
+            try:
+                buf, n = C.create_unicode_buffer(1024), W.DWORD(1024)
+                return buf.value if k.QueryFullProcessImageNameW(h, 0, buf, C.byref(n)) else '?'
+            finally:
+                k.CloseHandle(h)
+
+        ses = W.DWORD()
+        if rm.RmStartSession(C.byref(ses), 0, C.create_unicode_buffer(33)):
+            return None
+        try:
+            if rm.RmRegisterResources(ses, 1, (W.LPCWSTR * 1)(os.path.abspath(str(path))), 0, None, 0, None):
+                return None
+            need, n, why = W.UINT(), W.UINT(32), W.DWORD()
+            arr = (Info * 32)()
+            if rm.RmGetList(ses, C.byref(need), C.byref(n), arr, C.byref(why)):
+                return None
+            return [(arr[i].proc.pid, arr[i].name, exe(arr[i].proc.pid)) for i in range(n.value)]
+        finally:
+            rm.RmEndSession(ses)
+    except Exception:                                        # a diagnostic never breaks the write
+        return None
+
+
+def _log_hold(line):
+    """Append one line to `HOLD_LOG`. Never raises: the log is a diagnostic, not a gate."""
+    try:
+        with io.open(str(HOLD_LOG), 'a', encoding='utf-8', newline='\n') as fh:
+            fh.write('%s  pid %d  %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), os.getpid(), line))
+    except OSError:
+        pass
+
+
+def busy_retry(op, wait=15.0):
+    """Run `op()`; on Windows, retry while another program briefly holds the file, up to `wait` s.
+
+    Truncating a file whose bytes are still memory-mapped fails with Windows error 1224, which Python
+    reports as EINVAL. Only EINVAL and EACCES are retried, and a file still held at the deadline
+    raises exactly as an unretried call would, so every caller stays fail-closed. The first refusal
+    and its outcome go to `HOLD_LOG`, with the holder named when Windows can name it."""
+    start, refused = time.monotonic(), None
+    while True:
+        try:
+            r = op()
+        except OSError as e:
+            if sys.platform != 'win32' or e.errno not in (errno.EINVAL, errno.EACCES):
+                raise
+            if refused is None:
+                refused = e.filename
+                who = file_holders(refused) if refused else None
+                _log_hold('REFUSED errno %s  %s  held by: %s' % (
+                    e.errno, refused, 'could not ask' if who is None else 'no holder found' if not who
+                    else '; '.join('%s (pid %d, %s)' % (nm, pid, ex) for pid, nm, ex in who)))
+                refused = refused or '(no path)'
+            if time.monotonic() - start >= wait:
+                _log_hold('GAVE UP after %.1f s  %s' % (time.monotonic() - start, refused))
+                raise
+            time.sleep(0.05)
+        else:
+            if refused is not None:
+                _log_hold('FREED after %.1f s  %s' % (time.monotonic() - start, refused))
+            return r
+
+
 def write_text_lf(path, text):
     """Write a TRACKED file. LF, UTF-8, no BOM. **Never use a bare `write_text` for one.**
 
@@ -1207,7 +1304,7 @@ def write_text_lf(path, text):
     p = Path(path)
     if p.parent and not p.parent.is_dir():
         p.parent.mkdir(parents=True, exist_ok=True)
-    with io.open(str(p), 'w', encoding='utf-8', newline='\n') as fh:
+    with busy_retry(lambda: io.open(str(p), 'w', encoding='utf-8', newline='\n')) as fh:
         fh.write(text)
 
 
