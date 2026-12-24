@@ -57,10 +57,10 @@ The two-sided shift for a polynomial automorphism of the plane:
 
 - R. Devaney and Z. Nitecki, "Shift automorphisms in the Hénon mapping", Comm. Math. Phys. 67 (1979), 137–146: over the
   reals, `(x, y) ↦ (A + B y - x², x)` with `B ≠ 0`; at `B = -1` this is the formula of `F`. Theorem, p. 138, at `B = -1`:
-  the nonwandering set is empty for `A < -1`, lies in a square about the origin for `A ≥ -1`, maps onto the two-sided
-  shift on two symbols for `A ≥ 8`, and for `A > 5 + 2√5` the map on it is conjugate to that shift. The same page has the
-  reversal: the inverse map is conjugate to the map with parameters `A/B²`, `1/B` by `x → -B y`, `y → -B x`, which at
-  `B = -1` is the exchange of coordinates in `flip_F`.
+  the nonwandering set is empty for `A < -1`, lies in a square about the origin for `A ≥ -1`, has a continuous
+  semi-conjugacy onto the two-sided shift on two symbols for `A ≥ 8`, and for `A > 5 + 2√5` the map on it is conjugate to
+  that shift. The same page has the reversal: the inverse map is conjugate to the map with parameters `A/B²`, `1/B` by
+  `x → -B y`, `y → -B x`, which at `B = -1` is the exchange of coordinates in `flip_F`.
 - C. Petsche, "Attractors associated to a family of hyperbolic p-adic plane automorphisms", arXiv:1810.06708, Theorem 1:
   over a complete, locally compact non-archimedean field of any residue characteristic, with `q` the order of the residue
   field, `(x, y) ↦ (α y + β (x^q - x), x)` with `0 < |α| < 1` and `|β| = q` is conjugate on its attractor to the full
@@ -75,7 +75,9 @@ The two-sided shift for a polynomial automorphism of the plane:
   square, and for `a` a square the map on it is topologically conjugate to the two-sided shift on two symbols. They say
   that the case of residue characteristic 2 "would also be very interesting to consider", and that much of their work
   would apply there with suitable modifications. § III is that statement over `ℚ_[2]` for `b = -1`, with `‖a‖ > 4` in
-  place of their `|a| > 1`; at `‖a‖ = 4` both halves fail (`five_quarters`, `not_shift`).
+  place of their `|a| > 1`; at `‖a‖ = 4` both halves fail (`five_quarters`, `not_shift`). For `|b| = 1` their Theorem 1
+  (a), (b), (e) gives the three cases for this map: the filled Julia set is compact, and it is empty, or the closed unit
+  ball, or carries that shift. `compact_J` and `three_cases` are the counterparts over `ℚ_[2]` for `b = -1`.
 - D. K. Arrowsmith and F. Vivaldi, "Some p-adic representations of the Smale horseshoe", Phys. Lett. A 176 (1993),
   292–294 (not read): `p`-adic automorphisms related to horseshoe dynamics, for maps other than the standard Hénon map,
   according to Allen, DeMark and Petsche, § 1.
@@ -95,9 +97,9 @@ One variable:
 - R. Benedetto, J.-Y. Briend and H. Perdry, "Dynamique des polynômes quadratiques sur les corps locaux", J. Théor.
   Nombres Bordeaux 19 (2007), 325–336, Theorem 1.1: over a complete non-archimedean field, the residue characteristic 2
   included, a quadratic polynomial either has an empty Julia set or is topologically conjugate on it to the one-sided
-  shift on two symbols. Its three cases, p. 327: the filled Julia set is empty; it is a closed unit disc; or the map on
-  it is that shift. `three_cases` has the same shape for the map of two variables. Theorem 1.2 decides the case over a
-  local field of characteristic other than 2.
+  shift on two symbols. Its three cases, p. 327, stated for a monic polynomial: the filled Julia set is empty; it is a
+  closed disc of radius 1; or the map on it is conjugate to that shift. `three_cases` has the same shape for the map of
+  two variables. Theorem 1.2 decides the case over a local field of characteristic other than 2.
 - V. Dremov, G. Shabat and P. Vytnova, "On the chaotic properties of quadratic maps over non-archimedean fields",
   AIP Conf. Proc. 826 (2006), 43–54, Theorem 6: in residue characteristic 2, `x ↦ x² + c` has positive topological entropy
   iff `|4c| > 1` and `1 - 4c` is a square.
@@ -143,6 +145,11 @@ In Lean:
   `TauCeti/Dynamics/SymbolicDynamics/Expansive.lean`, `Subshift.isExpansiveAction_self`: the two-sided full shift is
   expansive. `IsExpansiveAction.congr`, in the first file, carries expansiveness across a uniform conjugacy. The proof of
   `isometry_not_shift` here does not use expansiveness.
+- TauCeti, at the same commit, `TauCeti/Dynamics/Entropy/Equicontinuous.lean`,
+  `coverEntropy_univ_eq_zero_of_lipschitzWith_one`: a map of a nonempty compact space that increases no distance has
+  topological entropy `0`; and `TauCeti/Dynamics/Entropy/FullShift.lean`, `coverEntropy_shift_int`: the two-sided full
+  shift on a finite alphabet has the logarithm of the number of symbols. Together they are another route to
+  `nonexpanding_not_shift`.
 - cmu-l3/reuF2F at commit `230023d`, `lean/reuF2F/allen2018non.lean`: defines `(x, y) ↦ (a + b y - x², x)`, `b ≠ 0`,
   over a field and its filled Julia set over a normed field, and states Conjecture 1 of Allen, DeMark and Petsche with
   the proof left as `sorry`.
