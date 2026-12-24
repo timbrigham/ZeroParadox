@@ -546366,7 +546366,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7904,
+        "declarations": 7919,
         "files": 322
       },
       "entries": [
@@ -551473,6 +551473,43 @@
             ]
           },
           "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "04ca6fd4-3ae9-4153-96d7-5ccacdbae227",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.two_le",
+            "short": "two_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.two_le",
+            "short": "two_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -634722,6 +634759,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4e98f0ee-2cef-41d2-9ca1-f91521bc43cb",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.five_quarters",
+            "short": "five_quarters"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.five_quarters",
+            "short": "five_quarters",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4e9aeada-6e4e-40f6-85fb-04e1bc20e8b8",
           "new": {
             "file": "ZeroParadox/Information/TapeHalting.lean",
@@ -646458,6 +646532,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "589dd79a-cc35-42e1-9535-68ec9e240dea",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.horseshoe_coords",
+            "short": "horseshoe_coords"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.horseshoe_coords",
+            "short": "horseshoe_coords",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "58a516ec-30a6-49e9-8d5e-f1e2824894c1",
           "new": {
             "file": "ZeroParadox/Valuation/FullCopy.lean",
@@ -649626,6 +649737,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5b4bb0d7-fa02-42ab-b334-5ae98a4b8b57",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.horseshoe_size",
+            "short": "horseshoe_size"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.horseshoe_size",
+            "short": "horseshoe_size",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5b4c3269-6b82-4bd0-9e09-7a526b87f17b",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -650248,6 +650396,43 @@
             ]
           },
           "reason": "Orbit family as die motions, with controls and obstructions (ZeroParadox/Multihomed/OrbitDie.lean; Tim: \"Land them\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5c0ea9d1-3624-4029-9964-e846fc084ce6",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.J_two_empty",
+            "short": "J_two_empty"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.J_two_empty",
+            "short": "J_two_empty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -652632,6 +652817,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5e0f08b1-727e-471d-acd2-46c215827c2d",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.quarter_names",
+            "short": "quarter_names"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.quarter_names",
+            "short": "quarter_names",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -656210,6 +656432,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6140caa5-e081-4192-9ad1-eef44e78adc5",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.flip_F",
+            "short": "flip_F"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.flip_F",
+            "short": "flip_F",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6143d56a-4a2b-4145-8513-355328b44e9f",
           "new": {
             "file": "ZeroParadox/Multihomed/Tumble.lean",
@@ -659659,6 +659918,43 @@
             ]
           },
           "reason": "givens-1125: field-line helper lemmas in ZeroParadox/Givens.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6454acc8-0255-4ee3-af4a-40010c2191a5",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.J_small",
+            "short": "J_small"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.J_small",
+            "short": "J_small",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -676849,6 +677145,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "74aae134-6178-41b3-96f1-7dacd80942bf",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.shift_iff",
+            "short": "shift_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.shift_iff",
+            "short": "shift_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -698428,6 +698761,43 @@
             ]
           },
           "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "87e28f12-99ee-43f1-aa63-82bb50b9f993",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.mem_J_of_four",
+            "short": "mem_J_of_four"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.mem_J_of_four",
+            "short": "mem_J_of_four",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -763967,6 +764337,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c12a48c9-53e2-4345-aaf8-ccc1ff27dd00",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.le_one_of_bdd",
+            "short": "le_one_of_bdd"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.le_one_of_bdd",
+            "short": "le_one_of_bdd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c12c45fe-8928-4865-b4ee-6cfccd134170",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -770351,6 +770758,43 @@
             ]
           },
           "reason": "Ruling 281 (batch Q6 D, 2026-11-15, plus Tim's same-day class addition): one tape-to-program decoder (gapDecode, the gap after the start bit read as a code number, ONE CHOICE among many) and the predicate ReachesEveryCode it witnesses; any member reaches the self-printing universal codes with positive probability; controls: constant decoder and gapDecode at p = 1 are non-members (GapDecoder.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c661479f-59c4-4e05-8f5f-938e3cf83460",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.corner_fix",
+            "short": "corner_fix"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.corner_fix",
+            "short": "corner_fix",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -794949,6 +795393,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "db494e6c-cce7-4af1-ba4e-ba6787527a74",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.mem_J_of_step",
+            "short": "mem_J_of_step"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.mem_J_of_step",
+            "short": "mem_J_of_step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "db54910b-9983-4c54-8a5c-068c9cb84168",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -812993,6 +813474,43 @@
             ]
           },
           "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e9acdc1b-5f1d-49f0-98b5-49b8a5d23148",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.bdd_or",
+            "short": "bdd_or"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.bdd_or",
+            "short": "bdd_or",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -834449,6 +834967,43 @@
             ]
           },
           "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fc8f8ed7-1f6a-4f42-92af-a6764fc0fb6e",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.isometry_not_shift",
+            "short": "isometry_not_shift"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.isometry_not_shift",
+            "short": "isometry_not_shift",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo round 1 fixes: the shift for every a, the sets below size 4, earlier horseshoes in these coordinates (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null

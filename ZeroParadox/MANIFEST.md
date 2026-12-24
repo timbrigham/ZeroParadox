@@ -41,6 +41,7 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Order/Atlas.lean` - The atlas: the category of elements of a functor out of the free category on named generators
   - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasDie.lean` - The atlas and the die: two representations, related
+  - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasTower.lean` - Towers as atlases: the gluing, the sections, and the p-adic instance
   - ride-along docs: `ZeroParadox/Order/AtlasTower.md` - Towers as atlases: prior art, controls and fences
 - `ZeroParadox/Order/ChoiceFreeWithTop.lean` - Choice-free orders on `WithTop α` and `WithBot α`
@@ -56,6 +57,7 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Order/HistoryReverse.lean` - Reversing the history: the prefix tree and the stack tree
   - ride-along docs: `ZeroParadox/Order/HistoryReverse.md` - Reversing the history: prior art, directions and fences
 - `ZeroParadox/Order/HistorySplit.lean` - The history tree as the splitting of the play-from-the-cut idempotent
+  - ride-along docs: `ZeroParadox/Order/HistoryTree.md` - The history tree: prior art, directions and fences
 - `ZeroParadox/Order/HistoryTip.lean` - The branch end under a policy, and the play from a cut
   - ride-along docs: `ZeroParadox/Order/HistoryTip.md` - The branch end under a policy, and the play from a cut: prior art, directions and fences
 - `ZeroParadox/Order/HistoryTree.lean` - The history tree: its collapse, given a letter, to the one-point loop, and meets in the prefix order

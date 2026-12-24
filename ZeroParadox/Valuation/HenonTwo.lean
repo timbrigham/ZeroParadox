@@ -16,9 +16,9 @@ That sounds a lot like our four point pole representation. There was a grain or 
 ---
 ## Formal Overview (AI-assisted)
 `F a (x, y) = (a - y - x², x)` over `ℚ_[2]`, and `J a`, the points whose full orbit is bounded.
-§ I squares; § II orbits; § III `full_shift`, `nonempty_iff` for `4 < ‖a‖`; § IV `‖a‖ = 4`: `J_four`,
-`J_four_empty`, `S_isometry`, `not_shift`; § V `full_turn`, `closed_turn_iff`; § VI the four corners, `F_cornerPt`.
-Credits and what is not proved: `ZeroParadox/Valuation/HenonTwo.md`.
+§ I squares; § II orbits; § III `full_shift`, `nonempty_iff` for `4 < ‖a‖`; § IV `‖a‖ ≤ 4`: `J_four`, `J_four_empty`,
+`J_two_empty`, `J_small`, `S_isometry`, `not_shift`, and `shift_iff` for every `a`; § V `full_turn`, `closed_turn_iff`;
+§ VI the four corners, `F_cornerPt`, `flip_F`; § VII `horseshoe_coords`. Credits and what is not proved: `HenonTwo.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -73,44 +73,69 @@ theorem sq_one_add {t : ℤ_[2]} (ht : ‖t‖ ≤ 1 / 8) : ∃ z : ℤ_[2], z ^
 
 variable {a : ℚ_[2]} {x : ℤ → ℚ_[2]}
 
-/-- `Statement:` a term with `‖a‖ < ‖x n‖ ^ 2` has a neighbour at least twice its size. -/
-theorem grow (ha : 4 ≤ ‖a‖) (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2) {n : ℤ} (h : ‖a‖ < ‖x n‖ ^ 2) :
-    ∃ m, ‖a‖ < ‖x m‖ ^ 2 ∧ 2 * ‖x n‖ ≤ ‖x m‖ := by
-  have hM : 2 < ‖x n‖ := by nlinarith [norm_nonneg (x n)]
+theorem two_le {u : ℚ_[2]} (h : 1 < ‖u‖) : 2 ≤ ‖u‖ := by
+  by_contra hu
+  have := (Padic.norm_le_pow_iff_norm_lt_pow_add_one u 0).2 (by simpa using hu)
+  simp only [zpow_zero] at this
+  linarith
+
+/-- `Statement:` a term of size above 1 with `‖a‖ < ‖x n‖ ^ 2` has a neighbour at least twice its size, with the same two
+properties. -/
+theorem grow (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2) {n : ℤ} (h1 : 1 < ‖x n‖) (h : ‖a‖ < ‖x n‖ ^ 2) :
+    ∃ m, (m = n + 1 ∨ m = n - 1) ∧ 1 < ‖x m‖ ∧ ‖a‖ < ‖x m‖ ^ 2 ∧ 2 * ‖x n‖ ≤ ‖x m‖ := by
+  have hM := two_le h1
   have e : ‖x (n + 1) + x (n - 1)‖ = ‖x n‖ ^ 2 := by
     rw [hx, sub_eq_add_neg, Padic.add_eq_max_of_ne (by rw [norm_neg, norm_pow]; exact h.ne), norm_neg, norm_pow,
       max_eq_right h.le]
   have hm := Padic.nonarchimedean (x (n + 1)) (x (n - 1))
   rw [e] at hm
+  have k : ∀ t : ℝ, ‖x n‖ ^ 2 ≤ t → 1 < t ∧ ‖a‖ < t ^ 2 ∧ 2 * ‖x n‖ ≤ t := fun t ht => by
+    have h4 : 4 ≤ t := by nlinarith
+    exact ⟨by linarith, by nlinarith, by nlinarith⟩
   rcases le_max_iff.1 hm with h' | h'
-  · exact ⟨n + 1, by nlinarith, by nlinarith⟩
-  · exact ⟨n - 1, by nlinarith, by nlinarith⟩
+  · exact ⟨n + 1, Or.inl rfl, k _ h'⟩
+  · exact ⟨n - 1, Or.inr rfl, k _ h'⟩
 
-/-- `Statement:` every term of a bounded orbit satisfies `‖x n‖ ^ 2 ≤ ‖a‖`. -/
-theorem le_of_bdd (ha : 4 ≤ ‖a‖) (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2) {B : ℝ} (hB : ∀ n, ‖x n‖ ≤ B) (n : ℤ) :
-    ‖x n‖ ^ 2 ≤ ‖a‖ := by
+/-- `Statement:` for every `a`, each term of a bounded orbit satisfies `‖x n‖ ≤ 1` or `‖x n‖ ^ 2 ≤ ‖a‖`. -/
+theorem bdd_or (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2) {B : ℝ} (hB : ∀ n, ‖x n‖ ≤ B) (n : ℤ) :
+    ‖x n‖ ≤ 1 ∨ ‖x n‖ ^ 2 ≤ ‖a‖ := by
   by_contra hc
   push Not at hc
-  have hM : 2 < ‖x n‖ := by nlinarith [norm_nonneg (x n)]
-  have : ∀ k : ℕ, ∃ m, ‖a‖ < ‖x m‖ ^ 2 ∧ 2 ^ k ≤ ‖x m‖ := by
+  have : ∀ k : ℕ, ∃ m, 1 < ‖x m‖ ∧ ‖a‖ < ‖x m‖ ^ 2 ∧ (2 : ℝ) ^ k ≤ ‖x m‖ := by
     intro k
     induction k with
-    | zero => exact ⟨n, hc, by simpa using by linarith⟩
+    | zero => exact ⟨n, hc.1, hc.2, by simpa using hc.1.le⟩
     | succ k ih =>
-      obtain ⟨m, h1, h2⟩ := ih
-      obtain ⟨m', h3, h4⟩ := grow ha hx h1
-      exact ⟨m', h3, by rw [pow_succ]; linarith⟩
+      obtain ⟨m, h1, h2, h3⟩ := ih
+      obtain ⟨m', -, h4, h5, h6⟩ := grow hx h1 h2
+      exact ⟨m', h4, h5, by rw [pow_succ]; linarith⟩
   obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt B (one_lt_two : (1 : ℝ) < 2)
-  obtain ⟨m, -, h2⟩ := this k
+  obtain ⟨m, -, -, h2⟩ := this k
   linarith [hB m]
+
+/-- `Statement:` for `1 ≤ ‖a‖`, every term of a bounded orbit satisfies `‖x n‖ ^ 2 ≤ ‖a‖`. -/
+theorem le_of_bdd (ha : 1 ≤ ‖a‖) (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2) {B : ℝ} (hB : ∀ n, ‖x n‖ ≤ B) (n : ℤ) :
+    ‖x n‖ ^ 2 ≤ ‖a‖ := by
+  rcases bdd_or hx hB n with h | h
+  · nlinarith [norm_nonneg (x n)]
+  · exact h
+
+/-- `Statement:` for `‖a‖ < 4`, every term of a bounded orbit is a 2-adic integer. -/
+theorem le_one_of_bdd (ha : ‖a‖ < 4) (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2) {B : ℝ} (hB : ∀ n, ‖x n‖ ≤ B)
+    (n : ℤ) : ‖x n‖ ≤ 1 := by
+  rcases bdd_or hx hB n with h | h
+  · exact h
+  · by_contra hc
+    have := two_le (not_le.1 hc)
+    nlinarith
 
 /-- `Statement:` for `4 < ‖a‖`, every term of a bounded orbit has `‖x n‖ ^ 2 = ‖a‖`. -/
 theorem norm_eq (ha : 4 < ‖a‖) (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2) {B : ℝ} (hB : ∀ n, ‖x n‖ ≤ B) (n : ℤ) :
     ‖x n‖ ^ 2 = ‖a‖ := by
   have hs : ‖x (n + 1) + x (n - 1)‖ < ‖a‖ := by
     refine (Padic.nonarchimedean _ _).trans_lt (max_lt ?_ ?_)
-    · have := le_of_bdd ha.le hx hB (n + 1); nlinarith [norm_nonneg (x (n + 1))]
-    · have := le_of_bdd ha.le hx hB (n - 1); nlinarith [norm_nonneg (x (n - 1))]
+    · have := le_of_bdd (by linarith) hx hB (n + 1); nlinarith [norm_nonneg (x (n + 1))]
+    · have := le_of_bdd (by linarith) hx hB (n - 1); nlinarith [norm_nonneg (x (n - 1))]
   have e : x n ^ 2 = a + -(x (n + 1) + x (n - 1)) := by rw [hx]; ring
   rw [← norm_pow, e, Padic.add_eq_max_of_ne (by rw [norm_neg]; exact hs.ne'), norm_neg, max_eq_left hs.le]
 
@@ -242,7 +267,7 @@ theorem Phi_dist (g : ℤ_[2]) (b : ℤ → Bool) {m m' : ℤ → ℤ_[2]} {C : 
   exact (PadicInt.nonarchimedean _ _).trans (max_le ((PadicInt.nonarchimedean _ _).trans (max_le (k _ _) (k _ _))) (k _ _))
 
 open BoundedContinuousFunction in
-/-- `Statement:` every sign sequence has exactly one solution. -/
+/-- `Statement:` for every `g`, every sign sequence has exactly one solution. -/
 theorem existsUnique_m (g : ℤ_[2]) (b : ℤ → Bool) : ∃! m : ℤ → ℤ_[2], ∀ n, m n = Phi g b m n := by
   let T : (ℤ →ᵇ ℤ_[2]) → (ℤ →ᵇ ℤ_[2]) := fun m =>
     ofNormedAddCommGroupDiscrete (Phi g b m) 1 fun _ => PadicInt.norm_le_one _
@@ -455,27 +480,47 @@ theorem full_shift (hc : 4 ≤ ‖c‖) :
 
 end
 
+/-- `Statement:` four steps return a point whose coordinates are `c` or `-c`, for every `c`. -/
+theorem corner_fix {c : ℚ_[2]} {z : ℚ_[2] × ℚ_[2]} (h1 : z.1 = c ∨ z.1 = -c) (h2 : z.2 = c ∨ z.2 = -c) :
+    (F (c ^ 2) ^ (4 : ℤ)) z = z := by
+  have stp : ∀ s t : ℚ_[2], (s = c ∨ s = -c) → F (c ^ 2) (s, t) = (-t, s) := fun s t hs => by
+    show (c ^ 2 - t - s ^ 2, s) = _
+    have : s ^ 2 = c ^ 2 := by rcases hs with rfl | rfl <;> ring
+    rw [this]; congr 1; ring
+  have neg : ∀ t : ℚ_[2], (t = c ∨ t = -c) → (-t = c ∨ -t = -c) := by rintro t (rfl | rfl) <;> simp
+  obtain ⟨u, v⟩ := z
+  show F (c ^ 2) (F (c ^ 2) (F (c ^ 2) (F (c ^ 2) (u, v)))) = _
+  rw [stp u v h1, stp _ _ (neg v h2), stp _ _ (neg u h1), stp _ _ (by simpa using h2)]
+  simp
+
+/-- `Statement:` a point returned by four steps has a bounded full orbit. -/
+theorem mem_J_of_four {a : ℚ_[2]} {z : ℚ_[2] × ℚ_[2]} (h : (F a ^ (4 : ℤ)) z = z) : z ∈ J a := by
+  have hz : ∀ k : ℤ, ((F a ^ (4 : ℤ)) ^ k) z = z := fun k => Function.IsFixedPt.perm_zpow (e := F a ^ (4 : ℤ)) h k
+  refine ⟨‖(F a ^ (0 : ℤ)) z‖ + ‖(F a ^ (1 : ℤ)) z‖ + ‖(F a ^ (2 : ℤ)) z‖ + ‖(F a ^ (3 : ℤ)) z‖, fun n => ?_⟩
+  have e : (F a ^ n) z = (F a ^ (n % 4)) z := by
+    have h1 : F a ^ n = F a ^ (n % 4) * (F a ^ (4 : ℤ)) ^ (n / 4) := by
+      rw [← zpow_mul, ← zpow_add]; congr 1; omega
+    rw [h1, Equiv.Perm.mul_apply, hz]
+  rw [e]
+  have h0 := norm_nonneg ((F a ^ (0 : ℤ)) z)
+  have h1 := norm_nonneg ((F a ^ (1 : ℤ)) z)
+  have h2 := norm_nonneg ((F a ^ (2 : ℤ)) z)
+  have h3 := norm_nonneg ((F a ^ (3 : ℤ)) z)
+  have : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 := by omega
+  rcases this with h | h | h | h <;> rw [h] <;> linarith
+
 /-- `Statement:` for `|a| > 4`: some full orbit is bounded iff `a` is a square. -/
 theorem nonempty_iff {a : ℚ_[2]} (ha : 4 < ‖a‖) : (J a).Nonempty ↔ IsSquare a := by
   constructor
   · rintro ⟨p, B, hB⟩
     exact isSquare_of_bdd ha (orb_rec a p) fun n => (norm_fst_le _).trans (hB n)
   · rintro ⟨c, rfl⟩
-    rw [← sq] at ha ⊢
-    have h2 : 2 < ‖c‖ := by rw [norm_pow] at ha; nlinarith [norm_nonneg c]
-    have hne : c ≠ 0 := norm_ne_zero_iff.1 (by linarith)
-    have h4 : 4 ≤ ‖c‖ := by
-      obtain ⟨k, hk'⟩ : ∃ k : ℤ, ‖c‖ = (2 : ℝ) ^ (-k) := ⟨_, by simpa using Padic.norm_eq_zpow_neg_valuation hne⟩
-      rw [hk'] at h2 ⊢
-      have : (1 : ℤ) < -k := (zpow_lt_zpow_iff_right₀ (one_lt_two : (1 : ℝ) < 2)).1 (by simpa using h2)
-      calc (4 : ℝ) = 2 ^ (2 : ℤ) := by norm_num
-        _ ≤ 2 ^ (-k) := zpow_le_zpow_right₀ one_le_two (by omega)
-    obtain ⟨e, -⟩ := full_shift h4
-    exact ⟨_, (e.symm fun _ => true).2⟩
+    rw [← sq]
+    exact ⟨(c, c), mem_J_of_four (corner_fix (Or.inl rfl) (Or.inl rfl))⟩
 
 end
 
-/-! ### § IV. The size `‖a‖ = 4` -/
+/-! ### § IV. The sizes `‖a‖ ≤ 4` -/
 
 section Four
 variable {a : ℚ_[2]} {x : ℤ → ℚ_[2]}
@@ -484,7 +529,7 @@ variable {a : ℚ_[2]} {x : ℤ → ℚ_[2]}
 theorem norm_eq4 (ha : ‖a‖ = 4) (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2) {B : ℝ} (hB : ∀ n, ‖x n‖ ≤ B) (n : ℤ) :
     ‖x n‖ = 2 := by
   have h2 : ∀ m, ‖x m‖ ≤ 2 := fun m => by
-    have := le_of_bdd ha.ge hx hB m
+    have := le_of_bdd (by linarith) hx hB m
     nlinarith [norm_nonneg (x m)]
   have hs : ‖x (n + 1) + x (n - 1)‖ < ‖a‖ :=
     (Padic.nonarchimedean _ _).trans_lt (by rw [ha]; exact (max_le (h2 _) (h2 _)).trans_lt (by norm_num))
@@ -523,6 +568,28 @@ theorem half_odd {y : ℚ_[2]} : ‖y‖ = 2 ↔ ∃ j : ℤ_[2], 2 * y = 1 + 2 
     rw [norm_mul, n2] at h1
     linarith
 
+/-- `Statement:` if a property `P` implies size at most `M` and passes from `u`, `v` to `a - v - u²`, a point with both
+coordinates in `P` has a bounded full orbit. -/
+theorem mem_J_of_step {P : ℚ_[2] → Prop} {M : ℝ} (hM : ∀ u, P u → ‖u‖ ≤ M)
+    (step : ∀ u v, P u → P v → P (a - v - u ^ 2)) {p : ℚ_[2] × ℚ_[2]} (h1 : P p.1) (h2 : P p.2) : p ∈ J a := by
+  have fwd : ∀ q : ℚ_[2] × ℚ_[2], (P q.1 ∧ P q.2) → (P (F a q).1 ∧ P (F a q).2) :=
+    fun q hq => ⟨step q.1 q.2 hq.1 hq.2, hq.1⟩
+  have bwd : ∀ q : ℚ_[2] × ℚ_[2], (P q.1 ∧ P q.2) → (P ((F a)⁻¹ q).1 ∧ P ((F a)⁻¹ q).2) := by
+    intro q hq
+    refine ⟨hq.2, ?_⟩
+    have := step q.2 q.1 hq.2 hq.1
+    convert this using 1
+    simp [F, Equiv.Perm.inv_def]
+  have all : ∀ n : ℤ, P ((F a ^ n) p).1 ∧ P ((F a ^ n) p).2 := by
+    intro n
+    induction n using Int.induction_on with
+    | zero => exact ⟨h1, h2⟩
+    | succ n ih => rw [F_succ]; exact fwd _ ih
+    | pred n ih =>
+      rw [show (-(n : ℤ) - 1) = -1 + -(n : ℤ) by ring, zpow_add, zpow_neg_one, Equiv.Perm.mul_apply]
+      exact bwd _ ih
+  exact ⟨M, fun n => max_le (hM _ (all n).1) (hM _ (all n).2)⟩
+
 /-- `Statement:` for `4a` equal to `1` modulo `4`, the bounded set is the pairs with both coordinates of size `2`. -/
 theorem J_four (ha : ‖a‖ = 4) (k : ℤ_[2]) (hk : 4 * a = 1 + 4 * (k : ℚ_[2])) :
     J a = {p | ‖p.1‖ = 2 ∧ ‖p.2‖ = 2} := by
@@ -545,24 +612,7 @@ theorem J_four (ha : ‖a‖ = 4) (k : ℤ_[2]) (hk : 4 * a = 1 + 4 * (k : ℚ_[
       have h2 : (2 : ℚ_[2]) ≠ 0 := two_ne_zero
       apply mul_left_cancel₀ h2
       linear_combination hk - 2 * hi - (2 * u + 1 + 2 * (j : ℚ_[2])) * hj
-    have fwd : ∀ q : ℚ_[2] × ℚ_[2], (‖q.1‖ = 2 ∧ ‖q.2‖ = 2) → (‖(F a q).1‖ = 2 ∧ ‖(F a q).2‖ = 2) :=
-      fun q hq => ⟨step q.1 q.2 hq.1 hq.2, hq.1⟩
-    have bwd : ∀ q : ℚ_[2] × ℚ_[2], (‖q.1‖ = 2 ∧ ‖q.2‖ = 2) → (‖((F a)⁻¹ q).1‖ = 2 ∧ ‖((F a)⁻¹ q).2‖ = 2) := by
-      intro q hq
-      refine ⟨hq.2, ?_⟩
-      have := step q.2 q.1 hq.2 hq.1
-      convert this using 2
-      simp [F, Equiv.Perm.inv_def]
-    refine ⟨2, fun n => ?_⟩
-    have all : ∀ n : ℤ, ‖((F a ^ n) p).1‖ = 2 ∧ ‖((F a ^ n) p).2‖ = 2 := by
-      intro n
-      induction n using Int.induction_on with
-      | zero => simpa using hp
-      | succ n ih => rw [F_succ]; exact fwd _ ih
-      | pred n ih =>
-        rw [show (-(n : ℤ) - 1) = -1 + -(n : ℤ) by ring, zpow_add, zpow_neg_one, Equiv.Perm.mul_apply]
-        exact bwd _ ih
-    rw [Prod.norm_def, (all n).1, (all n).2, max_self]
+    exact mem_J_of_step (P := fun u => ‖u‖ = 2) (fun _ h => h.le) step hp.1 hp.2
 
 /-- `Statement:` for `4a` equal to `3` modulo `4`, no full orbit is bounded. -/
 theorem J_four_empty (ha : ‖a‖ = 4) (k : ℤ_[2]) (hk : 4 * a = 3 + 4 * (k : ℚ_[2])) : J a = ∅ := by
@@ -597,6 +647,62 @@ theorem four_cases (ha : ‖a‖ = 4) :
     rw [coe_two'] at this
     linear_combination hm + 2 * this
 
+/-- `Statement:` for `‖a‖ = 2` no full orbit is bounded. -/
+theorem J_two_empty (ha : ‖a‖ = 2) : J a = ∅ := by
+  rw [Set.eq_empty_iff_forall_notMem]
+  rintro p ⟨B, hB⟩
+  have h := le_one_of_bdd (by rw [ha]; norm_num) (orb_rec a p) fun n => (norm_fst_le _).trans (hB n)
+  have e : a = (orb a p (0 + 1) + orb a p (0 - 1)) + orb a p 0 ^ 2 := by rw [orb_rec]; ring
+  have h1 : ‖(orb a p (0 + 1) + orb a p (0 - 1)) + orb a p 0 ^ 2‖ ≤ 1 :=
+    (Padic.nonarchimedean _ _).trans (max_le ((Padic.nonarchimedean _ _).trans (max_le (h _) (h _)))
+      (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (h _)))
+  rw [← e, ha] at h1
+  norm_num at h1
+
+/-- `Statement:` for `‖a‖ ≤ 1` the bounded set is the pairs of 2-adic integers. -/
+theorem J_small (ha : ‖a‖ ≤ 1) : J a = {p | ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1} := by
+  ext p
+  constructor
+  · rintro ⟨B, hB⟩
+    have h := le_one_of_bdd (by linarith) (orb_rec a p) fun n => (norm_fst_le _).trans (hB n)
+    refine ⟨by simpa [orb] using h 0, ?_⟩
+    have := orb_snd a p 0
+    rw [zpow_zero, Equiv.Perm.one_apply] at this
+    rw [this]; exact h _
+  · intro hp
+    refine mem_J_of_step (P := fun u => ‖u‖ ≤ 1) (fun _ h => h) (fun u v hu hv => ?_) hp.1 hp.2
+    have e : a - v - u ^ 2 = (a + -v) + -(u ^ 2) := by ring
+    rw [e]
+    refine (Padic.nonarchimedean _ _).trans (max_le ((Padic.nonarchimedean _ _).trans (max_le ha ?_)) ?_)
+    · rwa [norm_neg]
+    · rw [norm_neg, norm_pow]; exact pow_le_one₀ (norm_nonneg _) hu
+
+/-- `Statement:` `nonempty_iff` needs `4 < ‖a‖`: `5/4` has size `4`, is not a square, and has bounded full orbits. -/
+theorem five_quarters : (J (5 / 4 : ℚ_[2])).Nonempty ∧ ¬ IsSquare (5 / 4 : ℚ_[2]) := by
+  have h4 : ‖(4 : ℚ_[2])‖ = 1 / 4 := by
+    rw [show (4 : ℚ_[2]) = 2 * 2 by norm_num, norm_mul, n2]; norm_num
+  have hh : ‖(2⁻¹ : ℚ_[2])‖ = 2 := by rw [norm_inv, n2, inv_inv]
+  have h5 : ‖(5 : ℚ_[2])‖ = 1 := by
+    rw [show (5 : ℚ_[2]) = 1 + 4 by norm_num,
+      Padic.add_eq_max_of_ne (by rw [h4, norm_one]; norm_num), h4, norm_one]; norm_num
+  have ha : ‖(5 / 4 : ℚ_[2])‖ = 4 := by rw [norm_div, h4, h5]; norm_num
+  refine ⟨⟨(2⁻¹, 2⁻¹), ?_⟩, ?_⟩
+  · rw [J_four ha 1 (by push_cast; norm_num)]; exact ⟨hh, hh⟩
+  · rintro ⟨r, hr⟩
+    have hr2 : ‖r‖ = 2 := by
+      have := congrArg norm hr
+      rw [ha, norm_mul] at this
+      nlinarith [norm_nonneg r]
+    obtain ⟨j, hj⟩ := half_odd.1 hr2
+    have hz : j * j + j = 1 := by
+      apply PadicInt.ext
+      push_cast
+      have : (4 : ℚ_[2]) * ((j : ℚ_[2]) * j + j) = 4 * 1 := by
+        linear_combination (-4 : ℚ_[2]) * hr - (2 * r + 1 + 2 * (j : ℚ_[2])) * hj
+      exact mul_left_cancel₀ (by norm_num) this
+    have := congrArg (PadicInt.toZMod (p := 2)) hz
+    rw [map_add, map_mul, map_one] at this
+    revert this; generalize PadicInt.toZMod (p := 2) j = t; revert t; decide
 
 /-- The map on the bounded set. -/
 noncomputable def S (a : ℚ_[2]) (p : J a) : J a := ⟨F a p, F_mem p.2⟩
@@ -615,12 +721,17 @@ theorem sq_sub_le {u v : ℚ_[2]} (hu : ‖u‖ = 2) (hv : ‖v‖ = 2) : ‖u ^
   rw [sq_sub_sq, norm_mul]
   exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
 
-/-- `Statement:` at `‖a‖ = 4` the map keeps every distance between bounded points. -/
-theorem S_isometry (ha : ‖a‖ = 4) : Isometry (S a) := by
+/-- `Statement:` for `‖a‖ ≤ 4` the map keeps every distance between bounded points. -/
+theorem S_isometry (ha : ‖a‖ ≤ 4) : Isometry (S a) := by
   refine Isometry.of_dist_eq fun p q => ?_
-  have hp := J_norm ha p
-  have hq := J_norm ha q
-  have hs := sq_sub_le hp.1 hq.1
+  have hs : ‖p.1.1 ^ 2 - q.1.1 ^ 2‖ ≤ ‖p.1.1 - q.1.1‖ := by
+    rcases ha.lt_or_eq with ha | ha
+    · have h1 : ∀ r : J a, ‖r.1.1‖ ≤ 1 := fun r => by
+        obtain ⟨B, hB⟩ := r.2
+        exact le_one_of_bdd ha (orb_rec a r.1) (fun n => (norm_fst_le _).trans (hB n)) 0
+      rw [sq_sub_sq, norm_mul]
+      exact mul_le_of_le_one_left (norm_nonneg _) ((Padic.nonarchimedean _ _).trans (max_le (h1 p) (h1 q)))
+    · exact sq_sub_le (J_norm ha p).1 (J_norm ha q).1
   have tri : ∀ s t : ℚ_[2], ‖-s - t‖ ≤ max ‖s‖ ‖t‖ := fun s t => by
     rw [sub_eq_add_neg]; simpa only [norm_neg] using Padic.nonarchimedean (-s) (-t)
   rw [Subtype.dist_eq, Subtype.dist_eq, Prod.dist_eq, Prod.dist_eq]
@@ -635,43 +746,63 @@ theorem S_isometry (ha : ‖a‖ = 4) : Isometry (S a) := by
   · exact max_le (le_max_right _ _) (h2.trans (max_le (le_max_left _ _) (hs.trans (le_max_right _ _))))
 
 open Filter Topology in
-/-- `Statement:` at `‖a‖ = 4` no homeomorphism onto the two-symbol sequences carries the map to the shift. -/
-theorem not_shift (ha : ‖a‖ = 4) :
-    ¬ ∃ e : J a ≃ₜ (ℤ → Bool), ∀ (p : J a) (n : ℤ), e ⟨F a p, F_mem p.2⟩ n = e p (n + 1) := by
+/-- `Statement:` no isometry of a pseudometric space is carried to the two-sided two-symbol shift by a homeomorphism. -/
+theorem isometry_not_shift {X : Type*} [PseudoMetricSpace X] {T : X → X} (hT : Isometry T) :
+    ¬ ∃ e : X ≃ₜ (ℤ → Bool), ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1) := by
   rintro ⟨e, he⟩
   let s : ℤ → Bool := fun n => decide (n = 0)
   let p := e.symm s
   let q := e.symm fun _ => false
-  have it : ∀ (r : J a) (k : ℕ) (n : ℤ), e ((S a)^[k] r) n = e r (n + k) := by
+  have it : ∀ (r : X) (k : ℕ) (n : ℤ), e (T^[k] r) n = e r (n + k) := by
     intro r k
     induction k with
     | zero => intro n; simp
     | succ k ih =>
       intro n
-      rw [Function.iterate_succ_apply']
-      refine (he ((S a)^[k] r) n).trans ?_
-      rw [ih]; push_cast; ring_nf
-  have fixq : ∀ k : ℕ, (S a)^[k] q = q := fun k => e.injective (by funext n; rw [it]; simp [q])
-  have lim : Tendsto (fun k : ℕ => (S a)^[k] p) atTop (𝓝 q) := by
+      rw [Function.iterate_succ_apply', he, ih]; push_cast; ring_nf
+  have fixq : T q = q := e.injective (by funext n; rw [he]; simp [q])
+  have lim : Tendsto (fun k : ℕ => T^[k] p) atTop (𝓝 q) := by
     rw [e.isInducing.tendsto_nhds_iff, tendsto_pi_nhds]
     intro n
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop n.natAbs] with k hk
     have : n + (k : ℤ) ≠ 0 := by omega
     simp [it, p, q, s, this]
-  have hd : ∀ k : ℕ, dist ((S a)^[k] p) q = dist p q := fun k => by
+  have hd : ∀ k : ℕ, dist (T^[k] p) q = dist p q := fun k => by
     induction k with
     | zero => rfl
     | succ k ih =>
       rw [Function.iterate_succ_apply', ← ih]
-      conv_lhs => rw [← fixq 1]
-      exact (S_isometry ha).dist_eq _ q
+      conv_lhs => rw [← fixq]
+      exact hT.dist_eq _ q
   have h0 := (tendsto_iff_dist_tendsto_zero.1 lim)
   simp only [hd] at h0
-  have hpq : p = q := dist_eq_zero.1 (tendsto_nhds_unique tendsto_const_nhds h0)
-  have := congrFun (e.symm.injective hpq) 0
-  simp [s] at this
+  have hpq : dist p q = 0 := tendsto_nhds_unique tendsto_const_nhds h0
+  have := congrFun ((Metric.inseparable_iff.2 hpq).map e.continuous).eq 0
+  simp [p, q, s] at this
 
+/-- `Statement:` for `‖a‖ ≤ 4` no homeomorphism onto the two-symbol sequences carries the map to the shift. -/
+theorem not_shift (ha : ‖a‖ ≤ 4) :
+    ¬ ∃ e : J a ≃ₜ (ℤ → Bool), ∀ (p : J a) (n : ℤ), e ⟨F a p, F_mem p.2⟩ n = e p (n + 1) :=
+  isometry_not_shift (S_isometry ha)
+
+/-- `Statement:` for every `a`: the map on its bounded points is conjugate to the two-sided two-symbol shift iff `a` is the
+square of some `c` with `4 ≤ ‖c‖`. -/
+theorem shift_iff : (∃ e : J a ≃ₜ (ℤ → Bool), ∀ (p : J a) (n : ℤ), e ⟨F a p, F_mem p.2⟩ n = e p (n + 1)) ↔
+    ∃ c : ℚ_[2], a = c ^ 2 ∧ 4 ≤ ‖c‖ := by
+  constructor
+  · intro h
+    have ha : 4 < ‖a‖ := not_le.1 fun hc => not_shift hc h
+    obtain ⟨e, -⟩ := h
+    obtain ⟨c, rfl⟩ := (nonempty_iff ha).1 ⟨_, (e.symm fun _ => true).2⟩
+    refine ⟨c, (sq c).symm, ?_⟩
+    rw [← sq, norm_pow] at ha
+    by_contra hc
+    have := (Padic.norm_le_pow_iff_norm_lt_pow_add_one c 1).2 (by norm_num; exact not_le.1 hc)
+    norm_num at this
+    nlinarith [norm_nonneg c]
+  · rintro ⟨c, rfl, hc⟩
+    exact full_shift hc
 
 end Four
 
@@ -702,13 +833,15 @@ theorem gap_three {a : ℚ_[2]} {x w : ℤ → ℚ_[2]} (hx : ∀ n, x (n + 1) +
   rw [e, norm_mul, norm_neg]
   nlinarith [norm_nonneg (x n - w n)]
 
-/-- `Statement:` over four steps the gap changes by exactly its size, over twelve by at most half of it. -/
+/-- `Statement:` for two orbits, `w` with every term of size `2`, whose gap `N` at times `0` and `-1` is at most `1/2`: over
+four steps the gap changes by exactly `N`, over twelve by at most half of it. -/
 theorem gap_turn {a : ℚ_[2]} {x w : ℤ → ℚ_[2]} (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2)
     (hw : ∀ n, w (n + 1) + w (n - 1) = a - w n ^ 2) (h2 : ∀ n, ‖w n‖ = 2) {N : ℝ} (hN : N ≤ 1 / 2)
-    (h0 : ‖x 0 - w 0‖ ≤ N) (h1 : ‖x (-1) - w (-1)‖ ≤ N)
     (hNe : N = max ‖x 0 - w 0‖ ‖x (-1) - w (-1)‖) :
     max ‖(x 4 - w 4) - (x 0 - w 0)‖ ‖(x 3 - w 3) - (x (-1) - w (-1))‖ = N ∧
       max ‖(x 12 - w 12) - (x 0 - w 0)‖ ‖(x 11 - w 11) - (x (-1) - w (-1))‖ ≤ N / 2 := by
+  have h0 : ‖x 0 - w 0‖ ≤ N := hNe ▸ le_max_left _ _
+  have h1 : ‖x (-1) - w (-1)‖ ≤ N := hNe ▸ le_max_right _ _
   have N0 : 0 ≤ N := (norm_nonneg _).trans h0
   set d : ℤ → ℚ_[2] := fun n => x n - w n with hd
   have key : ∀ n : ℕ, ‖d n‖ ≤ N ∧ ‖d (n - 1)‖ ≤ N ∧ ‖d (n + 1) + d n + d (n - 1)‖ ≤ N / 2 := by
@@ -813,15 +946,7 @@ theorem full_turn (hc : ‖c‖ = 2) {z : ℚ_[2] × ℚ_[2]} (hz : z ∈ J (c ^
   obtain ⟨z1, z2⟩ := J_norm ha ⟨z, hz⟩
   obtain ⟨u, hu, hu'⟩ := near_c hc z1
   obtain ⟨v, hv, hv'⟩ := near_c hc z2
-  have sq : ∀ t : ℚ_[2], (t = c ∨ t = -c) → t ^ 2 = c ^ 2 := by rintro t (rfl | rfl) <;> ring
-  have neg : ∀ t : ℚ_[2], (t = c ∨ t = -c) → (-t = c ∨ -t = -c) := by rintro t (rfl | rfl) <;> simp
-  have stp : ∀ s t : ℚ_[2], (s = c ∨ s = -c) → F (c ^ 2) (s, t) = (-t, s) := fun s t hs => by
-    show (c ^ 2 - t - s ^ 2, s) = _
-    rw [sq s hs]; congr 1; ring
-  have F4 : ∀ q, (F (c ^ 2) ^ (4 : ℤ)) q = F (c ^ 2) (F (c ^ 2) (F (c ^ 2) (F (c ^ 2) q))) := fun q => rfl
-  have w4 : (F (c ^ 2) ^ (4 : ℤ)) (u, v) = (u, v) := by
-    rw [F4, stp u v hu, stp _ _ (neg v hv), stp _ _ (neg u hu), stp _ _ (by simpa using hv)]
-    simp
+  have w4 : (F (c ^ 2) ^ (4 : ℤ)) (u, v) = (u, v) := corner_fix hu hv
   have w12 : (F (c ^ 2) ^ (12 : ℤ)) (u, v) = (u, v) := by
     rw [show (12 : ℤ) = 4 + 4 + 4 by norm_num, zpow_add, zpow_add, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, w4, w4, w4]
   have nu : ∀ t : ℚ_[2], (t = c ∨ t = -c) → ‖t‖ = 2 := by rintro t (rfl | rfl) <;> simp [hc]
@@ -839,7 +964,6 @@ theorem full_turn (hc : ‖c‖ = 2) {z : ℚ_[2] × ℚ_[2]} (hz : z ∈ J (c ^
     rw [zpow_zero, Equiv.Perm.one_apply, zero_sub] at this; exact this.symm
   have hN : ‖z - (u, v)‖ ≤ 1 / 2 := max_le hu' hv'
   have T := gap_turn (orb_rec (c ^ 2) z) (orb_rec (c ^ 2) (u, v)) hwn (N := ‖z - (u, v)‖) hN
-    (by rw [o0, o0]; exact norm_fst_le (z - (u, v))) (by rw [o1, o1]; exact norm_snd_le (z - (u, v)))
     (by rw [o0, o0, o1, o1]; rfl)
   have back : ∀ n : ℤ, (F (c ^ 2) ^ n) (u, v) = (u, v) →
       ‖(F (c ^ 2) ^ n) z - z‖ = max ‖(orb (c ^ 2) z n - orb (c ^ 2) (u, v) n) - (orb (c ^ 2) z 0 - orb (c ^ 2) (u, v) 0)‖
@@ -854,25 +978,15 @@ theorem full_turn (hc : ‖c‖ = 2) {z : ℚ_[2] × ℚ_[2]} (hz : z ∈ J (c ^
   · rw [back 4 w4]; exact T.1
   · rw [back 12 w12]; exact T.2
 
-/-- `Statement:` four steps return a bounded `z` exactly iff both its coordinates are `c` or `-c`. -/
-theorem closed_turn_iff (hc : ‖c‖ = 2) {z : ℚ_[2] × ℚ_[2]} (hz : z ∈ J (c ^ 2)) :
+/-- `Statement:` for `a = c²`, `‖c‖ = 2`: four steps return a point of the plane exactly iff both its coordinates are `c` or
+`-c`. -/
+theorem closed_turn_iff (hc : ‖c‖ = 2) {z : ℚ_[2] × ℚ_[2]} :
     (F (c ^ 2) ^ (4 : ℤ)) z = z ↔ (z.1 = c ∨ z.1 = -c) ∧ (z.2 = c ∨ z.2 = -c) := by
-  constructor
-  · intro h
-    obtain ⟨w, h1, h2, -, -, h4, -⟩ := full_turn hc hz
-    rw [h, sub_self, norm_zero] at h4
-    have : z = w := sub_eq_zero.1 (norm_eq_zero.1 h4.symm)
-    exact this ▸ ⟨h1, h2⟩
-  · rintro ⟨h1, h2⟩
-    have stp : ∀ s t : ℚ_[2], (s = c ∨ s = -c) → F (c ^ 2) (s, t) = (-t, s) := fun s t hs => by
-      show (c ^ 2 - t - s ^ 2, s) = _
-      have : s ^ 2 = c ^ 2 := by rcases hs with rfl | rfl <;> ring
-      rw [this]; congr 1; ring
-    have neg : ∀ t : ℚ_[2], (t = c ∨ t = -c) → (-t = c ∨ -t = -c) := by rintro t (rfl | rfl) <;> simp
-    obtain ⟨u, v⟩ := z
-    show F (c ^ 2) (F (c ^ 2) (F (c ^ 2) (F (c ^ 2) (u, v)))) = _
-    rw [stp u v h1, stp _ _ (neg v h2), stp _ _ (neg u h1), stp _ _ (by simpa using h2)]
-    simp
+  refine ⟨fun h => ?_, fun h => corner_fix h.1 h.2⟩
+  obtain ⟨w, h1, h2, -, -, h4, -⟩ := full_turn hc (mem_J_of_four h)
+  rw [h, sub_self, norm_zero] at h4
+  have : z = w := sub_eq_zero.1 (norm_eq_zero.1 h4.symm)
+  exact this ▸ ⟨h1, h2⟩
 
 end Turn
 
@@ -891,7 +1005,7 @@ theorem quarter_cycle : quarter cornerZero = cornerId ∧ quarter cornerId = cor
     quarter cornerInfty = swap ∧ quarter swap = cornerZero := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> funext x <;> cases x <;> rfl
 
-/-- The two symbols exchanged. -/
+/-- The two places exchanged: the symbol before and the symbol now. -/
 def trade (f : Pole → Pole) : Pole → Pole
   | zero => f infty
   | infty => f zero
@@ -921,15 +1035,48 @@ theorem F_cornerPt (c : ℚ_[2]) (f : Pole → Pole) : F (c ^ 2) (cornerPt c f) 
   show (c ^ 2 - val c (f zero) - val c (f infty) ^ 2, val c (f infty)) = (val c (swap (f zero)), val c (f infty))
   cases f zero <;> cases f infty <;> simp [val, swap]
 
-/-- `Statement:` modulo 8, with `y = 2x` and `u = 4a`: for `u = 1` the next odd term is minus the one before, modulo 4. -/
-theorem turn_square : ∀ p q r : ZMod 8, 2 * (r + p) = 1 - q * q → 4 * q = 4 → 2 * r = 2 * (-p) := by decide
+/-- `Statement:` for every `a`, exchanging the two coordinates, the term now and the term before, turns the map into its
+inverse. -/
+theorem flip_F (a : ℚ_[2]) : Equiv.prodComm ℚ_[2] ℚ_[2] * F a * Equiv.prodComm ℚ_[2] ℚ_[2] = (F a)⁻¹ := by
+  ext p <;> rfl
 
-/-- `Statement:` modulo 8: for `u = 5` the next odd term equals the one before, modulo 4. -/
+/-- `Statement:` exchanging the two names, `c` and `-c`, commutes with `quarter`. -/
+theorem quarter_names (f : Pole → Pole) : quarter (swap ∘ f) = swap ∘ quarter f := by
+  funext x; cases x <;> rfl
+
+/-- `Statement:` in `ZMod 8`: from `2 (r + p) = 1 - q²`, `2r = -2p`. `Reading:` with `q = 2x` at one time, `p` and `r` before
+and after it, and `4a = 1` modulo `8`, the next odd term is minus the one before, modulo `4`; the link to `orb` is not proved. -/
+theorem turn_square : ∀ p q r : ZMod 8, 2 * (r + p) = 1 - q * q → 4 * q = 4 → 2 * r = 2 * (-p) := by
+  decide
+
+/-- `Statement:` in `ZMod 8`: from `2 (r + p) = 5 - q²`, with `p` and `q` odd, `2r = 2p`. `Reading:` for `4a = 5` modulo `8`
+the next odd term equals the one before, modulo `4`; the link to `orb` is not proved. -/
 theorem swap_nonsquare : ∀ p q r : ZMod 8, 2 * (r + p) = 5 - q * q → 4 * q = 4 → 4 * p = 4 → 2 * r = 2 * p := by
   decide
 
-
 end Corners
+
+/-! ### § VII. Two earlier horseshoes in these coordinates -/
+
+/-- `Statement:` over a field where `2 ≠ 0`, the affine change `x = 1/2 - u/β`, `y = 1/2 - v/β` carries
+`(x, y) ↦ (α y + β (x² - x), x)` to `(u, v) ↦ (A + α v - u², u)` with `A = β²/4 + β (1 - α)/2`. -/
+theorem horseshoe_coords {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (α β u v : K) (hβ : β ≠ 0) :
+    α * (1 / 2 - v / β) + β * ((1 / 2 - u / β) ^ 2 - (1 / 2 - u / β)) =
+      1 / 2 - (β ^ 2 / 4 + β * (1 - α) / 2 + α * v - u ^ 2) / β := by
+  have h4 : (4 : K) ≠ 0 := by
+    have : (4 : K) = 2 * 2 := by norm_num
+    rw [this]; exact mul_ne_zero h2 h2
+  field_simp; ring
+
+/-- `Statement:` over `ℚ_[2]`, for `‖β‖ = 2` and `‖α‖ ≤ 1` that constant `A` has size `16`. -/
+theorem horseshoe_size {α β : ℚ_[2]} (hα : ‖α‖ ≤ 1) (hβ : ‖β‖ = 2) : ‖β ^ 2 / 4 + β * (1 - α) / 2‖ = 16 := by
+  have h4 : ‖(4 : ℚ_[2])‖ = 1 / 4 := by
+    rw [show (4 : ℚ_[2]) = 2 * 2 by norm_num, norm_mul, n2]; norm_num
+  have h1 : ‖β ^ 2 / 4‖ = 16 := by rw [norm_div, norm_pow, hβ, h4]; norm_num
+  have h3 : ‖1 - α‖ ≤ 1 := sub_le' (by simp) hα
+  have h5 : ‖β * (1 - α) / 2‖ ≤ 4 := by
+    rw [norm_div, norm_mul, hβ, n2, div_inv_eq_mul]; linarith
+  rw [Padic.add_eq_max_of_ne (by rw [h1]; linarith), h1, max_eq_left (by linarith)]
 
 end ZeroParadox.HenonTwo
 
@@ -939,8 +1086,11 @@ open ZeroParadox.HenonTwo
 #print axioms norm_two'
 #print axioms add_half
 #print axioms sq_one_add
+#print axioms two_le
 #print axioms grow
+#print axioms bdd_or
 #print axioms le_of_bdd
+#print axioms le_one_of_bdd
 #print axioms norm_eq
 #print axioms isSquare_of_bdd
 #print axioms F
@@ -985,19 +1135,27 @@ open ZeroParadox.HenonTwo
 #print axioms cont_sym
 #print axioms F_mem
 #print axioms full_shift
+#print axioms corner_fix
+#print axioms mem_J_of_four
 #print axioms nonempty_iff
 #print axioms norm_eq4
 #print axioms coe_two'
 #print axioms n2
 #print axioms half_odd
+#print axioms mem_J_of_step
 #print axioms J_four
 #print axioms J_four_empty
 #print axioms four_cases
+#print axioms J_two_empty
+#print axioms J_small
+#print axioms five_quarters
 #print axioms S
 #print axioms J_norm
 #print axioms sq_sub_le
 #print axioms S_isometry
+#print axioms isometry_not_shift
 #print axioms not_shift
+#print axioms shift_iff
 #print axioms add_le'
 #print axioms sub_le'
 #print axioms gap_three
@@ -1013,7 +1171,11 @@ open ZeroParadox.HenonTwo
 #print axioms val
 #print axioms cornerPt
 #print axioms F_cornerPt
+#print axioms flip_F
+#print axioms quarter_names
 #print axioms turn_square
 #print axioms swap_nonsquare
+#print axioms horseshoe_coords
+#print axioms horseshoe_size
 
 end PurityCheck

@@ -5799,9 +5799,10 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 /-! ### § XLV. The Hénon map over the 2-adic numbers -/
 -- Reading: INVARIANT — the results are in `ZeroParadox/Valuation/HenonTwo.lean`; credits and what is
 -- not proved in `ZeroParadox/Valuation/HenonTwo.md`.
-#check @ZeroParadox.HenonTwo.full_shift     -- Statement: for `4 ≤ ‖c‖`, the points with bounded full orbit under `(x, y) ↦ (c² - y - x², x)` are homeomorphic to the two-sided sequences of two symbols, the map acting as the shift; for `4 < ‖a‖` such points exist iff `a` is a square (`nonempty_iff`)
-#check @ZeroParadox.HenonTwo.not_shift      -- Statement: for `‖a‖ = 4` no homeomorphism carries the map on the bounded points to that shift; it keeps every distance there (`S_isometry`)
+#check @ZeroParadox.HenonTwo.shift_iff      -- Statement: for every `a`, the map `(x, y) ↦ (a - y - x², x)` on its points with bounded full orbit is conjugate, by a homeomorphism, to the shift on two-sided sequences of two symbols iff `a = c²` with `4 ≤ ‖c‖`
+#check @ZeroParadox.HenonTwo.S_isometry     -- Statement: for `‖a‖ ≤ 4` the map keeps every distance between those points; the set itself, by size: `J_four`, `J_four_empty`, `J_two_empty`, `J_small`
 #check @ZeroParadox.HenonTwo.full_turn      -- Statement: for `‖c‖ = 2`, `a = c²`, four steps move a bounded point by exactly its distance from one of the four points with coordinates `±c`, twelve by at most half of it
 #check @ZeroParadox.HenonTwo.F_cornerPt     -- Statement: on those four points one step is `quarter`, a cycle of length four through the four corners (`quarter_cycle`)
+#check @ZeroParadox.HenonTwo.flip_F         -- Statement: for every `a`, exchanging the two coordinates turns the map into its inverse
 
 end DieCannotBeIndex

@@ -57,6 +57,19 @@ The index above is where the precise line between proved and conjectural is kept
 
 TITLE_RE = re.compile(r"^#\s+(.+?)\s*$")
 
+def shared_page(dp, files, rel):
+    """(page, title) for the first `.md` in this folder whose head says it rides along with `rel`, else None."""
+    for fn in sorted(files):
+        if not fn.endswith(".md"):
+            continue
+        with open(os.path.join(dp, fn), encoding="utf-8") as g:
+            head = [ln.rstrip("\n") for ln in g][:8]
+        text = " ".join(head)
+        if "ride-along" in text.lower() and f"`{rel}`" in text[text.lower().index("ride-along"):].split(". ")[0]:
+            title = next((m.group(1) for m in map(TITLE_RE.match, head) if m), fn)
+            return os.path.relpath(os.path.join(dp, fn), REPO).replace(os.sep, "/"), title
+    return None
+
 def scan():
     """Return {folder: [(relpath, title, ride)]}."""
     out = {}
@@ -114,6 +127,8 @@ def scan():
                             mtitle = m.group(1)
                             break
                 ride = (mrel, mtitle or os.path.basename(md))
+            else:                                  # a page beside it that names this file as one of its companions
+                ride = shared_page(dp, files, rel)
             out.setdefault(folder, []).append((rel, title or fn, ride))
     return out
 
