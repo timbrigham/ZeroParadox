@@ -21,8 +21,9 @@ coordinate distances.
   on `J a` is conjugate to the shift (`full_shift`); the conjugacy built in the proof is `sym`, whose symbol at time `n`
   says whether the orbit is nearer `c` than `-c`.
 - For `‖a‖ ≤ 4` (§ IV): the map keeps every distance between points of `J a` (`S_isometry`), and no isometry, nor any
-  map that increases no distance, is conjugate to that shift (`isometry_not_shift`, `nonexpanding_not_shift`). The set
-  `J a`, by size:
+  map that increases no distance, is conjugate to that shift (`isometry_not_shift`, `nonexpanding_not_shift`). The second
+  statement holds for every T0 alphabet with two or more symbols, and for the shift on one-sided sequences too
+  (`nonexpanding_not_one_sided`). The set `J a`, by size:
   - `‖a‖ = 4`: `4a` is `1` or `3` modulo `4` (`four_cases`). In the first case `J a` is the set of pairs with both
     coordinates of size `2` (`J_four`); in the second it is empty (`J_four_empty`). The first case contains nonsquares,
     `5/4` for one (`five_quarters`).
@@ -115,8 +116,11 @@ One variable:
 Maps that increase no distance:
 
 - H. Freudenthal and W. Hurewicz, "Dehnungen, Verkürzungen, Isometrien", Fund. Math. 26 (1936), 120–122, Satz Ib: in a
-  totally bounded metric space, a map that increases no distance and has dense image is an isometry. For metric spaces
-  `nonexpanding_not_shift` follows from it and `isometry_not_shift`; the proof here is direct.
+  totally bounded metric space, a map that increases no distance and has dense image is an isometry. For a metric space and
+  the two-sided shift on two symbols, `nonexpanding_not_shift` follows from it and `isometry_not_shift`; the proof here is
+  direct.
+- M. Foreman and B. Weiss, "Odometer Based Systems", arXiv:2009.10162, Proposition 14: an isometry of an infinite compact
+  metric space is not expansive, and the shift on a compact two-sided subshift is. They call the first part trivial.
 
 In Lean:
 
@@ -147,9 +151,15 @@ In Lean:
   `isometry_not_shift` here does not use expansiveness.
 - TauCeti, at the same commit, `TauCeti/Dynamics/Entropy/Equicontinuous.lean`,
   `coverEntropy_univ_eq_zero_of_lipschitzWith_one`: a map of a nonempty compact space that increases no distance has
-  topological entropy `0`; and `TauCeti/Dynamics/Entropy/FullShift.lean`, `coverEntropy_shift_int`: the two-sided full
-  shift on a finite alphabet has the logarithm of the number of symbols. Together they are another route to
-  `nonexpanding_not_shift`.
+  topological entropy `0`; and `TauCeti/Dynamics/Entropy/FullShift.lean`, `coverEntropy_shift_int` and
+  `coverEntropy_shift_nat`: the two-sided and the one-sided full shift on a finite discrete alphabet have the logarithm of
+  the number of symbols. With the invariance of topological entropy under conjugacy, they are another route to
+  `nonexpanding_not_shift` and `nonexpanding_not_one_sided` for those alphabets.
+- google-deepmind/formal-papers at commit `da9b15a`, `PaperLib/Dynamics/Topological/Expansivity.lean`,
+  `isPositivelyExpansive_oneSidedShift`: the one-sided shift on a discrete alphabet is positively expansive for the usual
+  metric; and `isPositivelyExpansive_iff_of_homeomorph_compactSpace`: on compact spaces a conjugacy keeps that property.
+  A positively expansive map that increases no distance keeps distinct points a fixed distance apart, so a compact space
+  that has one is finite. That is a third route to `nonexpanding_not_one_sided`, for a finite discrete alphabet.
 - cmu-l3/reuF2F at commit `230023d`, `lean/reuF2F/allen2018non.lean`: defines `(x, y) ↦ (a + b y - x², x)`, `b ≠ 0`,
   over a field and its filled Julia set over a normed field, and states Conjecture 1 of Allen, DeMark and Petsche with
   the proof left as `sorry`.
