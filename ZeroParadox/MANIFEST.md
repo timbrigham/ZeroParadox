@@ -41,6 +41,7 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Order/Atlas.lean` - The atlas: the category of elements of a functor out of the free category on named generators
   - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasDie.lean` - The atlas and the die: two representations, related
+  - ride-along docs: `ZeroParadox/Order/Atlas.md` - The atlas: prior art, controls and fences
 - `ZeroParadox/Order/AtlasTower.lean` - Towers as atlases: the gluing, the sections, and the p-adic instance
   - ride-along docs: `ZeroParadox/Order/AtlasTower.md` - Towers as atlases: prior art, controls and fences
 - `ZeroParadox/Order/ChoiceFreeWithTop.lean` - Choice-free orders on `WithTop α` and `WithBot α`

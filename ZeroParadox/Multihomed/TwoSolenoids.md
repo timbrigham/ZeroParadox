@@ -11,7 +11,8 @@ The carrier is Mathlib's unit sphere of `EuclideanSpace ℂ (Fin 2)`, a round 3-
 `F c = R * G c`.
 The two solid rings are `|a| ≤ |b|` (`inner`) and `|b| ≤ |a|` (`outer`). The pulling set `pull c` is what is
 left of the first after every number of steps of `F c`; the pushing set `push c` is what is left of the second
-after every number of steps of its inverse. For `1 < c` they are, in the standard terms, an attractor and a repeller.
+after every number of steps of its inverse. For `1 < c` they are, in the standard terms, an attractor and a repeller
+(`F_inner`, `one_flip`).
 
 - § I. For any two involutions `R` and `g` of a type, `R` conjugates `R * g` to its inverse
   (`flip_reverses`), and carries the core of a set `N` onto the core of `R '' N` for the inverse map
@@ -36,8 +37,8 @@ after every number of steps of its inverse. For `1 < c` they are, in the standar
 `Reading:` INVERSION. For `1 < c` the flip exchanges two disjoint sets; it is, one level down, the exchange of `0` and
 `∞` on `OnePoint ℂ`. It does not identify them.
 
-Not proved here: that the cores are solenoids for `1 < c < 2`; that `F c` is conjugate to one of the maps
-of the prior art below.
+Not proved here: that the cores are solenoids for `1 < c < 2`; that the cores are hyperbolic; that `F c` is
+conjugate to one of the maps of the prior art below.
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -53,12 +54,18 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
   of the 3-sphere, a conjugate of that swap composed with a rotation, has one attracting and one repelling
   solenoid, and "is conjugate to its inverse" (Proposition 4.3). Here: a closed formula on
   the round sphere, and ranges of `c`.
+- J. H. Hubbard and R. W. Oberste-Vorth, "Linked Solenoid Mappings and the Non-Transversality Locus Invariant",
+  Indiana Univ. Math. J. 50 (2001), 553–566. The name "linked solenoid mapping" for a homeomorphism of the
+  3-sphere with an attracting and a repelling solenoid in the two solid tori that cut the sphere (§ 2), and
+  an "almost explicit construction" of standard ones on the unit sphere of `ℂ²` (§ 4); the map exchanging the
+  two solid tori comes from an existence lemma (Lemma 4.5).
 - The flip is the classical one. For maps `(x, y) ↦ (p(x) - y, x)` the swap `(x, y) ↦ (y, x)` conjugates the map
   to its inverse: R. Dujardin and C. Favre, arXiv:1405.1377, § 7. The same map, with the coordinates exchanged, as the
   swap after a second involution, the shape of `F c = R * G c`: J. Déserti, arXiv:1708.01569, Lemma 4.6; A. Gómez
   and J. D. Meiss, "Reversible polynomial automorphisms of the plane: the involutory case", Phys. Lett. A 312
   (2003), 49–58, pages 51 and 55. With a general
-  function in place of the polynomial: M. Gonchenko, S. Gonchenko and K. Safonov, arXiv:2006.02542, § 2.
+  function in place of the polynomial, in the exchanged coordinates: M. Gonchenko, S. Gonchenko and K. Safonov,
+  arXiv:2006.02542, § 2.
 - The same reversal in Lean, for a map of real 4-space: google-deepmind/formal-papers-2025 at commit `2b76ada`,
   `arxiv/2509.08251/Papers/arxiv_2509_08251/HenonMaps.lean`, `henonMapIIIInv_eq_swap_conj`.
 - J. Hubbard, P. Papadopol and V. Veselov, arXiv:math/9709227, Theorem XI.1: a composition of Hénon mappings
@@ -105,13 +112,14 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
 - An attractor-repeller pair, after C. Conley: M. R. Razvan, arXiv:math/0009184, § 2 for the definition and
   Lemma 3.1 for a uniform form of the convergence, for flows on metric spaces.
 - Mathlib, `Mathlib/Dynamics/OmegaLimit.lean`: `eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset`,
-  the convergence for points already in the compact set.
+  in a Hausdorff space, a set eventually carried into a compact set is eventually carried into every open set around its
+  omega-limit set.
 
 § IV, the attractor `pull c` as the dyadic solenoid:
 
 - Hubbard and Oberste-Vorth, the paper above, Theorem 3.1 and Proposition 3.6: for a map of degree `d` of a solid
   torus, a circle-valued function carried to its `d`-th power by the map; for their solenoidal mappings, the
-  values of that function at the past times give a homeomorphism from the attractor to the inverse limit. `ang_F`
+  values of that function along the orbit give a homeomorphism from the attractor to the inverse limit. `ang_F`
   and `code` are that construction for `F c`, with `d = 2`.
 - google-deepmind/formal-papers-2024 at commit `386f845`,
   `arxiv/2411.14297/Papers/arxiv_2411_14297/SolenoidMap.lean`, formalizing I. del Amo,
