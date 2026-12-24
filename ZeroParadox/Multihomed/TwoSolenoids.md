@@ -11,7 +11,7 @@ The carrier is Mathlib's unit sphere of `EuclideanSpace ℂ (Fin 2)`, a round 3-
 `F c = R * G c`.
 The two solid rings are `|a| ≤ |b|` (`inner`) and `|b| ≤ |a|` (`outer`). The pulling set `pull c` is what is
 left of the first after every number of steps of `F c`; the pushing set `push c` is what is left of the second
-after every number of steps of its inverse.
+after every number of steps of its inverse. For `1 < c` they are, in the standard terms, an attractor and a repeller.
 
 - § I. For any two involutions `R` and `g` of a type, `R` conjugates `R * g` to its inverse
   (`flip_reverses`), and carries the core of a set `N` onto the core of `R '' N` for the inverse map
@@ -33,7 +33,7 @@ after every number of steps of its inverse.
 - § VI. For `c ≠ 0`, `F c` is not smooth: it takes some smooth curve to one with no derivative at a point
   (`F_not_smooth`).
 
-`Reading:` INVERSION. The flip exchanges two disjoint sets and is, one level down, the exchange of `0` and
+`Reading:` INVERSION. For `1 < c` the flip exchanges two disjoint sets; it is, one level down, the exchange of `0` and
 `∞` on `OnePoint ℂ`. It does not identify them.
 
 Not proved here: that the cores are solenoids for `1 < c < 2`; that `F c` is conjugate to one of the maps
@@ -54,9 +54,10 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
   solenoid, and "is conjugate to its inverse" (Proposition 4.3). Here: a closed formula on
   the round sphere, and ranges of `c`.
 - The flip is the classical one. For maps `(x, y) ↦ (p(x) - y, x)` the swap `(x, y) ↦ (y, x)` conjugates the map
-  to its inverse: A. Gómez and J. D. Meiss, "Reversible polynomial automorphisms of the plane: the involutory
-  case", Phys. Lett. A 312 (2003), 49–58, page 50; R. Dujardin and C. Favre, arXiv:1405.1377, § 7. The same map as the swap
-  after a second involution, the shape of `F c = R * G c`: J. Déserti, arXiv:1708.01569, Lemma 4.6. With a general
+  to its inverse: R. Dujardin and C. Favre, arXiv:1405.1377, § 7. The same map, with the coordinates exchanged, as the
+  swap after a second involution, the shape of `F c = R * G c`: J. Déserti, arXiv:1708.01569, Lemma 4.6; A. Gómez
+  and J. D. Meiss, "Reversible polynomial automorphisms of the plane: the involutory case", Phys. Lett. A 312
+  (2003), 49–58, pages 51 and 55. With a general
   function in place of the polynomial: M. Gonchenko, S. Gonchenko and K. Safonov, arXiv:2006.02542, § 2.
 - The same reversal in Lean, for a map of real 4-space: google-deepmind/formal-papers-2025 at commit `2b76ada`,
   `arxiv/2509.08251/Papers/arxiv_2509_08251/HenonMaps.lean`, `henonMapIIIInv_eq_swap_conj`.
@@ -73,8 +74,8 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
   built from `(r, θ, φ) ↦ (1/r, θ, φ)` (Proposition 1.3). His maps are smooth; `F c` is not for `c ≠ 0`
   (`F_not_smooth`).
 - J. C. Gibbons, "A note on one-dimensional attracting sets in the three-sphere", Proc. AMS 31 (1972),
-  620–622: when the non-wandering set is zero- and one-dimensional sinks and sources, it is one sink and one
-  source of the same dimension.
+  620–622: for a diffeomorphism satisfying Smale's axioms A and B whose non-wandering set consists of zero- and
+  one-dimensional sinks and sources, that set is one sink and one source of the same dimension.
 - S. Smale, "Differentiable dynamical systems", Bull. AMS 73 (1967), 747–817, p. 788: from an
   expanding endomorphism of a compact manifold `M`, an attractor `⋂ hᵐ(D × M)` with a hyperbolic structure,
   locally the product of a Cantor set and a manifold. The figure there is the case `z ↦ z²` on the circle: a solid
@@ -99,7 +100,14 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
   `TauCeti.conj_mul_eq_inv_of_mul_self_eq_one` has the content of `flip_reverses`, and
   `TauCeti.semiconjBy_mul_zpow_neg_of_mul_self_eq_one` that of `flip_pow`.
 
-§ IV, the attractor as the dyadic solenoid:
+§ II, the core that draws points in:
+
+- An attractor-repeller pair, after C. Conley: M. R. Razvan, arXiv:math/0009184, § 2 for the definition and
+  Lemma 3.1 for a uniform form of the convergence, for flows on metric spaces.
+- Mathlib, `Mathlib/Dynamics/OmegaLimit.lean`: `eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset`,
+  the convergence for points already in the compact set.
+
+§ IV, the attractor `pull c` as the dyadic solenoid:
 
 - Hubbard and Oberste-Vorth, the paper above, Theorem 3.1 and Proposition 3.6: for a map of degree `d` of a solid
   torus, a circle-valued function carried to its `d`-th power by the map; for their solenoidal mappings, the
