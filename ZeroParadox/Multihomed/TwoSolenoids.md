@@ -9,6 +9,9 @@ The carrier is Mathlib's unit sphere of `EuclideanSpace ℂ (Fin 2)`, a round 3-
 `(a, b)`. Two involutions act on it: `R` swaps the coordinates, and `G c` sends `(a, b)` to
 `(-a - 2c b²/‖b‖, b)` divided by its norm, the middle term being `0` at `b = 0`. The motion is
 `F c = R * G c`.
+The two solid rings are `|a| ≤ |b|` (`inner`) and `|b| ≤ |a|` (`outer`). The pulling set `pull c` is what is
+left of the first after every number of steps of `F c`; the pushing set `push c` is what is left of the second
+after every number of steps of its inverse.
 
 - § I. For any two involutions `R` and `g` of a type, `R` conjugates `R * g` to its inverse
   (`flip_reverses`), and carries the core of a set `N` onto the core of `R '' N` for the inverse map
@@ -48,14 +51,21 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
   dynamical space", Publ. Math. IHÉS 79 (1994), 5–46, doi:10.1007/bf02698886, pages 20–23. The closest
   prior art. The unit sphere of `ℂ²` is two solid tori exchanged by `(u, v) ↦ (v, u)`; a homeomorphism `h_d`
   of the 3-sphere, a conjugate of that swap composed with a rotation, has one attracting and one repelling
-  solenoid, and "is conjugate to its inverse" (Proposition 4.3). That the conjugating map can be taken to be
-  an involution is not stated there. Here: a closed formula on the round sphere, with the coordinate swap
-  itself conjugating `F c` to its inverse, and ranges of `c`.
+  solenoid, and "is conjugate to its inverse" (Proposition 4.3). Here: a closed formula on
+  the round sphere, and ranges of `c`.
+- The flip is the classical one. For maps `(x, y) ↦ (p(x) - y, x)` the swap `(x, y) ↦ (y, x)` conjugates the map
+  to its inverse: A. Gómez and J. D. Meiss, "Reversible polynomial automorphisms of the plane: the involutory
+  case", Phys. Lett. A 312 (2003), 49–58, page 50; R. Dujardin and C. Favre, arXiv:1405.1377, § 7. The same map as the swap
+  after a second involution, the shape of `F c = R * G c`: J. Déserti, arXiv:1708.01569, Lemma 4.6. With a general
+  function in place of the polynomial: M. Gonchenko, S. Gonchenko and K. Safonov, arXiv:2006.02542, § 2.
+- The same reversal in Lean, for a map of real 4-space: google-deepmind/formal-papers-2025 at commit `2b76ada`,
+  `arxiv/2509.08251/Papers/arxiv_2509_08251/HenonMaps.lean`, `henonMapIIIInv_eq_swap_conj`.
 - J. Hubbard, P. Papadopol and V. Veselov, arXiv:math/9709227, Theorem XI.1: a composition of Hénon mappings
   extends to a 3-sphere at infinity, with an attracting and a repelling solenoid, the map conjugate to the
-  shift on one and to its inverse on the other. That is the shape of § IV. In the coordinates `x = b`, `y = a`,
-  `F c` is `(x, y) ↦ (-2c x²/‖x‖ - y, x)` divided by its norm (`zb_F`, `za_F`), the form
-  `(x, y) ↦ (p(x) - a y, x)` of a Hénon mapping with `a = 1` and `-2c x²/‖x‖` in place of the polynomial.
+  shift on one and to its inverse on the other. That is the shape of § IV. Writing `x` for the second
+  coordinate and `y` for the first, `F c` is `(x, y) ↦ (-2c x²/‖x‖ - y, x)` divided by its norm (`zb_F`, `za_F`):
+  the form `(x, y) ↦ (p(x) - δ y, x)` of a Hénon mapping, with `δ = 1` and `-2c x²/‖x‖` in place of the polynomial.
+  The map `x ↦ x²/‖x‖` (`dbl`) is the winding map of A. Fletcher and D. Goodman, arXiv:1006.0622, Example 4.1.
   Not proved here: that `F c` is conjugate to one of their maps.
 - J. C. Gibbons, "One-dimensional basic sets in the three-sphere", Trans. AMS 164 (1972), 163–178.
   Diffeomorphisms of the 3-sphere with one solenoid as source and one as sink (Theorem 3.5), the double
@@ -65,8 +75,10 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
 - J. C. Gibbons, "A note on one-dimensional attracting sets in the three-sphere", Proc. AMS 31 (1972),
   620–622: when the non-wandering set is zero- and one-dimensional sinks and sources, it is one sink and one
   source of the same dimension.
-- S. Smale, "Differential dynamical systems", Bull. AMS 73 (1967), 747–817 (text not read): cited by
-  Hubbard and Oberste-Vorth for solenoids as hyperbolic attractors in the 3-sphere.
+- S. Smale, "Differentiable dynamical systems", Bull. AMS 73 (1967), 747–817, p. 788: from an
+  expanding endomorphism of a compact manifold `M`, an attractor `⋂ hᵐ(D × M)` with a hyperbolic structure,
+  locally the product of a Cantor set and a manifold. The figure there is the case `z ↦ z²` on the circle: a solid
+  torus and its image, winding twice inside it.
 - B. Jiang, Y. Ni and S. Wang, "3-manifolds that admit knotted solenoids as attractors",
   arXiv:math/0403427, Theorem 2: a closed orientable 3-manifold has a diffeomorphism whose non-wandering
   set is a union of finitely many Smale solenoids iff it is a lens space `L(p, q)` with `p ≠ 0`, and the
@@ -74,8 +86,8 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
   the case `p = 1`. Their introduction credits the 2-adic solenoid to Vietoris, 1927.
 - N. Isaenkova and E. Zhuzhoma, arXiv:1405.5064, Theorem 3: a family of diffeomorphisms of the 3-sphere
   starting from one with a solenoid attractor and a solenoid repeller.
-- T. Medvedev and O. Pochinka, Chaos 36 (2026) 063107, doi:10.1063/5.0329480 (abstract only): on the
-  3-sphere, every such map is associated with an exchangeable braid.
+- T. Medvedev and O. Pochinka, Chaos 36 (2026) 063107, doi:10.1063/5.0329480 (abstract only): a
+  diffeomorphism of the 3-sphere whose source and sink are Smale solenoids is associated with an exchangeable braid.
 
 § I, two involutions:
 
@@ -89,6 +101,10 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
 
 § IV, the attractor as the dyadic solenoid:
 
+- Hubbard and Oberste-Vorth, the paper above, Theorem 3.1 and Proposition 3.6: for a map of degree `d` of a solid
+  torus, a circle-valued function carried to its `d`-th power by the map; for their solenoidal mappings, the
+  values of that function at the past times give a homeomorphism from the attractor to the inverse limit. `ang_F`
+  and `code` are that construction for `F c`, with `d = 2`.
 - google-deepmind/formal-papers-2024 at commit `386f845`,
   `arxiv/2411.14297/Papers/arxiv_2411_14297/SolenoidMap.lean`, formalizing I. del Amo,
   G. Datseris and M. Holland, arXiv:2411.14297: in Lean, the attractor of a map of a solid torus is

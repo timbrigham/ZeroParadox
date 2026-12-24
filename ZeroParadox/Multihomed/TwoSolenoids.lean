@@ -206,7 +206,7 @@ theorem isometry_flipR : Isometry flipR := by
     Fin.sum_univ_two, Fin.sum_univ_two, add_comm]
   rfl
 
-/-- `Statement:` `b² / ‖b‖`: the angle doubled, the norm kept. -/
+/-- `Statement:` `b² / ‖b‖`, the winding map: the angle doubled, the norm kept. -/
 noncomputable def dbl (b : ℂ) : ℂ := b ^ 2 / (‖b‖ : ℂ)
 
 /-- `Statement:` `dbl` keeps the norm. -/
@@ -452,7 +452,7 @@ theorem shear_eq {p : Sph} (h : zb p ≠ 0) :
   have := dbl_ne h
   rw [shear, U]; field_simp; ring
 
-/-- `Statement:` the disk coordinate after one step. -/
+/-- `Statement:` for `2 ≤ c`, the disk coordinate after one step. -/
 theorem U_F (hc : 2 ≤ c) {p : Sph} (hp : p ∈ inner) :
     U (F c p) = ((phase p : ℂ)⁻¹) ^ 3 *
       ((‖U p + 2 * (c : ℂ)‖ : ℂ) / (U p + 2 * (c : ℂ)) ^ 2) := by
@@ -471,7 +471,7 @@ theorem U_F (hc : 2 ≤ c) {p : Sph} (hp : p ∈ inner) :
   generalize U p + 2 * (c : ℂ) = x at *
   field_simp
 
-/-- `Statement:` the direction after one step: doubled, and turned by `π + eps`. -/
+/-- `Statement:` for `2 ≤ c`, the direction after one step: doubled, and turned by `π + eps`. -/
 theorem phase_F (hc : 2 ≤ c) (hF : F c '' inner ⊆ inner) {p : Sph} (hp : p ∈ inner) :
     phase (F c p) = Circle.exp (Real.pi + eps c p) * phase p ^ 2 := by
   have hw := b_ne hp
@@ -585,7 +585,7 @@ theorem cont_phase : ContinuousOn phase inner := by
   refine ContinuousOn.div (by fun_prop) (by fun_prop) fun p hp => ?_
   exact_mod_cast norm_ne_zero_iff.2 (b_ne hp)
 
-/-- `Statement:` `eps` is continuous on the inner ring. -/
+/-- `Statement:` for `2 ≤ c`, `eps` is continuous on the inner ring. -/
 theorem cont_eps (hc : 2 ≤ c) : ContinuousOn (eps c) inner := by
   intro p hp
   have h : U p + 2 * (c : ℂ) ∈ Complex.slitPlane :=
@@ -594,13 +594,13 @@ theorem cont_eps (hc : 2 ≤ c) : ContinuousOn (eps c) inner := by
     (cont_U p hp).add continuousWithinAt_const
   exact ContinuousAt.comp_continuousWithinAt (g := Complex.arg) (Complex.continuousAt_arg h) hu
 
-/-- `Statement:` `corr` is continuous on the inner ring. -/
+/-- `Statement:` for `2 ≤ c`, `corr` is continuous on the inner ring. -/
 theorem cont_corr (hc : 2 ≤ c) : ContinuousOn (corr c) inner := by
   refine continuousOn_tsum (fun k => ?_) (hasSum_half Real.pi).summable fun k p _ => term_le p k
   exact ((cont_eps hc).comp (cont_pow k).continuousOn
     fun p hp => pow_mem (F_inner_sub c (by linarith)) k p hp).div_const _
 
-/-- `Statement:` the corrected angle is continuous on the inner ring. -/
+/-- `Statement:` for `2 ≤ c`, the corrected angle is continuous on the inner ring. -/
 theorem cont_ang (hc : 2 ≤ c) : ContinuousOn (ang c) inner :=
   (Circle.exp.continuous.comp_continuousOn (continuousOn_const.add (cont_corr hc))).mul cont_phase
 
@@ -623,7 +623,7 @@ theorem phase_slice (t : ℝ) : phase (slice t) = Circle.exp t := by
   rw [coe_phase (b_ne (slice_mem t)), show zb (slice t) = (Circle.exp t : ℂ) from rfl]
   simp
 
-/-- `Statement:` every corrected angle occurs on the inner ring. -/
+/-- `Statement:` for `2 ≤ c`, every corrected angle occurs on the inner ring. -/
 theorem ang_surj (hc : 2 ≤ c) (z : Circle) : ∃ p ∈ inner, ang c p = z := by
   have hcont : Continuous fun t => t + corr c (slice t) :=
     continuous_id.add ((cont_corr hc).comp_continuous cont_slice slice_mem)
@@ -647,7 +647,7 @@ theorem pull_sub : pull c ⊆ inner := fun p hp => by
   obtain ⟨z, hz, rfl⟩ := mem_iInter.1 hp 0
   simpa using hz
 
-/-- `Statement:` `F` preserves the pulling set. -/
+/-- `Statement:` for `2 ≤ c`, `F` preserves the pulling set. -/
 theorem F_mem (hc : 2 ≤ c) {p : Sph} (hp : p ∈ pull c) : F c p ∈ pull c := by
   refine mem_iInter.2 fun n => ?_
   cases n with
@@ -687,7 +687,7 @@ theorem Twin.back {p q : Sph} (h : Twin c p q) : Twin c ((F c)⁻¹ p) ((F c)⁻
   ⟨Finv_mem h.1, Finv_mem h.2.1, fun n => by
     simpa only [pow_succ, Equiv.Perm.mul_apply] using h.2.2 (n + 1)⟩
 
-/-- `Statement:` twins stay twins one step on. -/
+/-- `Statement:` for `2 ≤ c`, twins stay twins one step on. -/
 theorem Twin.fwd (hc : 2 ≤ c) {p q : Sph} (h : Twin c p q) : Twin c (F c p) (F c q) := by
   refine ⟨F_mem hc h.1, F_mem hc h.2.1, fun n => ?_⟩
   cases n with
@@ -698,7 +698,7 @@ theorem Twin.fwd (hc : 2 ≤ c) {p q : Sph} (h : Twin c p q) : Twin c (F c p) (F
   | succ n =>
     simpa only [pow_succ, Equiv.Perm.mul_apply, Finv_F] using h.2.2 n
 
-/-- `Statement:` twins stay twins `n` steps on. -/
+/-- `Statement:` for `2 ≤ c`, twins stay twins `n` steps on. -/
 theorem Twin.fwd_pow (hc : 2 ≤ c) {p q : Sph} (h : Twin c p q) (n : ℕ) :
     Twin c ((F c ^ n) p) ((F c ^ n) q) := by
   induction n with
@@ -857,7 +857,7 @@ theorem Twin.eq (hc : 2 ≤ c) {p q : Sph} (h : Twin c p q) : p = q := by
 /-- `Statement:` the dyadic solenoid: sequences on the circle, each term the square of the next. -/
 abbrev Dyadic := {x : ℕ → Circle // ∀ n, x (n + 1) ^ 2 = x n}
 
-/-- `Statement:` the corrected angle at every past time. -/
+/-- `Statement:` for `2 ≤ c`, the corrected angle at every past time. -/
 noncomputable def code (hc : 2 ≤ c) (p : pull c) : Dyadic :=
   ⟨fun n => ang c (((F c)⁻¹ ^ n) p), fun n => by
     have h := pull_sub (Finv_pow_mem p.2 (n + 1))
@@ -880,17 +880,17 @@ theorem cont_Finv_pow (n : ℕ) : Continuous ((F c)⁻¹ ^ n : Equiv.Perm Sph) :
   | zero => exact continuous_id
   | succ n ih => rw [pow_succ']; exact cont_Finv.comp ih
 
-/-- `Statement:` `code` is continuous. -/
+/-- `Statement:` for `2 ≤ c`, `code` is continuous. -/
 theorem cont_code (hc : 2 ≤ c) : Continuous (code hc) := by
   refine Continuous.subtype_mk (continuous_pi fun n => ?_) _
   exact (cont_ang hc).comp_continuous ((cont_Finv_pow n).comp continuous_subtype_val)
     fun p => pull_sub (Finv_pow_mem p.2 n)
 
-/-- `Statement:` `code` is injective. -/
+/-- `Statement:` for `2 ≤ c`, `code` is injective. -/
 theorem code_inj (hc : 2 ≤ c) : Function.Injective (code hc) := fun p q h =>
   Subtype.ext (Twin.eq hc ⟨p.2, q.2, fun n => congrFun (congrArg Subtype.val h) n⟩)
 
-/-- `Statement:` `code` is surjective. -/
+/-- `Statement:` for `2 ≤ c`, `code` is surjective. -/
 theorem code_surj (hc : 2 ≤ c) : Function.Surjective (code hc) := by
   intro x
   have hF := F_inner_sub c (show 1 < c by linarith)
@@ -919,14 +919,14 @@ theorem code_surj (hc : 2 ≤ c) : Function.Surjective (code hc) := by
       (F c ^ n).symm_apply_apply p]
     exact hp.2
 
-/-- `Statement:` the pulling set is homeomorphic to the dyadic solenoid. -/
+/-- `Statement:` for `2 ≤ c`, the pulling set is homeomorphic to the dyadic solenoid. -/
 noncomputable def pullHomeo (hc : 2 ≤ c) : pull c ≃ₜ Dyadic :=
   haveI : CompactSpace (pull c) := isCompact_iff_compactSpace.1 compact_pull
   Continuous.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective (code hc) ⟨code_inj hc, code_surj hc⟩) (cont_code hc)
 
 /-- `Statement:` for `2 ≤ c` the pulling set is homeomorphic to the dyadic solenoid, `F` acting there as
-    squaring, which is the shift. -/
+    squaring, which is the shift that adds a new first term. -/
 theorem pull_is_solenoid (hc : 2 ≤ c) :
     ∃ e : pull c ≃ₜ Dyadic, ∀ (p : pull c) (n : ℕ),
       (e ⟨F c p, F_mem hc p.2⟩).1 n = (e p).1 n ^ 2 ∧
@@ -945,19 +945,19 @@ theorem R_Finv (p : Sph) : R ((F c)⁻¹ p) = F c (R p) := by
   rw [show (F c)⁻¹ = R * F c * R from (flip_reverses R (G c) R_sq (G_sq c)).symm]
   exact flipR_flipR _
 
-/-- `Statement:` the flip carries the pushing set into the pulling set. -/
+/-- `Statement:` for `2 ≤ c`, the flip carries the pushing set into the pulling set. -/
 theorem R_mem (hc : 2 ≤ c) {p : Sph} (hp : p ∈ push c) : R p ∈ pull c := by
   rw [← (one_flip c (by linarith)).2.1] at hp
   obtain ⟨q, hq, rfl⟩ := hp
   rwa [show R (R q) = q from flipR_flipR q]
 
-/-- `Statement:` `F⁻¹` preserves the pushing set. -/
+/-- `Statement:` for `2 ≤ c`, `F⁻¹` preserves the pushing set. -/
 theorem Finv_mem_push (hc : 2 ≤ c) {p : Sph} (hp : p ∈ push c) : (F c)⁻¹ p ∈ push c := by
   rw [← (one_flip c (by linarith)).2.1]
   exact ⟨R ((F c)⁻¹ p), by rw [R_Finv]; exact F_mem hc (R_mem hc hp), flipR_flipR _⟩
 
 /-- `Statement:` for `2 ≤ c` the pushing set is homeomorphic to the dyadic solenoid, `F⁻¹` acting
-    there as squaring, which is the shift. -/
+    there as squaring, which is the shift that adds a new first term. -/
 theorem push_is_solenoid (hc : 2 ≤ c) :
     ∃ e : push c ≃ₜ Dyadic, ∀ (p : push c) (n : ℕ),
       (e ⟨(F c)⁻¹ p, Finv_mem_push hc p.2⟩).1 n = (e p).1 n ^ 2 ∧
