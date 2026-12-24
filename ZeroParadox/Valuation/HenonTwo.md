@@ -43,18 +43,26 @@ The same map, odd residue characteristic:
   the case of residue characteristic 2 "would also be very interesting to consider". § III is that statement over
   `ℚ_[2]` for `b = -1`; at `‖a‖ = 4` it fails (`J_four`, `not_shift`).
 
-One variable, the prime 2:
+- D. K. Arrowsmith and F. Vivaldi, "Some p-adic representations of the Smale horseshoe", Phys. Lett. A 176 (1993),
+  292–294 (not read): `p`-adic automorphisms related to horseshoe dynamics, for maps other than the standard Hénon map,
+  according to Allen, DeMark and Petsche, § 1.
 
+One variable:
+
+- R. Benedetto, J.-Y. Briend and H. Perdry, "Dynamique des polynômes quadratiques sur les corps locaux", J. Théor. Nombres
+  Bordeaux 19 (2007), 325–336, Theorem 1.1: over a complete non-archimedean field, the residue characteristic 2 included,
+  a quadratic polynomial either has an empty Julia set or is topologically conjugate on it to the one-sided shift on two
+  symbols. Theorem 1.2 decides the case over a local field.
 - V. Dremov, G. Shabat and P. Vytnova, "On the chaotic properties of quadratic maps over non-archimedean fields",
   AIP Conf. Proc. 826 (2006), 43–54, Theorem 6: in residue characteristic 2, `x ↦ x² + c` has positive topological entropy
   iff `|4c| > 1` and `1 - 4c` is a square.
 - A. Fan and L. Liao, arXiv:1706.01227, Theorem 1.2: for `|a| > 1` the map `x ↦ a x + 1/x` over the 2-adic numbers has a
   full shift on two symbols iff `1 - a` is a square, and otherwise every point goes to infinity.
 - C. F. Woodcock and N. P. Smart, "p-adic chaos and random number generation", Experiment. Math. 7 (1998), 333–342
-  (not read; cited from arXiv:2611.37793, Theorem 1): `x ↦ (xᵖ - x)/p` on the `p`-adic integers is conjugate to the
-  one-sided shift on `p` symbols.
-- E. Thiran, D. Verstegen and J. Weyers, "p-adic dynamics", J. Statist. Phys. 54 (1989), 893–913 (not read): chaotic
-  behaviour of the quadratic map over the `p`-adic numbers, by symbolic dynamics.
+  (not read; cited from arXiv:2611.37793, Theorem 1, and from Benedetto, Briend and Perdry): `x ↦ (xᵖ - x)/p` on the
+  `p`-adic integers is conjugate to the one-sided shift on `p` symbols.
+- E. Thiran, D. Verstegen and J. Weyers, "p-adic dynamics", J. Statist. Phys. 54 (1989), 893–913 (not read): the
+  quadratic map over the `p`-adic numbers, for `p ≠ 2` according to Benedetto, Briend and Perdry.
 - A. Fan, L. Liao, Y. Wang and D. Zhou, "p-adic repellers in ℚ_p are subshifts of finite type", C. R. Acad. Sci. Paris 344
   (2007), 219–224 (not read).
 
