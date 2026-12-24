@@ -420,7 +420,7 @@ noncomputable def phase (p : Sph) : Circle :=
     rw [Submonoid.unitSphere, ← SetLike.mem_coe]
     simp [norm_ne_zero_iff.2 h]⟩
 
-/-- `Statement:` the direction of `b` as a complex number. -/
+/-- `Statement:` where `b ≠ 0`, the direction of `b` as a complex number. -/
 theorem coe_phase {p : Sph} (h : zb p ≠ 0) : (phase p : ℂ) = zb p / (‖zb p‖ : ℂ) := by
   simp [phase, h]
 
@@ -446,13 +446,13 @@ theorem re_ge (hc : 2 ≤ c) {u : ℂ} (hu : ‖u‖ ≤ 1) : 3 ≤ (u + 2 * (c 
 theorem norm_ge (hc : 2 ≤ c) {u : ℂ} (hu : ‖u‖ ≤ 1) : 3 ≤ ‖u + 2 * (c : ℂ)‖ :=
   (re_ge hc hu).trans (Complex.re_le_norm _)
 
-/-- `Statement:` the shear in the disk coordinate. -/
+/-- `Statement:` where `b ≠ 0`, the shear in the disk coordinate. -/
 theorem shear_eq {p : Sph} (h : zb p ≠ 0) :
     shear c (za p) (zb p) = dbl (zb p) * -(U p + 2 * (c : ℂ)) := by
   have := dbl_ne h
   rw [shear, U]; field_simp; ring
 
-/-- `Statement:` for `2 ≤ c`, the disk coordinate after one step. -/
+/-- `Statement:` for `2 ≤ c`, on the inner ring: the disk coordinate after one step. -/
 theorem U_F (hc : 2 ≤ c) {p : Sph} (hp : p ∈ inner) :
     U (F c p) = ((phase p : ℂ)⁻¹) ^ 3 *
       ((‖U p + 2 * (c : ℂ)‖ : ℂ) / (U p + 2 * (c : ℂ)) ^ 2) := by
@@ -471,7 +471,7 @@ theorem U_F (hc : 2 ≤ c) {p : Sph} (hp : p ∈ inner) :
   generalize U p + 2 * (c : ℂ) = x at *
   field_simp
 
-/-- `Statement:` for `2 ≤ c`, the direction after one step: doubled, and turned by `π + eps`. -/
+/-- `Statement:` for `2 ≤ c`, on the inner ring: the direction after one step, doubled, and turned by `π + eps`. -/
 theorem phase_F (hc : 2 ≤ c) (hF : F c '' inner ⊆ inner) {p : Sph} (hp : p ∈ inner) :
     phase (F c p) = Circle.exp (Real.pi + eps c p) * phase p ^ 2 := by
   have hw := b_ne hp
