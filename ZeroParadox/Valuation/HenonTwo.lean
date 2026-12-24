@@ -677,7 +677,7 @@ theorem J_small (ha : ‖a‖ ≤ 1) : J a = {p | ‖p.1‖ ≤ 1 ∧ ‖p.2‖ 
     · rwa [norm_neg]
     · rw [norm_neg, norm_pow]; exact pow_le_one₀ (norm_nonneg _) hu
 
-/-- `Statement:` `nonempty_iff` needs `4 < ‖a‖`: `5/4` has size `4`, is not a square, and has bounded full orbits. -/
+/-- `Statement:` `nonempty_iff` fails at `5/4`, which has size `4`: it is not a square, and has bounded full orbits. -/
 theorem five_quarters : (J (5 / 4 : ℚ_[2])).Nonempty ∧ ¬ IsSquare (5 / 4 : ℚ_[2]) := by
   have h4 : ‖(4 : ℚ_[2])‖ = 1 / 4 := by
     rw [show (4 : ℚ_[2]) = 2 * 2 by norm_num, norm_mul, n2]; norm_num
@@ -1029,7 +1029,7 @@ noncomputable def val (c : ℚ_[2]) : Pole → ℚ_[2]
 /-- The point with symbols `f`: the first coordinate is the term now, the second the term before. -/
 noncomputable def cornerPt (c : ℚ_[2]) (f : Pole → Pole) : ℚ_[2] × ℚ_[2] := (val c (f infty), val c (f zero))
 
-/-- `Statement:` on the four points with coordinates `c` or `-c`, one step of the map is `quarter`. `Reading:` INVARIANT, in
+/-- `Statement:` for `a = c²`, one step on the points with coordinates `c` or `-c` is `quarter` of their labels. `Reading:` INVARIANT, in
 the labels chosen: the turn runs zero pole, both poles kept, infinity pole, the inversion, and back. -/
 theorem F_cornerPt (c : ℚ_[2]) (f : Pole → Pole) : F (c ^ 2) (cornerPt c f) = cornerPt c (quarter f) := by
   show (c ^ 2 - val c (f zero) - val c (f infty) ^ 2, val c (f infty)) = (val c (swap (f zero)), val c (f infty))
@@ -1044,7 +1044,7 @@ theorem flip_F (a : ℚ_[2]) : Equiv.prodComm ℚ_[2] ℚ_[2] * F a * Equiv.prod
 theorem quarter_names (f : Pole → Pole) : quarter (swap ∘ f) = swap ∘ quarter f := by
   funext x; cases x <;> rfl
 
-/-- `Statement:` in `ZMod 8`: from `2 (r + p) = 1 - q²`, `2r = -2p`. `Reading:` with `q = 2x` at one time, `p` and `r` before
+/-- `Statement:` in `ZMod 8`: from `2 (r + p) = 1 - q²`, `q` odd, `2r = -2p`. `Reading:` with `q = 2x` at one time, `p` and `r` before
 and after it, and `4a = 1` modulo `8`, the next odd term is minus the one before, modulo `4`; the link to `orb` is not proved. -/
 theorem turn_square : ∀ p q r : ZMod 8, 2 * (r + p) = 1 - q * q → 4 * q = 4 → 2 * r = 2 * (-p) := by
   decide
