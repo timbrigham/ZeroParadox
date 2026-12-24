@@ -90,6 +90,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [robmitchellengineering-hub/pacland](https://github.com/robmitchellengineering-hub/pacland) | [QubitMerminSquare.md](/ZeroParadox/State/QubitMerminSquare.md) |
 | [rocq-community/gaia](https://github.com/rocq-community/gaia) | [Epsilon0LeastFP.md](/ZeroParadox/Ordinal/Epsilon0LeastFP.md) |
 | [rocq-community/hydra-battles](https://github.com/rocq-community/hydra-battles) | [CnfLogFibres.md](/ZeroParadox/Ordinal/CnfLogFibres.md), [Epsilon0LeastFP.md](/ZeroParadox/Ordinal/Epsilon0LeastFP.md), [NormalBand.md](/ZeroParadox/Ordinal/NormalBand.md), [PricedInterface.md](/ZeroParadox/Ordinal/PricedInterface.md) |
+| [rocq-prover/stdlib](https://github.com/rocq-prover/stdlib) | [DieCannotBe.lean](/ZeroParadox/DieCannotBe.lean), [PoleChartSelection.lean](/ZeroParadox/Valuation/PoleChartSelection.lean) |
 | [roos-j/lean-booleanfun](https://github.com/roos-j/lean-booleanfun) | [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md) |
 | [rwst/lean-code](https://github.com/rwst/lean-code) | [FairCoinLadder.md](/ZeroParadox/Information/FairCoinLadder.md), [AtlasTower.md](/ZeroParadox/Order/AtlasTower.md) |
 | [SamuelSchlesinger/complexitylib-v1](https://github.com/SamuelSchlesinger/complexitylib-v1) | [IterateComplexity.md](/ZeroParadox/Computability/IterateComplexity.md), [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md), [ScaleChainComplexity.md](/ZeroParadox/Valuation/ScaleChainComplexity.md) |
