@@ -36,8 +36,8 @@ after every number of steps of its inverse. For `1 < c` they are, in the standar
 `Reading:` INVERSION. For `1 < c` the flip exchanges two disjoint sets; it is, one level down, the exchange of `0` and
 `∞` on `OnePoint ℂ`. It does not identify them.
 
-Not proved here: that the cores are solenoids for `1 < c < 2`; that `F c` is conjugate to one of the maps
-of the prior art below.
+Not proved here: that the cores are solenoids for `1 < c < 2`; that the cores are hyperbolic; that `F c` is
+conjugate to one of the maps of the prior art below.
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -53,6 +53,11 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
   of the 3-sphere, a conjugate of that swap composed with a rotation, has one attracting and one repelling
   solenoid, and "is conjugate to its inverse" (Proposition 4.3). Here: a closed formula on
   the round sphere, and ranges of `c`.
+- J. H. Hubbard and R. W. Oberste-Vorth, "Linked Solenoid Mappings and the Non-Transversality Locus Invariant",
+  Indiana Univ. Math. J. 50 (2001), 553–566. The name "linked solenoid mapping" for a homeomorphism of the
+  3-sphere with an attracting and a repelling solenoid in the two solid tori that cut the sphere (§ 2), and
+  an "almost explicit construction" of standard ones on the unit sphere of `ℂ²` (§ 4); the map exchanging the
+  two solid tori comes from an existence lemma (Lemma 4.5).
 - The flip is the classical one. For maps `(x, y) ↦ (p(x) - y, x)` the swap `(x, y) ↦ (y, x)` conjugates the map
   to its inverse: R. Dujardin and C. Favre, arXiv:1405.1377, § 7. The same map, with the coordinates exchanged, as the
   swap after a second involution, the shape of `F c = R * G c`: J. Déserti, arXiv:1708.01569, Lemma 4.6; A. Gómez
@@ -105,7 +110,8 @@ The pair of solenoids, the exchange of the two rings, and the reversal:
 - An attractor-repeller pair, after C. Conley: M. R. Razvan, arXiv:math/0009184, § 2 for the definition and
   Lemma 3.1 for a uniform form of the convergence, for flows on metric spaces.
 - Mathlib, `Mathlib/Dynamics/OmegaLimit.lean`: `eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset`,
-  the convergence for points already in the compact set.
+  in a Hausdorff space, a set eventually carried into a compact set is eventually carried into every open set around its
+  omega-limit set.
 
 § IV, the attractor `pull c` as the dyadic solenoid:
 
