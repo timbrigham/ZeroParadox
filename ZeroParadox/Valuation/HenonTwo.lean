@@ -340,7 +340,7 @@ theorem gg_mul (hc : 4 ≤ ‖c‖) : 4 * (gg hc : ℚ_[2]) * c = 1 := by
 
 theorem coe_four : ((4 : ℤ_[2]) : ℚ_[2]) = 4 := by norm_cast
 
-/-- `Statement:` the recurrence for `c * y` over the field is the recurrence for `y` over the integers. -/
+/-- `Statement:` for `4 ≤ ‖c‖`, the recurrence for `c * y` over the field is the recurrence for `y` over the integers. -/
 theorem rec_scale (hc : 4 ≤ ‖c‖) (y y' y'' : ℤ_[2]) :
     c * y' + c * y'' = c ^ 2 - (c * y) ^ 2 ↔ 4 * gg hc * (y' + y'') = 1 - y ^ 2 := by
   have h0 := c_ne hc
@@ -364,7 +364,7 @@ theorem orb_norm (hc : 4 ≤ ‖c‖) {p} (hp : p ∈ J (c ^ 2)) (n : ℤ) : ‖
   rw [norm_pow] at this
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 this
 
-/-- `Statement:` every bounded orbit has symbols and a solution of the contraction. -/
+/-- `Statement:` for `4 ≤ ‖c‖`, every bounded orbit has symbols and a solution of the contraction. -/
 theorem exists_data (hc : 4 ≤ ‖c‖) {p} (hp : p ∈ J (c ^ 2)) :
     ∃ (b : ℤ → Bool) (m : ℤ → ℤ_[2]), (∀ n, orb (c ^ 2) p n = c * yy b m n) ∧ ∀ n, m n = Phi (gg hc) b m n := by
   have h0 := c_ne hc
@@ -634,7 +634,7 @@ theorem J_four_empty (ha : ‖a‖ = 4) (k : ℤ_[2]) (hk : 4 * a = 3 + 4 * (k :
   have h1 : ‖((1 + l + i - k + j + j ^ 2 : ℤ_[2]) : ℚ_[2])‖ ≤ 1 := (1 + l + i - k + j + j ^ 2 : ℤ_[2]).2
   linarith
 
-/-- `Statement:` one of the two cases always holds. -/
+/-- `Statement:` for `‖a‖ = 4`, one of the two cases always holds. -/
 theorem four_cases (ha : ‖a‖ = 4) :
     (∃ k : ℤ_[2], 4 * a = 1 + 4 * (k : ℚ_[2])) ∨ ∃ k : ℤ_[2], 4 * a = 3 + 4 * (k : ℚ_[2]) := by
   have h : ‖2 * a‖ = 2 := by rw [norm_mul, n2, ha]; norm_num
@@ -911,7 +911,7 @@ theorem gap_turn {a : ℚ_[2]} {x w : ℤ → ℚ_[2]} (hx : ∀ n, x (n + 1) + 
     have e : d 11 - d (-1) = (d 11 - d 8) + (d 8 - d 5) + (d 5 - d 2) + (d 2 - d (-1)) := by ring
     rw [e]; exact add_le' (add_le' (add_le' t9 t6) t3) t0
 
-/-- `Statement:` a number of size 2 is within one half of `c` or of `-c`. -/
+/-- `Statement:` for `‖c‖ = 2`, a number of size 2 is within one half of `c` or of `-c`. -/
 theorem near_c (hc : ‖c‖ = 2) {u : ℚ_[2]} (hu : ‖u‖ = 2) : ∃ v, (v = c ∨ v = -c) ∧ ‖u - v‖ ≤ 1 / 2 := by
   obtain ⟨i, hi⟩ := half_odd.1 hc
   obtain ⟨j, hj⟩ := half_odd.1 hu
@@ -1058,7 +1058,7 @@ end Corners
 
 /-! ### § VII. Two earlier horseshoes in these coordinates -/
 
-/-- `Statement:` over a field where `2 ≠ 0`, the affine change `x = 1/2 - u/β`, `y = 1/2 - v/β` carries
+/-- `Statement:` over a field where `2 ≠ 0`, for `β ≠ 0`, the affine change `x = 1/2 - u/β`, `y = 1/2 - v/β` carries
 `(x, y) ↦ (α y + β (x² - x), x)` to `(u, v) ↦ (A + α v - u², u)` with `A = β²/4 + β (1 - α)/2`. -/
 theorem horseshoe_coords {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (α β u v : K) (hβ : β ≠ 0) :
     α * (1 / 2 - v / β) + β * ((1 / 2 - u / β) ^ 2 - (1 / 2 - u / β)) =
