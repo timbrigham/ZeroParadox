@@ -84,6 +84,7 @@ import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
 import ZeroParadox.Multihomed.TwoSolenoids
 import ZeroParadox.Multihomed.WeylTwist
+import ZeroParadox.Valuation.HenonTwo
 import ZeroParadox.DieSameness
 import ZeroParadox.Computability.GapDecoder
 import ZeroParadox.Computability.OffsetReader
@@ -5794,5 +5795,13 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.TwoSolenoids.one_flip      -- Statement: on the unit sphere of `ℂ²`, for `1 < c`, the coordinate swap `R` conjugates `F c` to its inverse and carries the pulling set onto the pushing set; the two are disjoint, and every point off the pushing set ends up in every open set around the pulling set
 #check @ZeroParadox.TwoSolenoids.pull_is_solenoid -- Statement: for `2 ≤ c` the pulling set is homeomorphic to the inverse limit of circles under squaring, `F c` acting as squaring; the pushing set likewise, with the inverse of `F c` (`push_is_solenoid`)
 #check @ZeroParadox.TwoSolenoids.hopf_flipR    -- Statement: the Hopf map `(a, b) ↦ a / b` into `OnePoint ℂ` carries `R` to `onePointInv`, `z ↦ 1/z`; for `c ≠ 0` no map of `OnePoint ℂ` is covered by `F c` (`F_not_descend`)
+
+/-! ### § XLV. The Hénon map over the 2-adic numbers -/
+-- Reading: INVARIANT — the results are in `ZeroParadox/Valuation/HenonTwo.lean`; credits and what is
+-- not proved in `ZeroParadox/Valuation/HenonTwo.md`.
+#check @ZeroParadox.HenonTwo.full_shift     -- Statement: for `4 ≤ ‖c‖`, the points with bounded full orbit under `(x, y) ↦ (c² - y - x², x)` are homeomorphic to the two-sided sequences of two symbols, the map acting as the shift; for `4 < ‖a‖` such points exist iff `a` is a square (`nonempty_iff`)
+#check @ZeroParadox.HenonTwo.not_shift      -- Statement: for `‖a‖ = 4` no homeomorphism carries the map on the bounded points to that shift; it keeps every distance there (`S_isometry`)
+#check @ZeroParadox.HenonTwo.full_turn      -- Statement: for `‖c‖ = 2`, `a = c²`, four steps move a bounded point by exactly its distance from one of the four points with coordinates `±c`, twelve by at most half of it
+#check @ZeroParadox.HenonTwo.F_cornerPt     -- Statement: on those four points one step is `quarter`, a cycle of length four through the four corners (`quarter_cycle`)
 
 end DieCannotBeIndex
