@@ -11,9 +11,9 @@ the distance between two points of the plane is the larger of the two coordinate
 
 - For every `a` (§ IV): the map on `J a` is conjugate, by a homeomorphism, to the shift on two-sided sequences of two
   symbols iff `a = c²` for some `c` with `‖c‖ ≥ 4` (`shift_iff`).
-- For `‖a‖ > 4` (§ III): `J a` is nonempty iff `a` is a square (`nonempty_iff`). For `a = c²` it is a
-  copy of the shift (`full_shift`); the conjugacy built in the proof is `sym`, whose symbol at time `n` says whether the
-  orbit is nearer `c` than `-c`.
+- For `‖a‖ > 4` (§ III): `J a` is nonempty iff `a` is a square (`nonempty_iff`). For `a = c²` the map
+  on `J a` is conjugate to the shift (`full_shift`); the conjugacy built in the proof is `sym`, whose symbol at time `n`
+  says whether the orbit is nearer `c` than `-c`.
 - For `‖a‖ ≤ 4` (§ IV): the map keeps every distance between points of `J a` (`S_isometry`), and no isometry is
   conjugate to that shift (`isometry_not_shift`). The set `J a`, by size:
   - `‖a‖ = 4`: `4a` is `1` or `3` modulo `4` (`four_cases`). In the first case `J a` is the set of pairs with both
@@ -24,17 +24,19 @@ the distance between two points of the plane is the larger of the two coordinate
 - For `a = c²` with `‖c‖ = 2` (§ V): every point of `J a` is within `1/2` of one of the four points with coordinates
   `±c`. Four steps move it by exactly its distance from that point, and twelve steps by at most half that distance
   (`full_turn`). Those four are the only points of the plane that four steps return exactly (`closed_turn_iff`).
-- § VI: naming `c` and `-c` by the two points of `Pole` labels the points with coordinates `±c` by the four maps of
-  `ZeroParadox/Valuation/PoleCorners.lean`. For every `c`, one step of `F` is a quarter turn through the labels
-  (`F_cornerPt`, `quarter_cycle`); the points are four for `c ≠ 0` and one for `c = 0`. Exchanging the term before and the term now runs the turn backwards
-  (`trade_quarter_trade`), and turns `F a` into its inverse on the whole plane, for every `a` (`flip_F`): the map is reversible, with
-  the exchange as the reversing symmetry. Exchanging the
-  names of `c` and `-c` commutes with the turn (`quarter_names`).
+- § VI: a point `(x, y)` of an orbit has `x` as the term now and `y` as the term before. Naming `c` and `-c` by the two
+  points of `Pole` labels the points with coordinates `±c` by the four maps of `ZeroParadox/Valuation/PoleCorners.lean`.
+  For `a = c²`, with any `c`, one step of `F a` on these points is a quarter turn of the labels (`F_cornerPt`,
+  `quarter_cycle`); the points are four for `c ≠ 0` and one for `c = 0`. Exchanging the two terms runs the turn backwards
+  (`trade_quarter_trade`), and turns `F a` into its inverse on the whole plane, for every `a` (`flip_F`): the map is
+  reversible, with the exchange as the reversing symmetry. Exchanging the names of `c` and `-c` commutes with the turn
+  (`quarter_names`).
 
-`Reading:` INVARIANT. Which of `c` and `-c` is called zero is a choice of labels, and the turn does not depend on it. Which
-point of `Pole` marks the term before is a choice too: the other choice gives the same cycle of four in the opposite order.
+`Reading:` INVARIANT. Which of `c` and `-c` is called zero is a choice of labels, and the turn does not depend on it
+(`quarter_names`).
 
-Not proved here: any coefficient of `y` other than `-1`; whether `‖a‖ = 4` has cycles longer than four.
+Not proved here: the behaviour of the map for a coefficient of `y` other than `-1`; whether `‖a‖ = 4` has cycles longer
+than four; the link from the two residue facts `turn_square` and `swap_nonsquare` to orbits.
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -65,8 +67,8 @@ The two-sided shift for a polynomial automorphism of the plane:
   according to Allen, DeMark and Petsche, § 1.
 
 For `‖a‖ ≤ 4` (§ IV), where `J a` is not empty, the mechanism is good reduction, at `‖a‖ = 4` after a translation. It is
-in Allen, DeMark and Petsche, Theorem 1 (b), for this map in odd residue characteristic; in Benedetto, Briend and Perdry, Theorem 1.1 (2), in one variable;
-and in the proof of Theorem 6 of Dremov, Shabat and Vytnova, in one variable, for residue characteristic 2 and
+in Allen, DeMark and Petsche, Theorem 1 (b), for this map in odd residue characteristic; in Benedetto, Briend and
+Perdry, Theorem 1.1 (2), in one variable; and in the proof of Theorem 6 of Dremov, Shabat and Vytnova, in one variable, for residue characteristic 2 and
 `|4c| ≤ 1`, where the filled Julia set is the part in the field of a unit disc about a fixed point, possibly in a quadratic
 extension, and the map does not expand distances on it.
 
@@ -85,7 +87,7 @@ One variable:
   iff `|4c| > 1` and `1 - 4c` is a square.
 - A. Fan and L. Liao, arXiv:1706.01227, Theorem 1.2: for `|a| > 1` the map `x ↦ a x + 1/x` over the 2-adic numbers has a
   full shift on two symbols iff `1 - a` is a square, and otherwise every point goes to infinity.
-- Woodcock and Smart, as above (not read; cited from arXiv:2611.37793, Theorem 1, and from Benedetto, Briend and Perdry):
+- Woodcock and Smart, as above (not read; cited from arXiv:2611.37793, Theorem 1):
   `x ↦ (xᵖ - x)/p` on the `p`-adic integers is conjugate to the one-sided shift on `p` symbols.
 - E. Thiran, D. Verstegen and J. Weyers, "p-adic dynamics", J. Statist. Phys. 54 (1989), 893–913 (not read): the
   quadratic map over the `p`-adic numbers, for `p ≠ 2` according to Benedetto, Briend and Perdry.
@@ -100,17 +102,21 @@ In Lean:
   2-variable map over the `p`-adic numbers, `(x, y) ↦ (x y + c, x)`, and `arxiv/2507.02133` the filled Julia sets of
   one-variable polynomials over `ℂ_[p]`.
 - google-deepmind/formal-papers-2022 at commit `3945eb9`, `arxiv/2212.06672`, `theorem_4_smale_horseshoe`: a real
-  Hénon map in several dimensions with a compact invariant set that maps onto the two-symbol shift. In the same repository,
+  Hénon map in several dimensions which, under size conditions on its parameters, has a compact invariant set that maps
+  onto the two-symbol shift. In the same repository,
   `arxiv/2212.11280/Papers/arxiv_2212_11280/IdealHorseshoeConjugacy.lean`, `idealHorseshoe_topologicalConjugacy` and
   `smaleHorseshoe_conjugacy`: a homeomorphism from the invariant set of a horseshoe to the two-sided sequences of two
-  symbols, carrying the map to the shift; the second for a piecewise linear horseshoe on the real unit square.
+  symbols, carrying the map to the shift; the first under conditions on nested squares and fibres, the second for a piecewise linear horseshoe on the real unit square.
 - google-deepmind/formal-papers-2026 at commit `f9d1bd9`, `arxiv/2609.24449/Papers/arxiv_2609_24449/Henon.lean`: the complex
-  family `(x, y) ↦ (x² + c - b y, x)`, its filled Julia set from forward and backward orbits, and a bound on that set.
+  family `(x, y) ↦ (x² + c - b y, x)`, its filled Julia set from forward and backward orbits, and, for `b ≠ 0`, a bound on that
+  set.
 - google-deepmind/formal-papers-2025 at commit `2b76ada`, `arxiv/2509.08251/Papers/arxiv_2509_08251/HenonMaps.lean`,
   `henonMapIIIInv_eq_swap_conj`: the reversal of `flip_F` for a map of real 4-space.
 - TauCeti, github.com/TauCetiProject/TauCeti at commit `4cab274`, `TauCeti/Dynamics/Expansive.lean`,
-  `Isometry.not_isExpansive`: no isometric permutation of a space with a non-isolated point is expansive. It is the
-  standard reason behind `isometry_not_shift`, which is stated here for a conjugacy to the shift.
+  `Isometry.not_isExpansive`: no isometric permutation of a space with a non-isolated point is expansive.
+  `TauCeti/Dynamics/SymbolicDynamics/Expansive.lean`, `Subshift.isExpansiveAction_self`: the two-sided full shift is
+  expansive. `IsExpansiveAction.congr`, in the first file, carries expansiveness across a uniform conjugacy. Together they
+  are another route to `isometry_not_shift`, whose proof here does not use expansiveness.
 - cmu-l3/reuF2F at commit `230023d`, `lean/reuF2F/allen2018non.lean`: defines `(x, y) ↦ (a + b y - x², x)` over a field and
   its filled Julia set over a normed field, and states Conjecture 1 of Allen, DeMark and Petsche with the proof left as `sorry`.
 
