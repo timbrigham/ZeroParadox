@@ -57,11 +57,11 @@ The two-sided shift for a polynomial automorphism of the plane:
 - Over `ℚ_[2]` both are standard Hénon maps `(u, v) ↦ (A + α v - u², u)` with `‖A‖ = 16`, after an affine change of
   coordinates (`horseshoe_coords`, `horseshoe_size`). § III has `α = -1`, which neither covers, and every `‖A‖ > 4`.
 - K. Allen, D. DeMark and C. Petsche, "Non-Archimedean Hénon maps, attractors, and horseshoes", arXiv:1610.04271,
-  Theorems 1 and 28: the same map, in odd residue characteristic. Over a locally compact non-archimedean field, for
-  `(x, y) ↦ (a + b y - x², x)` with `b ≠ 0` and `|a| > max(1, |b|²)`, the filled Julia set is empty iff `a` is
-  not a square, and for `a` a square the map on it is topologically conjugate to the two-sided shift on two symbols. They say that the case of
-  residue characteristic 2 "would also be very interesting to consider", and that much of their work would apply there
-  with suitable modifications. § III is that statement over `ℚ_[2]` for `b = -1`, with `‖a‖ > 4` in place of their
+  Theorems 1 and 28: the same map, in odd residue characteristic. Over a locally compact non-archimedean field, for `(x,
+  y) ↦ (a + b y - x², x)` with `b ≠ 0` and `|a| > max(1, |b|²)`, the filled Julia set is empty iff `a` is not a square,
+  and for `a` a square the map on it is topologically conjugate to the two-sided shift on two symbols. They say that the
+  case of residue characteristic 2 "would also be very interesting to consider", and that much of their work would apply
+  there with suitable modifications. § III is that statement over `ℚ_[2]` for `b = -1`, with `‖a‖ > 4` in place of their
   `|a| > 1`; at `‖a‖ = 4` both halves fail (`five_quarters`, `not_shift`).
 - D. K. Arrowsmith and F. Vivaldi, "Some p-adic representations of the Smale horseshoe", Phys. Lett. A 176 (1993),
   292–294 (not read): `p`-adic automorphisms related to horseshoe dynamics, for maps other than the standard Hénon map,
@@ -69,9 +69,9 @@ The two-sided shift for a polynomial automorphism of the plane:
 
 For `‖a‖ ≤ 4` (§ IV), where `J a` is not empty, the mechanism is good reduction, at `‖a‖ = 4` after a translation. It is
 in Allen, DeMark and Petsche, Theorem 1 (b), for this map in odd residue characteristic; in Benedetto, Briend and
-Perdry, Theorem 1.1 (2), in one variable; and in the proof of Theorem 6 of Dremov, Shabat and Vytnova, in one
-variable, for residue characteristic 2 and `|4c| ≤ 1`, where the filled Julia set is the part in the field of a unit disc about a fixed point, possibly in a quadratic
-extension, and the map does not expand distances on it.
+Perdry, Theorem 1.1 (2), in one variable; and in the proof of Theorem 6 of Dremov, Shabat and Vytnova, in one variable,
+for residue characteristic 2 and `|4c| ≤ 1`, where the filled Julia set is the part in the field of a unit disc about a
+fixed point, possibly in a quadratic extension, and the map does not expand distances on it.
 
 - S. Marcello, "Sur la dynamique p-adique arithmétique des automorphismes de l'espace affine", arXiv:math/0310417, Theorem A:
   one bound for the periods of all maps in a group of automorphisms of the plane over a `p`-adic field. Whether the
@@ -98,10 +98,10 @@ One variable:
 In Lean:
 
 - google-deepmind/formal-papers-2025 at commit `2b76ada`, `arxiv/2509.08251/Papers/arxiv_2509_08251/ThreeDimHenon.lean`,
-  `henon2D_conjugate_twoShift`: over the reals, `(x, y) ↦ (a - x² - y, x)` with `a > 5 + 2√5`, on the maximal
-  invariant set of a square about the origin, is conjugate to the two-sided shift on two symbols. In the same repository, `arxiv/2511.20535` treats a different
-  2-variable map over the `p`-adic numbers, `(x, y) ↦ (x y + c, x)`, and `arxiv/2507.02133` the filled Julia sets of
-  one-variable polynomials over `ℂ_[p]`.
+  `henon2D_conjugate_twoShift`: over the reals, `(x, y) ↦ (a - x² - y, x)` with `a > 5 + 2√5`, on the maximal invariant
+  set of a square about the origin, is conjugate to the two-sided shift on two symbols. In the same repository,
+  `arxiv/2511.20535` treats a different 2-variable map over the `p`-adic numbers, `(x, y) ↦ (x y + c, x)`, and
+  `arxiv/2507.02133` the filled Julia sets of one-variable polynomials over `ℂ_[p]`.
 - google-deepmind/formal-papers-2022 at commit `3945eb9`, `arxiv/2212.06672`, `theorem_4_smale_horseshoe`: a real
   Hénon map in several dimensions which, under size conditions on its parameters, has a compact invariant set that maps
   onto the two-symbol shift. In the same repository,
@@ -109,9 +109,9 @@ In Lean:
   `smaleHorseshoe_conjugacy`: a homeomorphism from the invariant set of a horseshoe to the two-sided sequences of two
   symbols, carrying the map to the shift; the first under conditions on nested squares and
   fibres, the second for a piecewise linear horseshoe on the real unit square.
-- google-deepmind/formal-papers-2026 at commit `f9d1bd9`, `arxiv/2609.24449/Papers/arxiv_2609_24449/Henon.lean`: the complex
-  family `(x, y) ↦ (x² + c - b y, x)`, its filled Julia set from forward and backward orbits, and, for `b ≠ 0`, a bound on that
-  set.
+- google-deepmind/formal-papers-2026 at commit `f9d1bd9`, `arxiv/2609.24449/Papers/arxiv_2609_24449/Henon.lean`: the
+  complex family `(x, y) ↦ (x² + c - b y, x)`, its filled Julia set from forward and backward orbits, and, for `b ≠ 0`,
+  a bound on that set.
 - google-deepmind/formal-papers-2025 at commit `2b76ada`, `arxiv/2509.08251/Papers/arxiv_2509_08251/HenonMaps.lean`,
   `henonMapIIIInv_eq_swap_conj`: the reversal of `flip_F` for a map of real 4-space.
 - TauCeti, github.com/TauCetiProject/TauCeti at commit `4cab274`, `TauCeti/Dynamics/Expansive.lean`,
@@ -119,8 +119,8 @@ In Lean:
   `TauCeti/Dynamics/SymbolicDynamics/Expansive.lean`, `Subshift.isExpansiveAction_self`: the two-sided full shift is
   expansive. `IsExpansiveAction.congr`, in the first file, carries expansiveness across a uniform conjugacy. The proof of
   `isometry_not_shift` here does not use expansiveness.
-- cmu-l3/reuF2F at commit `230023d`, `lean/reuF2F/allen2018non.lean`: defines `(x, y) ↦ (a + b y - x², x)`, `b ≠ 0`, over a field
-  and its filled Julia set over a normed field, and states Conjecture 1 of Allen, DeMark and Petsche with the
-  proof left as `sorry`.
+- cmu-l3/reuF2F at commit `230023d`, `lean/reuF2F/allen2018non.lean`: defines `(x, y) ↦ (a + b y - x², x)`, `b ≠ 0`,
+  over a field and its filled Julia set over a normed field, and states Conjecture 1 of Allen, DeMark and Petsche with
+  the proof left as `sorry`.
 
 The Lean sources above were read in part at the commit named, not built.
