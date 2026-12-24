@@ -1,10 +1,12 @@
 import ZeroParadox.Valuation.RiemannSphere
+import Mathlib.Analysis.Calculus.Deriv.Abs
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic
 
@@ -17,10 +19,10 @@ I've believed that zero and infinity were related by an inversion operator, some
 
 ---
 ## Formal Overview (AI-assisted)
-On the unit sphere of `ℂ²`, `F = R * G` for two involutions: `R` swaps the coordinates, `G` is a shear
-followed by division by the norm. § I two flips; § II cores; § III `one_flip`; § IV `pull_is_solenoid` and
-`push_is_solenoid`; § V the Hopf map, `hopf_flipR`. Credits and what is not proved:
-`ZeroParadox/Multihomed/TwoSolenoids.md`.
+On the unit sphere of `ℂ²`, `F = R * G` for two involutions: `R` swaps the coordinates, `G` is
+`(a, b) ↦ (-a - 2c b² / ‖b‖, b)` divided by the norm. § I two flips; § II cores; § III `one_flip`;
+§ IV `pull_is_solenoid` and `push_is_solenoid`; § V the Hopf map, `hopf_flipR`; § VI `F_not_smooth`.
+Credits and what is not proved: `ZeroParadox/Multihomed/TwoSolenoids.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -89,7 +91,9 @@ theorem image_pow_antitone {f : Equiv.Perm X} {N : Set X} (h : f '' N ⊆ N) :
   rintro _ ⟨x, hx, rfl⟩
   exact ⟨f x, h (mem_image_of_mem f hx), by rw [pow_succ, Equiv.Perm.mul_apply]⟩
 
-/-- `Statement:` every point off the repelling core ends up in every open set around the attracting core. -/
+/-- `Statement:` in a Hausdorff space, let continuous `f` map compact `N` into itself, and let `N` and `M`
+    cover the space. Then every point off the core of `M` for `f⁻¹` ends up in every open set around the
+    core of `N` for `f`. -/
 theorem runs_to_core [T2Space X] {f : Equiv.Perm X} (hf : Continuous f) {N M : Set X}
     (hN : IsCompact N) (hcov : N ∪ M = univ) (h : f '' N ⊆ N) {x : X}
     (hx : x ∉ core f⁻¹ M) {U : Set X} (hU : IsOpen U) (hKU : core f N ⊆ U) :
@@ -128,7 +132,8 @@ theorem cores_disjoint {f : Equiv.Perm X} {N M : Set X} (h : Disjoint (f '' N) M
     obtain ⟨z, hz, rfl⟩ := mem_iInter.1 hy 0
     simpa using hz
 
-/-- `Statement:` the core of a nonempty compact set that `f` maps into itself is nonempty. -/
+/-- `Statement:` in a Hausdorff space, the core of a nonempty compact set that a continuous `f` maps into
+    itself is nonempty. -/
 theorem core_nonempty [T2Space X] {f : Equiv.Perm X} (hf : Continuous f) {N : Set X}
     (hN : IsCompact N) (hne : N.Nonempty) (h : f '' N ⊆ N) : (core f N).Nonempty := by
   have hc : ∀ n : ℕ, Continuous (f ^ n : Equiv.Perm X) := by
@@ -385,7 +390,7 @@ noncomputable def pull : Set Sph := core (F c) inner
 /-- `Statement:` the pushing set, the core of the outer ring for `F⁻¹`. -/
 noncomputable def push : Set Sph := core (F c)⁻¹ outer
 
-/-- `Statement:` `R` conjugates `F` to `F⁻¹` and carries the pulling set onto the pushing set; the
+/-- `Statement:` for `1 < c`, `R` conjugates `F` to `F⁻¹` and carries the pulling set onto the pushing set; the
     pulling set is nonempty and the two are disjoint; every point off the pushing set ends up in every open set around
     the pulling set. -/
 theorem one_flip (hc : 1 < c) :
@@ -431,13 +436,13 @@ theorem U_le {p : Sph} (hp : p ∈ inner) : ‖U p‖ ≤ 1 := by
 /-- `Statement:` the argument of `U p + 2c`. -/
 noncomputable def eps (c : ℝ) (p : Sph) : ℝ := (U p + 2 * (c : ℂ)).arg
 
-/-- `Statement:` `u + 2c` has real part at least 3. -/
+/-- `Statement:` for `2 ≤ c` and `‖u‖ ≤ 1`, `u + 2c` has real part at least 3. -/
 theorem re_ge (hc : 2 ≤ c) {u : ℂ} (hu : ‖u‖ ≤ 1) : 3 ≤ (u + 2 * (c : ℂ)).re := by
   have h1 := (abs_le.1 ((Complex.abs_re_le_norm u).trans hu)).1
   have h2 : (u + 2 * (c : ℂ)).re = u.re + 2 * c := by simp
   rw [h2]; linarith
 
-/-- `Statement:` `u + 2c` has norm at least 3. -/
+/-- `Statement:` for `2 ≤ c` and `‖u‖ ≤ 1`, `u + 2c` has norm at least 3. -/
 theorem norm_ge (hc : 2 ≤ c) {u : ℂ} (hu : ‖u‖ ≤ 1) : 3 ≤ ‖u + 2 * (c : ℂ)‖ :=
   (re_ge hc hu).trans (Complex.re_le_norm _)
 
@@ -517,7 +522,7 @@ theorem inner_ext {p q : Sph} (hp : p ∈ inner) (hq : q ∈ inner) (hU : U p = 
 
 /-! ### The corrected angle -/
 
-/-- `Statement:` the sum of the later turns `eps`, halved once more at each step. -/
+/-- `Statement:` the sum of `eps` at the point and at every later step, halved once more at each step. -/
 noncomputable def corr (c : ℝ) (p : Sph) : ℝ := ∑' k : ℕ, eps c ((F c ^ k) p) / 2 ^ (k + 1)
 
 /-- `Statement:` the halves of `a` sum to `a`. -/
@@ -541,7 +546,7 @@ theorem corr_summable (p : Sph) : Summable fun k : ℕ => eps c ((F c ^ k) p) / 
 theorem corr_le (p : Sph) : |corr c p| ≤ Real.pi :=
   tsum_of_norm_bounded (hasSum_half Real.pi) (term_le p)
 
-/-- `Statement:` `corr` doubled is one turn plus `corr` one step on. -/
+/-- `Statement:` twice `corr` is `eps` at the point plus `corr` one step on. -/
 theorem two_corr (p : Sph) : 2 * corr c p = eps c p + corr c (F c p) := by
   rw [corr, (corr_summable p).tsum_eq_zero_add, mul_add, corr, ← tsum_mul_left]
   congr 1
@@ -554,7 +559,7 @@ theorem two_corr (p : Sph) : 2 * corr c p = eps c p + corr c (F c p) := by
 /-- `Statement:` the corrected angle. -/
 noncomputable def ang (c : ℝ) (p : Sph) : Circle := Circle.exp (Real.pi + corr c p) * phase p
 
-/-- `Statement:` on the inner ring `F` squares the corrected angle. -/
+/-- `Statement:` for `2 ≤ c`, `F` squares the corrected angle on the whole inner ring. -/
 theorem ang_F (hc : 2 ≤ c) {p : Sph} (hp : p ∈ inner) : ang c (F c p) = ang c p ^ 2 := by
   rw [ang, ang, phase_F hc (F_inner_sub c (by linarith)) hp, mul_pow, ← mul_assoc,
     ← Circle.exp_add, sq (Circle.exp _), ← Circle.exp_add]
@@ -753,7 +758,8 @@ theorem exp_lip (s t : ℝ) : ‖(Circle.exp s : ℂ) - Circle.exp t‖ ≤ |s -
   rw [e, norm_mul, Circle.norm_coe, one_mul]
   exact Real.norm_exp_I_mul_ofReal_sub_one_le
 
-/-- `Statement:` a bound `d` on the disk coordinates of twins bounds their directions by `d / 3`. -/
+/-- `Statement:` for `2 ≤ c`, if the disk coordinates of any two twins are within `d`, their directions are
+    within `d / 3`. -/
 theorem Twin.phase_le (hc : 2 ≤ c) {d : ℝ}
     (hd : ∀ p q, Twin c p q → ‖U p - U q‖ ≤ d) {p q : Sph} (h : Twin c p q) :
     ‖(phase p : ℂ) - phase q‖ ≤ d / 3 := by
@@ -775,7 +781,8 @@ theorem Twin.phase_le (hc : 2 ≤ c) {d : ℝ}
   refine (exp_lip _ _).trans (le_trans (le_of_eq ?_) hS)
   congr 1; ring
 
-/-- `Statement:` a bound `d` on the disk coordinates of twins improves to `2d / 3`. -/
+/-- `Statement:` for `2 ≤ c`, if the disk coordinates of any two twins are within `d`, they are within
+    `2d / 3`. -/
 theorem Twin.contract (hc : 2 ≤ c) {d : ℝ}
     (hd : ∀ p q, Twin c p q → ‖U p - U q‖ ≤ d) {p q : Sph} (h : Twin c p q) :
     ‖U p - U q‖ ≤ 2 / 3 * d := by
@@ -819,7 +826,7 @@ theorem Twin.contract (hc : 2 ≤ c) {d : ℝ}
   rw [norm_mul, norm_mul, norm_pow, norm_inv, Circle.norm_coe, inv_one, one_pow, one_mul]
   nlinarith [norm_nonneg B, norm_nonneg (((phase p' : ℂ)⁻¹) ^ 3 - ((phase q' : ℂ)⁻¹) ^ 3)]
 
-/-- `Statement:` twins are equal. -/
+/-- `Statement:` for `2 ≤ c`, twins are equal. -/
 theorem Twin.eq (hc : 2 ≤ c) {p q : Sph} (h : Twin c p q) : p = q := by
   have hn : ∀ n : ℕ, ∀ p q, Twin c p q → ‖U p - U q‖ ≤ (2 / 3) ^ n * 2 := by
     intro n
@@ -1116,6 +1123,61 @@ theorem F_not_descend {c : ℝ} (hc : c ≠ 0) :
 
 end Hopf
 
+/-! ### § VI. The motion is not smooth -/
+
+/-- `Statement:` for `c ≠ 0` some smooth curve on the sphere has an image under `F c` with no derivative
+    at 0, so `F c` is not a smooth map. -/
+theorem F_not_smooth {c : ℝ} (hc : c ≠ 0) :
+    ∃ γ : ℝ → Sph, ContDiff ℝ ⊤ (fun t => (za (γ t), zb (γ t))) ∧
+      ¬ DifferentiableAt ℝ (fun t => (za (F c (γ t)), zb (F c (γ t)))) 0 := by
+  obtain ⟨w, hw, hw2⟩ : ∃ w : ℂ, ‖w‖ = 1 ∧ w ^ 2 = Complex.I := by
+    refine ⟨Complex.exp ((Real.pi / 4 : ℝ) * Complex.I), Complex.norm_exp_ofReal_mul_I _, ?_⟩
+    rw [← Complex.exp_nat_mul, show ((2 : ℕ) : ℂ) * (((Real.pi / 4 : ℝ) : ℂ) * Complex.I) =
+      (Real.pi : ℂ) / 2 * Complex.I by push_cast; ring]
+    exact Complex.exp_pi_div_two_mul_I
+  have hs : ∀ t : ℝ, ‖((Real.sin t : ℝ) : ℂ) * w‖ ^ 2 = Real.sin t ^ 2 := fun t => by
+    rw [norm_mul, hw, mul_one, Complex.norm_real, Real.norm_eq_abs, sq_abs]
+  let γ : ℝ → Sph := fun t => mkS ((Real.cos t : ℝ) : ℂ) (((Real.sin t : ℝ) : ℂ) * w) (by
+    rw [hs, Complex.norm_real, Real.norm_eq_abs, sq_abs]; exact Real.cos_sq_add_sin_sq t)
+  refine ⟨γ, (Complex.ofRealCLM.contDiff.comp Real.contDiff_cos).prodMk
+    ((Complex.ofRealCLM.contDiff.comp Real.contDiff_sin).mul contDiff_const), fun h => ?_⟩
+  have hd : ∀ t, dbl (zb (γ t)) = ((|Real.sin t| : ℝ) : ℂ) * Complex.I := by
+    intro t
+    change dbl (((Real.sin t : ℝ) : ℂ) * w) = _
+    rw [dbl, mul_pow, hw2, norm_mul, hw, mul_one, Complex.norm_real, Real.norm_eq_abs]
+    by_cases h0 : Real.sin t = 0
+    · simp [h0]
+    · have h' : ((|Real.sin t| : ℝ) : ℂ) ≠ 0 := by exact_mod_cast abs_ne_zero.2 h0
+      rw [div_eq_iff h', show ((Real.sin t : ℝ) : ℂ) ^ 2 = ((|Real.sin t| : ℝ) : ℂ) ^ 2 by
+        norm_cast; exact (sq_abs _).symm]
+      ring
+  let L : ℝ → ℝ := fun t => Real.sqrt (Real.cos t ^ 2 + (4 * c ^ 2 + 1) * Real.sin t ^ 2)
+  have hsh : ∀ t, shear c (za (γ t)) (zb (γ t)) =
+      ((-Real.cos t : ℝ) : ℂ) + ((-(2 * c * |Real.sin t|) : ℝ) : ℂ) * Complex.I := fun t => by
+    rw [shear, hd, show za (γ t) = ((Real.cos t : ℝ) : ℂ) from rfl]; push_cast; ring
+  have hL : ∀ t, len c (γ t) = L t := fun t => by
+    have hn : ‖shear c (za (γ t)) (zb (γ t))‖ ^ 2 = Real.cos t ^ 2 + 4 * c ^ 2 * Real.sin t ^ 2 := by
+      rw [hsh, Complex.sq_norm, Complex.normSq_add_mul_I, neg_sq, neg_sq, mul_pow, sq_abs]; ring
+    rw [len, scl, hn, show ‖zb (γ t)‖ ^ 2 = Real.sin t ^ 2 from hs t]
+    simp only [L]; congr 1; ring
+  have hLd : DifferentiableAt ℝ L 0 := by
+    refine DifferentiableAt.sqrt (by fun_prop) ?_
+    simp
+  have him : ∀ t, (zb (F c (γ t))).im * L t = -(2 * c * |Real.sin t|) := fun t => by
+    have hl : L t ≠ 0 := by rw [← hL]; exact (len_pos c _).ne'
+    rw [zb_F, hL, Complex.div_ofReal_im, div_mul_cancel₀ _ hl, hsh]; simp
+  have h2 : DifferentiableAt ℝ (fun t : ℝ => |Real.sin t|) (Real.arcsin 0) := by
+    rw [Real.arcsin_zero]
+    refine (((Complex.imCLM.differentiableAt.comp (0 : ℝ) h.snd).mul hLd).const_mul
+      (-(2 * c))⁻¹).congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)
+    show |Real.sin t| = (-(2 * c))⁻¹ * ((zb (F c (γ t))).im * L t)
+    rw [him]; field_simp
+  have h4 := h2.comp (0 : ℝ) (Real.hasDerivAt_arcsin (by norm_num) (by norm_num)).differentiableAt
+  refine not_differentiableAt_abs_zero (h4.congr_of_eventuallyEq ?_)
+  filter_upwards [Icc_mem_nhds (show (-1 : ℝ) < 0 by norm_num) (show (0 : ℝ) < 1 by norm_num)] with t ht
+  show |t| = |Real.sin (Real.arcsin t)|
+  rw [Real.sin_arcsin ht.1 ht.2]
+
 section PurityCheck
 
 #print axioms Dyadic
@@ -1245,6 +1307,7 @@ section PurityCheck
 #print axioms mem_outer_iff_hopf
 #print axioms hopf_eq_iff
 #print axioms F_not_descend
+#print axioms F_not_smooth
 
 end PurityCheck
 

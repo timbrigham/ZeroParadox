@@ -537514,7 +537514,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7824,
+        "declarations": 7825,
         "files": 321
       },
       "entries": [
@@ -787213,6 +787213,43 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "de4fc435-f0d5-44fa-a948-cfa7f72e609a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoSolenoids.lean",
+            "namespace": "ZeroParadox.TwoSolenoids",
+            "qualified": "ZeroParadox.TwoSolenoids.F_not_smooth",
+            "short": "F_not_smooth"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoSolenoids.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoSolenoids",
+            "qualified": "ZeroParadox.TwoSolenoids.F_not_smooth",
+            "short": "F_not_smooth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "New theorem: the motion F c is not smooth for c nonzero (2026-12-24)",
           "verify": {
             "axioms": null,
             "sorry_free": null
