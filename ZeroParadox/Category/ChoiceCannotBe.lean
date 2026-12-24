@@ -367,18 +367,20 @@ proved about where choice does work. -/
 -- it is the SOURCE end of the arrow.
 #check @ZeroParadox.choiceFragment_of_classical
 
--- Choice suffices for uniform chart selection at the (stipulated) undetermined pole — again the source
--- end, again non-vacuity rather than necessity.
+-- Choice suffices for uniform chart selection, one selector for every inhabited predicate on `Bool` — again the
+-- source end, again non-vacuity rather than necessity.
 #check @ZeroParadox.uniformChartSelection_of_classical
 
 -- And the pole's uniform-selection principle IS the choice fragment — definitionally (`Iff.rfl`). The
 -- pole vocabulary is a renaming, and renaming a hypothesis does not make it true.
 #check @ZeroParadox.uniformChartSelection_iff_choiceFragment
 
--- THE CONTRAST THAT LOCALIZES THE WORK: when the predicate is DECIDABLE, selection is free — computed
--- by `if`, no choice, no excluded middle. So choice is not doing work at "selection"; it is doing work
--- at "the predicate is undecided." That is where to look for an essential case, and where the
--- framework's own built pole (`builtChartAdmissible`, decidable) is not.
+-- WHERE THE WORK IS: in asking for one selector that serves many predicates, not in one predicate being undecided.
+-- Statement: one function selects from every `b = true ∨ p`, with no axioms.
+#check @ZeroParadox.poleAdmissible_selector
+-- Statement: one function selecting from those and from every mirror image `b = false ∨ p` gives excluded middle.
+#check @ZeroParadox.em_of_selector_and_mirror
+-- Statement: from one inhabited decidable predicate the witness is computed by `if`.
 #check @ZeroParadox.select_of_decidable
 
 -- THE INSTANCE HAZARD — the most practically dangerous item in this index. `Prop` carries TWO relevant
@@ -924,10 +926,10 @@ that section lemma at the pole orbit of `Sphere`, which map the swap there is an
 it, and support as dependence for tests on tapes.
 Pointers only; the uniform legs proved by anonymous `example` are cited by section. -/
 
--- Statement: chart selection: free given a point (`chart_selection_is_freeG`, § I); uniform at the
--- stipulated pole, the fragment (`uniformChartSelection_iff_choiceFragment`, § III).
+-- Statement: chart selection: free given a point (`chart_selection_is_freeG`, § I); uniform over
+-- every inhabited chart predicate, the fragment (`uniformChartSelection_iff_choiceFragment`, § III).
 #check @ZeroParadox.chart_selection_is_freeG
--- Statement: uniform selection at the stipulated pole is the fragment, `Iff.rfl`
+-- Statement: uniform chart selection is the fragment, `Iff.rfl`
 #check @ZeroParadox.uniformChartSelection_iff_choiceFragment
 -- Statement: pole discrimination: an `Option` decides its own `none` (`registeredDecider`); a total
 -- test of definedness on `Part Unit` gives excluded middle (`em_of_poleDiscriminator`).
