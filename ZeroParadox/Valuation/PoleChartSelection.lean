@@ -5,7 +5,7 @@ import ZeroParadox.Category.ChoiceSymmetry
 set_option maxHeartbeats 400000
 
 /-!
-# Chart selection at the pole: free on the built sphere, choice-forcing only under an added commitment
+# Chart selection at the pole: free on the built sphere; one selector for every predicate gives excluded middle
 
 ## Engineer's Take
 
@@ -20,8 +20,8 @@ This file tests the reading that *"choice is which way you view the zero/infinit
 - **§ I.a:** on `OnePoint X` with a point `x₀`, one function selects the floor end from the pair `{∞, x₀}`, with no axioms.
   **§ I.b** is the case `Sphere = OnePoint ℚ_[2]`, where `rInv` swaps the ends. The naive reading is refuted there.
 - **§ II:** excluded middle follows from ONE function that selects from EVERY inhabited predicate on `Bool`. That
-  principle is assumed (`UniformChartSelection`, by definition `ChoiceFragment`). One undecided pole does not give it: the
-  family `poleAdmissible p` has a selector with no axioms (`poleAdmissible_selector`).
+  principle (`UniformChartSelection`, by definition `ChoiceFragment`) is a hypothesis. The family `poleAdmissible p`, for
+  undecided `p` too, has a selector with no axioms (`poleAdmissible_selector`).
 - **§ III:** the gap between the two, and what would close it.
 -/
 
@@ -184,8 +184,8 @@ theorem chart_selection_is_free :
   chart_selection_is_freeG (0 : ℚ_[2])
 
 /-- **The `rInv` connection.** The orbit really is the `rInv`-orbit of the pole — `rInv` exchanges the two
-ends (`rInv_swaps`) — and the selector is `rInv`-invariant there. So the involution that realizes the
-`0 = ∞` antipodality imposes no selection cost. -/
+ends (`rInv_swaps`) — and the selector is `rInv`-invariant there. So the involution that exchanges
+`0` and `∞` imposes no selection cost. -/
 theorem poleSelect_rInv_invariant {s : Sphere} (hs : s ∈ poleOrbit) :
     poleSelect (rInv s) = poleSelect s := by
   rcases hs with h | h <;> subst h
@@ -237,7 +237,8 @@ example (s : ↥poleOrbit) :
 A predicate on `Chart` says which of two charts are admissible. Selecting from one predicate with a known admissible
 chart costs nothing, whether or not the predicate is decided. `UniformChartSelection` asks for more: one function that
 takes the predicate as input and selects from every inhabited one, so equal predicates get equal charts. That gives
-excluded middle (Diaconescu). It is assumed here, not derived, and nothing proved in this section mentions `OnePoint`. -/
+excluded middle (Diaconescu). It is a hypothesis of `em_of_uniformChartSelection`, and
+`Classical.choice` supplies it (`uniformChartSelection_of_classical`). Nothing proved in this section mentions `OnePoint`. -/
 
 /-- A **chart label** at an abstract two-ended pole: one bit, `true` = the `∞` end, `false` = the floor
 end. The abstract shadow of `isInftyG`. -/
@@ -250,7 +251,7 @@ instance builtChartAdmissible_decidable : DecidablePred builtChartAdmissible :=
   fun b => inferInstanceAs (Decidable (b = true))
 
 /-- `Statement:` an inhabited decidable predicate on `Chart` has the witness `if S true then true else false`.
-`Reading:` this selects from one predicate at a time; § I is not an instance of it. -/
+`Reading:` the witness uses the decision as well as the predicate; § I is not an instance of it. -/
 theorem select_of_decidable (S : Chart → Prop) [DecidablePred S] (h : ∃ b, S b) :
     ∃ b, S b ∧ (b = if S true then true else false) := by
   by_cases ht : S true
@@ -278,7 +279,9 @@ theorem poleAdmissible_selector :
 
 /-- `Statement:` if one function of the predicate selects from every `poleAdmissible p` and from every
 mirror image `b = false ∨ p`, excluded middle holds.
-`Reading:` Diaconescu's argument, as in `em_of_choiceFragment`, on just the two families it uses. -/
+`Reading:` Diaconescu's argument, as in `em_of_choiceFragment`, on the two families it uses. In Rocq, on partitions of
+`bool`: `representative_boolean_partition_imp_excluded_middle` (`theories/Logic/ClassicalFacts.v`,
+rocq-prover/stdlib@831c10c4; source read, not run). -/
 theorem em_of_selector_and_mirror
     (h : ∃ ch : (Chart → Prop) → Chart, ∀ p, poleAdmissible p (ch (poleAdmissible p)) ∧
       (ch (fun b => b = false ∨ p) = false ∨ p)) : ExcludedMiddle := by
@@ -302,7 +305,7 @@ theorem uniformChartSelection_iff_choiceFragment :
     UniformChartSelection ↔ ChoiceFragment := Iff.rfl
 
 /-- `Statement:` uniform chart selection gives excluded middle: Diaconescu (1975), by `em_of_choiceFragment`.
-`Reading:` the strength is in one function serving many predicates, not in `poleAdmissible p` being undecided. -/
+`Reading:` selecting from the family `poleAdmissible p` alone is free (`poleAdmissible_selector`). -/
 theorem em_of_uniformChartSelection (h : UniformChartSelection) : ExcludedMiddle :=
   em_of_choiceFragment h
 
@@ -321,17 +324,18 @@ theorem builtChart_selection_settled :
 
 **Proved.** At the pole `{∞, x₀}`, and so at `Sphere`, selection is free (`chart_selection_is_freeG`). One selector for
 every inhabited predicate on `Chart` gives excluded middle (`em_of_uniformChartSelection`).
-**The gap** is that demand for one selector. Ends that cannot be told apart do not supply it: an undecided second end still
-has a free selector (`poleAdmissible_selector`). At the built pole the ends are told apart anyway (`isInftyG`).
-**What would close it.** (a) A pole whose ends carry no discriminator, with a reason to ask for one selector across all such
-poles; the first half is in `ZeroParadox/Valuation/PoleRegistration.lean`. (b) Stating the reading as conditional on
+**The gap** is that demand for every predicate: the family `poleAdmissible p`, for undecided `p` too, still has a free
+selector (`poleAdmissible_selector`). At the built pole the ends are told apart by constructor (`isInftyG`).
+**What would close it.** (a) First, a pole where a uniform `Bool` test for the ends gives excluded middle: `Part Unit`, by
+`em_of_poleDiscriminator` (`ZeroParadox/Valuation/PoleRegistration.lean`). Second, a proof that such a pole is the
+framework's ⊥, with a reason to ask for one selector: open (§ V there). (b) Stating the reading as conditional on
 `UniformChartSelection`, a commitment. Only (b) is available today. -/
 
 end ZeroParadox
 
 /-! ## Axiom Purity Check
 
-Three groups, deliberately separated (see the file header).
+Three groups, deliberately separated (see the § I.b header).
 
 **Group A — § I.a, generic carrier.** Expected: no axioms (or `propext` at worst). These carry the
 negative finding: selection at a two-ended pole is free.
@@ -340,8 +344,8 @@ negative finding: selection at a two-ended pole is free.
 axioms by itself (printed below), and `rInv`'s `x = 0` case split needs `Classical.propDecidable`. Group A is the control
 showing this footprint belongs to the carrier, not to selection.
 
-**Group C — § II.** Classical content is the assumed hypothesis, by design: `em_of_uniformChartSelection` and
-`em_of_selector_and_mirror` are choice-free. -/
+**Group C — § II.** `em_of_uniformChartSelection` and `em_of_selector_and_mirror` are choice-free;
+`uniformChartSelection_of_classical` uses `Classical.choice`, by design. -/
 
 section PurityCheck
 open ZeroParadox
