@@ -868,6 +868,15 @@ theorem stable_sierpinski : ∀ U ∈ 𝓝 (fun _ : ℕ => False), ∀ᶠ p in �
   rw [h, Filter.mem_top] at hU
   simp [hU]
 
+open Topology in
+/-- `Statement:` the same for the two-sided shift. So `stable_not_shift` fails without its R0 condition. -/
+theorem stable_sierpinski_two_sided : ∀ U ∈ 𝓝 (fun _ : ℤ => False), ∀ᶠ p in 𝓝 (fun _ : ℤ => False), ∀ n : ℕ,
+    (fun s : ℤ → Prop => fun k => s (k + 1))^[n] p ∈ U := by
+  have h : 𝓝 (fun _ : ℤ => False) = ⊤ := by rw [nhds_pi]; simp [nhds_false, Filter.pi]
+  intro U hU
+  rw [h, Filter.mem_top] at hU
+  simp [hU]
+
 /-- `Statement:` no map of a pseudometric space that increases no distance is carried by a homeomorphism to the one-sided
 shift, for any T0 alphabet with two or more symbols. -/
 theorem nonexpanding_not_one_sided {X A : Type*} [PseudoMetricSpace X] [TopologicalSpace A] [T0Space A] [Nontrivial A]
@@ -965,8 +974,8 @@ theorem gap_three {a : ℚ_[2]} {x w : ℤ → ℚ_[2]} (hx : ∀ n, x (n + 1) +
   rw [e, norm_mul, norm_neg]
   nlinarith [norm_nonneg (x n - w n)]
 
-/-- `Statement:` for two orbits, `w` with every term of size `2`, whose gap `N` at times `0` and `-1` is at most `1/2`: over
-four steps the gap changes by exactly `N`, over twelve by at most half of it. -/
+/-- `Statement:` for two orbits, `w` with every term of size `2`, with `N ≤ 1/2` the size of their difference at times `0`
+and `-1`: over four steps the difference moves by exactly `N`, over twelve by at most half of `N`. -/
 theorem gap_turn {a : ℚ_[2]} {x w : ℤ → ℚ_[2]} (hx : ∀ n, x (n + 1) + x (n - 1) = a - x n ^ 2)
     (hw : ∀ n, w (n + 1) + w (n - 1) = a - w n ^ 2) (h2 : ∀ n, ‖w n‖ = 2) {N : ℝ} (hN : N ≤ 1 / 2)
     (hNe : N = max ‖x 0 - w 0‖ ‖x (-1) - w (-1)‖) :
@@ -1293,6 +1302,7 @@ open ZeroParadox.HenonTwo
 #print axioms stable_not_one_sided
 #print axioms stable_not_shift
 #print axioms stable_sierpinski
+#print axioms stable_sierpinski_two_sided
 #print axioms nonexpanding_not_one_sided
 #print axioms nonexpanding_not_shift
 #print axioms isometry_not_shift
