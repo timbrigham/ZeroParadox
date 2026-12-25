@@ -15,10 +15,10 @@ That sounds a lot like our four point pole representation. There was a grain or 
 
 ---
 ## Formal Overview (AI-assisted)
-`F a (x, y) = (a - y - x², x)` over `ℚ_[2]`, and `J a`, the points whose full orbit is bounded.
-§ I squares; § II orbits; § III `compact_J`, `full_shift`, `nonempty_iff`; § IV by size `J_four`, `J_four_empty`,
-`J_two_empty`, `J_small`, `S_isometry`; for every `a` `shift_iff`, `isometry_iff_not_shift`, `three_cases`; § V `full_turn`;
-§ VI the four corners, `F_cornerPt`, `flip_F`; § VII `horseshoe_coords`. Credits and what is not proved: `HenonTwo.md`.
+`F a (x, y) = (a - y - x², x)` over `ℚ_[2]`, and `J a`, the points whose full orbit is bounded. § I squares; § II orbits;
+§ III `compact_J`, `full_shift`, `nonempty_iff`; § IV by size `J_four`, `J_four_empty`, `J_two_empty`, `J_small`, `S_isometry`;
+for every `a` `shift_iff`, `isometry_iff_not_shift`, `three_cases`; § V `full_turn`; § VI the four corners, `F_cornerPt`,
+`flip_F`; § VII `horseshoe_coords`; § VIII `cycle_twelve`, `cycle_three`. Credits and what is not proved: `HenonTwo.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -1219,6 +1219,242 @@ theorem horseshoe_size {α β : ℚ_[2]} (hα : ‖α‖ ≤ 2) (hβ : ‖β‖ 
     rw [norm_div, norm_mul, hβ, n2, div_inv_eq_mul]; linarith
   rw [Padic.add_eq_max_of_ne (by rw [h1]; linarith), h1, max_eq_left (by linarith)]
 
+/-! ### § VIII. Cycles of length twelve and three -/
+
+section Cycles
+
+section Alg
+variable {A B : Type*} [CommRing A] [CommRing B]
+
+/-! With `a = t² + e` and `u = 2t`, the orbit of `(t, t)` under `F a` has, at times one to six, first coordinates `e - t`,
+`-t + e s2`, `t + e s3`, `t + e s4`, `-t + e s5`, `-t + e s6` (computed inside `cycle_twelve`). `d2` to `d6` are the
+derivatives of `s2` to `s6`, with `e'` and `u'` for those of `e` and `u`; `deriv_s` states this for `d5` and `d6`. -/
+def s2 (e u : A) : A := u + 1 - e
+def s3 (e u : A) : A := u * s2 e u - e * s2 e u ^ 2
+def s4 (e u : A) : A := 1 - s2 e u - u * s3 e u - e * s3 e u ^ 2
+def s5 (e u : A) : A := 1 - s3 e u - u * s4 e u - e * s4 e u ^ 2
+def s6 (e u : A) : A := 1 - s4 e u + u * s5 e u - e * s5 e u ^ 2
+def d2 (_e _u e' u' : A) : A := u' - e'
+def d3 (e u e' u' : A) : A := u' * s2 e u + u * d2 e u e' u' - (e' * s2 e u ^ 2 + e * (2 * s2 e u * d2 e u e' u'))
+def d4 (e u e' u' : A) : A := - d2 e u e' u' - (u' * s3 e u + u * d3 e u e' u') - (e' * s3 e u ^ 2 + e * (2 * s3 e u * d3 e u e' u'))
+def d5 (e u e' u' : A) : A := - d3 e u e' u' - (u' * s4 e u + u * d4 e u e' u') - (e' * s4 e u ^ 2 + e * (2 * s4 e u * d4 e u e' u'))
+def d6 (e u e' u' : A) : A := - d4 e u e' u' + (u' * s5 e u + u * d5 e u e' u') - (e' * s5 e u ^ 2 + e * (2 * s5 e u * d5 e u e' u'))
+
+theorem map_s (f : A →+* B) (e u : A) : f (s2 e u) = s2 (f e) (f u) ∧ f (s3 e u) = s3 (f e) (f u) ∧
+    f (s4 e u) = s4 (f e) (f u) ∧ f (s5 e u) = s5 (f e) (f u) ∧ f (s6 e u) = s6 (f e) (f u) := by
+  have m2 : f (s2 e u) = s2 (f e) (f u) := by simp [s2]
+  have m3 : f (s3 e u) = s3 (f e) (f u) := by simp [s3, m2]
+  have m4 : f (s4 e u) = s4 (f e) (f u) := by simp [s4, m2, m3]
+  have m5 : f (s5 e u) = s5 (f e) (f u) := by simp [s5, m3, m4]
+  exact ⟨m2, m3, m4, m5, by simp [s6, m4, m5]⟩
+
+theorem map_d (f : A →+* B) (e u e' u' : A) : f (d5 e u e' u') = d5 (f e) (f u) (f e') (f u') ∧
+    f (d6 e u e' u') = d6 (f e) (f u) (f e') (f u') := by
+  obtain ⟨m2, m3, m4, m5, -⟩ := map_s f e u
+  have q2 : f (d2 e u e' u') = d2 (f e) (f u) (f e') (f u') := by simp [d2]
+  have q3 : f (d3 e u e' u') = d3 (f e) (f u) (f e') (f u') := by simp [map_ofNat, d3, q2, m2]
+  have q4 : f (d4 e u e' u') = d4 (f e) (f u) (f e') (f u') := by simp [map_ofNat, d4, q2, q3, m3]
+  have q5 : f (d5 e u e' u') = d5 (f e) (f u) (f e') (f u') := by simp [map_ofNat, d5, q3, q4, m4]
+  exact ⟨q5, by simp [map_ofNat, d6, q4, q5, m5]⟩
+
+theorem deriv_s (E U : A[X]) : derivative (s5 E U) = d5 E U (derivative E) (derivative U) ∧
+    derivative (s6 E U) = d6 E U (derivative E) (derivative U) := by
+  have c2 : (C 2 : A[X]) = 2 := map_ofNat C 2
+  have D2 : derivative (s2 E U) = d2 E U (derivative E) (derivative U) := by simp [s2, d2]
+  have D3 : derivative (s3 E U) = d3 E U (derivative E) (derivative U) := by
+    rw [s3, derivative_sub, derivative_mul, derivative_mul, derivative_pow, D2, d3]; simp [c2]
+  have D4 : derivative (s4 E U) = d4 E U (derivative E) (derivative U) := by
+    rw [s4, derivative_sub, derivative_sub, derivative_sub, derivative_mul, derivative_mul, derivative_pow, D3, D2, d4]
+    simp [c2]
+  have D5 : derivative (s5 E U) = d5 E U (derivative E) (derivative U) := by
+    rw [s5, derivative_sub, derivative_sub, derivative_sub, derivative_mul, derivative_mul, derivative_pow, D4, D3, d5]
+    simp [c2]
+  refine ⟨D5, ?_⟩
+  rw [s6, derivative_sub, derivative_add, derivative_sub, derivative_mul, derivative_mul, derivative_pow, D5, D4, d6]
+  simp [c2]
+
+end Alg
+
+/-! In `ZMod 8`, with `e = m² + m - j² - j` and `u = 2j + 1`: for every `m` some `j` has `s5 = s6` and `2 (d5 - d6) = 4`, at
+`e' = -2j - 1` and `u' = 2`, the derivatives in `j` (`root_mod8`); `s5 = s6` forces `e ≠ 0` (`four_mod8`); no multiple of `e` is `u` (`six_mod8`). -/
+
+theorem root_mod8 : ∀ m : ZMod 8, ∃ j : ZMod 8, s5 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) = s6 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) ∧
+    2 * (d5 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) (-(2 * j) - 1) 2 - d6 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) (-(2 * j) - 1) 2) = 4 := by
+  decide
+
+theorem four_mod8 : ∀ m j : ZMod 8, m ^ 2 + m - j ^ 2 - j = 0 → s5 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) ≠ s6 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) := by
+  decide
+
+theorem six_mod8 : ∀ m j s : ZMod 8, (m ^ 2 + m - j ^ 2 - j) * s ≠ 2 * j + 1 := by decide
+
+/-- `Statement:` some ring homomorphism from the 2-adic integers onto `ZMod 8` has as kernel the elements of size at most
+`1/8`. -/
+theorem hom8 : ∃ r : ℤ_[2] →+* ZMod 8, Function.Surjective r ∧ ∀ x, r x = 0 ↔ ‖x‖ ≤ 1 / 8 :=
+  ⟨PadicInt.toZModPow 3, ZMod.ringHom_surjective _, fun x => by
+    rw [← RingHom.mem_ker, PadicInt.ker_toZModPow, ← PadicInt.norm_le_pow_iff_mem_span_pow]; norm_num⟩
+
+attribute [local irreducible] s2 s3 s4 s5 s6 d2 d3 d4 d5 d6
+
+/-- `Statement:` for every 2-adic integer `m`, some 2-adic integer `j` gives `s5 = s6` at `e = m² + m - j² - j`, `u = 2j + 1`.
+`Reading:` with `a = (m + 1/2)²` and `t = j + 1/2`, terms five and six of the orbit of `(t, t)` are equal. -/
+theorem twelve_root (m : ℤ_[2]) : ∃ j : ℤ_[2], s5 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) = s6 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) := by
+  obtain ⟨r, rs, r0⟩ := hom8
+  obtain ⟨j, h1, h2⟩ := root_mod8 (r m)
+  obtain ⟨i, rfl⟩ : ∃ i, r i = j := rs j
+  let E : ℤ_[2][X] := C m ^ 2 + C m - X ^ 2 - X
+  let U : ℤ_[2][X] := 2 * X + 1
+  have c2 : (C 2 : ℤ_[2][X]) = 2 := map_ofNat C 2
+  have hE : derivative E = -(2 * X) - 1 := by
+    simp only [E, ← C_pow, derivative_sub, derivative_add, derivative_C, derivative_X_pow, derivative_X]; simp [c2]
+  have hU : derivative U = 2 := by simp [U, ← c2]
+  have ev : ∀ z : ℤ_[2], aeval z (s5 E U - s6 E U) = s5 (m ^ 2 + m - z ^ 2 - z) (2 * z + 1) - s6 (m ^ 2 + m - z ^ 2 - z) (2 * z + 1) := fun z => by
+    rw [coe_aeval_eq_eval, eval_sub, ← coe_evalRingHom, (map_s _ _ _).2.2.2.1, (map_s _ _ _).2.2.2.2]; simp [E, U]
+  have dv : aeval i (derivative (s5 E U - s6 E U)) = d5 (m ^ 2 + m - i ^ 2 - i) (2 * i + 1) (-(2 * i) - 1) 2 - d6 (m ^ 2 + m - i ^ 2 - i) (2 * i + 1) (-(2 * i) - 1) 2 := by
+    rw [derivative_sub, (deriv_s _ _).1, (deriv_s _ _).2, hE, hU, coe_aeval_eq_eval, eval_sub, ← coe_evalRingHom, (map_d _ _ _ _ _).1, (map_d _ _ _ _ _).2]; simp [E, U]
+  have k1 : ‖aeval i (s5 E U - s6 E U)‖ ≤ 1 / 8 := by
+    rw [ev, ← r0, map_sub, (map_s _ _ _).2.2.2.1, (map_s _ _ _).2.2.2.2, sub_eq_zero]; simpa [map_ofNat] using h1
+  have k2 : ‖aeval i (derivative (s5 E U - s6 E U))‖ = 1 / 2 := by
+    rw [dv]
+    set D := d5 (m ^ 2 + m - i ^ 2 - i) (2 * i + 1) (-(2 * i) - 1) 2 - d6 (m ^ 2 + m - i ^ 2 - i) (2 * i + 1) (-(2 * i) - 1) 2 with hD
+    have : ‖2 * D - 4‖ ≤ 1 / 8 := by
+      rw [← r0, map_sub, map_mul, hD, map_sub, (map_d _ _ _ _ _).1, (map_d _ _ _ _ _).2, sub_eq_zero]
+      simpa [map_ofNat] using h2
+    have h4 : ‖(4 : ℤ_[2])‖ = 1 / 4 := by
+      rw [show (4 : ℤ_[2]) = 2 * 2 by norm_num, norm_mul, norm_two']; norm_num
+    have h5 : ‖2 * D‖ = 1 / 4 := by
+      have := PadicInt.norm_add_eq_max_of_ne (q := 2 * D - 4) (r := 4) (by rw [h4]; intro h; linarith)
+      rw [sub_add_cancel, h4, max_eq_right (by linarith)] at this
+      exact this
+    rw [norm_mul, norm_two'] at h5; linarith
+  obtain ⟨z, hz, -⟩ := hensels_lemma (F := s5 E U - s6 E U) (a := i) (by rw [k2]; linarith)
+  exact ⟨z, by rw [ev, sub_eq_zero] at hz; exact hz⟩
+
+theorem F_step {a x y w : ℚ_[2]} (h : w = a - y - x ^ 2) : F a (x, y) = (w, x) := by rw [h]; rfl
+
+/-- `Statement:` for `a` a square with `‖a‖ = 4`, some point returns after twelve steps and not before. -/
+theorem cycle_twelve {a : ℚ_[2]} (ha : ‖a‖ = 4) (hs : IsSquare a) : ∃ z, Function.minimalPeriod (F a) z = 12 := by
+  obtain ⟨c, hc⟩ := hs
+  have hc2 : ‖c‖ = 2 := by
+    rw [hc, norm_mul] at ha; nlinarith [norm_nonneg c]
+  obtain ⟨m, hm⟩ := half_odd.1 hc2
+  obtain ⟨j, hj⟩ := twelve_root m
+  let f : ℤ_[2] →+* ℚ_[2] := PadicInt.Coe.ringHom
+  have inj : Function.Injective f := Subtype.val_injective
+  set e : ℤ_[2] := m ^ 2 + m - j ^ 2 - j with he
+  set E : ℚ_[2] := f e with hE
+  set t : ℚ_[2] := f j + 1 / 2 with ht
+  have hu : f (2 * j + 1) = 2 * t := by rw [map_add, map_mul, map_ofNat, map_one, ht]; ring
+  have h56 : s5 E (2 * t) = s6 E (2 * t) := by rw [← hu, hE, ← (map_s f _ _).2.2.2.1, ← (map_s f _ _).2.2.2.2, hj]
+  have hm' : 2 * c = 1 + 2 * f m := hm
+  have hEe : E = f m ^ 2 + f m - f j ^ 2 - f j := by simp [hE, he]
+  have hat : a = t ^ 2 + E := by
+    rw [hEe, ht, hc]; linear_combination (1 / 4 * (2 * c + 1 + 2 * f m)) * hm'
+  obtain ⟨r, rs, r0⟩ := hom8
+  have E0 : E ≠ 0 := fun h => by
+    have h0 : e = 0 := inj (by rw [map_zero]; exact h)
+    refine four_mod8 (r m) (r j) ?_ ?_
+    · have := congrArg r h0; simpa [he, map_ofNat] using this
+    · have := congrArg r hj; rw [(map_s _ _ _).2.2.2.1, (map_s _ _ _).2.2.2.2] at this; simpa [he, map_ofNat] using this
+  have g1 : F a (t, t) = (E - t, t) := F_step (by linear_combination -hat)
+  have g2 : F a (E - t, t) = (-t + E * s2 E (2 * t), E - t) := F_step (by rw [s2]; linear_combination -hat)
+  have g3 : F a (-t + E * s2 E (2 * t), E - t) = (t + E * s3 E (2 * t), -t + E * s2 E (2 * t)) :=
+    F_step (by rw [s3]; linear_combination -hat)
+  have g4 : F a (t + E * s3 E (2 * t), -t + E * s2 E (2 * t)) = (t + E * s4 E (2 * t), t + E * s3 E (2 * t)) :=
+    F_step (by rw [s4]; linear_combination -hat)
+  have g5 : F a (t + E * s4 E (2 * t), t + E * s3 E (2 * t)) = (-t + E * s5 E (2 * t), t + E * s4 E (2 * t)) :=
+    F_step (by rw [s5]; linear_combination -hat)
+  have g6 : F a (-t + E * s5 E (2 * t), t + E * s4 E (2 * t)) = (-t + E * s5 E (2 * t), -t + E * s5 E (2 * t)) := by
+    refine F_step ?_
+    conv_lhs => rw [h56]
+    rw [s6]; linear_combination -hat
+  have back : ∀ x y w : ℚ_[2], F a (x, y) = (w, x) → F a (x, w) = (y, x) := fun x y w h => by
+    have h1 : a - y - x ^ 2 = w := congrArg Prod.fst h
+    exact F_step (by linear_combination -h1)
+  have b7 := back _ _ _ g6
+  have b8 := back _ _ _ g5
+  have b9 := back _ _ _ g4
+  have b10 := back _ _ _ g3
+  have b11 := back _ _ _ g2
+  have b12 := back _ _ _ g1
+  have it4 : (F a)^[4] (t, t) = (t + E * s4 E (2 * t), t + E * s3 E (2 * t)) := by
+    show F a (F a (F a (F a (t, t)))) = _
+    rw [g1, g2, g3, g4]
+  have it6 : (F a)^[6] (t, t) = (-t + E * s5 E (2 * t), -t + E * s5 E (2 * t)) := by
+    rw [show 6 = 2 + 4 from rfl, Function.iterate_add_apply, it4]
+    show F a (F a _) = _
+    rw [g5, g6]
+  have it12 : (F a)^[12] (t, t) = (t, t) := by
+    rw [show 12 = 6 + 6 from rfl, Function.iterate_add_apply, it6]
+    show F a (F a (F a (F a (F a (F a _))))) = _
+    rw [b7, b8, b9, b10, b11, b12]
+  have no4 : (F a)^[4] (t, t) ≠ (t, t) := fun h => by
+    rw [it4] at h
+    have p4 : s4 E (2 * t) = 0 := by
+      have := (Prod.ext_iff.1 h).1
+      exact (mul_eq_zero.1 (add_eq_left.1 this)).resolve_left E0
+    have p3 : s3 E (2 * t) = 0 := by
+      have := (Prod.ext_iff.1 h).2
+      exact (mul_eq_zero.1 (add_eq_left.1 this)).resolve_left E0
+    rw [s4, p3, s2] at p4
+    have q : e * 1 = 2 * j + 1 := inj (by rw [hu, mul_one]; linear_combination p4)
+    have := congrArg r q
+    exact six_mod8 (r m) (r j) 1 (by simpa [he, map_ofNat] using this)
+  have no6 : (F a)^[6] (t, t) ≠ (t, t) := fun h => by
+    rw [it6] at h
+    have h1 : -t + E * s5 E (2 * t) = t := (Prod.ext_iff.1 h).1
+    have q : e * s5 e (2 * j + 1) = 2 * j + 1 := inj (by rw [map_mul, (map_s f _ _).2.2.2.1, hu]; linear_combination h1)
+    have := congrArg r q
+    exact six_mod8 (r m) (r j) (r (s5 e (2 * j + 1))) (by simpa [he, map_ofNat] using this)
+  refine ⟨(t, t), ?_⟩
+  have hd : Function.minimalPeriod (F a) (t, t) ∣ 12 := Function.IsPeriodicPt.minimalPeriod_dvd it12
+  have n4 : ¬ Function.minimalPeriod (F a) (t, t) ∣ 4 := fun h => no4 ((Function.isPeriodicPt_iff_minimalPeriod_dvd).2 h)
+  have n6 : ¬ Function.minimalPeriod (F a) (t, t) ∣ 6 := fun h => no6 ((Function.isPeriodicPt_iff_minimalPeriod_dvd).2 h)
+  generalize Function.minimalPeriod (F a) (t, t) = n at hd n4 n6
+  have := Nat.le_of_dvd (by norm_num) hd
+  interval_cases n <;> revert hd n4 n6 <;> decide
+
+/-- `Statement:` for every `a` with `a - 1` a square, some point returns after three steps and not before. -/
+theorem cycle_three {a : ℚ_[2]} (hs : IsSquare (a - 1)) : ∃ z, Function.minimalPeriod (F a) z = 3 := by
+  obtain ⟨t, ht, h⟩ : ∃ t : ℚ_[2], a - 1 = t ^ 2 ∧ 1 - t ≠ t := by
+    obtain ⟨t, ht⟩ := hs
+    by_cases h : 1 - t = t
+    · refine ⟨-t, by rw [ht]; ring, fun h' => ?_⟩
+      have : (2 : ℚ_[2]) = 0 := by linear_combination h + h'
+      norm_num at this
+    · exact ⟨t, by rw [ht]; ring, h⟩
+  refine ⟨(t, t), ?_⟩
+  have e1 : F a (t, t) = (1 - t, t) := F_step (by linear_combination -ht)
+  have e2 : F a (1 - t, t) = (t, 1 - t) := F_step (by linear_combination -ht)
+  have e3 : F a (t, 1 - t) = (t, t) := F_step (by linear_combination -ht)
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  refine Function.minimalPeriod_eq_prime (p := 3) ?_ ?_
+  · show F a (F a (F a (t, t))) = _
+    rw [e1, e2, e3]
+  · intro H
+    have : F a (t, t) = (t, t) := H
+    rw [e1] at this
+    exact h (Prod.ext_iff.1 this).1
+
+/-- `Statement:` for `‖a‖ = 4` with `J a` nonempty: if `a` is not a square, `a - 1` is, so `cycle_three` applies. -/
+theorem sub_one_square {a : ℚ_[2]} (ha : ‖a‖ = 4) (hJ : (J a).Nonempty) (hs : ¬ IsSquare a) : IsSquare (a - 1) := by
+  have key : ∀ (b : ℚ_[2]) (i : ℤ_[2]), 4 * b = 1 + 8 * (i : ℚ_[2]) → IsSquare b := fun b i hb => by
+    have h8 : ‖8 * i‖ ≤ 1 / 8 := by
+      rw [show (8 : ℤ_[2]) = 2 * 2 * 2 by norm_num, norm_mul, norm_mul, norm_mul, norm_two']
+      linarith [PadicInt.norm_le_one i]
+    obtain ⟨z, hz⟩ := sq_one_add h8
+    have h : (z : ℚ_[2]) ^ 2 = 1 + 8 * (i : ℚ_[2]) := by exact_mod_cast congrArg (Subtype.val) hz
+    exact ⟨z / 2, by linear_combination (1 / 4) * hb - (1 / 4) * h⟩
+  rcases four_cases ha with ⟨k, hk⟩ | ⟨k, hk⟩
+  · rcases even_or k with ⟨i, rfl⟩ | ⟨i, hi⟩
+    · refine absurd (key a i ?_) hs
+      push_cast at hk; rw [coe_two'] at hk; linear_combination hk
+    · refine key _ (i - 1) ?_
+      have h : (k : ℚ_[2]) + 1 = 2 * (i : ℚ_[2]) := by exact_mod_cast congrArg (Subtype.val) hi
+      push_cast; linear_combination hk + 4 * h
+  · rw [J_four_empty k hk] at hJ; exact absurd hJ Set.not_nonempty_empty
+
+end Cycles
+
 end ZeroParadox.HenonTwo
 
 section PurityCheck
@@ -1332,5 +1568,27 @@ open ZeroParadox.HenonTwo
 #print axioms swap_nonsquare
 #print axioms horseshoe_coords
 #print axioms horseshoe_size
+#print axioms s2
+#print axioms s3
+#print axioms s4
+#print axioms s5
+#print axioms s6
+#print axioms d2
+#print axioms d3
+#print axioms d4
+#print axioms d5
+#print axioms d6
+#print axioms map_s
+#print axioms map_d
+#print axioms deriv_s
+#print axioms root_mod8
+#print axioms four_mod8
+#print axioms six_mod8
+#print axioms hom8
+#print axioms twelve_root
+#print axioms F_step
+#print axioms cycle_twelve
+#print axioms cycle_three
+#print axioms sub_one_square
 
 end PurityCheck

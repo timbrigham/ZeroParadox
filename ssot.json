@@ -7555,6 +7555,22 @@
           "run_id": "gate-reconstruct-2026-12-21-choice-percarrier-r3-dcbp3"
         },
         {
+          "blind_reading": "Phi is a contraction with factor 1/2 in the sup norm [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.Phi_dist",
+          "elaborated_type": "∀ (g : ℤ_[2]) (b : ℤ → Bool) {m m' : ℤ → ℤ_[2]} {C : ℝ}, (∀ (n : ℤ), ‖m n - m' n‖ ≤ C) → ∀ (n : ℤ), ‖ZeroParadox.HenonTwo.Phi g b m n - ZeroParadox.HenonTwo.Phi g b m' n‖ ≤ 2⁻¹ * C",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "03f4bbc9-1243-575f-9c66-57a8d1c4b7d4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 257,
+          "line_sha256": "9bf81c4895f3e3bce52e70050fb06da15fc7e136f5c60ac762e39f0ecfe5c159",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "4d853eff-e2ad-4cdf-baee-27a03493315b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Conjunction: binPF final coalgebra subsingleton, and the two constant streams differ.",
           "decl": "ZeroParadox.head_not_arity_separates",
           "elaborated_type": "(∀ (x y : QPF.Cofix ↑ZeroParadox.binPF), x = y) ∧\n  ZeroParadox.constStream false ≠ ZeroParadox.constStream true",
@@ -8225,6 +8241,22 @@
           "registry_id": "60c89628-5ae1-4daf-8069-91c20911c5c2",
           "registry_id_reason": null,
           "run_id": "reconstruct-7b249dcc0798"
+        },
+        {
+          "blind_reading": "for |c| >= 4, F on J(c^2) is topologically conjugate to the two-sided full shift on two symbols [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.full_shift",
+          "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → ∃ e, ∀ (p : ↑(ZeroParadox.HenonTwo.J (c ^ 2))) (n : ℤ), e ⟨(ZeroParadox.HenonTwo.F (c ^ 2)) ↑p, ⋯⟩ n = e p (n + 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "04360f20-7e08-5432-983a-9e98eecc3fdf",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 479,
+          "line_sha256": "2000763cdac7f869a491f4cf296b4d4517da19d954fa7d7bbe939640e628a87e",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "4c6888f6-4059-418a-b8f6-826adad5c572",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Reversibility implies invariance (Mathlib).",
@@ -19283,6 +19315,22 @@
           "run_id": "rc-0823929e-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "precomposition with the swap, on the four self-maps of a two-point set, fixes the two constants and exchanges identity and swap [Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.trade_cycle",
+          "elaborated_type": "ZeroParadox.HenonTwo.trade ZeroParadox.Pole.cornerZero = ZeroParadox.Pole.cornerZero ∧ ZeroParadox.HenonTwo.trade ZeroParadox.Pole.cornerInfty = ZeroParadox.Pole.cornerInfty ∧ ZeroParadox.HenonTwo.trade ZeroParadox.Pole.cornerId = ZeroParadox.Pole.swap ∧ ZeroParadox.HenonTwo.trade ZeroParadox.Pole.swap = ZeroParadox.Pole.cornerId",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "0a1907fb-f57d-528e-96f4-19df246dd6e1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1155,
+          "line_sha256": "fb544924f044e956d6e28728ef07b5a1278bccae9045bbaae3579c8f96ac3cc7",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "55f8e4db-4c5e-4103-ab8a-9fbbdf15f3fa",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "A bit tape is outside the image of prepend-false iff its first bit is true.",
           "decl": "example@L1737",
           "elaborated_type": "∀ (y : ℕ → Bool),\n  (ZeroParadox.Motion.ofFun fun a n =>\n            match n with\n            | 0 => false\n            | k.succ => a k).reverse.NoStepAt\n      y ↔\n    y 0 = true",
@@ -20977,6 +21025,22 @@
           "registry_id": null,
           "registry_id_reason": "auto-generated congr_simp sibling; no registry entry",
           "run_id": "rc-59b3cce5-WD2-DCBP1-2026-11-26"
+        },
+        {
+          "blind_reading": "for |c| = |u| = 2, u is within 1/2 of c or -c [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.near_c",
+          "elaborated_type": "∀ {c : ℚ_[2]}, ‖c‖ = 2 → ∀ {u : ℚ_[2]}, ‖u‖ = 2 → ∃ v, (v = c ∨ v = -c) ∧ ‖u - v‖ ≤ 1 / 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "0ae3bf44-62e8-572b-a248-dabe97dd5cb2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1056,
+          "line_sha256": "ffd91a52ecdde1002a8bd09405377b3f11116d3d9100f2fde29cc82af2414e3a",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "60ba795a-92a7-4165-a00e-c9934983895f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "No densely ordered partial order admits a member.",
@@ -25249,6 +25313,22 @@
           "registry_id": "6799581a-2a63-4625-a3c4-9d424cc311f2",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-18-tumble"
+        },
+        {
+          "blind_reading": "for every a, F_a on J(a) is an isometry iff it is not conjugate to the two-symbol full shift [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.isometry_iff_not_shift",
+          "elaborated_type": "∀ {a : ℚ_[2]}, Isometry (ZeroParadox.HenonTwo.S a) ↔ ¬∃ e, ∀ (p : ↑(ZeroParadox.HenonTwo.J a)) (n : ℤ), e ⟨(ZeroParadox.HenonTwo.F a) ↑p, ⋯⟩ n = e p (n + 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "0d00c29c-9a84-50e0-8191-2857c0eb15d4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 931,
+          "line_sha256": "2e0f6ed14516cd5b7d1e1ef70e315d2bfc5742b94403a4b0471fe69ab1b1f39d",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "2da0c74d-d8a9-4ae6-a784-c2c433505e8d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "For Option.map f on Option σ, none is self-only forward and backward and is neither a sink nor a source.",
@@ -29747,6 +29827,22 @@
           "run_id": "bd-M5-2026-11-16"
         },
         {
+          "blind_reading": "precompose a self-map of the two-point set with the swap []",
+          "decl": "ZeroParadox.HenonTwo.trade",
+          "elaborated_type": "(ZeroParadox.Pole → ZeroParadox.Pole) → ZeroParadox.Pole → ZeroParadox.Pole",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "0f77f62b-e94d-51ed-89d5-11e92ac53fe3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1150,
+          "line_sha256": "d4880ef46fedf01d831f48f7781d80918b602ec74b92012a570387ccc79151a7",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "c6847222-c375-4d0b-9fd0-ab931ec869f7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Under predecessor on N, every step out of 0 lands at 0.",
           "decl": "example@L2934",
           "elaborated_type": "∀ (b : ℕ), (ZeroParadox.Motion.ofFun Nat.pred).step 0 b → b = 0",
@@ -30241,6 +30337,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "F_a on J(a) is conjugate to the two-symbol full shift iff a = c^2 with |c| >= 4 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.shift_iff",
+          "elaborated_type": "∀ {a : ℚ_[2]}, (∃ e, ∀ (p : ↑(ZeroParadox.HenonTwo.J a)) (n : ℤ), e ⟨(ZeroParadox.HenonTwo.F a) ↑p, ⋯⟩ n = e p (n + 1)) ↔ ∃ c, a = c ^ 2 ∧ 4 ≤ ‖c‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "0fca8468-8b1c-5111-9a11-109607f68cbd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 919,
+          "line_sha256": "cd40b860e7c163ef087a684dcb91d5bf3dcc6481407717011be17128ab594a8d",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "74aae134-6178-41b3-96f1-7dacd80942bf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "WithBot (WithTop Int) is infinite and has an order-reversing involution.",
@@ -32433,6 +32545,22 @@
           "registry_id": null,
           "registry_id_reason": "not carried into this file: the sjv declarations collection holds an entry per name (find new.qualified); this reader keyed by qualified name",
           "run_id": "reconstruct-2026-12-13-c2a"
+        },
+        {
+          "blind_reading": "ultrametric bound for a difference [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sub_le'",
+          "elaborated_type": "∀ {u v : ℚ_[2]} {M : ℝ}, ‖u‖ ≤ M → ‖v‖ ≤ M → ‖u - v‖ ≤ M",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "10d9a880-e008-5c68-bb8a-e8a4f74807f9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 959,
+          "line_sha256": "cdab86abd5e8d78209bd7fda672293c121a1453fbae2aa2fd65097a81904843f",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "085e9fb9-74d0-482b-980e-9fb736db4097",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "In the preorder pulled back along the 2-adic norm (instance in the source, hidden in the printed type), no doubling run has a pinned limit.",
@@ -35651,6 +35779,22 @@
           "run_id": "rc-55e0da61-DCBP5-2026-11-20"
         },
         {
+          "blind_reading": "the same as stable_sierpinski for the two-sided shift [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.stable_sierpinski_two_sided",
+          "elaborated_type": "∀ U ∈ nhds fun x => False, ∀ᶠ (p : ℤ → Prop) in nhds fun x => False, ∀ (n : ℕ), (fun s k => s (k + 1))^[n] p ∈ U",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "12a1a1bb-3787-5b45-ad49-dcb3b36a184b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 873,
+          "line_sha256": "215051db440b275c3e20181415bb57785abf1d4eacd008201d4d4914a376adc0",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "092b3c50-a60a-4ed6-b958-496474dd3288",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "In the ordinal motion both closure and successor step are inflationary.",
           "decl": "ZeroParadox.ordinalSuccMotion_agree",
           "elaborated_type": "ZeroParadox.ordinalSuccMotion.Agree",
@@ -37681,6 +37825,22 @@
           "registry_id": "38cd9284-173d-477d-844e-56a9a0e3bb74",
           "registry_id_reason": null,
           "run_id": "rc-b49b3bb1-UltrametricView-2026-11-20"
+        },
+        {
+          "blind_reading": "f -> (zero -> f(infty), infty -> swap of f(zero)) on self-maps of the two-point set []",
+          "decl": "ZeroParadox.HenonTwo.quarter",
+          "elaborated_type": "(ZeroParadox.Pole → ZeroParadox.Pole) → ZeroParadox.Pole → ZeroParadox.Pole",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "13c85a5f-5b21-50e5-8fa5-61246f94fa8c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1140,
+          "line_sha256": "6a134466d945b75577516280c72ae0db11fe3e14c360b7b1617aa93c0c27715b",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "bca1eebd-8064-4048-b9bc-d87eebd3a8cc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "On N, successor is monotone yet has no fixed point (so the complete-lattice hypothesis of Knaster-Tarski is needed).",
@@ -40067,6 +40227,22 @@
           "run_id": "rc-c30f1d11-WD3-Dial-2026-11-26"
         },
         {
+          "blind_reading": "quarter commutes with postcomposition by the swap [Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.quarter_names",
+          "elaborated_type": "∀ (f : ZeroParadox.Pole → ZeroParadox.Pole), ZeroParadox.HenonTwo.quarter (ZeroParadox.Pole.swap ∘ f) = ZeroParadox.Pole.swap ∘ ZeroParadox.HenonTwo.quarter f",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "14e95fc7-2df7-5744-be0a-600e31d9a48c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1185,
+          "line_sha256": "84bd816a914edbe248bbe8b5d8f3ba7cd63f76783af9f97ae4975b935304b85c",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "5e0f08b1-727e-471d-acd2-46c215827c2d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "The identity map on MachinePhase.",
           "decl": "ZeroParadox.stuckPhase",
           "elaborated_type": "ZeroParadox.MachinePhase → ZeroParadox.MachinePhase",
@@ -41521,6 +41697,22 @@
           "registry_id": "985833e8-2973-4c14-9db8-231f7df6c19c",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r3"
+        },
+        {
+          "blind_reading": "J(a) is compact for every a [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.compact_J",
+          "elaborated_type": "∀ (a : ℚ_[2]), IsCompact (ZeroParadox.HenonTwo.J a)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "15bc5f8e-44ad-55d5-8a78-8f71d8db9b5f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 454,
+          "line_sha256": "066180b750becfe1ae621b8f11d1c8b80726f899f188526b40260ee583104126",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "1b458983-3d6c-407b-8354-007c3709caab",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "For edges 0->1 and 0->2 on Fin 3, 0 is covered by 1 in the reachability preorder although 0 has two successors.",
@@ -43395,6 +43587,22 @@
           "run_id": "rc-d172aa5d-DIEP1-2026-11-22"
         },
         {
+          "blind_reading": "true -> 1, false -> -1 in Z2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sg",
+          "elaborated_type": "Bool → ℤ_[2]",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "169d4e6b-820a-520a-9ab2-4ca0a8f60015",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 225,
+          "line_sha256": "bcde35a91a000aa2bfb8348393481ae2ac29d27a264d11879c79a42fa084344f",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "f3779ad4-7e9c-48a3-bea2-d4ae392e032c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "In the 2-adic integers, x+1 moves every point, and doubling fixes exactly 0.",
           "decl": "example@L2669",
           "elaborated_type": "∀ (x : ℤ_[2]),\n  (ZeroParadox.Motion.ofFun fun x => x + 1).LeavesAt x ∧\n    ((ZeroParadox.Motion.ofFun fun y => 2 * y).SelfOnlyAt x ↔ x = 0)",
@@ -44641,6 +44849,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d7091882-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "the first coordinates of the F_a-orbit of any point satisfy the recursion [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.orb_rec",
+          "elaborated_type": "∀ (a : ℚ_[2]) (p : ℚ_[2] × ℚ_[2]) (n : ℤ), ZeroParadox.HenonTwo.orb a p (n + 1) + ZeroParadox.HenonTwo.orb a p (n - 1) = a - ZeroParadox.HenonTwo.orb a p n ^ 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "172889a3-9e68-57ae-86f3-a3f7d7419210",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 199,
+          "line_sha256": "1c59c912135bfcae5b8c361ae0c477465748245d38b6aa8a1e90f0f1d0295205",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "f3e47c3a-13e3-437c-84e2-12d0e87246ba",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Conjunction of four unrelated facts: join c0 c1 = c1 on MachinePhase; th1_fb; th1_fc; th1_fd (n >= 2 feeds only the last). No functor appears in the type.",
@@ -49281,6 +49505,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c87ac003-S4-SnapCannotBe-2026-11-26"
+        },
+        {
+          "blind_reading": "an affine change of coordinates identity over a field of characteristic not 2: carries a quadratic Henon-type expression with parameters α, β to the form A + αv - u^2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.horseshoe_coords",
+          "elaborated_type": "∀ {K : Type u_1} [inst : Field K], 2 ≠ 0 → ∀ (α β u v : K), β ≠ 0 → α * (1 / 2 - v / β) + β * ((1 / 2 - u / β) ^ 2 - (1 / 2 - u / β)) = 1 / 2 - (β ^ 2 / 4 + β * (1 - α) / 2 + α * v - u ^ 2) / β",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "19c87c0a-4e14-52c6-8e80-04e7555bf766",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1204,
+          "line_sha256": "732ba1b2215cca1faaa67d0056dfb769e51ea0dca398e7bd040b75a54da0f678",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "589dd79a-cc35-42e1-9535-68ec9e240dea",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Mathlib: Heyting.Regular.toRegular is double negation.",
@@ -54465,6 +54705,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d7091882-DCBP5-2026-11-21"
+        },
+        {
+          "blind_reading": "an isometry of a pseudometric space is not conjugate to the two-symbol two-sided full shift [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.isometry_not_shift",
+          "elaborated_type": "∀ {X : Type u_1} [inst : PseudoMetricSpace X] {T : X → X}, Isometry T → ¬∃ e, ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "1c870727-4336-560a-a3c9-91458132e377",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 899,
+          "line_sha256": "8519d62a4cab21963c4615feabe341d3e51368ad0a8e041ff11101a6dc76e71a",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "fc8f8ed7-1f6a-4f42-92af-a6764fc0fb6e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "The ordinal tower motion (UP = next fixed point of omega^x at or above the seed) has its UP-definedness decidable as data.",
@@ -66211,6 +66467,22 @@
           "run_id": "reconstruct-2026-12-13-c2b"
         },
         {
+          "blind_reading": "|u| = |v| implies |u+v| <= |u|/2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.add_half",
+          "elaborated_type": "∀ {u v : ℚ_[2]}, ‖u‖ = ‖v‖ → ‖u + v‖ ≤ ‖u‖ / 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "229b93b7-dadc-578c-9742-4abf32702821",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 36,
+          "line_sha256": "513db8d2b5181de2b8ccc1e04a6a53f104393fa72a1b891efa35fa7e99972f98",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "41646fde-0039-4d9c-9aab-405eee48a498",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "The corner composite sends the base point of view n to the base point of view n+1 (the two bottoms live in different subtypes; hidden in the print).",
           "decl": "example@L3471",
           "elaborated_type": "∀ (n : ℕ), ZeroParadox.ordinalCornerStep ↑⊥ = ↑⊥",
@@ -69057,6 +69329,22 @@
           "registry_id": "33823ab9-c9a2-4dfa-9b3b-7cbaadeec772",
           "registry_id_reason": null,
           "run_id": "w10-reconstruct-2026-11-16"
+        },
+        {
+          "blind_reading": "the second coordinate of F^n p is the first coordinate at time n-1 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.orb_snd",
+          "elaborated_type": "∀ (a : ℚ_[2]) (p : ℚ_[2] × ℚ_[2]) (n : ℤ), ((ZeroParadox.HenonTwo.F a ^ n) p).2 = ZeroParadox.HenonTwo.orb a p (n - 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "2427dd2b-3578-55ed-a83b-832ebd8a61e8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 194,
+          "line_sha256": "87eb66f0879bd26274998b473a618d947873c8f91284fdde58e8e4925e3d016f",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "bafb043e-2c8a-4dce-97d5-58470bb35abf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "In the run motion of the halting machine on Unit, () has no step and is a landing.",
@@ -75603,6 +75891,22 @@
           "run_id": "bd-Q3-2026-11-16"
         },
         {
+          "blind_reading": "2 is prime (instance) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.instFactPrimeOfNatNat_zeroParadox",
+          "elaborated_type": "Fact (Nat.Prime 2)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "27c74766-a32c-57ed-b4a6-1d47458e773a",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "f5aba59e4650c75d03181b0b8d8805ec678a68e1444596a2a852b3253cc50b1e",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": null,
+          "registry_id_reason": "unnamed local instance, name generated by Lean; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Equivalence Phase = WithBot Ordinal (floor to the bottom of WithBot Ordinal, up o to o). Footprint propext, Quot.sound.",
           "decl": "ZeroParadox.phaseEquivWithBot",
           "elaborated_type": "ZeroParadox.Phase ≃ WithBot Ordinal.{0}",
@@ -76929,6 +77233,22 @@
           "registry_id": "a37b8d83-61fa-437e-8840-38ca3cfa057f",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP3-2026-11-20"
+        },
+        {
+          "blind_reading": "4·gg·c = 1 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.gg_mul",
+          "elaborated_type": "∀ {c : ℚ_[2]} (hc : 4 ≤ ‖c‖), 4 * ↑(ZeroParadox.HenonTwo.gg hc) * c = 1",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "287e9a8b-38b4-56fd-9389-a76079b2104f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 336,
+          "line_sha256": "d768a5b7018eabf31cc415a0ff85a3bd18b47f90d3e1289c9d9c68dcd7f52132",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "66163737-56f6-4b0e-a5f8-d300fbfb3298",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "WithBot (WithBot Q) has an atom, fails every-step-covered, and is not densely ordered.",
@@ -86065,6 +86385,22 @@
           "registry_id": "72593453-fc1f-4fc5-b0d5-9597a827998e",
           "registry_id_reason": null,
           "run_id": "bd-B26-2026-11-16"
+        },
+        {
+          "blind_reading": "half the sum of two signs: the common sign if equal, 0 otherwise [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.hf",
+          "elaborated_type": "Bool → Bool → ℤ_[2]",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "2dbbdabe-25d0-5d62-b1b9-e8ec4d3bf0bf",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 231,
+          "line_sha256": "c6c4e64e59d155d7c01f391cd617868163d64ac7d0c759d3605b22c0265ef00f",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "985833e8-2973-4c14-9db8-231f7df6c19c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "A run can leave its starting point in its run relation without moving at the first index.",
@@ -102435,6 +102771,22 @@
           "run_id": "rc-6749c34a-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "a sign has norm 1 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sg_norm",
+          "elaborated_type": "∀ (b : Bool), ‖ZeroParadox.HenonTwo.sg b‖ = 1",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "36478fbb-8f92-509e-a3bd-2aa7caddd108",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 228,
+          "line_sha256": "a96587fdf16c98ca76ad7f4166a49f0d8d8ce4af9ee51d78094f58a4f5424020",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "aef6b95d-4bfc-4c98-95f1-9a1b44c7909a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "The identity step on N is increasing, has 0 -> 0, and only 0 steps into 0.",
           "decl": "example@L2948",
           "elaborated_type": "(ZeroParadox.Motion.ofFun id).StepRaises ∧\n  (ZeroParadox.Motion.ofFun id).step 0 0 ∧ ∀ (a : ℕ), (ZeroParadox.Motion.ofFun id).step a 0 → a = 0",
@@ -105859,6 +106211,22 @@
           "run_id": "rc-0070f2e0-DCBP5-2026-11-21"
         },
         {
+          "blind_reading": "zero -> c, infty -> -c [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.val",
+          "elaborated_type": "ℚ_[2] → ZeroParadox.Pole → ℚ_[2]",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "37f02ddf-8fce-5f5d-8718-afa156763a01",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1166,
+          "line_sha256": "63f0f13a0aa0389fa25354ab6bbd1f9f2e417ee657605bad71210ad3142a0ca1",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "0dba32b7-4957-4e1d-ac83-e7e3d38ec4f4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Definition: running conjunction of negations of r up to n.",
           "decl": "ZeroParadox.NInf.detSeq",
           "elaborated_type": "(ℕ → Bool) → ℕ → Bool",
@@ -105889,6 +106257,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-LimitMotion-2026-11-19"
+        },
+        {
+          "blind_reading": "the sequence ±(1+4m(n)) with signs b(n) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.yy",
+          "elaborated_type": "(ℤ → Bool) → (ℤ → ℤ_[2]) → ℤ → ℤ_[2]",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "37f484fe-dfb2-5783-acee-3f486123bae2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 241,
+          "line_sha256": "0e0e6d08927c17667a18a09f18deffee663b74d6294490f714fed94490f04552",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "c34b34ce-c91f-436a-b847-672097c20999",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "A rational in the 2^-n grid for some n in a finite set S lies in the grid of the maximum of S.",
@@ -106241,6 +106625,22 @@
           "registry_id": "45fa1a9f-4743-4cc0-83e6-fea8745ee115",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP7-2026-11-19"
+        },
+        {
+          "blind_reading": "for |c| >= 4 the recursion with a = c^2 at terms c·y is the rescaled recursion with g = 1/(4c) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.rec_scale",
+          "elaborated_type": "∀ {c : ℚ_[2]} (hc : 4 ≤ ‖c‖) (y y' y'' : ℤ_[2]), c * ↑y' + c * ↑y'' = c ^ 2 - (c * ↑y) ^ 2 ↔ 4 * ZeroParadox.HenonTwo.gg hc * (y' + y'') = 1 - y ^ 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "38156dd7-f4af-5a7f-903b-06bf7b95cecc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 344,
+          "line_sha256": "d4477c7839daa9c67646d66b2ebddec8295683b8d1e7df36d0575a98d088d6f4",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "45a527a1-0679-48b7-8c8a-2406c511df8b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "On the naturals, rounding up to even with step +1 is a total motion having a climb (0 to 1 to 2).",
@@ -107729,6 +108129,22 @@
           "registry_id": "3e2d1a16-73c1-47c2-9041-5f722406b330",
           "registry_id_reason": null,
           "run_id": "rc-ccf2f870-BendDie-2026-11-19"
+        },
+        {
+          "blind_reading": "the inverse of F_a is continuous [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.cont_Finv",
+          "elaborated_type": "∀ (a : ℚ_[2]), Continuous ⇑(ZeroParadox.HenonTwo.F a)⁻¹",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "38cdedf7-22cf-5031-abc9-6d4c1247a228",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 427,
+          "line_sha256": "60dc0b6c42fcf64f4635dea0aafbd6542699c4c22ece44c6f17d48bd159c691d",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "5dc2a700-5ac3-4fe7-907f-404ceb13b957",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Projection to the AFAStructure.",
@@ -109713,6 +110129,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-72faba06-Category-2026-11-25"
+        },
+        {
+          "blind_reading": "if |x(n)| > 1 and |x(n)|^2 > |a| then one neighbour has at least twice the norm and the same two properties (escape) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.grow",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ {n : ℤ}, 1 < ‖x n‖ → ‖a‖ < ‖x n‖ ^ 2 → ∃ m, (m = n + 1 ∨ m = n - 1) ∧ 1 < ‖x m‖ ∧ ‖a‖ < ‖x m‖ ^ 2 ∧ 2 * ‖x n‖ ≤ ‖x m‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "3a0e56ef-7315-57a5-9531-9d7d012db942",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 84,
+          "line_sha256": "e6deacb2a07123bb46d5193f18e815412be36676f8db5ca0f8e937af2b3f7501",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "220ea595-625a-4b50-a154-d1866f8a5d34",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "The initial segment below epsilon-zero has order type epsilon-zero (lifted); an instance of a fact true of every ordinal.",
@@ -121651,6 +122083,22 @@
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r1"
         },
         {
+          "blind_reading": "J(5/4) is nonempty although 5/4 is not a square [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.five_quarters",
+          "elaborated_type": "(ZeroParadox.HenonTwo.J (5 / 4)).Nonempty ∧ ¬IsSquare (5 / 4)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "40070331-469d-5fdf-960f-e036b47c3799",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 701,
+          "line_sha256": "37c5b889bb77205b12a414634214bc25862fde83eccac391b9ef82b59051e4dd",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "4e98f0ee-2cef-41d2-9ca1-f91521bc43cb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Compact Hausdorff: the orbit converges to p iff its omega-limit set is the singleton {p}.",
           "decl": "ZeroParadox.lm_mem_iff_omegaLim",
           "elaborated_type": "∀ {X : Type u} [inst : TopologicalSpace X] [T2Space X] [CompactSpace X]\n  {g : X → X} {x p : X}, p ∈ ZeroParadox.limitRetraction g x ↔ ZeroParadox.omegaLim g x = {p}",
@@ -123811,6 +124259,22 @@
           "run_id": "rc-0070f2e0-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "for |c| >= 4 the symbol map is onto [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sym_surj",
+          "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → Function.Surjective (ZeroParadox.HenonTwo.sym c)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "4119f033-ab34-5983-95cf-52f63ddcdb7a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 410,
+          "line_sha256": "33fb530a75db09b177b796dccb5f2efeb27448c1eaab61dfd2a462b499b2b673",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "8788dcb5-7d1b-4f65-b536-2e11061f10f7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "On Fin 2 with up constant 0 and only step 0 -> 0, the motion has an elbow, no corner, and 0 does not leave.",
           "decl": "example@L2826",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal (fun x => 0) ⋯ fun a b => a = 0 ∧ b = 0;\nM.Elbow ∧ ¬M.Corner ∧ ¬M.LeavesAt 0",
@@ -124513,6 +124977,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-26e2ba68-DXII-DCBP5-2026-11-27"
+        },
+        {
+          "blind_reading": "if |a| >= 1, a bounded solution of the recursion has |x(n)|^2 <= |a| for all n [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.le_of_bdd",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, 1 ≤ ‖a‖ → (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ {B : ℝ}, (∀ (n : ℤ), ‖x n‖ ≤ B) → ∀ (n : ℤ), ‖x n‖ ^ 2 ≤ ‖a‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "41904883-b3b5-5281-b35a-7269b3d5d77c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 117,
+          "line_sha256": "8150273ddfc34ea6f4fd6ea186b040159fe198c0fc5584b0363c98c018e7fd64",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "bba7b354-328a-43bd-85bd-bca6fd899503",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "For 0 < p < 1 the Bernoulli product measure has full support.",
@@ -128675,6 +129155,22 @@
           "run_id": "rc-140aea6e-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "(quarter after trade) twice is the identity, so trade conjugates quarter to its inverse (a dihedral relation) [propext, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.trade_quarter_trade",
+          "elaborated_type": "∀ (f : ZeroParadox.Pole → ZeroParadox.Pole), ZeroParadox.HenonTwo.quarter (ZeroParadox.HenonTwo.trade (ZeroParadox.HenonTwo.quarter (ZeroParadox.HenonTwo.trade f))) = f",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "438ffb8b-0ce0-50a0-945b-21c695bbe2eb",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1161,
+          "line_sha256": "9dfac01c281a871291cae36998de12a06480170590fd7007bd6927419588561a",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "e1a65f52-3d06-40ba-815e-c12f22aa38b3",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Corner implies some fixed point has an outgoing edge.",
           "decl": "ZeroParadox.Motion.corner_overAtLanding",
           "elaborated_type": "∀ {α : Type u} (M : ZeroParadox.Motion α), M.Corner → M.OverAtLanding",
@@ -130897,6 +131393,22 @@
           "registry_id": "393574e9-759d-478c-a996-16f0c8e126a9",
           "registry_id_reason": null,
           "run_id": "rc-c803ecb4-Surprisal-2026-11-21"
+        },
+        {
+          "blind_reading": "for two solutions x, w of the recursion, w of constant norm 2, with initial gap N <= 1/2 (max over indices 0 and -1): after 4 steps the gap vector has moved by exactly N, after 12 steps by at most N/2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.gap_turn",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x w : ℤ → ℚ_[2]}, (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → (∀ (n : ℤ), w (n + 1) + w (n - 1) = a - w n ^ 2) → (∀ (n : ℤ), ‖w n‖ = 2) → ∀ {N : ℝ}, N ≤ 1 / 2 → N = max ‖x 0 - w 0‖ ‖x (-1) - w (-1)‖ → max ‖x 4 - w 4 - (x 0 - w 0)‖ ‖x 3 - w 3 - (x (-1) - w (-1))‖ = N ∧ max ‖x 12 - w 12 - (x 0 - w 0)‖ ‖x 11 - w 11 - (x (-1) - w (-1))‖ ≤ N / 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "44869382-1096-5a3a-bee4-8503206e0890",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 979,
+          "line_sha256": "678cdfae89f79a8f941c64e971397c34a1c3aeb64c6d6fca1970bb8cf3b4effd",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "778e0062-1a6d-4f8c-8cf6-53aefef3e386",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "The one-point motion doubles both ways but is degenerate: doubling alone does not give the tree.",
@@ -156723,6 +157235,22 @@
           "run_id": "rc-26e2ba68-DXII-DCBP2-2026-11-27"
         },
         {
+          "blind_reading": "a 1-Lipschitz self-map of a pseudometric space is not topologically conjugate to the two-sided full shift over any T0 alphabet with at least two letters [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.nonexpanding_not_shift",
+          "elaborated_type": "∀ {X : Type u_1} {A : Type u_2} [inst : PseudoMetricSpace X] [inst_1 : TopologicalSpace A] [T0Space A] [Nontrivial A] {T : X → X}, LipschitzWith 1 T → ¬∃ e, ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "5238b954-0f96-5e31-8d30-27af6293e008",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 891,
+          "line_sha256": "272ae874f7b1839c5becdae4bd36f81c044be571f28bff5e57a3265d7886429a",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "fcda8c0b-fbd2-4113-8bda-614654a878ec",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "The kernel of the definedness predicate is partial-map-compatible.",
           "decl": "ZeroParadox.Motion.upCompat_ker_dom",
           "elaborated_type": "∀ {α : Type u_1} {M : ZeroParadox.Motion α},\n  M.UpCompat (Setoid.ker fun a => (M.up a).Dom)",
@@ -156785,6 +157313,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8ef2632b-SnapCannotBe-2026-11-21"
+        },
+        {
+          "blind_reading": "in Z/8, 2(r+p) = 5 - q^2 with q, p odd implies 2r = 2p [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.swap_nonsquare",
+          "elaborated_type": "∀ (p q r : ZMod 8), 2 * (r + p) = 5 - q * q → 4 * q = 4 → 4 * p = 4 → 2 * r = 2 * p",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "523c8b69-3d3e-570d-8eec-a36d103ff672",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1195,
+          "line_sha256": "e9f523d2e8cf12e783cddb28394a6e359f085e2e550ba35f88735299f8ffbcf0",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "2efa85a4-e37a-48e7-af54-d9ea93c61575",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Countermodel (one reflexive world): a consistent member proving its own reflection for false, where no Löb fixed point for false exists, so godel_two's diagonal hypothesis cannot be dropped.",
@@ -163635,6 +164179,22 @@
           "run_id": "rc-59b3cce5-WD2-DCBP3-2026-11-26"
         },
         {
+          "blind_reading": "for |c| = 2 and z in J(c^2) there is a corner w = (±c, ±c) within 1/2 of z, with F^4 w = w, |F^4 z - z| = |z - w| exactly and |F^12 z - z| <= |z - w|/2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.full_turn",
+          "elaborated_type": "∀ {c : ℚ_[2]}, ‖c‖ = 2 → ∀ {z : ℚ_[2] × ℚ_[2]}, z ∈ ZeroParadox.HenonTwo.J (c ^ 2) → ∃ w, (w.1 = c ∨ w.1 = -c) ∧ (w.2 = c ∨ w.2 = -c) ∧ ‖z - w‖ ≤ 1 / 2 ∧ (ZeroParadox.HenonTwo.F (c ^ 2) ^ 4) w = w ∧ ‖(ZeroParadox.HenonTwo.F (c ^ 2) ^ 4) z - z‖ = ‖z - w‖ ∧ ‖(ZeroParadox.HenonTwo.F (c ^ 2) ^ 12) z - z‖ ≤ ‖z - w‖ / 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "55ccc293-d18f-557d-a07d-02f6e25f9b8e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1082,
+          "line_sha256": "d09f4c8180375d71b6237edcc07316ef98996693a4681e6e4ebb1cfd0b29b5c3",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "ecea1184-a3f6-4ca4-b258-d2a8486792a2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "For map succ on OnePoint N those two sets are {0, infinity} and {infinity}.",
           "decl": "example@L2316",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun a b => b = Option.map Nat.succ a;\n{y | ∀ (a : OnePoint ℕ), M.step a y → a = y} = {↑0, OnePoint.infty} ∧\n  {y | ∀ (b : OnePoint ℕ), M.step y b → b = y} = {OnePoint.infty}",
@@ -165553,6 +166113,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP4-2026-11-19"
+        },
+        {
+          "blind_reading": "F_{c^2} permutes the four corners as quarter does, for every c [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.F_cornerPt",
+          "elaborated_type": "∀ (c : ℚ_[2]) (f : ZeroParadox.Pole → ZeroParadox.Pole), (ZeroParadox.HenonTwo.F (c ^ 2)) (ZeroParadox.HenonTwo.cornerPt c f) = ZeroParadox.HenonTwo.cornerPt c (ZeroParadox.HenonTwo.quarter f)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "56c6a5d1-d540-504f-84c2-4907be0ae193",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1175,
+          "line_sha256": "36194bbe5a2008f965dae424623c6ce252105644f5cc1f772b37893df8aa4ca3",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "ff0d6546-cec3-42cd-ae6d-858567b4eb19",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Cantor/Turing form: no map A -> (A -> Bool) is surjective.",
@@ -168113,6 +168689,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-140aea6e-DieSameness-2026-11-19"
+        },
+        {
+          "blind_reading": "if 4a is 1 mod 4 then J(a) is the set of points with both coordinates of norm 2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.J_four",
+          "elaborated_type": "∀ {a : ℚ_[2]} (k : ℤ_[2]), 4 * a = 1 + 4 * ↑k → ZeroParadox.HenonTwo.J a = {p | ‖p.1‖ = 2 ∧ ‖p.2‖ = 2}",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "5811dcbe-1a90-58a1-970f-b62f2a76c689",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 609,
+          "line_sha256": "f71a5bbb8fc43e1a8a1fe0a5afbc307024106cb8e13922da8b3852660b82ae59",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "65dab4d7-5ebb-422e-8413-ff383dfd9568",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "For dE>0 the sigmoid rate tends to 0 as T decreases to 0.",
@@ -172577,6 +173169,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "|2| = 1/2 in Q2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.n2",
+          "elaborated_type": "‖2‖ = 2⁻¹",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "5a52118f-d48e-549a-b10d-ee2c0b40df62",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 548,
+          "line_sha256": "1fc2bdb8e61ff5ce218805050b43bfd7b5937053a3cafb6d4fa7d72a5188b350",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "8f8d77d4-c612-480d-a785-3449b48b4066",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Definition: uniform weight 1/4 on Fin 4.",
@@ -178145,6 +178753,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "reconstruct-2026-12-13-c2b"
+        },
+        {
+          "blind_reading": "the point (±c, ±c) named by a self-map of the two-point set (first coordinate from infty, second from zero) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.cornerPt",
+          "elaborated_type": "ℚ_[2] → (ZeroParadox.Pole → ZeroParadox.Pole) → ℚ_[2] × ℚ_[2]",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "5d18a09b-ba7f-55e1-9abc-0002b34d3349",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1171,
+          "line_sha256": "36b8d73f816bbbba3f588ebf69edd3eb716f7747ba44bf62ef745dbb6c890391",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "09891636-bcac-4b88-801b-f9852cadc116",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Reflection: along a surjective strict morphism with back clause, a corner in the target yields a corner in the source.",
@@ -185491,6 +186115,22 @@
           "run_id": "rc-8d5e325e-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "|a| = 2 implies J(a) empty [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.J_two_empty",
+          "elaborated_type": "∀ {a : ℚ_[2]}, ‖a‖ = 2 → ZeroParadox.HenonTwo.J a = ∅",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "60972569-bc25-57f5-a26f-ea651a63412e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 671,
+          "line_sha256": "1f473cb10d5cf038aee880cab9c93a24ee540deeeee01ad54bf670c4ca1a17ea",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "5c0ea9d1-3624-4029-9964-e846fc084ce6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "The round-up-to-even / successor motion on the naturals has a fixed point, steps at a fixed point, and has a corner.",
           "decl": "example@L505",
           "elaborated_type": "∃ M,\n  (∀ (n : ℕ), M.up n = Part.some (n + n % 2)) ∧\n    (∀ (a b : ℕ), M.step a b ↔ b = a + 1) ∧ M.HasLanding ∧ M.OverAtLanding ∧ M.Corner (re-elaborated as zpExample_L505)",
@@ -190067,6 +190707,22 @@
           "run_id": "rc-ccf2f870-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "|u| = |v| = 2 implies |u^2 - v^2| <= |u - v| [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sq_sub_le",
+          "elaborated_type": "∀ {u v : ℚ_[2]}, ‖u‖ = 2 → ‖v‖ = 2 → ‖u ^ 2 - v ^ 2‖ ≤ ‖u - v‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "6305cef9-b6f9-5587-827f-994fd8e1d3e5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 738,
+          "line_sha256": "fc23189e57b6919e5ec127805293b88116d75647ab9319cfc99b7cc470d0b6da",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "bfb8f9e7-cf49-44de-a851-33a8521d3a95",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "If a run has all its points in a common non-landing stage with UP value c, no element of c is inevitably reached from the run start.",
           "decl": "ZeroParadox.Motion.not_arrives_of_stageClosure",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {s : ℕ → α},\n  M.IsRun s → ∀ {c : Part α}, M.StageClosure (Set.range s) c → ∀ {y : α}, y ∈ c → ¬M.Arrives y (s 0)",
@@ -190945,6 +191601,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B16-2026-11-16"
+        },
+        {
+          "blind_reading": "±(1+4m) is within less than 1/2 of 1 iff the sign is plus [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sg_near",
+          "elaborated_type": "∀ (b : Bool) (m : ℤ_[2]), ‖ZeroParadox.HenonTwo.sg b * (1 + 4 * m) - 1‖ < 2⁻¹ ↔ b = true",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "637b3463-9075-5242-81a0-6197980631b6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 309,
+          "line_sha256": "1190baf941312919d588e18dc3d1a5d19223b1bd63987e1966dcdfea069072c8",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "43584c89-69cf-448f-8352-9c88e809f2c1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Lax morphisms: transition-preserving and laxly commuting with the partial maps.",
@@ -197155,6 +197827,22 @@
           "run_id": "gate-reconstruct-2026-12-24-twosol-r4"
         },
         {
+          "blind_reading": "for |a| > 4, J(a) is nonempty iff a is a square [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.nonempty_iff",
+          "elaborated_type": "∀ {a : ℚ_[2]}, 4 < ‖a‖ → ((ZeroParadox.HenonTwo.J a).Nonempty ↔ IsSquare a)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "668d22c3-7f3a-52ad-924c-0570977b4de4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 518,
+          "line_sha256": "a5bc9b182b04365806d315ce792acb20c8f971edbaae43e6af437039ae836028",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "b969d057-8678-44c3-83a7-6f60cef59b98",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Auto-generated case-analysis principle for the inevitable-reachability predicate.",
           "decl": "ZeroParadox.Motion.Arrives.casesOn",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {y : α}\n  {motive : (a : α) → M.Arrives y a → Prop} {a : α} (t : M.Arrives y a),\n  motive y ⋯ → (∀ {x : α} (a : ∃ b, M.step x b) (a_1 : ∀ (b : α), M.step x b → M.Arrives y b), motive x ⋯) → motive a t",
@@ -198801,6 +199489,22 @@
           "registry_id": "57850ecc-a7c3-4f52-b235-1bb678ddb130",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-22-case12-r1"
+        },
+        {
+          "blind_reading": "J(a) is forward invariant [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.F_mem",
+          "elaborated_type": "∀ {a : ℚ_[2]} {p : ℚ_[2] × ℚ_[2]}, p ∈ ZeroParadox.HenonTwo.J a → (ZeroParadox.HenonTwo.F a) p ∈ ZeroParadox.HenonTwo.J a",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "677e8eba-b228-5e1e-a719-3d565f5adbc8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 471,
+          "line_sha256": "fdb5a59c36e34a3973c6481000c23665d371a10f7b7e04d3d12680357c4d5009",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "81ac852d-cde8-4ac6-b7e0-8d4d50e71e5b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "An Option-presented motion with computable Option map has a computable definedness test.",
@@ -202225,6 +202929,22 @@
           "registry_id": "cd20c6d1-e1ef-45dc-b799-1e6dafe90e92",
           "registry_id_reason": null,
           "run_id": "bd-B29-2026-11-16"
+        },
+        {
+          "blind_reading": "a sign squares to 1 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sg_sq",
+          "elaborated_type": "∀ (b : Bool), ZeroParadox.HenonTwo.sg b * ZeroParadox.HenonTwo.sg b = 1",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "6955e0c4-b3c9-5ec9-8f91-104cbb472fa2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 227,
+          "line_sha256": "57c8a0440174573029fbd5383d80e63850099e830d467cbe284903db73994c67",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "a6b313e6-3344-414f-95fc-b1413a965f73",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "On E0Note with UP constant top and OVER e0OmegaPow: registered, selected, trichotomous, no fan-in, and the notation tower's stages close at top.",
@@ -237955,6 +238675,22 @@
           "run_id": "bd-B02a-2026-11-16"
         },
         {
+          "blind_reading": "for a 1-Lipschitz map, a backward orbit that converges to a fixed point is at distance 0 from it throughout [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.backward_orbit",
+          "elaborated_type": "∀ {X : Type u_1} [inst : PseudoMetricSpace X] {T : X → X}, LipschitzWith 1 T → ∀ {q : X}, T q = q → ∀ {x : ℕ → X}, (∀ (k : ℕ), T (x (k + 1)) = x k) → Filter.Tendsto x Filter.atTop (nhds q) → ∀ (k : ℕ), dist (x k) q = 0",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "7c65ef78-ed33-51e5-ae09-c6d601b568e0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 771,
+          "line_sha256": "06d86a3dfa52845e8e16b9dc1b39b0be99fb3251fd9998da20b4ff6b0895fabc",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "b5fbdb3a-4392-4c0a-aefd-4035d9ec7aa1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Under the total relation on Bool, no single point is the only self-related one.",
           "decl": "ZeroParadox.boffa_fails_unique",
           "elaborated_type": "¬∃ b, ∀ (x : Bool), ZeroParadox.BoffaMem x x → x = b",
@@ -243123,6 +243859,22 @@
           "run_id": "bd-B05-2026-11-16"
         },
         {
+          "blind_reading": "if q is stable and points x(k) -> q each reach the same c after k steps, then c specializes to q [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.stable_specializes",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {T : X → X} {q c : X}, (∀ U ∈ nhds q, ∀ᶠ (p : X) in nhds q, ∀ (n : ℕ), T^[n] p ∈ U) → ∀ {x : ℕ → X}, (∀ (k : ℕ), T^[k] (x k) = c) → Filter.Tendsto x Filter.atTop (nhds q) → c ⤳ q",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "7efe9ea4-122a-556b-9cc1-98e5189763b2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 783,
+          "line_sha256": "5e4e0dbe7195a449681ec8e12afc7ef4d66dd59cabcdbf6ac95c722d060e8d10",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "9469fe57-e67c-4f3d-b897-08d6b32b473d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Total selectors for all Prop-valued relations on the naturals imply LPO.",
           "decl": "example@L1508",
           "elaborated_type": "(∀ (s : ℕ → ℕ → Prop), (ZeroParadox.Motion.ofTotal id ⋯ s).SelectedTotal) → ZeroParadox.LPO",
@@ -245009,6 +245761,22 @@
           "registry_id": "95029f86-f17f-4ebd-a01a-c50816479b17",
           "registry_id_reason": null,
           "run_id": "rc-c1855ce6-P-TWRP1-2026-11-25"
+        },
+        {
+          "blind_reading": "the n-th symbol of a point says whether its n-th coordinate is closer than |c|/2 to c [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sym",
+          "elaborated_type": "(c : ℚ_[2]) → ↑(ZeroParadox.HenonTwo.J (c ^ 2)) → ℤ → Bool",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "80106c61-7b5a-563e-9c4e-147b4351d240",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 382,
+          "line_sha256": "79bc8dc3037b391ac3fd5a8d2326de3a36f4861c9dcfc1a31ef8dc9411d719b6",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "99747646-a877-447d-8614-13295554de35",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "R2 (comment-only fix 6f511e56; declaration, line and type unchanged, re-elaborated): The test reading the bit at index Nat.find (first stage meeting B), i.e. the bit just past the first barred prefix. Matches; the header's 'first-hit bit' description agrees.",
@@ -255331,6 +256099,22 @@
           "run_id": "rc-55e0da61-DCBP3-2026-11-20"
         },
         {
+          "blind_reading": "each 2-adic integer or its successor is divisible by 2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.even_or",
+          "elaborated_type": "∀ (k : ℤ_[2]), (∃ j, k = 2 * j) ∨ ∃ j, k + 1 = 2 * j",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "859b896a-ac1b-52be-b0e4-b27f6bfedeab",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 288,
+          "line_sha256": "751ce097e753cae5c586e376f56e27ca4bba24344a2c77d6b9c6c3ea7fc34198",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "3b0360ea-2dc3-4c54-b94d-bc91e05f3a66",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Under the identity map on Bool every point is a sole self-loop and none has both a self-loop and an exit.",
           "decl": "example@L3823",
           "elaborated_type": "∀ (x : Bool),\n  (ZeroParadox.Motion.ofFun id).SelfOnlyAt x ∧\n    ¬((ZeroParadox.Motion.ofFun id).step x x ∧ (ZeroParadox.Motion.ofFun id).LeavesAt x)",
@@ -255987,6 +256771,22 @@
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r2"
         },
         {
+          "blind_reading": "if |a| > 4 a bounded solution has |x(n)|^2 = |a| for all n [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.norm_eq",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, 4 < ‖a‖ → (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ {B : ℝ}, (∀ (n : ℤ), ‖x n‖ ≤ B) → ∀ (n : ℤ), ‖x n‖ ^ 2 = ‖a‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "85f9139e-f897-5865-aa0f-f84f34ced14b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 133,
+          "line_sha256": "fbd9612400bedd6d07fd74a8f4fbc9a06bb868c61ace17ba7abe1710a71bd088",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "1b1517ea-3d93-434c-848f-337ce7137d13",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "A partial order with bottom and an atom is not densely ordered.",
           "decl": "example@L690",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] [inst_1 : OrderBot α],\n  ZeroParadox.BotCovered α → ¬DenselyOrdered α",
@@ -256337,6 +257137,22 @@
           "registry_id": "7ae3bddc-caa6-411a-9a54-81de75fda851",
           "registry_id_reason": null,
           "run_id": "rc-be7d3578-TwoAdicBend-2026-11-21"
+        },
+        {
+          "blind_reading": "|a| <= 1 implies J(a) = Z2 x Z2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.J_small",
+          "elaborated_type": "∀ {a : ℚ_[2]}, ‖a‖ ≤ 1 → ZeroParadox.HenonTwo.J a = {p | ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1}",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "862f942b-b289-59d8-a698-de2b14e3b436",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 683,
+          "line_sha256": "9e2aa4fa9fea9f2c750ef44f529c3a2650fee9132095715f2db4445cceff05eb",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "6454acc8-0255-4ee3-af4a-40010c2191a5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "A monotone self-map of a complete lattice has exactly one fixed point precisely when its least and greatest fixed points coincide.",
@@ -258915,6 +259731,22 @@
           "run_id": "rc-9a9c98fc-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "4a = 3 mod 4 implies J(a) empty [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.J_four_empty",
+          "elaborated_type": "∀ {a : ℚ_[2]} (k : ℤ_[2]), 4 * a = 3 + 4 * ↑k → ZeroParadox.HenonTwo.J a = ∅",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "8767730d-2a61-5d0e-9208-afe0286d4303",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 634,
+          "line_sha256": "de1c12065f684bfc6993a59baa28e037b4b707dde1133f4ab84979778ca18eb6",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "a18635f2-0c7c-4b58-b8e4-c61293287aca",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "For the everywhere-diverging run on Unit, the constant-c1 labelling is not strict.",
           "decl": "example@L3355",
           "elaborated_type": "¬(ZeroParadox.runMotion fun x => some ()).UpStrict\n    (ZeroParadox.Motion.ofTotal (fun x => ZeroParadox.c₀) ⋯ fun a x => a = ZeroParadox.c₁) fun x => ZeroParadox.c₁",
@@ -259841,6 +260673,22 @@
           "registry_id": "65670892-13e9-4591-8732-a616ec5adaa1",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-12-pole1"
+        },
+        {
+          "blind_reading": "|a| <= 4 implies F_a on J(a) is not conjugate to the two-symbol full shift [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.not_shift",
+          "elaborated_type": "∀ {a : ℚ_[2]}, ‖a‖ ≤ 4 → ¬∃ e, ∀ (p : ↑(ZeroParadox.HenonTwo.J a)) (n : ℤ), e ⟨(ZeroParadox.HenonTwo.F a) ↑p, ⋯⟩ n = e p (n + 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "87ea5e94-dd4c-584f-8e87-dd76e3340c3e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 903,
+          "line_sha256": "bae29927330543ceda60a7c23aefdea136011b55cc7140932323a69afdd454c5",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "96219ad8-c5c5-439e-8bfd-31ff021e3dee",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Field projection: a strict map commutes with the partial maps.",
@@ -262307,6 +263155,22 @@
           "run_id": "rc-27b90a3d-r2-DIEP1-2026-11-22"
         },
         {
+          "blind_reading": "|c| >= 4 implies |c^2| > 4 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sq_big",
+          "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → 4 < ‖c ^ 2‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "8958fe4d-dbad-559e-88d0-b4e5ec2f8284",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 359,
+          "line_sha256": "7d5cadc8962771df29ebc216bc9babbc833da1e3b16838a7c4784c5368150a96",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "e2605fbd-3409-4f14-adc0-77fc074f6e46",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "The same fact via Mathlib's generic bot_le, which carries Classical.choice on this Pi instance.",
           "decl": "ZeroParadox.NInf.mathlib_bot_le_tape",
           "elaborated_type": "∀ (r : ℕ → Bool), ⊥ ≤ r",
@@ -263233,6 +264097,22 @@
           "registry_id": "08c7b3d4-e0f1-458a-93b3-246dcc267364",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP3-2026-11-19"
+        },
+        {
+          "blind_reading": "|c| >= 4 implies |1/(4c)| <= 1 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.norm_g",
+          "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → ‖(4 * c)⁻¹‖ ≤ 1",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "8a026c83-9755-5fcd-b61c-1ec330ad8c74",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 328,
+          "line_sha256": "e01a406df1f8217dfcc8f017d8a3fd0ca73ce9654fdb04e2d8e1ad0c31757d4a",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "ed7ca0e3-54e2-4c93-a36e-bb7769dfe616",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "In the two-state system with the single transition false→true, true is bisimilar to itself and false is not bisimilar to true.",
@@ -273427,6 +274307,22 @@
           "run_id": "rc-8ef2632b-SnapCannotBe-2026-11-21"
         },
         {
+          "blind_reading": "if |a| = 4 then 4a is 1 or 3 mod 4 in Z2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.four_cases",
+          "elaborated_type": "∀ {a : ℚ_[2]}, ‖a‖ = 4 → (∃ k, 4 * a = 1 + 4 * ↑k) ∨ ∃ k, 4 * a = 3 + 4 * ↑k",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "8f466caf-8c0c-500d-9806-35b15f2ee806",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 658,
+          "line_sha256": "a71dd5672922f44608f2709c5b48b3ff7562b7e970f97e79d0ce2f7501ca5d14",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "ee9662b5-aeb7-4395-81d9-7d42c3c4f86e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Composing the embedding Option N into NInf with toPart is the standard coercion Option N to Part N.",
           "decl": "example@L4885",
           "elaborated_type": "∀ (o : Option ℕ), (ZeroParadox.NInf.ofOption o).toPart = ↑o",
@@ -276593,6 +277489,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B21-2026-11-16"
+        },
+        {
+          "blind_reading": "F_a is continuous [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.cont_F",
+          "elaborated_type": "∀ (a : ℚ_[2]), Continuous ⇑(ZeroParadox.HenonTwo.F a)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "90f8b8a5-ab3f-5270-abdb-e8f104624430",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 423,
+          "line_sha256": "77daff65ef60e52627416244a8427a1c0e7b4d8fa0f3df037bb08af0f7875532",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "7de62e09-e0a4-4ab4-aa71-5daaffe753d1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "a well-founded relation has no reflexive point (no y with step y y).",
@@ -279777,6 +280689,22 @@
           "registry_id": "ba2c9116-e075-40b2-b5cc-a03e313443c6",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP5-2026-11-19"
+        },
+        {
+          "blind_reading": "the first coordinate of F_a^n p [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.orb",
+          "elaborated_type": "ℚ_[2] → ℚ_[2] × ℚ_[2] → ℤ → ℚ_[2]",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "928cffb6-402c-57ca-a2e6-0d4c0a4f4a7d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 189,
+          "line_sha256": "cb1882be23353d09ee2b2ed433bf4d2d93f647daf3dc09aae742b464ff204390",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "ca0ec531-ff34-4a4f-8450-c60c2c4b477d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "On Turing-machine codes, the motion whose UP at code c is defined (and returns c) exactly when c halts on its own index has a UP-domain with no computable decision procedure: the halting set as an undecidable UP domain.",
@@ -298355,6 +299283,22 @@
           "run_id": "bd-B02b-2026-11-16"
         },
         {
+          "blind_reading": "the set of points whose full forward and backward orbit under F_a is bounded [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.J",
+          "elaborated_type": "ℚ_[2] → Set (ℚ_[2] × ℚ_[2])",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "9ca52996-96ed-5de6-9488-cab7962ab7af",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 186,
+          "line_sha256": "2be320cc413aef82791226c17ffb1e2bf227261dee30efeeb8f0045190ecf069",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "fcbd4d66-9acc-496b-b807-fdfb52fbad5a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Any two graphs whose roots have no members are bisimilar (uniqueness of the empty set).",
           "decl": "ZeroParadox.MemGraph.same_of_no_members",
           "elaborated_type": "∀ {m n : ℕ} {A : ZeroParadox.MemGraph m} {B : ZeroParadox.MemGraph n},\n  (∀ (a : Fin m), ¬A.edge a A.root) → (∀ (b : Fin n), ¬B.edge b B.root) → A.Same B",
@@ -299843,6 +300787,22 @@
           "run_id": "rc-6749c34a-DIEP3-2026-11-20"
         },
         {
+          "blind_reading": "F_a restricted to J(a) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.S",
+          "elaborated_type": "(a : ℚ_[2]) → ↑(ZeroParadox.HenonTwo.J a) → ↑(ZeroParadox.HenonTwo.J a)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "9d4fa31a-8fb4-5563-8116-011f082ab130",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 728,
+          "line_sha256": "e1e4e0dff2dfdabba6021507430838bfa2ecc150095c0ef342aae78fea240052",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "45fec339-8fc6-4674-9627-2e99946d2c10",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "If every point of every motion on every type satisfies the no-step/self-only/leaves trichotomy, excluded middle holds.",
           "decl": "example@L1469",
           "elaborated_type": "(∀ (α : Type) (M : ZeroParadox.Motion α) (y : α), M.OverTrichotomy y) →\n  ZeroParadox.ExcludedMiddle",
@@ -300387,6 +301347,22 @@
           "run_id": "bd-Q1-2026-11-16"
         },
         {
+          "blind_reading": "1 + t is a square in Z2 when |t| <= 1/8 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sq_one_add",
+          "elaborated_type": "∀ {t : ℤ_[2]}, ‖t‖ ≤ 1 / 8 → ∃ z, z ^ 2 = 1 + t",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "9d919fd3-0f20-50e7-88f8-2134df36368f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 65,
+          "line_sha256": "e205a9902aa916e1250e83e08261de43c4ea76ef12ce6da815f2ae8aeb1397d7",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "b54eea4a-5daf-4700-92e0-cfef0ba2dcbd",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "For a norm-one u the twist preserves the 2-adic norm.",
           "decl": "ZeroParadox.dTwist_norm",
           "elaborated_type": "∀ {u : ℚ_[2]}, ‖u‖ = 1 → ∀ (z : ℚ_[2]), ‖ZeroParadox.dTwist u z‖ = ‖z‖",
@@ -300865,6 +301841,22 @@
           "registry_id": "c42c1af9-3dae-4605-8f33-9bcbd49c9dae",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP5-2026-11-19"
+        },
+        {
+          "blind_reading": "a 2-adic unit is ±(1+4m) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.unit_form",
+          "elaborated_type": "∀ {y : ℤ_[2]}, ‖y‖ = 1 → ∃ b m, y = ZeroParadox.HenonTwo.sg b * (1 + 4 * m)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "9dccc68d-8fd9-52df-9e3b-2d1886798897",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 300,
+          "line_sha256": "9236b3ae7632ac4754f9e71a4e234acc448b557beb342dc653bd2ff6df26200d",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "cad672ba-4441-430c-b9ba-e81c60e0307f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Fin.rev reverses < on Fin 3.",
@@ -304097,6 +305089,22 @@
           "registry_id": "9ab76219-0af5-4ac5-a6cd-da789bf556c8",
           "registry_id_reason": null,
           "run_id": "rc-8edea4ab-DIEP3-2026-11-19"
+        },
+        {
+          "blind_reading": "the map on integer-indexed Z2 sequences whose fixed points encode orbits with a prescribed sign sequence [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.Phi",
+          "elaborated_type": "ℤ_[2] → (ℤ → Bool) → (ℤ → ℤ_[2]) → ℤ → ℤ_[2]",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "9f567127-c1f7-5bb8-971c-363ced855944",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 237,
+          "line_sha256": "8ff0b690ccb8b89200b77fbb7858bf4a3768b48832fd6b423b92f2426ffaaff8",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "11563838-b715-4b05-a0f9-9245e13f25ed",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "That strict morphism satisfies the back clause.",
@@ -307761,6 +308769,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-DCBP5-2026-11-22"
+        },
+        {
+          "blind_reading": "for |c| >= 4 each point of J(c^2) has orbit c·(±(1+4m(n))) with m solving the fixed-point equation [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.exists_data",
+          "elaborated_type": "∀ {c : ℚ_[2]} (hc : 4 ≤ ‖c‖) {p : ℚ_[2] × ℚ_[2]}, p ∈ ZeroParadox.HenonTwo.J (c ^ 2) → ∃ b m, (∀ (n : ℤ), ZeroParadox.HenonTwo.orb (c ^ 2) p n = c * ↑(ZeroParadox.HenonTwo.yy b m n)) ∧ ∀ (n : ℤ), m n = ZeroParadox.HenonTwo.Phi (ZeroParadox.HenonTwo.gg hc) b m n",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "a149fb54-e7bf-59a0-9b29-e28f8ef51a27",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 368,
+          "line_sha256": "b2af6e791ce36c117d268d215281f3ac79bcda630fde4d5f7f3dc446d0050b37",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "b44edd4d-0ec4-4012-99f6-cd6a320bb080",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "x is an entry of some pair in A. []",
@@ -313923,6 +314947,22 @@
           "run_id": "rc-a900a11d-GIVP2-2026-11-25"
         },
         {
+          "blind_reading": "F^(n+1) p = F(F^n p) for integer n [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.F_succ",
+          "elaborated_type": "∀ (a : ℚ_[2]) (p : ℚ_[2] × ℚ_[2]) (n : ℤ), (ZeroParadox.HenonTwo.F a ^ (n + 1)) p = (ZeroParadox.HenonTwo.F a) ((ZeroParadox.HenonTwo.F a ^ n) p)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "a43f3810-8bb4-5e86-82e3-5c02a098f65f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 191,
+          "line_sha256": "1d34eae99ad542fb3dabeaa60e05acf6311bef1cb6543b8ccdd8ef8e6f9d5506",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "aec408d7-e1af-4fa4-a9ee-08eb269e92d9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Under the ordinal successor structure, 0 does not step to itself, leaves, and is not a landing.",
           "decl": "example@L1166",
           "elaborated_type": "¬ZeroParadox.ordinalSuccMotion.step 0 0 ∧\n  ZeroParadox.ordinalSuccMotion.LeavesAt 0 ∧ ¬ZeroParadox.ordinalSuccMotion.IsLanding 0",
@@ -316257,6 +317297,22 @@
           "registry_id": "1e2e4409-75b0-4cc1-89b0-85846891c27d",
           "registry_id_reason": null,
           "run_id": "rc-72faba06-Loeb-2026-11-25"
+        },
+        {
+          "blind_reading": "|2| = 1/2 (the same shape as n2, the carrier is not shown) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.norm_two'",
+          "elaborated_type": "‖2‖ = 2⁻¹",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "a5905ae8-4a02-5202-9cf1-13333abc959f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 33,
+          "line_sha256": "f50b3b1594a093c7b0d6e327d5ca7ff83ad9eed6fda265238be40f0ce89032a4",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "4902ab3f-8bec-4fdf-9264-66627ff26a60",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "For 0<p<1 there is a sequence of random, eventually-hitting sequences converging to the all-false sequence with hitting times diverging to infinity, while the all-false sequence is null, non-random, in the support, and has hitting time infinity.",
@@ -320883,6 +321939,22 @@
           "run_id": "bd-B01-2026-11-16"
         },
         {
+          "blind_reading": "|y| = 2 iff 2y is 1 mod 2 in Z2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.half_odd",
+          "elaborated_type": "∀ {y : ℚ_[2]}, ‖y‖ = 2 ↔ ∃ j, 2 * y = 1 + 2 * ↑j",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "a7f7ebeb-8b38-5daa-bbf6-f1f40235ed4c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 551,
+          "line_sha256": "384ddf1588ecd3728935d0954226239672a306a101d47fda59c581c2a822dedf",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "9fa4ac59-43b7-4c7e-a91e-4dc7ea8769fd",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "E0Note with omega-power step: top is self-only forward and backward, and the embedded 0 has no predecessor.",
           "decl": "example@L2347",
           "elaborated_type": "have M :=\n  ZeroParadox.Motion.ofTotal id (fun (x : ZeroParadox.E0Note) => rfl) fun (a b : ZeroParadox.E0Note) =>\n    b = ZeroParadox.e0OmegaPow a;\nM.SelfOnlyAt ⊤ ∧ M.reverse.SelfOnlyAt ⊤ ∧ M.reverse.NoStepAt (ZeroParadox.e0Coe 0)",
@@ -321731,6 +322803,22 @@
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "the cast of 4 from Z2 to Q2 is 4 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.coe_four",
+          "elaborated_type": "↑4 = 4",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "a86c151d-8735-5ace-8a94-8c9325c18f63",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 341,
+          "line_sha256": "a900ad036fe606b2f3846109fda1bb65103e4d3a8ec61420452b9ec9383d3c7c",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "4a4532ba-d92f-4bc1-87e1-00a83faa4251",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "In the reachability preorder of 0->1, 1<->2 on three points, 1 covers 0.",
           "decl": "example@L602",
           "elaborated_type": "have R := fun a b => a = 0 ∧ b = 1 ∨ a = 1 ∧ b = 2 ∨ a = 2 ∧ b = 1;\n0 ⋖ 1",
@@ -321889,6 +322977,22 @@
           "registry_id": "52b2c30b-00fe-4b82-bfa3-fc9c4ebe0a8c",
           "registry_id_reason": null,
           "run_id": "rc-72faba06-SemilatticeInstance-2026-11-25"
+        },
+        {
+          "blind_reading": "|c| >= 4 implies c is not 0 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.c_ne",
+          "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → c ≠ 0",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "a87d3fdf-fea7-5885-81c3-cb425479d0e8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 326,
+          "line_sha256": "fe9129bdfcf070e95a5e9a2811b54bcdbdf968f631429a9ccf6a04c9a9ae71b2",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "1c453b94-7739-48ab-b0c4-429162e6edbc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "If v(t) = 1 then t + 1 is a unit not congruent to 1 mod 4.",
@@ -330209,6 +331313,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-72faba06-Category-2026-11-25"
+        },
+        {
+          "blind_reading": "for each g and each two-sided sign sequence the equation m = Phi(m) has exactly one solution [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.existsUnique_m",
+          "elaborated_type": "∀ (g : ℤ_[2]) (b : ℤ → Bool), ∃! m, ∀ (n : ℤ), m n = ZeroParadox.HenonTwo.Phi g b m n",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "ac9cef85-f854-54a3-8f2b-2680398f00f3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 271,
+          "line_sha256": "5d02d73485a1f9b0799f11146cd207b912b5b83291f6fdf30fd78ac36596ac8f",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "800df97f-f448-4445-990b-8510ce79005c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Under Bernoulli(0) the all-false point has mass one.",
@@ -344339,6 +345459,22 @@
           "run_id": "rc-0823929e-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "ultrametric bound for a sum [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.add_le'",
+          "elaborated_type": "∀ {u v : ℚ_[2]} {M : ℝ}, ‖u‖ ≤ M → ‖v‖ ≤ M → ‖u + v‖ ≤ M",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "b3d40ce7-c471-5457-9380-97859c335d20",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 956,
+          "line_sha256": "4d0ba3815ff26cb95d6d360d6d369bd7d6aed49d8904d208218cfc53a4102cd2",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "36179730-6d91-46a5-98fe-f55ae427f8cb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "No motion on Unit has a corner.",
           "decl": "example@L466",
           "elaborated_type": "∀ (M : ZeroParadox.Motion Unit), ¬M.Corner",
@@ -353987,6 +355123,22 @@
           "run_id": "bd-B16-2026-11-16"
         },
         {
+          "blind_reading": "if |c| >= 4, all orbit coordinates of a point of J(c^2) have norm exactly |c| [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.orb_norm",
+          "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → ∀ {p : ℚ_[2] × ℚ_[2]}, p ∈ ZeroParadox.HenonTwo.J (c ^ 2) → ∀ (n : ℤ), ‖ZeroParadox.HenonTwo.orb (c ^ 2) p n‖ = ‖c‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "b930bd2f-202c-5766-a4ff-1a7b99c00bd1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 361,
+          "line_sha256": "2d5edec9bfcee45d9b515d85175fbfad38015cdbfdc2bc6f3e7bea6a688a2117",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "de7ee810-267e-46e7-8465-53c0a947a3e4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "second coordinate of F p is shear/length [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.TwoSolenoids.zb_F",
           "elaborated_type": "∀ (c : ℝ) (p : ↑ZeroParadox.TwoSolenoids.Sph), ZeroParadox.TwoSolenoids.zb ((ZeroParadox.TwoSolenoids.F c) p) = ZeroParadox.TwoSolenoids.shear c (ZeroParadox.TwoSolenoids.za p) (ZeroParadox.TwoSolenoids.zb p) / ↑(ZeroParadox.TwoSolenoids.len c p)",
@@ -356369,6 +357521,22 @@
           "registry_id": "cb87a2f0-32dc-4ad9-9ab4-7f3d751cea74",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP2-2026-11-22"
+        },
+        {
+          "blind_reading": "for two solutions with |w(n)| = 2 and gap d(n) of norm <= 1/2, |d(n+1)+d(n)+d(n-1)| <= |d(n)|/2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.gap_three",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x w : ℤ → ℚ_[2]}, (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → (∀ (n : ℤ), w (n + 1) + w (n - 1) = a - w n ^ 2) → ∀ {n : ℤ}, ‖w n‖ = 2 → ‖x n - w n‖ ≤ 1 / 2 → ‖x (n + 1) - w (n + 1) + (x n - w n) + (x (n - 1) - w (n - 1))‖ ≤ ‖x n - w n‖ / 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "ba849ef4-ac94-5d9f-a63d-9f84d724a08d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 964,
+          "line_sha256": "b38dc4634442db590ee34429a8a7cf21b74dac94419650330ce57c04da0a85a2",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "823ec4f0-3122-48fd-90a8-18f87c905052",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "An identity-up motion never has a corner.",
@@ -358977,6 +360145,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP4-2026-11-19"
+        },
+        {
+          "blind_reading": "if |a| = 4 a bounded solution has all terms of norm exactly 2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.norm_eq4",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, ‖a‖ = 4 → (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ {B : ℝ}, (∀ (n : ℤ), ‖x n‖ ≤ B) → ∀ (n : ℤ), ‖x n‖ = 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "bbe444c5-b11c-5486-8831-57739eec7dbc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 534,
+          "line_sha256": "f0b209d0bf5139eb780dd416f126257058ed6041570555a7b9d75ea777c07c51",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "6399950a-871c-4935-a011-d77e3403ddaf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Bool admits no surjective-style witness relative to the class of all self-maps.",
@@ -374894,6 +376078,22 @@
           "run_id": "bd-B13-2026-11-16"
         },
         {
+          "blind_reading": "the cast of 2 from Z2 to Q2 is 2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.coe_two'",
+          "elaborated_type": "↑2 = 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "bda878ef-9238-5be9-b32b-171891f92be9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 546,
+          "line_sha256": "5bcce2673fb8de3d762c8a7c0231ecf9ac8812099c4254673093335d603a96ff",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "2597f196-a873-4d22-8cc1-ae05993c7514",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Including stage 0 (image 0, valuation infinity) the valuations of the tower images are not strictly increasing.",
           "decl": "ZeroParadox.seed_breaks_climb",
           "elaborated_type": "¬StrictMono fun n =>\n    ZeroParadox.towerCx (ZeroParadox.cnfToZp2 (ZeroParadox.towerNONote n))",
@@ -379150,6 +380350,22 @@
           "run_id": "bd-B10-2026-11-16"
         },
         {
+          "blind_reading": "each of the four points (±c, ±c) is fixed by the fourth iterate of F_{c^2}, for every c [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.corner_fix",
+          "elaborated_type": "∀ {c : ℚ_[2]} {z : ℚ_[2] × ℚ_[2]}, z.1 = c ∨ z.1 = -c → z.2 = c ∨ z.2 = -c → (ZeroParadox.HenonTwo.F (c ^ 2) ^ 4) z = z",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c00d4327-0edb-5c05-a308-9cc02b380ba3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 492,
+          "line_sha256": "5afe34496adc98b53b1b3d8ee1b9ab116de12773e2d531b3b300583171aa93a4",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "c661479f-59c4-4e05-8f5f-938e3cf83460",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "if |c| >= 4 and the orbit of p is written c times sign b(n) times (1 + 4 m(n)), then the itinerary sym c p is b. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.HenonTwo.sym_eq",
           "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → ∀ (p : ↑(ZeroParadox.HenonTwo.J (c ^ 2))) {b : ℤ → Bool} {m : ℤ → ℤ_[2]}, (∀ (n : ℤ), ZeroParadox.HenonTwo.orb (c ^ 2) (↑p) n = c * ↑(ZeroParadox.HenonTwo.yy b m n)) → ZeroParadox.HenonTwo.sym c p = b",
@@ -379708,6 +380924,22 @@
           "registry_id": "e8cb8a66-777f-4569-a576-f35e1dc3b382",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP5-2026-11-22"
+        },
+        {
+          "blind_reading": "|α| <= 2 and |β| = 2 give |β^2/4 + β(1-α)/2| = 16 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.horseshoe_size",
+          "elaborated_type": "∀ {α β : ℚ_[2]}, ‖α‖ ≤ 2 → ‖β‖ = 2 → ‖β ^ 2 / 4 + β * (1 - α) / 2‖ = 16",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c06ea2bf-e09b-54a0-8782-58c9c15b278c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1213,
+          "line_sha256": "9e5f8e93f29aa58c4d84a9d40ae8a99d4b7c01e2359803c29462156967bebeb9",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "5b4bb0d7-fa02-42ab-b334-5ae98a4b8b57",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "No involution reverses < on the ordinals.",
@@ -380412,6 +381644,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-B20-2026-11-16"
+        },
+        {
+          "blind_reading": "a solution of the recursion is the orbit of (x(0), x(-1)) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.orb_of_rec",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ (n : ℤ), (ZeroParadox.HenonTwo.F a ^ n) (x 0, x (-1)) = (x n, x (n - 1))",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c0cc9f9a-8b9b-5405-b7c0-4ee9410d131c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 207,
+          "line_sha256": "b8f4e8be6791e7c3e8fe4477133d4a5e6a30ea29bf3cf840b43ead7f390bea9c",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "476ff34e-0652-45f4-85d6-2c0e0df226d3",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "The union of all such grids (nonnegative dyadic rationals), with bottom 0, is densely ordered and has no cover of the bottom.",
@@ -388654,6 +389902,22 @@
           "run_id": "bd-Q1-2026-11-16"
         },
         {
+          "blind_reading": "generated congruence lemma for gg [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.gg.congr_simp",
+          "elaborated_type": "∀ {c c_1 : ℚ_[2]} (e_c : c = c_1) (hc : 4 ≤ ‖c‖), ZeroParadox.HenonTwo.gg hc = ZeroParadox.HenonTwo.gg ⋯",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c4c4bc54-0f7c-58cd-be1e-9f5228516072",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "0f07fde74ae2ee6fa46da993dbf8fc9621af4aa31d412cebac8e6fc8504739c8",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": null,
+          "registry_id_reason": "lemma generated by Lean from the definition of gg; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "In a proper field, if |c| < 1, infinity is a repelling fixed point.",
           "decl": "ZeroParadox.tb_infty_repelling",
           "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [ProperSpace K] {c : K}\n  (hc : c ≠ 0), ‖c‖ < 1 → ZeroParadox.IsRepellingFixedPt (⇑(ZeroParadox.lmScale c hc)) OnePoint.infty",
@@ -390540,6 +391804,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-da18102f-DCBP1-2026-11-25"
+        },
+        {
+          "blind_reading": "a norm-bounded predicate on coordinates that is preserved by the step gives points of J [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.mem_J_of_step",
+          "elaborated_type": "∀ {a : ℚ_[2]} {P : ℚ_[2] → Prop} {M : ℝ}, (∀ (u : ℚ_[2]), P u → ‖u‖ ≤ M) → (∀ (u v : ℚ_[2]), P u → P v → P (a - v - u ^ 2)) → ∀ {p : ℚ_[2] × ℚ_[2]}, P p.1 → P p.2 → p ∈ ZeroParadox.HenonTwo.J a",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c59f8777-823c-5331-955b-af3ffa3b30d6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 578,
+          "line_sha256": "1c9d94a3259817fb396561096570672dda507ec73515daf5785ee8ae87548386",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "db494e6c-cce7-4af1-ba4e-ba6787527a74",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Elementwise weak-pullback preservation: any x in F A and y in F B with equal images in F C lift to an element of F applied to the canonical pullback set {(a,b) | f a = g b}.",
@@ -392766,6 +394046,22 @@
           "run_id": "rc-8edea4ab-DIEP4-2026-11-19"
         },
         {
+          "blind_reading": "each term of a bounded solution has |x(n)| <= 1 or |x(n)|^2 <= |a| [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.bdd_or",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ {B : ℝ}, (∀ (n : ℤ), ‖x n‖ ≤ B) → ∀ (n : ℤ), ‖x n‖ ≤ 1 ∨ ‖x n‖ ^ 2 ≤ ‖a‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c6b1446a-ad53-5989-ab4f-038d65e37aa1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 100,
+          "line_sha256": "bde8c221471f83057c6eb48fa68d42095ec3bc18596e9b51a87553567b8e082d",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "e9acdc1b-5f1d-49f0-98b5-49b8a5d23148",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "The running conjunction of p over finite stages 0..n.",
           "decl": "ZeroParadox.NInf.epsSeq",
           "elaborated_type": "(ZeroParadox.NInf → Bool) → ℕ → Bool",
@@ -393100,6 +394396,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-dcb55a0b-DX-SnapCannotBe-2026-11-26"
+        },
+        {
+          "blind_reading": "the symbol map is continuous, for every c [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.cont_sym",
+          "elaborated_type": "∀ {c : ℚ_[2]}, Continuous (ZeroParadox.HenonTwo.sym c)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c6d4024c-9f04-5f06-8312-cf4ff8acb516",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 463,
+          "line_sha256": "bee105e128f52dd4e947addc1070b22e81816d68b0ce6089505a45983c3cad8a",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "d57ce42b-16ac-4d65-9165-b8a1dbb097b5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "The empty stage set has every value as a closure.",
@@ -394588,6 +395900,22 @@
           "registry_id": "9a836699-ecf2-4c6f-9c12-2447d8889706",
           "registry_id_reason": null,
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "norm > 1 implies norm >= 2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.two_le",
+          "elaborated_type": "∀ {u : ℚ_[2]}, 1 < ‖u‖ → 2 ≤ ‖u‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c79e97d8-b9f5-58d0-b532-d18998797972",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 76,
+          "line_sha256": "7acd617e7730feb1b790cb8d82966c363ce46bd0eb4d949d4e4dccc58580f604",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "04ca6fd4-3ae9-4153-96d7-5ccacdbae227",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Field: every fixed point equals bot of the ZPSemilattice.",
@@ -397308,6 +398636,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP2-2026-11-20"
+        },
+        {
+          "blind_reading": "the coordinate exchange conjugates F_a to its inverse (reversibility) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.flip_F",
+          "elaborated_type": "∀ (a : ℚ_[2]), Equiv.prodComm ℚ_[2] ℚ_[2] * ZeroParadox.HenonTwo.F a * Equiv.prodComm ℚ_[2] ℚ_[2] = (ZeroParadox.HenonTwo.F a)⁻¹",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "c93f3399-cbf8-535c-9511-cf4d0abef77e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1181,
+          "line_sha256": "ec83a427a71db322cd39010db05395d185becdfb8ac4bbeaaa811d1bb0878c1f",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "6140caa5-e081-4192-9ad1-eef44e78adc5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "A self-map is an idempotent element of the endomorphism monoid under composition iff f(f x) = f x pointwise.",
@@ -401406,6 +402750,22 @@
           "run_id": "rc-6749c34a-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "for |c| = 2 the points fixed by the fourth iterate of F_{c^2} are exactly the four corners (±c, ±c) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.closed_turn_iff",
+          "elaborated_type": "∀ {c : ℚ_[2]}, ‖c‖ = 2 → ∀ {z : ℚ_[2] × ℚ_[2]}, (ZeroParadox.HenonTwo.F (c ^ 2) ^ 4) z = z ↔ (z.1 = c ∨ z.1 = -c) ∧ (z.2 = c ∨ z.2 = -c)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "cb341fbf-43ce-52a1-91ca-2d996a66a074",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1124,
+          "line_sha256": "0594d99b10504861c0d0101288dd770b0cba895b83bbeaceb52a4ecc81925890",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "95af5a69-8ee3-43aa-83e9-78ed5d5779d9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "End pattern (has a least, has a greatest): the naturals (yes,no), their dual (no,yes), the integers (no,no), the naturals with top (yes,yes).",
           "decl": "example@L3872",
           "elaborated_type": "ZeroParadox.PoleEnds ℕ true false ∧ ZeroParadox.PoleEnds ℕᵒᵈ false true ∧ ZeroParadox.PoleEnds ℤ false false ∧ ZeroParadox.PoleEnds (WithTop ℕ) true true",
@@ -401468,6 +402828,22 @@
           "registry_id": "3cb235ca-9e3e-4fff-bec4-40b1264bafe2",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP1-2026-11-20"
+        },
+        {
+          "blind_reading": "the rescaled recursion 4g(y(n+1)+y(n-1)) = 1 - y(n)^2 for y = ±(1+4m) is equivalent to the fixed-point equation m(n) = Phi(m)(n) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.rec_iff",
+          "elaborated_type": "∀ (g : ℤ_[2]) (b : ℤ → Bool) (m : ℤ → ℤ_[2]) (n : ℤ), 4 * g * (ZeroParadox.HenonTwo.yy b m (n + 1) + ZeroParadox.HenonTwo.yy b m (n - 1)) = 1 - ZeroParadox.HenonTwo.yy b m n ^ 2 ↔ m n = ZeroParadox.HenonTwo.Phi g b m n",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "cb3d256d-273b-5ddd-b36e-dd4cfab5beaf",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 243,
+          "line_sha256": "e68c1b8522dbffbebdea6b8cf5b16ae302e643f3ed26f024e570aad386702fcb",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "e8a6d048-ceef-4e87-83c4-8dab6de82403",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Auto-generated constructor no-confusion; no content.",
@@ -409484,6 +410860,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B02b-2026-11-16"
+        },
+        {
+          "blind_reading": "on an R0 space, a self-map with a Lyapunov-stable fixed point is not conjugate to the two-sided full shift over a T0 alphabet with at least two letters [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.stable_not_shift",
+          "elaborated_type": "∀ {X : Type u_1} {A : Type u_2} [inst : TopologicalSpace X] [R0Space X] [inst_2 : TopologicalSpace A] [T0Space A] [Nontrivial A] {T : X → X} {q : X}, T q = q → (∀ U ∈ nhds q, ∀ᶠ (p : X) in nhds q, ∀ (n : ℕ), T^[n] p ∈ U) → ¬∃ e, ∀ (p : X) (n : ℤ), e (T p) n = e p (n + 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "cf6c6f76-9d27-5af4-83c1-429185513500",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 832,
+          "line_sha256": "3dcc6e6bdca84ba503e55bf2a568a886721ce060c35538b3ddd5a52509247988",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "aa8d26bf-ccdd-4cf7-9359-508f4d3cc906",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "The previous non-existence at R.",
@@ -422638,6 +424030,22 @@
           "run_id": "bd-M2-2026-11-16"
         },
         {
+          "blind_reading": "on an R0 space, a self-map with a Lyapunov-stable fixed point is not conjugate to the one-sided full shift over a T0 alphabet with at least two letters [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.stable_not_one_sided",
+          "elaborated_type": "∀ {X : Type u_1} {A : Type u_2} [inst : TopologicalSpace X] [R0Space X] [inst_2 : TopologicalSpace A] [T0Space A] [Nontrivial A] {T : X → X} {q : X}, T q = q → (∀ U ∈ nhds q, ∀ᶠ (p : X) in nhds q, ∀ (n : ℕ), T^[n] p ∈ U) → ¬∃ e, ∀ (p : X) (n : ℕ), e (T p) n = e p (n + 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "d623c1d4-b2d5-5e06-ab02-bad4e92307af",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 803,
+          "line_sha256": "b8f13b49f29ca7e641c4b2151568b06714f5c1b1cf9bab2d6651e007253b0e12",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "0ae94be4-6584-4482-84ef-a2e79e796610",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "An equivalence WithBot Ordinal = WithTop Ordinal (by the in-file example, the identity on the shared Option Ordinal).",
           "decl": "ZeroParadox.phaseFloorToTop",
           "elaborated_type": "WithBot Ordinal.{0} ≃ WithTop Ordinal.{0}",
@@ -428110,6 +429518,38 @@
           "run_id": "rc-0823929e-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "2 hf(b,b') = sg b + sg b' [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.two_hf",
+          "elaborated_type": "∀ (b b' : Bool), 2 * ZeroParadox.HenonTwo.hf b b' = ZeroParadox.HenonTwo.sg b + ZeroParadox.HenonTwo.sg b'",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "d90959b5-78c9-5173-8250-84acc7caf5f3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 233,
+          "line_sha256": "7ad7b5a8a1171b9a977e3ec4922483c643c964308dae14be8a6930542d9f468e",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "d4f85f43-ce0d-4388-944d-27ece9c1dd3e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
+          "blind_reading": "if |a| < 4, a bounded solution has all terms of norm <= 1 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.le_one_of_bdd",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, ‖a‖ < 4 → (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ {B : ℝ}, (∀ (n : ℤ), ‖x n‖ ≤ B) → ∀ (n : ℤ), ‖x n‖ ≤ 1",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "d90b58a3-2654-591f-b9b6-214361ce8a5b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 124,
+          "line_sha256": "41f8aba480d7872e55a8515afed5808c0a903807fc50dd38062fe2b86f3c63b7",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "c12a48c9-53e2-4345-aaf8-ccc1ff27dd00",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "For any UpAndOver on a partial order, its motion has a corner, its legs agree, and they oppose neither in the order nor in its dual.",
           "decl": "example@L416",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] (U : ZeroParadox.UpAndOver α),\n  U.toMotion.Corner ∧ U.toMotion.Agree ∧ ¬U.toMotion.Oppose ∧ ¬U.toMotion.Oppose",
@@ -429740,6 +431180,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "for |c| >= 4 the symbol map is injective [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sym_inj",
+          "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → Function.Injective (ZeroParadox.HenonTwo.sym c)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "d9bf1875-b8de-5b84-9a51-19be5fdd38bb",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 395,
+          "line_sha256": "aadc0379044333c424cd6461308ebbdb665cbbb13e3ed048667a25c084a1fdbb",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "df40708d-7fca-48a8-8d21-bb9d931a2d6b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "A rotation in that group has angle in πℤ (necessity only; the converse is not stated, and at θ = π it holds since tumble π is the inversion).",
@@ -435678,6 +437134,22 @@
           "run_id": "bd-B30-2026-11-16"
         },
         {
+          "blind_reading": "the 2-adic integer 1/(4c) for |c| >= 4 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.gg",
+          "elaborated_type": "{c : ℚ_[2]} → 4 ≤ ‖c‖ → ℤ_[2]",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "dc968897-5922-56ea-8c63-71c391125359",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 334,
+          "line_sha256": "aa274b37e4031fd1a683bd1d4039f190482ee51f5bfd0a7e7ef2c430db3ff7f6",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "eebf5a35-f5c4-4bf2-8e74-79bce34d3a7b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "champ has no positive period.",
           "decl": "example@L440",
           "elaborated_type": "¬∃ a, 0 < a ∧ ∀ (n : ℕ), ZeroParadox.champ (n + a) = ZeroParadox.champ n",
@@ -439246,6 +440718,22 @@
           "run_id": "rc-8d5e325e-DIEP2-2026-11-19"
         },
         {
+          "blind_reading": "|a| = 4 implies both coordinates of any point of J(a) have norm 2 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.J_norm",
+          "elaborated_type": "∀ {a : ℚ_[2]}, ‖a‖ = 4 → ∀ (p : ↑(ZeroParadox.HenonTwo.J a)), ‖(↑p).1‖ = 2 ∧ ‖(↑p).2‖ = 2",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "de48ae8f-242b-5b8b-8a86-e4ed4becbc7a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 730,
+          "line_sha256": "380bead927908487f8651900dd3c370e735e61094b3ae904913d397e944b6a1e",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "7e77a989-dbf7-4235-b008-a581c1da0530",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "ofFixedPoints g has total up iff g = id.",
           "decl": "example@L2513",
           "elaborated_type": "∀ {β : Type} (g : β → β), (ZeroParadox.Motion.ofFixedPoints g).UpTotal ↔ ∀ (x : β), g x = x",
@@ -440924,6 +442412,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "a fixed point of a 1-Lipschitz map is Lyapunov stable [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.stable_of_nonexpanding",
+          "elaborated_type": "∀ {X : Type u_1} [inst : PseudoMetricSpace X] {T : X → X}, LipschitzWith 1 T → ∀ {q : X}, T q = q → ∀ U ∈ nhds q, ∀ᶠ (p : X) in nhds q, ∀ (n : ℕ), T^[n] p ∈ U",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "df1354f0-0d9b-5dca-856a-5f843d85f2ba",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 792,
+          "line_sha256": "fcb60527f666277155755cd14a8d8d87aaf640a87a3b30c177674a2c5d723dcb",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "82ec7852-edc5-4f88-9359-7748d5d842a4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "StrictIso structure field/constructor (mk); data of an isomorphism, no claim.",
@@ -443774,6 +445278,22 @@
           "run_id": "rc-a900a11d-DCBP1-2026-11-25"
         },
         {
+          "blind_reading": "each orbit coordinate is a continuous function of the point [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.cont_orb",
+          "elaborated_type": "∀ (a : ℚ_[2]) (n : ℤ), Continuous fun p => ZeroParadox.HenonTwo.orb a p n",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "e0601433-3b88-5911-8057-0eea598acd44",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 437,
+          "line_sha256": "3609461f52b5d2291ad4a83c2b2c2f853992f52f216f92efdf3c64c3c766bf7b",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "b6a64412-0c97-4a8b-a608-27126d1d3177",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "The inclusion of Option ℕ into the compactification is surjective iff LPO.",
           "decl": "example@L4817",
           "elaborated_type": "Function.Surjective ZeroParadox.NInf.ofOption ↔ ZeroParadox.LPO",
@@ -445868,6 +447388,22 @@
           "registry_id": "746018cd-8134-4595-92f1-57c838b5b2ad",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP5-2026-11-22"
+        },
+        {
+          "blind_reading": "periodic points are in J [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.mem_J_of_return",
+          "elaborated_type": "∀ {a : ℚ_[2]} {z : ℚ_[2] × ℚ_[2]} {k : ℕ}, k ≠ 0 → (ZeroParadox.HenonTwo.F a ^ k) z = z → z ∈ ZeroParadox.HenonTwo.J a",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "e19941ce-578e-5294-a3c2-0692d8283232",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 505,
+          "line_sha256": "550728e3b9ceb40edc0b975f9078d21fad1f3754ba339103cb4596bfe3c75a74",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "87e28f12-99ee-43f1-aa63-82bb50b9f993",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "The 2-adic integers of valuation exactly k form the closed ball of radius 2^-k minus the closed ball of radius 2^-(k+1).",
@@ -448942,6 +450478,22 @@
           "run_id": "bd-M3-2026-11-16"
         },
         {
+          "blind_reading": "the symbol sequence of a point equals the sign sequence in any representation c·(±(1+4m)) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.sym_eq",
+          "elaborated_type": "∀ {c : ℚ_[2]}, 4 ≤ ‖c‖ → ∀ (p : ↑(ZeroParadox.HenonTwo.J (c ^ 2))) {b : ℤ → Bool} {m : ℤ → ℤ_[2]}, (∀ (n : ℤ), ZeroParadox.HenonTwo.orb (c ^ 2) (↑p) n = c * ↑(ZeroParadox.HenonTwo.yy b m n)) → ZeroParadox.HenonTwo.sym c p = b",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "e33b9673-23ba-5f48-a942-f115376c45e5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 384,
+          "line_sha256": "e3995d36c06b4c68cecd58361ab5d5bf14c6ffae6f28052d6c789683217ced96",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "e01ff223-1984-48e3-b5fd-b646a81136c1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "For a code with nonzero encoding: ordinal successor agrees and has no loop; the code's shift motion opposes and loops.",
           "decl": "example@L2856",
           "elaborated_type": "∀ (c : Nat.Partrec.Code),\n  Encodable.encode c ≠ 0 →\n    (ZeroParadox.ordinalSuccMotion.Agree ∧ ¬ZeroParadox.ordinalSuccMotion.Loop) ∧\n      (ZeroParadox.shiftMotion c).Oppose ∧ (ZeroParadox.shiftMotion c).Loop",
@@ -451404,6 +452956,22 @@
           "registry_id": "755c3f54-5285-431b-a2f6-6f11cf240774",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP4-2026-11-19"
+        },
+        {
+          "blind_reading": "a 1-Lipschitz self-map of a pseudometric space is not conjugate to the one-sided full shift over a T0 alphabet with at least two letters [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.nonexpanding_not_one_sided",
+          "elaborated_type": "∀ {X : Type u_1} {A : Type u_2} [inst : PseudoMetricSpace X] [inst_1 : TopologicalSpace A] [T0Space A] [Nontrivial A] {T : X → X}, LipschitzWith 1 T → ¬∃ e, ∀ (p : X) (n : ℕ), e (T p) n = e p (n + 1)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "e48290ad-0f9c-5cc9-a64d-5046507e953b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 882,
+          "line_sha256": "b24de28d77b610f55e80c71de0064bf47458228bb29872bf9c1bc662f507c284",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "77dcaf7d-8b6f-4986-afbb-61cfcf3070d9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "On a finite carrier, any infinite run of a relation forces a cycle of that relation (pigeonhole).",
@@ -454252,6 +455820,22 @@
           "registry_id": "5a8e3b26-ac7b-48e4-b042-6b8c8ef9f130",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP2-2026-11-22"
+        },
+        {
+          "blind_reading": "4a = unit + 4k implies |a| = 4 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.size_four",
+          "elaborated_type": "∀ {a u : ℚ_[2]}, ‖u‖ = 1 → ∀ (k : ℤ_[2]), 4 * a = u + 4 * ↑k → ‖a‖ = 4",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "e61446c5-070c-5917-9bc1-ee299cd6ddbf",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 599,
+          "line_sha256": "1d676a1a0dde89eaecdec9de8a2dd65c2dd8c495fdd485d4785af7aa5c5e2104",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "8b612a85-9308-4039-b210-f6fd95a97a52",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Definition: composition operator of translation by c.",
@@ -463806,6 +465390,22 @@
           "run_id": "rc-27b90a3d-r2-DIEP1-2026-11-22"
         },
         {
+          "blind_reading": "quarter permutes the four self-maps of the two-point set in one 4-cycle: zero, id, infty, swap [Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.quarter_cycle",
+          "elaborated_type": "ZeroParadox.HenonTwo.quarter ZeroParadox.Pole.cornerZero = ZeroParadox.Pole.cornerId ∧ ZeroParadox.HenonTwo.quarter ZeroParadox.Pole.cornerId = ZeroParadox.Pole.cornerInfty ∧ ZeroParadox.HenonTwo.quarter ZeroParadox.Pole.cornerInfty = ZeroParadox.Pole.swap ∧ ZeroParadox.HenonTwo.quarter ZeroParadox.Pole.swap = ZeroParadox.Pole.cornerZero",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "eb1e0ea1-876d-5779-8da7-94b035a1adea",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1145,
+          "line_sha256": "f558e85a759d67da6f168d5a02a6f4707a95085771a8662997de904db5379e1a",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "0dc6431f-3a75-49af-94d3-f44feaed330a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Constructively, Corner implies the double negation of Loop-or-Climb.",
           "decl": "ZeroParadox.Motion.not_not_loop_or_climb_of_corner",
           "elaborated_type": "∀ {α : Type u} (M : ZeroParadox.Motion α),\n  M.Corner → ¬¬(M.Loop ∨ M.Climb)",
@@ -465724,6 +467324,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-da18102f-DCBP4-2026-11-25"
+        },
+        {
+          "blind_reading": "if |a| > 4 and the recursion has a bounded solution then a is a square [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.isSquare_of_bdd",
+          "elaborated_type": "∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, 4 < ‖a‖ → (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ {B : ℝ}, (∀ (n : ℤ), ‖x n‖ ≤ B) → IsSquare a",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "ebfd8cbb-da64-596a-a41e-dda7505d976a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 143,
+          "line_sha256": "27358dec1f7bb88b3c1e4b69b907e99343ba3df06f57ef035ca3266ab8103af5",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "d72ea37d-1d1e-4860-905c-7bc9dbd3906c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "On a nontrivial ZPSemilattice some endomap has a fixed point but not a unique one.",
@@ -469486,6 +471102,22 @@
           "run_id": "bd-B03c-2026-11-16"
         },
         {
+          "blind_reading": "for each a, J(a) is empty, or J(a) is nonempty with |a| <= 4 and F_a an isometry on it, or a = c^2 with |c| >= 4 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.three_cases",
+          "elaborated_type": "∀ (a : ℚ_[2]), ZeroParadox.HenonTwo.J a = ∅ ∨ (ZeroParadox.HenonTwo.J a).Nonempty ∧ ‖a‖ ≤ 4 ∧ Isometry (ZeroParadox.HenonTwo.S a) ∨ ∃ c, a = c ^ 2 ∧ 4 ≤ ‖c‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "edff580d-9069-5999-8632-ecc265e38129",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 940,
+          "line_sha256": "cebe033f29a57e639ae3040de6bc51b74c9ed06dd1adf5368808cbd92dcb3bef",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "3836229a-0f4d-4c5c-9f9c-72ab94c21bb6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "In a provability-logic structure, a Loeb diagonal for falsum plus consistency gives that Box falsum -> falsum is unprovable (Goedel II).",
           "decl": "example@L2752",
           "elaborated_type": "∀ {S : Type} [inst : ZeroParadox.ProvabilityLogic S] {falsum : S} (psi : S),\n  (ZeroParadox.Motion.ofFun (ZeroParadox.ProvabilityLogic.loebMapQuot falsum)).SelfOnlyAt ⟦psi⟧ →\n    ¬ZeroParadox.ProvabilityLogic.Thm falsum →\n      ¬ZeroParadox.ProvabilityLogic.Thm\n          (ZeroParadox.ProvabilityLogic.imp (ZeroParadox.ProvabilityLogic.box falsum) falsum)",
@@ -469516,6 +471148,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp1"
+        },
+        {
+          "blind_reading": "every integer iterate of F_a is continuous [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.cont_zpow",
+          "elaborated_type": "∀ (a : ℚ_[2]) (n : ℤ), Continuous ⇑(ZeroParadox.HenonTwo.F a ^ n)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "ee020d67-b4e6-5f58-827e-c7c8ed3a6316",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 431,
+          "line_sha256": "28d76d5ebe7b93977c01cc303b555cb1516a9ce7594ff0c5f7f11f179ac85075",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "80024078-b9e0-41ce-8d58-1e25aa996af8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "Any sequence XORed with itself is constantly false, and the result is not disjunctive (it misses some finite word).",
@@ -472622,6 +474270,22 @@
           "run_id": "rc-a900a11d-DCBP2-2026-11-25"
         },
         {
+          "blind_reading": "orbit coordinates of points of J(a) have norm at most max(1,|a|) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.orb_le",
+          "elaborated_type": "∀ {a : ℚ_[2]} {p : ℚ_[2] × ℚ_[2]}, p ∈ ZeroParadox.HenonTwo.J a → ∀ (n : ℤ), ‖ZeroParadox.HenonTwo.orb a p n‖ ≤ max 1 ‖a‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "ef973dfb-b40e-5f98-9e61-1167cba3e97a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 439,
+          "line_sha256": "5bedf40051eafc1b1a0123729050b6cc27ad22ffd9acf7450ed3fb4ac792855f",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "73d6488e-b0b1-43ec-8215-93466c7fe023",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Two nonzero elements are in the same 2^Z-orbit iff they have the same unit part (Q_2^×/2^Z ≅ Z_2^×).",
           "decl": "ZeroParadox.fieldLine_same_iff",
           "elaborated_type": "∀ {x y : ℚ_[2]},\n  x ≠ 0 → y ≠ 0 → ((∃ k, y = 2 ^ k * x) ↔ ZeroParadox.fieldLineLabel x = ZeroParadox.fieldLineLabel y)",
@@ -475710,6 +477374,22 @@
           "run_id": "rc-be7d3578-UltrametricView-2026-11-21"
         },
         {
+          "blind_reading": "J(a) is the intersection over n of the closed conditions |x(n)| <= max(1,|a|) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.J_eq",
+          "elaborated_type": "∀ (a : ℚ_[2]), ZeroParadox.HenonTwo.J a = ⋂ n, {p | ‖ZeroParadox.HenonTwo.orb a p n‖ ≤ max 1 ‖a‖}",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "f1179d5c-d90e-5bf5-a646-ba864501ba46",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 447,
+          "line_sha256": "935bceaa2dc02dfe5dd011cb230d35ea670273f48595c9a524865cee6a960caa",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "c1435784-6a77-402a-ad05-e1429eae2221",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "sign(b)(1 + 4m) is within less than 1/2 of 1 exactly when the sign is +. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.HenonTwo.sg_near",
           "elaborated_type": "∀ (b : Bool) (m : ℤ_[2]), ‖ZeroParadox.HenonTwo.sg b * (1 + 4 * m) - 1‖ < 2⁻¹ ↔ b = true",
@@ -476606,6 +478286,22 @@
           "run_id": "rc-f53a7c9e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "if |a| > 4 and J(a) is nonempty then a = c^2 with |c| >= 4 [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.square_of_nonempty",
+          "elaborated_type": "∀ {a : ℚ_[2]}, 4 < ‖a‖ → (ZeroParadox.HenonTwo.J a).Nonempty → ∃ c, a = c ^ 2 ∧ 4 ≤ ‖c‖",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "f19290d3-a020-5427-85c6-fd22bfb13716",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 908,
+          "line_sha256": "aabb706bfa2bbe994dfefcda90067938a260402def92245dfdd6f68bb8b984a0",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "45233bed-d35c-44e8-9231-bca29931bfbc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "Inevitability implies plain reachability.",
           "decl": "ZeroParadox.Motion.reflTransGen_of_arrives",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {y x : α},\n  M.Arrives y x → Relation.ReflTransGen M.step x y",
@@ -477052,6 +478748,22 @@
           "registry_id": "07b82da2-da94-4ffd-b2cd-ea647c8bc21c",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-twosol-r3"
+        },
+        {
+          "blind_reading": "in Z/8, 2(r+p) = 1 - q^2 implies 2r = -2p [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.turn_square",
+          "elaborated_type": "∀ (p q r : ZMod 8), 2 * (r + p) = 1 - q * q → 2 * r = 2 * -p",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "f1cb42c3-48a6-535a-835f-482fe6434fd3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1190,
+          "line_sha256": "0c1bde1a920cfb510d2bd478b4ffabcb4b829207087327596f91ef1f4904ea9d",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "1e3e06eb-ed0b-4d51-a881-df43955f0fee",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "At each fixed binary precision the nonnegative grid has a cover at every point and a covered bottom.",
@@ -483900,6 +485612,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "with letters in the Sierpinski space Prop, the constant-False sequence is Lyapunov stable for the one-sided shift [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.stable_sierpinski",
+          "elaborated_type": "∀ U ∈ nhds fun x => False, ∀ᶠ (p : ℕ → Prop) in nhds fun x => False, ∀ (n : ℕ), (fun s k => s (k + 1))^[n] p ∈ U",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "f56dbbf9-6e27-594f-a4b6-72a488e40509",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 864,
+          "line_sha256": "bb34f31bacca80158575daaf9e58677fcd88a4bba4e6651895fc10a488bcfdf7",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "0f7201ef-9362-45a5-939c-a9fb90fe8094",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "No motion on Unit has a corner.",
@@ -501214,6 +502942,22 @@
           "run_id": "rc-140aea6e-DIEP6-2026-11-19"
         },
         {
+          "blind_reading": "the permutation (x,y) -> (a - y - x^2, x) of Q2 x Q2, with inverse (x,y) -> (y, a - x - y^2) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.F",
+          "elaborated_type": "ℚ_[2] → Equiv.Perm (ℚ_[2] × ℚ_[2])",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "fe6e62bd-13d3-5035-8278-8c658a220e43",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 179,
+          "line_sha256": "915e2dc91cae2844c3aa12089f6154a737a56e2013c899358e55334c225fc360",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "104bd4e2-2443-41e2-820c-4a9e42025688",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
           "blind_reading": "That map on N is injective, non-surjective, with unique fixed point 0; no choice.",
           "decl": "ZeroParadox.natSCR_selfCopyRef",
           "elaborated_type": "ZeroParadox.SelfCopyRef ZeroParadox.natSCR",
@@ -501532,6 +503276,22 @@
           "registry_id": "883c8a96-c645-4fe9-bd24-b9bebc478be9",
           "registry_id_reason": null,
           "run_id": "bd-B15-2026-11-16"
+        },
+        {
+          "blind_reading": "for |a| <= 4, F_a restricted to J(a) is an isometry [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.HenonTwo.S_isometry",
+          "elaborated_type": "∀ {a : ℚ_[2]}, ‖a‖ ≤ 4 → Isometry (ZeroParadox.HenonTwo.S a)",
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "fe8ec055-24fd-5c33-b36f-a4933418340a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 745,
+          "line_sha256": "e54587c96477e123cb592d922b33ccbc084ec0518233cf6889e62ce04fd3aed8",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "registry_id": "fad4eab3-2ce3-41bd-b7d1-a1d86817e6b8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
           "blind_reading": "In that motion, the landings are exactly the fixed points of g.",
@@ -509169,6 +510929,204 @@
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r8",
           "signature": "gap_turn : ∀ {a : ℚ_[2]} {x w : ℤ → ℚ_[2]}, (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → (∀ (n : ℤ), w (n + 1) + w (n - 1) = a - w n ^ 2) → (∀ (n : ℤ), ‖w n‖ = 2) → ∀ {N : ℝ}, N ≤ 1 / 2 → N = max ‖x 0 - w 0‖ ‖x (-1) - w (-1)‖ → max ‖x 4 - w 4 - (x 0 - w 0)‖ ‖x 3 - w 3 - (x (-1) - w (-1))‖ = N ∧ max ‖x 12 - w 12 - (x 0 - w 0)‖ ‖x 11 - w 11 - (x (-1) - w (-1))‖ ≤ N / 2"
+        },
+        {
+          "decl": "ZeroParadox.HenonTwo.grow",
+          "diff_kind": "dropped_hypothesis",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "3a15f3cbcf1b649afe16560ce4a621544f544267a46a0b5f47bbd4c5ed7b15d8",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller (zeroparadox session), under the review-loop cap for ordinary findings",
+              "disposition": "carried",
+              "line_sha256": "d3e574271dac8136a6b6df17d715ce9adf27ecd191b5f4e19d8b365ff8e4a219",
+              "reason": "ordinary (dropped_hypothesis): the theorem is unaffected; carried to the next batch on the follow-up ticket, past the ordinary round cap.",
+              "utc": "2026-12-24T22:59:40+00:00"
+            }
+          ],
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "gate-reconstruct-2026-12-24-henon-r9#1",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "The type also requires `∀ n, x (n+1) + x (n-1) = a - x n ^ 2`, which the sentence omits.",
+          "line": 82,
+          "line_sha256": "3a15f3cbcf1b649afe16560ce4a621544f544267a46a0b5f47bbd4c5ed7b15d8",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "prose": "a term of size above 1 with `‖a‖ < ‖x n‖ ^ 2` has a neighbour at least twice its size",
+          "registry_id": "220ea595-625a-4b50-a154-d1866f8a5d34",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9",
+          "signature": "grow : ∀ {a : ℚ_[2]} {x : ℤ → ℚ_[2]}, (∀ (n : ℤ), x (n + 1) + x (n - 1) = a - x n ^ 2) → ∀ {n : ℤ}, 1 < ‖x n‖ → ‖a‖ < ‖x n‖ ^ 2 → ∃ m, (m = n + 1 ∨ m = n - 1) ∧ 1 < ‖x m‖ ∧ ‖a‖ < ‖x m‖ ^ 2 ∧ 2 * ‖x n‖ ≤ ‖x m‖"
+        },
+        {
+          "decl": "ZeroParadox.HenonTwo.compact_J",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "4bae671db65f38ea1bddb5cdcd7c9add49af69bee0f390a0fd03dc9d013462f1",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller (zeroparadox session), under the review-loop cap for ordinary findings",
+              "disposition": "carried",
+              "line_sha256": "7336d47152aa15a1d9a92466c4bef87439ed84f766da2477899e204acffa2ade",
+              "reason": "ordinary (other): the theorem is unaffected; carried to the next batch on the follow-up ticket, past the ordinary round cap.",
+              "utc": "2026-12-24T22:59:40+00:00"
+            }
+          ],
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "gate-reconstruct-2026-12-24-henon-r9#2",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "Section heading narrower than its content: the section also holds compact_J, J_eq, orb_le, corner_fix and mem_J_of_return, which have no size condition.",
+          "line": 222,
+          "line_sha256": "4bae671db65f38ea1bddb5cdcd7c9add49af69bee0f390a0fd03dc9d013462f1",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "prose": "§ III. `4 < ‖a‖`: the two-sided shift, or nothing",
+          "registry_id": "1b458983-3d6c-407b-8354-007c3709caab",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9",
+          "signature": "compact_J : ∀ (a : ℚ_[2]), IsCompact (ZeroParadox.HenonTwo.J a)"
+        },
+        {
+          "decl": "ZeroParadox.HenonTwo.sym",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "a7057ad3183e18ca68df2ed2ae765160216092849226c73739690316bf60824e",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller (zeroparadox session), under the review-loop cap for ordinary findings",
+              "disposition": "carried",
+              "line_sha256": "5cd6ec2eee9e52697a78af658d8c6074984d076c5be598d5391a7b3930ebbc09",
+              "reason": "ordinary (other): the theorem is unaffected; carried to the next batch on the follow-up ticket, past the ordinary round cap.",
+              "utc": "2026-12-24T22:59:40+00:00"
+            }
+          ],
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "gate-reconstruct-2026-12-24-henon-r9#3",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "Scope unstated: the body decides nearness to c for every c; false means \"not near c\"; \"near -c\" is only shown for `4 ≤ ‖c‖`.",
+          "line": 381,
+          "line_sha256": "a7057ad3183e18ca68df2ed2ae765160216092849226c73739690316bf60824e",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "prose": "The symbol at time `n`: is the orbit near `c`, or near `-c`?",
+          "registry_id": "99747646-a877-447d-8614-13295554de35",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9",
+          "signature": "sym : (c : ℚ_[2]) → ↑(ZeroParadox.HenonTwo.J (c ^ 2)) → ℤ → Bool"
+        },
+        {
+          "decl": "ZeroParadox.HenonTwo.five_quarters",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "d5b9029b2302c20eee0bc61a238ea523e70c41ed6362b2e76ad40d60e53d64d0",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller (zeroparadox session), under the review-loop cap for ordinary findings",
+              "disposition": "carried",
+              "line_sha256": "c989dfb146e0d668425c3226314bc0a15a8d2f82929607e23252f5158b821489",
+              "reason": "ordinary (other): the theorem is unaffected; carried to the next batch on the follow-up ticket, past the ordinary round cap.",
+              "utc": "2026-12-24T22:59:40+00:00"
+            }
+          ],
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "gate-reconstruct-2026-12-24-henon-r9#4",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "True, not in the signature: the size is proved inside the proof only.",
+          "line": 700,
+          "line_sha256": "d5b9029b2302c20eee0bc61a238ea523e70c41ed6362b2e76ad40d60e53d64d0",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "prose": "`nonempty_iff` fails at `5/4`, which has size `4`",
+          "registry_id": "4e98f0ee-2cef-41d2-9ca1-f91521bc43cb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9",
+          "signature": "five_quarters : (ZeroParadox.HenonTwo.J (5 / 4)).Nonempty ∧ ¬IsSquare (5 / 4)"
+        },
+        {
+          "decl": "ZeroParadox.HenonTwo.stable_sierpinski",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "060bed0ba76198c1096c101e9497ce36538d0327da41e50ee4c21ba88ab5035e",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller (zeroparadox session), under the review-loop cap for ordinary findings",
+              "disposition": "carried",
+              "line_sha256": "ed492a3ee3d830a4213a5abd0e497070fef3a9f8ff9badf02e7360bb59c667f7",
+              "reason": "ordinary (other): the theorem is unaffected; carried to the next batch on the follow-up ticket, past the ordinary round cap.",
+              "utc": "2026-12-24T22:59:40+00:00"
+            }
+          ],
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "gate-reconstruct-2026-12-24-henon-r9#5",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "True, not in the signature: the type gives stability only; T0 of the alphabet and the fixed point are not in it.",
+          "line": 862,
+          "line_sha256": "060bed0ba76198c1096c101e9497ce36538d0327da41e50ee4c21ba88ab5035e",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "prose": "for the one-sided shift on sequences of truth values with the Sierpinski topology, a T0 alphabet, the",
+          "registry_id": "0f7201ef-9362-45a5-939c-a9fb90fe8094",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9",
+          "signature": "stable_sierpinski : ∀ U ∈ nhds fun x => False, ∀ᶠ (p : ℕ → Prop) in nhds fun x => False, ∀ (n : ℕ), (fun s k => s (k + 1))^[n] p ∈ U"
+        },
+        {
+          "decl": "ZeroParadox.HenonTwo.stable_sierpinski_two_sided",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "02471bef7a9a0277cc7f688bdb751a6784780597e75c150dbb91f932435fc912",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller (zeroparadox session), under the review-loop cap for ordinary findings",
+              "disposition": "carried",
+              "line_sha256": "a4d2b26a87d2ca28ff36105675792498481bef516d8e8ac7ee7c8cf3f6e29ab1",
+              "reason": "ordinary (other): the theorem is unaffected; carried to the next batch on the follow-up ticket, past the ordinary round cap.",
+              "utc": "2026-12-24T22:59:40+00:00"
+            }
+          ],
+          "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+          "id": "gate-reconstruct-2026-12-24-henon-r9#6",
+          "key_kind": "registry_id",
+          "kind": "diff1",
+          "kind_detail": "True (reader probe R2), not in the signature: the type gives stability only.",
+          "line": 872,
+          "line_sha256": "02471bef7a9a0277cc7f688bdb751a6784780597e75c150dbb91f932435fc912",
+          "path": "ZeroParadox/Valuation/HenonTwo.lean",
+          "prose": "the same for the two-sided shift. So `stable_not_shift` fails without its R0 condition.",
+          "registry_id": "092b3c50-a60a-4ed6-b958-496474dd3288",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9",
+          "signature": "stable_sierpinski_two_sided : ∀ U ∈ nhds fun x => False, ∀ᶠ (p : ℤ → Prop) in nhds fun x => False, ∀ (n : ℕ), (fun s k => s (k + 1))^[n] p ∈ U"
         },
         {
           "decl": "ZeroParadox.TwoSolenoids.runs_to_core",
@@ -554099,6 +556057,30 @@
           "run_id": "gate-reconstruct-2026-12-24-henon-r8",
           "skipped": [],
           "started_utc": "2026-12-24T22:11:34+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "b33dcc67e29370f6bd24b3223b43987d41ddc434",
+          "diff1_count": 6,
+          "examined": [
+            {
+              "git_blob_id": "2b02fd34bbc6405bf151ff65ac0e532458e4caec",
+              "path": "ZeroParadox/Valuation/HenonTwo.lean"
+            }
+          ],
+          "finished_utc": "2026-12-24T22:59:40+00:00",
+          "line_sha256": "744ee34e7475d2bdf1ecebcfae984ad39f349494f5e491a2606c33b22a3fd265",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "0cb3672487f40024bfcb8ba19b7b11cdaaf57039",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/0cb3672487f40024bfcb8ba19b7b11cdaaf57039.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-24-henon-r9",
+          "skipped": [],
+          "started_utc": "2026-12-24T22:48:40+00:00"
         }
       ],
       "schema_version": "1"
@@ -554779,7 +556761,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7933,
+        "declarations": 7955,
         "files": 322
       },
       "entries": [
@@ -573217,6 +575199,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0fc384d4-c717-490f-8506-f43f4d03ef93",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.six_mod8",
+            "short": "six_mod8"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.six_mod8",
+            "short": "six_mod8",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -594926,6 +596945,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "234e5f97-350b-463c-8059-53883622eecc",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d2",
+            "short": "d2"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d2",
+            "short": "d2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "23520924-b802-4ae7-a6ca-6cd3d38d8683",
           "new": {
             "file": "ZeroParadox/Category/ShapeSwap.lean",
@@ -601564,6 +603620,43 @@
             ]
           },
           "reason": "The conditional form: IF the bottom is a fixed point AND execution occurs, THEN the dynamics branches at the bottom and cannot be a step function. The positive statement of the NO-GO.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "28e2ed05-3913-4b16-a09e-1408a5aa0f1c",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s2",
+            "short": "s2"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s2",
+            "short": "s2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -610222,6 +612315,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "31030a3d-341d-4b05-9c0d-69b2f3fb02f0",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.deriv_s",
+            "short": "deriv_s"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.deriv_s",
+            "short": "deriv_s",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "311a1c1c-b74f-47e2-89b4-fe7324871919",
           "new": {
             "file": "ZeroParadox/Ordinal/UniverseZoom.lean",
@@ -618685,6 +620815,43 @@
             ]
           },
           "reason": "Arc p round-1 fixes (2026-12-03): atom avoidance for any test class with null intersections; the stay sum (K x0 {x0}^c)^-1 for every Markov kernel; the exponential base three-way split (omega iff b < omega, epsilon-zero exactly for omega <= b < epsilon-zero, strictly above for b >= epsilon-zero).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "38c493c7-ef0d-498d-8b59-83e7b8dda922",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.sub_one_square",
+            "short": "sub_one_square"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.sub_one_square",
+            "short": "sub_one_square",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -636205,6 +638372,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "48a2cdec-5574-427e-8df6-806562025880",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s6",
+            "short": "s6"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s6",
+            "short": "s6",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "48a2fb22-3e73-4966-8e07-e0eb7b5bc692",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -638432,6 +640636,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4a45fe0d-2d0b-4178-9bf9-0885475ff8ef",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.root_mod8",
+            "short": "root_mod8"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.root_mod8",
+            "short": "root_mod8",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4a4914cb-2508-4662-aa95-295f95cc878f",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -640012,6 +642253,43 @@
             ]
           },
           "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4bd174af-abdc-44e7-9da9-c1fe88d4976b",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.twelve_root",
+            "short": "twelve_root"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.twelve_root",
+            "short": "twelve_root",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -664871,6 +667149,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6124c93f-9037-4ee8-b65b-0716c3e89c04",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d3",
+            "short": "d3"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d3",
+            "short": "d3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -691033,6 +693348,43 @@
             "role": []
           },
           "reason": "die-land-1028: motion maps (Die § XIX), omniscience principles (LawvereTaboo § V), finite-carrier forcing and taboo reductions (Die §§ III, V, VI, VIII, IX, XVI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7901dad4-7d39-4ec5-99a4-53c4dfadaac9",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.cycle_three",
+            "short": "cycle_three"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.cycle_three",
+            "short": "cycle_three",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -723296,6 +725648,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9616b352-9730-4aeb-8239-edc512c5232f",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.map_d",
+            "short": "map_d"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.map_d",
+            "short": "map_d",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9617bb3f-16d0-4b46-aa92-6c6d9b373dd6",
           "new": {
             "file": "ZeroParadox/State/QubitInterference.lean",
@@ -729999,6 +732388,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9b342133-bc56-44e4-a308-573fa0ef355f",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.cycle_twelve",
+            "short": "cycle_twelve"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.cycle_twelve",
+            "short": "cycle_twelve",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9b38aa9c-0631-41aa-85c1-4b340352c053",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -731761,6 +734187,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9cfb13c0-0127-434e-b0cc-b9f665182b6e",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.hom8",
+            "short": "hom8"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.hom8",
+            "short": "hom8",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -736509,6 +738972,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a0bbac5a-35b6-4a88-86c9-01d9fdb68f3e",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s3",
+            "short": "s3"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s3",
+            "short": "s3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a0be5ba8-9be7-4e81-9881-9092853b3e8a",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -740591,6 +743091,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a5341989-3abd-4f36-861b-ae596e7107d4",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d6",
+            "short": "d6"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d6",
+            "short": "d6",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -767394,6 +769931,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bc26a468-5e46-41bc-84fe-703dc31c6c89",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d5",
+            "short": "d5"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d5",
+            "short": "d5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bc2f321e-a989-4085-9108-f9b3be1b403c",
           "new": {
             "file": "ZeroParadox/Order/AdjointTemplate.lean",
@@ -770823,6 +773397,43 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bf4915ce-991c-4d8a-a6ac-b2b367c8d748",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.four_mod8",
+            "short": "four_mod8"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.four_mod8",
+            "short": "four_mod8",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -775076,6 +777687,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c2bece19-1768-4217-89f3-948020beeee4",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.F_step",
+            "short": "F_step"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.F_step",
+            "short": "F_step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c2c5f398-2b5c-44f9-8365-a309b7b3fdba",
           "new": {
             "file": "ZeroParadox/Valuation/LocalTowers.lean",
@@ -776547,6 +779195,43 @@
             ]
           },
           "reason": "Arc p/g carried strengthenings (2026-12-04): every base b > 1 lands above b; omega <= b < epsilon-zero lands at epsilon-zero from every seed at or below it; base epsilon_o lands at epsilon_(o+1) (Bancerek 2009 pointer).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c41ba9b9-a52c-473b-9876-854e89a21fdc",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.map_s",
+            "short": "map_s"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.map_s",
+            "short": "map_s",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -797456,6 +800141,43 @@
             "role": []
           },
           "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d5b01ba2-f328-475d-bbfc-c236a8ceb511",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s4",
+            "short": "s4"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s4",
+            "short": "s4",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -823343,6 +826065,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "eae776ec-e019-41c1-ba00-8e8a775900c9",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s5",
+            "short": "s5"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.s5",
+            "short": "s5",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "eb041914-37d7-4de9-9337-7bee63de4c3b",
           "new": {
             "file": "ZeroParadox/Valuation/BallLine.lean",
@@ -833222,6 +835981,43 @@
             ]
           },
           "reason": "PoleCompletion.lean (2026-10-01): k iterates of boundaryDouble put k zeros in front; image = depth-k cell around botEnd; intersection of images = {botEnd}. Promoted from probes_2026-10-01/native_probe.lean (X1, X3, X4); choice-free.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f3546064-5d63-47b7-b1ca-4f6ac883216d",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d4",
+            "short": "d4"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.d4",
+            "short": "d4",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null

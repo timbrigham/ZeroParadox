@@ -5806,5 +5806,7 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HenonTwo.full_turn      -- Statement: for `‖c‖ = 2`, `a = c²`, four steps move a bounded point by exactly its distance from one of the four points with coordinates `±c`, twelve by at most half of it
 #check @ZeroParadox.HenonTwo.F_cornerPt     -- Statement: for `a = c²`, with any `c`, one step on the points with coordinates `±c` is `quarter` of their labels, and `quarter` is a cycle of length four through the four corners (`quarter_cycle`)
 #check @ZeroParadox.HenonTwo.flip_F         -- Statement: for every `a`, exchanging the two coordinates turns the map into its inverse
+#check @ZeroParadox.HenonTwo.cycle_twelve   -- Statement: for `a` a square with `‖a‖ = 4`, some point returns after twelve steps and not before
+#check @ZeroParadox.HenonTwo.cycle_three    -- Statement: for every `a` with `a - 1` a square, some point returns after three steps and not before; for `‖a‖ = 4`, `a` not a square and the bounded set nonempty, `a - 1` is a square (`sub_one_square`)
 
 end DieCannotBeIndex
