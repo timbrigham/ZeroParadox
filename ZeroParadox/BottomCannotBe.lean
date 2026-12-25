@@ -207,6 +207,9 @@ example : ∀ x : NNReal, ¬ ZeroParadox.HasFirstStep x := ZeroParadox.no_firstS
 -- Statement: ℤ_[2]'s 0 is least in the norm preorder and greatest in the `q2Val` preorder, and doubling
 -- lowers in the first and raises in the second.
 #check @ZeroParadox.z2_two_views
+-- Statement: along `2 ^ n` in ℤ_[2], ℤ_[2]'s 0 is no stage; by norm it is least and the greatest lower
+-- bound of every tail, by `q2Val` greatest and the least upper bound of every tail.
+#check @ZeroParadox.z2_double_run_zero_two_orders
 -- Statement: for any two points of `ℤ_[2]`, ℤ_[2]'s 0 included, some isometric bijection of `ℤ_[2]`
 -- sends the first to the second (`ZeroParadox/Valuation/UltrametricView.lean`).
 #check @ZeroParadox.homog_Z2

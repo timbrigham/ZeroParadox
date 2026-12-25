@@ -608,3 +608,33 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 **Relationship to Mathlib:** A list of implications among these properties was not located in the pinned Mathlib as of 2026-12-25, searched as follows: the two searches under `HasPattern` above; `Mathlib/` for "attribute exploration", "implication base" and "Duquenne", ignoring case (no hit); and LeanExplore, "implications among idempotent, extensive, contractive, increasing and decreasing properties of an order-preserving self-map", which returned `ClosureOperator`, `LowerAdjoint.idempotent`, `Nucleus`, `OrderHom` and unrelated results.
 
 **Reason:** the implications among the eleven columns, as a decidable condition on eleven `Bool`s: Ganter's Theorem 1 with its duals (earlier: his CLA 2018 paper, Proposition 1; and the list under Heijmans's Definition 4.1), strict implies relative at each end, and the two exclusions. Clauses 6 and 7 have *decreasing* and *increasing* where Ganter's item 4 and its dual have *idempotent*, equivalent given the other clauses (the `example` after `PatternRules`). Over complete lattices in `Type` and monotone self-maps, a row occurs iff it satisfies them (`exists_hasPattern_iff`).
+
+### `NeverLandsOnFloor` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** The condition is `Set.MapsTo g s s` with `s` the complement of the least points (the `example` after the definitions). For a flow Mathlib names the property `IsForwardInvariant` (`Mathlib/Dynamics/Flow.lean`). A predicate for this set of points was not located as of 2026-12-25, searched as follows: `Mathlib/` for definitions whose name contains `ForwardInvariant` or `IsInvariant` (the two in `Flow.lean`, and two on group actions and subrings); LeanExplore on forward invariant sets (`IsForwardInvariant`).
+
+**Reason:** a column of the role table (`ChartRow`): one step does not carry a point that is not least to a least point.
+
+### `NeverClosesInOnFloor` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** An order-theoretic form, a least point that is the greatest lower bound of every tail of a run, was not located as of 2026-12-25, searched as follows: `Mathlib/` for `IsGLB (` and `IsLUB (` followed by `Ici` on one line (`Real.isGLB_of_tendsto_antitoneOn_bddBelow_nat_Ici` and its `IsLUB` companion, for real sequences, and one lemma on bounds; no predicate); `Mathlib/` for "persistent" and "persistence" (only Lean environment extensions and data structures); LeanExplore, two queries (no confident match for this form); and 84 pinned public repositories for "forward invariant" and for the persistence words. The nearest there is `Dynamics.Semigroup.IsUniformlyPersistentOn` (google-deepmind/formal-papers, `PaperLib/Dynamics/Semigroup/Persistence.lean`): for a real-time semiflow and a real-valued `ρ`, one `ε > 0` below the `liminf` of `ρ` along every trajectory from `ρ > 0`. In the norm order on ℚ_[2] our column asks for a positive bound along each run separately (the `example` after `z2_double_run_zero_two_orders`), so it is a non-uniform form of that condition.
+
+**Reason:** a column of the role table: whether a run from off the least points has a least point as its limit in the order.
+
+### `NeverLandsOnCeiling` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** Extends `NeverLandsOnFloor`, with `IsTop` for `IsBot`.
+
+**Reason:** the same column at the other end.
+
+### `NeverClosesInOnCeiling` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** Extends `NeverClosesInOnFloor`, with `IsTop` and `IsLUB` for `IsBot` and `IsGLB`.
+
+**Reason:** the same column at the other end.
+
+### `ChartRow` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** Extends `ReachedFromBelow` and the three roles beside it, whose entries are above, with Mathlib's `IsBot` and `IsTop`.
+
+**Reason:** the truth values of eleven columns for one carrier, order and self-map, so that each chart of the role table is one theorem.

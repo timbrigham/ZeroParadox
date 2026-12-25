@@ -11,9 +11,12 @@ import ZeroParadox.Information.MaxEntropy
 import ZeroParadox.Information.BottomTotality
 import ZeroParadox.Information.Surprisal
 import ZeroParadox.Information.Dial
+import ZeroParadox.Order.DieJoints
+import ZeroParadox.Computability.Kleene
+import ZeroParadox.Valuation.TowerHeightFloor
 
 /-!
-# The givens at the die level: each a `Prop` (all but `GConnected`, `GJoined` on a die `Motion`), proved or refuted per chart
+# The givens at the die level: each a `Prop` (all but `GConnected`, `GJoined` on a die `Motion`), proved or refuted per chart; and a table of the limit roles in fourteen charts
 
 ## Engineer's Take
 
@@ -37,9 +40,9 @@ still "what they are".. each one of those field lines that I'm visualizing is un
 ---
 
 Every given is a `Prop`, never a class field. All but `GConnected` and `GJoined` take a die `Motion`
-(`ZeroParadox/Die.lean`); those two take two points of a topological space. § 0 the
-charts; § I the givens; § II per chart, with controls; § III the field lines; § IV given these,
-then; § V the limits; § VI what stays a hypothesis. Long form: `ZeroParadox/Givens.md`.
+(`ZeroParadox/Die.lean`); those two take two points of a topological space. § 0 the charts; § I the
+givens; § II per chart, with controls; § III the field lines; § IV given these, then; § V the limits;
+§ VI what stays a hypothesis; § VII the role table. Long form: `ZeroParadox/Givens.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -1214,6 +1217,604 @@ example {L : Type*} [ZeroParadox.ZPSemilattice L] (hR1 : ZeroParadox.BotHasFirst
 
 end GivensIndex
 
+/-! ## § VII. The role table: fourteen charts
+A chart here is a carrier, an order on it and a self-map. The table, its sources and its fences:
+`ZeroParadox/Givens.md`, "The role table". -/
+
+namespace ZeroParadox
+
+section RoleTable
+
+variable {α : Type*} [P : Preorder α]
+
+/-- `Statement:` from a point that is not least (`IsBot`), `g` does not step to a least point: `g` maps
+    the complement of the least points into itself (Mathlib's `Set.MapsTo`; the `example` below). -/
+-- [ZP-CUSTOM] no Mathlib analog located as of 2026-12-25 (searches: LEAN_CUSTOM_REGISTRY.md) | reason: a
+-- column of the role table.
+def NeverLandsOnFloor (g : α → α) : Prop := ∀ x, ¬ IsBot x → ¬ IsBot (g x)
+/-- `Statement:` along a run of `g` from a point that is not least, no least point is the greatest lower
+    bound of every tail. -/
+-- [ZP-CUSTOM] no Mathlib analog located as of 2026-12-25 (searches: LEAN_CUSTOM_REGISTRY.md) | reason: a
+-- column of the role table; the order form of persistence (the `example` below).
+def NeverClosesInOnFloor (g : α → α) : Prop :=
+  ∀ s, (Motion.ofFun g).IsRun s → ¬ IsBot (s 0) → ∀ b, IsBot b → ¬ ∀ m, IsGLB (s '' Set.Ici m) b
+/-- `Statement:` `NeverLandsOnFloor` with greatest points (`IsTop`) in place of least points. -/
+-- [ZP-CUSTOM] extends: NeverLandsOnFloor (ZeroParadox/Givens.lean) | reason: the other end.
+def NeverLandsOnCeiling (g : α → α) : Prop := ∀ x, ¬ IsTop x → ¬ IsTop (g x)
+/-- `Statement:` `NeverClosesInOnFloor` with greatest points and least upper bounds. -/
+-- [ZP-CUSTOM] extends: NeverClosesInOnFloor (ZeroParadox/Givens.lean) | reason: the other end.
+def NeverClosesInOnCeiling (g : α → α) : Prop :=
+  ∀ s, (Motion.ofFun g).IsRun s → ¬ IsTop (s 0) → ∀ t, IsTop t → ¬ ∀ m, IsLUB (s '' Set.Ici m) t
+
+/-- `Statement:` one row of the role table, eleven yes/no columns: a least point, a greatest point, a
+    point that steps only to itself, the relative and strict roles from below, the same from above
+    (`ZeroParadox/Order/DieJoints.lean` § VII), then the four one-way columns. Each of the first seven
+    says that some point of the chart fills the role, not which. -/
+-- [ZP-CUSTOM] extends: ReachedFromBelow (ZeroParadox/Order/DieJoints.lean) | reason: the truth values of
+-- one chart, so that each chart is one theorem.
+def ChartRow (g : α → α) (floor ceiling selfLoop below belowStrict above aboveStrict
+    noLandFloor noCloseFloor noLandCeiling noCloseCeiling : Bool) : Prop :=
+  ((∃ b : α, IsBot b) ↔ floor) ∧ ((∃ t : α, IsTop t) ↔ ceiling) ∧
+    ((∃ y, (Motion.ofFun g).SelfOnlyAt y) ↔ selfLoop) ∧
+    (ReachedFromBelow g ↔ below) ∧ (StrictlyReachedFromBelow g ↔ belowStrict) ∧
+    (ReachedFromAbove g ↔ above) ∧ (StrictlyReachedFromAbove g ↔ aboveStrict) ∧
+    (NeverLandsOnFloor g ↔ noLandFloor) ∧ (NeverClosesInOnFloor g ↔ noCloseFloor) ∧
+    (NeverLandsOnCeiling g ↔ noLandCeiling) ∧ (NeverClosesInOnCeiling g ↔ noCloseCeiling)
+
+-- `Statement:` the first one-way column in Mathlib's words.
+example (g : α → α) : NeverLandsOnFloor g ↔ Set.MapsTo g {x | IsBot x}ᶜ {x | IsBot x}ᶜ := Iff.rfl
+-- `Statement:` where there is no least point both floor columns hold with nothing to test; where there is
+-- no greatest point, both ceiling columns do. The columns `floor` and `ceiling` of a row tell these apart.
+example (g : α → α) (h : ¬ ∃ b : α, IsBot b) : NeverLandsOnFloor g ∧ NeverClosesInOnFloor g :=
+  ⟨fun _ _ hb => h ⟨_, hb⟩, fun _ _ _ b hb => (h ⟨b, hb⟩).elim⟩
+
+private theorem never_ceiling_of_no_top {g : α → α} (h : ¬ ∃ t : α, IsTop t) :
+    NeverLandsOnCeiling g ∧ NeverClosesInOnCeiling g :=
+  ⟨fun _ _ ht => h ⟨_, ht⟩, fun _ _ _ t ht => (h ⟨t, ht⟩).elim⟩
+
+/-- `Statement:` in any preorder, a map with `x ≤ g x` for every `x` never lands on a least point from
+    off one, and no run of it closes in on one; one way. In a partial order the second half also follows
+    from `monotone_off_isMin` (`ZeroParadox/Order/Snap.lean`). -/
+theorem never_floor_of_le_map {g : α → α} (h : ∀ x, x ≤ g x) :
+    NeverLandsOnFloor g ∧ NeverClosesInOnFloor g := by
+  refine ⟨fun x hx hb => hx fun y => (h x).trans (hb y), fun s hs h0 b hb k => ?_⟩
+  have hm : Monotone s := monotone_nat_of_le_succ fun n => (h (s n)).trans_eq (hs n).symm
+  exact h0 fun y => ((k 0).2 (by rintro _ ⟨n, -, rfl⟩; exact hm (Nat.zero_le n))).trans (hb y)
+
+/-- `Statement:` the other end: a map with `g x ≤ x` for every `x` never lands on a greatest point from
+    off one, and no run of it closes in on one; one way. -/
+theorem never_ceiling_of_map_le {g : α → α} (h : ∀ x, g x ≤ x) :
+    NeverLandsOnCeiling g ∧ NeverClosesInOnCeiling g :=
+  never_floor_of_le_map (α := αᵒᵈ) (g := OrderDual.toDual ∘ g ∘ OrderDual.ofDual) h
+
+omit P in
+private theorem selfOnly_iff {g : α → α} : (∃ y, (Motion.ofFun g).SelfOnlyAt y) ↔ ∃ y, g y = y :=
+  exists_congr fun y => Motion.selfOnlyAt_ofFun_iff g y
+
+/- A run that never climbs strictly is constant, so nothing is approached. In a preorder the second
+hypothesis stands in for antisymmetry at the fixed points. -/
+private theorem not_reachedFromBelow_of_climb_fixed {g : α → α} (h1 : ∀ x, x ≤ g x → g x = x)
+    (h2 : ∀ x, g x = x → ∀ z, z ≤ x → x ≤ z → z = x) : ¬ ReachedFromBelow g := by
+  rintro ⟨s, c, hs, hl, hn, -, hm⟩
+  have hs' : ∀ n, s (n + 1) = g (s n) := hs
+  have h0 : g (s 0) = s 0 := h1 _ (by rw [← hs' 0]; exact hm (Nat.zero_le 1))
+  have hc : ∀ n, s n = s 0 := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [hs' n, ih, h0]
+  exact hn ⟨0, (h2 _ h0 c (hl.2 (by rintro _ ⟨n, rfl⟩; rw [hc n])) (hl.1 ⟨0, rfl⟩)).symm⟩
+
+private theorem not_above_of_descend_fixed {g : α → α} (h1 : ∀ x, g x ≤ x → g x = x)
+    (h2 : ∀ x, g x = x → ∀ z, x ≤ z → z ≤ x → z = x) :
+    ¬ ReachedFromAbove g ∧ ¬ StrictlyReachedFromAbove g :=
+  have a : ¬ ReachedFromAbove g := not_reachedFromBelow_of_climb_fixed (α := αᵒᵈ) h1 h2
+  ⟨a, fun h => a h.reachedFromBelow⟩
+
+/- A filled relative role at a greatest point is a run that closes in on it. -/
+private theorem closesInOnCeiling_of_reached {g : α → α} (hr : ReachedFromBelow g)
+    (hf : ∀ y, g y = y → IsTop y ∨ ∀ z, z ≤ y → z = y) (hu : ∀ x y : α, IsTop x → IsTop y → x = y) :
+    ¬ NeverClosesInOnCeiling g := by
+  obtain ⟨s, c, hs, hl, hn, hq, hm⟩ := hr
+  have ht : IsTop c := (hf c hq.1.1).resolve_right fun h => hn ⟨0, h _ (hl.1 ⟨0, rfl⟩)⟩
+  refine fun k => k s hs (fun h => hn ⟨0, hu _ _ h ht⟩) c ht fun m => ⟨fun _ _ => ht _, fun b hb => hl.2 ?_⟩
+  rintro _ ⟨n, rfl⟩
+  exact (hm (le_max_left n m)).trans (hb ⟨max n m, le_max_right n m, rfl⟩)
+
+/- The rows of a map with `x ≤ g x` that has no fixed point and no greatest point above it. -/
+private theorem row_of_no_fixed {α : Type*} [PartialOrder α] [NoMaxOrder α] {g : α → α}
+    (h : ∀ x, x ≤ g x) (hne : ∀ x, g x ≠ x) {f : Bool} (hf : (∃ b : α, IsBot b) ↔ f) :
+    ChartRow g f false false false false false false true true true true := by
+  have hq : ¬ ∃ y, (Motion.ofFun g).SelfOnlyAt y := fun q => (selfOnly_iff.1 q).elim hne
+  have hb : ¬ ReachedFromBelow g := fun ⟨_, c, _, p⟩ => hne c p.2.2.1.1.1
+  have ha := not_above_of_descend_fixed (g := g) (fun x hx => le_antisymm hx (h x))
+    fun _ _ _ a b => le_antisymm b a
+  have ht : ¬ ∃ t : α, IsTop t := fun ⟨t, ht⟩ => (exists_gt t).elim fun _ k => k.not_ge (ht _)
+  have hc := never_ceiling_of_no_top (g := g) ht
+  have hl := never_floor_of_le_map h
+  exact ⟨hf, by simp, by simpa using hq, by simpa using hb,
+    by simpa using fun k : StrictlyReachedFromBelow g => hb k.reachedFromBelow, by simpa using ha.1, by simpa using ha.2,
+    by simpa using hl.1, by simpa using hl.2, by simpa using hc.1, by simpa using hc.2⟩
+
+/- The rows of a map with `x ≤ g x` whose strict or relative role is filled at the greatest point. -/
+private theorem row_of_ceiling_reached {g : α → α} (h : ∀ x, x ≤ g x) (h1 : ∀ x, g x ≤ x → g x = x)
+    (h2 : ∀ x, g x = x → ∀ z, x ≤ z → z ≤ x → z = x) (hr : ReachedFromBelow g)
+    (hl : NeverLandsOnCeiling g) (hf : ∀ y, g y = y → IsTop y ∨ ∀ z, z ≤ y → z = y)
+    (hu : ∀ x y : α, IsTop x → IsTop y → x = y) {f e : Bool} (hb : (∃ b : α, IsBot b) ↔ f)
+    (he : StrictlyReachedFromBelow g ↔ e) :
+    ChartRow g f true true true e false false true true true false := by
+  have ha := not_above_of_descend_fixed h1 h2
+  have hn := never_floor_of_le_map h
+  have hc := closesInOnCeiling_of_reached hr hf hu
+  obtain ⟨s, c, hs, hl', hn', hq, hm⟩ := id hr
+  have ht : IsTop c := (hf c hq.1.1).resolve_right fun k => hn' ⟨0, k _ (hl'.1 ⟨0, rfl⟩)⟩
+  exact ⟨hb, by simpa using ⟨c, ht⟩, by simpa using selfOnly_iff.2 ⟨c, hq.1.1⟩, by simpa using hr, he,
+    by simpa using ha.1, by simpa using ha.2, by simpa using hn.1, by simpa using hn.2,
+    by simpa using hl, by simpa using hc⟩
+
+/-! ### Charts on ℤ, ℕ, `Ordinal`, `Bool` and `NInf` -/
+
+/-- `Statement:` ℤ, its usual order, `n ↦ n + 1`: no role filled; all four one-way columns hold with
+    nothing to test; 0 of ℤ is at neither end. -/
+theorem int_succ_row :
+    ChartRow (fun n : ℤ => n + 1) (floor := false) (ceiling := false) (selfLoop := false)
+      (below := false) (belowStrict := false) (above := false) (aboveStrict := false)
+      (noLandFloor := true) (noCloseFloor := true) (noLandCeiling := true) (noCloseCeiling := true) ∧
+    ¬ IsBot (0 : ℤ) ∧ ¬ IsTop (0 : ℤ) :=
+  ⟨row_of_no_fixed (fun x => by simp) (fun x => by simp)
+    (by simp),
+    fun h => absurd (h (-1)) (by decide), fun h => absurd (h 1) (by decide)⟩
+
+/-- `Statement:` ℕ, its usual order, `n ↦ n + 1`: a floor, 0 of ℕ, and no other role filled; the
+    ceiling columns hold with nothing to test. -/
+theorem nat_succ_row :
+    ChartRow (fun n : ℕ => n + 1) (floor := true) (ceiling := false) (selfLoop := false)
+      (below := false) (belowStrict := false) (above := false) (aboveStrict := false)
+      (noLandFloor := true) (noCloseFloor := true) (noLandCeiling := true) (noCloseCeiling := true) ∧
+    IsBot (0 : ℕ) ∧ ¬ IsTop (0 : ℕ) :=
+  ⟨row_of_no_fixed (fun x => by simp) (fun x => by simp) (by simp),
+    Nat.zero_le, fun h => absurd (h 1) (by decide)⟩
+
+/-- `Statement:` `Ordinal` (universe 0), its order, `Order.succ`: the row of `nat_succ_row`, with 0 of
+    `Ordinal` the floor. -/
+theorem ordinal_succ_row :
+    ChartRow (fun a : Ordinal.{0} => Order.succ a) (floor := true) (ceiling := false) (selfLoop := false)
+      (below := false) (belowStrict := false) (above := false) (aboveStrict := false)
+      (noLandFloor := true) (noCloseFloor := true) (noLandCeiling := true) (noCloseCeiling := true) ∧
+    IsBot (0 : Ordinal.{0}) ∧ ¬ IsTop (0 : Ordinal.{0}) :=
+  ⟨row_of_no_fixed Order.le_succ (fun x => (Order.lt_succ x).ne') (by simp),
+    fun _ => zero_le, fun h => (h 1).not_gt zero_lt_one⟩
+
+/-- `Statement:` `Ordinal` (universe 0), its order, `ω ^ ·`: a floor, 0 of `Ordinal`, no ceiling, and
+    both roles from below filled (by ε₀, `epsilon0_pinnedLimit`; `epsilon0_ne_zero`). -/
+theorem ordinal_opow_row :
+    ChartRow (fun a : Ordinal.{0} => Ordinal.omega0 ^ a) (floor := true) (ceiling := false)
+      (selfLoop := true) (below := true) (belowStrict := true) (above := false) (aboveStrict := false)
+      (noLandFloor := true) (noCloseFloor := true) (noLandCeiling := true) (noCloseCeiling := true) ∧
+    IsBot (0 : Ordinal.{0}) ∧ ¬ IsTop (0 : Ordinal.{0}) := by
+  have h : ∀ x : Ordinal.{0}, x ≤ Ordinal.omega0 ^ x := fun x =>
+    Ordinal.right_le_opow x Ordinal.one_lt_omega0
+  have e : StrictlyReachedFromBelow fun a : Ordinal.{0} => Ordinal.omega0 ^ a :=
+    ⟨_, _, epsilon0_pinnedLimit.{0,0}.1, epsilon0_pinnedLimit.{0,0}.2⟩
+  have t : ¬ ∃ t : Ordinal.{0}, IsTop t := fun ⟨t, ht⟩ => (ht (Order.succ t)).not_gt (Order.lt_succ t)
+  have ha := not_above_of_descend_fixed (g := fun a : Ordinal.{0} => Ordinal.omega0 ^ a)
+    (fun x hx => le_antisymm hx (h x)) fun _ _ _ a b => le_antisymm b a
+  have hc := never_ceiling_of_no_top (g := fun a : Ordinal.{0} => Ordinal.omega0 ^ a) t
+  have hn := never_floor_of_le_map h
+  exact ⟨⟨by simp, by simp,
+    by simpa using selfOnly_iff.2 ⟨_, epsilon0_pinnedLimit.{0,0}.2.2.2.1.1⟩,
+    by simpa using e.reachedFromBelow, by simpa using e, by simpa using ha.1, by simpa using ha.2,
+    by simpa using hn.1, by simpa using hn.2, by simpa using hc.1, by simpa using hc.2⟩,
+    fun _ => zero_le, fun k => (k 1).not_gt zero_lt_one⟩
+
+private theorem ninf_top_of_fixed {x : NInf} (h : NInf.succ x = x) : x = ⊤ :=
+  ((NInf.succ_fixed_iff x).1 h).trans
+    ((NInf.succ_fixed_iff ⊤).1 (le_antisymm le_top (NInf.le_succ ⊤))).symm
+private theorem ninf_top_of_succ {x : NInf} (h : NInf.succ x = ⊤) : x = ⊤ :=
+  NInf.ext fun i => show x.1 i = true from congrArg (fun y : NInf => y.1 (i + 1)) h
+
+/-- `Statement:` `NInf`, its order, `NInf.succ`: floor, ceiling, self-loop and both roles from below
+    filled; it never lands on the ceiling from off it, and a run closes in on it. -/
+theorem ninf_succ_row :
+    ChartRow NInf.succ (floor := true) (ceiling := true) (selfLoop := true) (below := true)
+      (belowStrict := true) (above := false) (aboveStrict := false) (noLandFloor := true)
+      (noCloseFloor := true) (noLandCeiling := true) (noCloseCeiling := false) := by
+  have e : StrictlyReachedFromBelow NInf.succ :=
+    ⟨_, _, NInf.pinnedLimitUnique_succ.1, NInf.pinnedLimitUnique_succ.2.1⟩
+  exact row_of_ceiling_reached NInf.le_succ (fun x h => le_antisymm h (NInf.le_succ x))
+    (fun _ _ _ a b => le_antisymm b a) e.reachedFromBelow
+    (fun x hx h => hx (by rw [ninf_top_of_succ (top_le_iff.1 (h ⊤))]; exact fun _ => le_top))
+    (fun y h => Or.inl (by rw [ninf_top_of_fixed h]; exact fun _ => le_top))
+    (fun x y a b => le_antisymm (b x) (a y)) (by simp) (by simpa using e)
+
+/-- `Statement:` `Bool`, `false ≤ true`, the constant map at `true`: floor, ceiling and self-loop, no
+    limit role from either side; it lands on the ceiling from off it, and so closes in on it. -/
+theorem bool_const_true_row :
+    ChartRow (fun _ : Bool => true) (floor := true) (ceiling := true) (selfLoop := true) (below := false)
+      (belowStrict := false) (above := false) (aboveStrict := false) (noLandFloor := true)
+      (noCloseFloor := true) (noLandCeiling := false) (noCloseCeiling := false) := by
+  have h : ∀ x : Bool, x ≤ true := by decide
+  have hb := not_reachedFromBelow_of_decreasing (g := fun _ : Bool => true) fun _ => le_rfl
+  have ha := not_above_of_descend_fixed (g := fun _ : Bool => true) (by decide)
+    fun _ _ _ a b => le_antisymm b a
+  have hn := never_floor_of_le_map h
+  refine ⟨by simp, by simp,
+    by simpa using selfOnly_iff.2 ⟨true, rfl⟩, by simpa using hb,
+    by simpa using fun k : StrictlyReachedFromBelow (fun _ : Bool => true) => hb k.reachedFromBelow,
+    by simpa using ha.1, by simpa using ha.2, by simpa using hn.1, by simpa using hn.2, ?_, ?_⟩
+  · simpa using fun k : NeverLandsOnCeiling (fun _ : Bool => true) =>
+      k false (fun t => absurd (t true) (by decide)) h
+  · suffices ¬ NeverClosesInOnCeiling (fun _ : Bool => true) by simpa using this
+    refine fun k => k (fun n => decide (n ≠ 0)) (fun n => by show decide (n + 1 ≠ 0) = true; simp)
+      (fun t => absurd (t true) (by decide)) true h fun m => ⟨fun _ _ => h _, fun b hb => ?_⟩
+    exact hb ⟨m + 1, Nat.le_succ m, by simp⟩
+
+/-! ### Charts of computation -/
+
+/-- `Statement:` `Computation Unit` in the order pulled back from `NInf`, `Computation.think`: the row of
+    `ninf_succ_row`. -/
+theorem computation_think_row :
+    ChartRow (P := Preorder.lift NInf.ninfEquivComp.symm) (Computation.think (α := Unit)) (floor := true)
+      (ceiling := true) (selfLoop := true) (below := true) (belowStrict := true) (above := false)
+      (aboveStrict := false) (noLandFloor := true) (noCloseFloor := true) (noLandCeiling := true)
+      (noCloseCeiling := false) := by
+  let _ : Preorder (Computation Unit) := Preorder.lift NInf.ninfEquivComp.symm
+  have key (x : Computation Unit) :
+      NInf.ninfEquivComp.symm (Computation.think x) = NInf.succ (NInf.ninfEquivComp.symm x) := by
+    rw [Equiv.symm_apply_eq]
+    show _ = NInf.toComp _
+    rw [NInf.toComp_succ]
+    exact congrArg Computation.think (NInf.ninfEquivComp.apply_symm_apply x).symm
+  have inj := NInf.ninfEquivComp.symm.injective
+  have tp {x : Computation Unit} (h : IsTop x) : NInf.ninfEquivComp.symm x = ⊤ := by
+    have k : NInf.ninfEquivComp.symm (NInf.ninfEquivComp ⊤) ≤ NInf.ninfEquivComp.symm x :=
+      h (NInf.ninfEquivComp ⊤)
+    rw [Equiv.symm_apply_apply] at k; exact top_le_iff.1 k
+  have pt {x : Computation Unit} (h : NInf.ninfEquivComp.symm x = ⊤) : IsTop x := fun y => by
+    show NInf.ninfEquivComp.symm y ≤ NInf.ninfEquivComp.symm x; rw [h]; exact le_top
+  have e : StrictlyReachedFromBelow (Computation.think (α := Unit)) :=
+    ⟨_, _, comp_think_pinnedLimitUnique.2.2.1, comp_think_pinnedLimitUnique.2.2.2.1⟩
+  refine row_of_ceiling_reached (fun x => ?_) (fun x h => inj ?_)
+    (fun x _ z a b => inj (le_antisymm b a)) e.reachedFromBelow
+    (fun x hx h => hx (pt (ninf_top_of_succ (by rw [← key]; exact tp h))))
+    (fun y h => Or.inl (pt (ninf_top_of_fixed (by rw [← key, h]))))
+    (fun x y a b => inj ((tp a).trans (tp b).symm))
+    (by simpa using ⟨_, comp_think_pinnedLimitUnique.2.1⟩) (by simpa using e)
+  · show NInf.ninfEquivComp.symm x ≤ NInf.ninfEquivComp.symm (Computation.think x)
+    rw [key]; exact NInf.le_succ _
+  · have h' : NInf.ninfEquivComp.symm (Computation.think x) ≤ NInf.ninfEquivComp.symm x := h
+    rw [key] at h' ⊢
+    exact le_antisymm h' (NInf.le_succ _)
+
+/-- `Statement:` `ℕ → Part ℕ`, the pointwise order of definedness, `firstRecPhi` (the functional of
+    Kleene's first recursion theorem): a floor, the nowhere defined function, no ceiling, and both roles
+    from below filled. The map does not satisfy `f ≤ firstRecPhi f`, so its floor columns are proved
+    directly. -/
+theorem firstRecPhi_row :
+    ChartRow firstRecPhi (floor := true) (ceiling := false) (selfLoop := true) (below := true)
+      (belowStrict := true) (above := false) (aboveStrict := false) (noLandFloor := true)
+      (noCloseFloor := true) (noLandCeiling := true) (noCloseCeiling := true) := by
+  have e : StrictlyReachedFromBelow firstRecPhi := ⟨fun n => firstRecPhi^[n] ⊥, fun _ => Part.some 0,
+    fun n => Function.iterate_succ_apply' firstRecPhi n ⊥, kleene_first_pinnedLimitUnique.2.2.1.1⟩
+  have t : ¬ ∃ t : ℕ → Part ℕ, IsTop t := by
+    rintro ⟨t, ht⟩
+    have a := ht (fun _ => Part.some 0) 0 0 (Part.mem_some 0)
+    have b := ht (fun _ => Part.some 1) 0 1 (Part.mem_some 1)
+    exact absurd (Part.mem_unique a b) (by decide)
+  have z {b : ℕ → Part ℕ} (hb : IsBot b) {n : ℕ} (h : n ∈ b 0) : False := by
+    simpa using hb (fun _ => Part.none) 0 n h
+  have ha := not_above_of_descend_fixed (g := firstRecPhi) (fun f h => by
+    have e : ∀ k, f k = Part.some 0 := fun k => by
+      induction k with
+      | zero => exact Part.eq_some_iff.2 (h 0 0 (Part.mem_some 0))
+      | succ k ih =>
+        exact Part.eq_some_iff.2 (h (k + 1) 0 (by show 0 ∈ f k; rw [ih]; exact Part.mem_some 0))
+    funext k; cases k with
+    | zero => exact (e 0).symm
+    | succ k => exact (e k).trans (e (k + 1)).symm) fun _ _ _ a b => le_antisymm b a
+  have hc := never_ceiling_of_no_top (g := firstRecPhi) t
+  have hn : NeverClosesInOnFloor firstRecPhi := fun s hs _ b hb k => by
+    have lb : (fun i => if i = 0 then Part.some 0 else Part.none : ℕ → Part ℕ) ∈
+        lowerBounds (s '' Set.Ici 1) := by
+      rintro _ ⟨n, hn, rfl⟩ i j hj
+      obtain ⟨n, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, (Nat.sub_add_cancel hn).symm⟩
+      rw [show s (n + 1) = firstRecPhi (s n) from hs n]
+      by_cases hi : i = 0
+      · subst hi; show j ∈ Part.some 0; simpa using hj
+      · simp [hi] at hj
+    exact z hb ((k 1).2 lb 0 0 (by simp))
+  have hl : NeverLandsOnFloor firstRecPhi := fun x _ hb => z hb (Part.mem_some 0)
+  exact ⟨by simp, by simpa using t,
+    by simpa using selfOnly_iff.2 ⟨_, e.choose_spec.choose_spec.2.2.2.1.1⟩,
+    by simpa using e.reachedFromBelow, by simpa using e, by simpa using ha.1, by simpa using ha.2,
+    by simpa using hl, by simpa using hn, by simpa using hc.1, by simpa using hc.2⟩
+
+/-! ### Doubling on ℤ_[2] and ℚ_[2], each in two orders -/
+
+section Doubling
+
+variable {R : Type*} [NormedCommRing R] [NormOneClass R]
+
+private theorem dbl_norm_pow (h2 : ∀ x : R, ‖2 * x‖ = ‖x‖ / 2) (n : ℕ) :
+    ‖(2 : R) ^ n‖ = (2⁻¹ : ℝ) ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [pow_succ', h2, ih, pow_succ]; ring
+
+private theorem le_zero_of_tail {b : ℝ} (m : ℕ) (h : ∀ n, m ≤ n → b ≤ (2⁻¹ : ℝ) ^ n) : b ≤ 0 :=
+  ge_of_tendsto (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2⁻¹) (by norm_num))
+    (Filter.eventually_atTop.2 ⟨m, h⟩)
+
+/- Both rows of doubling, from `‖2 * x‖ = ‖x‖ / 2` alone: `V` puts the smaller norm above. -/
+private theorem dbl_rows (h2 : ∀ x : R, ‖2 * x‖ = ‖x‖ / 2) {b : Bool}
+    (hb : (∃ x : R, ∀ y : R, ‖y‖ ≤ ‖x‖) ↔ b) :
+    ChartRow (P := Preorder.lift fun x : R => OrderDual.toDual ‖x‖) (fun x : R => 2 * x)
+      b true true true true false false true true true false ∧
+    ChartRow (P := Preorder.lift (‖·‖ : R → ℝ)) (fun x : R => 2 * x)
+      true b true false false true true true false true true := by
+  have z {x : R} (h : ‖x‖ ≤ ‖(0 : R)‖) : x = 0 := norm_le_zero_iff.1 (by simpa using h)
+  have up {x : R} (h : ‖x‖ ≤ ‖2 * x‖) : x = 0 :=
+    norm_le_zero_iff.1 (by rw [h2] at h; linarith [norm_nonneg x])
+  have half (x : R) : ‖2 * x‖ ≤ ‖x‖ := by rw [h2]; linarith [norm_nonneg x]
+  have back {x : R} (h : 2 * x = 0) : x = 0 :=
+    norm_le_zero_iff.1 (by have := h2 x; rw [h, norm_zero] at this; linarith)
+  have fix {x : R} (h : 2 * x = x) : x = 0 := up (by rw [h])
+  have low (x : R) : ‖(0 : R)‖ ≤ ‖x‖ := by simp
+  have ne (n : ℕ) : (2 : R) ^ n ≠ 0 := fun h => by
+    have := dbl_norm_pow h2 n; rw [h, norm_zero] at this; exact (by positivity : (2⁻¹ : ℝ) ^ n ≠ 0) this.symm
+  have tail (m : ℕ) {c : R} (h : ∀ n, m ≤ n → ‖c‖ ≤ ‖(2 : R) ^ n‖) : ‖c‖ ≤ ‖(0 : R)‖ := by
+    rw [norm_zero]; exact le_zero_of_tail m fun n hn => by rw [← dbl_norm_pow h2]; exact h n hn
+  have e : @StrictlyReachedFromBelow R (Preorder.lift fun x : R => OrderDual.toDual ‖x‖)
+      (fun x : R => 2 * x) := by
+    let _ : Preorder R := Preorder.lift fun x : R => OrderDual.toDual ‖x‖
+    refine ⟨fun n => (2 : R) ^ n, 0, fun n => pow_succ' _ _, ⟨?_, fun c hc => ?_⟩, fun ⟨n, h⟩ => ne n h,
+      ⟨mul_zero 2, fun x hx => ?_⟩, fun m n h => ?_⟩
+    · rintro _ ⟨n, rfl⟩; exact low _
+    · exact tail 0 fun n _ => hc ⟨n, rfl⟩
+    · rw [fix hx]
+    · show ‖(2 : R) ^ n‖ ≤ ‖(2 : R) ^ m‖
+      rw [dbl_norm_pow h2, dbl_norm_pow h2]; exact pow_le_pow_of_le_one (by norm_num) (by norm_num) h
+  constructor
+  · let _ : Preorder R := Preorder.lift fun x : R => OrderDual.toDual ‖x‖
+    have t1 {x : R} (h : IsTop x) : x = 0 := z (h 0)
+    refine row_of_ceiling_reached (g := fun x : R => 2 * x) half (fun x h => ?_) (fun x hx c a _ => ?_)
+      e.reachedFromBelow (fun x hx h => hx (by rw [back (t1 h)]; exact low))
+      (fun y h => Or.inl (by rw [fix h]; exact low)) (fun x y a b => (t1 a).trans (t1 b).symm) hb
+      (by simpa using e)
+    · rw [up (show ‖x‖ ≤ ‖2 * x‖ from h), mul_zero]
+    · obtain rfl := fix hx; exact z a
+  · let _ : Preorder R := Preorder.lift (‖·‖ : R → ℝ)
+    have b1 {x : R} (h : IsBot x) : x = 0 := z (h 0)
+    have e' : StrictlyReachedFromAbove (fun x : R => 2 * x) := e
+    have a' : ReachedFromAbove (fun x : R => 2 * x) := e'.reachedFromBelow
+    have nb : ¬ ReachedFromBelow (fun x : R => 2 * x) := not_reachedFromBelow_of_climb_fixed
+      (fun x h => by rw [up (show ‖x‖ ≤ ‖2 * x‖ from h), mul_zero])
+      (fun x hx c a _ => by obtain rfl := fix hx; exact z a)
+    have hc := never_ceiling_of_map_le (g := fun x : R => 2 * x) half
+    have hl : NeverLandsOnFloor (fun x : R => 2 * x) := fun x hx h => hx (by rw [back (b1 h)]; exact low)
+    have hn : ¬ NeverClosesInOnFloor (fun x : R => 2 * x) := fun k =>
+      k (fun n => 2 ^ n) (fun n => pow_succ' _ _) (fun h => ne 0 (b1 h)) 0 low
+        fun m => ⟨fun _ _ => low _, fun c hc => tail m fun n h => hc ⟨n, h, rfl⟩⟩
+    exact ⟨by simpa using ⟨0, low⟩, hb, by simpa using selfOnly_iff.2 ⟨0, mul_zero 2⟩, by simpa using nb,
+      by simpa using fun k : StrictlyReachedFromBelow (fun x : R => 2 * x) => nb k.reachedFromBelow,
+      by simpa using a', by simpa using e', by simpa using hl,
+      by simpa using hn, by simpa using hc.1, by simpa using hc.2⟩
+
+end Doubling
+
+private theorem q2_dbl_norm (x : ℚ_[2]) : ‖2 * x‖ = ‖x‖ / 2 := by
+  rw [norm_mul, show ‖(2 : ℚ_[2])‖ = 2⁻¹ by simpa using (Padic.norm_p (p := 2))]; ring
+private theorem z2_dbl_norm (x : ℤ_[2]) : ‖2 * x‖ = ‖x‖ / 2 := by
+  rw [PadicInt.norm_def, PadicInt.norm_def, PadicInt.coe_mul]; exact q2_dbl_norm x
+private theorem z2_has_max : (∃ x : ℤ_[2], ∀ y : ℤ_[2], ‖y‖ ≤ ‖x‖) ↔ true := by
+  simpa using ⟨(1 : ℤ_[2]), fun y => by rw [norm_one]; exact PadicInt.norm_le_one y⟩
+private theorem q2_no_max : (∃ x : ℚ_[2], ∀ y : ℚ_[2], ‖y‖ ≤ ‖x‖) ↔ false := by
+  suffices ¬ ∃ x : ℚ_[2], ∀ y : ℚ_[2], ‖y‖ ≤ ‖x‖ by simpa using this
+  rintro ⟨x, h⟩
+  obtain ⟨y, hy⟩ := NormedField.exists_lt_norm ℚ_[2] ‖x‖
+  exact (h y).not_gt hy
+private theorem z2_val_order : (Preorder.lift q2Val : Preorder ℤ_[2]) =
+    Preorder.lift fun x : ℤ_[2] => OrderDual.toDual ‖x‖ :=
+  Preorder.ext fun x y => z2_two_views.2.2.1 x y
+
+/-- `Statement:` ℤ_[2] by valuation (`q2Val`; larger valuation above), `z ↦ 2 * z`: both roles from below
+    filled, and a run closes in on the ceiling, 0 of ℤ_[2]. -/
+theorem z2_double_valuation_row :
+    ChartRow (P := Preorder.lift q2Val) (fun z : ℤ_[2] => 2 * z) (floor := true) (ceiling := true)
+      (selfLoop := true) (below := true) (belowStrict := true) (above := false) (aboveStrict := false)
+      (noLandFloor := true) (noCloseFloor := true) (noLandCeiling := true) (noCloseCeiling := false) ∧
+    ¬ @IsBot ℤ_[2] (Preorder.lift q2Val).toLE 0 ∧ @IsTop ℤ_[2] (Preorder.lift q2Val).toLE 0 := by
+  refine ⟨?_, fun h => ?_, z2_two_views.2.1⟩
+  · rw [z2_val_order]; exact (dbl_rows z2_dbl_norm z2_has_max).1
+  · exact absurd ((z2_two_views.2.2.1 _ _).1 (h 1)) (by simp)
+
+/-- `Statement:` ℤ_[2] by norm, the same map: both roles from above filled, and a run closes in on the
+    floor, the same 0 of ℤ_[2], without landing on it. -/
+theorem z2_double_norm_row :
+    ChartRow (P := Preorder.lift (‖·‖ : ℤ_[2] → ℝ)) (fun z : ℤ_[2] => 2 * z) (floor := true)
+      (ceiling := true) (selfLoop := true) (below := false) (belowStrict := false) (above := true)
+      (aboveStrict := true) (noLandFloor := true) (noCloseFloor := false) (noLandCeiling := true)
+      (noCloseCeiling := true) ∧
+    @IsBot ℤ_[2] (Preorder.lift (‖·‖ : ℤ_[2] → ℝ)).toLE 0 ∧
+    ¬ @IsTop ℤ_[2] (Preorder.lift (‖·‖ : ℤ_[2] → ℝ)).toLE 0 :=
+  ⟨(dbl_rows z2_dbl_norm z2_has_max).2, fun x => show ‖(0 : ℤ_[2])‖ ≤ ‖x‖ by simp,
+    fun h => absurd (show ‖(1 : ℤ_[2])‖ ≤ ‖(0 : ℤ_[2])‖ from h 1) (by simp)⟩
+
+/-- `Statement:` ℚ_[2] with the smaller norm above (larger valuation above), `z ↦ 2 * z`: no floor, so the
+    floor columns hold with nothing to test; a run closes in on the ceiling, 0 of ℚ_[2]. -/
+theorem q2_double_valuation_row :
+    ChartRow (P := Preorder.lift fun x : ℚ_[2] => OrderDual.toDual ‖x‖) (fun z : ℚ_[2] => 2 * z)
+      (floor := false) (ceiling := true) (selfLoop := true) (below := true) (belowStrict := true)
+      (above := false) (aboveStrict := false) (noLandFloor := true) (noCloseFloor := true)
+      (noLandCeiling := true) (noCloseCeiling := false) ∧
+    ¬ @IsBot ℚ_[2] (Preorder.lift fun x : ℚ_[2] => OrderDual.toDual ‖x‖).toLE 0 ∧
+    @IsTop ℚ_[2] (Preorder.lift fun x : ℚ_[2] => OrderDual.toDual ‖x‖).toLE 0 :=
+  ⟨(dbl_rows q2_dbl_norm q2_no_max).1,
+    fun h => absurd (show ‖(1 : ℚ_[2])‖ ≤ ‖(0 : ℚ_[2])‖ from h 1) (by simp),
+    fun x => show ‖(0 : ℚ_[2])‖ ≤ ‖x‖ by simp⟩
+
+/-- `Statement:` ℚ_[2] by norm, the same map: no ceiling, so the ceiling columns hold with nothing to
+    test; a run closes in on the floor, the same 0 of ℚ_[2], without landing on it. -/
+theorem q2_double_norm_row :
+    ChartRow (P := Preorder.lift (‖·‖ : ℚ_[2] → ℝ)) (fun z : ℚ_[2] => 2 * z) (floor := true)
+      (ceiling := false) (selfLoop := true) (below := false) (belowStrict := false) (above := true)
+      (aboveStrict := true) (noLandFloor := true) (noCloseFloor := false) (noLandCeiling := true)
+      (noCloseCeiling := true) ∧
+    @IsBot ℚ_[2] (Preorder.lift (‖·‖ : ℚ_[2] → ℝ)).toLE 0 ∧
+    ¬ @IsTop ℚ_[2] (Preorder.lift (‖·‖ : ℚ_[2] → ℝ)).toLE 0 :=
+  ⟨(dbl_rows q2_dbl_norm q2_no_max).2, fun x => show ‖(0 : ℚ_[2])‖ ≤ ‖x‖ by simp,
+    fun h => absurd (show ‖(1 : ℚ_[2])‖ ≤ ‖(0 : ℚ_[2])‖ from h 1) (by simp)⟩
+
+/-- `Statement:` one run and one point in two orders: along `2 ^ n` in ℤ_[2], 0 of ℤ_[2] is no stage; by
+    norm it is least and the greatest lower bound of every tail; by valuation (`q2Val`) it is greatest and
+    the least upper bound of every tail. -/
+theorem z2_double_run_zero_two_orders :
+    (∀ n : ℕ, (2 : ℤ_[2]) ^ n ≠ 0) ∧
+    (@IsBot ℤ_[2] (Preorder.lift (‖·‖ : ℤ_[2] → ℝ)).toLE 0 ∧
+      ∀ m : ℕ, @IsGLB ℤ_[2] (Preorder.lift (‖·‖ : ℤ_[2] → ℝ)).toLE ((fun n => 2 ^ n) '' Set.Ici m) 0) ∧
+    (@IsTop ℤ_[2] (Preorder.lift q2Val).toLE 0 ∧
+      ∀ m : ℕ, @IsLUB ℤ_[2] (Preorder.lift q2Val).toLE ((fun n => 2 ^ n) '' Set.Ici m) 0) := by
+  have tail (m : ℕ) {c : ℤ_[2]} (h : ∀ n, m ≤ n → ‖c‖ ≤ ‖(2 : ℤ_[2]) ^ n‖) : ‖c‖ ≤ ‖(0 : ℤ_[2])‖ := by
+    rw [norm_zero]
+    exact le_zero_of_tail m fun n hn => by rw [← dbl_norm_pow z2_dbl_norm]; exact h n hn
+  refine ⟨fun n => pow_ne_zero n two_ne_zero, ⟨z2_double_norm_row.2.1, fun m =>
+      ⟨fun _ _ => z2_double_norm_row.2.1 _, fun c hc => tail m fun n h => hc ⟨n, h, rfl⟩⟩⟩,
+    z2_two_views.2.1, fun m => ⟨fun _ _ => z2_two_views.2.1 _, fun c hc => ?_⟩⟩
+  exact (z2_two_views.2.2.1 _ _).2 (tail m fun n h => (z2_two_views.2.2.1 _ _).1 (hc ⟨n, h, rfl⟩))
+
+-- `Statement:` in the norm order on ℚ_[2], 0 is the greatest lower bound of every tail of a sequence
+-- exactly when its norms come below every positive bound at arbitrarily late stages.
+-- `Reading:` so in that order the second one-way column is a non-uniform form of persistence (registry
+-- entry `NeverClosesInOnFloor`).
+example (s : ℕ → ℚ_[2]) :
+    (∀ m, @IsGLB ℚ_[2] (Preorder.lift (‖·‖ : ℚ_[2] → ℝ)).toLE (s '' Set.Ici m) 0) ↔
+      ∀ ε > 0, ∀ m, ∃ n ≥ m, ‖s n‖ < ε := by
+  constructor
+  · intro h ε hε m
+    by_contra! hn
+    obtain ⟨c, hc0, hc⟩ := NormedField.exists_norm_lt ℚ_[2] hε
+    have : ‖c‖ ≤ ‖(0 : ℚ_[2])‖ := (h m).2 (by rintro _ ⟨n, hm, rfl⟩; exact hc.le.trans (hn n hm))
+    rw [norm_zero] at this; exact hc0.not_ge this
+  · refine fun h m => ⟨fun x _ => show ‖(0 : ℚ_[2])‖ ≤ ‖x‖ by simp, fun c hc => ?_⟩
+    show ‖c‖ ≤ ‖(0 : ℚ_[2])‖
+    rw [norm_zero]; by_contra! hp
+    obtain ⟨n, hm, hn⟩ := h _ hp m
+    exact hn.not_ge (hc ⟨n, hm, rfl⟩)
+
+/-! ### The 2-adic sphere, in two orders -/
+
+private theorem sphere_double_le (z : Sphere) : sNorm (lmScale (2 : ℚ_[2]) two_ne_zero z) ≤ sNorm z := by
+  induction z using OnePoint.rec with
+  | infty => exact le_rfl
+  | coe x =>
+    rw [lm_scale_some]
+    simp only [sNorm, ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnnorm]
+    rw [q2_dbl_norm]; linarith [norm_nonneg x]
+private theorem sphere_double_fixed (z : Sphere)
+    (h : sNorm z ≤ sNorm (lmScale (2 : ℚ_[2]) two_ne_zero z)) :
+    lmScale (2 : ℚ_[2]) two_ne_zero z = z := by
+  induction z using OnePoint.rec with
+  | infty => rfl
+  | coe x =>
+    rw [lm_scale_some] at h ⊢
+    simp only [sNorm, ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnnorm] at h
+    rw [q2_dbl_norm] at h
+    rw [norm_le_zero_iff.1 (show ‖x‖ ≤ 0 by linarith [norm_nonneg x]), mul_zero]
+private theorem sphere_end_unique {x z : Sphere} (h : x = ((0 : ℚ_[2]) : Sphere) ∨ x = OnePoint.infty)
+    (a : sNorm x ≤ sNorm z) (b : sNorm z ≤ sNorm x) : z = x := by
+  rcases h with rfl | rfl
+  · exact lm_sphN_zero_min.2 z b
+  · exact lm_sphV_infty_min.2 z a
+
+/-- `Statement:` the 2-adic sphere `OnePoint ℚ_[2]` in the order `lmSphV` (∞ of the sphere least, 0 of
+    ℚ_[2] greatest), doubling: the relative role from below filled and the strict one not; a run closes in
+    on the ceiling. -/
+theorem sphere_double_row :
+    ChartRow (P := lmSphV) (lmScale (2 : ℚ_[2]) two_ne_zero) (floor := true) (ceiling := true)
+      (selfLoop := true) (below := true) (belowStrict := false) (above := false) (aboveStrict := false)
+      (noLandFloor := true) (noCloseFloor := true) (noLandCeiling := true) (noCloseCeiling := false) ∧
+    ¬ @IsBot Sphere lmSphV.toLE ((0 : ℚ_[2]) : Sphere) ∧
+    @IsTop Sphere lmSphV.toLE ((0 : ℚ_[2]) : Sphere) := by
+  let _ : Preorder Sphere := lmSphV
+  have t0 : IsTop ((0 : ℚ_[2]) : Sphere) := fun x => lm_sphN_zero_min.1 x
+  have t1 {x : Sphere} (h : IsTop x) : x = ((0 : ℚ_[2]) : Sphere) :=
+    lm_sphN_zero_min.2 x (show sNorm x ≤ sNorm ((0 : ℚ_[2]) : Sphere) from h ((0 : ℚ_[2]) : Sphere))
+  have fixed {x : Sphere} (h : lmScale (2 : ℚ_[2]) two_ne_zero x = x) :=
+    (lm_scale_fixed_iff _ _ (by norm_num) x).1 h
+  have ns : ¬ StrictlyReachedFromBelow (lmScale (2 : ℚ_[2]) two_ne_zero) :=
+    fun ⟨s, c, _, p⟩ => (lm_sphere_pinnedLimit_empty _ _ s c).1 p
+  refine ⟨row_of_ceiling_reached sphere_double_le sphere_double_fixed
+    (fun x hx z a b => sphere_end_unique (fixed hx) b a)
+    ⟨_, _, (lm_sphere_dbl_pinnedLimitAbove 1 one_ne_zero).1, (lm_sphere_dbl_pinnedLimitAbove 1 one_ne_zero).2.1⟩
+    (fun x hx h => hx ?_) (fun y h => ?_) (fun x y a b => (t1 a).trans (t1 b).symm)
+    (by simpa using ⟨_, lm_sphV_infty_min.1⟩) (by simpa using ns),
+    fun h => OnePoint.coe_ne_infty _ (lm_sphV_infty_min.2 _ (h _)), t0⟩
+  · have k := lm_scale_cancel (2⁻¹ : ℚ_[2]) 2 (inv_ne_zero two_ne_zero) two_ne_zero
+      (inv_mul_cancel₀ two_ne_zero) x
+    rw [t1 h, lm_scale_some, mul_zero] at k; rw [← k]; exact t0
+  · rcases fixed h with rfl | rfl
+    · exact Or.inl t0
+    · exact Or.inr lm_sphV_infty_min.2
+
+/-- `Statement:` the 2-adic sphere in the order `lmSphN` (0 of ℚ_[2] least, ∞ of the sphere greatest),
+    halving: the row of `sphere_double_row`, with 0 of ℚ_[2] now the floor. -/
+theorem sphere_halve_row :
+    ChartRow (P := lmSphN) (lmScale (2⁻¹ : ℚ_[2]) (inv_ne_zero two_ne_zero)) (floor := true)
+      (ceiling := true) (selfLoop := true) (below := true) (belowStrict := false) (above := false)
+      (aboveStrict := false) (noLandFloor := true) (noCloseFloor := true) (noLandCeiling := true)
+      (noCloseCeiling := false) ∧
+    @IsBot Sphere lmSphN.toLE ((0 : ℚ_[2]) : Sphere) ∧
+    ¬ @IsTop Sphere lmSphN.toLE ((0 : ℚ_[2]) : Sphere) := by
+  let _ : Preorder Sphere := lmSphN
+  have t0 : IsTop (OnePoint.infty : Sphere) := fun x => lm_sphV_infty_min.1 x
+  have t1 {x : Sphere} (h : IsTop x) : x = OnePoint.infty :=
+    lm_sphV_infty_min.2 x (show sNorm OnePoint.infty ≤ sNorm x from h OnePoint.infty)
+  have k (x : Sphere) := lm_scale_cancel (2 : ℚ_[2]) 2⁻¹ two_ne_zero (inv_ne_zero two_ne_zero)
+    (mul_inv_cancel₀ two_ne_zero) x
+  have fixed {x : Sphere} (h : lmScale (2⁻¹ : ℚ_[2]) (inv_ne_zero two_ne_zero) x = x) :=
+    (lm_scale_fixed_iff _ _ (by norm_num) x).1 h
+  have ns : ¬ StrictlyReachedFromBelow (lmScale (2⁻¹ : ℚ_[2]) (inv_ne_zero two_ne_zero)) :=
+    fun ⟨s, c, _, p⟩ => (lm_sphere_pinnedLimit_empty _ _ s c).2 p
+  refine ⟨row_of_ceiling_reached (fun x => ?_) (fun x h => ?_)
+    (fun x hx z a b => sphere_end_unique (fixed hx) a b)
+    ⟨_, _, (lm_sphere_hlv_pinnedLimitAbove 1 one_ne_zero).1, (lm_sphere_hlv_pinnedLimitAbove 1 one_ne_zero).2.1⟩
+    (fun x hx h => hx ?_) (fun y h => ?_) (fun x y a b => (t1 a).trans (t1 b).symm)
+    (by simpa using ⟨_, lm_sphN_zero_min.1⟩) (by simpa using ns),
+    lm_sphN_zero_min.1, fun h => OnePoint.infty_ne_coe _ (lm_sphN_zero_min.2 _ (h _))⟩
+  · have := sphere_double_le (lmScale (2⁻¹ : ℚ_[2]) (inv_ne_zero two_ne_zero) x)
+    rw [k] at this; exact this
+  · have := sphere_double_fixed (lmScale (2⁻¹ : ℚ_[2]) (inv_ne_zero two_ne_zero) x) (by rw [k]; exact h)
+    rw [k] at this; exact this.symm
+  · have := k x; rw [t1 h] at this; rw [← this]; exact t0
+  · rcases fixed h with rfl | rfl
+    · exact Or.inr lm_sphN_zero_min.2
+    · exact Or.inl t0
+
+/-! ### Controls -/
+
+/-- `Statement:` CONTROL: truncated `n ↦ n - 1` on ℕ steps from 1 to the least point 0 of ℕ, so
+    `NeverLandsOnFloor` can fail. -/
+theorem control_lands_on_floor : ¬ NeverLandsOnFloor (fun n : ℕ => n - 1) := fun h =>
+  h 1 (fun k => absurd (k 0) (by decide)) fun n => Nat.zero_le n
+
+/-- `Statement:` CONTROL: landing does not give closing in: on `Fin 3` the map 0 ↦ 1, 1 ↦ 1, 2 ↦ 0 lands
+    on the least point 0 of `Fin 3` from 2, and no run from off it closes in on it. -/
+theorem control_lands_without_closing_in :
+    ¬ NeverLandsOnFloor (![1, 1, 0] : Fin 3 → Fin 3) ∧
+      NeverClosesInOnFloor (![1, 1, 0] : Fin 3 → Fin 3) := by
+  refine ⟨fun h => h 2 (fun k => absurd (k 0) (by decide)) fun n => Fin.zero_le n,
+    fun s hs _ b hb k => ?_⟩
+  have two : ∀ x : Fin 3, (![1, 1, 0] : Fin 3 → Fin 3) ((![1, 1, 0] : Fin 3 → Fin 3) x) = 1 := by decide
+  have h1 : (1 : Fin 3) ≤ b := (k 2).2 (by
+    rintro _ ⟨n, hn, rfl⟩
+    obtain ⟨n, rfl⟩ : ∃ m, n = m + 1 + 1 := ⟨n - 2, by have : 2 ≤ n := hn; omega⟩
+    rw [show s (n + 1 + 1) = _ from hs (n + 1), show s (n + 1) = _ from hs n]
+    exact (two (s n)).ge)
+  exact absurd (h1.trans (hb 0)) (by decide)
+
+end RoleTable
+
+end ZeroParadox
+
 section PurityCheck
 open ZeroParadox
 #print axioms GDiscrete.reverse
@@ -1323,4 +1924,48 @@ open ZeroParadox
 #print axioms GTwoCharts
 #print axioms q2ValHom
 #print axioms fieldLineLabel
+#print axioms NeverLandsOnFloor
+#print axioms NeverClosesInOnFloor
+#print axioms NeverLandsOnCeiling
+#print axioms NeverClosesInOnCeiling
+#print axioms ChartRow
+#print axioms never_ceiling_of_no_top
+#print axioms never_floor_of_le_map
+#print axioms never_ceiling_of_map_le
+#print axioms selfOnly_iff
+#print axioms not_reachedFromBelow_of_climb_fixed
+#print axioms not_above_of_descend_fixed
+#print axioms closesInOnCeiling_of_reached
+#print axioms row_of_no_fixed
+#print axioms row_of_ceiling_reached
+#print axioms int_succ_row
+#print axioms nat_succ_row
+#print axioms ordinal_succ_row
+#print axioms ordinal_opow_row
+#print axioms ninf_top_of_fixed
+#print axioms ninf_top_of_succ
+#print axioms ninf_succ_row
+#print axioms bool_const_true_row
+#print axioms computation_think_row
+#print axioms firstRecPhi_row
+#print axioms dbl_norm_pow
+#print axioms le_zero_of_tail
+#print axioms dbl_rows
+#print axioms q2_dbl_norm
+#print axioms z2_dbl_norm
+#print axioms z2_has_max
+#print axioms q2_no_max
+#print axioms z2_val_order
+#print axioms z2_double_valuation_row
+#print axioms z2_double_norm_row
+#print axioms q2_double_valuation_row
+#print axioms q2_double_norm_row
+#print axioms z2_double_run_zero_two_orders
+#print axioms sphere_double_le
+#print axioms sphere_double_fixed
+#print axioms sphere_end_unique
+#print axioms sphere_double_row
+#print axioms sphere_halve_row
+#print axioms control_lands_on_floor
+#print axioms control_lands_without_closing_in
 end PurityCheck

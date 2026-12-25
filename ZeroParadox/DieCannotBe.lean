@@ -5439,6 +5439,23 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 #check @ZeroParadox.not_property_of_reached_both -- Statement: a self-map of a lattice, monotone or not, with the relative role filled from below and from above has none of the seven properties idempotent, extensive, contractive, tensive, dually tensive, increasing, decreasing
 #check @ZeroParadox.exists_hasPattern_iff      -- Statement: over complete lattices in `Type` and monotone self-maps, a pattern of those seven properties and the four roles occurs iff it satisfies `PatternRules`; both directions; "only if" holds on every lattice in every universe (`HasPattern.rules`). Sources: `ZeroParadox/Order/DieJoints.md`
 #check @ZeroParadox.card_patternRules          -- Statement: 34 of the 2048 patterns satisfy `PatternRules`
+-- The role table of fourteen charts (`ZeroParadox/Givens.lean` § VII, `ChartRow`): one theorem per chart.
+#check @ZeroParadox.int_succ_row               -- Statement: ℤ, usual order, `n ↦ n + 1`: no floor, no ceiling, no role filled; 0 of ℤ at neither end
+#check @ZeroParadox.nat_succ_row               -- Statement: ℕ, usual order, `n ↦ n + 1`: a floor, 0 of ℕ, and no other role filled
+#check @ZeroParadox.ordinal_succ_row           -- Statement: `Ordinal` (universe 0), `Order.succ`: a floor, 0 of `Ordinal`, and no other role filled
+#check @ZeroParadox.ordinal_opow_row           -- Statement: `Ordinal` (universe 0), `ω ^ ·`: floor 0 of `Ordinal`, no ceiling, both roles from below filled
+#check @ZeroParadox.ninf_succ_row              -- Statement: `NInf`, `NInf.succ`: both ends, both roles from below, and a run that closes in on the ceiling
+#check @ZeroParadox.bool_const_true_row        -- Statement: `Bool`, constant `true`: both ends, no limit role, and a step that lands on the ceiling from off it
+#check @ZeroParadox.computation_think_row      -- Statement: `Computation Unit` in the order pulled back from `NInf`, `think`: the truth values of `ninf_succ_row`
+#check @ZeroParadox.firstRecPhi_row            -- Statement: `ℕ → Part ℕ` by definedness, `firstRecPhi`: a floor, no ceiling, both roles from below filled
+#check @ZeroParadox.z2_double_valuation_row    -- Statement: ℤ_[2] by `q2Val`, doubling: a run closes in on the ceiling, 0 of ℤ_[2]; roles from below filled
+#check @ZeroParadox.z2_double_norm_row         -- Statement: ℤ_[2] by norm, doubling: a run closes in on the floor, 0 of ℤ_[2], without landing; roles from above filled
+#check @ZeroParadox.q2_double_valuation_row    -- Statement: ℚ_[2], smaller norm above, doubling: no floor; a run closes in on the ceiling, 0 of ℚ_[2]
+#check @ZeroParadox.q2_double_norm_row         -- Statement: ℚ_[2] by norm, doubling: no ceiling; a run closes in on the floor, 0 of ℚ_[2], without landing
+#check @ZeroParadox.sphere_double_row          -- Statement: the 2-adic sphere by `lmSphV`, doubling: the relative role from below filled, the strict one not; 0 of ℚ_[2] the ceiling
+#check @ZeroParadox.sphere_halve_row           -- Statement: the 2-adic sphere by `lmSphN`, halving: the truth values of `sphere_double_row`; 0 of ℚ_[2] the floor
+#check @ZeroParadox.never_floor_of_le_map      -- Statement: ruled out: in any preorder, `x ≤ g x` for every `x` leaves no landing on a least point from off one, and no run from off one that closes in on it; one way. The other end is `never_ceiling_of_map_le`
+#check @ZeroParadox.control_lands_without_closing_in -- Statement: CONTROL: a self-map of `Fin 3` lands on 0 of `Fin 3` and no run from off it closes in on it
 #check @ZeroParadox.NInf.wlpo_of_iso           -- Statement: identifying the two carriers by an order isomorphism `NInf ≃o WithTop ℕ` gives WLPO (`[propext, Quot.sound]`); `lpo_of_iso`, next, gives LPO
 #check @ZeroParadox.NInf.lpo_of_iso            -- Statement: any order isomorphism `NInf ≃o WithTop ℕ` gives `∀ r : ℕ → Bool, (∃ n, r n = true) ∨ ∀ n, r n = false`, LPO (`[propext, Quot.sound]`)
 #check @ZeroParadox.NInf.iso_ofNat             -- Statement: any order isomorphism `e : NInf ≃o WithTop ℕ` has `e (ofNat n) = ↑n` at every `n`

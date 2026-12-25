@@ -148,6 +148,76 @@ count to it: in each chart the start 2 does not arrive at its destination (`¬ A
   `ℚ_[2]` (`q2_arc_returnToStart`), along a route unique to its line (`fieldLine_same_iff`), by cover
   steps in the norm order (`q2_double_covBy`).
 
+## The role table
+
+A chart here is a carrier, an order on it and a self-map `g`, run by `s (n + 1) = g (s n)`. A row says
+which roles some point of the chart fills, and one theorem of § VII carries the whole row (`ChartRow`).
+An engineer's reading: fourteen loops, each tested for the same things. Is there a lowest state, a highest
+state, a state that maps to itself, a value the loop approaches and never holds?
+
+The first seven columns say that a role is filled somewhere in the chart, not by which point. A *floor* is
+a least point (`IsBot`) and a *ceiling* a greatest one (`IsTop`). The limit roles are those of
+`ZeroParadox/Order/DieJoints.md`, relative / strict. The four one-way columns are:
+
+- *never lands* (`NeverLandsOnFloor`, `NeverLandsOnCeiling`): from off that end, one step does not reach it;
+- *never closes in* (`NeverClosesInOnFloor`, `NeverClosesInOnCeiling`): on a run from off that end, the
+  end is not the greatest lower bound of every tail (at the ceiling, the least upper bound).
+
+In the table `y` is yes, `n` is no, and `v` is yes with nothing to test, because the chart has no floor or
+no ceiling. The theorem states `v` as `true`; its `floor` or `ceiling` column, `false`, is what tells it
+from `y`.
+
+| Chart: carrier, order, map | Floor | Ceiling | Self-loop | From below | From above | Floor: never lands / closes in | Ceiling: never lands / closes in | Where 0 is |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ℤ, usual, `+ 1` (`int_succ_row`) | n | n | n | n / n | n / n | v / v | v / v | neither end |
+| ℕ, usual, `+ 1` (`nat_succ_row`) | y | n | n | n / n | n / n | y / y | v / v | floor |
+| `Ordinal`, usual, `succ` (`ordinal_succ_row`) | y | n | n | n / n | n / n | y / y | v / v | floor |
+| `Ordinal`, usual, `ω ^ ·` (`ordinal_opow_row`) | y | n | y | y / y | n / n | y / y | v / v | floor |
+| `NInf`, usual, `succ` (`ninf_succ_row`) | y | y | y | y / y | n / n | y / y | y / n | |
+| `Bool`, usual, constant `true` (`bool_const_true_row`) | y | y | y | n / n | n / n | y / y | n / n | |
+| `Computation Unit`, from `NInf`, `think` (`computation_think_row`) | y | y | y | y / y | n / n | y / y | y / n | |
+| `ℕ → Part ℕ`, definedness, `firstRecPhi` (`firstRecPhi_row`) | y | n | y | y / y | n / n | y / y | v / v | |
+| ℤ_[2], valuation, `2 * ·` (`z2_double_valuation_row`) | y | y | y | y / y | n / n | y / y | y / n | ceiling |
+| ℤ_[2], norm, `2 * ·` (`z2_double_norm_row`) | y | y | y | n / n | y / y | y / n | y / y | floor |
+| ℚ_[2], valuation, `2 * ·` (`q2_double_valuation_row`) | n | y | y | y / y | n / n | v / v | y / n | ceiling |
+| ℚ_[2], norm, `2 * ·` (`q2_double_norm_row`) | y | n | y | n / n | y / y | y / n | v / v | floor |
+| 2-adic sphere, `lmSphV`, doubling (`sphere_double_row`) | y | y | y | y / n | n / n | y / y | y / n | ceiling |
+| 2-adic sphere, `lmSphN`, halving (`sphere_halve_row`) | y | y | y | y / n | n / n | y / y | y / n | floor |
+
+`Ordinal` is taken in universe 0. In the `ω ^ ·` row the role is filled by ε₀ (`epsilon0_pinnedLimit`),
+which is not 0 of `Ordinal` (`epsilon0_ne_zero`), the floor. The last column is blank where the theorem
+states no 0. In the valuation orders the larger valuation is above, so the smaller norm is above.
+
+**The central reading, both ways.** In these fourteen charts a run closes in on the floor in exactly two:
+doubling on ℤ_[2] and on ℚ_[2], each in the norm order. It never lands there. In the valuation order the
+same doubling run closes in on the ceiling instead. The point approached is the same 0 of the carrier, and
+its position depends on the order. `z2_double_run_zero_two_orders` states this for one run, `2 ^ n` in
+ℤ_[2]. So a sentence such as "a run off 0 stays away from it" has a truth value only once its order is
+named.
+
+**Why the others never close in.** If `x ≤ g x` for every `x`, a run climbs, so it neither lands on a floor
+nor closes in on one from off it (`never_floor_of_le_map`; the other end is `never_ceiling_of_map_le`).
+Twelve of the fourteen never close in on a floor; `firstRecPhi` is proved directly, since it does not satisfy
+`f ≤ firstRecPhi f`.
+
+**Controls.** `n - 1` on ℕ lands on the floor (`control_lands_on_floor`). A map on `Fin 3` lands on the
+floor and does not close in on it (`control_lands_without_closing_in`), and the norm charts close in without
+landing, so neither column gives the other.
+
+**Fences.**
+- The table is a finding about these fourteen charts, not about every chart.
+- The orders on ℤ_[2], ℚ_[2], the sphere and `Computation Unit` are pulled back along a map, and are used
+  only as preorders. In the norm order on ℤ_[2], 1 and -1 are each below the other. So the exclusions of
+  `ZeroParadox/Order/DieJoints.lean` that assume a partial order are not applied to them; § VII proves the
+  corresponding cells from the maps.
+- The method, one table of yes/no attributes over examples, is attribute exploration, credited in
+  `ZeroParadox/Order/DieJoints.md`.
+
+**The words elsewhere.** "Never lands" says that the complement of the end is mapped into itself, which
+dynamics calls forward invariant: Mathlib's `IsForwardInvariant` (`Mathlib/Dynamics/Flow.lean`) for a flow,
+`Set.MapsTo` for one map. "Never closes in", in a norm order, has the shape of persistence in dynamics. The
+search for the order form is in `LEAN_CUSTOM_REGISTRY.md` under `NeverClosesInOnFloor`.
+
 ## The magnet, as a Reading
 
 Reading: the core of the magnet has two faces. One is the continuous chart, where 0 and infinity sit in
