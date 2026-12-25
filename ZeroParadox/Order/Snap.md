@@ -65,3 +65,78 @@ established by giving `MachinePhase` (`ZeroParadox/Information/Surprisal.lean`) 
 instance, which makes the join conjunct of T-SNAP a direct consequence of the semilattice bottom law
 `bot_join` (`ZeroParadox/Order/Lattice.lean`). `t_snap_given` states two of T-SNAP's premises as
 hypotheses: CC-1 (the start at ⊥) and occurrence at the first step.
+
+## Once off a minimal point, a climbing sequence stays away from it
+
+In plain terms: take a sequence that never goes down in a partial order, and a point with nothing below
+it, a minimal point. The framework's case is the least point, ⊥ of the order: a least point is minimal
+(`IsBot.isMin`). If at some stage the sequence is not at that point, it is never at it afterwards, and
+the point is not the greatest lower bound of what remains. Where the sets `Set.Ici a` are closed, it is
+not the limit either. An engineer's reading: a counter that only goes up stays at or above the value it
+had when it left its minimum, and that value is a floor that is not at or below the minimum.
+
+| Declaration | Direction |
+| --- | --- |
+| `monotone_off_isMin` | monotone, and off a minimal point `b` at stage `m`: never at `b` from `m` on, and `b` is the greatest lower bound of no later tail; one way |
+| `monotone_off_isMin_not_clusterPt` | the same hypotheses, with the sets `Set.Ici a` closed: `b` is not a cluster point, hence not the limit; one way |
+| `antitone_off_isMax`, `antitone_off_isMax_not_clusterPt` | the other end, by order dual: a descending sequence and a maximal point; one way |
+| `state_sequence_off_bot` | the ZP form: a state sequence (`IsStateSequence`) and ⊥ of `L`, in the order `zpSemilatticeSup` builds, through T3 (`state_sequence_monotone`); one way |
+
+The converse fails: 1, 2, 1, 2, … on ℕ stays away from 0 of ℕ and is not monotone.
+
+Minimal is weaker than least: in two copies of ℕ with no relation between them, the 0 of the first copy
+is minimal and not least, and the rule covers it (an `example` beside the rule).
+
+### Controls
+
+Each is an `example` beside the rule, and each drops one hypothesis.
+
+- Monotone: doubling from 1 in ℤ_[2] is never 0 of ℤ_[2] and tends to it, its sizes strictly falling.
+- Minimal: -1, 0, 1, … on ℤ is off 0 of ℤ and then at it; 0 of ℤ is not minimal.
+- Antisymmetry: on `Bool` with every pair related, an alternating sequence leaves a least point and
+  returns.
+- Closed `Set.Ici a`: in the indiscrete topology on ℕ the constant sequence at 1 tends to 0 of ℕ.
+
+### Scope
+
+The minimal point is that of the order in use. Compare elements of ℤ_[2] by size: 0 of ℤ_[2] is least
+and doubling descends toward it, so the hypothesis that the sequence is monotone fails. That comparison
+is also only a preorder (1 and -1 have the same size), so the partial-order hypothesis fails there too;
+the sizes themselves lie in a linear order. By divisibility 0 of ℤ_[2] is greatest and doubling climbs
+toward it. The snap arc's images in ℤ_[2] return in the limit to the same 0 they start from
+(`snap_arc_z2_loop`, `ZeroParadox/Ordinal/CnfBridge.lean`).
+
+Nearby statements: `join_run_never_returns` (`ZeroParadox/Valuation/PolePassage.lean`), the
+never-at-⊥-of-`L` half for a join run from stage 1; the no-later-stage `example` for state sequences in
+`ZeroParadox/DieCannotBe.lean`; `c3_irreversible` (`ZeroParadox/Valuation/Padic.lean`), about continuous
+paths; `unit_orbit_not_tendsto_zero` (`ZeroParadox/Valuation/ContractionRate.lean`), about norm-one
+multipliers on ℚ_[2]. Two in `ZeroParadox/Information/Dial.lean` are about sets and families, with no
+sequence: on a linear order where ⊥ is covered, no set avoiding ⊥ has ⊥ as greatest lower bound (an
+`example`), and `bool_bot_not_isGLB`, the same for nonempty families in `Bool`.
+
+### Credit and search record (2026-12-25)
+
+These are short consequences of standard order facts. Maps with `x ≤ g x` are called extensive,
+inflationary or progressive; that their iterates climb is Mathlib's
+`Function.monotone_iterate_of_id_le`. The nearest Mathlib lemma known for the limit half is
+`Monotone.ge_of_tendsto`: a monotone function on a directed order lies below its limit. For the greatest
+lower bound half it is `Monotone.map_isLeast`, one step away: `(hs.map_isLeast isLeast_Ici).isGLB` says
+that the greatest lower bound of the tail from `k` is `s k`.
+
+The not-approached half as a statement of its own was not located as of 2026-12-25, searched as follows.
+
+- This corpus: the never-at-the-least-point half is in the statements above; for the other half, the two
+  in `Dial.lean` are the nearest.
+- The pinned Mathlib: `exact?`, with `import Mathlib`, closed none of four goals. For `s : ℕ → α`
+  monotone in a partial order, `b` minimal and `s m ≠ b`: `s n ≠ b` from `m ≤ n`;
+  `¬ IsGLB (s '' Set.Ici m) b`; and, with `ClosedIciTopology α`, `¬ Tendsto s atTop (𝓝 b)`. For `s`
+  monotone in a preorder with `ClosedIciTopology α`: `s m ≤ b` from `MapClusterPt b atTop s`.
+  LeanExplore, "a monotone sequence that leaves a minimal element never returns to it and does not
+  converge to it": no confident match.
+- GitHub code search: "inflationary" with "fixed point" in Agda (15 results, 10 seen), Isabelle (2) and
+  Coq (58, 10 seen), and "≤ f x" with "≠ ⊥" and iterate in Lean (17, 10 seen): none states it.
+- 84 pinned public repositories: as of 2026-12-25, 226 files contain the words `Monotone`, `IsGLB` and
+  `Ici`, and no line in them matches `¬ ?IsGLB`.
+- Metamath `set.mm` and `iset.mm`, for the three names of such maps: 0. theoremsearch, informal and
+  formal phrasings: fixed-point theorems, and suprema and limits of monotone sequences. Reservoir, a
+  local index of papers, and one web search: nothing.

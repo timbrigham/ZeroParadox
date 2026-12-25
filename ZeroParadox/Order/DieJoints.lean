@@ -1,4 +1,4 @@
--- cut points of an order approached from one side and not reached there (joints and dual joints), with ⊤ and 0 of ℝ≥0∞, ⊤ of ℕ∞, NInf's ∞, the valuation of ℤ_[2]'s 0, and ε₀ as instances.
+-- cut points of an order approached from one side and not reached there (joints and dual joints), with ⊤ and 0 of ℝ≥0∞, ⊤ of ℕ∞, NInf's ∞, the valuation of ℤ_[2]'s 0, and ε₀ as instances; and the limit roles of a self-map from below and from above, tabulated with seven properties of the map.
 
 import ZeroParadox.Die
 import ZeroParadox.Ordinal.Epsilon0MinMax
@@ -9,7 +9,7 @@ import Mathlib.Tactic
 set_option maxHeartbeats 400000
 
 /-!
-# Joints and dual joints: cut points approached from one side and not reached there
+# Joints, dual joints, and a table of the limit roles of a self-map from both ends
 
 ## Engineer's Take
 
@@ -21,9 +21,9 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ---
 
 ## Formal Overview (AI-assisted)
-Cut points, joints and dual joints of an order (§ I), exchanged by the order dual (§ II); exclusions
-(§ III); the ends of `ℝ≥0∞` and `ℕ∞` (§ IV); order-reversing maps and the 2-adic pole (§ V);
-`PinnedLimit`, NInf's ∞ and ε₀ (§ VI). A shared shape only: no equation between these points.
+Cut points, joints, dual joints (§ I), exchanged by the order dual (§ II); exclusions (§ III); the ends
+of `ℝ≥0∞` and `ℕ∞` (§ IV); order-reversing maps, the 2-adic pole (§ V); `PinnedLimit`, NInf's ∞, ε₀
+(§ VI); limit roles by map property (§ VII). A shared shape only: no equation between these points.
 -/
 
 namespace ZeroParadox
@@ -31,8 +31,8 @@ namespace ZeroParadox
 /-! ### § I. Cut points, joints, dual joints
 `Reading:` "joint" here names the order-theoretic shape only; whether it is the joint of Tim's
 2026-10-22 read (`ZeroParadox/DieCannotBe.lean` § I) is not claimed. At the canonical cut of a linear
-order, `IsJoint` is Mathlib's `Order.IsSuccLimit` and `IsDualJoint` is `Order.IsPredLimit` (the two
-`example`s after the definitions); the general form is over an arbitrary pair `(A, B)`. -/
+order, `IsJoint` is Mathlib's `Order.IsSuccLimit` and `IsDualJoint` is `Order.IsPredLimit`, and there an
+arbitrary pair `(A, B)` gives no further points (the two `example`s after the definitions). -/
 
 section Defs
 
@@ -64,30 +64,35 @@ def IsDualJoint (A B : Set α) (x : α) : Prop :=
 end Defs
 
 -- `Statement:` in a linear order, `a` is a joint of (`Set.Iio a`, `Set.Ici a`) iff `a` is a
--- successor limit (`Order.IsSuccLimit`); both directions.
+-- successor limit (`Order.IsSuccLimit`), iff `a` is a joint of some pair; all directions. One of them
+-- is Mathlib's `IsLUB.isSuccLimit_of_notMem`.
 example {α : Type*} [LinearOrder α] (a : α) :
-    IsJoint (Set.Iio a) (Set.Ici a) a ↔ Order.IsSuccLimit a := by
-  constructor
-  · rintro ⟨⟨-, hl, -⟩, ⟨b, hb⟩, -, -⟩
-    exact ⟨fun h => absurd (h (le_of_lt hb)) (not_le.2 hb), Order.isLUB_Iio_iff_isSuccPrelimit.1 hl⟩
-  · intro h
+    (IsJoint (Set.Iio a) (Set.Ici a) a ↔ Order.IsSuccLimit a) ∧
+      ((∃ A B, IsJoint A B a) ↔ Order.IsSuccLimit a) := by
+  have out : ∀ A B, IsJoint A B a → Order.IsSuccLimit a := fun A B ⟨⟨_, hl, _⟩, hne, hng, _⟩ =>
+    hl.isSuccLimit_of_notMem hne fun h => hng ⟨a, h, hl.1⟩
+  have back : Order.IsSuccLimit a → IsJoint (Set.Iio a) (Set.Ici a) a := by
+    intro h
     refine ⟨⟨fun x hx y hy => (le_of_lt hx).trans hy, h.isLUB_Iio, isGLB_Ici⟩, ?_, ?_, le_refl a⟩
     · obtain ⟨b, hb⟩ := not_isMin_iff.1 h.not_isMin; exact ⟨b, hb⟩
     · rintro ⟨m, hm, hmax⟩
       exact absurd (h.isLUB_Iio.2 hmax) (not_le.2 hm)
+  exact ⟨⟨out _ _, back⟩, fun ⟨A, B, h⟩ => out A B h, fun h => ⟨_, _, back h⟩⟩
 
 -- `Statement:` in a linear order, `a` is a dual joint of (`Set.Iic a`, `Set.Ioi a`) iff `a` is a
--- predecessor limit (`Order.IsPredLimit`); both directions.
+-- predecessor limit (`Order.IsPredLimit`), iff `a` is a dual joint of some pair; all directions.
 example {α : Type*} [LinearOrder α] (a : α) :
-    IsDualJoint (Set.Iic a) (Set.Ioi a) a ↔ Order.IsPredLimit a := by
-  constructor
-  · rintro ⟨⟨-, -, hg⟩, ⟨b, hb⟩, -, -⟩
-    exact ⟨fun h => absurd (h (le_of_lt hb)) (not_le.2 hb), Order.isGLB_Ioi_iff_isPredPrelimit.1 hg⟩
-  · intro h
+    (IsDualJoint (Set.Iic a) (Set.Ioi a) a ↔ Order.IsPredLimit a) ∧
+      ((∃ A B, IsDualJoint A B a) ↔ Order.IsPredLimit a) := by
+  have out : ∀ A B, IsDualJoint A B a → Order.IsPredLimit a := fun A B ⟨⟨_, _, hg⟩, hne, hng, _⟩ =>
+    hg.isPredLimit_of_notMem hne fun h => hng ⟨a, h, hg.1⟩
+  have back : Order.IsPredLimit a → IsDualJoint (Set.Iic a) (Set.Ioi a) a := by
+    intro h
     refine ⟨⟨fun x hx y hy => hx.trans (le_of_lt hy), isLUB_Iic, h.isGLB_Ioi⟩, ?_, ?_, le_refl a⟩
     · obtain ⟨b, hb⟩ := not_isMax_iff.1 h.not_isMax; exact ⟨b, hb⟩
     · rintro ⟨m, hm, hmin⟩
       exact absurd (h.isGLB_Ioi.2 hmin) (not_le.2 hm)
+  exact ⟨⟨out _ _, back⟩, fun ⟨A, B, h⟩ => out A B h, fun h => ⟨_, _, back h⟩⟩
 
 /-! ### § II. The order dual exchanges joints and dual joints
 `Reading:` INVERSION. Q2: the arrow is the order; run backwards (`αᵒᵈ`) a joint reads as a dual
@@ -347,6 +352,509 @@ example : ¬ IsCutPoint (Set.range fundamentalSeq.{0})
 -- `Reading:` CARRIER. ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_bot`); ε₀, ⊤ of `ℝ≥0∞`, ⊤ of `ℕ∞` and
 -- NInf's `∞` share the joint shape on four carriers, and no equation across them is well-typed.
 
+/-! ### § VII. The limit roles of a self-map from both ends, tabulated with seven properties of the map
+`Reading:` INVERSION. A role is reached from below along a climbing run, or from above when the same
+map is read in `αᵒᵈ`; in a partial order an occupant is a joint or a dual joint. "Increasing" and
+"decreasing" compare `g x` with `g (g x)`; they are not `Monotone` and `Antitone`. Sources: `ZeroParadox/Order/DieJoints.md`. -/
+
+/-- `Statement:` in a partial order, if `c` occupies `PinnedLimitAbove g s c`, then `c` is a joint of
+    (the stages, the fixed points of `g` at or above `s 0`); one way. -/
+theorem PinnedLimitAbove.isJoint {α : Type*} [PartialOrder α] {g : α → α} {s : ℕ → α} {c : α}
+    (h : PinnedLimitAbove g s c) : IsJoint (Set.range s) {x | g x = x ∧ s 0 ≤ x} c := by
+  obtain ⟨hlub, hnot, hleast, -⟩ := h
+  refine ⟨⟨fun a ha b hb => (hlub.1 ha).trans (hleast.2 hb), hlub, hleast.isGLB⟩, ⟨s 0, 0, rfl⟩,
+    ?_, hleast.1⟩
+  rintro ⟨m, hm, hmax⟩
+  exact hnot (by rw [hlub.unique ⟨hmax, fun _ hy => hy hm⟩]; exact hm)
+
+/-- `Statement:` in a partial order, if `c` occupies `PinnedLimitAbove` for `g` read in `αᵒᵈ`, then in
+    `α` it is a dual joint of (the fixed points of `g` at or below `s 0`, the stages); one way. -/
+theorem PinnedLimitAbove.isDualJoint {α : Type*} [PartialOrder α] {g : α → α} {s : ℕ → αᵒᵈ}
+    {c : αᵒᵈ} (h : PinnedLimitAbove (OrderDual.toDual ∘ g ∘ OrderDual.ofDual) s c) :
+    IsDualJoint {x | g x = x ∧ x ≤ OrderDual.ofDual (s 0)} (Set.range (OrderDual.ofDual ∘ s))
+      (OrderDual.ofDual c) :=
+  (isJoint_toDual_iff _ _ _).1 h.isJoint
+
+section Roles
+
+variable {α : Type*} [Preorder α]
+
+/-- `Statement:` some run of `g` has an occupant of `PinnedLimitAbove` (the relative role). -/
+-- [ZP-CUSTOM] extends: PinnedLimitAbove (ZeroParadox/Die.lean) | reason: the role with its run and
+-- occupant quantified away, a yes/no property of the map.
+def ReachedFromBelow (g : α → α) : Prop :=
+  ∃ s c, (Motion.ofFun g).IsRun s ∧ PinnedLimitAbove g s c
+
+/-- `Statement:` some run of `g` has an occupant of `PinnedLimit` (the strict role). -/
+-- [ZP-CUSTOM] extends: PinnedLimit (ZeroParadox/Die.lean) | reason: as `ReachedFromBelow`, with the
+-- least fixed point of the whole carrier.
+def StrictlyReachedFromBelow (g : α → α) : Prop :=
+  ∃ s c, (Motion.ofFun g).IsRun s ∧ PinnedLimit g s c
+
+/-- `Statement:` `ReachedFromBelow` for `g` read in `αᵒᵈ`. -/
+-- [ZP-CUSTOM] extends: ReachedFromBelow (ZeroParadox/Order/DieJoints.lean) | reason: the same role
+-- at the other end; in a partial order the occupant is a dual joint (`PinnedLimitAbove.isDualJoint`).
+def ReachedFromAbove (g : α → α) : Prop :=
+  ReachedFromBelow (OrderDual.toDual ∘ g ∘ OrderDual.ofDual)
+
+/-- `Statement:` `StrictlyReachedFromBelow` for `g` read in `αᵒᵈ`. -/
+-- [ZP-CUSTOM] extends: StrictlyReachedFromBelow (ZeroParadox/Order/DieJoints.lean) | reason: the
+-- same role at the other end.
+def StrictlyReachedFromAbove (g : α → α) : Prop :=
+  StrictlyReachedFromBelow (OrderDual.toDual ∘ g ∘ OrderDual.ofDual)
+
+/-- `Statement:` the strict role from below implies the relative one; one way. At the other end it is
+    this theorem in `αᵒᵈ`. -/
+theorem StrictlyReachedFromBelow.reachedFromBelow {g : α → α} (h : StrictlyReachedFromBelow g) :
+    ReachedFromBelow g :=
+  let ⟨s, c, hs, hc⟩ := h
+  ⟨s, c, hs, hc.toAbove⟩
+
+private def ClimbingRunsStop (g : α → α) : Prop :=
+  ∀ t : ℕ → α, (∀ n, t (n + 1) = g (t n)) → Monotone t → ∃ N, ∀ n, N ≤ n → t n = t N
+
+end Roles
+
+section Exclusions
+
+variable {α β : Type*} [PartialOrder α] [PartialOrder β]
+
+private theorem climbingRunsStop_of_decreasing {g : α → α} (h : ∀ x, g (g x) ≤ g x) :
+    ClimbingRunsStop g := fun t ht hm =>
+  ⟨1, fun n hn => by
+    induction n, hn using Nat.le_induction with
+    | base => rfl
+    | succ n hn ih =>
+      refine le_antisymm ?_ (hm (by omega))
+      rw [ht n, ih, ht 0]; exact h _⟩
+
+private theorem climbingRunsStop_of_finite [Finite α] (g : α → α) : ClimbingRunsStop g :=
+  fun t _ hm => by
+    obtain ⟨N, hN⟩ := WellFoundedGT.monotone_chain_condition (⟨t, hm⟩ : ℕ →o α)
+    exact ⟨N, fun n hn => (hN n hn).symm⟩
+
+private theorem ClimbingRunsStop.prodMap {g : α → α} {h : β → β} (hg : ClimbingRunsStop g)
+    (hh : ClimbingRunsStop h) : ClimbingRunsStop (Prod.map g h) := fun t ht hm => by
+  obtain ⟨N, hN⟩ := hg (fun n => (t n).1) (fun n => congrArg Prod.fst (ht n)) fun _ _ q => (hm q).1
+  obtain ⟨M, hM⟩ := hh (fun n => (t n).2) (fun n => congrArg Prod.snd (ht n)) fun _ _ q => (hm q).2
+  refine ⟨max N M, fun n hn => Prod.ext ?_ ?_⟩
+  · exact (hN n (by omega)).trans (hN _ (by omega)).symm
+  · exact (hM n (by omega)).trans (hM _ (by omega)).symm
+
+/-- `Statement:` in a partial order, if a run `s` of `g` has `g (g x) ≤ g x` at one stage `x = s k`, the
+    start `s 0` for instance, then nothing occupies `PinnedLimitAbove g s`; one way. No monotonicity of
+    `g` is assumed. -/
+theorem not_pinnedLimitAbove_of_map_map_le {g : α → α} {s : ℕ → α} (hs : (Motion.ofFun g).IsRun s)
+    {k : ℕ} (h : g (g (s k)) ≤ g (s k)) (c : α) : ¬ PinnedLimitAbove g s c := by
+  rintro ⟨hl, hn, -, hm⟩
+  have hs' : ∀ n, s (n + 1) = g (s n) := hs
+  have h1 : s (k + 2) = s (k + 1) :=
+    le_antisymm (by rw [hs' (k + 1), hs' k]; exact h) (hm (Nat.le_succ _))
+  have hk : ∀ n, s (k + 1 + n) = s (k + 1) := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [← Nat.add_assoc, hs' (k + 1 + n), ih, ← hs' (k + 1), h1]
+  refine hn ⟨k + 1, le_antisymm (hl.1 ⟨_, rfl⟩) (hl.2 ?_)⟩
+  rintro _ ⟨n, rfl⟩
+  exact (hm (Nat.le_add_left n (k + 1))).trans (hk n).le
+
+/-- `Statement:` the other end, by order dual: if a run `s` of `g` read in `αᵒᵈ` has `g x ≤ g (g x)` in
+    `α` at one stage `x = s k`, then nothing occupies `PinnedLimitAbove` along it; one way. -/
+theorem not_pinnedLimitAbove_dual_of_le_map_map {g : α → α} {s : ℕ → αᵒᵈ}
+    (hs : (Motion.ofFun (OrderDual.toDual ∘ g ∘ OrderDual.ofDual)).IsRun s) {k : ℕ}
+    (h : g (OrderDual.ofDual (s k)) ≤ g (g (OrderDual.ofDual (s k)))) (c : αᵒᵈ) :
+    ¬ PinnedLimitAbove (OrderDual.toDual ∘ g ∘ OrderDual.ofDual) s c :=
+  not_pinnedLimitAbove_of_map_map_le hs h c
+
+/-- `Statement:` in a partial order, if `g (g x) ≤ g x` for every `x`, then no run of `g` reaches the
+    role from below; one way. No monotonicity is assumed. -/
+theorem not_reachedFromBelow_of_decreasing {g : α → α} (h : ∀ x, g (g x) ≤ g x) :
+    ¬ ReachedFromBelow g :=
+  fun ⟨s, c, hs, hc⟩ => not_pinnedLimitAbove_of_map_map_le hs (h (s 0)) c hc
+
+/-- `Statement:` in a partial order, if `g x ≤ g (g x)` for every `x`, then no run of `g` reaches the
+    role from above; one way. -/
+theorem not_reachedFromAbove_of_increasing {g : α → α} (h : ∀ x, g x ≤ g (g x)) :
+    ¬ ReachedFromAbove g :=
+  fun ⟨s, c, hs, hc⟩ => not_pinnedLimitAbove_dual_of_le_map_map hs (h (OrderDual.ofDual (s 0))) c hc
+
+/-- `Statement:` on a lattice, if a self-map `g` has the relative role from below and from above, then
+    it is not idempotent, extensive, contractive, tensive, dually tensive, increasing or decreasing; one
+    way. No monotonicity is assumed. -/
+theorem not_property_of_reached_both {α : Type*} [Lattice α] {g : α → α}
+    (hb : ReachedFromBelow g) (ha : ReachedFromAbove g) :
+    (¬ ∀ x, g (g x) = g x) ∧ (¬ ∀ x, x ≤ g x) ∧ (¬ ∀ x, g x ≤ x) ∧ (¬ ∀ x, g x = g (x ⊓ g x)) ∧
+      (¬ ∀ x, g x = g (x ⊔ g x)) ∧ (¬ ∀ x, g x ≤ g (g x)) ∧ ¬ ∀ x, g (g x) ≤ g x := by
+  have hd : ¬ ∀ x, g (g x) ≤ g x := fun h => not_reachedFromBelow_of_decreasing h hb
+  have hi : ¬ ∀ x, g x ≤ g (g x) := fun h => not_reachedFromAbove_of_increasing h ha
+  refine ⟨fun h => hd fun x => (h x).le, fun h => hi fun x => h _, fun h => hd fun x => h _,
+    fun h => ?_, fun h => ?_, hi, hd⟩
+  · obtain ⟨s, c, hs, hc⟩ := ha
+    have hd0 : s 0 ≤ (OrderDual.toDual ∘ g ∘ OrderDual.ofDual) (s 0) :=
+      (hc.2.2.2 (Nat.zero_le 1)).trans (hs 0).le
+    have h0 : g (OrderDual.ofDual (s 0)) ≤ OrderDual.ofDual (s 0) := hd0
+    have e := h (OrderDual.ofDual (s 0))
+    rw [inf_eq_right.2 h0] at e
+    exact not_pinnedLimitAbove_dual_of_le_map_map hs e.le c hc
+  · obtain ⟨s, c, hs, hc⟩ := hb
+    have h0 : s 0 ≤ g (s 0) := (hc.2.2.2 (Nat.zero_le 1)).trans (hs 0).le
+    have e := h (s 0)
+    rw [sup_eq_right.2 h0] at e
+    exact not_pinnedLimitAbove_of_map_map_le hs e.ge c hc
+
+private theorem reached_fst {g : α → α} {h : β → β} (hh : ClimbingRunsStop h) {s : ℕ → α × β}
+    {c : α × β} (hs : ∀ n, s (n + 1) = Prod.map g h (s n)) (hl : IsLUB (Set.range s) c)
+    (hn : c ∉ Set.range s) (hm : Monotone s) :
+    (∀ n, (s (n + 1)).1 = g (s n).1) ∧ IsLUB (Set.range fun n => (s n).1) c.1 ∧
+      (c.1 ∉ Set.range fun n => (s n).1) ∧ Monotone fun n => (s n).1 := by
+  have m1 : Monotone fun n => (s n).1 := fun _ _ q => (hm q).1
+  have l1 : IsLUB (Set.range fun n => (s n).1) c.1 := by
+    refine ⟨by rintro _ ⟨n, rfl⟩; exact (hl.1 ⟨n, rfl⟩).1, fun b hb => ?_⟩
+    exact (hl.2 (show (b, c.2) ∈ upperBounds (Set.range s) by
+      rintro _ ⟨n, rfl⟩; exact ⟨hb ⟨n, rfl⟩, (hl.1 ⟨n, rfl⟩).2⟩)).1
+  refine ⟨fun n => congrArg Prod.fst (hs n), l1, ?_, m1⟩
+  rintro ⟨k, hk⟩
+  have hk' : (s k).1 = c.1 := hk
+  obtain ⟨N, hN⟩ := hh (fun n => (s n).2) (fun n => congrArg Prod.snd (hs n)) fun _ _ q => (hm q).2
+  have e1 : (s (max k N)).1 = c.1 := le_antisymm (l1.1 ⟨_, rfl⟩) (hk' ▸ m1 (le_max_left k N))
+  have hub : (c.1, (s N).2) ∈ upperBounds (Set.range s) := by
+    rintro _ ⟨n, rfl⟩
+    refine ⟨l1.1 ⟨n, rfl⟩, ?_⟩
+    rcases le_total n N with a | a
+    · exact (hm a).2
+    · exact (hN n a).le
+  have e2 : (s (max k N)).2 = c.2 :=
+    le_antisymm (hl.1 ⟨_, rfl⟩).2 ((hl.2 hub).2.trans (hm (le_max_right k N)).2)
+  exact hn ⟨max k N, Prod.ext e1 e2⟩
+
+private theorem isLUB_range_prodMk {s : ℕ → α} {c : α} (m : β) (hl : IsLUB (Set.range s) c) :
+    IsLUB (Set.range fun n => (s n, m)) (c, m) :=
+  ⟨by rintro _ ⟨n, rfl⟩; exact ⟨hl.1 ⟨n, rfl⟩, le_rfl⟩, fun b hb =>
+    ⟨hl.2 (by rintro _ ⟨n, rfl⟩; exact (hb ⟨n, rfl⟩).1), (hb ⟨0, rfl⟩).2⟩⟩
+
+private theorem reachedFromBelow_prodMap {g : α → α} {h : β → β} (hh : ClimbingRunsStop h)
+    (hf : ∃ m, IsLeast {x | h x = x} m) : ReachedFromBelow (Prod.map g h) ↔ ReachedFromBelow g := by
+  constructor
+  · rintro ⟨s, c, hs, hl, hn, ⟨⟨hx, h0⟩, hmin⟩, hm⟩
+    obtain ⟨a, b, d, e⟩ := reached_fst hh hs hl hn hm
+    have hx2 : h c.2 = c.2 := congrArg Prod.snd (show Prod.map g h c = c from hx)
+    exact ⟨fun n => (s n).1, c.1, a, b, d, ⟨⟨congrArg Prod.fst hx, h0.1⟩, fun x ⟨y1, y2⟩ =>
+      (hmin (show (x, c.2) ∈ {x | Prod.map g h x = x ∧ s 0 ≤ x} from
+        ⟨Prod.ext y1 hx2, y2, h0.2⟩)).1⟩, e⟩
+  · rintro ⟨s, c, hs, hl, hn, ⟨⟨hx, h0⟩, hmin⟩, hm⟩
+    obtain ⟨m, hm1, -⟩ := hf
+    exact ⟨fun n => (s n, m), (c, m), fun n => Prod.ext (hs n) hm1.symm, isLUB_range_prodMk m hl,
+      fun ⟨n, q⟩ => hn ⟨n, congrArg Prod.fst q⟩, ⟨⟨Prod.ext hx hm1, h0, le_rfl⟩, fun y hy =>
+        ⟨hmin ⟨congrArg Prod.fst hy.1, hy.2.1⟩, hy.2.2⟩⟩, fun _ _ q => ⟨hm q, le_rfl⟩⟩
+
+private theorem strictlyReachedFromBelow_prodMap {g : α → α} {h : β → β} (hh : ClimbingRunsStop h)
+    (hf : ∃ m, IsLeast {x | h x = x} m) :
+    StrictlyReachedFromBelow (Prod.map g h) ↔ StrictlyReachedFromBelow g := by
+  constructor
+  · rintro ⟨s, c, hs, hl, hn, ⟨hx, hmin⟩, hm⟩
+    obtain ⟨a, b, d, e⟩ := reached_fst hh hs hl hn hm
+    have hx2 : h c.2 = c.2 := congrArg Prod.snd (show Prod.map g h c = c from hx)
+    exact ⟨fun n => (s n).1, c.1, a, b, d, ⟨congrArg Prod.fst hx, fun x y1 =>
+      (hmin (show (x, c.2) ∈ {x | Prod.map g h x = x} from Prod.ext y1 hx2)).1⟩, e⟩
+  · rintro ⟨s, c, hs, hl, hn, ⟨hx, hmin⟩, hm⟩
+    obtain ⟨m, hm1, hm2⟩ := hf
+    exact ⟨fun n => (s n, m), (c, m), fun n => Prod.ext (hs n) hm1.symm, isLUB_range_prodMk m hl,
+      fun ⟨n, q⟩ => hn ⟨n, congrArg Prod.fst q⟩, ⟨Prod.ext hx hm1, fun y hy =>
+        ⟨hmin (congrArg Prod.fst hy), hm2 (congrArg Prod.snd hy)⟩⟩, fun _ _ q => ⟨hm q, le_rfl⟩⟩
+
+end Exclusions
+
+section Transport
+
+variable {α β γ : Type*} [Preorder α] [Preorder β] [Preorder γ]
+
+private theorem ReachedFromBelow.map {g : α → α} {k : β → β} (e : α ≃o β)
+    (h : ∀ x, e (g x) = k (e x)) : ReachedFromBelow g → ReachedFromBelow k := by
+  rintro ⟨s, c, hs, l, n, ⟨⟨hf, h0⟩, hm⟩, mo⟩
+  refine ⟨fun n => e (s n), e c, fun n => ?_, ?_, fun ⟨m, hh⟩ => n ⟨m, e.injective hh⟩,
+    ⟨⟨?_, e.monotone h0⟩, ?_⟩, e.monotone.comp mo⟩
+  · show e (s (n + 1)) = k (e (s n)); rw [← h]; exact congrArg e (hs n)
+  · rw [show Set.range (fun n => e (s n)) = e '' Set.range s from Set.range_comp e s]
+    exact e.isLUB_image'.2 l
+  · show k (e c) = e c; rw [← h]; exact congrArg e hf
+  · rintro y ⟨hy, h1⟩
+    exact e.le_symm_apply.1 (hm ⟨e.injective (by rw [h, e.apply_symm_apply]; exact hy),
+      e.le_symm_apply.2 h1⟩)
+
+private theorem StrictlyReachedFromBelow.map {g : α → α} {k : β → β} (e : α ≃o β)
+    (h : ∀ x, e (g x) = k (e x)) : StrictlyReachedFromBelow g → StrictlyReachedFromBelow k := by
+  rintro ⟨s, c, hs, l, n, ⟨hf, hm⟩, mo⟩
+  refine ⟨fun n => e (s n), e c, fun n => ?_, ?_, fun ⟨m, hh⟩ => n ⟨m, e.injective hh⟩, ⟨?_, ?_⟩,
+    e.monotone.comp mo⟩
+  · show e (s (n + 1)) = k (e (s n)); rw [← h]; exact congrArg e (hs n)
+  · rw [show Set.range (fun n => e (s n)) = e '' Set.range s from Set.range_comp e s]
+    exact e.isLUB_image'.2 l
+  · show k (e c) = e c; rw [← h]; exact congrArg e hf
+  · intro y hy
+    exact e.le_symm_apply.1 (hm (show g (e.symm y) = e.symm y from
+      e.injective (by rw [h, e.apply_symm_apply]; exact hy)))
+
+private def dualTripleIso : (α × β × γᵒᵈ)ᵒᵈ ≃o γ × βᵒᵈ × αᵒᵈ where
+  toFun x := (OrderDual.ofDual (OrderDual.ofDual x).2.2, OrderDual.toDual (OrderDual.ofDual x).2.1,
+    OrderDual.toDual (OrderDual.ofDual x).1)
+  invFun y := OrderDual.toDual (OrderDual.ofDual y.2.2, OrderDual.ofDual y.2.1, OrderDual.toDual y.1)
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_rel_iff' := ⟨fun h => ⟨h.2.2, h.2.1, h.1⟩, fun h => ⟨h.2.2, h.2.1, h.1⟩⟩
+
+end Transport
+
+/-- `Statement:` the eleven yes/no columns of a self-map of a lattice: idempotent, extensive,
+    contractive, tensive, dually tensive, increasing, decreasing (B. Ganter, Order 40 (2023), p. 459),
+    then the relative and strict roles from below, and the same two from above. -/
+-- [ZP-CUSTOM] no Mathlib analog | reason: a pattern of the table, with each of the seven properties
+-- spelled out; Mathlib bundles extensive with idempotent (`ClosureOperator`, `Nucleus`) and names
+-- idempotent alone (`IsIdempotentElem`).
+def HasPattern {α : Type*} [Lattice α] (g : α → α) (idem ext contr tens dtens incr decr below
+    belowStrict above aboveStrict : Bool) : Prop :=
+  ((∀ x, g (g x) = g x) ↔ idem) ∧ ((∀ x, x ≤ g x) ↔ ext) ∧ ((∀ x, g x ≤ x) ↔ contr) ∧
+    ((∀ x, g x = g (x ⊓ g x)) ↔ tens) ∧ ((∀ x, g x = g (x ⊔ g x)) ↔ dtens) ∧
+    ((∀ x, g x ≤ g (g x)) ↔ incr) ∧ ((∀ x, g (g x) ≤ g x) ↔ decr) ∧
+    (ReachedFromBelow g ↔ below) ∧ (StrictlyReachedFromBelow g ↔ belowStrict) ∧
+    (ReachedFromAbove g ↔ above) ∧ (StrictlyReachedFromAbove g ↔ aboveStrict)
+
+/-- `Statement:` the rules on a pattern: the first seven clauses are Ganter's Theorem 1 with its duals, the
+    next two are strict implies relative at each end, the last two are the exclusions. -/
+-- [ZP-CUSTOM] no Mathlib analog | reason: the implication list of the table as a decidable condition.
+abbrev PatternRules (idem ext contr tens dtens incr decr below belowStrict above aboveStrict : Bool) :
+    Prop :=
+  (idem ↔ incr ∧ decr) ∧ (ext → tens) ∧ (tens → incr) ∧ (contr → dtens) ∧ (dtens → decr) ∧
+    (ext → decr → dtens) ∧ (contr → incr → tens) ∧ (belowStrict → below) ∧ (aboveStrict → above) ∧
+    (decr → ¬ below) ∧ (incr → ¬ above)
+
+/-- `Statement:` for a monotone self-map of a lattice, in any universe, its pattern satisfies
+    `PatternRules`; one way. Completeness is not assumed. -/
+theorem HasPattern.rules {α : Type*} [Lattice α] {g : α → α} (m : Monotone g)
+    {idem ext contr tens dtens incr decr below belowStrict above aboveStrict : Bool}
+    (h : HasPattern g idem ext contr tens dtens incr decr below belowStrict above aboveStrict) :
+    PatternRules idem ext contr tens dtens incr decr below belowStrict above aboveStrict := by
+  obtain ⟨hi, hx, hk, ht, hs, hu, hd, hr, he, hr', he'⟩ := h
+  simp only [PatternRules, ← hi, ← hx, ← hk, ← ht, ← hs, ← hu, ← hd, ← hr, ← he, ← hr', ← he']
+  exact ⟨⟨fun h => ⟨fun y => (h y).ge, fun y => (h y).le⟩, fun h y => le_antisymm (h.2 y) (h.1 y)⟩,
+    fun h y => by rw [inf_eq_left.2 (h y)], fun h y => (h y).le.trans (m inf_le_right),
+    fun h y => by rw [sup_eq_left.2 (h y)], fun h y => (m le_sup_right).trans (h y).ge,
+    fun h h' y => by rw [sup_eq_right.2 (h y)]; exact le_antisymm (h _) (h' y),
+    fun h h' y => by rw [inf_eq_right.2 (h y)]; exact le_antisymm (h' y) (h _),
+    StrictlyReachedFromBelow.reachedFromBelow, StrictlyReachedFromBelow.reachedFromBelow,
+    not_reachedFromBelow_of_decreasing, not_reachedFromAbove_of_increasing⟩
+
+private def FiniteColumns {α : Type} [Lattice α] (h : α → α) (x k t s u d : Bool) : Prop :=
+  Monotone h ∧ ((∀ x, x ≤ h x) ↔ x) ∧ ((∀ x, h x ≤ x) ↔ k) ∧ ((∀ x, h x = h (x ⊓ h x)) ↔ t) ∧
+    ((∀ x, h x = h (x ⊔ h x)) ↔ s) ∧ ((∀ x, h x ≤ h (h x)) ↔ u) ∧ ((∀ x, h (h x) ≤ h x) ↔ d)
+
+private def meetTop (x : Bool × Bool) : Bool × Bool := (true, x.1 && x.2)
+private def joinBot (x : Bool × Bool) : Bool × Bool := (false, x.1 || x.2)
+
+set_option maxHeartbeats 1000000 in
+-- the `Decidable` instances on the product carriers `Bool × Bool × Bool × Bool` and `Fin 3 × Fin 3`
+-- are large
+set_option synthInstance.maxHeartbeats 1000000 in
+set_option synthInstance.maxSize 4096 in
+private theorem finite_witnesses :
+    FiniteColumns (id : Bool → Bool) true true true true true true ∧
+    FiniteColumns (fun _ : Bool => true) true false true true true true ∧
+    FiniteColumns (fun _ : Bool => false) false true true true true true ∧
+    FiniteColumns (fun _ : Fin 3 => 1) false false true true true true ∧
+    FiniteColumns joinBot false false false true true true ∧
+    FiniteColumns meetTop false false true false true true ∧
+    FiniteColumns (Prod.map joinBot meetTop) false false false false true true ∧
+    FiniteColumns (![1, 2, 2] : Fin 3 → Fin 3) true false true false true false ∧
+    FiniteColumns (![1, 2, 2, 2] : Fin 4 → Fin 4) false false true false true false ∧
+    FiniteColumns (Prod.map joinBot (![1, 2, 2] : Fin 3 → Fin 3)) false false false false true false ∧
+    FiniteColumns (![0, 0, 1] : Fin 3 → Fin 3) false true false true false true ∧
+    FiniteColumns (![1, 1, 1, 2] : Fin 4 → Fin 4) false false false true false true ∧
+    FiniteColumns (Prod.map meetTop (![0, 0, 1] : Fin 3 → Fin 3)) false false false false false true ∧
+    FiniteColumns (Prod.map (![1, 2, 2] : Fin 3 → Fin 3) (![0, 0, 1] : Fin 3 → Fin 3)) false false false false false false := by
+  unfold FiniteColumns Monotone
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+private theorem exists_finiteColumns {i x k t s u d r e r' e' : Bool}
+    (h : PatternRules i x k t s u d r e r' e') :
+    ∃ (β : Type) (_ : CompleteLattice β) (_ : Finite β) (h : β → β), FiniteColumns h x k t s u d := by
+  have mk : ∀ {β : Type} [L : Lattice β] [BoundedOrder β] [Fintype β] {h : β → β},
+      FiniteColumns h x k t s u d → ∃ (β : Type) (_ : CompleteLattice β) (_ : Finite β) (h : β → β),
+        FiniteColumns h x k t s u d :=
+    fun {β} _ _ _ {h} w => ⟨β, Fintype.toCompleteLattice β, inferInstance, h, w⟩
+  obtain ⟨-, h1, h2, h3, h4, h5, h6, -⟩ := h
+  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14⟩ := finite_witnesses
+  cases x <;> cases k <;> cases t <;> cases s <;> cases u <;> cases d <;> first
+    | exact absurd (h1 rfl) (by decide)
+    | exact absurd (h2 rfl) (by decide)
+    | exact absurd (h3 rfl) (by decide)
+    | exact absurd (h4 rfl) (by decide)
+    | exact absurd (h5 rfl rfl) (by decide)
+    | exact absurd (h6 rfl rfl) (by decide)
+    | exact mk w1 | exact mk w2 | exact mk w3 | exact mk w4 | exact mk w5 | exact mk w6
+    | exact mk w7 | exact mk w8 | exact mk w9 | exact mk w10 | exact mk w11 | exact mk w12
+    | exact mk w13 | exact mk w14
+
+private theorem enat_pinnedLimitAbove {g : ℕ∞ → ℕ∞} {s : ℕ → ℕ} (hm : StrictMono s) (hg : g ⊤ = ⊤)
+    (hf : ∀ y, g y = y → ((s 0 : ℕ) : ℕ∞) ≤ y → y = ⊤) :
+    PinnedLimitAbove g (fun n => (s n : ℕ∞)) ⊤ := by
+  refine ⟨⟨fun _ _ => le_top, fun b hb => ?_⟩, ?_, ⟨⟨hg, le_top⟩, fun y hy => (hf y hy.1 hy.2).ge⟩,
+    fun a b h => Nat.cast_le.2 (hm.monotone h)⟩
+  · induction b using ENat.recTopCoe with
+    | top => exact le_rfl
+    | coe n =>
+      have h1 : ((s (n + 1) : ℕ) : ℕ∞) ≤ n := hb ⟨n + 1, rfl⟩
+      have h2 : s (n + 1) ≤ n := Nat.cast_le.1 h1
+      have h3 : n + 1 ≤ s (n + 1) := hm.le_apply
+      omega
+  · rintro ⟨n, hn⟩; exact ENat.natCast_ne_top _ hn
+
+private theorem enat_addOne_strictlyReached : StrictlyReachedFromBelow fun x : ℕ∞ => x + 1 := by
+  have fix : ∀ y : ℕ∞, y + 1 = y → y = ⊤ := fun y h => by
+    induction y using ENat.recTopCoe with
+    | top => rfl
+    | coe n => exact absurd (by exact_mod_cast h : n + 1 = n) (by omega)
+  have h := enat_pinnedLimitAbove (g := fun x => x + 1) (s := id) strictMono_id (top_add 1)
+    fun y h _ => fix y h
+  exact ⟨_, ⊤, fun n => Nat.cast_succ n, h.1, h.2.1,
+    ⟨top_add 1, fun y hy => (fix y hy).ge⟩, h.2.2.2⟩
+
+private theorem exists_climbing {r e : Bool} (h : e → r) :
+    ∃ (β : Type) (_ : CompleteLattice β) (g : β →o β), (∀ x, x ≤ g x) ∧
+      (r = false → ∀ x, g x ≤ x) ∧ (ReachedFromBelow g ↔ r) ∧ (StrictlyReachedFromBelow g ↔ e) := by
+  cases r <;> cases e
+  · have q : ¬ ReachedFromBelow (OrderHom.id : Unit →o Unit) :=
+      fun ⟨s, c, _, hc⟩ => not_pinnedLimitAbove_of_finite _ s c hc
+    exact ⟨Unit, inferInstance, OrderHom.id, fun _ => le_rfl, fun _ _ => le_rfl,
+      iff_of_false q (by decide), iff_of_false (fun h => q h.reachedFromBelow) (by decide)⟩
+  · exact absurd (h rfl) (by decide)
+  · have fix : ∀ y : ℕ∞, y + y = y → y = 0 ∨ y = ⊤ := fun y h => by
+      induction y using ENat.recTopCoe with
+      | top => exact Or.inr rfl
+      | coe n =>
+        have : n + n = n := by exact_mod_cast h
+        exact Or.inl (by rw [show n = 0 by omega]; rfl)
+    have b := enat_pinnedLimitAbove (g := fun x => x + x) (s := fun n => 2 ^ n)
+      (pow_right_strictMono₀ (by norm_num)) (top_add _) fun y h h0 => (fix y h).resolve_left
+        fun hy => by rw [hy] at h0; simp at h0
+    refine ⟨ℕ∞, inferInstance, ⟨fun x => x + x, fun a b h => add_le_add h h⟩,
+      fun x => le_self_add, fun h => absurd h (by decide),
+      iff_of_true ⟨_, _, fun n => ?_, b⟩ rfl, iff_of_false ?_ (by decide)⟩
+    · show ((2 ^ (n + 1) : ℕ) : ℕ∞) = ((2 ^ n : ℕ) : ℕ∞) + ((2 ^ n : ℕ) : ℕ∞)
+      rw [← Nat.cast_add]; congr 1; ring
+    · rintro ⟨s, c, -, hl, hn, ⟨-, hmin⟩, -⟩
+      have hc : c ≤ 0 := hmin (add_zero 0)
+      exact hn ⟨0, le_antisymm (hl.1 ⟨0, rfl⟩) (hc.trans bot_le)⟩
+  · exact ⟨ℕ∞, inferInstance, ⟨fun x => x + 1, fun a b h => add_le_add h le_rfl⟩,
+      fun x => le_self_add, fun h => absurd h (by decide),
+      iff_of_true enat_addOne_strictlyReached.reachedFromBelow rfl,
+      iff_of_true enat_addOne_strictlyReached rfl⟩
+
+private theorem hasPattern_prodMap {A H B : Type} [CompleteLattice A] [CompleteLattice H]
+    [CompleteLattice B] [Finite H] {g : A →o A} {h : H → H} {k : B →o B}
+    {i x kk t s u d r e r' e' : Bool} (hR : PatternRules i x kk t s u d r e r' e')
+    (xg : ∀ y, y ≤ g y) (cg : r = false → ∀ y, g y ≤ y) (rg : ReachedFromBelow g ↔ r)
+    (eg : StrictlyReachedFromBelow g ↔ e) (hh : FiniteColumns h x kk t s u d)
+    (xk : ∀ y, y ≤ k y) (ck : r' = false → ∀ y, k y ≤ y) (rk : ReachedFromBelow k ↔ r')
+    (ek : StrictlyReachedFromBelow k ↔ e') :
+    HasPattern (Prod.map g (Prod.map h (OrderDual.toDual ∘ k ∘ OrderDual.ofDual)))
+      i x kk t s u d r e r' e' := by
+  obtain ⟨ri, xt, tu, ks, sd, -, -, -, -, dr, ur⟩ := hR
+  obtain ⟨mh, h1, h2, h3, h4, h5, h6⟩ := hh
+  set k' : Bᵒᵈ → Bᵒᵈ := OrderDual.toDual ∘ k ∘ OrderDual.ofDual with hk'
+  have gfix : d = true → ∀ y, g y = y := fun q y =>
+    le_antisymm (cg (Bool.eq_false_iff.2 (dr q)) y) (xg y)
+  have kfix : u = true → ∀ y, k' y = y := fun q y =>
+    congrArg OrderDual.toDual (le_antisymm (ck (Bool.eq_false_iff.2 (ur q)) _) (xk _))
+  have k'le : ∀ y, k' y ≤ y := fun y => xk (OrderDual.ofDual y)
+  have cIncr : (∀ y, Prod.map g (Prod.map h k') y ≤
+      Prod.map g (Prod.map h k') (Prod.map g (Prod.map h k') y)) ↔ u = true :=
+    ⟨fun q => h5.1 fun y => (q (⊥, y, ⊥)).2.1, fun q y =>
+      ⟨xg _, h5.2 q _, (kfix q (k' y.2.2)).ge⟩⟩
+  have cDecr : (∀ y, Prod.map g (Prod.map h k') (Prod.map g (Prod.map h k') y) ≤
+      Prod.map g (Prod.map h k') y) ↔ d = true :=
+    ⟨fun q => h6.1 fun y => (q (⊥, y, ⊥)).2.1, fun q y =>
+      ⟨(gfix q (g y.1)).le, h6.2 q _, k'le _⟩⟩
+  have s1 : ClimbingRunsStop (Prod.map h k') :=
+    (climbingRunsStop_of_finite h).prodMap (climbingRunsStop_of_decreasing fun y => k'le _)
+  have l1 : ∃ m, IsLeast {y | Prod.map h k' y = y} m :=
+    ⟨_, (OrderHom.prodMap ⟨h, mh⟩ (OrderHom.dual k)).isLeast_lfp⟩
+  let h' : Hᵒᵈ → Hᵒᵈ := OrderDual.toDual ∘ h ∘ OrderDual.ofDual
+  let g' : Aᵒᵈ → Aᵒᵈ := OrderDual.toDual ∘ g ∘ OrderDual.ofDual
+  have s2 : ClimbingRunsStop (Prod.map h' g') :=
+    (climbingRunsStop_of_finite h').prodMap
+      (climbingRunsStop_of_decreasing fun y => xg (g (OrderDual.ofDual y)))
+  have l2 : ∃ m, IsLeast {y | Prod.map h' g' y = y} m :=
+    ⟨_, (OrderHom.prodMap (OrderHom.dual ⟨h, mh⟩) (OrderHom.dual g)).isLeast_lfp⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, cIncr, cDecr, (reachedFromBelow_prodMap s1 l1).trans rg,
+    (strictlyReachedFromBelow_prodMap s1 l1).trans eg, Iff.trans ⟨fun q => ?_, fun q => ?_⟩ rk,
+    Iff.trans ⟨fun q => ?_, fun q => ?_⟩ ek⟩
+  · rw [ri, ← cIncr, ← cDecr]
+    exact ⟨fun h => ⟨fun y => (h y).ge, fun y => (h y).le⟩, fun h y => le_antisymm (h.2 y) (h.1 y)⟩
+  · exact ⟨fun q => h1.1 fun y => (q (⊥, y, ⊥)).2.1, fun q y =>
+      ⟨xg _, h1.2 q _, (kfix (tu (xt q)) y.2.2).ge⟩⟩
+  · exact ⟨fun q => h2.1 fun y => (q (⊥, y, ⊥)).2.1, fun q y =>
+      ⟨(gfix (sd (ks q)) y.1).le, h2.2 q _, k'le _⟩⟩
+  · refine ⟨fun q => h3.1 fun y => congrArg (fun z => z.2.1) (q (⊥, y, ⊥)), fun q y => ?_⟩
+    refine Prod.ext (congrArg g (inf_eq_left.2 (xg y.1)).symm) (Prod.ext (h3.2 q y.2.1) ?_)
+    show k' y.2.2 = k' (y.2.2 ⊓ k' y.2.2)
+    rw [kfix (tu q) y.2.2, inf_idem, kfix (tu q)]
+  · refine ⟨fun q => h4.1 fun y => congrArg (fun z => z.2.1) (q (⊥, y, ⊥)), fun q y => ?_⟩
+    refine Prod.ext ?_ (Prod.ext (h4.2 q y.2.1) (congrArg k' (sup_eq_left.2 (k'le y.2.2)).symm))
+    show g y.1 = g (y.1 ⊔ g y.1)
+    rw [gfix (sd q) y.1, sup_idem, gfix (sd q)]
+  · exact (reachedFromBelow_prodMap s2 l2).1 (ReachedFromBelow.map dualTripleIso (fun _ => rfl) q)
+  · exact ReachedFromBelow.map (g := Prod.map k (Prod.map h' g')) dualTripleIso.symm (fun _ => rfl)
+      ((reachedFromBelow_prodMap s2 l2).2 q)
+  · exact (strictlyReachedFromBelow_prodMap s2 l2).1
+      (StrictlyReachedFromBelow.map dualTripleIso (fun _ => rfl) q)
+  · exact StrictlyReachedFromBelow.map (g := Prod.map k (Prod.map h' g')) dualTripleIso.symm
+      (fun _ => rfl) ((strictlyReachedFromBelow_prodMap s2 l2).2 q)
+
+/-- `Statement:` over complete lattices in `Type` and monotone self-maps, a pattern of the eleven columns
+    occurs iff it satisfies `PatternRules`; both directions. The "only if" half holds on every lattice, in
+    every universe, and without `Classical.choice`: `HasPattern.rules`. -/
+theorem exists_hasPattern_iff (idem ext contr tens dtens incr decr below belowStrict above
+    aboveStrict : Bool) :
+    (∃ (α : Type) (_ : CompleteLattice α) (g : α →o α),
+      HasPattern g idem ext contr tens dtens incr decr below belowStrict above aboveStrict) ↔
+      PatternRules idem ext contr tens dtens incr decr below belowStrict above aboveStrict := by
+  constructor
+  · rintro ⟨α, _, g, h⟩; exact h.rules g.monotone
+  · intro hR
+    obtain ⟨A, _, g, xg, cg, rg, eg⟩ := exists_climbing hR.2.2.2.2.2.2.2.1
+    obtain ⟨B, _, k, xk, ck, rk, ek⟩ := exists_climbing hR.2.2.2.2.2.2.2.2.1
+    obtain ⟨H, _, _, h, hh⟩ := exists_finiteColumns hR
+    exact ⟨A × H × Bᵒᵈ, inferInstance, g.prodMap (OrderHom.prodMap ⟨h, hh.1⟩ (OrderHom.dual k)),
+      hasPattern_prodMap hR xg cg rg eg hh xk ck rk ek⟩
+
+/-- `Statement:` 34 of the 2048 patterns satisfy `PatternRules`. -/
+theorem card_patternRules : (Finset.univ.filter fun p : Fin 11 → Bool => PatternRules (p 0) (p 1)
+    (p 2) (p 3) (p 4) (p 5) (p 6) (p 7) (p 8) (p 9) (p 10)).card = 34 := by decide +kernel
+
+/-- `Statement:` 14 of the 128 patterns of the seven map properties satisfy `PatternRules` with no role
+    filled. `Reading:` the number of nodes of Ganter's Figure 1. -/
+theorem card_patternRules_no_role : (Finset.univ.filter fun p : Fin 7 → Bool => PatternRules (p 0)
+    (p 1) (p 2) (p 3) (p 4) (p 5) (p 6) false false false false).card = 14 := by decide +kernel
+
+-- `Statement:` all four roles at once do occur, so the two hypotheses of `not_property_of_reached_both`
+-- can hold together.
+example : ∃ (α : Type) (_ : CompleteLattice α) (g : α →o α),
+    HasPattern g false false false false false false false true true true true :=
+  (exists_hasPattern_iff ..).2 (by decide)
+
+-- `Statement:` CONTROL: the hypothesis of `not_reachedFromBelow_of_decreasing` is needed: add-one on
+-- `ℕ∞` has the role from below, and `g (g x) ≤ g x` fails for it at 0 of `ℕ∞`.
+example : ReachedFromBelow (fun x : ℕ∞ => x + 1) ∧ ¬ ∀ x : ℕ∞, x + 1 + 1 ≤ x + 1 :=
+  ⟨enat_addOne_strictlyReached.reachedFromBelow, fun h => absurd (h 0) (by decide)⟩
+
+-- `Statement:` CONTROL, the other end: the same map on `ℕ∞ᵒᵈ` has the role from above, and
+-- `g x ≤ g (g x)` fails for it.
+example : ReachedFromAbove (fun x : ℕ∞ᵒᵈ => OrderDual.toDual (OrderDual.ofDual x + 1)) ∧
+    ¬ ∀ x : ℕ∞ᵒᵈ, OrderDual.toDual (OrderDual.ofDual x + 1) ≤
+      OrderDual.toDual (OrderDual.ofDual x + 1 + 1) :=
+  have h : ReachedFromAbove (fun x : ℕ∞ᵒᵈ => OrderDual.toDual (OrderDual.ofDual x + 1)) :=
+    enat_addOne_strictlyReached.reachedFromBelow
+  ⟨h, fun h' => not_reachedFromAbove_of_increasing h' h⟩
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -370,4 +878,42 @@ open ZeroParadox
 #print axioms PinnedLimit.isJoint
 #print axioms NInf.infty_isJoint
 #print axioms epsilon0_isJoint
+#print axioms PinnedLimitAbove.isJoint
+#print axioms PinnedLimitAbove.isDualJoint
+#print axioms ReachedFromBelow
+#print axioms StrictlyReachedFromBelow
+#print axioms ReachedFromAbove
+#print axioms StrictlyReachedFromAbove
+#print axioms StrictlyReachedFromBelow.reachedFromBelow
+#print axioms ClimbingRunsStop
+#print axioms climbingRunsStop_of_decreasing
+#print axioms climbingRunsStop_of_finite
+#print axioms ClimbingRunsStop.prodMap
+#print axioms not_pinnedLimitAbove_of_map_map_le
+#print axioms not_pinnedLimitAbove_dual_of_le_map_map
+#print axioms not_reachedFromBelow_of_decreasing
+#print axioms not_reachedFromAbove_of_increasing
+#print axioms not_property_of_reached_both
+#print axioms reached_fst
+#print axioms isLUB_range_prodMk
+#print axioms reachedFromBelow_prodMap
+#print axioms strictlyReachedFromBelow_prodMap
+#print axioms ReachedFromBelow.map
+#print axioms StrictlyReachedFromBelow.map
+#print axioms dualTripleIso
+#print axioms HasPattern
+#print axioms PatternRules
+#print axioms HasPattern.rules
+#print axioms FiniteColumns
+#print axioms meetTop
+#print axioms joinBot
+#print axioms finite_witnesses
+#print axioms exists_finiteColumns
+#print axioms enat_pinnedLimitAbove
+#print axioms enat_addOne_strictlyReached
+#print axioms exists_climbing
+#print axioms hasPattern_prodMap
+#print axioms exists_hasPattern_iff
+#print axioms card_patternRules
+#print axioms card_patternRules_no_role
 end PurityCheck
