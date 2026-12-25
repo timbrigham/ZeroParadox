@@ -572,3 +572,39 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 **Relationship to Mathlib:** Extends `IsCutPoint`. At the canonical cut `(Set.Iic x, Set.Ioi x)` of a linear order, `IsDualJoint` is `Order.IsPredLimit x` and, at `(Set.Iio x, Set.Ici x)`, `IsJoint` is `Order.IsSuccLimit x` (`Mathlib/Order/SuccPred/Limit.lean`; the `example`s in `ZeroParadox/Order/DieJoints.lean`); for an arbitrary pair `(A, B)` not located in the pinned Mathlib as of 2026-11-06, searched as recorded under `IsJoint`.
 
 **Reason:** the mirror of `IsJoint`: a cut point lying in the lower side, with the upper side nonempty and without a least element. Stated as its own predicate so that a well-founded linear order can be shown to have none (`not_isDualJoint_of_wellFoundedLT`) without passing through the order dual.
+
+### `ReachedFromBelow` — `ZeroParadox/Order/DieJoints.lean`
+
+**Relationship to Mathlib:** Extends `PinnedLimitAbove` (`ZeroParadox/Die.lean`), whose entry above names the nearest Mathlib results.
+
+**Reason:** `PinnedLimitAbove` with its run and occupant quantified away: a yes/no property of the self-map, so that it can be a column of a table. An occupant is a joint (`PinnedLimitAbove.isJoint`).
+
+### `StrictlyReachedFromBelow` — `ZeroParadox/Order/DieJoints.lean`
+
+**Relationship to Mathlib:** Extends `PinnedLimit` (`ZeroParadox/Die.lean`), whose entry above names the nearest Mathlib results.
+
+**Reason:** as `ReachedFromBelow`, with the least fixed point of the whole carrier. It implies the relative form (`StrictlyReachedFromBelow.reachedFromBelow`).
+
+### `ReachedFromAbove` — `ZeroParadox/Order/DieJoints.lean`
+
+**Relationship to Mathlib:** Extends `ReachedFromBelow`, through Mathlib's `OrderDual`.
+
+**Reason:** the same role for the map read in `αᵒᵈ`: a run that descends. An occupant is a dual joint (`PinnedLimitAbove.isDualJoint`).
+
+### `StrictlyReachedFromAbove` — `ZeroParadox/Order/DieJoints.lean`
+
+**Relationship to Mathlib:** Extends `StrictlyReachedFromBelow`, through Mathlib's `OrderDual`.
+
+**Reason:** the strict role at the other end.
+
+### `HasPattern` — `ZeroParadox/Order/DieJoints.lean`
+
+**Relationship to Mathlib:** No Mathlib analog. Mathlib bundles some of the seven properties: `ClosureOperator` and `Nucleus` (extensive and idempotent, with more structure), `IsIdempotentElem` on `Function.End`. Predicates for tensive, increasing (`g x ≤ g (g x)`) and decreasing (`g (g x) ≤ g x`) self-maps were not located in the pinned Mathlib as of 2026-12-25, searched as recorded in `ZeroParadox/Order/DieJoints.md`.
+
+**Reason:** one row of the table of `exists_hasPattern_iff`: the truth values of seven properties of a self-map (B. Ganter, *Order* 40 (2023), p. 459) and of the four roles above.
+
+### `PatternRules` — `ZeroParadox/Order/DieJoints.lean`
+
+**Relationship to Mathlib:** No Mathlib analog.
+
+**Reason:** the implications among the eleven columns, as a decidable condition on eleven `Bool`s: Ganter's Theorem 1 with its duals, strict implies relative at each end, and the two exclusions. A row occurs iff it satisfies them (`exists_hasPattern_iff`).
