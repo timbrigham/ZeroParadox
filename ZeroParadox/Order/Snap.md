@@ -91,7 +91,8 @@ is minimal and not least, and the rule covers it (an `example` beside the rule).
 
 Each is an `example` beside the rule, and each drops one hypothesis.
 
-- Monotone: doubling from 1 in ℤ_[2] is never 0 of ℤ_[2] and tends to it, its sizes strictly falling.
+- Monotone: doubling from 1 in ℤ_[2] is never 0 of ℤ_[2] and tends to it, its sizes strictly falling. This
+  tests the limit half. Comparing by size it drops the partial order as well (1 and -1 have the same size).
 - Minimal: -1, 0, 1, … on ℤ is off 0 of ℤ and then at it; 0 of ℤ is not minimal.
 - Antisymmetry: on `Bool` with every pair related, an alternating sequence leaves a least point and
   returns.
@@ -112,7 +113,10 @@ never-at-⊥-of-`L` half for a join run from stage 1; the no-later-stage `exampl
 paths; `unit_orbit_not_tendsto_zero` (`ZeroParadox/Valuation/ContractionRate.lean`), about norm-one
 multipliers on ℚ_[2]. Two in `ZeroParadox/Information/Dial.lean` are about sets and families, with no
 sequence: on a linear order where ⊥ is covered, no set avoiding ⊥ has ⊥ as greatest lower bound (an
-`example`), and `bool_bot_not_isGLB`, the same for nonempty families in `Bool`.
+`example`), and `bool_bot_not_isGLB`, the same for nonempty families in `Bool`. A third, the next
+`example` there, has the same exclusion on `WithBot (Bool × Bool)`, which is not linear. The near relative
+in Mathlib is `IsGLB.isPredPrelimit_of_notMem`, on a linear order: a greatest lower bound of a set that
+does not contain it is a limit from above.
 
 ### Credit and search record (2026-12-25)
 
@@ -125,7 +129,7 @@ that the greatest lower bound of the tail from `k` is `s k`.
 
 The not-approached half as a statement of its own was not located as of 2026-12-25, searched as follows.
 
-- This corpus: the never-at-the-least-point half is in the statements above; for the other half, the two
+- This corpus: the never-at-the-least-point half is in the statements above; for the other half, the three
   in `Dial.lean` are the nearest.
 - The pinned Mathlib: `exact?`, with `import Mathlib`, closed none of four goals. For `s : ℕ → α`
   monotone in a partial order, `b` minimal and `s m ≠ b`: `s n ≠ b` from `m ≤ n`;

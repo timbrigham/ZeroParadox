@@ -34,7 +34,7 @@ irreversibility is a genuine independent axis; if the other axes force it, it is
   carrier `L`: in *any* `ZPSemilattice`, `x ≤ y ∧ x ≠ y` forbids a `z` with `join y z = x`. This is just
   antisymmetry — it holds in every model, so it is forced by the order axioms, not independent.
 * **Topological face — forced by branching.** `branching_is_the_snap_wall` (`BranchingSnapChain.lean`): total
-  disconnectedness (axis 4, the branching) forces `c3_irreversible` (no continuous return). Forced by axis 4.
+  disconnectedness (axis 4) forces `c3_irreversible`: no continuous path between distinct points, either way.
 * **Pole face — forced at cardinality 2, and only there.** `pole_selfref_forces_irreversible`: at the
   two-element pole, a self-map with a **unique fixed point** (self-reference) *cannot be injective* — it must
   be a collapse (`decide`). So self-reference forces irreversibility *on the pole*. But

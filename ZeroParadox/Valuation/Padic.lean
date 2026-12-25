@@ -283,7 +283,7 @@ for any 0 < s < d(a,b), giving a clopen partition. -/
 /-- T5: Q₂ is a totally disconnected topological space. -/
 theorem t5_totallyDisconnected : TotallyDisconnectedSpace Q₂ := inferInstance
 
-/-! ## Corollary C3 — The Snap is Topologically Irreversible
+/-! ## Corollary C3 — No continuous path back to 0 of Q₂, nor between any two distinct points
 No continuous path γ: [0,1] → Q₂ goes from x ≠ 0 to 0: γ([0,1]) is connected in the totally
 disconnected Q₂, hence a singleton. The proof uses no property of 0, and Q₂ is topologically
 homogeneous (the `example`s after `c3_irreversible`). So topology does not single out `(0 : Q₂)`

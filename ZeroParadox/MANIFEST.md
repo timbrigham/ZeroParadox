@@ -49,7 +49,7 @@ The index above is where the precise line between proved and conjectural is kept
   - ride-along docs: `ZeroParadox/Order/CoverGap.md` - Covers are gaps in the value set: prior art, pointers and fences
 - `ZeroParadox/Order/DieAdjoinedSymmetry.lean` - One adjoined point: free or pinned
 - `ZeroParadox/Order/DieBranches.lean` - If f carries L as the prefix order on Bool words, the map from s to its branch n ↦ f (first n bits of s) is injective, each branch is L-increasing, branches are L-incomparable past the first difference, and every L-increasing length-indexed node sequence is exactly one branch; under tree_of_square's hypotheses such f exists
-- `ZeroParadox/Order/DieJoints.lean` - Joints, dual joints, and a table of the limit roles of a self-map from both ends
+- `ZeroParadox/Order/DieJoints.lean` - Joints and dual joints (cut points of an order approached from one side and not reached there), and a table of the limit roles of a self-map from both ends
   - ride-along docs: `ZeroParadox/Order/DieJoints.md` - Joints, and the limit roles of a self-map from both ends: sources, directions and fences
 - `ZeroParadox/Order/HistoryAlphabet.lean` - The alphabet of the history tree: branching from two letters, and MP-1's least prime
   - ride-along docs: `ZeroParadox/Order/HistoryAlphabet.md` - The alphabet of the history tree: prior art, directions and fences

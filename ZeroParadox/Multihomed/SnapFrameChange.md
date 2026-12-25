@@ -15,7 +15,7 @@ least under the 2-adic norm preorder and greatest under the valuation preorder (
 ⚠ The encodings **converge to** ℤ_[2]'s `0`; `ε₀` has no encoding and no equation with that `0`
 (different carriers); and `ε₀` is not ⊥ of `Ordinal` (`epsilon0_ne_bot`). And reading ℤ_[2]'s `0` as a
 **NEW** bottom ⊥ₙ₊₁ of the norm preorder (it is the greatest element under the valuation preorder,
-`z2_two_views`) is **C-DA2, a commitment** — no theorem here carries it, and in this very chart
+`z2_two_views`) is **C-DA2, retired** (`CLAIMS.md`) — no theorem here carries it, and in this very chart
 `snap_arc_z2_loop` has the arc returning to the **same** `0`. `t_iz_limit_is_new_null` proves the
 ROLE half only and must never be cited as a novelty witness (the `t_iz_limit_is_new_null` gloss in `Order/SnapCannotBe.lean`).
 
