@@ -18,7 +18,7 @@ That sounds a lot like our four point pole representation. There was a grain or 
 `F a (x, y) = (a - y - x², x)` over `ℚ_[2]`, and `J a`, the points whose full orbit is bounded. § I squares; § II orbits;
 § III `compact_J`, `full_shift`, `nonempty_iff`; § IV by size `J_four`, `J_four_empty`, `J_two_empty`, `J_small`, `S_isometry`;
 for every `a` `shift_iff`, `isometry_iff_not_shift`, `three_cases`; § V `full_turn`; § VI the four corners, `F_cornerPt`,
-`flip_F`; § VII `horseshoe_coords`; § VIII `cycle_twelve`, `cycle_three`. Credits and what is not proved: `HenonTwo.md`.
+`flip_F`; § VII `horseshoe_coords`; § VIII `cycle_twelve`, `cycle_three_iff`. Credits and what is not proved: `HenonTwo.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -488,7 +488,7 @@ theorem full_shift (hc : 4 ≤ ‖c‖) :
 
 end
 
-/-- `Statement:` four steps return a point whose coordinates are `c` or `-c`, for every `c`. -/
+/-- `Statement:` for `a = c²`, with any `c`, four steps return each point whose coordinates are `c` or `-c`. -/
 theorem corner_fix {c : ℚ_[2]} {z : ℚ_[2] × ℚ_[2]} (h1 : z.1 = c ∨ z.1 = -c) (h2 : z.2 = c ∨ z.2 = -c) :
     (F (c ^ 2) ^ (4 : ℤ)) z = z := by
   have stp : ∀ s t : ℚ_[2], (s = c ∨ s = -c) → F (c ^ 2) (s, t) = (-t, s) := fun s t hs => by
@@ -1219,7 +1219,7 @@ theorem horseshoe_size {α β : ℚ_[2]} (hα : ‖α‖ ≤ 2) (hβ : ‖β‖ 
     rw [norm_div, norm_mul, hβ, n2, div_inv_eq_mul]; linarith
   rw [Padic.add_eq_max_of_ne (by rw [h1]; linarith), h1, max_eq_left (by linarith)]
 
-/-! ### § VIII. Cycles of length twelve and three -/
+/-! ### § VIII. Cycles of length twelve, three and four -/
 
 section Cycles
 
@@ -1413,27 +1413,56 @@ theorem cycle_twelve {a : ℚ_[2]} (ha : ‖a‖ = 4) (hs : IsSquare a) : ∃ z,
   have := Nat.le_of_dvd (by norm_num) hd
   interval_cases n <;> revert hd n4 n6 <;> decide
 
+/-- `Statement:` over any field, `(x, y) ↦ (a - y - x², x)` has a point of least period three iff `a - 1` is a square. -/
+theorem three_cycle_iff {K : Type*} [Field K] {a : K} :
+    (∃ z, Function.minimalPeriod (fun p : K × K => (a - p.2 - p.1 ^ 2, p.1)) z = 3) ↔ IsSquare (a - 1) := by
+  set G : K × K → K × K := fun p => (a - p.2 - p.1 ^ 2, p.1) with hG
+  have st : ∀ {x y w : K}, w = a - y - x ^ 2 → G (x, y) = (w, x) := fun e => by rw [hG, e]
+  refine ⟨fun ⟨⟨x, y⟩, hz⟩ => ?_, fun hs => ?_⟩
+  · have h3 : G (G (G (x, y))) = (x, y) := by
+      have : G^[3] (x, y) = (x, y) := by rw [← hz]; exact Function.iterate_minimalPeriod
+      exact this
+    have h1 : G (x, y) ≠ (x, y) := fun h => by
+      have := Function.minimalPeriod_eq_one_iff_isFixedPt.2 h
+      omega
+    obtain ⟨w, hw⟩ : ∃ w, w = a - y - x ^ 2 := ⟨_, rfl⟩
+    rw [st hw] at h3 h1
+    obtain ⟨p, q⟩ := Prod.ext_iff.1 h3
+    simp only [hG] at p q
+    rw [q] at p
+    have k1 : (w - x) * (w + x - 1) = 0 := by linear_combination -hw - q
+    have k2 : (x - y) * (x + y - 1) = 0 := by linear_combination hw + p
+    rcases mul_eq_zero.1 k1 with h | h
+    · rcases mul_eq_zero.1 k2 with h' | h'
+      · exact absurd (Prod.ext (sub_eq_zero.1 h) (sub_eq_zero.1 h')) h1
+      · exact ⟨w, by linear_combination q + h'⟩
+    · exact ⟨y, by linear_combination p + h⟩
+  · obtain ⟨t, ht, h⟩ : ∃ t : K, a - 1 = t ^ 2 ∧ 1 - t ≠ t := by
+      obtain ⟨t, ht⟩ := hs
+      by_cases h : 1 - t = t
+      · refine ⟨-t, by rw [ht]; ring, fun h' => one_ne_zero (α := K) ?_⟩
+        have h2 : (2 : K) = 0 := by linear_combination h + h'
+        linear_combination h + t * h2
+      · exact ⟨t, by rw [ht]; ring, h⟩
+    have e1 : G (t, t) = (1 - t, t) := st (by linear_combination -ht)
+    have e2 : G (1 - t, t) = (t, 1 - t) := st (by linear_combination -ht)
+    have e3 : G (t, 1 - t) = (t, t) := st (by linear_combination -ht)
+    have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+    refine ⟨(t, t), Function.minimalPeriod_eq_prime (p := 3) ?_ ?_⟩
+    · show G (G (G (t, t))) = _
+      rw [e1, e2, e3]
+    · intro H
+      have H : G (t, t) = (t, t) := H
+      rw [e1] at H
+      exact h (Prod.ext_iff.1 H).1
+
+/-- `Statement:` for every `a` in `ℚ_[2]`, some point has least period three under `F a` iff `a - 1` is a square. -/
+theorem cycle_three_iff {a : ℚ_[2]} : (∃ z, Function.minimalPeriod (F a) z = 3) ↔ IsSquare (a - 1) :=
+  three_cycle_iff
+
 /-- `Statement:` for every `a` with `a - 1` a square, some point returns after three steps and not before. -/
-theorem cycle_three {a : ℚ_[2]} (hs : IsSquare (a - 1)) : ∃ z, Function.minimalPeriod (F a) z = 3 := by
-  obtain ⟨t, ht, h⟩ : ∃ t : ℚ_[2], a - 1 = t ^ 2 ∧ 1 - t ≠ t := by
-    obtain ⟨t, ht⟩ := hs
-    by_cases h : 1 - t = t
-    · refine ⟨-t, by rw [ht]; ring, fun h' => ?_⟩
-      have : (2 : ℚ_[2]) = 0 := by linear_combination h + h'
-      norm_num at this
-    · exact ⟨t, by rw [ht]; ring, h⟩
-  refine ⟨(t, t), ?_⟩
-  have e1 : F a (t, t) = (1 - t, t) := F_step (by linear_combination -ht)
-  have e2 : F a (1 - t, t) = (t, 1 - t) := F_step (by linear_combination -ht)
-  have e3 : F a (t, 1 - t) = (t, t) := F_step (by linear_combination -ht)
-  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-  refine Function.minimalPeriod_eq_prime (p := 3) ?_ ?_
-  · show F a (F a (F a (t, t))) = _
-    rw [e1, e2, e3]
-  · intro H
-    have : F a (t, t) = (t, t) := H
-    rw [e1] at this
-    exact h (Prod.ext_iff.1 this).1
+theorem cycle_three {a : ℚ_[2]} (hs : IsSquare (a - 1)) : ∃ z, Function.minimalPeriod (F a) z = 3 :=
+  cycle_three_iff.2 hs
 
 /-- `Statement:` for `‖a‖ = 4` with `J a` nonempty: if `a` is not a square, `a - 1` is, so `cycle_three` applies. -/
 theorem sub_one_square {a : ℚ_[2]} (ha : ‖a‖ = 4) (hJ : (J a).Nonempty) (hs : ¬ IsSquare a) : IsSquare (a - 1) := by
@@ -1452,6 +1481,42 @@ theorem sub_one_square {a : ℚ_[2]} (ha : ‖a‖ = 4) (hJ : (J a).Nonempty) (h
       have h : (k : ℚ_[2]) + 1 = 2 * (i : ℚ_[2]) := by exact_mod_cast congrArg (Subtype.val) hi
       push_cast; linear_combination hk + 4 * h
   · rw [J_four_empty k hk] at hJ; exact absurd hJ Set.not_nonempty_empty
+
+/-- `Statement:` for `‖a‖ = 4`, `a` and `a - 1` are not both squares. -/
+theorem not_both_square {a : ℚ_[2]} (ha : ‖a‖ = 4) (h1 : IsSquare a) : ¬ IsSquare (a - 1) := by
+  rintro ⟨d, hd⟩
+  obtain ⟨c, hc⟩ := h1
+  have sz : ∀ {u v : ℚ_[2]}, ‖u‖ = 4 → u = v * v → ‖v‖ = 2 := fun {u v} hu h => by
+    rw [h, norm_mul] at hu; nlinarith [norm_nonneg v]
+  have n1 : ‖a - 1‖ = 4 := by
+    have h := Padic.add_eq_max_of_ne (p := 2) (q := a) (r := -1) (by rw [ha, norm_neg, norm_one]; norm_num)
+    rw [ha, norm_neg, norm_one] at h
+    rw [sub_eq_add_neg, h]; norm_num
+  have nc := sz ha hc
+  have nd := sz n1 hd
+  have pn : ‖c - d‖ * ‖c + d‖ = 1 := by
+    rw [← norm_mul, show (c - d) * (c + d) = 1 by linear_combination hd - hc, norm_one]
+  have b1 : ‖c + d‖ ≤ 1 := by have := add_half (nc.trans nd.symm); rw [nc] at this; linarith
+  have b2 : ‖c - d‖ ≤ 1 := by
+    have := add_half (u := c) (v := -d) (by rw [norm_neg, nc, nd])
+    rw [nc] at this; rw [sub_eq_add_neg]; linarith
+  obtain ⟨v, hv, h⟩ := near_c nd nc
+  rcases hv with rfl | rfl
+  · nlinarith [norm_nonneg (c + v), norm_nonneg (c - v)]
+  · rw [sub_neg_eq_add] at h
+    nlinarith [norm_nonneg (c + d), norm_nonneg (c - d)]
+
+/-- `Statement:` for `‖a‖ = 4` with `J a` nonempty, some point has least period three iff `a` is not a square. -/
+theorem cycle_three_iff_not_square {a : ℚ_[2]} (ha : ‖a‖ = 4) (hJ : (J a).Nonempty) :
+    (∃ z, Function.minimalPeriod (F a) z = 3) ↔ ¬ IsSquare a :=
+  cycle_three_iff.trans ⟨fun h h' => not_both_square ha h' h, sub_one_square ha hJ⟩
+
+/-- `Statement:` for `c ≠ 0`, the point `(c, c)` has least period four under `F (c ^ 2)`. -/
+theorem corner_period {c : ℚ_[2]} (hc : c ≠ 0) : Function.minimalPeriod (F (c ^ 2)) (c, c) = 4 := by
+  refine Function.minimalPeriod_eq_prime_pow (p := 2) (k := 1) (fun h => ?_) (corner_fix (Or.inl rfl) (Or.inl rfl))
+  have h : (F (c ^ 2))^[2] (c, c) = (c, c) := h
+  simp [Function.iterate_succ, F] at h
+  exact hc (self_eq_neg.1 h.symm)
 
 end Cycles
 
@@ -1588,7 +1653,12 @@ open ZeroParadox.HenonTwo
 #print axioms twelve_root
 #print axioms F_step
 #print axioms cycle_twelve
+#print axioms three_cycle_iff
+#print axioms cycle_three_iff
 #print axioms cycle_three
 #print axioms sub_one_square
+#print axioms not_both_square
+#print axioms cycle_three_iff_not_square
+#print axioms corner_period
 
 end PurityCheck

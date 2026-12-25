@@ -556761,7 +556761,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7955,
+        "declarations": 7960,
         "files": 322
       },
       "entries": [
@@ -607804,6 +607804,43 @@
             ]
           },
           "reason": "WalshCoin.lean § A: every two distinct Walsh products orthogonal under trials p iff p = 1/2; the diagonal inner product is 1 under every probability measure. § G: the Walsh coefficient formula on Z_[2] holds for a measure iff the depth-n Walsh products are orthonormal under it; that hypothesis forces a probability measure.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2d47b666-0b4e-42f1-90a4-62de8f2f5c3b",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.cycle_three_iff",
+            "short": "cycle_three_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.cycle_three_iff",
+            "short": "cycle_three_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: which a have a cycle of length three; the corner cycle of length four (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -672918,6 +672955,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6644d294-d822-4f1b-a08e-d35a2a92ecd1",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.cycle_three_iff_not_square",
+            "short": "cycle_three_iff_not_square"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.cycle_three_iff_not_square",
+            "short": "cycle_three_iff_not_square",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: which a have a cycle of length three; the corner cycle of length four (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "664fa4c4-a3dc-4105-99cd-6663bae099c2",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -691471,6 +691545,43 @@
             ]
           },
           "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "77983461-9f5a-4226-b091-4db0917a8a52",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.three_cycle_iff",
+            "short": "three_cycle_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.three_cycle_iff",
+            "short": "three_cycle_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: which a have a cycle of length three; the corner cycle of length four (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -748814,6 +748925,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "aa849907-7d34-431f-839f-a41e255b8058",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.not_both_square",
+            "short": "not_both_square"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.not_both_square",
+            "short": "not_both_square",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: which a have a cycle of length three; the corner cycle of length four (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "aa8749e8-b923-4403-b448-4c27edbe5633",
           "new": {
@@ -777082,6 +777230,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c25cc18f-9903-4451-a638-981ff392f7e6",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.corner_period",
+            "short": "corner_period"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.corner_period",
+            "short": "corner_period",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: which a have a cycle of length three; the corner cycle of length four (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null

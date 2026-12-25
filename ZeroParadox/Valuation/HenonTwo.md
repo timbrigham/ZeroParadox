@@ -48,16 +48,23 @@ coordinate distances.
   (`quarter_names`).
 - Longer cycles (§ VIII): for `a` a square with `‖a‖ = 4`, some point returns after twelve steps and not before
   (`cycle_twelve`). The proof looks for an orbit that meets the line `x = y` twice, six steps apart, which is one equation
-  in one 2-adic integer, solved by Hensel's lemma. For every `a` with `a - 1` a square, some point returns after three steps
-  and not before (`cycle_three`). For `‖a‖ = 4` with `J a` nonempty, `a` or `a - 1` is a square (`sub_one_square`), so there
-  is always a cycle of length three or twelve.
+  in one 2-adic integer, solved by Hensel's lemma. For every `a`, some point returns after three steps and not before iff
+  `a - 1` is a square (`cycle_three_iff`); the same holds for this formula over any field (`three_cycle_iff`). For
+  `‖a‖ = 4` with `J a` nonempty, that is the case iff `a` is not a square (`cycle_three_iff_not_square`), so there is always
+  a cycle of length three or twelve. For `a = c²` with `c ≠ 0`, the point `(c, c)` returns after four steps and not before
+  (`corner_period`).
 
 `Reading:` INVARIANT. Which of `c` and `-c` is called zero is a choice of labels, and the turn does not depend on it
 (`quarter_names`).
 
-Not proved here: the behaviour of the map for a coefficient of `y` other than `-1`; for `‖a‖ = 4`, the full list of cycle
-lengths, whether `a` is a square (are four and twelve the only ones?) or not; the link to orbits from `turn_square` and
-`swap_nonsquare`, two statements in `ZMod 8` that model how the next term follows from the term before.
+Not proved here:
+
+- the behaviour of the map for a coefficient of `y` other than `-1`;
+- the full list of cycle lengths for `‖a‖ = 4`. When `a` is a square, lengths four and twelve occur and three does not;
+  whether any other length occurs is not decided here. When `a` is not a square and `J a` is nonempty, length three
+  occurs; which other lengths occur is not decided here;
+- the link to orbits from `turn_square` and `swap_nonsquare`, two statements in `ZMod 8` that model how the next term
+  follows from the term before.
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -111,14 +118,36 @@ Cycle lengths:
   proof of Theorem 2.1, p. 101: some polynomial map with 2-adic integer coefficients has a cycle of length `k` on the pairs
   of 2-adic integers iff `k` is `1`, `2`, `3`, `4`, `6`, `8`, `9`, `12`, `16`, `18` or `24`. For `‖a‖ = 4` and `J a`
   nonempty, moving the origin to `(1/2, 1/2)` makes `F a` on `J a` such a map on those pairs, so no cycle of `F a` is longer
-  than `24` (by hand, not in the Lean file). The list says which lengths occur for some map; `cycle_twelve` and
-  `cycle_three` give lengths `12` and `3` for every `F a` that meets their hypotheses.
+  than `24` (by hand, not in the Lean file). The list says which lengths occur for some map, not for which `F a`.
+- D. Sterling, H. R. Dullin and J. D. Meiss, "Homoclinic bifurcations for the Hénon map", arXiv:chao-dyn/9904019, p. 9:
+  over the reals, the two orbits of period three of `(x, y) ↦ (y - k + x², -x)`, written out, created at `k = 1`. Changing
+  the sign of `x` turns that map into `F k`, and one of the two orbits into the orbit of `(t, t)` with `t² = k - 1` that the
+  proof of `three_cycle_iff` uses. H. R. Dullin and A. V. Ivanov, "(Vanishing) twist in the saddle-centre and
+  period-doubling bifurcation", arXiv:nlin/0305033, § 5, p. 16, also have the pair of orbits created at `k = 1`, with a
+  point on the line `x = -y`, which the change of sign turns into `x = y`.
+- G. de Azevedo Silveira, "Rational cycles of periods three and four for quadratic Hénon maps", an unrefereed preprint,
+  github.com/guilhermesilveira/henon-conj4-counterexample at commit `c2a68b3`, Proposition 2.1, p. 3: all cycles of length
+  three of `(x, y) ↦ (y, y² + c + b x)` over the rationals. At `b = -1` they exist iff `c = -1 - r²` for some rational `r`.
+  Changing signs and exchanging the coordinates turns that map into `F (-c)`, so this is `three_cycle_iff` over the
+  rationals. In Lean there, `reproducibility/lean/core/SemanticBridge.lean`: `minus_one_minimal`, a point of least period
+  three at `b = -1`, `c = -1`, and `universal_minimal`, one for each rational `b ≠ -1`.
+- The cycle of length three and its condition are therefore known. Added here are the field, `ℚ_[2]` in `cycle_three_iff`
+  and any field in `three_cycle_iff`, and the Lean statement of the equivalence.
+- The proof of `cycle_twelve` uses the method of symmetric orbits: look for a point fixed by a reversing symmetry that some
+  steps carry to another such point. Sterling, Dullin and Meiss use symmetric orbits for this map over the reals, p. 30: the
+  reversing symmetry is `(x, y) ↦ (-y, -x)`, which the change of sign above turns into the exchange of coordinates
+  (`flip_F`), and a periodic symmetric orbit has exactly two points on the fixed sets of the symmetry and its companion.
+  J. A. G. Roberts and F. Vivaldi, "A combinatorial model for reversible rational maps over finite fields",
+  arXiv:0905.4135, pp. 1–2, state reversibility over any field, with the area-preserving Hénon map as an example, and count
+  symmetric cycles over finite fields. For the origin of reversibility they cite, among others, R. De Vogelaere, "On the
+  structure of symmetric periodic solutions of conservative systems, with applications", in Contributions to the Theory of
+  Nonlinear Oscillations IV, Princeton (1958), 53–84 (not read).
 - P. S. Casas and R. Ramírez-Ros, "Classification of symmetric periodic trajectories in ellipsoidal billiards",
-  arXiv:1203.6188, Theorem 1 (c) (i), p. 4, which they call an old result: for a map that is the composition of two
-  involutions, an orbit is periodic with period `2k` and symmetric under them iff it has a point in the fixed set of one of
-  them that `k` steps carry into the same fixed set. The proof of `cycle_twelve` is a case of this method: the involution is
-  the exchange of coordinates (`flip_F`), its fixed set is the line `x = y`, and `k = 6`. That no smaller number of steps
-  returns the point is a separate step there.
+  arXiv:1203.6188, Theorem 1 (c) (i), p. 4, which they call an old result: for a diffeomorphism of a manifold that is the
+  composition of two involutions, an orbit is symmetric under them with period `2k` iff it has a point in the fixed set of
+  one of them that `k` steps carry into the same fixed set. `F a` over `ℚ_[2]` is outside that setting, and `cycle_twelve`
+  does not rest on the theorem. Its proof has the same form: the involution is the exchange of coordinates, its fixed set
+  is the line `x = y`, and `k = 6`. That no smaller number of steps returns the point is a separate step there.
 - M. Kang, arXiv:2310.07404: a cycle of a polynomial map of the plane with integer coefficients, through an integer point,
   has length at most `24`. In Lean: google-deepmind/formal-papers-2023 at commit `b881300`, `arxiv/2310.07404`,
   `primitivePeriod_affinePlane_le_twentyFour`; and `twoAdic_plane_period_ne_eight`: if such a map fixes the origin modulo 2
