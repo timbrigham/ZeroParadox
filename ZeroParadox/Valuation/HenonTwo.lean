@@ -15,10 +15,10 @@ That sounds a lot like our four point pole representation. There was a grain or 
 
 ---
 ## Formal Overview (AI-assisted)
-`F a (x, y) = (a - y - x², x)` over `ℚ_[2]`, and `J a`, the points whose full orbit is bounded.
-§ I squares; § II orbits; § III `compact_J`, `full_shift`, `nonempty_iff`; § IV by size `J_four`, `J_four_empty`,
-`J_two_empty`, `J_small`, `S_isometry`; for every `a` `shift_iff`, `isometry_iff_not_shift`, `three_cases`; § V `full_turn`;
-§ VI the four corners, `F_cornerPt`, `flip_F`; § VII `horseshoe_coords`. Credits and what is not proved: `HenonTwo.md`.
+`F a (x, y) = (a - y - x², x)` over `ℚ_[2]`, and `J a`, the points whose full orbit is bounded. § I squares; § II orbits;
+§ III `compact_J`, `full_shift`, `nonempty_iff`; § IV by size `J_four`, `J_four_empty`, `J_two_empty`, `J_small`, `S_isometry`;
+for every `a` `shift_iff`, `isometry_iff_not_shift`, `three_cases`; § V `full_turn`; § VI the four corners, `F_cornerPt`,
+`flip_F`; § VII `horseshoe_coords`; § VIII `cycle_twelve`, `cycle_three_iff`. Credits and what is not proved: `HenonTwo.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -488,7 +488,7 @@ theorem full_shift (hc : 4 ≤ ‖c‖) :
 
 end
 
-/-- `Statement:` four steps return a point whose coordinates are `c` or `-c`, for every `c`. -/
+/-- `Statement:` for `a = c²`, with any `c`, four steps return each point whose coordinates are `c` or `-c`. -/
 theorem corner_fix {c : ℚ_[2]} {z : ℚ_[2] × ℚ_[2]} (h1 : z.1 = c ∨ z.1 = -c) (h2 : z.2 = c ∨ z.2 = -c) :
     (F (c ^ 2) ^ (4 : ℤ)) z = z := by
   have stp : ∀ s t : ℚ_[2], (s = c ∨ s = -c) → F (c ^ 2) (s, t) = (-t, s) := fun s t hs => by
@@ -1219,6 +1219,387 @@ theorem horseshoe_size {α β : ℚ_[2]} (hα : ‖α‖ ≤ 2) (hβ : ‖β‖ 
     rw [norm_div, norm_mul, hβ, n2, div_inv_eq_mul]; linarith
   rw [Padic.add_eq_max_of_ne (by rw [h1]; linarith), h1, max_eq_left (by linarith)]
 
+/-! ### § VIII. Cycles of length twelve, three and four -/
+
+section Cycles
+
+section Alg
+variable {A B : Type*} [CommRing A] [CommRing B]
+
+/-! With `a = t² + e` and `u = 2t`, the orbit of `(t, t)` under `F a` has, at times one to six, first coordinates `e - t`,
+`-t + e s2`, `t + e s3`, `t + e s4`, `-t + e s5`, `-t + e s6` (computed inside `cycle_twelve`). `d2` to `d6` are the
+derivatives of `s2` to `s6`, with `e'` and `u'` for those of `e` and `u`; `deriv_s` states this for `d5` and `d6`. -/
+def s2 (e u : A) : A := u + 1 - e
+def s3 (e u : A) : A := u * s2 e u - e * s2 e u ^ 2
+def s4 (e u : A) : A := 1 - s2 e u - u * s3 e u - e * s3 e u ^ 2
+def s5 (e u : A) : A := 1 - s3 e u - u * s4 e u - e * s4 e u ^ 2
+def s6 (e u : A) : A := 1 - s4 e u + u * s5 e u - e * s5 e u ^ 2
+def d2 (_e _u e' u' : A) : A := u' - e'
+def d3 (e u e' u' : A) : A := u' * s2 e u + u * d2 e u e' u' - (e' * s2 e u ^ 2 + e * (2 * s2 e u * d2 e u e' u'))
+def d4 (e u e' u' : A) : A := - d2 e u e' u' - (u' * s3 e u + u * d3 e u e' u') - (e' * s3 e u ^ 2 + e * (2 * s3 e u * d3 e u e' u'))
+def d5 (e u e' u' : A) : A := - d3 e u e' u' - (u' * s4 e u + u * d4 e u e' u') - (e' * s4 e u ^ 2 + e * (2 * s4 e u * d4 e u e' u'))
+def d6 (e u e' u' : A) : A := - d4 e u e' u' + (u' * s5 e u + u * d5 e u e' u') - (e' * s5 e u ^ 2 + e * (2 * s5 e u * d5 e u e' u'))
+
+theorem map_s (f : A →+* B) (e u : A) : f (s2 e u) = s2 (f e) (f u) ∧ f (s3 e u) = s3 (f e) (f u) ∧
+    f (s4 e u) = s4 (f e) (f u) ∧ f (s5 e u) = s5 (f e) (f u) ∧ f (s6 e u) = s6 (f e) (f u) := by
+  have m2 : f (s2 e u) = s2 (f e) (f u) := by simp [s2]
+  have m3 : f (s3 e u) = s3 (f e) (f u) := by simp [s3, m2]
+  have m4 : f (s4 e u) = s4 (f e) (f u) := by simp [s4, m2, m3]
+  have m5 : f (s5 e u) = s5 (f e) (f u) := by simp [s5, m3, m4]
+  exact ⟨m2, m3, m4, m5, by simp [s6, m4, m5]⟩
+
+theorem map_d (f : A →+* B) (e u e' u' : A) : f (d5 e u e' u') = d5 (f e) (f u) (f e') (f u') ∧
+    f (d6 e u e' u') = d6 (f e) (f u) (f e') (f u') := by
+  obtain ⟨m2, m3, m4, m5, -⟩ := map_s f e u
+  have q2 : f (d2 e u e' u') = d2 (f e) (f u) (f e') (f u') := by simp [d2]
+  have q3 : f (d3 e u e' u') = d3 (f e) (f u) (f e') (f u') := by simp [map_ofNat, d3, q2, m2]
+  have q4 : f (d4 e u e' u') = d4 (f e) (f u) (f e') (f u') := by simp [map_ofNat, d4, q2, q3, m3]
+  have q5 : f (d5 e u e' u') = d5 (f e) (f u) (f e') (f u') := by simp [map_ofNat, d5, q3, q4, m4]
+  exact ⟨q5, by simp [map_ofNat, d6, q4, q5, m5]⟩
+
+theorem deriv_s (E U : A[X]) : derivative (s5 E U) = d5 E U (derivative E) (derivative U) ∧
+    derivative (s6 E U) = d6 E U (derivative E) (derivative U) := by
+  have c2 : (C 2 : A[X]) = 2 := map_ofNat C 2
+  have D2 : derivative (s2 E U) = d2 E U (derivative E) (derivative U) := by simp [s2, d2]
+  have D3 : derivative (s3 E U) = d3 E U (derivative E) (derivative U) := by
+    rw [s3, derivative_sub, derivative_mul, derivative_mul, derivative_pow, D2, d3]; simp [c2]
+  have D4 : derivative (s4 E U) = d4 E U (derivative E) (derivative U) := by
+    rw [s4, derivative_sub, derivative_sub, derivative_sub, derivative_mul, derivative_mul, derivative_pow, D3, D2, d4]
+    simp [c2]
+  have D5 : derivative (s5 E U) = d5 E U (derivative E) (derivative U) := by
+    rw [s5, derivative_sub, derivative_sub, derivative_sub, derivative_mul, derivative_mul, derivative_pow, D4, D3, d5]
+    simp [c2]
+  refine ⟨D5, ?_⟩
+  rw [s6, derivative_sub, derivative_add, derivative_sub, derivative_mul, derivative_mul, derivative_pow, D5, D4, d6]
+  simp [c2]
+
+end Alg
+
+/-! In `ZMod 8`, with `e = m² + m - j² - j` and `u = 2j + 1`: for every `m` some `j` has `s5 = s6` and `2 (d5 - d6) = 4`, at
+`e' = -2j - 1` and `u' = 2`, the derivatives in `j` (`root_mod8`); `s5 = s6` forces `e ≠ 0` (`four_mod8`); no multiple of `e` is `u` (`six_mod8`). -/
+
+theorem root_mod8 : ∀ m : ZMod 8, ∃ j : ZMod 8, s5 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) = s6 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) ∧
+    2 * (d5 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) (-(2 * j) - 1) 2 - d6 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) (-(2 * j) - 1) 2) = 4 := by
+  decide
+
+theorem four_mod8 : ∀ m j : ZMod 8, m ^ 2 + m - j ^ 2 - j = 0 → s5 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) ≠ s6 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) := by
+  decide
+
+theorem six_mod8 : ∀ m j s : ZMod 8, (m ^ 2 + m - j ^ 2 - j) * s ≠ 2 * j + 1 := by decide
+
+/-- `Statement:` some ring homomorphism from the 2-adic integers onto `ZMod 8` has as kernel the elements of size at most
+`1/8`. -/
+theorem hom8 : ∃ r : ℤ_[2] →+* ZMod 8, Function.Surjective r ∧ ∀ x, r x = 0 ↔ ‖x‖ ≤ 1 / 8 :=
+  ⟨PadicInt.toZModPow 3, ZMod.ringHom_surjective _, fun x => by
+    rw [← RingHom.mem_ker, PadicInt.ker_toZModPow, ← PadicInt.norm_le_pow_iff_mem_span_pow]; norm_num⟩
+
+attribute [local irreducible] s2 s3 s4 s5 s6 d2 d3 d4 d5 d6
+
+/-- `Statement:` for every 2-adic integer `m`, some 2-adic integer `j` gives `s5 = s6` at `e = m² + m - j² - j`, `u = 2j + 1`.
+`Reading:` with `a = (m + 1/2)²` and `t = j + 1/2`, terms five and six of the orbit of `(t, t)` are equal. -/
+theorem twelve_root (m : ℤ_[2]) : ∃ j : ℤ_[2], s5 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) = s6 (m ^ 2 + m - j ^ 2 - j) (2 * j + 1) := by
+  obtain ⟨r, rs, r0⟩ := hom8
+  obtain ⟨j, h1, h2⟩ := root_mod8 (r m)
+  obtain ⟨i, rfl⟩ : ∃ i, r i = j := rs j
+  let E : ℤ_[2][X] := C m ^ 2 + C m - X ^ 2 - X
+  let U : ℤ_[2][X] := 2 * X + 1
+  have c2 : (C 2 : ℤ_[2][X]) = 2 := map_ofNat C 2
+  have hE : derivative E = -(2 * X) - 1 := by
+    simp only [E, ← C_pow, derivative_sub, derivative_add, derivative_C, derivative_X_pow, derivative_X]; simp [c2]
+  have hU : derivative U = 2 := by simp [U, ← c2]
+  have ev : ∀ z : ℤ_[2], aeval z (s5 E U - s6 E U) = s5 (m ^ 2 + m - z ^ 2 - z) (2 * z + 1) - s6 (m ^ 2 + m - z ^ 2 - z) (2 * z + 1) := fun z => by
+    rw [coe_aeval_eq_eval, eval_sub, ← coe_evalRingHom, (map_s _ _ _).2.2.2.1, (map_s _ _ _).2.2.2.2]; simp [E, U]
+  have dv : aeval i (derivative (s5 E U - s6 E U)) = d5 (m ^ 2 + m - i ^ 2 - i) (2 * i + 1) (-(2 * i) - 1) 2 - d6 (m ^ 2 + m - i ^ 2 - i) (2 * i + 1) (-(2 * i) - 1) 2 := by
+    rw [derivative_sub, (deriv_s _ _).1, (deriv_s _ _).2, hE, hU, coe_aeval_eq_eval, eval_sub, ← coe_evalRingHom, (map_d _ _ _ _ _).1, (map_d _ _ _ _ _).2]; simp [E, U]
+  have k1 : ‖aeval i (s5 E U - s6 E U)‖ ≤ 1 / 8 := by
+    rw [ev, ← r0, map_sub, (map_s _ _ _).2.2.2.1, (map_s _ _ _).2.2.2.2, sub_eq_zero]; simpa [map_ofNat] using h1
+  have k2 : ‖aeval i (derivative (s5 E U - s6 E U))‖ = 1 / 2 := by
+    rw [dv]
+    set D := d5 (m ^ 2 + m - i ^ 2 - i) (2 * i + 1) (-(2 * i) - 1) 2 - d6 (m ^ 2 + m - i ^ 2 - i) (2 * i + 1) (-(2 * i) - 1) 2 with hD
+    have : ‖2 * D - 4‖ ≤ 1 / 8 := by
+      rw [← r0, map_sub, map_mul, hD, map_sub, (map_d _ _ _ _ _).1, (map_d _ _ _ _ _).2, sub_eq_zero]
+      simpa [map_ofNat] using h2
+    have h4 : ‖(4 : ℤ_[2])‖ = 1 / 4 := by
+      rw [show (4 : ℤ_[2]) = 2 * 2 by norm_num, norm_mul, norm_two']; norm_num
+    have h5 : ‖2 * D‖ = 1 / 4 := by
+      have := PadicInt.norm_add_eq_max_of_ne (q := 2 * D - 4) (r := 4) (by rw [h4]; intro h; linarith)
+      rw [sub_add_cancel, h4, max_eq_right (by linarith)] at this
+      exact this
+    rw [norm_mul, norm_two'] at h5; linarith
+  obtain ⟨z, hz, -⟩ := hensels_lemma (F := s5 E U - s6 E U) (a := i) (by rw [k2]; linarith)
+  exact ⟨z, by rw [ev, sub_eq_zero] at hz; exact hz⟩
+
+theorem F_step {a x y w : ℚ_[2]} (h : w = a - y - x ^ 2) : F a (x, y) = (w, x) := by rw [h]; rfl
+
+/-- `Statement:` for `a` a square with `‖a‖ = 4`, some point returns after twelve steps and not before. -/
+theorem cycle_twelve {a : ℚ_[2]} (ha : ‖a‖ = 4) (hs : IsSquare a) : ∃ z, Function.minimalPeriod (F a) z = 12 := by
+  obtain ⟨c, hc⟩ := hs
+  have hc2 : ‖c‖ = 2 := by
+    rw [hc, norm_mul] at ha; nlinarith [norm_nonneg c]
+  obtain ⟨m, hm⟩ := half_odd.1 hc2
+  obtain ⟨j, hj⟩ := twelve_root m
+  let f : ℤ_[2] →+* ℚ_[2] := PadicInt.Coe.ringHom
+  have inj : Function.Injective f := Subtype.val_injective
+  set e : ℤ_[2] := m ^ 2 + m - j ^ 2 - j with he
+  set E : ℚ_[2] := f e with hE
+  set t : ℚ_[2] := f j + 1 / 2 with ht
+  have hu : f (2 * j + 1) = 2 * t := by rw [map_add, map_mul, map_ofNat, map_one, ht]; ring
+  have h56 : s5 E (2 * t) = s6 E (2 * t) := by rw [← hu, hE, ← (map_s f _ _).2.2.2.1, ← (map_s f _ _).2.2.2.2, hj]
+  have hm' : 2 * c = 1 + 2 * f m := hm
+  have hEe : E = f m ^ 2 + f m - f j ^ 2 - f j := by simp [hE, he]
+  have hat : a = t ^ 2 + E := by
+    rw [hEe, ht, hc]; linear_combination (1 / 4 * (2 * c + 1 + 2 * f m)) * hm'
+  obtain ⟨r, rs, r0⟩ := hom8
+  have E0 : E ≠ 0 := fun h => by
+    have h0 : e = 0 := inj (by rw [map_zero]; exact h)
+    refine four_mod8 (r m) (r j) ?_ ?_
+    · have := congrArg r h0; simpa [he, map_ofNat] using this
+    · have := congrArg r hj; rw [(map_s _ _ _).2.2.2.1, (map_s _ _ _).2.2.2.2] at this; simpa [he, map_ofNat] using this
+  have g1 : F a (t, t) = (E - t, t) := F_step (by linear_combination -hat)
+  have g2 : F a (E - t, t) = (-t + E * s2 E (2 * t), E - t) := F_step (by rw [s2]; linear_combination -hat)
+  have g3 : F a (-t + E * s2 E (2 * t), E - t) = (t + E * s3 E (2 * t), -t + E * s2 E (2 * t)) :=
+    F_step (by rw [s3]; linear_combination -hat)
+  have g4 : F a (t + E * s3 E (2 * t), -t + E * s2 E (2 * t)) = (t + E * s4 E (2 * t), t + E * s3 E (2 * t)) :=
+    F_step (by rw [s4]; linear_combination -hat)
+  have g5 : F a (t + E * s4 E (2 * t), t + E * s3 E (2 * t)) = (-t + E * s5 E (2 * t), t + E * s4 E (2 * t)) :=
+    F_step (by rw [s5]; linear_combination -hat)
+  have g6 : F a (-t + E * s5 E (2 * t), t + E * s4 E (2 * t)) = (-t + E * s5 E (2 * t), -t + E * s5 E (2 * t)) := by
+    refine F_step ?_
+    conv_lhs => rw [h56]
+    rw [s6]; linear_combination -hat
+  have back : ∀ x y w : ℚ_[2], F a (x, y) = (w, x) → F a (x, w) = (y, x) := fun x y w h => by
+    have h1 : a - y - x ^ 2 = w := congrArg Prod.fst h
+    exact F_step (by linear_combination -h1)
+  have b7 := back _ _ _ g6
+  have b8 := back _ _ _ g5
+  have b9 := back _ _ _ g4
+  have b10 := back _ _ _ g3
+  have b11 := back _ _ _ g2
+  have b12 := back _ _ _ g1
+  have it4 : (F a)^[4] (t, t) = (t + E * s4 E (2 * t), t + E * s3 E (2 * t)) := by
+    show F a (F a (F a (F a (t, t)))) = _
+    rw [g1, g2, g3, g4]
+  have it6 : (F a)^[6] (t, t) = (-t + E * s5 E (2 * t), -t + E * s5 E (2 * t)) := by
+    rw [show 6 = 2 + 4 from rfl, Function.iterate_add_apply, it4]
+    show F a (F a _) = _
+    rw [g5, g6]
+  have it12 : (F a)^[12] (t, t) = (t, t) := by
+    rw [show 12 = 6 + 6 from rfl, Function.iterate_add_apply, it6]
+    show F a (F a (F a (F a (F a (F a _))))) = _
+    rw [b7, b8, b9, b10, b11, b12]
+  have no4 : (F a)^[4] (t, t) ≠ (t, t) := fun h => by
+    rw [it4] at h
+    have p4 : s4 E (2 * t) = 0 := by
+      have := (Prod.ext_iff.1 h).1
+      exact (mul_eq_zero.1 (add_eq_left.1 this)).resolve_left E0
+    have p3 : s3 E (2 * t) = 0 := by
+      have := (Prod.ext_iff.1 h).2
+      exact (mul_eq_zero.1 (add_eq_left.1 this)).resolve_left E0
+    rw [s4, p3, s2] at p4
+    have q : e * 1 = 2 * j + 1 := inj (by rw [hu, mul_one]; linear_combination p4)
+    have := congrArg r q
+    exact six_mod8 (r m) (r j) 1 (by simpa [he, map_ofNat] using this)
+  have no6 : (F a)^[6] (t, t) ≠ (t, t) := fun h => by
+    rw [it6] at h
+    have h1 : -t + E * s5 E (2 * t) = t := (Prod.ext_iff.1 h).1
+    have q : e * s5 e (2 * j + 1) = 2 * j + 1 := inj (by rw [map_mul, (map_s f _ _).2.2.2.1, hu]; linear_combination h1)
+    have := congrArg r q
+    exact six_mod8 (r m) (r j) (r (s5 e (2 * j + 1))) (by simpa [he, map_ofNat] using this)
+  refine ⟨(t, t), ?_⟩
+  have hd : Function.minimalPeriod (F a) (t, t) ∣ 12 := Function.IsPeriodicPt.minimalPeriod_dvd it12
+  have n4 : ¬ Function.minimalPeriod (F a) (t, t) ∣ 4 := fun h => no4 ((Function.isPeriodicPt_iff_minimalPeriod_dvd).2 h)
+  have n6 : ¬ Function.minimalPeriod (F a) (t, t) ∣ 6 := fun h => no6 ((Function.isPeriodicPt_iff_minimalPeriod_dvd).2 h)
+  generalize Function.minimalPeriod (F a) (t, t) = n at hd n4 n6
+  have := Nat.le_of_dvd (by norm_num) hd
+  interval_cases n <;> revert hd n4 n6 <;> decide
+
+/-- `Statement:` over any field, `(x, y) ↦ (a - y - x², x)` has a point of least period three iff `a - 1` is a square. -/
+theorem three_cycle_iff {K : Type*} [Field K] {a : K} :
+    (∃ z, Function.minimalPeriod (fun p : K × K => (a - p.2 - p.1 ^ 2, p.1)) z = 3) ↔ IsSquare (a - 1) := by
+  set G : K × K → K × K := fun p => (a - p.2 - p.1 ^ 2, p.1) with hG
+  have st : ∀ {x y w : K}, w = a - y - x ^ 2 → G (x, y) = (w, x) := fun e => by rw [hG, e]
+  refine ⟨fun ⟨⟨x, y⟩, hz⟩ => ?_, fun hs => ?_⟩
+  · have h3 : G (G (G (x, y))) = (x, y) := by
+      have : G^[3] (x, y) = (x, y) := by rw [← hz]; exact Function.iterate_minimalPeriod
+      exact this
+    have h1 : G (x, y) ≠ (x, y) := fun h => by
+      have := Function.minimalPeriod_eq_one_iff_isFixedPt.2 h
+      omega
+    obtain ⟨w, hw⟩ : ∃ w, w = a - y - x ^ 2 := ⟨_, rfl⟩
+    rw [st hw] at h3 h1
+    obtain ⟨p, q⟩ := Prod.ext_iff.1 h3
+    simp only [hG] at p q
+    rw [q] at p
+    have k1 : (w - x) * (w + x - 1) = 0 := by linear_combination -hw - q
+    have k2 : (x - y) * (x + y - 1) = 0 := by linear_combination hw + p
+    rcases mul_eq_zero.1 k1 with h | h
+    · rcases mul_eq_zero.1 k2 with h' | h'
+      · exact absurd (Prod.ext (sub_eq_zero.1 h) (sub_eq_zero.1 h')) h1
+      · exact ⟨w, by linear_combination q + h'⟩
+    · exact ⟨y, by linear_combination p + h⟩
+  · obtain ⟨t, ht, h⟩ : ∃ t : K, a - 1 = t ^ 2 ∧ 1 - t ≠ t := by
+      obtain ⟨t, ht⟩ := hs
+      by_cases h : 1 - t = t
+      · refine ⟨-t, by rw [ht]; ring, fun h' => one_ne_zero (α := K) ?_⟩
+        have h2 : (2 : K) = 0 := by linear_combination h + h'
+        linear_combination h + t * h2
+      · exact ⟨t, by rw [ht]; ring, h⟩
+    have e1 : G (t, t) = (1 - t, t) := st (by linear_combination -ht)
+    have e2 : G (1 - t, t) = (t, 1 - t) := st (by linear_combination -ht)
+    have e3 : G (t, 1 - t) = (t, t) := st (by linear_combination -ht)
+    have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+    refine ⟨(t, t), Function.minimalPeriod_eq_prime (p := 3) ?_ ?_⟩
+    · show G (G (G (t, t))) = _
+      rw [e1, e2, e3]
+    · intro H
+      have H : G (t, t) = (t, t) := H
+      rw [e1] at H
+      exact h (Prod.ext_iff.1 H).1
+
+/-- `Statement:` for every `a` in `ℚ_[2]`, some point has least period three under `F a` iff `a - 1` is a square. -/
+theorem cycle_three_iff {a : ℚ_[2]} : (∃ z, Function.minimalPeriod (F a) z = 3) ↔ IsSquare (a - 1) :=
+  three_cycle_iff
+
+/-- `Statement:` for every `a` with `a - 1` a square, some point returns after three steps and not before. -/
+theorem cycle_three {a : ℚ_[2]} (hs : IsSquare (a - 1)) : ∃ z, Function.minimalPeriod (F a) z = 3 :=
+  cycle_three_iff.2 hs
+
+/-- `Statement:` for `‖a‖ = 4` with `J a` nonempty: if `a` is not a square, `a - 1` is, so `cycle_three` applies. -/
+theorem sub_one_square {a : ℚ_[2]} (ha : ‖a‖ = 4) (hJ : (J a).Nonempty) (hs : ¬ IsSquare a) : IsSquare (a - 1) := by
+  have key : ∀ (b : ℚ_[2]) (i : ℤ_[2]), 4 * b = 1 + 8 * (i : ℚ_[2]) → IsSquare b := fun b i hb => by
+    have h8 : ‖8 * i‖ ≤ 1 / 8 := by
+      rw [show (8 : ℤ_[2]) = 2 * 2 * 2 by norm_num, norm_mul, norm_mul, norm_mul, norm_two']
+      linarith [PadicInt.norm_le_one i]
+    obtain ⟨z, hz⟩ := sq_one_add h8
+    have h : (z : ℚ_[2]) ^ 2 = 1 + 8 * (i : ℚ_[2]) := by exact_mod_cast congrArg (Subtype.val) hz
+    exact ⟨z / 2, by linear_combination (1 / 4) * hb - (1 / 4) * h⟩
+  rcases four_cases ha with ⟨k, hk⟩ | ⟨k, hk⟩
+  · rcases even_or k with ⟨i, rfl⟩ | ⟨i, hi⟩
+    · refine absurd (key a i ?_) hs
+      push_cast at hk; rw [coe_two'] at hk; linear_combination hk
+    · refine key _ (i - 1) ?_
+      have h : (k : ℚ_[2]) + 1 = 2 * (i : ℚ_[2]) := by exact_mod_cast congrArg (Subtype.val) hi
+      push_cast; linear_combination hk + 4 * h
+  · rw [J_four_empty k hk] at hJ; exact absurd hJ Set.not_nonempty_empty
+
+/-- `Statement:` for `‖a‖ = 4`, `a` and `a - 1` are not both squares. -/
+theorem not_both_square {a : ℚ_[2]} (ha : ‖a‖ = 4) (h1 : IsSquare a) : ¬ IsSquare (a - 1) := by
+  rintro ⟨d, hd⟩
+  obtain ⟨c, hc⟩ := h1
+  have sz : ∀ {u v : ℚ_[2]}, ‖u‖ = 4 → u = v * v → ‖v‖ = 2 := fun {u v} hu h => by
+    rw [h, norm_mul] at hu; nlinarith [norm_nonneg v]
+  have n1 : ‖a - 1‖ = 4 := by
+    have h := Padic.add_eq_max_of_ne (p := 2) (q := a) (r := -1) (by rw [ha, norm_neg, norm_one]; norm_num)
+    rw [ha, norm_neg, norm_one] at h
+    rw [sub_eq_add_neg, h]; norm_num
+  have nc := sz ha hc
+  have nd := sz n1 hd
+  have pn : ‖c - d‖ * ‖c + d‖ = 1 := by
+    rw [← norm_mul, show (c - d) * (c + d) = 1 by linear_combination hd - hc, norm_one]
+  have b1 : ‖c + d‖ ≤ 1 := by have := add_half (nc.trans nd.symm); rw [nc] at this; linarith
+  have b2 : ‖c - d‖ ≤ 1 := by
+    have := add_half (u := c) (v := -d) (by rw [norm_neg, nc, nd])
+    rw [nc] at this; rw [sub_eq_add_neg]; linarith
+  obtain ⟨v, hv, h⟩ := near_c nd nc
+  rcases hv with rfl | rfl
+  · nlinarith [norm_nonneg (c + v), norm_nonneg (c - v)]
+  · rw [sub_neg_eq_add] at h
+    nlinarith [norm_nonneg (c + d), norm_nonneg (c - d)]
+
+/-- `Statement:` for `‖a‖ = 4` with `J a` nonempty, some point has least period three iff `a` is not a square. -/
+theorem cycle_three_iff_not_square {a : ℚ_[2]} (ha : ‖a‖ = 4) (hJ : (J a).Nonempty) :
+    (∃ z, Function.minimalPeriod (F a) z = 3) ↔ ¬ IsSquare a :=
+  cycle_three_iff.trans ⟨fun h h' => not_both_square ha h' h, sub_one_square ha hJ⟩
+
+/-- `Statement:` for `c ≠ 0`, the point `(c, c)` has least period four under `F (c ^ 2)`. -/
+theorem corner_period {c : ℚ_[2]} (hc : c ≠ 0) : Function.minimalPeriod (F (c ^ 2)) (c, c) = 4 := by
+  refine Function.minimalPeriod_eq_prime_pow (p := 2) (k := 1) (fun h => ?_) (corner_fix (Or.inl rfl) (Or.inl rfl))
+  have h : (F (c ^ 2))^[2] (c, c) = (c, c) := h
+  simp [Function.iterate_succ, F] at h
+  exact hc (self_eq_neg.1 h.symm)
+
+/-- `Statement:` for `a = c²` with `‖c‖ = 2`, a periodic point of `F a` has least period four and coordinates `c` or `-c`, or
+its least period is a multiple of twelve. -/
+theorem period_four_or_twelve {c : ℚ_[2]} (hc : ‖c‖ = 2) {z : ℚ_[2] × ℚ_[2]} (hz : z ∈ Function.periodicPts (F (c ^ 2))) :
+    (Function.minimalPeriod (F (c ^ 2)) z = 4 ∧ (z.1 = c ∨ z.1 = -c) ∧ (z.2 = c ∨ z.2 = -c)) ∨
+      12 ∣ Function.minimalPeriod (F (c ^ 2)) z := by
+  have hk := Function.minimalPeriod_pos_of_mem_periodicPts hz
+  have per : (F (c ^ 2))^[Function.minimalPeriod (F (c ^ 2)) z] z = z := Function.iterate_minimalPeriod
+  have hJ : z ∈ J (c ^ 2) := mem_J_of_return hk.ne' per
+  obtain ⟨w, h1, h2, hN, h4, t4, t12⟩ := full_turn hc hJ
+  have hw : w ∈ J (c ^ 2) := mem_J_of_return four_ne_zero h4
+  set f := F (c ^ 2) with hf
+  set k := Function.minimalPeriod f z with hkd
+  -- two steps turn `w` into `-w`, at distance `1`
+  have w2 : (f^[2] w).1 = -w.1 := by
+    show c ^ 2 - w.1 - (c ^ 2 - w.2 - w.1 ^ 2) ^ 2 = -w.1
+    have e1 : w.1 ^ 2 = c ^ 2 := by rcases h1 with h | h <;> rw [h]; ring
+    have e2 : w.2 ^ 2 = c ^ 2 := by rcases h2 with h | h <;> rw [h]; ring
+    rw [e1]; linear_combination -e2
+  have w1 : ‖w.1 - -w.1‖ = 1 := by
+    rw [sub_neg_eq_add, ← two_mul, norm_mul, n2]
+    rcases h1 with h | h <;> simp [h, hc]
+  by_cases hzw : z = w
+  · subst hzw
+    refine Or.inl ⟨Function.minimalPeriod_eq_prime_pow (p := 2) (k := 1) (fun h => ?_) h4, h1, h2⟩
+    have h : f^[2] z = z := h
+    rw [← w2, h, sub_self, norm_zero] at w1
+    exact zero_ne_one w1
+  right
+  have hd : 0 < ‖z - w‖ := norm_pos_iff.2 (sub_ne_zero.2 hzw)
+  have iso : ∀ (n : ℕ) {p q}, p ∈ J (c ^ 2) → q ∈ J (c ^ 2) → ‖f^[n] p - f^[n] q‖ = ‖p - q‖ := fun n p q hp hq => by
+    have e : ∀ r : J (c ^ 2), ((S (c ^ 2))^[n] r : ℚ_[2] × ℚ_[2]) = f^[n] r :=
+      Function.Semiconj.iterate_right (f := Subtype.val) (ga := S (c ^ 2)) (fun _ => rfl) n
+    have i : Isometry (S (c ^ 2)) := S_isometry (by rw [norm_pow, hc]; norm_num)
+    have := (n.rec isometry_id (fun _ h => h.comp i) : Isometry (S (c ^ 2))^[n]).dist_eq ⟨p, hp⟩ ⟨q, hq⟩
+    rwa [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm, e, e] at this
+  have tri : ∀ p q : ℚ_[2] × ℚ_[2], ‖p + q‖ ≤ max ‖p‖ ‖q‖ := fun p q => max_le
+    ((Padic.nonarchimedean p.1 q.1).trans (max_le_max (norm_fst_le p) (norm_fst_le q)))
+    ((Padic.nonarchimedean p.2 q.2).trans (max_le_max (norm_snd_le p) (norm_snd_le q)))
+  have mul : ∀ n i : ℕ, ‖f^[n] z - z‖ ≤ ‖z - w‖ / 2 → ‖f^[n * i] z - z‖ ≤ ‖z - w‖ / 2 := fun n i hn => by
+    induction i with
+    | zero => simpa using (half_pos hd).le
+    | succ i ih =>
+      have e : f^[n * (i + 1)] z = f^[n * i] (f^[n] z) := by rw [mul_add_one, Function.iterate_add_apply]
+      have hm : f^[n] z ∈ J (c ^ 2) := by
+        refine mem_J_of_return hk.ne' ?_
+        show f^[k] (f^[n] z) = f^[n] z
+        rw [← Function.iterate_add_apply, add_comm, Function.iterate_add_apply, per]
+      have := tri (f^[n * i] (f^[n] z) - f^[n * i] z) (f^[n * i] z - z)
+      rw [sub_add_sub_cancel, iso _ hm hJ] at this
+      rw [e]; exact this.trans (max_le hn ih)
+  -- the greatest common divisor of twelve and the period moves `z` by at most half its distance from `w`
+  have hg : ‖f^[Nat.gcd 12 k] z - z‖ ≤ ‖z - w‖ / 2 := by
+    rcases (Nat.gcd_le_right 12 hk).lt_or_eq with h | h
+    · obtain ⟨m, -, hm⟩ := Nat.exists_mul_mod_eq_gcd h
+      rw [← hm, Function.iterate_mod_minimalPeriod_eq]
+      exact mul 12 m t12
+    · rw [h, per, sub_self, norm_zero]; positivity
+  have n4 : ¬ Nat.gcd 12 k ∣ 4 := fun ⟨i, hi⟩ => by
+    have := mul _ i hg
+    rw [← hi, show ‖f^[4] z - z‖ = ‖z - w‖ from t4] at this
+    linarith
+  have n6 : ¬ Nat.gcd 12 k ∣ 6 := fun ⟨i, hi⟩ => by
+    have h6 := mul _ i hg
+    rw [← hi] at h6
+    have e : f^[6] w = f^[2] w := congrArg f^[2] (show f^[4] w = w from h4)
+    have a1 := tri (z - f^[6] z) (f^[6] z - f^[6] w)
+    have a2 := tri (w - z) (z - f^[6] w)
+    rw [sub_add_sub_cancel, iso 6 hJ hw, norm_sub_rev z (f^[6] z)] at a1
+    rw [sub_add_sub_cancel, norm_sub_rev w z] at a2
+    have a3 := norm_fst_le (w - f^[6] w)
+    rw [Prod.fst_sub, e, w2, w1, ← e] at a3
+    have := a3.trans (a2.trans (max_le hN (a1.trans (max_le (h6.trans (by linarith)) hN))))
+    norm_num at this
+  have hdv := Nat.gcd_dvd_left 12 k
+  have h12 : Nat.gcd 12 k = 12 := by
+    generalize Nat.gcd 12 k = g at hdv n4 n6
+    have := Nat.le_of_dvd (by norm_num) hdv
+    interval_cases g <;> revert hdv n4 n6 <;> decide
+  exact h12 ▸ Nat.gcd_dvd_right 12 k
+
+end Cycles
+
 end ZeroParadox.HenonTwo
 
 section PurityCheck
@@ -1332,5 +1713,33 @@ open ZeroParadox.HenonTwo
 #print axioms swap_nonsquare
 #print axioms horseshoe_coords
 #print axioms horseshoe_size
+#print axioms s2
+#print axioms s3
+#print axioms s4
+#print axioms s5
+#print axioms s6
+#print axioms d2
+#print axioms d3
+#print axioms d4
+#print axioms d5
+#print axioms d6
+#print axioms map_s
+#print axioms map_d
+#print axioms deriv_s
+#print axioms root_mod8
+#print axioms four_mod8
+#print axioms six_mod8
+#print axioms hom8
+#print axioms twelve_root
+#print axioms F_step
+#print axioms cycle_twelve
+#print axioms three_cycle_iff
+#print axioms cycle_three_iff
+#print axioms cycle_three
+#print axioms sub_one_square
+#print axioms not_both_square
+#print axioms cycle_three_iff_not_square
+#print axioms corner_period
+#print axioms period_four_or_twelve
 
 end PurityCheck
