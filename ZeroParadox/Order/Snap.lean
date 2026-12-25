@@ -306,6 +306,111 @@ example {L : Type*} [ZPSemilattice L] (f : L → L) (hf : ∀ x, le (f x) x) : f
 -- a deflationary map, such as scale in the ℕ∞ model, descends toward it and fixes it (whether it
 -- arrives there: the scale-iteration example in `ZeroParadox/Settheory/Model.lean`).
 
+/-- `Statement:` for a monotone `s : ℕ → α` in a partial order and a least point `b` of `α`: if
+    `s m ≠ b`, then `s n ≠ b` at every stage `n ≥ m`, and `b` is the greatest lower bound of no tail
+    `s '' Set.Ici k` with `k ≥ m`. One way. No step map and no topology is assumed. -/
+theorem monotone_off_isBot {α : Type*} [PartialOrder α] {s : ℕ → α} {b : α} {m : ℕ}
+    (hs : Monotone s) (hb : IsBot b) (hm : s m ≠ b) :
+    (∀ n, m ≤ n → s n ≠ b) ∧ ∀ k, m ≤ k → ¬ IsGLB (s '' Set.Ici k) b :=
+  ⟨fun _ hn h => hm (_root_.le_antisymm (h ▸ hs hn) (hb _)), fun _ hk h =>
+    hm (_root_.le_antisymm (h.2 (by rintro _ ⟨n, hn, rfl⟩; exact hs (hk.trans hn))) (hb _))⟩
+
+/-- `Statement:` if moreover the sets `Set.Ici a` are closed (`ClosedIciTopology α`), then `b` is not a
+    cluster point of `s`, hence not its limit. One way. Nearest Mathlib lemma known for the limit half:
+    `Monotone.ge_of_tendsto` (a monotone net lies below its limit). -/
+theorem monotone_off_isBot_not_clusterPt {α : Type*} [PartialOrder α] [TopologicalSpace α]
+    [ClosedIciTopology α] {s : ℕ → α} {b : α} {m : ℕ}
+    (hs : Monotone s) (hb : IsBot b) (hm : s m ≠ b) :
+    ¬ MapClusterPt b Filter.atTop s ∧ ¬ Filter.Tendsto s Filter.atTop (nhds b) := by
+  have key : ¬ MapClusterPt b Filter.atTop s := fun h =>
+    hm (_root_.le_antisymm (isClosed_Ici.mem_of_mapClusterPt h
+      ((Filter.eventually_ge_atTop m).mono fun _ hn => hs hn)) (hb _))
+  exact ⟨key, fun h => key h.mapClusterPt⟩
+
+/-- `Statement:` the other end, by order dual: an antitone `s` off a greatest point `t` of `α` at stage
+    `m` is off `t` at every stage `n ≥ m`, and `t` is the least upper bound of no tail from `k ≥ m`. -/
+theorem antitone_off_isTop {α : Type*} [PartialOrder α] {s : ℕ → α} {t : α} {m : ℕ}
+    (hs : Antitone s) (ht : IsTop t) (hm : s m ≠ t) :
+    (∀ n, m ≤ n → s n ≠ t) ∧ ∀ k, m ≤ k → ¬ IsLUB (s '' Set.Ici k) t :=
+  monotone_off_isBot (α := αᵒᵈ) (s := s) (fun _ _ h => hs h) ht hm
+
+/-- `Statement:` and where the sets `Set.Iic a` are closed (`ClosedIicTopology α`), `t` is not a cluster
+    point of that `s`, hence not its limit. -/
+theorem antitone_off_isTop_not_clusterPt {α : Type*} [PartialOrder α] [TopologicalSpace α]
+    [ClosedIicTopology α] {s : ℕ → α} {t : α} {m : ℕ}
+    (hs : Antitone s) (ht : IsTop t) (hm : s m ≠ t) :
+    ¬ MapClusterPt t Filter.atTop s ∧ ¬ Filter.Tendsto s Filter.atTop (nhds t) :=
+  monotone_off_isBot_not_clusterPt (α := αᵒᵈ) (s := s) (fun _ _ h => hs h) ht hm
+
+/-- `Statement:` the ZP form, through T3 (`state_sequence_monotone`): a state sequence off ⊥ of `L` at
+    stage `m` is off ⊥ of `L` at every stage `n ≥ m`, and in the order `zpSemilatticeSup` builds ⊥ of
+    `L` is the greatest lower bound of no tail from `k ≥ m`. One way. The first half for a join run from
+    `m = 1` is `join_run_never_returns` (`ZeroParadox/Valuation/PolePassage.lean`). -/
+theorem state_sequence_off_bot {L : Type*} [ZPSemilattice L] {S : ℕ → L} (hS : IsStateSequence S)
+    {m : ℕ} (hm : S m ≠ bot) :
+    letI := zpSemilatticeSup L
+    (∀ n, m ≤ n → S n ≠ bot) ∧ ∀ k, m ≤ k → ¬ IsGLB (S '' Set.Ici k) bot := by
+  let _ := zpSemilatticeSup L
+  have mono : Monotone S := fun a b hab => by
+    induction hab with
+    | refl => exact ZPSemilattice.le_refl _
+    | step _ ih => exact ZPSemilattice.le_trans ih (state_sequence_monotone S hS _)
+  exact monotone_off_isBot mono ZPSemilattice.bot_le hm
+
+-- Statement: a run of a map with `x ≤ g x` everywhere is monotone, so the rule applies to it.
+example {α : Type*} [PartialOrder α] {g : α → α} (hg : ∀ x, x ≤ g x) {s : ℕ → α}
+    (hs : ∀ n, s (n + 1) = g (s n)) {b : α} (hb : IsBot b) {m : ℕ} (hm : s m ≠ b) :
+    ∀ n, m ≤ n → s n ≠ b :=
+  (monotone_off_isBot (monotone_nat_of_le_succ fun n => hs n ▸ hg _) hb hm).1
+
+-- Statement: CONTROL, `Monotone` is needed for the limit half. Doubling from 1 in ℤ_[2] is never 0 of
+-- ℤ_[2] and tends to 0 of ℤ_[2]; its sizes strictly fall and tend to 0 of `ℝ≥0`, the least size. By
+-- divisibility, where 0 of ℤ_[2] is greatest, the same run climbs.
+example : (∀ n : ℕ, (2 : ℤ_[2]) ^ n ≠ 0) ∧
+    Filter.Tendsto (fun n : ℕ => (2 : ℤ_[2]) ^ n) Filter.atTop (nhds 0) ∧
+    StrictAnti (fun n : ℕ => ‖(2 : ℤ_[2]) ^ n‖₊) ∧
+    Filter.Tendsto (fun n : ℕ => ‖(2 : ℤ_[2]) ^ n‖₊) Filter.atTop (nhds 0) ∧ IsBot (0 : NNReal) ∧
+    (∀ n : ℕ, (2 : ℤ_[2]) ^ n ∣ 2 ^ (n + 1)) ∧ ∀ x : ℤ_[2], x ∣ 0 := by
+  have h : ‖(2 : ℤ_[2])‖₊ = 2⁻¹ := NNReal.eq (by simpa using PadicInt.norm_p (p := 2))
+  have ht : Filter.Tendsto (fun n : ℕ => (2 : ℤ_[2]) ^ n) Filter.atTop (nhds 0) :=
+    tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+      (by rw [← coe_nnnorm, h]; norm_num)
+  refine ⟨fun n => pow_ne_zero n two_ne_zero, ht, strictAnti_nat_of_succ_lt fun n => ?_,
+    by simpa using ht.nnnorm, fun _ => zero_le, fun n => pow_dvd_pow 2 n.le_succ, dvd_zero⟩
+  rw [nnnorm_pow, nnnorm_pow, h]
+  exact pow_lt_pow_right_of_lt_one₀ (by norm_num) (by norm_num) n.lt_succ_self
+
+-- Statement: CONTROL, `IsBot b` is needed: -1, 0, 1, … on ℤ is monotone, is off 0 of ℤ at stage 0 and
+-- at 0 of ℤ at stage 1; 0 of ℤ is not least.
+example : Monotone (fun n : ℕ => (n : ℤ) - 1) ∧ ((0 : ℕ) : ℤ) - 1 ≠ 0 ∧ ((1 : ℕ) : ℤ) - 1 = 0 ∧
+    ¬ IsBot (0 : ℤ) :=
+  ⟨fun a b h => by simpa using h, by norm_num, by norm_num, fun h => absurd (h (-1)) (by norm_num)⟩
+
+-- Statement: CONTROL, antisymmetry is needed: in the preorder on `Bool` relating every pair, the
+-- alternating sequence is monotone, `false` is least, and the sequence leaves `false` and returns.
+example : ∃ inst : Preorder Bool, @Monotone ℕ Bool _ inst (fun n => n % 2 == 0) ∧
+    @IsBot Bool inst.toLE false ∧ (0 % 2 == 0) ≠ false ∧ (1 % 2 == 0) = false :=
+  ⟨{ le := fun _ _ => True, le_refl := fun _ => trivial, le_trans := fun _ _ _ _ _ => trivial,
+      lt := fun _ _ => False, lt_iff_le_not_ge := fun _ _ => by simp },
+    fun _ _ _ => trivial, fun _ => trivial, by decide, by decide⟩
+
+-- Statement: CONTROL, closed `Set.Ici a` is needed for the limit half: in the indiscrete topology on ℕ
+-- the constant sequence at 1 tends to 0 of ℕ.
+example : ∃ t : TopologicalSpace ℕ, Filter.Tendsto (fun _ : ℕ => 1) Filter.atTop (@nhds ℕ t 0) :=
+  ⟨⊤, by rw [nhds_top]; exact Filter.tendsto_top⟩
+
+-- Statement: the converse fails: 1, 2, 1, 2, … on ℕ is never 0 of ℕ, which is the greatest lower bound
+-- of no tail, and is not monotone.
+example : (∀ n : ℕ, 1 + n % 2 ≠ 0) ∧ (∀ k, ¬ IsGLB ((fun n : ℕ => 1 + n % 2) '' Set.Ici k) 0) ∧
+    ¬ Monotone (fun n : ℕ => 1 + n % 2) :=
+  ⟨fun n => by omega, fun k h => absurd (h.2 (show 1 ∈ _ by rintro _ ⟨n, -, rfl⟩; simp)) (by decide),
+    fun h => absurd (h (show 1 ≤ 2 by decide)) (by decide)⟩
+
+-- Reading: the rule is read against the least point of the order in use. By size, 0 of ℤ_[2] is least
+-- and doubling descends toward it, so `Monotone` fails; by divisibility 0 of ℤ_[2] is greatest and
+-- doubling climbs toward it. The snap arc's images return in the limit to the same 0 of ℤ_[2]
+-- (`snap_arc_z2_loop`, `ZeroParadox/Ordinal/CnfBridge.lean`).
+
 -- Statement: for `a ≠ ⊥` of `α`, the join map `· ⊔ a` has no upper adjoint
 -- (`no_upper_adjoint_of_moves_bot`).
 example {α : Type*} [Lattice α] [OrderBot α] {a : α} (ha : a ≠ ⊥) :
@@ -874,6 +979,11 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox
 #print axioms t_snap_given_cover
 #print axioms t_snap_derived_cover
 #print axioms t_snap_irreversible
+#print axioms monotone_off_isBot
+#print axioms monotone_off_isBot_not_clusterPt
+#print axioms antitone_off_isTop
+#print axioms antitone_off_isTop_not_clusterPt
+#print axioms state_sequence_off_bot
 #print axioms sup_lower_gc_linear
 #print axioms machinePhase_snap_adjoints
 #print axioms DiamondM3

@@ -558997,7 +558997,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7998,
+        "declarations": 8003,
         "files": 322
       },
       "entries": [
@@ -559401,6 +559401,45 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "007c0d0f-e726-48f0-aecd-0037f0ccfc80",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.monotone_off_isBot_not_clusterPt",
+            "short": "monotone_off_isBot_not_clusterPt"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.monotone_off_isBot_not_clusterPt",
+            "short": "monotone_off_isBot_not_clusterPt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -635765,6 +635804,43 @@
             ]
           },
           "reason": "New experimental probe MetaFork.lean — meta-level of the instance-vs-requirements fork (conjecture step c, iterations 1-5)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "43f03815-c036-4ae9-8606-ebf295d44a77",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.antitone_off_isTop_not_clusterPt",
+            "short": "antitone_off_isTop_not_clusterPt"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.antitone_off_isTop_not_clusterPt",
+            "short": "antitone_off_isTop_not_clusterPt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -809776,6 +809852,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "daafc544-b764-4872-9fc2-8c16992df7a0",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.state_sequence_off_bot",
+            "short": "state_sequence_off_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.state_sequence_off_bot",
+            "short": "state_sequence_off_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dabd188b-0f15-42b1-b736-a20ddf11d1b4",
           "new": {
             "file": "ZeroParadox/Information/EnsembleTape.lean",
@@ -844999,6 +845114,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f7fcc8ef-6f84-4cca-8a0f-22d39e306ca5",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.antitone_off_isTop",
+            "short": "antitone_off_isTop"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.antitone_off_isTop",
+            "short": "antitone_off_isTop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f807ec79-2260-4d2e-9599-c221202c4a76",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -853226,6 +853378,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fef6081c-59bb-49aa-8a51-6fbc89bff2e0",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.monotone_off_isBot",
+            "short": "monotone_off_isBot"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.monotone_off_isBot",
+            "short": "monotone_off_isBot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
           "verify": {
             "axioms": null,
             "sorry_free": null

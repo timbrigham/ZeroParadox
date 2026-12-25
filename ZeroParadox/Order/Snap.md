@@ -65,3 +65,63 @@ established by giving `MachinePhase` (`ZeroParadox/Information/Surprisal.lean`) 
 instance, which makes the join conjunct of T-SNAP a direct consequence of the semilattice bottom law
 `bot_join` (`ZeroParadox/Order/Lattice.lean`). `t_snap_given` states two of T-SNAP's premises as
 hypotheses: CC-1 (the start at ⊥) and occurrence at the first step.
+
+## Once off the least point, a climbing sequence stays away from it
+
+In plain terms: take a sequence that never goes down in a partial order. If at some stage it is not at
+the least point, it is never at the least point afterwards, and it does not close in on it either. An
+engineer's reading: a counter that only goes up stays at or above the value it had when it left its
+minimum, and that value is a floor the minimum lies strictly below.
+
+| Declaration | Direction |
+| --- | --- |
+| `monotone_off_isBot` | monotone, and off a least point `b` at stage `m`: never at `b` from `m` on, and `b` is the greatest lower bound of no later tail; one way |
+| `monotone_off_isBot_not_clusterPt` | the same hypotheses, with the sets `Set.Ici a` closed: `b` is not a cluster point, hence not the limit; one way |
+| `antitone_off_isTop`, `antitone_off_isTop_not_clusterPt` | the other end, by order dual: a descending sequence and a greatest point; one way |
+| `state_sequence_off_bot` | the ZP form: a state sequence (`IsStateSequence`) and ⊥ of `L`, in the order `zpSemilatticeSup` builds, through T3 (`state_sequence_monotone`); one way |
+
+The converse fails: 1, 2, 1, 2, … on ℕ stays away from 0 of ℕ and is not monotone.
+
+### Controls
+
+Each is an `example` beside the rule, and each drops one hypothesis.
+
+- Monotone: doubling from 1 in ℤ_[2] is never 0 of ℤ_[2] and tends to it, its sizes strictly falling.
+- Least: -1, 0, 1, … on ℤ is off 0 of ℤ and then at it; 0 of ℤ is not least.
+- Antisymmetry: on `Bool` with every pair related, an alternating sequence leaves a least point and
+  returns.
+- Closed `Set.Ici a`: in the indiscrete topology on ℕ the constant sequence at 1 tends to 0 of ℕ.
+
+### Scope
+
+The least point is that of the order in use. By size, 0 of ℤ_[2] is least and doubling descends toward
+it, so the hypothesis fails. By divisibility 0 of ℤ_[2] is greatest and doubling climbs toward it. The
+snap arc's images in ℤ_[2] return in the limit to the same 0 they start from (`snap_arc_z2_loop`,
+`ZeroParadox/Ordinal/CnfBridge.lean`).
+
+Nearby statements: `join_run_never_returns` (`ZeroParadox/Valuation/PolePassage.lean`), the
+never-at-⊥-of-`L` half for a join run from stage 1; the no-later-stage `example` for state sequences in
+`ZeroParadox/DieCannotBe.lean`; `c3_irreversible` (`ZeroParadox/Valuation/Padic.lean`), about continuous
+paths; `unit_orbit_not_tendsto_zero` (`ZeroParadox/Valuation/ContractionRate.lean`), about norm-one
+multipliers on ℚ_[2].
+
+### Credit and search record (2026-12-25)
+
+These are short consequences of standard order facts. Maps with `x ≤ g x` are called extensive,
+inflationary or progressive; that their iterates climb is Mathlib's
+`Function.monotone_iterate_of_id_le`. The nearest Mathlib lemma known for the limit half is
+`Monotone.ge_of_tendsto`: a monotone function on a directed order lies below its limit.
+
+The not-approached half as a statement of its own was not located as of 2026-12-25, searched as follows.
+
+- This corpus: the never-at-the-least-point half is in the statements above; the other half was not
+  located.
+- The pinned Mathlib: `exact?` on four forms closed none. LeanExplore, one phrasing: no confident match.
+- GitHub code search: one Lean query on the sequence form, 0 results; "inflationary" with "fixed point"
+  in Agda (15 results, 10 seen), Isabelle (2) and Coq (58, 10 seen), and one Lean query on iterates
+  (17, 10 seen): none states it.
+- 84 pinned public repositories, as of 2026-12-25: 47 files on the sequence form, 10 seen, and 70
+  matching lines on the map form, 40 seen; none states it.
+- Metamath `set.mm` and `iset.mm`, for the three names of such maps: 0. theoremsearch, informal and
+  formal phrasings: fixed-point theorems, and suprema and limits of monotone sequences. Reservoir, a
+  local index of papers, and one web search: nothing.
