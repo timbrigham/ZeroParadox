@@ -116,7 +116,7 @@ sequence: on a linear order where ⊥ is covered, no set avoiding ⊥ has ⊥ as
 `example`), and `bool_bot_not_isGLB`, the same for nonempty families in `Bool`. A third, the next
 `example` there, has the same exclusion on `WithBot (Bool × Bool)`, which is not linear. The near relative
 in Mathlib is `IsGLB.isPredPrelimit_of_notMem`, on a linear order: a greatest lower bound of a set that
-does not contain it is a limit from above.
+does not contain it is covered by no element (`Order.IsPredPrelimit`).
 
 ### Credit and search record (2026-12-25)
 

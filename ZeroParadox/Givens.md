@@ -191,7 +191,7 @@ from `y`.
 which is not 0 of `Ordinal` (`epsilon0_ne_zero`), the floor. The last column is blank where the theorem
 states no 0. In the valuation orders the larger valuation is above, so the smaller norm is above.
 
-**The central reading, both ways.** In these fourteen charts a run closes in on the floor in exactly two:
+**The central reading, both ways.** In these fourteen charts a run from off the floor closes in on it in exactly two:
 doubling on ℤ_[2] and on ℚ_[2], each in the norm order. It never lands there. In the valuation order the
 same doubling run closes in on the ceiling instead. The point approached is the same 0 of the carrier, and
 its position depends on the order. `z2_double_run_zero_two_orders` states this for one run, `2 ^ n` in

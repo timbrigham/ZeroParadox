@@ -32,7 +32,7 @@ valuation ascent along a realized orbit `n ↦ ρ (scale^[n] x)` from equivarian
    even `x = x`, prints `Classical.choice`; the first CONTROL also uses a well-ordering), so the contrast between doubling
    and the chosen join is one of which structure is picked, not of the axiom footprint.
 2. **Novelty** — reading that occupant as the chain's own *successor* null. This is C-DA2, retired in `CLAIMS.md` (in the
-   ℤ_[2] chart the return is to the same 0, `snap_arc_z2_loop`), and the `t_iz_limit_is_new_null` gloss in `Order/SnapCannotBe.lean` forbids citing that theorem as its witness.
+   ℤ_[2] chart the return is to the same 0, `snap_arc_z2_loop`), and the `t_iz_limit_is_new_null` gloss in `ZeroParadox/Order/SnapCannotBe.lean` forbids citing that theorem as its witness.
 
 So there are four parts, and `CLAIMS.md`'s T-IZ row is the ratified statement of them:
 **convergence PROVED · role-recognition PROVED as an implication · occupancy takes a CHOICE of

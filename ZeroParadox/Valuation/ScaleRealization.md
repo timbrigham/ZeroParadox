@@ -156,9 +156,8 @@ fails, which is unsurprising: nothing moves there at all.
 
 ⚠ **Which arrow, stated carefully, because `BOTTOMELEMENT.md` records this mis-sort as a correction
 already made once.** `val bot = ⊤`, so climbing the valuation is motion TOWARD the floor. This is the
-**inbound (ν)** face — and `c3_irreversible` says there is no continuous
-path *to* `0`; but that fact holds between any two distinct points of ℚ₂, either way round, so it
-supplies no direction of its own (`CLAIMS.md`, ZP-B C3). It is **not** `t_snap_irreversible`, the **outbound (μ)**
+**inbound (ν)** face. `c3_irreversible` supplies no direction for it: no continuous path joins two
+distinct points of ℚ₂, either way round (`CLAIMS.md`, ZP-B C3). The climb is **not** `t_snap_irreversible`, the **outbound (μ)**
 face, which says no join returns to `⊥`. The scale's climb and that one are both one-way; they are different arrows, and conflating
 them is the error that once put two irreversibility theorems in the wrong column.
 
