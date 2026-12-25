@@ -556761,7 +556761,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 7960,
+        "declarations": 7961,
         "files": 322
       },
       "entries": [
@@ -803852,6 +803852,43 @@
             ]
           },
           "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d8c75ecd-70ed-47a4-8b61-4aa5e422f396",
+          "new": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "namespace": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.period_four_or_twelve",
+            "short": "period_four_or_twelve"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/HenonTwo.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.HenonTwo",
+            "qualified": "ZeroParadox.HenonTwo.period_four_or_twelve",
+            "short": "period_four_or_twelve",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "HenonTwo: for a square of size 4 a least period is four or a multiple of twelve (2026-12-25)",
           "verify": {
             "axioms": null,
             "sorry_free": null

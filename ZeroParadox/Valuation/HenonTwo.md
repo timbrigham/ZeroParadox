@@ -52,7 +52,8 @@ coordinate distances.
   `a - 1` is a square (`cycle_three_iff`); the same holds for this formula over any field (`three_cycle_iff`). For
   `‖a‖ = 4` with `J a` nonempty, that is the case iff `a` is not a square (`cycle_three_iff_not_square`), so there is always
   a cycle of length three or twelve. For `a = c²` with `c ≠ 0`, the point `(c, c)` returns after four steps and not before
-  (`corner_period`).
+  (`corner_period`). For `a = c²` with `‖c‖ = 2`, a periodic point of `F a` is one of the four points with coordinates `±c`,
+  of least period four, or its least period is a multiple of twelve (`period_four_or_twelve`).
 
 `Reading:` INVARIANT. Which of `c` and `-c` is called zero is a choice of labels, and the turn does not depend on it
 (`quarter_names`).
@@ -60,9 +61,10 @@ coordinate distances.
 Not proved here:
 
 - the behaviour of the map for a coefficient of `y` other than `-1`;
-- the full list of cycle lengths for `‖a‖ = 4`. When `a` is a square, lengths four and twelve occur and three does not;
-  whether any other length occurs is not decided here. When `a` is not a square and `J a` is nonempty, length three
-  occurs; which other lengths occur is not decided here;
+- the full list of cycle lengths for `‖a‖ = 4`. When `a` is a square, lengths four and twelve occur, and any
+  other length is a multiple of twelve; the Lean file gives no upper bound. With the bound `24`, which rests on Pezda and
+  on a step by hand (see "Cycle lengths" below), the only length left open is `24`. When `a` is not a square and `J a` is
+  nonempty, length three occurs; which other lengths occur is not decided here;
 - the link to orbits from `turn_square` and `swap_nonsquare`, two statements in `ZMod 8` that model how the next term
   follows from the term before.
 
@@ -133,6 +135,13 @@ Cycle lengths:
   three at `b = -1`, `c = -1`, and `universal_minimal`, one for each rational `b ≠ -1`.
 - The cycle of length three and its condition are therefore known. Added here are the field, `ℚ_[2]` in `cycle_three_iff`
   and any field in `three_cycle_iff`, and the Lean statement of the equivalence.
+- The cycle of length four in `corner_period` is known too. S. Ushiki, "Parabolic bifurcations of area-preserving Hénon
+  maps", a note dated Kyoto, May 2016, on the author's page, § 3, Case I: over the complex numbers, the map
+  `(x, y) ↦ (y, y² + α - x)` has the orbit of period four with `y₀ = y₁ = s` and `y₂ = y₃ = -s`, where `α = -s²` by the
+  equations there. The change `(x, y) ↦ (-y, -x)` turns that map into `F (s²)` and the orbit into the four points with
+  coordinates `±s`. Sterling, Dullin and Meiss, as above, Table 1, p. 10, list by symbols two orbits of period four born from
+  a fixed point at `k = 0`; the four points have, in cyclic order, the signs of the first, `(+ - - +)`. Added in
+  `corner_period` are the field `ℚ_[2]` and the Lean statement.
 - The proof of `cycle_twelve` uses the method of symmetric orbits: look for a point fixed by a reversing symmetry that some
   steps carry to another such point. Sterling, Dullin and Meiss use symmetric orbits for this map over the reals, p. 30: the
   reversing symmetry is `(x, y) ↦ (-y, -x)`, which the change of sign above turns into the exchange of coordinates

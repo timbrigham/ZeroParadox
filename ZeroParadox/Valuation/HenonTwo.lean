@@ -1518,6 +1518,86 @@ theorem corner_period {c : ℚ_[2]} (hc : c ≠ 0) : Function.minimalPeriod (F (
   simp [Function.iterate_succ, F] at h
   exact hc (self_eq_neg.1 h.symm)
 
+/-- `Statement:` for `a = c²` with `‖c‖ = 2`, a periodic point of `F a` has least period four and coordinates `c` or `-c`, or
+its least period is a multiple of twelve. -/
+theorem period_four_or_twelve {c : ℚ_[2]} (hc : ‖c‖ = 2) {z : ℚ_[2] × ℚ_[2]} (hz : z ∈ Function.periodicPts (F (c ^ 2))) :
+    (Function.minimalPeriod (F (c ^ 2)) z = 4 ∧ (z.1 = c ∨ z.1 = -c) ∧ (z.2 = c ∨ z.2 = -c)) ∨
+      12 ∣ Function.minimalPeriod (F (c ^ 2)) z := by
+  have hk := Function.minimalPeriod_pos_of_mem_periodicPts hz
+  have per : (F (c ^ 2))^[Function.minimalPeriod (F (c ^ 2)) z] z = z := Function.iterate_minimalPeriod
+  have hJ : z ∈ J (c ^ 2) := mem_J_of_return hk.ne' per
+  obtain ⟨w, h1, h2, hN, h4, t4, t12⟩ := full_turn hc hJ
+  have hw : w ∈ J (c ^ 2) := mem_J_of_return four_ne_zero h4
+  set f := F (c ^ 2) with hf
+  set k := Function.minimalPeriod f z with hkd
+  -- two steps turn `w` into `-w`, at distance `1`
+  have w2 : (f^[2] w).1 = -w.1 := by
+    show c ^ 2 - w.1 - (c ^ 2 - w.2 - w.1 ^ 2) ^ 2 = -w.1
+    have e1 : w.1 ^ 2 = c ^ 2 := by rcases h1 with h | h <;> rw [h]; ring
+    have e2 : w.2 ^ 2 = c ^ 2 := by rcases h2 with h | h <;> rw [h]; ring
+    rw [e1]; linear_combination -e2
+  have w1 : ‖w.1 - -w.1‖ = 1 := by
+    rw [sub_neg_eq_add, ← two_mul, norm_mul, n2]
+    rcases h1 with h | h <;> simp [h, hc]
+  by_cases hzw : z = w
+  · subst hzw
+    refine Or.inl ⟨Function.minimalPeriod_eq_prime_pow (p := 2) (k := 1) (fun h => ?_) h4, h1, h2⟩
+    have h : f^[2] z = z := h
+    rw [← w2, h, sub_self, norm_zero] at w1
+    exact zero_ne_one w1
+  right
+  have hd : 0 < ‖z - w‖ := norm_pos_iff.2 (sub_ne_zero.2 hzw)
+  have iso : ∀ (n : ℕ) {p q}, p ∈ J (c ^ 2) → q ∈ J (c ^ 2) → ‖f^[n] p - f^[n] q‖ = ‖p - q‖ := fun n p q hp hq => by
+    have e : ∀ r : J (c ^ 2), ((S (c ^ 2))^[n] r : ℚ_[2] × ℚ_[2]) = f^[n] r :=
+      Function.Semiconj.iterate_right (f := Subtype.val) (ga := S (c ^ 2)) (fun _ => rfl) n
+    have i : Isometry (S (c ^ 2)) := S_isometry (by rw [norm_pow, hc]; norm_num)
+    have := (n.rec isometry_id (fun _ h => h.comp i) : Isometry (S (c ^ 2))^[n]).dist_eq ⟨p, hp⟩ ⟨q, hq⟩
+    rwa [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm, e, e] at this
+  have tri : ∀ p q : ℚ_[2] × ℚ_[2], ‖p + q‖ ≤ max ‖p‖ ‖q‖ := fun p q => max_le
+    ((Padic.nonarchimedean p.1 q.1).trans (max_le_max (norm_fst_le p) (norm_fst_le q)))
+    ((Padic.nonarchimedean p.2 q.2).trans (max_le_max (norm_snd_le p) (norm_snd_le q)))
+  have mul : ∀ n i : ℕ, ‖f^[n] z - z‖ ≤ ‖z - w‖ / 2 → ‖f^[n * i] z - z‖ ≤ ‖z - w‖ / 2 := fun n i hn => by
+    induction i with
+    | zero => simpa using (half_pos hd).le
+    | succ i ih =>
+      have e : f^[n * (i + 1)] z = f^[n * i] (f^[n] z) := by rw [mul_add_one, Function.iterate_add_apply]
+      have hm : f^[n] z ∈ J (c ^ 2) := by
+        refine mem_J_of_return hk.ne' ?_
+        show f^[k] (f^[n] z) = f^[n] z
+        rw [← Function.iterate_add_apply, add_comm, Function.iterate_add_apply, per]
+      have := tri (f^[n * i] (f^[n] z) - f^[n * i] z) (f^[n * i] z - z)
+      rw [sub_add_sub_cancel, iso _ hm hJ] at this
+      rw [e]; exact this.trans (max_le hn ih)
+  -- the greatest common divisor of twelve and the period moves `z` by at most half its distance from `w`
+  have hg : ‖f^[Nat.gcd 12 k] z - z‖ ≤ ‖z - w‖ / 2 := by
+    rcases (Nat.gcd_le_right 12 hk).lt_or_eq with h | h
+    · obtain ⟨m, -, hm⟩ := Nat.exists_mul_mod_eq_gcd h
+      rw [← hm, Function.iterate_mod_minimalPeriod_eq]
+      exact mul 12 m t12
+    · rw [h, per, sub_self, norm_zero]; positivity
+  have n4 : ¬ Nat.gcd 12 k ∣ 4 := fun ⟨i, hi⟩ => by
+    have := mul _ i hg
+    rw [← hi, show ‖f^[4] z - z‖ = ‖z - w‖ from t4] at this
+    linarith
+  have n6 : ¬ Nat.gcd 12 k ∣ 6 := fun ⟨i, hi⟩ => by
+    have h6 := mul _ i hg
+    rw [← hi] at h6
+    have e : f^[6] w = f^[2] w := congrArg f^[2] (show f^[4] w = w from h4)
+    have a1 := tri (z - f^[6] z) (f^[6] z - f^[6] w)
+    have a2 := tri (w - z) (z - f^[6] w)
+    rw [sub_add_sub_cancel, iso 6 hJ hw, norm_sub_rev z (f^[6] z)] at a1
+    rw [sub_add_sub_cancel, norm_sub_rev w z] at a2
+    have a3 := norm_fst_le (w - f^[6] w)
+    rw [Prod.fst_sub, e, w2, w1, ← e] at a3
+    have := a3.trans (a2.trans (max_le hN (a1.trans (max_le (h6.trans (by linarith)) hN))))
+    norm_num at this
+  have hdv := Nat.gcd_dvd_left 12 k
+  have h12 : Nat.gcd 12 k = 12 := by
+    generalize Nat.gcd 12 k = g at hdv n4 n6
+    have := Nat.le_of_dvd (by norm_num) hdv
+    interval_cases g <;> revert hdv n4 n6 <;> decide
+  exact h12 ▸ Nat.gcd_dvd_right 12 k
+
 end Cycles
 
 end ZeroParadox.HenonTwo
@@ -1660,5 +1740,6 @@ open ZeroParadox.HenonTwo
 #print axioms not_both_square
 #print axioms cycle_three_iff_not_square
 #print axioms corner_period
+#print axioms period_four_or_twelve
 
 end PurityCheck
