@@ -601,10 +601,40 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 
 **Relationship to Mathlib:** Mathlib bundles extensive with idempotent, with more structure (`ClosureOperator`, `Nucleus`), and names idempotent alone (`IsIdempotentElem`, on `Function.End`). Predicates for tensive, increasing (`g x ≤ g (g x)`) and decreasing (`g (g x) ≤ g x`) self-maps were not located in the pinned Mathlib as of 2026-12-25, searched as follows: `Mathlib/` for the letters "tensive" outside "extensive" and "intensive" (no hit); for `f (f x) ≤ f x` on one line, any names for `f` and `x` (four hits: the docstring and a hypothesis of `ClosureOperator.mk'` in `Mathlib/Order/Closure.lean`, and two `Nucleus` lines in `Mathlib/Order/Nucleus.lean`); and for `f x ≤ f (f x)` (no hit).
 
-**Reason:** one row of the table of `exists_hasPattern_iff`: the truth values of seven properties of a self-map (B. Ganter, *Order* 40 (2023), p. 459) and of the four roles above.
+**Reason:** one row of the table of `exists_hasPattern_iff`: the truth values of seven properties of a self-map (B. Ganter, *Order* 40 (2023), p. 459; under other names in H. J. A. M. Heijmans, *SIAM Review* 37 (1995), Definition 4.1, p. 15) and of the four roles above. Sources and the search on the morphology words: `ZeroParadox/Order/DieJoints.md`.
 
 ### `PatternRules` — `ZeroParadox/Order/DieJoints.lean`
 
 **Relationship to Mathlib:** A list of implications among these properties was not located in the pinned Mathlib as of 2026-12-25, searched as follows: the two searches under `HasPattern` above; `Mathlib/` for "attribute exploration", "implication base" and "Duquenne", ignoring case (no hit); and LeanExplore, "implications among idempotent, extensive, contractive, increasing and decreasing properties of an order-preserving self-map", which returned `ClosureOperator`, `LowerAdjoint.idempotent`, `Nucleus`, `OrderHom` and unrelated results.
 
-**Reason:** the implications among the eleven columns, as a decidable condition on eleven `Bool`s: Ganter's Theorem 1 with its duals, strict implies relative at each end, and the two exclusions. A row occurs iff it satisfies them (`exists_hasPattern_iff`).
+**Reason:** the implications among the eleven columns, as a decidable condition on eleven `Bool`s: Ganter's Theorem 1 with its duals (earlier: his CLA 2018 paper, Proposition 1; and the list under Heijmans's Definition 4.1), strict implies relative at each end, and the two exclusions. Clauses 6 and 7 have *decreasing* and *increasing* where Ganter's item 4 and its dual have *idempotent*, equivalent given the other clauses (the `example` after `PatternRules`). Over complete lattices in `Type` and monotone self-maps, a row occurs iff it satisfies them (`exists_hasPattern_iff`).
+
+### `NeverLandsOnFloor` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** The condition is `Set.MapsTo g s s` with `s` the complement of the least points (the `example` after the definitions). For a flow Mathlib names the property `IsForwardInvariant` (`Mathlib/Dynamics/Flow.lean`). A predicate for this set of points was not located as of 2026-12-25, searched as follows: `Mathlib/` for the keyword `def` with a name containing `ForwardInvariant` or `IsInvariant` (the two in `Flow.lean`, and two on group actions and subrings); LeanExplore on forward invariant sets (`IsForwardInvariant`).
+
+**Reason:** a column of the role table (`ChartRow`): one step does not carry a point that is not least to a least point.
+
+### `NeverClosesInOnFloor` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** In a complete lattice, ⊥ is the greatest lower bound of every tail of `s` iff `Filter.liminf s atTop = ⊥`, so there the column says that no run from off ⊥ has `liminf` ⊥ (the `example` after the definition). A named predicate for this, there or in a preorder, was not located as of 2026-12-25, searched as follows: `Mathlib/` for `liminf` and `⊥` on one line (three lemmas on `EReal`), and for definitions whose name contains `liminf`, `limsup` or `persist` (none of this form); `Mathlib/` for `IsGLB (` and `IsLUB (` followed by `Ici` on one line (`Real.isGLB_of_tendsto_antitoneOn_bddBelow_nat_Ici` and its `IsLUB` companion, for real sequences, and one lemma on bounds; no predicate); `Mathlib/` for "persistent" and "persistence" (only Lean environment extensions and data structures); LeanExplore, two queries (no confident match for this form); 84 pinned public repositories for "forward invariant" and for the persistence words; and GitHub code search, which gave the `marpaia/crnt-lean` entry below. Neighbours for a map, both uniform: `PaperLib.SkewProduct.IsDiscreteUniformlyPersistentOn` (google-deepmind/formal-papers, `PaperLib/Analysis/Calculus/DiscreteSkewProduct/Basic.lean`): for a real-valued `ρ`, one `ε > 0` below the `liminf` of `ρ` along every run from a point of a given set with `ρ > 0`; and `IsUniformlyPersistentAtZero` (google-deepmind/formal-papers-2024, `arxiv/2402.04803/Papers/arxiv_2402_04803/ThreeStageBifurcation.lean`): for a self-map of `Fin 3 → ℝ`, one `η > 0` that the norm is eventually at least, along every run from a nonzero nonnegative start. Neighbours in continuous time. Uniform: `Dynamics.Semigroup.IsUniformlyPersistentOn` (google-deepmind/formal-papers, `PaperLib/Dynamics/Semigroup/Persistence.lean`): for a real-time semiflow and a real-valued `ρ`, one `ε > 0` below the `liminf` of `ρ` along every trajectory from `ρ > 0`. Not uniform over starting points, for reaction networks: `IsPersistent` (facebookresearch/atlas-lean, `library/Domains/Biology/Dynamics/SiphonPersistence.lean`): every ω-limit point of every solution from a positive start has all coordinates positive; and `PersistentForFlowStd` (marpaia/crnt-lean, `CRNT/Dynamics/GlobalPersistence.lean`): each orbit from a positive start has, for each coordinate, a positive lower bound of its own for all forward time (uniform in time, which its docstring calls "uniform persistence"). In the norm order on ℚ_[2] our column asks for a positive bound along each run separately, from some stage on (the `example` after `z2_double_run_zero_two_orders`), so it is a strong (`liminf`), non-uniform form of persistence, for a map; sources for the words: `ZeroParadox/Givens.md`, "The words elsewhere".
+
+**Reason:** a column of the role table: whether no run from off the least points has a least point as the greatest lower bound of every tail. This is not convergence: a run that keeps returning to a least point and leaving it has that bound.
+
+### `NeverLandsOnCeiling` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** Extends `NeverLandsOnFloor`, with `IsTop` for `IsBot`.
+
+**Reason:** the same column at the other end.
+
+### `NeverClosesInOnCeiling` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** Extends `NeverClosesInOnFloor`, with `IsTop` and `IsLUB` for `IsBot` and `IsGLB`.
+
+**Reason:** the same column at the other end.
+
+### `ChartRow` — `ZeroParadox/Givens.lean`
+
+**Relationship to Mathlib:** Extends `ReachedFromBelow` and the three roles beside it, whose entries are above, with Mathlib's `IsBot` and `IsTop`.
+
+**Reason:** the truth values of eleven columns for one carrier, order and self-map, so that each chart of the role table is one theorem.

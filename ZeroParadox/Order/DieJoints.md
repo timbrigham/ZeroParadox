@@ -77,10 +77,25 @@ Each is an `example` at the end of § VII.
 
 - B. Ganter, *Order* 40 (2023), 455-468. The seven properties are his vocabulary for order-preserving
   self-maps of a complete lattice. Theorem 1 (p. 459, with its duals) gives the implications among them;
-  they are the first seven clauses of `PatternRules`. The theorem also says that examples falsify the
+  they are the first seven clauses of `PatternRules`. His item 4 and its dual have *idempotent* where our
+  clauses 6 and 7 have *decreasing* and *increasing*; given the other clauses the two forms are
+  equivalent (the `example` after `PatternRules`). The theorem also says that examples falsify the
   other implications, so the completeness of the seven-property part of the table is his. Figure 1
   (p. 459) is the result of an attribute exploration, the method of formal concept analysis that this
   table follows. We count 14 nodes in it, the number in `card_patternRules_no_role`.
+- B. Ganter, "Order-embedded Complete Lattices", CLA 2018 (CEUR 2123), 153-165: an earlier form, with the
+  same properties in Definition 1 (p. 153) and the implications in Proposition 1 and Figure 1 (p. 154).
+- H. J. A. M. Heijmans, *SIAM Review* 37 (1995), 1-36: an older source, in mathematical morphology.
+  Definition 4.1 (p. 15), for an increasing (in our words monotone) operator on a complete lattice, names
+  a *filter* (idempotent), an *underfilter* (our decreasing), an *overfilter* (our increasing), an
+  *inf-overfilter* (our tensive) and a *sup-underfilter* (our dually tensive); extensive and idempotent is
+  a *closing*, contractive and idempotent an *opening*. The list under it has these implications: a map is
+  a filter iff it is an overfilter and an underfilter; extensive implies inf-overfilter, and that implies
+  overfilter; openings and closings are inf-overfilters and sup-underfilters. Matheron, in the 1988 volume
+  edited by Serra, is credited by Heijmans with starting this theory. The limit roles, and a table with
+  them, were not located in Heijmans's § 4.2. His § 4.3, "Iteration" (pp. 16-18), treats limits of iterates
+  on a complete lattice: the infimum of the powers of an anti-extensive (our contractive) operator, and the
+  lim sup and lim inf of iterates.
 - Z. Shmuely, *J. Combin. Theory Ser. A* 21 (1976), 369-383. The words increasing and decreasing, and
   idempotent if and only if both, are on p. 369. On p. 375 the powers of a decreasing map go down and
   those of an increasing map go up, from which the two exclusions follow shortly. Lemma 1.4 on that page,
@@ -113,6 +128,12 @@ The combined list with the limit roles was not located as of 2026-12-25, searche
   returned `ClosureOperator` constructors.
 - GitHub code search for "tensive" with "idempotent": Lean 186, Agda 5, Isabelle 14 and Coq 49 results,
   the first five of each seen; the matches were "extensive" and closure operators.
+- The words of mathematical morphology. `Mathlib/` for "overfilter", "underfilter" and "morphological",
+  either case of the first letter: no hit. LeanExplore, "morphological filter on a complete lattice:
+  idempotent increasing operator, overfilter, underfilter, inf-overfilter": no confident match, `Nucleus`
+  and `ClosureOperator` nearest. GitHub code search: "inf-overfilter", "sup-underfilter" or "morphological
+  filter" in Lean, and "overfilter" with "underfilter" in Agda, Coq and Isabelle: no result. The 84 pinned
+  repositories: two files with "morphological filter", both about image filtering.
 - 84 pinned public repositories, for "tensive": two files, both broken words. Metamath `set.mm` and
   `iset.mm`: no such term.
 - theoremsearch in one informal and one formal phrasing; Reservoir for "closure operator" (one unrelated

@@ -24,8 +24,8 @@ the infinite pole is a placement Reading (`ZeroParadox/Multihomed/BoundaryOrder.
 carrier, every infinite carrier admits one (`infinitudeFloor_nonempty_iff_infinite`), and any point of it can be the
 `floor` (the `example` after `snapSublocale`), so the class cannot single out ⊤ of `WithTop Ordinal`. The map is a theorem:
 `phaseEquivWithTop` sends `Phase.floor` to the greatest element (`phaseEquivWithTop_floor_covers_nothing`, `IsTop`
-half). The NOVELTY of ⊤ of `WithTop Ordinal`, a NEXT bottom, is the framework's commitment, not a theorem
-(`ZeroParadox/Order/SnapCannotBe.lean` § IV): `phaseFloorToTop` sends ⊥ of `WithBot Ordinal` to ⊤ of `WithTop Ordinal`
+half). Reading ⊤ of `WithTop Ordinal` as a NEXT, new bottom (C-DA2) is retired
+(`CLAIMS.md`; `ZeroParadox/Order/SnapCannotBe.lean` § IV): `phaseFloorToTop` sends ⊥ of `WithBot Ordinal` to ⊤ of `WithTop Ordinal`
 (`phaseFloorToTop_apply.1`); in the 2-adic realization the arc reapproaches the same 0 (`snap_arc_z2_loop`).
 
 **Honest scope.** The frame structure of `WithTop Ordinal` is Mathlib's, and that the nuclei on a frame form a frame

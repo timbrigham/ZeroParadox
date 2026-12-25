@@ -242,8 +242,8 @@ example (m n : ℕ) (hm : 1 ≤ m) (hmn : m < n) :
 #check @ZeroParadox.asymptote_preserved       -- Statement: from stage 1, the denotations climb strictly, each below ε₀, with supremum ε₀; their `cnfToZp2` images are never ℤ_[2]'s 0, tend to it, and climb strictly in `towerCx` through finite values to `towerCx 0 = ⊤`, their supremum; the two orders agree, which follows from the two strict climbs alone (`ZeroParadox/Valuation/TowerHeightFloor.lean` § V)
 #check @ZeroParadox.eps0_no_preimage          -- Statement: no `NONote` denotes ε₀, so ε₀ has no `cnfToZp2` image
 
-/-! ### § VI. The loop returns to a ⊥, never to ε₀ (the *successor* reading is a commitment) -/
-#check @ZeroParadox.t_iz_limit_is_new_null    -- Statement: role half only, in any `ZPSemilattice`: (∀ x, join terminal x = x) → terminal = bot. No chain, no limit, no novelty in the statement; "a fresh instance" is the framework's reading, not this theorem
+/-! ### § VI. The loop returns to a ⊥, never to ε₀ (the *successor* reading, C-DA2, is retired: `CLAIMS.md`) -/
+#check @ZeroParadox.t_iz_limit_is_new_null    -- Statement: role half only, in any `ZPSemilattice`: (∀ x, join terminal x = x) → terminal = bot. No chain, no limit, no novelty in the statement; it is no witness for "a fresh instance" (C-DA2, retired: `CLAIMS.md`)
 
 /-! ### § VII. ε₀ as a WIDTH, not a value — the order type and the count of a cell of seeds -/
 -- Statement: in the lines below ε₀ occurs only as a LANDING (the least fixed point a seed reaches)
@@ -291,7 +291,7 @@ example : typeLT (Set.Ioo (Ordinal.epsilon 0 : Ordinal.{0}) (Ordinal.epsilon 1))
 #check @ZeroParadox.univ_isLeast_above_level      -- Statement: `univ.{u, u+1}` is the least ordinal of `Ordinal.{u+1}` that is above every lift and fixed by `α ↦ ω^α`; the fixed-point clause selects nothing, since every ordinal strictly below `univ` is a lift (`lift_of_lt_univ`)
 #check @ZeroParadox.epsilon_zero_lt_univ          -- Statement: in `Ordinal.{u+1}`, ε₀ < `univ.{u, u+1}`
 -- Reading: CARRIER, Tim, 2026-11-14: "New point, not new bottom". `univ` is a point of `Ordinal.{u+1}`;
--- a new ⊥ there is the C-DA2 commitment, not a theorem (§ VI).
+-- a new ⊥ there is not claimed (C-DA2, retired: `CLAIMS.md`, § VI).
 #check @ZeroParadox.roleAbove                     -- Statement: `sInf` of the fixed points of `α ↦ ω^α` strictly above every point of a set `S`: the least one when one exists (`roleAbove_eq_of_isLeast`); when none exists it is `sInf ∅ = 0` (`Ordinal.sInf_empty`), ⊥ of `Ordinal` (at `Set.univ`: the CONTROL `example` in `ZeroParadox/Ordinal/UniverseZoom.lean`). Reading: that 0 is a junk value of `sInf`, never a role
 #check @ZeroParadox.roleAbove_point_floor         -- Statement: at `{f}` it is `ordinalCornerStep f`, the § I-b strict form
 #check @ZeroParadox.roleAbove_one_construction    -- Statement: in `Ordinal.{u+1}`, `roleAbove {0}` is the lift of ε₀ and `roleAbove (Set.range lift)` is `univ.{u, u+1}`

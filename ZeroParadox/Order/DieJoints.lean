@@ -9,7 +9,7 @@ import Mathlib.Tactic
 set_option maxHeartbeats 400000
 
 /-!
-# Joints, dual joints, and a table of the limit roles of a self-map from both ends
+# Joints and dual joints (cut points of an order approached from one side and not reached there), and a table of the limit roles of a self-map from both ends
 
 ## Engineer's Take
 
@@ -318,11 +318,12 @@ theorem NInf.infty_isJoint : IsJoint (Set.range NInf.ofNat) {NInf.infty} NInf.in
 example : IsJoint (Set.range fun n : ℕ => (n : WithTop ℕ)) {x : WithTop ℕ | x + 1 = x} ⊤ :=
   pinnedLimitUnique_withTop.2.1.isJoint
 
+universe u in
 /-- `Statement:` ε₀ is a joint of (the ω-tower from ⊥ of `Ordinal`, the fixed points of `ω^·`). -/
 theorem epsilon0_isJoint :
-    IsJoint (Set.range fundamentalSeq.{0}) {o : Ordinal.{0} | Ordinal.omega0 ^ o = o}
+    IsJoint (Set.range fundamentalSeq.{u}) {o : Ordinal.{u} | Ordinal.omega0 ^ o = o}
       epsilonZero :=
-  epsilon0_pinnedLimit.{0}.2.isJoint
+  epsilon0_pinnedLimit.{u}.2.isJoint
 
 -- `Statement:` something lies strictly above ε₀ in `Ordinal`, so it is no greatest point; and
 -- ε₀ ≠ ⊥ of `Ordinal` (`epsilon0_ne_bot`): neither end.
@@ -605,9 +606,10 @@ private def dualTripleIso : (α × β × γᵒᵈ)ᵒᵈ ≃o γ × βᵒᵈ × 
 end Transport
 
 /-- `Statement:` the eleven yes/no columns of a self-map of a lattice: idempotent, extensive,
-    contractive, tensive, dually tensive, increasing, decreasing (B. Ganter, Order 40 (2023), p. 459),
+    contractive, tensive, dually tensive, increasing, decreasing (B. Ganter, Order 40 (2023), p. 459;
+    under other names H. Heijmans, SIAM Review 37 (1995), Definition 4.1),
     then the relative and strict roles from below, and the same two from above. -/
--- [ZP-CUSTOM] no Mathlib analog | reason: a pattern of the table, with each of the seven properties
+-- [ZP-CUSTOM] no Mathlib analog located as of 2026-12-25 (searches: `LEAN_CUSTOM_REGISTRY.md`) | reason: a pattern of the table, with each of the seven properties
 -- spelled out; Mathlib bundles extensive with idempotent (`ClosureOperator`, `Nucleus`) and names
 -- idempotent alone (`IsIdempotentElem`).
 def HasPattern {α : Type*} [Lattice α] (g : α → α) (idem ext contr tens dtens incr decr below
@@ -618,14 +620,23 @@ def HasPattern {α : Type*} [Lattice α] (g : α → α) (idem ext contr tens dt
     (ReachedFromBelow g ↔ below) ∧ (StrictlyReachedFromBelow g ↔ belowStrict) ∧
     (ReachedFromAbove g ↔ above) ∧ (StrictlyReachedFromAbove g ↔ aboveStrict)
 
-/-- `Statement:` the rules on a pattern: the first seven clauses are Ganter's Theorem 1 with its duals, the
+/-- `Statement:` the rules on a pattern: the first seven clauses are Ganter's Theorem 1 with its duals
+    (clauses 6 and 7 in an equivalent form, the `example` below), the
     next two are strict implies relative at each end, the last two are the exclusions. -/
--- [ZP-CUSTOM] no Mathlib analog | reason: the implication list of the table as a decidable condition.
+-- [ZP-CUSTOM] no Mathlib analog located as of 2026-12-25 (searches: `LEAN_CUSTOM_REGISTRY.md`) | reason: the implication list of the table as a decidable condition.
 abbrev PatternRules (idem ext contr tens dtens incr decr below belowStrict above aboveStrict : Bool) :
     Prop :=
   (idem ↔ incr ∧ decr) ∧ (ext → tens) ∧ (tens → incr) ∧ (contr → dtens) ∧ (dtens → decr) ∧
     (ext → decr → dtens) ∧ (contr → incr → tens) ∧ (belowStrict → below) ∧ (aboveStrict → above) ∧
     (decr → ¬ below) ∧ (incr → ¬ above)
+
+-- `Statement:` given clauses 1 to 5, clauses 6 and 7 say the same as Ganter's item 4 and its dual, which
+-- have idempotent in place of decreasing and of increasing.
+example : ∀ idem ext contr tens dtens incr decr : Bool, (idem ↔ incr ∧ decr) → (ext → tens) →
+    (tens → incr) → (contr → dtens) → (dtens → decr) →
+    (((ext → decr → dtens) ∧ (contr → incr → tens)) ↔
+      ((ext → idem → dtens) ∧ (contr → idem → tens))) := by
+  decide
 
 /-- `Statement:` for a monotone self-map of a lattice, in any universe, its pattern satisfies
     `PatternRules`; one way. Completeness is not assumed. -/

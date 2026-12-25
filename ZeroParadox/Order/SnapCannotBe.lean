@@ -35,8 +35,8 @@ The snap leg of the trio with `ZeroParadox/BottomCannotBe.lean` and
 `ZeroParadox/Ordinal/Epsilon0CannotBe.lean`. `#check` lines plus anonymous `example`s, its only proofs;
 every gloss is `Statement:` or `Reading:`. ⊥ and ε₀ are roles, each relative to a named structure.
 
-Bedrock: shape **derived**, not an axiom (`t_snap_derived`; AX-1 is retired, and the snap occurs given the occurrence commitment and DA-1); **one-way** (`t_snap_irreversible`); returns to
-a ⊥ read as a successor null, where **the novelty is a commitment** — the § IV glosses carry the fence.
+Bedrock: shape **derived**, not an axiom (`t_snap_derived`; AX-1 is retired, and the snap occurs given the occurrence commitment and DA-1); **one-way** (`t_snap_irreversible`); in the
+2-adic chart the arc returns to the **same** 0 of ℤ_[2] (`snap_arc_z2_loop`). The reading "a new bottom" (C-DA2) is retired: `CLAIMS.md`, § IV.
 
 ## Engineer's Take
 
@@ -55,7 +55,7 @@ section SnapCannotBeIndex
 #check @ZeroParadox.monotone_off_isMin_not_clusterPt  -- Statement: where the sets `Set.Ici a` are closed, that `b` is not a cluster point of the sequence, hence not its limit; one way
 #check @ZeroParadox.antitone_off_isMax               -- Statement: the order dual: an antitone sequence off a maximal point `t` of `α` at stage `m` is off `t` at every stage `n ≥ m`, and `t` is the least upper bound of no tail from `k ≥ m`
 #check @ZeroParadox.antitone_off_isMax_not_clusterPt  -- Statement: where the sets `Set.Iic a` are closed, that `t` is not a cluster point of the sequence, hence not its limit
-#check @ZeroParadox.state_sequence_off_bot           -- Statement: the ZP form: a state sequence off ⊥ of `L` at stage `m` is off ⊥ of `L` at every stage `n ≥ m`, and in ZP-A's induced order ⊥ of `L` is the greatest lower bound of no tail from `k ≥ m`. Reading: about the least point of that order; in ℤ_[2] by size the arc's images descend to the same 0 (`snap_arc_z2_loop`, § IV)
+#check @ZeroParadox.state_sequence_off_bot           -- Statement: the ZP form: a state sequence off ⊥ of `L` at stage `m` is off ⊥ of `L` at every stage `n ≥ m`, and in ZP-A's induced order ⊥ of `L` is the greatest lower bound of no tail from `k ≥ m`. Reading: about the least point of that order; in ℤ_[2] by size the arc's images start at 0 of ℤ_[2], are nonzero from stage 1 on, and from there descend to that same 0 (`snap_arc_z2_loop`, § IV)
 #check @ZeroParadox.no_upper_adjoint_of_moves_bot    -- Statement: on a partial order with a least element, a self-map `f` with `f ⊥ ≠ ⊥` (⊥ of `α`) is not a lower adjoint, that is, has no upper adjoint (Mathlib `GaloisConnection.l_bot`). Statement: COINCIDENCE, such a map can still be undone from below: successor on `ℕ` moves 0, so has no upper adjoint, and truncated predecessor, its lower adjoint, undoes it (the `example` after `no_lower_adjoint_of_moves_top`, `ZeroParadox/Order/AdjointTemplate.lean`). A different statement from `t_snap_irreversible`
 #check @ZeroParadox.snapNucleus_no_upper_adjoint      -- Statement: no `g` has `GaloisConnection snapNucleus g` on `Ordinal`, since `snapNucleus` moves ⊥ of `Ordinal`; its lower adjoint `snapLower` (`snapLower_gc`) exists (`ZeroParadox/Ordinal/SnapNucleus.lean`, indexed in `ZeroParadox/Ordinal/Epsilon0CannotBe.lean` § VII)
 #check @ZeroParadox.sup_lower_gc_linear               -- Statement: on a linear order with a least element, `y ↦ if y ≤ a then ⊥ else y` is the lower adjoint of the join map `· ⊔ a` (`ZeroParadox/Order/Snap.lean`)
@@ -336,8 +336,8 @@ example : Nonempty (ZeroParadox.ZPSemilattice (Set ℝ)) ∧
     simpa using this
   exact Cardinal.not_countable_real this
 
-/-! ### § IV. The snap returns to a ⊥ (read as a successor null — a commitment); its 2-adic realization is a loop -/
-#check @ZeroParadox.c_da2_novelty                     -- Statement: contrapositive of the role fact, in one `ZPSemilattice`: a state `≠ bot` cannot satisfy the join-identity. Reading: "distinct successor instantiation" is the reading, not the statement
+/-! ### § IV. The return: whatever fills the ⊥ role is that ⊥, and the 2-adic realization is a loop at the same 0 of ℤ_[2] (the "new bottom" reading, C-DA2, is retired: `CLAIMS.md`) -/
+#check @ZeroParadox.c_da2_novelty                     -- Statement: contrapositive of the role fact, in one `ZPSemilattice`: a state `≠ bot` cannot satisfy the join-identity. It says nothing about a second semilattice; the "distinct successor instantiation" reading is retired (`CLAIMS.md`, C-DA2)
 #check @ZeroParadox.snap_arc_z2_loop                  -- Statement: the `cnfToZp2` image of tower stage 0 is ℤ_[2]'s 0, every stage `n ≥ 1` has a nonzero image, and the images tend to that same 0
 #check @ZeroParadox.arc_q2Val                         -- Statement: read by `q2Val`, those images are ⊤ of `ℕ∞` at stage 0, `n` at every stage `n ≥ 1`, and tend to ⊤, which is `q2Val` of ℤ_[2]'s 0 (`q2Val_bot`; `ZeroParadox/Valuation/PolePassage.lean`)
 #check @ZeroParadox.no_path_zero_infty                -- Statement: no continuous path in `Sphere` (`OnePoint ℚ_[2]`) runs from 0 of `ℚ_[2]` to ∞ of `Sphere`. Reading: the loop returns to 0 of `ℚ_[2]` without passing ∞ of `Sphere` (`arc_never_meets_infty`); its `rInv` image is the loop at ∞ (`rInv_arcS`)

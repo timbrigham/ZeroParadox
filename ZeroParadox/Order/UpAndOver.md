@@ -87,8 +87,8 @@ landing `up b`, since `y < b ≤ up b` (the `example` in § II).
     the arcs above them. Another map does give ε₀ a 2-adic value: the threshold map into `MachinePhase`
     followed by `snapEmbed` sends ε₀ to 0 of ℤ_[2] (`snap_state_zp2_is_zero`,
     `ZeroParadox/Ordinal/Incompleteness.lean`), a map value, not an identity.
-  - Reading the occupant as a NEW bottom of a `ZPSemilattice` (the snap-arc chart) is C-DA2, a
-    commitment, never a theorem; `t_iz_limit_is_new_null` proves the role half only.
+  - Reading the occupant as a NEW bottom of a `ZPSemilattice` (the snap-arc chart) is C-DA2,
+    retired (`CLAIMS.md`) and never a theorem; `t_iz_limit_is_new_null` proves the role half only.
 - Not in this file: the atlas over charts, the `WithBot` Phase instance, carrier enrichment as an
   inverse system, and the universe climb. The atlas over charts, with the `WithBot Ordinal` chart, is
   in `ZeroParadox/Order/Atlas.lean`; the `WithBot` Phase instance, `phaseUpAndOver`, is in

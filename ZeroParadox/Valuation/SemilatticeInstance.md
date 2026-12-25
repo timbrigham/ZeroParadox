@@ -14,7 +14,7 @@ chain in any other `ZPSemilattice`. `ZeroParadox/Valuation/ScaleRealization.lean
 valuation ascent along a realized orbit `n ↦ ρ (scale^[n] x)` from equivariance and a nonzero start
 `ρ x ≠ 0` (`realized_strict`).
 
-⚠ **Two further readings, neither part of the statement: occupancy takes a choice of join, novelty is a commitment:**
+⚠ **Two further readings, neither part of the statement: occupancy takes a choice of join, novelty is retired:**
 
 1. **Occupancy** — reading that limit as an OCCUPANT of the ⊥ role, the join-identity of a
    `ZPSemilattice`. This is not merely unproved. `ZPSemilattice ℚ_[2]` does not synthesize, so
@@ -31,12 +31,12 @@ valuation ascent along a realized orbit `n ↦ ρ (scale^[n] x)` from equivarian
    `Classical.choice`, from Mathlib's ℚ₂ itself (measured 2026-11-03: any statement over ℚ_[2],
    even `x = x`, prints `Classical.choice`; the first CONTROL also uses a well-ordering), so the contrast between doubling
    and the chosen join is one of which structure is picked, not of the axiom footprint.
-2. **Novelty** — reading that occupant as the chain's own *successor* null. This is C-DA2, and
-   the `t_iz_limit_is_new_null` gloss in `Order/SnapCannotBe.lean` forbids citing that theorem as its witness.
+2. **Novelty** — reading that occupant as the chain's own *successor* null. This is C-DA2, retired in `CLAIMS.md` (in the
+   ℤ_[2] chart the return is to the same 0, `snap_arc_z2_loop`), and the `t_iz_limit_is_new_null` gloss in `ZeroParadox/Order/SnapCannotBe.lean` forbids citing that theorem as its witness.
 
-So there are three tiers, and `CLAIMS.md`'s T-IZ row is the ratified statement of them:
+So there are four parts, and `CLAIMS.md`'s T-IZ row is the ratified statement of them:
 **convergence PROVED · role-recognition PROVED as an implication · occupancy takes a CHOICE of
-join (which point fills the join-identity role depends on the join chosen) · novelty a COMMITMENT
+join (which point fills the join-identity role depends on the join chosen) · novelty RETIRED
 (C-DA2).** Beside them, the die
 role under doubling is occupied by 0 alone, PROVED (and occupied by 0 and 1 under squaring).
 
@@ -107,7 +107,7 @@ Nor does it establish that the 2-adic limit *occupies* the role. `#synth ZPSemil
 (verified by running), so `∀ x, join S x = x` is not a well-formed proposition of that limit — a type
 error, not a missing lemma — until a join is chosen, and a chosen join makes any point its ⊥ (the
 CONTROL `example` after the theorem). Occupancy takes a choice of join, and which point fills the
-role depends on the join chosen; reading the occupant as a successor ⊥′ is a commitment (C-DA2).
+role depends on the join chosen; reading the occupant as a successor ⊥′ is retired (C-DA2).
 
 ## The layer's components
 
@@ -116,7 +116,7 @@ role depends on the join chosen; reading the occupant as a successor ⊥′ is a
 - **§ II** Valuation-complexity bridge — refuted (status and counterexample: `CLAIMS.md`); T-IZ never
   depended on it (it goes through `t_iz_cauchy`)
 - **§ III** The T-IZ theorem and the ⊥ role, role half only (`t_iz_limit_is_new_null`), proved; that
-  the return is to a NEW bottom is C-DA2, a commitment
+  the return is to a NEW bottom is C-DA2, retired
 - **§ III-B** `t_iz_complete` — the four steps via the AFA/Kleene path (proved)
 - **§ III-C** `t_iz_complete_from_axioms` — the depth-chain bridge (proved). Its hypotheses are
   NOT all ZP-A conditions: only `IsStrictStateSequence` is, and it constrains the depth index.

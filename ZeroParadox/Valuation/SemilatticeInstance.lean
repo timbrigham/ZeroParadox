@@ -70,11 +70,11 @@ I defer to my AI assistant on how the internals are put together.
 ---
 
 `Reading:` once a join on Q₂ is chosen, the role half is a theorem (`t_iz_limit_is_new_null`); the corpus calls
-that reading a choice of join, and only the successor reading (C-DA2) a commitment.
+that reading a choice of join, and the successor reading (C-DA2) is retired (`CLAIMS.md`).
 
 T-IZ proves convergence to 0 in Q₂; reading it as an occupant of the ⊥ role takes a choice of join
 (which point fills the role depends on the join chosen), and reading that occupant as a successor
-null is a COMMITMENT (C-DA2). Overview and fences: `SemilatticeInstance.md`.
+null (C-DA2) is retired. Overview and fences: `SemilatticeInstance.md`.
 
 Key results: t_iz_cauchy (topological core; inherits Classical.choice from Mathlib analysis), t_iz_complete (all steps formal).
 -/
@@ -334,7 +334,7 @@ Why `t_iz_complete` computes no K either, and the `da1_paths_unified` fence: `Se
     ZP-I § III. Step 2, the valuation-complexity bridge, is refuted (status: `CLAIMS.md`);
     T-IZ never depended on it. Step 6 cites `da2_bottom_characterization` for the
     role half only: what plays the ⊥ role of a `ZPSemilattice` is that ⊥. That the return is to a
-    NEW bottom is a commitment (C-DA2), not a theorem; in ℤ_[2] the arc tends back to the same 0
+    NEW bottom (C-DA2) is retired (`CLAIMS.md`) and was never a theorem; in ℤ_[2] the arc tends back to the same 0
     (`snap_arc_z2_loop`). Conjunction form: `t_iz_complete`. -/
 theorem t_inside_zero
     (S : ℕ → Q₂)
@@ -347,9 +347,9 @@ theorem t_inside_zero
   -- Conjunction form: t_iz_complete (§ III-B); it does not link the limit to the ⊥ role.
   t_iz_cauchy S h_bound
 
-/-! ## IV. Successor Null and Framework Closure -/
+/-! ## IV. The ⊥ Role Within One Semilattice -/
 
-/-- DA-2 at the ordinal limit: any state satisfying the join-identity condition
+/-- DA-2's role half: any state satisfying the join-identity condition
     is the bottom element of its semilattice — the structural role of ⊥.
     ⚠ The role property is the HYPOTHESIS, never the conclusion, and this says nothing
     about Q₂: `ZPSemilattice ℚ_[2]` does not synthesize, so the join-identity is not
@@ -369,7 +369,7 @@ theorem t_iz_limit_is_new_null
     `Reading:` that the 2-adic limit occupies THIS role takes a choice of join on ℚ₂, and which point
     fills it depends on the join chosen (the CONTROL below);
     in a fixed semilattice the occupant is its ⊥ by theorem (above); an identity with ⊥ of another
-    semilattice is ill-typed (MC-1). Successor-hood is a commitment, C-DA2.
+    semilattice is ill-typed (MC-1). Reading the occupant as a NEW ⊥ (C-DA2) is retired.
     No additive balance here (no inverse in a `ZPSemilattice`). See `SemilatticeInstance.md`. -/
 theorem c_t_iz_null_balance
     {L : Type*} [ZPSemilattice L]
@@ -446,7 +446,7 @@ theorem t_iz_complete
     (h_role : ∀ x : L', join terminal x = x) :
     -- Step 1: chain converges to 0 in Q₂
     Filter.Tendsto S Filter.atTop (nhds 0) ∧
-    -- Step 6: terminal plays the ⊥ role, hence IS bot (role half only); "successor" is C-DA2
+    -- Step 6: terminal plays the ⊥ role, hence IS bot (role half only); "successor" (C-DA2) is retired
     terminal = bot ∧
     -- Step 4: the Lean counterpart of DA-1's Path 1 in a KleeneStructure (da1_computational) — no K required
     ZeroParadox.IsQuineAtom (bot : L') ∧

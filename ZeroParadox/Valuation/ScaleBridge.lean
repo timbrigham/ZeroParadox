@@ -182,8 +182,9 @@ The scale orbit climbs the valuation. The two results below say it never climbs 
 layer — ⚠⚠ **GIVEN a point at valuation `0`, a HYPOTHESIS of both and not a property of the class**;
 `unit_scale_is_bijective` (§ VI) is the carrier where it fails.
 ⚠ **DIRECTION, and `BOTTOMELEMENT.md` records this mis-sort as a correction already made once.**
-`val bot = ⊤`, so climbing valuation is motion TOWARD the floor: the INBOUND (ν) face, sibling of
-`c3_irreversible`. NOT `t_snap_irreversible`, the OUTBOUND (μ) face. Different arrows. -/
+`val bot = ⊤`, so climbing valuation is motion TOWARD the floor: the INBOUND (ν) face.
+`c3_irreversible` is about paths into `0` too, but the same holds either way round between any two distinct
+points (`disconnectedness_forbids_path`, `ZeroParadox/Valuation/BranchingSnapChain.lean`), so it has no direction. NOT `t_snap_irreversible`, the OUTBOUND (μ) face. Different arrows. -/
 
 /-- **The valuation-`0` layer is not in the image of `scale`.** A point of valuation `0` has no
     scale-predecessor: `bot` maps to itself and carries `⊤`, and any other predecessor would force

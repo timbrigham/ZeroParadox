@@ -56,7 +56,7 @@ readings are true of different orders:
 never equal. Any prose, figure, or docstring that entertains `ε₀ = 0` (a "fence," a "co-location at
 0") is wrong by this guard. When `cnfToZp2` sends the tower's images toward the value 0, that 0 is
 ℤ_[2]'s 0, least in ℤ_[2] read by its norm (the same 0 the images start at, `snap_arc_z2_loop`;
-reading it as a new null is a commitment, not a theorem), NOT ε₀. Along the tower, `cnfToZp2` agrees with ordinal order in the 2-adic
+reading it as a new null, C-DA2, is retired: `CLAIMS.md`), NOT ε₀. Along the tower, `cnfToZp2` agrees with ordinal order in the 2-adic
 valuation (`tower_orders_agree`; at the seed only by Mathlib's `valuation 0 = 0`) and reverses it in
 the norm from stage 1 on, so from stage 1 the ordinal ascent toward ε₀ is the descent of the images'
 norm toward ℤ_[2]'s 0. At the seed the norm rises from 0 at stage 0 (`snap_arc_z2_loop`;

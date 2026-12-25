@@ -251,7 +251,8 @@ example :
 
 /-- T-SNAP (irreversibility): Algebraic form of ZP-A R1 (no subtraction operator).
     If x ≼ y and x ≠ y, no join from y can return to x.
-    Complements c3_irreversible (topological irreversibility in Q₂).
+    `c3_irreversible` is a different fact: no continuous path in Q₂ joins two distinct points, in either
+    direction, so it supplies no direction.
 
     **Scope — which slot ⊥ occupies changes the answer (Tim, 2026-07-31).** The statement is
     parametric in `x y`, holding at every comparable pair, and
@@ -263,8 +264,9 @@ example :
       down-set is the singleton `{⊥}`: there is nothing below it to subtract.
     * `x := ⊥` — `le ⊥ y` holds for every `y` (`bot_le`), so for any `y ≠ ⊥` the instance is
       **live**, and says no join from `y` returns to the bottom. This is the framework's headline
-      reading, indexed at `ZeroParadox/Order/SnapCannotBe.lean` (the `t_snap_irreversible` line)
-      and mirrored topologically by `c3_irreversible` (`ZeroParadox/Valuation/Padic.lean`).
+      reading, indexed at `ZeroParadox/Order/SnapCannotBe.lean` (the `t_snap_irreversible` line).
+      The direction is the order's: `c3_irreversible` (`ZeroParadox/Valuation/Padic.lean`) holds between
+      any two distinct points, either way round (the `example` after it).
 
     `Reading:` R1 has two faces here — its *subtraction* face is empty at ⊥ and has content at every
     other element, while its *no-return* face is exactly the snap's
@@ -828,9 +830,9 @@ example : Function.Injective (fun i : Fin 4 => Submodule.span (ZMod 3)
 DA-2: A state S satisfies the structural ⊥ role for instantiation I_{n+1} iff
 ∀ x, join S x = x — i.e., S is an additive identity under join (A4 characterisation).
 By da2_bottom_characterization, this uniquely identifies S as ⊥ within ONE semilattice.
-`Reading:` the terminal state of Iₙ (≠ ⊥ₙ) plays ⊥_{n+1} for a distinct successor instantiation. A
-non-⊥ value can be ⊥ of another carrier (ε₀ is ⊥ of `Set.Ici ε₀`, `ZeroParadox/Ordinal/Epsilon0CannotBe.lean`
-§ I-b); that the next instantiation is DISTINCT is the commitment C-DA2, not a theorem: in ℤ_[2] the arc
+`Reading:` that the terminal state of Iₙ (≠ ⊥ₙ) plays the ⊥ role of I_{n+1} is DA-2's occupancy, a
+commitment, not derived (`CLAIMS.md`). A non-⊥ value can be ⊥ of another carrier (ε₀ is ⊥ of
+`Set.Ici ε₀`, `ZeroParadox/Ordinal/Epsilon0CannotBe.lean` § I-b). Reading that ⊥ as a NEW one (C-DA2) is retired (`CLAIMS.md`): in ℤ_[2] the arc
 reapproaches the same 0 (`snap_arc_z2_loop`). -/
 
 /-- DA-2 (algebraic): The ⊥ role is uniquely characterised by A4.
@@ -852,8 +854,8 @@ theorem da2_bottom_characterization {L : Type*} [ZPSemilattice L] (S : L) :
 
 /-- C-DA2 (Conditional Claim). `Statement:` a non-⊥ state cannot satisfy the join-identity —
     the contrapositive of the role fact, inside ONE semilattice.
-    `Reading:` taking S to play the ⊥ role for a DISTINCT successor instantiation is the framework's
-    reading, never this statement (`c_da2_novelty` in `ZeroParadox/Order/SnapCannotBe.lean`).
+    `Reading:` taking S to play the ⊥ role for a DISTINCT successor instantiation is retired
+    (`CLAIMS.md`, C-DA2) and was never this statement (`ZeroParadox/Order/SnapCannotBe.lean` § IV).
     Nothing here builds a second semilattice or a second bottom, and it is not a novelty witness. -/
 theorem c_da2_novelty {L : Type*} [ZPSemilattice L] (S : L)
     (hS_not_bot : S ≠ bot) :
@@ -930,15 +932,15 @@ example {L : Type*} [ZPSemilattice L] {x y : L} :
 
 DP-2 (Design Principle — Execution Distinguishability): Machine states carry execution
 history independently of output values. A machine in state c₁ can output ⊥ (the null
-value) while being in a configuration entirely distinct from a machine in state c₀. The
-post-execution null and the pre-execution null are different instances.
+value) while being in a configuration entirely distinct from a machine in state c₀: before and
+after, equal values and different machine states (`dp2_execution_distinguishability`).
 
 This separates two things the narrative might conflate: the *value* a machine produces
 (which can be ⊥ in both cases) and the *machine state* (c₀ before execution, c₁ after).
 
 DA-1's minimal-path form is `da1_minimal_path` below: it takes no hypothesis and does not
 carry that the step is taken; given DA-1's precondition, c₀ → c₁ is D7's (ZP-E, T-SNAP
-Step 3). Reading the returned null as a NEW null is C-DA2, a commitment (SnapCannotBe § IV). -/
+Step 3). Reading the returned null as a NEW null (C-DA2) is retired (`CLAIMS.md`). -/
 
 /-! ### NO-GO gauge — `TrackedOutput` is a RECORD, not a requirements class. Two `MachinePhase`
 fields and no laws, so any pair inhabits it and nothing can fail to be one. Its content is the

@@ -15,7 +15,7 @@ Bottom is not ever epsilon zero. Always next to, but never the same as.
 
 ---
 
-`Reading:` the Take's "brand new instance of bottom" is the novelty commitment (C-DA2), not a theorem: proved is
+`Reading:` the Take's "brand new instance of bottom" is the novelty reading C-DA2, retired in `CLAIMS.md` and never a theorem: proved is
 the role half, that anything filling the bottom role is ⊥ of its semilattice (`t_iz_limit_is_new_null`); in the
 2-adic realization the arc returns to the same 0 (`snap_arc_z2_loop`).
 
@@ -89,7 +89,7 @@ theorem snapNucleus_fixes_epsilon (o : Ordinal) :
 
     NOT to be read as "the successor null": `ε_ o` *plays the bottom role* for this next step without
     *being* ⊥, and the ⊥-ROLE fact (`t_iz_limit_is_new_null`, the role half only; reading its occupant
-    as a successor null is C-DA2) is about a `ZPSemilattice`, a different object.
+    as a successor null, C-DA2, is retired) is about a `ZPSemilattice`, a different object.
     The role/identity distinction is in the ride-along `SnapSuccession.md`. -/
 theorem succession_succ (o : Ordinal) :
     Ordinal.epsilon (Order.succ o)
