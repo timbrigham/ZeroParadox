@@ -577,7 +577,7 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 
 **Relationship to Mathlib:** Extends `PinnedLimitAbove` (`ZeroParadox/Die.lean`), whose entry above names the nearest Mathlib results.
 
-**Reason:** `PinnedLimitAbove` with its run and occupant quantified away: a yes/no property of the self-map, so that it can be a column of a table. An occupant is a joint (`PinnedLimitAbove.isJoint`).
+**Reason:** `PinnedLimitAbove` with its run and occupant quantified away: a yes/no property of the self-map, so that it can be a column of a table. In a partial order an occupant is a joint (`PinnedLimitAbove.isJoint`).
 
 ### `StrictlyReachedFromBelow` — `ZeroParadox/Order/DieJoints.lean`
 
@@ -589,7 +589,7 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 
 **Relationship to Mathlib:** Extends `ReachedFromBelow`, through Mathlib's `OrderDual`.
 
-**Reason:** the same role for the map read in `αᵒᵈ`: a run that descends. An occupant is a dual joint (`PinnedLimitAbove.isDualJoint`).
+**Reason:** the same role for the map read in `αᵒᵈ`: a run that descends. In a partial order an occupant is a dual joint (`PinnedLimitAbove.isDualJoint`).
 
 ### `StrictlyReachedFromAbove` — `ZeroParadox/Order/DieJoints.lean`
 
@@ -599,12 +599,12 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 
 ### `HasPattern` — `ZeroParadox/Order/DieJoints.lean`
 
-**Relationship to Mathlib:** No Mathlib analog. Mathlib bundles some of the seven properties: `ClosureOperator` and `Nucleus` (extensive and idempotent, with more structure), `IsIdempotentElem` on `Function.End`. Predicates for tensive, increasing (`g x ≤ g (g x)`) and decreasing (`g (g x) ≤ g x`) self-maps were not located in the pinned Mathlib as of 2026-12-25, searched as recorded in `ZeroParadox/Order/DieJoints.md`.
+**Relationship to Mathlib:** Mathlib bundles extensive with idempotent, with more structure (`ClosureOperator`, `Nucleus`), and names idempotent alone (`IsIdempotentElem`, on `Function.End`). Predicates for tensive, increasing (`g x ≤ g (g x)`) and decreasing (`g (g x) ≤ g x`) self-maps were not located in the pinned Mathlib as of 2026-12-25, searched as follows: `Mathlib/` for the letters "tensive" outside "extensive" and "intensive" (no hit); for `f (f x) ≤ f x` on one line, any names for `f` and `x` (four hits: the docstring and a hypothesis of `ClosureOperator.mk'` in `Mathlib/Order/Closure.lean`, and two `Nucleus` lines in `Mathlib/Order/Nucleus.lean`); and for `f x ≤ f (f x)` (no hit).
 
 **Reason:** one row of the table of `exists_hasPattern_iff`: the truth values of seven properties of a self-map (B. Ganter, *Order* 40 (2023), p. 459) and of the four roles above.
 
 ### `PatternRules` — `ZeroParadox/Order/DieJoints.lean`
 
-**Relationship to Mathlib:** No Mathlib analog.
+**Relationship to Mathlib:** A list of implications among these properties was not located in the pinned Mathlib as of 2026-12-25, searched as follows: the two searches under `HasPattern` above; `Mathlib/` for "attribute exploration", "implication base" and "Duquenne", ignoring case (no hit); and LeanExplore, "implications among idempotent, extensive, contractive, increasing and decreasing properties of an order-preserving self-map", which returned `ClosureOperator`, `LowerAdjoint.idempotent`, `Nucleus`, `OrderHom` and unrelated results.
 
 **Reason:** the implications among the eleven columns, as a decidable condition on eleven `Bool`s: Ganter's Theorem 1 with its duals, strict implies relative at each end, and the two exclusions. A row occurs iff it satisfies them (`exists_hasPattern_iff`).

@@ -90,7 +90,7 @@ none derives it: `ZeroParadox/Order/Snap.md`. -/
 /-! ## II. T-SNAP — the Shape of the Binary Snap (AX-1 is retired)
 
 Status: DERIVED — cross-framework.
-Dependencies: l_run, tq_ih, ZPA A4 (bot_join), ZPB C3 (cited below). -/
+Dependencies: l_run and tq_ih (`t_snap_derived`); ZPA A4, bot_join (`t_snap_join`, `t_snap_given`). -/
 
 /-- T-SNAP (algebraic core): In any ZPSemilattice, ⊥ joined with ε₀ gives ε₀.
     The Binary Snap ⊥ → ε₀ is modelled as the join ⊥ ∨ ε₀ = ε₀.
@@ -266,11 +266,12 @@ example :
       reading, indexed at `ZeroParadox/Order/SnapCannotBe.lean` (the `t_snap_irreversible` line)
       and mirrored topologically by `c3_irreversible` (`ZeroParadox/Valuation/Padic.lean`).
 
-    `Reading:` R1 has two faces here — its *subtraction* face is empty at ⊥ and acquires content at
-    the first element with a proper part, while its *no-return* face is exactly the snap's
+    `Reading:` R1 has two faces here — its *subtraction* face is empty at ⊥ and has content at every
+    other element, while its *no-return* face is exactly the snap's
     irreversibility. Directionality needs two comparable points; at ⊥ alone `le` is reflexive only,
-    so there is no strict pair. In a carrier that has one, `⊥ ⋖ a` (`HasFirstStep`,
-    `ZeroParadox/Reals/OrderedField.lean`) is that first inhabitant — note the order:
+    so there is no strict pair. Where ⊥ has a cover, `⊥ ⋖ a` (`HasFirstStep`,
+    `ZeroParadox/Reals/OrderedField.lean`) is a first strict pair; `ℚ≥0` under `max` has strict pairs
+    and no cover of its ⊥ (the `example` before this theorem) — note the order:
     `ZPSemilattice`'s `le` is a def with no `LT` instance, so `⋖` over it is stated in the order
     `zpSemilatticeSup` builds (`t_snap_given_cover`). -/
 theorem t_snap_irreversible {L : Type*} [ZPSemilattice L] {x y : L}
@@ -283,11 +284,11 @@ theorem t_snap_irreversible {L : Type*} [ZPSemilattice L] {x y : L}
     rw [← hz, ← join_assoc, join_idem]
   exact hne (le_antisymm hle hyx)
 
--- Statement: an inflationary map on a partial order with a top undoes no strict step and fixes ⊤
--- (Mathlib `eq_top_iff`; for closure operators, `ClosureOperator.closure_top`).
-example {α : Type*} [PartialOrder α] [OrderTop α] (f : α → α) (hf : ∀ x, x ≤ f x) :
-    (∀ x y, x < y → f y ≠ x) ∧ f ⊤ = ⊤ :=
-  ⟨fun _ y hxy h => absurd (h ▸ hf y) (not_le_of_gt hxy), eq_top_iff.mpr (hf ⊤)⟩
+-- Statement: an inflationary map on a partial order undoes no strict step, and fixes every maximal
+-- point, a greatest one included (for closure operators, Mathlib's `ClosureOperator.closure_top`).
+example {α : Type*} [PartialOrder α] (f : α → α) (hf : ∀ x, x ≤ f x) :
+    (∀ x y, x < y → f y ≠ x) ∧ ∀ t, IsMax t → f t = t :=
+  ⟨fun _ y hxy h => absurd (h ▸ hf y) (not_le_of_gt hxy), fun t ht => (ht.eq_of_le (hf t)).symm⟩
 
 -- Statement: `t_snap_irreversible` is that first half at `f := (· ⊔ z)`, in the order
 -- `zpSemilatticeSup` builds; neither ⊥ of `L` nor a valuation enters.
@@ -306,41 +307,54 @@ example {L : Type*} [ZPSemilattice L] (f : L → L) (hf : ∀ x, le (f x) x) : f
 -- a deflationary map, such as scale in the ℕ∞ model, descends toward it and fixes it (whether it
 -- arrives there: the scale-iteration example in `ZeroParadox/Settheory/Model.lean`).
 
-/-- `Statement:` for a monotone `s : ℕ → α` in a partial order and a least point `b` of `α`: if
-    `s m ≠ b`, then `s n ≠ b` at every stage `n ≥ m`, and `b` is the greatest lower bound of no tail
-    `s '' Set.Ici k` with `k ≥ m`. One way. No step map and no topology is assumed. -/
-theorem monotone_off_isBot {α : Type*} [PartialOrder α] {s : ℕ → α} {b : α} {m : ℕ}
-    (hs : Monotone s) (hb : IsBot b) (hm : s m ≠ b) :
+/-- `Statement:` for a monotone `s : ℕ → α` in a partial order and a minimal point `b` of `α`
+    (`IsMin`; a least point is minimal, `IsBot.isMin`): if `s m ≠ b`, then `s n ≠ b` at every stage
+    `n ≥ m`, and `b` is the greatest lower bound of no tail `s '' Set.Ici k` with `k ≥ m`. One way.
+    No step map and no topology is assumed. -/
+theorem monotone_off_isMin {α : Type*} [PartialOrder α] {s : ℕ → α} {b : α} {m : ℕ}
+    (hs : Monotone s) (hb : IsMin b) (hm : s m ≠ b) :
     (∀ n, m ≤ n → s n ≠ b) ∧ ∀ k, m ≤ k → ¬ IsGLB (s '' Set.Ici k) b :=
-  ⟨fun _ hn h => hm (_root_.le_antisymm (h ▸ hs hn) (hb _)), fun _ hk h =>
-    hm (_root_.le_antisymm (h.2 (by rintro _ ⟨n, hn, rfl⟩; exact hs (hk.trans hn))) (hb _))⟩
+  have key : ¬ s m ≤ b := fun h => hm (_root_.le_antisymm h (hb h))
+  ⟨fun _ hn h => key (h ▸ hs hn), fun _ hk h =>
+    key (h.2 (by rintro _ ⟨n, hn, rfl⟩; exact hs (hk.trans hn)))⟩
 
 /-- `Statement:` if moreover the sets `Set.Ici a` are closed (`ClosedIciTopology α`), then `b` is not a
     cluster point of `s`, hence not its limit. One way. Nearest Mathlib lemma known for the limit half:
     `Monotone.ge_of_tendsto` (a monotone net lies below its limit). -/
-theorem monotone_off_isBot_not_clusterPt {α : Type*} [PartialOrder α] [TopologicalSpace α]
+theorem monotone_off_isMin_not_clusterPt {α : Type*} [PartialOrder α] [TopologicalSpace α]
     [ClosedIciTopology α] {s : ℕ → α} {b : α} {m : ℕ}
-    (hs : Monotone s) (hb : IsBot b) (hm : s m ≠ b) :
+    (hs : Monotone s) (hb : IsMin b) (hm : s m ≠ b) :
     ¬ MapClusterPt b Filter.atTop s ∧ ¬ Filter.Tendsto s Filter.atTop (nhds b) := by
   have key : ¬ MapClusterPt b Filter.atTop s := fun h =>
-    hm (_root_.le_antisymm (isClosed_Ici.mem_of_mapClusterPt h
-      ((Filter.eventually_ge_atTop m).mono fun _ hn => hs hn)) (hb _))
+    have hle : s m ≤ b := isClosed_Ici.mem_of_mapClusterPt h
+      ((Filter.eventually_ge_atTop m).mono fun _ hn => hs hn)
+    hm (_root_.le_antisymm hle (hb hle))
   exact ⟨key, fun h => key h.mapClusterPt⟩
 
-/-- `Statement:` the other end, by order dual: an antitone `s` off a greatest point `t` of `α` at stage
-    `m` is off `t` at every stage `n ≥ m`, and `t` is the least upper bound of no tail from `k ≥ m`. -/
-theorem antitone_off_isTop {α : Type*} [PartialOrder α] {s : ℕ → α} {t : α} {m : ℕ}
-    (hs : Antitone s) (ht : IsTop t) (hm : s m ≠ t) :
+/-- `Statement:` the other end, by order dual: an antitone `s` off a maximal point `t` of `α` (a greatest
+    point is maximal, `IsTop.isMax`) at stage `m` is off `t` at every stage `n ≥ m`, and `t` is the least
+    upper bound of no tail from `k ≥ m`. -/
+theorem antitone_off_isMax {α : Type*} [PartialOrder α] {s : ℕ → α} {t : α} {m : ℕ}
+    (hs : Antitone s) (ht : IsMax t) (hm : s m ≠ t) :
     (∀ n, m ≤ n → s n ≠ t) ∧ ∀ k, m ≤ k → ¬ IsLUB (s '' Set.Ici k) t :=
-  monotone_off_isBot (α := αᵒᵈ) (s := s) (fun _ _ h => hs h) ht hm
+  monotone_off_isMin (α := αᵒᵈ) (s := s) (fun _ _ h => hs h) (fun _ h => ht h) hm
 
 /-- `Statement:` and where the sets `Set.Iic a` are closed (`ClosedIicTopology α`), `t` is not a cluster
     point of that `s`, hence not its limit. -/
-theorem antitone_off_isTop_not_clusterPt {α : Type*} [PartialOrder α] [TopologicalSpace α]
+theorem antitone_off_isMax_not_clusterPt {α : Type*} [PartialOrder α] [TopologicalSpace α]
     [ClosedIicTopology α] {s : ℕ → α} {t : α} {m : ℕ}
-    (hs : Antitone s) (ht : IsTop t) (hm : s m ≠ t) :
+    (hs : Antitone s) (ht : IsMax t) (hm : s m ≠ t) :
     ¬ MapClusterPt t Filter.atTop s ∧ ¬ Filter.Tendsto s Filter.atTop (nhds t) :=
-  monotone_off_isBot_not_clusterPt (α := αᵒᵈ) (s := s) (fun _ _ h => hs h) ht hm
+  monotone_off_isMin_not_clusterPt (α := αᵒᵈ) (s := s) (fun _ _ h => hs h) (fun _ h => ht h) hm
+
+-- Statement: minimal is weaker than least. In `ℕ ⊕ ℕ`, two copies of ℕ with no relation between them,
+-- `Sum.inl 0` is minimal and not least, and a monotone sequence is off it at stage 1.
+example : IsMin (Sum.inl 0 : ℕ ⊕ ℕ) ∧ ¬ IsBot (Sum.inl 0 : ℕ ⊕ ℕ) ∧
+    Monotone (fun n : ℕ => (Sum.inl n : ℕ ⊕ ℕ)) ∧ (Sum.inl 1 : ℕ ⊕ ℕ) ≠ Sum.inl 0 := by
+  refine ⟨?_, fun h => Sum.not_inl_le_inr (h (Sum.inr 0)), Sum.inl_mono, by simp⟩
+  rintro (x | x) h
+  · exact Sum.inl_le_inl_iff.2 (Nat.zero_le x)
+  · exact absurd h Sum.not_inr_le_inl
 
 /-- `Statement:` the ZP form, through T3 (`state_sequence_monotone`): a state sequence off ⊥ of `L` at
     stage `m` is off ⊥ of `L` at every stage `n ≥ m`, and in the order `zpSemilatticeSup` builds ⊥ of
@@ -355,13 +369,13 @@ theorem state_sequence_off_bot {L : Type*} [ZPSemilattice L] {S : ℕ → L} (hS
     induction hab with
     | refl => exact ZPSemilattice.le_refl _
     | step _ ih => exact ZPSemilattice.le_trans ih (state_sequence_monotone S hS _)
-  exact monotone_off_isBot mono ZPSemilattice.bot_le hm
+  exact monotone_off_isMin mono (IsBot.isMin ZPSemilattice.bot_le) hm
 
 -- Statement: a run of a map with `x ≤ g x` everywhere is monotone, so the rule applies to it.
 example {α : Type*} [PartialOrder α] {g : α → α} (hg : ∀ x, x ≤ g x) {s : ℕ → α}
-    (hs : ∀ n, s (n + 1) = g (s n)) {b : α} (hb : IsBot b) {m : ℕ} (hm : s m ≠ b) :
+    (hs : ∀ n, s (n + 1) = g (s n)) {b : α} (hb : IsMin b) {m : ℕ} (hm : s m ≠ b) :
     ∀ n, m ≤ n → s n ≠ b :=
-  (monotone_off_isBot (monotone_nat_of_le_succ fun n => hs n ▸ hg _) hb hm).1
+  (monotone_off_isMin (monotone_nat_of_le_succ fun n => hs n ▸ hg _) hb hm).1
 
 -- Statement: CONTROL, `Monotone` is needed for the limit half. Doubling from 1 in ℤ_[2] is never 0 of
 -- ℤ_[2] and tends to 0 of ℤ_[2]; its sizes strictly fall and tend to 0 of `ℝ≥0`, the least size. By
@@ -380,14 +394,15 @@ example : (∀ n : ℕ, (2 : ℤ_[2]) ^ n ≠ 0) ∧
   rw [nnnorm_pow, nnnorm_pow, h]
   exact pow_lt_pow_right_of_lt_one₀ (by norm_num) (by norm_num) n.lt_succ_self
 
--- Statement: CONTROL, `IsBot b` is needed: -1, 0, 1, … on ℤ is monotone, is off 0 of ℤ at stage 0 and
--- at 0 of ℤ at stage 1; 0 of ℤ is not least.
+-- Statement: CONTROL, `IsMin b` is needed: -1, 0, 1, … on ℤ is monotone, is off 0 of ℤ at stage 0 and
+-- at 0 of ℤ at stage 1; 0 of ℤ is not minimal.
 example : Monotone (fun n : ℕ => (n : ℤ) - 1) ∧ ((0 : ℕ) : ℤ) - 1 ≠ 0 ∧ ((1 : ℕ) : ℤ) - 1 = 0 ∧
-    ¬ IsBot (0 : ℤ) :=
-  ⟨fun a b h => by simpa using h, by norm_num, by norm_num, fun h => absurd (h (-1)) (by norm_num)⟩
+    ¬ IsMin (0 : ℤ) :=
+  ⟨fun a b h => by simpa using h, by norm_num, by norm_num, not_isMin 0⟩
 
 -- Statement: CONTROL, antisymmetry is needed: in the preorder on `Bool` relating every pair, the
--- alternating sequence is monotone, `false` is least, and the sequence leaves `false` and returns.
+-- alternating sequence is monotone, `false` is least, so minimal, and the sequence leaves `false` and
+-- returns.
 example : ∃ inst : Preorder Bool, @Monotone ℕ Bool _ inst (fun n => n % 2 == 0) ∧
     @IsBot Bool inst.toLE false ∧ (0 % 2 == 0) ≠ false ∧ (1 % 2 == 0) = false :=
   ⟨{ le := fun _ _ => True, le_refl := fun _ => trivial, le_trans := fun _ _ _ _ _ => trivial,
@@ -406,14 +421,14 @@ example : (∀ n : ℕ, 1 + n % 2 ≠ 0) ∧ (∀ k, ¬ IsGLB ((fun n : ℕ => 1
   ⟨fun n => by omega, fun k h => absurd (h.2 (show 1 ∈ _ by rintro _ ⟨n, -, rfl⟩; simp)) (by decide),
     fun h => absurd (h (show 1 ≤ 2 by decide)) (by decide)⟩
 
--- Reading: the rule is read against the least point of the order in use. By size, 0 of ℤ_[2] is least
--- and doubling descends toward it, so `Monotone` fails; by divisibility 0 of ℤ_[2] is greatest and
--- doubling climbs toward it. The snap arc's images return in the limit to the same 0 of ℤ_[2]
--- (`snap_arc_z2_loop`, `ZeroParadox/Ordinal/CnfBridge.lean`).
+-- Reading: the rule is read against the minimal points of the order in use; for the framework's ⊥, the
+-- least point. By size, 0 of ℤ_[2] is least and doubling descends toward it, so `Monotone` fails; by
+-- divisibility 0 of ℤ_[2] is greatest and doubling climbs toward it. The snap arc's images return in
+-- the limit to the same 0 of ℤ_[2] (`snap_arc_z2_loop`, `ZeroParadox/Ordinal/CnfBridge.lean`).
 
 -- Statement: for `a ≠ ⊥` of `α`, the join map `· ⊔ a` has no upper adjoint
 -- (`no_upper_adjoint_of_moves_bot`).
-example {α : Type*} [Lattice α] [OrderBot α] {a : α} (ha : a ≠ ⊥) :
+example {α : Type*} [SemilatticeSup α] [OrderBot α] {a : α} (ha : a ≠ ⊥) :
     ¬ ∃ g : α → α, GaloisConnection (fun x => x ⊔ a) g :=
   no_upper_adjoint_of_moves_bot (by simpa using ha)
 
@@ -848,9 +863,9 @@ theorem c_da2_novelty {L : Type*} [ZPSemilattice L] (S : L)
 
 /-! ## IV. DA-3 — Perspective-Relative Cardinality (DA-3-D1)
 
-DA-3-D1: The accessible cardinality of a position p in semilattice L is the
-cardinality of the set of states reachable from p by the partial order ≼.
-This captures that cardinality is position-dependent, not an intrinsic absolute.
+DA-3-D1: The accessible cardinality of a position p in semilattice L is the cardinality of the set of
+states reachable from p by the partial order ≼. For finite L it is smaller off ⊥ of L (the finite
+`example` of § V); on ℕ it is the same at 1 as at 0 (`ZeroParadox/Order/SnapCannotBe.lean` § III).
 
 DA-3-C1 (candidate claim: appearance of absolute cardinality is an artifact of treating L
 as having a view from outside; CANDIDATE in ZP-E v2.0, deferred to OQ-E2) has two readings: set
@@ -863,7 +878,7 @@ noncomputable def da3_accessibleCardinality {L : Type*} [ZPSemilattice L] (p : L
 
 /-! ## V. T-SNAP (Accessible Shrink) — Structural Content of the Binary Snap
 
-T-SNAP's algebraic core (join ⊥ ε₀ = ε₀, proved by rfl from A4) is an identity
+T-SNAP's algebraic core (join ⊥ ε₀ = ε₀, `t_snap_join`, from A4) is an identity
 on the join operation. The deeper result is what the snap does to reachability:
 before the snap, ⊥ can reach ALL of L; after the snap, ε₀ can reach only a proper
 subset. This is the inverse face of the Zero Paradox: ⊥ is the universal source,
@@ -903,6 +918,13 @@ example {L : Type*} [ZPSemilattice L] [Finite L] {ε : L} (h : (bot : L) ≠ ε)
     Nat.cast_card
   rw [← e1, ← e2]
   exact_mod_cast hlt
+
+-- `Statement:` `t_snap_accessible_proper_subset` at any pair: the up-set of `y` is a proper subset of the up-set of `x` iff
+-- `le x y` and `x ≠ y`; both directions (Mathlib `Set.Ici_ssubset_Ici`).
+example {L : Type*} [ZPSemilattice L] {x y : L} :
+    ({z | le y z} ⊂ {z | le x z}) ↔ (le x y ∧ x ≠ y) :=
+  letI := zpSemilatticeSup L
+  (Set.Ici_ssubset_Ici (a := y) (b := x)).trans lt_iff_le_and_ne
 
 /-! ## VI. DP-2 — Execution Distinguishability and DA-1 Lean Formalization
 
@@ -979,10 +1001,10 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox
 #print axioms t_snap_given_cover
 #print axioms t_snap_derived_cover
 #print axioms t_snap_irreversible
-#print axioms monotone_off_isBot
-#print axioms monotone_off_isBot_not_clusterPt
-#print axioms antitone_off_isTop
-#print axioms antitone_off_isTop_not_clusterPt
+#print axioms monotone_off_isMin
+#print axioms monotone_off_isMin_not_clusterPt
+#print axioms antitone_off_isMax
+#print axioms antitone_off_isMax_not_clusterPt
 #print axioms state_sequence_off_bot
 #print axioms sup_lower_gc_linear
 #print axioms machinePhase_snap_adjoints

@@ -9,7 +9,7 @@ import Mathlib.Tactic
 set_option maxHeartbeats 400000
 
 /-!
-# Joints and dual joints: cut points approached from one side and not reached there
+# Joints, dual joints, and a table of the limit roles of a self-map from both ends
 
 ## Engineer's Take
 
@@ -31,8 +31,8 @@ namespace ZeroParadox
 /-! ### § I. Cut points, joints, dual joints
 `Reading:` "joint" here names the order-theoretic shape only; whether it is the joint of Tim's
 2026-10-22 read (`ZeroParadox/DieCannotBe.lean` § I) is not claimed. At the canonical cut of a linear
-order, `IsJoint` is Mathlib's `Order.IsSuccLimit` and `IsDualJoint` is `Order.IsPredLimit` (the two
-`example`s after the definitions); the general form is over an arbitrary pair `(A, B)`. -/
+order, `IsJoint` is Mathlib's `Order.IsSuccLimit` and `IsDualJoint` is `Order.IsPredLimit`, and there an
+arbitrary pair `(A, B)` gives no further points (the two `example`s after the definitions). -/
 
 section Defs
 
@@ -64,30 +64,35 @@ def IsDualJoint (A B : Set α) (x : α) : Prop :=
 end Defs
 
 -- `Statement:` in a linear order, `a` is a joint of (`Set.Iio a`, `Set.Ici a`) iff `a` is a
--- successor limit (`Order.IsSuccLimit`); both directions.
+-- successor limit (`Order.IsSuccLimit`), iff `a` is a joint of some pair; all directions. One of them
+-- is Mathlib's `IsLUB.isSuccLimit_of_notMem`.
 example {α : Type*} [LinearOrder α] (a : α) :
-    IsJoint (Set.Iio a) (Set.Ici a) a ↔ Order.IsSuccLimit a := by
-  constructor
-  · rintro ⟨⟨-, hl, -⟩, ⟨b, hb⟩, -, -⟩
-    exact ⟨fun h => absurd (h (le_of_lt hb)) (not_le.2 hb), Order.isLUB_Iio_iff_isSuccPrelimit.1 hl⟩
-  · intro h
+    (IsJoint (Set.Iio a) (Set.Ici a) a ↔ Order.IsSuccLimit a) ∧
+      ((∃ A B, IsJoint A B a) ↔ Order.IsSuccLimit a) := by
+  have out : ∀ A B, IsJoint A B a → Order.IsSuccLimit a := fun A B ⟨⟨_, hl, _⟩, hne, hng, _⟩ =>
+    hl.isSuccLimit_of_notMem hne fun h => hng ⟨a, h, hl.1⟩
+  have back : Order.IsSuccLimit a → IsJoint (Set.Iio a) (Set.Ici a) a := by
+    intro h
     refine ⟨⟨fun x hx y hy => (le_of_lt hx).trans hy, h.isLUB_Iio, isGLB_Ici⟩, ?_, ?_, le_refl a⟩
     · obtain ⟨b, hb⟩ := not_isMin_iff.1 h.not_isMin; exact ⟨b, hb⟩
     · rintro ⟨m, hm, hmax⟩
       exact absurd (h.isLUB_Iio.2 hmax) (not_le.2 hm)
+  exact ⟨⟨out _ _, back⟩, fun ⟨A, B, h⟩ => out A B h, fun h => ⟨_, _, back h⟩⟩
 
 -- `Statement:` in a linear order, `a` is a dual joint of (`Set.Iic a`, `Set.Ioi a`) iff `a` is a
--- predecessor limit (`Order.IsPredLimit`); both directions.
+-- predecessor limit (`Order.IsPredLimit`), iff `a` is a dual joint of some pair; all directions.
 example {α : Type*} [LinearOrder α] (a : α) :
-    IsDualJoint (Set.Iic a) (Set.Ioi a) a ↔ Order.IsPredLimit a := by
-  constructor
-  · rintro ⟨⟨-, -, hg⟩, ⟨b, hb⟩, -, -⟩
-    exact ⟨fun h => absurd (h (le_of_lt hb)) (not_le.2 hb), Order.isGLB_Ioi_iff_isPredPrelimit.1 hg⟩
-  · intro h
+    (IsDualJoint (Set.Iic a) (Set.Ioi a) a ↔ Order.IsPredLimit a) ∧
+      ((∃ A B, IsDualJoint A B a) ↔ Order.IsPredLimit a) := by
+  have out : ∀ A B, IsDualJoint A B a → Order.IsPredLimit a := fun A B ⟨⟨_, _, hg⟩, hne, hng, _⟩ =>
+    hg.isPredLimit_of_notMem hne fun h => hng ⟨a, h, hg.1⟩
+  have back : Order.IsPredLimit a → IsDualJoint (Set.Iic a) (Set.Ioi a) a := by
+    intro h
     refine ⟨⟨fun x hx y hy => hx.trans (le_of_lt hy), isLUB_Iic, h.isGLB_Ioi⟩, ?_, ?_, le_refl a⟩
     · obtain ⟨b, hb⟩ := not_isMax_iff.1 h.not_isMax; exact ⟨b, hb⟩
     · rintro ⟨m, hm, hmin⟩
       exact absurd (h.isGLB_Ioi.2 hmin) (not_le.2 hm)
+  exact ⟨⟨out _ _, back⟩, fun ⟨A, B, h⟩ => out A B h, fun h => ⟨_, _, back h⟩⟩
 
 /-! ### § II. The order dual exchanges joints and dual joints
 `Reading:` INVERSION. Q2: the arrow is the order; run backwards (`αᵒᵈ`) a joint reads as a dual
@@ -349,8 +354,8 @@ example : ¬ IsCutPoint (Set.range fundamentalSeq.{0})
 
 /-! ### § VII. The limit roles of a self-map from both ends, tabulated with seven properties of the map
 `Reading:` INVERSION. A role is reached from below along a climbing run, or from above when the same
-map is read in `αᵒᵈ`; an occupant is a joint or a dual joint. "Increasing" and "decreasing" compare
-`g x` with `g (g x)`; they are not `Monotone` and `Antitone`. Sources: `ZeroParadox/Order/DieJoints.md`. -/
+map is read in `αᵒᵈ`; in a partial order an occupant is a joint or a dual joint. "Increasing" and
+"decreasing" compare `g x` with `g (g x)`; they are not `Monotone` and `Antitone`. Sources: `ZeroParadox/Order/DieJoints.md`. -/
 
 /-- `Statement:` in a partial order, if `c` occupies `PinnedLimitAbove g s c`, then `c` is a joint of
     (the stages, the fixed points of `g` at or above `s 0`); one way. -/
@@ -388,7 +393,7 @@ def StrictlyReachedFromBelow (g : α → α) : Prop :=
 
 /-- `Statement:` `ReachedFromBelow` for `g` read in `αᵒᵈ`. -/
 -- [ZP-CUSTOM] extends: ReachedFromBelow (ZeroParadox/Order/DieJoints.lean) | reason: the same role
--- at the other end; the occupant is a dual joint (`PinnedLimitAbove.isDualJoint`).
+-- at the other end; in a partial order the occupant is a dual joint (`PinnedLimitAbove.isDualJoint`).
 def ReachedFromAbove (g : α → α) : Prop :=
   ReachedFromBelow (OrderDual.toDual ∘ g ∘ OrderDual.ofDual)
 
@@ -414,16 +419,6 @@ section Exclusions
 
 variable {α β : Type*} [PartialOrder α] [PartialOrder β]
 
-private theorem ClimbingRunsStop.not_reached {g : α → α} (h : ClimbingRunsStop g) :
-    ¬ ReachedFromBelow g := by
-  rintro ⟨s, c, hs, hl, hn, -, hm⟩
-  obtain ⟨N, hN⟩ := h s hs hm
-  refine hn ⟨N, le_antisymm (hl.1 ⟨N, rfl⟩) (hl.2 ?_)⟩
-  rintro _ ⟨n, rfl⟩
-  rcases le_total n N with a | a
-  · exact hm a
-  · exact (hN n a).le
-
 private theorem climbingRunsStop_of_decreasing {g : α → α} (h : ∀ x, g (g x) ≤ g x) :
     ClimbingRunsStop g := fun t ht hm =>
   ⟨1, fun n hn => by
@@ -446,29 +441,66 @@ private theorem ClimbingRunsStop.prodMap {g : α → α} {h : β → β} (hg : C
   · exact (hN n (by omega)).trans (hN _ (by omega)).symm
   · exact (hM n (by omega)).trans (hM _ (by omega)).symm
 
+/-- `Statement:` in a partial order, if a run `s` of `g` has `g (g x) ≤ g x` at one stage `x = s k`, the
+    start `s 0` for instance, then nothing occupies `PinnedLimitAbove g s`; one way. No monotonicity of
+    `g` is assumed. -/
+theorem not_pinnedLimitAbove_of_map_map_le {g : α → α} {s : ℕ → α} (hs : (Motion.ofFun g).IsRun s)
+    {k : ℕ} (h : g (g (s k)) ≤ g (s k)) (c : α) : ¬ PinnedLimitAbove g s c := by
+  rintro ⟨hl, hn, -, hm⟩
+  have hs' : ∀ n, s (n + 1) = g (s n) := hs
+  have h1 : s (k + 2) = s (k + 1) :=
+    le_antisymm (by rw [hs' (k + 1), hs' k]; exact h) (hm (Nat.le_succ _))
+  have hk : ∀ n, s (k + 1 + n) = s (k + 1) := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [← Nat.add_assoc, hs' (k + 1 + n), ih, ← hs' (k + 1), h1]
+  refine hn ⟨k + 1, le_antisymm (hl.1 ⟨_, rfl⟩) (hl.2 ?_)⟩
+  rintro _ ⟨n, rfl⟩
+  exact (hm (Nat.le_add_left n (k + 1))).trans (hk n).le
+
+/-- `Statement:` the other end, by order dual: if a run `s` of `g` read in `αᵒᵈ` has `g x ≤ g (g x)` in
+    `α` at one stage `x = s k`, then nothing occupies `PinnedLimitAbove` along it; one way. -/
+theorem not_pinnedLimitAbove_dual_of_le_map_map {g : α → α} {s : ℕ → αᵒᵈ}
+    (hs : (Motion.ofFun (OrderDual.toDual ∘ g ∘ OrderDual.ofDual)).IsRun s) {k : ℕ}
+    (h : g (OrderDual.ofDual (s k)) ≤ g (g (OrderDual.ofDual (s k)))) (c : αᵒᵈ) :
+    ¬ PinnedLimitAbove (OrderDual.toDual ∘ g ∘ OrderDual.ofDual) s c :=
+  not_pinnedLimitAbove_of_map_map_le hs h c
+
 /-- `Statement:` in a partial order, if `g (g x) ≤ g x` for every `x`, then no run of `g` reaches the
     role from below; one way. No monotonicity is assumed. -/
 theorem not_reachedFromBelow_of_decreasing {g : α → α} (h : ∀ x, g (g x) ≤ g x) :
     ¬ ReachedFromBelow g :=
-  (climbingRunsStop_of_decreasing h).not_reached
+  fun ⟨s, c, hs, hc⟩ => not_pinnedLimitAbove_of_map_map_le hs (h (s 0)) c hc
 
 /-- `Statement:` in a partial order, if `g x ≤ g (g x)` for every `x`, then no run of `g` reaches the
     role from above; one way. -/
 theorem not_reachedFromAbove_of_increasing {g : α → α} (h : ∀ x, g x ≤ g (g x)) :
     ¬ ReachedFromAbove g :=
-  not_reachedFromBelow_of_decreasing fun y => h (OrderDual.ofDual y)
+  fun ⟨s, c, hs, hc⟩ => not_pinnedLimitAbove_dual_of_le_map_map hs (h (OrderDual.ofDual (s 0))) c hc
 
-/-- `Statement:` on a lattice, if a monotone `g` has the relative role from below and from above, then
-    it is not idempotent, extensive, contractive, tensive, dually tensive, increasing or decreasing. -/
-theorem not_property_of_reached_both {α : Type*} [Lattice α] {g : α → α} (m : Monotone g)
+/-- `Statement:` on a lattice, if a self-map `g` has the relative role from below and from above, then
+    it is not idempotent, extensive, contractive, tensive, dually tensive, increasing or decreasing; one
+    way. No monotonicity is assumed. -/
+theorem not_property_of_reached_both {α : Type*} [Lattice α] {g : α → α}
     (hb : ReachedFromBelow g) (ha : ReachedFromAbove g) :
     (¬ ∀ x, g (g x) = g x) ∧ (¬ ∀ x, x ≤ g x) ∧ (¬ ∀ x, g x ≤ x) ∧ (¬ ∀ x, g x = g (x ⊓ g x)) ∧
       (¬ ∀ x, g x = g (x ⊔ g x)) ∧ (¬ ∀ x, g x ≤ g (g x)) ∧ ¬ ∀ x, g (g x) ≤ g x := by
   have hd : ¬ ∀ x, g (g x) ≤ g x := fun h => not_reachedFromBelow_of_decreasing h hb
   have hi : ¬ ∀ x, g x ≤ g (g x) := fun h => not_reachedFromAbove_of_increasing h ha
-  exact ⟨fun h => hd fun x => (h x).le, fun h => hi fun x => h _, fun h => hd fun x => h _,
-    fun h => hi fun x => (h x).le.trans (m inf_le_right),
-    fun h => hd fun x => (m le_sup_right).trans (h x).ge, hi, hd⟩
+  refine ⟨fun h => hd fun x => (h x).le, fun h => hi fun x => h _, fun h => hd fun x => h _,
+    fun h => ?_, fun h => ?_, hi, hd⟩
+  · obtain ⟨s, c, hs, hc⟩ := ha
+    have hd0 : s 0 ≤ (OrderDual.toDual ∘ g ∘ OrderDual.ofDual) (s 0) :=
+      (hc.2.2.2 (Nat.zero_le 1)).trans (hs 0).le
+    have h0 : g (OrderDual.ofDual (s 0)) ≤ OrderDual.ofDual (s 0) := hd0
+    have e := h (OrderDual.ofDual (s 0))
+    rw [inf_eq_right.2 h0] at e
+    exact not_pinnedLimitAbove_dual_of_le_map_map hs e.le c hc
+  · obtain ⟨s, c, hs, hc⟩ := hb
+    have h0 : s 0 ≤ g (s 0) := (hc.2.2.2 (Nat.zero_le 1)).trans (hs 0).le
+    have e := h (s 0)
+    rw [sup_eq_right.2 h0] at e
+    exact not_pinnedLimitAbove_of_map_map_le hs e.ge c hc
 
 private theorem reached_fst {g : α → α} {h : β → β} (hh : ClimbingRunsStop h) {s : ℕ → α × β}
     {c : α × β} (hs : ∀ n, s (n + 1) = Prod.map g h (s n)) (hl : IsLUB (Set.range s) c)
@@ -576,7 +608,8 @@ end Transport
     contractive, tensive, dually tensive, increasing, decreasing (B. Ganter, Order 40 (2023), p. 459),
     then the relative and strict roles from below, and the same two from above. -/
 -- [ZP-CUSTOM] no Mathlib analog | reason: a pattern of the table, with each of the seven properties
--- spelled out; Mathlib bundles three of the combinations (`ClosureOperator`, `Nucleus`, `IsIdempotentElem`).
+-- spelled out; Mathlib bundles extensive with idempotent (`ClosureOperator`, `Nucleus`) and names
+-- idempotent alone (`IsIdempotentElem`).
 def HasPattern {α : Type*} [Lattice α] (g : α → α) (idem ext contr tens dtens incr decr below
     belowStrict above aboveStrict : Bool) : Prop :=
   ((∀ x, g (g x) = g x) ↔ idem) ∧ ((∀ x, x ≤ g x) ↔ ext) ∧ ((∀ x, g x ≤ x) ↔ contr) ∧
@@ -594,9 +627,12 @@ abbrev PatternRules (idem ext contr tens dtens incr decr below belowStrict above
     (ext → decr → dtens) ∧ (contr → incr → tens) ∧ (belowStrict → below) ∧ (aboveStrict → above) ∧
     (decr → ¬ below) ∧ (incr → ¬ above)
 
-private theorem HasPattern.rules {α : Type*} [Lattice α] {g : α → α} (m : Monotone g)
-    {i x k t s u d r e r' e' : Bool} (h : HasPattern g i x k t s u d r e r' e') :
-    PatternRules i x k t s u d r e r' e' := by
+/-- `Statement:` for a monotone self-map of a lattice, in any universe, its pattern satisfies
+    `PatternRules`; one way. Completeness is not assumed. -/
+theorem HasPattern.rules {α : Type*} [Lattice α] {g : α → α} (m : Monotone g)
+    {idem ext contr tens dtens incr decr below belowStrict above aboveStrict : Bool}
+    (h : HasPattern g idem ext contr tens dtens incr decr below belowStrict above aboveStrict) :
+    PatternRules idem ext contr tens dtens incr decr below belowStrict above aboveStrict := by
   obtain ⟨hi, hx, hk, ht, hs, hu, hd, hr, he, hr', he'⟩ := h
   simp only [PatternRules, ← hi, ← hx, ← hk, ← ht, ← hs, ← hu, ← hd, ← hr, ← he, ← hr', ← he']
   exact ⟨⟨fun h => ⟨fun y => (h y).ge, fun y => (h y).le⟩, fun h y => le_antisymm (h.2 y) (h.1 y)⟩,
@@ -774,7 +810,8 @@ private theorem hasPattern_prodMap {A H B : Type} [CompleteLattice A] [CompleteL
       (fun _ => rfl) ((strictlyReachedFromBelow_prodMap s2 l2).2 q)
 
 /-- `Statement:` over complete lattices in `Type` and monotone self-maps, a pattern of the eleven columns
-    occurs iff it satisfies `PatternRules`; both directions. -/
+    occurs iff it satisfies `PatternRules`; both directions. The "only if" half holds on every lattice, in
+    every universe, and without `Classical.choice`: `HasPattern.rules`. -/
 theorem exists_hasPattern_iff (idem ext contr tens dtens incr decr below belowStrict above
     aboveStrict : Bool) :
     (∃ (α : Type) (_ : CompleteLattice α) (g : α →o α),
@@ -798,7 +835,8 @@ theorem card_patternRules : (Finset.univ.filter fun p : Fin 11 → Bool => Patte
 theorem card_patternRules_no_role : (Finset.univ.filter fun p : Fin 7 → Bool => PatternRules (p 0)
     (p 1) (p 2) (p 3) (p 4) (p 5) (p 6) false false false false).card = 14 := by decide +kernel
 
--- `Statement:` `not_property_of_reached_both` is not vacuous: all four roles at once do occur.
+-- `Statement:` all four roles at once do occur, so the two hypotheses of `not_property_of_reached_both`
+-- can hold together.
 example : ∃ (α : Type) (_ : CompleteLattice α) (g : α →o α),
     HasPattern g false false false false false false false true true true true :=
   (exists_hasPattern_iff ..).2 (by decide)
@@ -848,10 +886,11 @@ open ZeroParadox
 #print axioms StrictlyReachedFromAbove
 #print axioms StrictlyReachedFromBelow.reachedFromBelow
 #print axioms ClimbingRunsStop
-#print axioms ClimbingRunsStop.not_reached
 #print axioms climbingRunsStop_of_decreasing
 #print axioms climbingRunsStop_of_finite
 #print axioms ClimbingRunsStop.prodMap
+#print axioms not_pinnedLimitAbove_of_map_map_le
+#print axioms not_pinnedLimitAbove_dual_of_le_map_map
 #print axioms not_reachedFromBelow_of_decreasing
 #print axioms not_reachedFromAbove_of_increasing
 #print axioms not_property_of_reached_both

@@ -558997,7 +558997,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8003,
+        "declarations": 8004,
         "files": 322
       },
       "entries": [
@@ -559401,45 +559401,6 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
-          "id": "007c0d0f-e726-48f0-aecd-0037f0ccfc80",
-          "new": {
-            "file": "ZeroParadox/Order/Snap.lean",
-            "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.monotone_off_isBot_not_clusterPt",
-            "short": "monotone_off_isBot_not_clusterPt"
-          },
-          "old": {
-            "file": "ZeroParadox/Order/Snap.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox",
-            "qualified": "ZeroParadox.monotone_off_isBot_not_clusterPt",
-            "short": "monotone_off_isBot_not_clusterPt",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "order"
-            ],
-            "object": [
-              "bottom"
-            ],
-            "role": [
-              "no-go"
-            ]
-          },
-          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -581302,6 +581263,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "12d81a33-15c2-442d-804a-f1ef1fd3aea3",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.monotone_off_isMin",
+            "short": "monotone_off_isMin"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.monotone_off_isMin",
+            "short": "monotone_off_isMin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-minimal-point rule and its order dual; run-level exclusion of the relative limit role and its order dual",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "12dd7165-fb6c-4c0b-9c46-1f4d3b6ca0bc",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -594825,41 +594825,6 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
-          "id": "1f23299f-6320-4539-9eec-14759066faed",
-          "new": {
-            "file": "ZeroParadox/Order/DieJoints.lean",
-            "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.ClimbingRunsStop.not_reached",
-            "short": "ClimbingRunsStop.not_reached"
-          },
-          "old": {
-            "file": "ZeroParadox/Order/DieJoints.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox",
-            "qualified": "ZeroParadox.ClimbingRunsStop.not_reached",
-            "short": "ClimbingRunsStop.not_reached",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "unscoped"
-            ],
-            "object": [],
-            "role": []
-          },
-          "reason": "die-role-grid-1225: limit roles of a self-map from both ends, tabulated with seven map properties (ZeroParadox/Order/DieJoints.lean § VII), indexed in DieCannotBe § XXIX",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -635814,43 +635779,6 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
-          "id": "43f03815-c036-4ae9-8606-ebf295d44a77",
-          "new": {
-            "file": "ZeroParadox/Order/Snap.lean",
-            "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.antitone_off_isTop_not_clusterPt",
-            "short": "antitone_off_isTop_not_clusterPt"
-          },
-          "old": {
-            "file": "ZeroParadox/Order/Snap.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox",
-            "qualified": "ZeroParadox.antitone_off_isTop_not_clusterPt",
-            "short": "antitone_off_isTop_not_clusterPt",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "order"
-            ],
-            "object": [],
-            "role": [
-              "no-go"
-            ]
-          },
-          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
           "disposition": "renamed",
           "id": "43f82de0-c092-4a54-a9f7-b3bb889b62d5",
           "new": {
@@ -667971,6 +667899,41 @@
             "role": []
           },
           "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5f616ea4-866d-42d5-9e30-3cc722897ebc",
+          "new": {
+            "file": "ZeroParadox/Order/DieJoints.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_pinnedLimitAbove_dual_of_le_map_map",
+            "short": "not_pinnedLimitAbove_dual_of_le_map_map"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieJoints.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_pinnedLimitAbove_dual_of_le_map_map",
+            "short": "not_pinnedLimitAbove_dual_of_le_map_map",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "off-minimal-point rule and its order dual; run-level exclusion of the relative limit role and its order dual",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -725571,6 +725534,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "936e98da-382c-492c-8122-2d5623e89ebf",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.antitone_off_isMax",
+            "short": "antitone_off_isMax"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.antitone_off_isMax",
+            "short": "antitone_off_isMax",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-minimal-point rule and its order dual; run-level exclusion of the relative limit role and its order dual",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "93733b2a-748e-43f6-bee6-bf15cfb8db69",
           "new": {
             "file": "ZeroParadox/Order/DieJoints.lean",
@@ -730248,6 +730248,45 @@
             ]
           },
           "reason": "QubitCHSH § I-b + WalshTensor § G (2026-12-05): CHSH squaring identity; one commuting side bounds the CHSH combination by 2; a violation forces both sides non-commuting; diagonal observables read through Born weights; word/Walsh CHSH tuple reaching 2√2.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "97429fa3-2105-431b-bf78-92d52fb6e071",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.monotone_off_isMin_not_clusterPt",
+            "short": "monotone_off_isMin_not_clusterPt"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.monotone_off_isMin_not_clusterPt",
+            "short": "monotone_off_isMin_not_clusterPt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-minimal-point rule and its order dual; run-level exclusion of the relative limit role and its order dual",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -739702,6 +739741,41 @@
             "role": []
           },
           "reason": "die-tagged-1029: the adjoined point tagged (Option ℕ) or a limit (Escardó's ℕ∞, NInf): uniform Bool-step trichotomy and selector free on NInf, LPO on Option ℕ; WLPO at ∞; the chain Option ℕ → NInf → Part ℕ and NInf ≃ Computation Unit (Die § XXIII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9edfdeeb-cf31-4973-8928-fd36ebbd3fc2",
+          "new": {
+            "file": "ZeroParadox/Order/DieJoints.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.not_pinnedLimitAbove_of_map_map_le",
+            "short": "not_pinnedLimitAbove_of_map_map_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/DieJoints.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.not_pinnedLimitAbove_of_map_map_le",
+            "short": "not_pinnedLimitAbove_of_map_map_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "unscoped"
+            ],
+            "object": [],
+            "role": []
+          },
+          "reason": "off-minimal-point rule and its order dual; run-level exclusion of the relative limit role and its order dual",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -836670,6 +836744,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f0e21a34-0e36-4f42-9a18-2f0565e05145",
+          "new": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.antitone_off_isMax_not_clusterPt",
+            "short": "antitone_off_isMax_not_clusterPt"
+          },
+          "old": {
+            "file": "ZeroParadox/Order/Snap.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.antitone_off_isMax_not_clusterPt",
+            "short": "antitone_off_isMax_not_clusterPt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "off-minimal-point rule and its order dual; run-level exclusion of the relative limit role and its order dual",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f0e707a0-535e-4d73-93c3-1f8140a1651c",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -845114,43 +845225,6 @@
             "witness_of": []
           },
           "disposition": "new",
-          "id": "f7fcc8ef-6f84-4cca-8a0f-22d39e306ca5",
-          "new": {
-            "file": "ZeroParadox/Order/Snap.lean",
-            "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.antitone_off_isTop",
-            "short": "antitone_off_isTop"
-          },
-          "old": {
-            "file": "ZeroParadox/Order/Snap.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox",
-            "qualified": "ZeroParadox.antitone_off_isTop",
-            "short": "antitone_off_isTop",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "order"
-            ],
-            "object": [],
-            "role": [
-              "no-go"
-            ]
-          },
-          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
           "id": "f807ec79-2260-4d2e-9599-c221202c4a76",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -853378,45 +853452,6 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
-          "id": "fef6081c-59bb-49aa-8a51-6fbc89bff2e0",
-          "new": {
-            "file": "ZeroParadox/Order/Snap.lean",
-            "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.monotone_off_isBot",
-            "short": "monotone_off_isBot"
-          },
-          "old": {
-            "file": "ZeroParadox/Order/Snap.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox",
-            "qualified": "ZeroParadox.monotone_off_isBot",
-            "short": "monotone_off_isBot",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "order"
-            ],
-            "object": [
-              "bottom"
-            ],
-            "role": [
-              "no-go"
-            ]
-          },
-          "reason": "off-least-point rule: a monotone sequence off a least point stays off it and does not approach it, its order dual, and the ZP state-sequence form (ZeroParadox/Order/Snap.lean), indexed in SnapCannotBe § I",
           "verify": {
             "axioms": null,
             "sorry_free": null
