@@ -562975,7 +562975,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8048,
+        "declarations": 8049,
         "files": 322
       },
       "entries": [
@@ -636231,6 +636231,43 @@
             ]
           },
           "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "406a0017-6949-49a7-883f-caf9c89a7caf",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ChartRow.dual",
+            "short": "dual"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ChartRow.dual",
+            "short": "dual",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "die-role-charts-1225: the role table's row in the dual order is the same row with its two ends exchanged, both directions",
           "verify": {
             "axioms": null,
             "sorry_free": null

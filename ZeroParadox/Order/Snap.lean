@@ -830,9 +830,9 @@ example : Function.Injective (fun i : Fin 4 => Submodule.span (ZMod 3)
 DA-2: A state S satisfies the structural ⊥ role for instantiation I_{n+1} iff
 ∀ x, join S x = x — i.e., S is an additive identity under join (A4 characterisation).
 By da2_bottom_characterization, this uniquely identifies S as ⊥ within ONE semilattice.
-`Reading:` the terminal state of Iₙ (≠ ⊥ₙ) plays the ⊥ role of I_{n+1}. A
-non-⊥ value can be ⊥ of another carrier (ε₀ is ⊥ of `Set.Ici ε₀`, `ZeroParadox/Ordinal/Epsilon0CannotBe.lean`
-§ I-b). Reading that ⊥ as a NEW one (C-DA2) is retired (`CLAIMS.md`): in ℤ_[2] the arc
+`Reading:` that the terminal state of Iₙ (≠ ⊥ₙ) plays the ⊥ role of I_{n+1} is DA-2's occupancy, a
+commitment, not derived (`CLAIMS.md`). A non-⊥ value can be ⊥ of another carrier (ε₀ is ⊥ of
+`Set.Ici ε₀`, `ZeroParadox/Ordinal/Epsilon0CannotBe.lean` § I-b). Reading that ⊥ as a NEW one (C-DA2) is retired (`CLAIMS.md`): in ℤ_[2] the arc
 reapproaches the same 0 (`snap_arc_z2_loop`). -/
 
 /-- DA-2 (algebraic): The ⊥ role is uniquely characterised by A4.
@@ -932,8 +932,8 @@ example {L : Type*} [ZPSemilattice L] {x y : L} :
 
 DP-2 (Design Principle — Execution Distinguishability): Machine states carry execution
 history independently of output values. A machine in state c₁ can output ⊥ (the null
-value) while being in a configuration entirely distinct from a machine in state c₀. The
-post-execution null and the pre-execution null are different instances.
+value) while being in a configuration entirely distinct from a machine in state c₀: before and
+after, equal values and different machine states (`dp2_execution_distinguishability`).
 
 This separates two things the narrative might conflate: the *value* a machine produces
 (which can be ⊥ in both cases) and the *machine state* (c₀ before execution, c₁ after).

@@ -347,9 +347,9 @@ theorem t_inside_zero
   -- Conjunction form: t_iz_complete (§ III-B); it does not link the limit to the ⊥ role.
   t_iz_cauchy S h_bound
 
-/-! ## IV. Successor Null and Framework Closure -/
+/-! ## IV. The ⊥ Role Within One Semilattice -/
 
-/-- DA-2 at the ordinal limit: any state satisfying the join-identity condition
+/-- DA-2's role half: any state satisfying the join-identity condition
     is the bottom element of its semilattice — the structural role of ⊥.
     ⚠ The role property is the HYPOTHESIS, never the conclusion, and this says nothing
     about Q₂: `ZPSemilattice ℚ_[2]` does not synthesize, so the join-identity is not
@@ -369,7 +369,7 @@ theorem t_iz_limit_is_new_null
     `Reading:` that the 2-adic limit occupies THIS role takes a choice of join on ℚ₂, and which point
     fills it depends on the join chosen (the CONTROL below);
     in a fixed semilattice the occupant is its ⊥ by theorem (above); an identity with ⊥ of another
-    semilattice is ill-typed (MC-1). Successor-hood (C-DA2) is retired.
+    semilattice is ill-typed (MC-1). Reading the occupant as a NEW ⊥ (C-DA2) is retired.
     No additive balance here (no inverse in a `ZPSemilattice`). See `SemilatticeInstance.md`. -/
 theorem c_t_iz_null_balance
     {L : Type*} [ZPSemilattice L]

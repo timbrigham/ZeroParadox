@@ -1229,15 +1229,28 @@ variable {α : Type*} [P : Preorder α]
 
 /-- `Statement:` from a point that is not least (`IsBot`), `g` does not step to a least point: `g` maps
     the complement of the least points into itself (Mathlib's `Set.MapsTo`; the `example` below). -/
--- [ZP-CUSTOM] no Mathlib analog located as of 2026-12-25 (searches: LEAN_CUSTOM_REGISTRY.md) | reason: a
--- column of the role table.
+-- [ZP-CUSTOM] the condition is Mathlib's `Set.MapsTo`; a predicate for this set of points was not located as
+-- of 2026-12-25 (searches: LEAN_CUSTOM_REGISTRY.md) | reason: a column of the role table.
 def NeverLandsOnFloor (g : α → α) : Prop := ∀ x, ¬ IsBot x → ¬ IsBot (g x)
 /-- `Statement:` along a run of `g` from a point that is not least, no least point is the greatest lower
     bound of every tail. -/
--- [ZP-CUSTOM] no Mathlib analog located as of 2026-12-25 (searches: LEAN_CUSTOM_REGISTRY.md) | reason: a
--- column of the role table; the order form of persistence (the `example` below).
+-- [ZP-CUSTOM] in a complete lattice the condition is on Mathlib's `Filter.liminf` (the `example` below); a
+-- named predicate was not located as of 2026-12-25 (searches: LEAN_CUSTOM_REGISTRY.md) | reason: a column of
+-- the role table.
 def NeverClosesInOnFloor (g : α → α) : Prop :=
   ∀ s, (Motion.ofFun g).IsRun s → ¬ IsBot (s 0) → ∀ b, IsBot b → ¬ ∀ m, IsGLB (s '' Set.Ici m) b
+-- `Statement:` in a complete lattice, ⊥ is the greatest lower bound of every tail iff the `liminf` is ⊥, so
+-- the column says that no run from off ⊥ has `liminf` ⊥.
+example {β : Type*} [CompleteLattice β] :
+    (∀ s : ℕ → β, (∀ m, IsGLB (s '' Set.Ici m) ⊥) ↔ liminf s atTop = ⊥) ∧
+      ∀ g : β → β, NeverClosesInOnFloor g ↔
+        ∀ s, (Motion.ofFun g).IsRun s → s 0 ≠ ⊥ → liminf s atTop ≠ ⊥ := by
+  have t (s : ℕ → β) : (∀ m, IsGLB (s '' Set.Ici m) ⊥) ↔ liminf s atTop = ⊥ := by
+    rw [liminf_eq_iSup_iInf_of_nat, iSup_eq_bot]
+    refine forall_congr' fun m => ?_
+    have e : (⨅ i, ⨅ (_ : i ≥ m), s i) = sInf (s '' Set.Ici m) := by rw [sInf_image]; rfl
+    exact e ▸ ⟨fun h => h.sInf_eq, fun h => h ▸ isGLB_sInf _⟩
+  exact ⟨t, fun g => by simp only [NeverClosesInOnFloor, isBot_iff_eq_bot, forall_eq, t, ne_eq]⟩
 /-- `Statement:` `NeverLandsOnFloor` with greatest points (`IsTop`) in place of least points. -/
 -- [ZP-CUSTOM] extends: NeverLandsOnFloor (ZeroParadox/Givens.lean) | reason: the other end.
 def NeverLandsOnCeiling (g : α → α) : Prop := ∀ x, ¬ IsTop x → ¬ IsTop (g x)
@@ -1264,9 +1277,21 @@ def ChartRow (g : α → α) (floor ceiling selfLoop below belowStrict above abo
 -- `Statement:` the first one-way column in Mathlib's words.
 example (g : α → α) : NeverLandsOnFloor g ↔ Set.MapsTo g {x | IsBot x}ᶜ {x | IsBot x}ᶜ := Iff.rfl
 -- `Statement:` where there is no least point both floor columns hold with nothing to test; where there is
--- no greatest point, both ceiling columns do. The columns `floor` and `ceiling` of a row tell these apart.
+-- no greatest point, both ceiling columns do. The columns `floor` and `ceiling` of a row show these two cases;
+-- they do not show a carrier where every point is least and greatest (`Unit`), with nothing to test either.
 example (g : α → α) (h : ¬ ∃ b : α, IsBot b) : NeverLandsOnFloor g ∧ NeverClosesInOnFloor g :=
   ⟨fun _ _ hb => h ⟨_, hb⟩, fun _ _ _ b hb => (h ⟨b, hb⟩).elim⟩
+
+/-- `Statement:` in any preorder, the row of `g` read in the dual order is the row of `g` with its two ends
+    exchanged; both directions. -/
+theorem ChartRow.dual {g : α → α} {floor ceiling selfLoop below belowStrict above aboveStrict
+    noLandFloor noCloseFloor noLandCeiling noCloseCeiling : Bool} :
+    ChartRow (α := αᵒᵈ) (OrderDual.toDual ∘ g ∘ OrderDual.ofDual) ceiling floor selfLoop above aboveStrict
+        below belowStrict noLandCeiling noCloseCeiling noLandFloor noCloseFloor ↔
+      ChartRow g floor ceiling selfLoop below belowStrict above aboveStrict
+        noLandFloor noCloseFloor noLandCeiling noCloseCeiling :=
+  ⟨fun ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩ => ⟨h2, h1, h3, h6, h7, h4, h5, h10, h11, h8, h9⟩,
+    fun ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩ => ⟨h2, h1, h3, h6, h7, h4, h5, h10, h11, h8, h9⟩⟩
 
 private theorem never_ceiling_of_no_top {g : α → α} (h : ¬ ∃ t : α, IsTop t) :
     NeverLandsOnCeiling g ∧ NeverClosesInOnCeiling g :=
@@ -1320,18 +1345,18 @@ private theorem closesInOnCeiling_of_reached {g : α → α} (hr : ReachedFromBe
   rintro _ ⟨n, rfl⟩
   exact (hm (le_max_left n m)).trans (hb ⟨max n m, le_max_right n m, rfl⟩)
 
-/- The rows of a map with `x ≤ g x` that has no fixed point and no greatest point above it. -/
-private theorem row_of_no_fixed {α : Type*} [PartialOrder α] [NoMaxOrder α] {g : α → α}
+/- The rows of a map with `x ≤ g x` that has no fixed point; so it has no greatest point. -/
+private theorem row_of_no_fixed {α : Type*} [PartialOrder α] {g : α → α}
     (h : ∀ x, x ≤ g x) (hne : ∀ x, g x ≠ x) {f : Bool} (hf : (∃ b : α, IsBot b) ↔ f) :
     ChartRow g f false false false false false false true true true true := by
   have hq : ¬ ∃ y, (Motion.ofFun g).SelfOnlyAt y := fun q => (selfOnly_iff.1 q).elim hne
   have hb : ¬ ReachedFromBelow g := fun ⟨_, c, _, p⟩ => hne c p.2.2.1.1.1
   have ha := not_above_of_descend_fixed (g := g) (fun x hx => le_antisymm hx (h x))
     fun _ _ _ a b => le_antisymm b a
-  have ht : ¬ ∃ t : α, IsTop t := fun ⟨t, ht⟩ => (exists_gt t).elim fun _ k => k.not_ge (ht _)
+  have ht : ¬ ∃ t : α, IsTop t := fun ⟨t, ht⟩ => hne t (le_antisymm (ht _) (h t))
   have hc := never_ceiling_of_no_top (g := g) ht
   have hl := never_floor_of_le_map h
-  exact ⟨hf, by simp, by simpa using hq, by simpa using hb,
+  exact ⟨hf, by simpa using ht, by simpa using hq, by simpa using hb,
     by simpa using fun k : StrictlyReachedFromBelow g => hb k.reachedFromBelow, by simpa using ha.1, by simpa using ha.2,
     by simpa using hl.1, by simpa using hl.2, by simpa using hc.1, by simpa using hc.2⟩
 
@@ -1427,7 +1452,7 @@ theorem ninf_succ_row :
     (fun x y a b => le_antisymm (b x) (a y)) (by simp) (by simpa using e)
 
 /-- `Statement:` `Bool`, `false ≤ true`, the constant map at `true`: floor, ceiling and self-loop, no
-    limit role from either side; it lands on the ceiling from off it, and so closes in on it. -/
+    limit role from either side; it lands on the ceiling from off it and stays there, so it closes in on it. -/
 theorem bool_const_true_row :
     ChartRow (fun _ : Bool => true) (floor := true) (ceiling := true) (selfLoop := true) (below := false)
       (belowStrict := false) (above := false) (aboveStrict := false) (noLandFloor := true)
@@ -1485,10 +1510,9 @@ theorem computation_think_row :
     rw [key] at h' ⊢
     exact le_antisymm h' (NInf.le_succ _)
 
-/-- `Statement:` `ℕ → Part ℕ`, the pointwise order of definedness, `firstRecPhi` (the functional of
-    Kleene's first recursion theorem): a floor, the nowhere defined function, no ceiling, and both roles
-    from below filled. The map does not satisfy `f ≤ firstRecPhi f`, so its floor columns are proved
-    directly. -/
+/-- `Statement:` `ℕ → Part ℕ`, the pointwise order of definedness, `firstRecPhi` (which sends `f` to
+    `[0 ↦ 0, k + 1 ↦ f k]`): a floor, the nowhere defined function, no ceiling, and both roles from below
+    filled. The map does not satisfy `f ≤ firstRecPhi f`, so its floor columns are proved directly. -/
 theorem firstRecPhi_row :
     ChartRow firstRecPhi (floor := true) (ceiling := false) (selfLoop := true) (below := true)
       (belowStrict := true) (above := false) (aboveStrict := false) (noLandFloor := true)
@@ -1544,7 +1568,7 @@ private theorem le_zero_of_tail {b : ℝ} (m : ℕ) (h : ∀ n, m ≤ n → b �
   ge_of_tendsto (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2⁻¹) (by norm_num))
     (Filter.eventually_atTop.2 ⟨m, h⟩)
 
-/- Both rows of doubling, from `‖2 * x‖ = ‖x‖ / 2` alone: `V` puts the smaller norm above. -/
+/- Both rows of doubling, from `‖2 * x‖ = ‖x‖ / 2` and `‖1‖ = 1`; the first order puts the smaller norm above. -/
 private theorem dbl_rows (h2 : ∀ x : R, ‖2 * x‖ = ‖x‖ / 2) {b : Bool}
     (hb : (∃ x : R, ∀ y : R, ‖y‖ ≤ ‖x‖) ↔ b) :
     ChartRow (P := Preorder.lift fun x : R => OrderDual.toDual ‖x‖) (fun x : R => 2 * x)
@@ -1683,8 +1707,8 @@ theorem z2_double_run_zero_two_orders :
 
 -- `Statement:` in the norm order on ℚ_[2], 0 is the greatest lower bound of every tail of a sequence
 -- exactly when its norms come below every positive bound at arbitrarily late stages.
--- `Reading:` so in that order the second one-way column is a non-uniform form of persistence (registry
--- entry `NeverClosesInOnFloor`).
+-- `Reading:` so in that order `NeverClosesInOnFloor` is a strong (`liminf`), non-uniform form of persistence
+-- (sources: `ZeroParadox/Givens.md`, "The words elsewhere").
 example (s : ℕ → ℚ_[2]) :
     (∀ m, @IsGLB ℚ_[2] (Preorder.lift (‖·‖ : ℚ_[2] → ℝ)).toLE (s '' Set.Ici m) 0) ↔
       ∀ ε > 0, ∀ m, ∃ n ≥ m, ‖s n‖ < ε := by
@@ -1818,6 +1842,7 @@ end ZeroParadox
 section PurityCheck
 open ZeroParadox
 #print axioms GDiscrete.reverse
+#print axioms ChartRow.dual
 #print axioms lm_not_corner
 #print axioms lm_not_climb_not_loop
 #print axioms lm_not_coverAtLanding

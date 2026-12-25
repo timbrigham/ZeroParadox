@@ -89,7 +89,7 @@ is minimal and not least, and the rule covers it (an `example` beside the rule).
 
 ### Controls
 
-Each is an `example` beside the rule, and each drops one hypothesis.
+Each is an `example` beside the rule, and each is named for the hypothesis it tests.
 
 - Monotone: doubling from 1 in ℤ_[2] is never 0 of ℤ_[2] and tends to it, its sizes strictly falling. This
   tests the limit half. Comparing by size it drops the partial order as well (1 and -1 have the same size).

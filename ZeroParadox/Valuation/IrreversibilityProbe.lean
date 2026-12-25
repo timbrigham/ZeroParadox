@@ -28,13 +28,14 @@ one-way snap direction (the collapse that forgets its origin). Independence test
 method): does a structure exist that satisfies the other axes but is fully **reversible**? If yes,
 irreversibility is a genuine independent axis; if the other axes force it, it is determined.
 
-**Result: irreversibility is NOT a free fifth axis — it is over-determined, forced three ways.**
+**Result: irreversibility is NOT a free fifth axis — the order forces it, and so, at the pole, does self-reference.**
 
 * **Order face — forced in every model.** `t_snap_irreversible` (`Order/Snap.lean`) is parametric in the
   carrier `L`: in *any* `ZPSemilattice`, `x ≤ y ∧ x ≠ y` forbids a `z` with `join y z = x`. This is just
   antisymmetry — it holds in every model, so it is forced by the order axioms, not independent.
-* **Topological face — forced by branching.** `branching_is_the_snap_wall` (`BranchingSnapChain.lean`): total
-  disconnectedness (axis 4) forces `c3_irreversible`: no continuous path between distinct points, either way.
+* **Topological face — symmetric, so no direction.** `Statement:` CARRIER: total disconnectedness (axis 4)
+  forbids a continuous path between distinct points, either way round (`disconnectedness_forbids_path`,
+  `ZeroParadox/Valuation/BranchingSnapChain.lean`).
 * **Pole face — forced at cardinality 2, and only there.** `pole_selfref_forces_irreversible`: at the
   two-element pole, a self-map with a **unique fixed point** (self-reference) *cannot be injective* — it must
   be a collapse (`decide`). So self-reference forces irreversibility *on the pole*. But
@@ -42,7 +43,7 @@ irreversibility is a genuine independent axis; if the other axes force it, it is
   a **bijection** (fully reversible) with a **unique fixed point** — self-reference *without* irreversibility.
 
 **The finding the probe surfaces.** Irreversibility is not independent — it is forced by the order
-(antisymmetry), by branching (disconnectedness), and, at the pole, by self-reference. And the pole face
+(antisymmetry) and, at the pole, by self-reference. And the pole face
 pins down *why the pole is two-element*: **two is exactly the cardinality at which self-reference forces the
 one-way collapse** (`irreversibility_forced_at_pole_not_beyond` — forced at card 2, with the identity a
 reversible unique-fixed-point map at card 1 and a reversible counter-model at card 3). So axis 1 (the two-element pole / four corners) and the snap (irreversibility) are
@@ -57,8 +58,7 @@ This is the third probe to return "already forced" in the *derivability* sense (
 closing.
 
 **Honest scope.** Probes B/C test the *self-map* notion of irreversibility (injective vs. collapse); the
-framework's snap is the *order* / *topological* one, forced by antisymmetry / branching respectively. The
-three faces align; no single grand theorem is claimed to unify them here.
+framework's snap is the *order* one, forced by antisymmetry. No single theorem is claimed to unify the faces.
 -/
 
 namespace ZeroParadox

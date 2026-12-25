@@ -93,7 +93,9 @@ Each is an `example` at the end of § VII.
   a filter iff it is an overfilter and an underfilter; extensive implies inf-overfilter, and that implies
   overfilter; openings and closings are inf-overfilters and sup-underfilters. Matheron, in the 1988 volume
   edited by Serra, is credited by Heijmans with starting this theory. The limit roles, and a table with
-  them, were not located in Heijmans's § 4.2.
+  them, were not located in Heijmans's § 4.2. His § 4.3, "Iteration" (pp. 16-18), treats limits of iterates
+  on a complete lattice: the infimum of the powers of an anti-extensive (our contractive) operator, and the
+  lim sup and lim inf of iterates.
 - Z. Shmuely, *J. Combin. Theory Ser. A* 21 (1976), 369-383. The words increasing and decreasing, and
   idempotent if and only if both, are on p. 369. On p. 375 the powers of a decreasing map go down and
   those of an increasing map go up, from which the two exclusions follow shortly. Lemma 1.4 on that page,

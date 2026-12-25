@@ -5440,6 +5440,7 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 #check @ZeroParadox.exists_hasPattern_iff      -- Statement: over complete lattices in `Type` and monotone self-maps, a pattern of those seven properties and the four roles occurs iff it satisfies `PatternRules`; both directions; "only if" holds on every lattice in every universe (`HasPattern.rules`). Sources: `ZeroParadox/Order/DieJoints.md`
 #check @ZeroParadox.card_patternRules          -- Statement: 34 of the 2048 patterns satisfy `PatternRules`
 -- The role table of fourteen charts (`ZeroParadox/Givens.lean` § VII, `ChartRow`): one theorem per chart.
+#check @ZeroParadox.ChartRow.dual              -- Statement: in any preorder, the row of `g` read in the dual order is the row of `g` with its two ends exchanged; both directions
 #check @ZeroParadox.int_succ_row               -- Statement: ℤ, usual order, `n ↦ n + 1`: no floor, no ceiling, no role filled; 0 of ℤ at neither end
 #check @ZeroParadox.nat_succ_row               -- Statement: ℕ, usual order, `n ↦ n + 1`: a floor, 0 of ℕ, and no other role filled
 #check @ZeroParadox.ordinal_succ_row           -- Statement: `Ordinal` (universe 0), `Order.succ`: a floor, 0 of `Ordinal`, and no other role filled

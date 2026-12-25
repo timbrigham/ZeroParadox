@@ -34,7 +34,7 @@ valuation ascent along a realized orbit `n ↦ ρ (scale^[n] x)` from equivarian
 2. **Novelty** — reading that occupant as the chain's own *successor* null. This is C-DA2, retired in `CLAIMS.md` (in the
    ℤ_[2] chart the return is to the same 0, `snap_arc_z2_loop`), and the `t_iz_limit_is_new_null` gloss in `Order/SnapCannotBe.lean` forbids citing that theorem as its witness.
 
-So there are three tiers, and `CLAIMS.md`'s T-IZ row is the ratified statement of them:
+So there are four parts, and `CLAIMS.md`'s T-IZ row is the ratified statement of them:
 **convergence PROVED · role-recognition PROVED as an implication · occupancy takes a CHOICE of
 join (which point fills the join-identity role depends on the join chosen) · novelty RETIRED
 (C-DA2).** Beside them, the die
