@@ -107,6 +107,7 @@ import ZeroParadox.Computability.ArrivalRungs
 import ZeroParadox.Order.AtlasDie
 import ZeroParadox.Order.AtlasTower
 import ZeroParadox.Category.ShapeSwap
+import ZeroParadox.Information.ForgetConfirm
 
 set_option maxHeartbeats 400000
 
@@ -5859,5 +5860,16 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.IterationCell.norm_needed -- Statement: CONTROL: 2 and 3 over `ℚ_[2]`: conjugate by a bijection, and no `StrictIso`; the norm clause of `strict_iff` cannot be dropped
 #check @ZeroParadox.IterationCell.strict_kept_iff -- Statement: with 0 and `∞` each sent to itself, iff the orders agree and the two are settled at the same ends
 #check @ZeroParadox.IterationCell.real_conj_kept_iff -- Statement: on `OnePoint ℝ`, conjugate by a homeomorphism keeping 0 and `∞` iff same sign and settled at the same ends; `real_conj_iff` with the ends free; CONTROLS `sign_needed` (2 and -2), `side_needed` (2 and 1/2)
+
+/-! ### § XLVII. "Steps to itself only", along the step and against it -/
+-- Statement: INVERSION: reversing the motion exchanges "nothing leaves" and "nothing else arrives" at every point, by
+-- definition (`Iff.rfl`). For the step of a map the two together are a completely (or totally) invariant singleton, the
+-- standard name. Results in `ZeroParadox/Information/ForgetConfirm.lean`, credits in
+-- `ZeroParadox/Information/ForgetConfirm.md`.
+#check @ZeroParadox.ForgetConfirm.reverse_selfOnlyAt_ofFun_iff -- Statement: in the reverse of `ofFun g`, `c` steps to itself only iff the fibre of `g` over `c` is `{c}`; `g` need not be one-to-one
+#check @ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_ofFun_iff -- Statement: at a fixed point `c` of `g`, that fails iff `g` sends some other point to `c`
+#check @ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse -- Statement: under the shift, ⊥ of `ℕ → Bool` steps to itself only, and in the reversed motion it does not
+#check @ZeroParadox.ForgetConfirm.reverse_shift_leavesAt -- Statement: in the reversed shift every tape of `ℕ → Bool` steps elsewhere, so none steps to itself only
+#check @ZeroParadox.ForgetConfirm.map_selfOnlyAt_iff -- Statement: after a map `F` on states, `c` steps to itself only iff some step stays in the fibre over `c` and every step out of it does; no `StepCompat`
 
 end DieCannotBeIndex

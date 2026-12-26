@@ -66,6 +66,7 @@ import ZeroParadox.Valuation.OneWayFlow
 import ZeroParadox.Information.TapeHalting
 import ZeroParadox.Valuation.TowerTape
 import ZeroParadox.Information.StartBit
+import ZeroParadox.Information.ForgetConfirm
 import ZeroParadox.Valuation.TreeNotForced
 import ZeroParadox.Valuation.DoublingAndTree
 import ZeroParadox.Valuation.PadicStillPoint
@@ -1025,6 +1026,11 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: null under every constant coin `0 < p ≤ 1`, measure one under every summable coin.
 -- Reading: CARRIER, returning to a floor as a family indexed by the coin, never a union.
 #check @ZeroParadox.returning_two_charts
+-- Statement: under the shift, ⊥ of `ℕ → Bool` steps to itself only; in the reversed motion it does not.
+#check @ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse
+-- Statement: in a product of nontrivial types, agreeing with a point `c` on `S` implies being `c` iff `S` is every
+-- coordinate; at ⊥ of `ℕ → Bool`, `false` at every position of `S` confirms that tape iff `S` is every position.
+#check @ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff
 
 /-! ### The infinitude in two charts: content and self -/
 
