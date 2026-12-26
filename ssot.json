@@ -568373,8 +568373,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8083,
-        "files": 323
+        "declarations": 8151,
+        "files": 324
       },
       "entries": [
         {
@@ -571592,6 +571592,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "02f01b34-acab-49b1-a211-80f3ab3a8686",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop_top",
+            "short": "climbTop_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop_top",
+            "short": "climbTop_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "02f23937-8f89-4a7c-9bf2-dfc38e708f32",
           "new": {
             "file": "ZeroParadox/State/QubitMerminSquare.lean",
@@ -572671,6 +572708,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "03d61967-6995-4c68-9d94-277c8be4d03a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_stable",
+            "short": "settled_iff_stable"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_stable",
+            "short": "settled_iff_stable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "03d65e63-9fc9-47f2-a4bb-a5cba0673e2c",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -573073,6 +573148,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "042f2bef-c534-4b72-9fbf-7586d3c0543c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climb_top_settled",
+            "short": "climb_top_settled"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climb_top_settled",
+            "short": "climb_top_settled",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -576851,6 +576963,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0704f9ad-9780-40f5-b452-7700049e2ac7",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ScaleStrict.symm",
+            "short": "symm"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ScaleStrict.symm",
+            "short": "symm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "07071947-bc23-4515-8882-5c3f1612962e",
           "new": {
             "file": "ZeroParadox/State/QubitInterference.lean",
@@ -577644,6 +577793,43 @@
             ]
           },
           "reason": "Die quotients carrying UP: UpCompat, quotUp, landing transfer, identity-UP reduction to quot",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "081145c3-c98f-47bf-af87-b4694046770e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_conj_line",
+            "short": "real_conj_line"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_conj_line",
+            "short": "real_conj_line",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -581125,6 +581311,44 @@
             ]
           },
           "reason": "KleeneChoiceFree: code-form Kleene second recursion theorem with choice-free proofs, clean re-proofs of Mathlib pairing/sqrt/eval lemmas, statement controls",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0ab85bf5-427f-4956-ab15-21dabe2b2809",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strict_iff",
+            "short": "strict_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strict_iff",
+            "short": "strict_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -587566,6 +587790,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1019ee2b-29fa-46b5-b6e1-d1592214e17c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.realRadialHomeo",
+            "short": "realRadialHomeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.realRadialHomeo",
+            "short": "realRadialHomeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1023dd24-e02e-4344-b240-87aeffa2524f",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -590127,6 +590388,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "124e1106-86f4-44f8-be42-a194690c5f9c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.order_of_bare",
+            "short": "order_of_bare"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.order_of_bare",
+            "short": "order_of_bare",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "124e1c03-a763-46c9-a8f9-2370477cba2e",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -590188,6 +590486,43 @@
             "role": []
           },
           "reason": "die-role-grid-1225: limit roles of a self-map from both ends, tabulated with seven map properties (ZeroParadox/Order/DieJoints.lean § VII), indexed in DieCannotBe § XXIX",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1266967a-56f6-47cd-ac33-30caea44eb19",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.lim_of_sink",
+            "short": "lim_of_sink"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.lim_of_sink",
+            "short": "lim_of_sink",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -592555,6 +592890,43 @@
             "role": []
           },
           "reason": "Per-carrier calibrations of ChoiceCannotBe § IV cases against local operators (ChoicePerCarrier.lean, 2026-12-20)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "140cc0f2-3b2b-4488-b5aa-e944cb2c19ab",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop_neBot",
+            "short": "climbTop_neBot"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop_neBot",
+            "short": "climbTop_neBot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -597218,6 +597590,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "183470e1-908f-459c-a3f6-ade38926a98d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strictIso_dbl_settled_iff",
+            "short": "strictIso_dbl_settled_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strictIso_dbl_settled_iff",
+            "short": "strictIso_dbl_settled_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1848b9f3-c2cb-45f9-93ae-0b1149779f5d",
           "new": {
             "file": "ZeroParadox/Computability/CodeDataFrameChange.lean",
@@ -598926,6 +599336,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "19d854ea-cae5-48c9-a860-0136d437de71",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_dbl_cells",
+            "short": "real_dbl_cells"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_dbl_cells",
+            "short": "real_dbl_cells",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "19dd8622-ba8d-408f-81e5-774e006a18ac",
           "new": {
@@ -599665,6 +600112,43 @@
             ]
           },
           "reason": "RecursiveWellFoundedControl.lean: AMM Ex 8.8 control (functor R of Ex 2.3(5), coalgebra of Ex 3.6); R preserves monos, not inverse images (2026-11-29, land-ex88)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1a73d2de-1a4a-417e-bc2b-8c7e4f906def",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop_runs",
+            "short": "climbTop_runs"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop_runs",
+            "short": "climbTop_runs",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -600919,6 +601403,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1b643393-0a35-46fd-a5bc-245a2e5216e0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_conj_iff",
+            "short": "stable_conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_conj_iff",
+            "short": "stable_conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -602361,6 +602882,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1cb1d16e-f3a8-499e-a8e8-c2ad39b0b1b0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Settled",
+            "short": "Settled"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Settled",
+            "short": "Settled",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -612043,6 +612601,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "25e57f77-f67b-4d05-801e-3c7148bd1b84",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.scaleStrict_exists",
+            "short": "scaleStrict_exists"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.scaleStrict_exists",
+            "short": "scaleStrict_exists",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "25e5f0eb-87f6-4c7f-81c6-0f35e59a34b4",
           "new": {
@@ -616976,6 +617571,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "29cc191e-355d-4d75-9f54-7c0da8cd26be",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strictIso_not_settled",
+            "short": "strictIso_not_settled"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strictIso_not_settled",
+            "short": "strictIso_not_settled",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "29cdfa99-1e48-44cb-9b26-42acd8a6ae80",
           "new": {
             "file": "ZeroParadox/Order/DieBranches.lean",
@@ -619925,6 +620557,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2cee5b0c-cb41-4bcd-bfca-b6549ff443ba",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ScaleStrict.trans",
+            "short": "trans"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ScaleStrict.trans",
+            "short": "trans",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -623425,6 +624094,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2fbbfae7-5705-4a6c-a314-9037f5fe2035",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.int_addOne_not_settled",
+            "short": "int_addOne_not_settled"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.int_addOne_not_settled",
+            "short": "int_addOne_not_settled",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -639108,6 +639814,43 @@
             "role": []
           },
           "reason": "Per-carrier calibrations of ChoiceCannotBe § IV cases against local operators (ChoicePerCarrier.lean, 2026-12-20)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3dbd1dcd-f83d-4254-9949-ee26116f806f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ceiling_control",
+            "short": "ceiling_control"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ceiling_control",
+            "short": "ceiling_control",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -657334,6 +658077,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4d625a71-d44d-422c-a772-9468e95d0694",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_sign",
+            "short": "real_sign"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_sign",
+            "short": "real_sign",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4d6594a7-2d32-4b0b-bbe3-d209d45d044d",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoSolenoids.lean",
@@ -664458,6 +665238,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "53288fbc-7e53-4f2e-a2e3-2581b776dbb7",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.not_settled_of_frequently",
+            "short": "not_settled_of_frequently"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.not_settled_of_frequently",
+            "short": "not_settled_of_frequently",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "53358a20-b607-4ede-a941-5e5c37245b13",
           "new": {
@@ -667709,6 +668526,43 @@
             ]
           },
           "reason": "PerspectiveReplication: DA-3-C1 readings as predicates (AccessShrinks, NoPositionReplicates), finite case, ℕ/Ordinal counterexamples, M_ω and M_ω-with-stem carriers (2026-11-28).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "566d7de3-b089-495b-97c7-6ea88f4134c2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.q2_dbl_cells",
+            "short": "q2_dbl_cells"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.q2_dbl_cells",
+            "short": "q2_dbl_cells",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -674731,6 +675585,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "5c467f0c-f554-48b8-8e9b-6f0287dcec4f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop_iter",
+            "short": "climbTop_iter"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop_iter",
+            "short": "climbTop_iter",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5c4763c4-73b6-44db-9105-cbf033833547",
           "new": {
@@ -677101,6 +677992,44 @@
             ]
           },
           "reason": "Die CannotBe mining batch: trap sets (order and function causes), keep-above kernel and a two-node UpAndOver on HSet 2, SelfCopyRef in die form",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5e58d914-0d9c-47d4-bb4a-a59f7764eab0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strict_kept_iff",
+            "short": "strict_kept_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strict_kept_iff",
+            "short": "strict_kept_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -682114,6 +683043,43 @@
             "role": []
           },
           "reason": "Per-carrier calibrations of ChoiceCannotBe § IV cases against local operators (ChoicePerCarrier.lean, 2026-12-20)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6295ec1b-65f6-4d37-b82b-4f1ce20ac0e9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.group_conj",
+            "short": "group_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.group_conj",
+            "short": "group_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -690532,6 +691498,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6a259ec1-c2d3-4a0d-be2d-b5d27843936d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_zero_iff",
+            "short": "stable_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_zero_iff",
+            "short": "stable_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6a26270d-2091-4cd3-b22e-fa588e30cc08",
           "new": {
             "file": "ZeroParadox/Category/ChoicePrices.lean",
@@ -690667,6 +691670,43 @@
             ]
           },
           "reason": "ruling 120: doubling_counter_iff with 2-adic separation stated as Mathlib's IsHausdorff (Ideal.span {2}) R",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6a5a8189-ec5b-4139-b4b0-d25750a8a236",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climb_top_iterLim",
+            "short": "climb_top_iterLim"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climb_top_iterLim",
+            "short": "climb_top_iterLim",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -696724,6 +697764,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6fef4dd9-bb94-432f-8e73-6bb85100c8e9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.addOne",
+            "short": "addOne"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.addOne",
+            "short": "addOne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "70003017-f623-46f2-8a6a-ccc9207cd927",
           "new": {
             "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
@@ -697347,6 +698424,43 @@
             ]
           },
           "reason": "phase-order arc r2 fixes: rename F3, extremal-placement characterization (P2), floor-above epsilon0 landing (P3)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "708cf38d-e042-4d0f-aabb-08f6a2b250cc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.units_uncountable",
+            "short": "units_uncountable"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.units_uncountable",
+            "short": "units_uncountable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -699379,6 +700493,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "72f85330-63d5-4bf7-a72d-fac5673a03b4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Stable",
+            "short": "Stable"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Stable",
+            "short": "Stable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -711170,6 +712321,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7d256042-3451-42c4-bf1a-9150811aa399",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_infty_iff",
+            "short": "settled_infty_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_infty_iff",
+            "short": "settled_infty_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7d34097e-57be-48fe-a726-6e4b315f5252",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -711750,6 +712938,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7db9276b-b541-472c-bd35-96c73e897807",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.scaleStrict_of_homeo",
+            "short": "scaleStrict_of_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.scaleStrict_of_homeo",
+            "short": "scaleStrict_of_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -712792,6 +714017,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7edbdf64-ed5c-4e46-9075-2488b87b4bc0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ScaleStrict.norm_one",
+            "short": "norm_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ScaleStrict.norm_one",
+            "short": "norm_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7edcaf5d-f06b-4016-af31-867d5e426c6a",
           "new": {
             "file": "ZeroParadox/Valuation/BottomInvariant.lean",
@@ -713704,6 +714966,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7f60fd26-485f-49a3-b9b1-941060f859ac",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_addOne_not_settled",
+            "short": "real_addOne_not_settled"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_addOne_not_settled",
+            "short": "real_addOne_not_settled",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -717951,6 +719250,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "82e31eb9-7dd6-4a38-ac7e-661d245a746e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.lim_lt",
+            "short": "lim_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.lim_lt",
+            "short": "lim_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "82e4df30-b017-45b2-9fb3-6f22fcfee1d9",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -721231,6 +722567,43 @@
             ]
           },
           "reason": "Arc g item g2 (ruling D-1201-19): iterate bound K(f^[n] x | x) <= K(n) + c and the pole corners on bit strings, experimental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "85e1bf71-2425-4c23-931a-02b5449542ff",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.norm_two_q2",
+            "short": "norm_two_q2"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.norm_two_q2",
+            "short": "norm_two_q2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -725556,6 +726929,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "89c26b9f-7daf-46fc-afbe-5960c7e4d2a6",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_conj_kept_iff",
+            "short": "real_conj_kept_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_conj_kept_iff",
+            "short": "real_conj_kept_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "89cf7cd4-f822-4c8e-8b05-d953e9cb135d",
           "new": {
             "file": "ZeroParadox/Computability/IterateComplexity.lean",
@@ -728941,6 +730351,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8cd69a3c-de03-4997-a888-c55160607b7d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.realRadial_coe",
+            "short": "realRadial_coe"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.realRadial_coe",
+            "short": "realRadial_coe",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -736061,6 +737508,43 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "92fdd13b-8027-4266-9c46-f9cff26ad748",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_conj_iff",
+            "short": "real_conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_conj_iff",
+            "short": "real_conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -744633,6 +746117,43 @@
             ]
           },
           "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "99ba01bc-e14a-4598-8efa-55c02f6a6b9c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.scale_fix_zero",
+            "short": "scale_fix_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.scale_fix_zero",
+            "short": "scale_fix_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -754402,6 +755923,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a1c72367-7d78-4c19-b6ea-ece70d2fc352",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_conj_iff",
+            "short": "settled_conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_conj_iff",
+            "short": "settled_conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a1cb38ab-923f-437f-bc03-d88ab67ef192",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -754428,6 +755986,43 @@
             ]
           },
           "reason": "WalshTensor § F (2026-12-05): which bijections of depth-n words act factorwise on the tensor power: exactly the level flips; acts factorwise iff product map for any map; controls (constant map, level swap, vertexFlipAt0, depth at most 1) and counts.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a1cf3292-9d71-414d-a1d3-444d0258f93c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_one_of",
+            "short": "real_one_of"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.real_one_of",
+            "short": "real_one_of",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -754502,6 +756097,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a1e3477d-546c-4aff-8d70-939fbc931558",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Settled.conj",
+            "short": "conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Settled.conj",
+            "short": "conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -755570,6 +757202,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a32123c5-3af7-4dc1-96db-497fbc2859ad",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_of_iterLim",
+            "short": "stable_of_iterLim"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_of_iterLim",
+            "short": "stable_of_iterLim",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -758979,6 +760648,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a6c78522-51cb-4807-a4c5-acb76c4fb343",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Stable.conj",
+            "short": "conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Stable.conj",
+            "short": "conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a6d66faa-b54c-45d3-bd3a-f72ea114092f",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -761973,6 +763679,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a91c1175-62ac-4d23-9962-b0acdf3cb82a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.side_needed",
+            "short": "side_needed"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.side_needed",
+            "short": "side_needed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a91d693b-c783-45d0-9edf-cf55b43f63ec",
           "new": {
             "file": "ZeroParadox/State/DieProjection.lean",
@@ -763526,6 +765269,43 @@
             "role": []
           },
           "reason": "OrdinalChoiceEssential: the framework's first ESSENTIAL choice case - comparability of arbitrary well-orders yields excluded middle (Kraus-Nordvall Forsberg-Xu taboo, cited); plus the demonstration that Ordinal order footprints are uninformative",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "aaa92c81-baf3-4f58-8a9f-2d4ddcd24ded",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.eq_of_abs_one",
+            "short": "eq_of_abs_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.eq_of_abs_one",
+            "short": "eq_of_abs_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -768880,6 +770660,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "af0574fa-a161-43e6-868b-6b78ebb8cae4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.mk_quot_zpowers",
+            "short": "mk_quot_zpowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.mk_quot_zpowers",
+            "short": "mk_quot_zpowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "af09c1cd-642e-42f4-9222-db603afc65a1",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -770124,6 +771941,43 @@
             "role": []
           },
           "reason": "Per-carrier calibrations of ChoiceCannotBe § IV cases against local operators (ChoicePerCarrier.lean, 2026-12-20)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "afe3fe5b-73d9-4116-9c90-31a1b6e03d5d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strictIso_limitMotion_iff",
+            "short": "strictIso_limitMotion_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strictIso_limitMotion_iff",
+            "short": "strictIso_limitMotion_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -803840,6 +805694,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "cc1f3e4a-b11a-43fd-9a32-c50da8574d2a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.realRadial",
+            "short": "realRadial"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.realRadial",
+            "short": "realRadial",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "cc2fffa0-82eb-4dad-a63e-4b8fa2dc6a9d",
           "new": {
@@ -805087,6 +806978,43 @@
             "role": []
           },
           "reason": "errata lane A 2026-10-31: named witnesses and statement controls replacing prose measurements (CARRYW4-C8L-12, CARRY1008-32, CARRY1009-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cd0cf2fe-066d-4761-aab1-3489fc3b7f99",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.lim_norm_one",
+            "short": "lim_norm_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.lim_norm_one",
+            "short": "lim_norm_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -809478,6 +811406,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d0a6dfd8-d919-48d8-b184-1a06f11bfa67",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_zero_iff",
+            "short": "settled_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_zero_iff",
+            "short": "settled_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d0ac6a44-9046-466c-aa22-fc33c0fc7f28",
           "new": {
             "file": "ZeroParadox/State/QubitSign.lean",
@@ -810060,6 +812025,43 @@
             ]
           },
           "reason": "Land CnfLogFibres § IV (2026-12-01 probe): the log ω descent to every ordinal floor f, exact depth n+1 at the tower stage seeded at succ f, cell-blind 2^depth range, log ω fixes 0 and ε₀ for different reasons.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d11a24ce-80d3-4ac3-a5ce-4949dd6119ee",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop",
+            "short": "climbTop"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.climbTop",
+            "short": "climbTop",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -810873,6 +812875,43 @@
             ]
           },
           "reason": "Dial § XIV (Tim 2026-11-28): zooming out on the 2-adic tower ZMod (2^(n+1)) -> ZMod (2^n) is a coarse-graining observer; lumping, reversibility and the arrow erased only at the last zoom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d1f9ebb4-5966-4497-8a6f-01f258d03d00",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.IterLim",
+            "short": "IterLim"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.IterLim",
+            "short": "IterLim",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -817250,6 +819289,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "d754d222-e7b7-4e82-b951-c2c3c1c17062",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ScaleStrict",
+            "short": "ScaleStrict"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.ScaleStrict",
+            "short": "ScaleStrict",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "d76019f0-8e71-4c35-afe3-7e060da00435",
           "new": {
@@ -817789,6 +819865,43 @@
             ]
           },
           "reason": "The survival probability vanishes in the limit; the limit itself is Mathlib's tendsto_pow_atTop_nhds_zero_of_lt_one, cited not re-proved.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d7c81cb2-5b5e-4806-b1a9-dc0ca601331e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.bare_of_order",
+            "short": "bare_of_order"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.bare_of_order",
+            "short": "bare_of_order",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -823994,6 +826107,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dcca3262-9bc8-44e7-857b-9e0a9245f4af",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Stable.iterLim",
+            "short": "iterLim"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.Stable.iterLim",
+            "short": "iterLim",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dccc15ad-e035-41dc-9228-62d8fccd9ceb",
           "new": {
             "file": "ZeroParadox/Order/AdjointTemplate.lean",
@@ -824962,6 +827112,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dd72ba20-1519-4714-8c01-00e0a3a85c68",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.scale_iter_cont",
+            "short": "scale_iter_cont"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.scale_iter_cont",
+            "short": "scale_iter_cont",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dd749285-a5a3-415c-865f-fea23fbe1ad5",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -825171,6 +827358,43 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ddca9bd2-0281-4314-97dc-2a8b9ca7726d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_iff_equicontinuousAt",
+            "short": "stable_iff_equicontinuousAt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_iff_equicontinuousAt",
+            "short": "stable_iff_equicontinuousAt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -832467,6 +834691,43 @@
           "verify": {
             "axioms": [],
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e3abe38b-6174-481f-a0b7-c302f01d257e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.iterLim_eq",
+            "short": "iterLim_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.iterLim_eq",
+            "short": "iterLim_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -847241,6 +849502,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "eeb8bac3-a754-43e3-9ae2-ce73faebe8e7",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.descend_bot_settled",
+            "short": "descend_bot_settled"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.descend_bot_settled",
+            "short": "descend_bot_settled",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "eebf5a35-f5c4-4bf2-8e74-79bce34d3a7b",
           "new": {
             "file": "ZeroParadox/Valuation/HenonTwo.lean",
@@ -855330,6 +857628,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f64ee94d-2800-48ee-8bc8-5e14e96ef43d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.lim_gt",
+            "short": "lim_gt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.lim_gt",
+            "short": "lim_gt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f660efce-ce61-4429-9369-72c85522f403",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -858450,6 +860785,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f8e4a6d1-f536-4554-a04e-764308b4566e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.addOne_attracts",
+            "short": "addOne_attracts"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.addOne_attracts",
+            "short": "addOne_attracts",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f8ed30fb-1e56-47b3-8060-14b3cc89b7a0",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -858916,6 +861288,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f99b9971-46b3-4c23-af7b-fad926943293",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_infty_iff",
+            "short": "stable_infty_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.stable_infty_iff",
+            "short": "stable_infty_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -859835,6 +862244,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fa3c66cd-d7fe-49d2-957f-623f125b9c76",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.sign_needed",
+            "short": "sign_needed"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.sign_needed",
+            "short": "sign_needed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -861841,6 +864287,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "fbbb9fba-914e-47de-80af-b84d49feaa8a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.addOne_infty",
+            "short": "addOne_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.addOne_infty",
+            "short": "addOne_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "fbc5936b-4505-40af-92d4-128c29ce15e6",
           "new": {
             "file": "ZeroParadox/Multihomed/WeylTwist.lean",
@@ -863541,6 +866024,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd29ff34-b4ea-43a9-ad7e-917e769074ab",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.addOne_iterate",
+            "short": "addOne_iterate"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.addOne_iterate",
+            "short": "addOne_iterate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -83,6 +83,7 @@ import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
 import ZeroParadox.Multihomed.TwoSolenoids
+import ZeroParadox.Multihomed.IterationCell
 import ZeroParadox.Multihomed.WeylTwist
 import ZeroParadox.Valuation.HenonTwo
 import ZeroParadox.DieSameness
@@ -5840,5 +5841,20 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HenonTwo.flip_F         -- Statement: for every `a`, exchanging the two coordinates turns the map into its inverse
 #check @ZeroParadox.HenonTwo.cycle_twelve   -- Statement: for `a` a square with `‖a‖ = 4`, some point returns after twelve steps and not before
 #check @ZeroParadox.HenonTwo.cycle_three_iff -- Statement: for every `a`, some point returns after three steps and not before iff `a - 1` is a square; for `‖a‖ = 4` and the bounded set nonempty, iff `a` is not a square (`cycle_three_iff_not_square`)
+
+/-! ### § XLVI. Where repeated steps settle: stability at the two ends of a scaling -/
+-- Reading: INVERSION — each statement at 0 of `K` has its partner at `∞` for the inverse multiplier; the results are
+-- in `ZeroParadox/Multihomed/IterationCell.lean`, credits in `ZeroParadox/Multihomed/IterationCell.md`.
+#check @ZeroParadox.IterationCell.settled_iff_stable -- Statement: in a Hausdorff space, at a non-isolated fixed point `q` where every iterate is continuous: `f^[n] x` has one limit as `x → q`, `x ≠ q`, `n → ∞` together iff `q` is Lyapunov stable; in a uniform space, iff the iterates are equicontinuous at `q` (`stable_iff_equicontinuousAt`)
+#check @ZeroParadox.IterationCell.settled_zero_iff -- Statement: 0 of `K` is settled under `lmScale a` on `OnePoint K` iff `‖a‖ ≤ 1`
+#check @ZeroParadox.IterationCell.settled_infty_iff -- Statement: the other end: `∞` is settled iff `1 ≤ ‖a‖`
+#check @ZeroParadox.IterationCell.strictIso_dbl_settled_iff -- Statement: every `StrictIso` from 2-adic to real doubling carries the settled end to the settled end: 0 of `ℚ_[2]` (`q2_dbl_cells`) to `∞` of `OnePoint ℝ` (`real_dbl_cells`)
+#check @ZeroParadox.IterationCell.climb_top_settled -- Statement: in an order topology, a map with `x ≤ f x` everywhere is settled at the greatest element; with `f x ≤ x` everywhere, at the least (`descend_bot_settled`); CONTROL `ceiling_control`
+#check @ZeroParadox.IterationCell.int_addOne_not_settled -- Statement: CONTROL: on `OnePoint ℤ` every orbit of `x ↦ x + 1` tends to `∞`, and `∞` is not settled; the same on `OnePoint ℝ` (`real_addOne_not_settled`)
+#check @ZeroParadox.IterationCell.settled_conj_iff -- Statement: INVARIANT: a homeomorphism carrying one map to the other keeps settled and not settled
+#check @ZeroParadox.IterationCell.strictIso_not_settled -- Statement: CONTROL: a `StrictIso` carries `∞` of `OnePoint ℤ`, not settled under `x ↦ x + 1`, to ⊤ of `WithTop ℤ`, settled under the same step
+#check @ZeroParadox.IterationCell.strict_iff -- Statement: on one proper field, `lmScale a` and `lmScale b` are strictly isomorphic as limit motions iff `a`, `b` have the same multiplicative order and `‖a‖ = 1 ↔ ‖b‖ = 1`
+#check @ZeroParadox.IterationCell.strict_kept_iff -- Statement: with 0 and `∞` each sent to itself, iff the orders agree and the two are settled at the same ends
+#check @ZeroParadox.IterationCell.real_conj_kept_iff -- Statement: on `OnePoint ℝ`, conjugate by a homeomorphism keeping 0 and `∞` iff same sign and settled at the same ends; `real_conj_iff` with the ends free; CONTROLS `sign_needed` (2 and -2), `side_needed` (2 and 1/2)
 
 end DieCannotBeIndex

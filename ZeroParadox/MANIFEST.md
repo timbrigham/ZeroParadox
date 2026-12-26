@@ -361,6 +361,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/Fork.lean` - Restating two `IsInitial` and one `IsTerminal` witness as `IsColimit` / `IsLimit`
 - `ZeroParadox/Multihomed/HilbertDiagonal.lean` - ZP-H: ⊥ is the unique finite-dimensional fixed point of the biproduct-diagonal
 - `ZeroParadox/Multihomed/InfoFunctor.lean` - ZP-H Info Functor: F_C into the real category `KleisliCat PMF` (MC-1 remediation)
+- `ZeroParadox/Multihomed/IterationCell.lean` - Where repeated steps settle: joint limits, Lyapunov stability, and the two ends of a scaling
+  - ride-along docs: `ZeroParadox/Multihomed/IterationCell.md` - IterationCell: where repeated steps settle, and the two ends of a scaling
 - `ZeroParadox/Multihomed/LimitMotion.lean` - The limit retraction as a die motion: convergence is arrival at a landing or a stage closure
   - ride-along docs: `ZeroParadox/Multihomed/LimitMotion.md` - LimitMotion — the limit retraction as a die motion
 - `ZeroParadox/Multihomed/MC1Bridge.lean` - ZP-H MC-1 Correspondence: the snap floor realized across the real domain categories

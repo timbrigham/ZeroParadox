@@ -638,3 +638,15 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 **Relationship to Mathlib:** Extends `ReachedFromBelow` and the three roles beside it, whose entries are above, with Mathlib's `IsBot` and `IsTop`.
 
 **Reason:** the truth values of eleven columns for one carrier, order and self-map, so that each chart of the role table is one theorem.
+
+### `Settled` — `ZeroParadox/Multihomed/IterationCell.lean`
+
+**Relationship to Mathlib:** A `Filter.Tendsto` on the product of the punctured neighbourhood filter of a point and `atTop`, for the map `(x, n) ↦ f^[n] x`, with the limit existentially quantified.
+
+**Reason:** the predicate is defined at every point, fixed or not. At a non-isolated fixed point of a continuous map of a Hausdorff space it is Lyapunov stability (`settled_iff_stable`).
+
+### `Stable` — `ZeroParadox/Multihomed/IterationCell.lean`
+
+**Relationship to Mathlib:** At a fixed point of a uniform space it is Mathlib's `EquicontinuousAt` of the iterates (`stable_iff_equicontinuousAt`). A Lyapunov stability predicate was not located in the pinned Mathlib as of 2026-12-25, searched as follows: `Mathlib/` for "lyapunov" in any case (no hit); definitions in `Mathlib/Dynamics` and `Mathlib/Topology` whose name contains `Stable` (`StableUnderSpecialization` and `StableUnderGeneralization`, about sets).
+
+**Reason:** the statement is needed on `OnePoint K` and in an order topology, where no uniformity is chosen. The form is that of `ZeroParadox/Valuation/HenonTwo.lean` § IV.
