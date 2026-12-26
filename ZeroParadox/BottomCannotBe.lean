@@ -1010,10 +1010,6 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 #check @ZeroParadox.exists_lastBit_iff
 -- Statement: the eventually-`false` tapes are `⋃ k, shiftTape k ⁻¹' {⊥}`, ⊥ of `ℕ → Bool`.
 #check @ZeroParadox.eventuallyFalse_eq_iUnion_shift
--- Statement: under the shift, ⊥ of `ℕ → Bool` steps to itself only; in the reversed motion it does not.
-#check @ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse
--- Statement: `false` at every position of `S` implies the tape is ⊥ of `ℕ → Bool` iff `S` is every position.
-#check @ZeroParadox.ForgetConfirm.false_on_imp_bot_iff
 -- Statement: they are the local floors `localBotEnd v` read through `tapeIso`; the subtape of each
 -- after `v` is ⊥ of `ℕ → Bool` (`localFloor_subtape_pole_limit`, above).
 -- Reading: returning to a floor is one set.
@@ -1030,6 +1026,11 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: null under every constant coin `0 < p ≤ 1`, measure one under every summable coin.
 -- Reading: CARRIER, returning to a floor as a family indexed by the coin, never a union.
 #check @ZeroParadox.returning_two_charts
+-- Statement: under the shift, ⊥ of `ℕ → Bool` steps to itself only; in the reversed motion it does not.
+#check @ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse
+-- Statement: in a product of nontrivial types, agreeing with a point `c` on `S` implies being `c` iff `S` is every
+-- coordinate; at ⊥ of `ℕ → Bool`, `false` at every position of `S` confirms that tape iff `S` is every position.
+#check @ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff
 
 /-! ### The infinitude in two charts: content and self -/
 

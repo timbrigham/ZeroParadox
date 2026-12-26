@@ -572269,7 +572269,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8173,
+        "declarations": 8176,
         "files": 325
       },
       "entries": [
@@ -579214,6 +579214,43 @@
             ]
           },
           "reason": "new HEAD declarations (APG decoration existence, choice-free; fan control)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "06108910-6c78-4c9a-a196-7782923cc64d",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.replay_append",
+            "short": "replay_append"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.replay_append",
+            "short": "replay_append",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ForgetConfirm.lean: three theorems generalized and renamed, three added",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -587929,13 +587966,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "0ccff2e4-e73e-4dcf-8130-6378b493399e",
           "new": {
             "file": "ZeroParadox/Information/ForgetConfirm.lean",
             "namespace": "ZeroParadox.ForgetConfirm",
-            "qualified": "ZeroParadox.ForgetConfirm.false_on_imp_bot_iff",
-            "short": "false_on_imp_bot_iff"
+            "qualified": "ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff",
+            "short": "agree_on_imp_eq_iff"
           },
           "old": {
             "file": "ZeroParadox/Information/ForgetConfirm.lean",
@@ -587955,7 +587992,7 @@
               "infra"
             ]
           },
-          "reason": "ForgetConfirm.lean: the role SelfOnlyAt along the step and against it, the all-false tape under the shift, the positions that confirm it, the role after a map on states",
+          "reason": "Restated for any product of nontrivial types and any point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -620725,13 +620762,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "29050cb7-36d0-48b1-9ead-f9fb8a2e724f",
           "new": {
             "file": "ZeroParadox/Information/ForgetConfirm.lean",
             "namespace": "ZeroParadox.ForgetConfirm",
-            "qualified": "ZeroParadox.ForgetConfirm.replay_empty_leaves_both",
-            "short": "replay_empty_leaves_both"
+            "qualified": "ZeroParadox.ForgetConfirm.replay_leaves_both",
+            "short": "replay_leaves_both"
           },
           "old": {
             "file": "ZeroParadox/Information/ForgetConfirm.lean",
@@ -620751,7 +620788,7 @@
               "infra"
             ]
           },
-          "reason": "ForgetConfirm.lean: the role SelfOnlyAt along the step and against it, the all-false tape under the shift, the positions that confirm it, the role after a map on states",
+          "reason": "Restated at every contents, not only the empty one",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -662184,6 +662221,43 @@
             "role": []
           },
           "reason": "Case 12 at one map without injectivity (ChoicePerCarrier.lean, 2026-12-22)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4d5a5262-b06f-4faf-9fbc-9117af81c6f3",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.reverse_shift_leavesAt",
+            "short": "reverse_shift_leavesAt"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.reverse_shift_leavesAt",
+            "short": "reverse_shift_leavesAt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ForgetConfirm.lean: three theorems generalized and renamed, three added",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -767283,13 +767357,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "a8a7adac-5868-4780-a1bd-71f76330b4b3",
           "new": {
             "file": "ZeroParadox/Information/ForgetConfirm.lean",
             "namespace": "ZeroParadox.ForgetConfirm",
-            "qualified": "ZeroParadox.ForgetConfirm.dependsOn_eq_bot_iff",
-            "short": "dependsOn_eq_bot_iff"
+            "qualified": "ZeroParadox.ForgetConfirm.dependsOn_eq_iff",
+            "short": "dependsOn_eq_iff"
           },
           "old": {
             "file": "ZeroParadox/Information/ForgetConfirm.lean",
@@ -767309,7 +767383,7 @@
               "infra"
             ]
           },
-          "reason": "ForgetConfirm.lean: the role SelfOnlyAt along the step and against it, the all-false tape under the shift, the positions that confirm it, the role after a map on states",
+          "reason": "Restated for any product of nontrivial types and any point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -808035,6 +808109,43 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ca70b648-d788-42f1-a2ef-29ab48b539e0",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.replay_map_inl",
+            "short": "replay_map_inl"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.replay_map_inl",
+            "short": "replay_map_inl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "ForgetConfirm.lean: three theorems generalized and renamed, three added",
           "verify": {
             "axioms": null,
             "sorry_free": null
