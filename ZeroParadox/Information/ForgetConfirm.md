@@ -11,7 +11,8 @@ Most of these are one-line facts, stated because the two directions belong side 
   motion it says that `c` steps to itself and every step into `c` came from `c`. For the step of a map `g` that is: the
   fibre over `c` is `{c}` (`reverse_selfOnlyAt_ofFun_iff`), with no need for `g` to be one-to-one. The standard name is a
   completely (or totally) invariant singleton, and it gives `g c = c`, the role along the step, as well. At a fixed point
-  it fails iff some other point is sent to `c` (`not_reverse_selfOnlyAt_ofFun_iff`). Among motions with a self-step all
+  the role in the reversed motion fails iff some other point is sent to `c`
+  (`not_reverse_selfOnlyAt_ofFun_iff`). Among motions with a self-step all
   four combinations occur (the `example`s on `Bool`); those where the role along the step fails need a relation.
 - § II. Under the shift, which drops the first digit, ⊥ of `ℕ → Bool`, the all-`false` tape, steps to itself only, and
   in the reversed motion it does not (`shift_bot_selfOnly_not_reverse`). The reversed step writes a digit, either one,
@@ -27,10 +28,10 @@ Most of these are one-line facts, stated because the two directions belong side 
 - § IV. After a map `F` on states, every visible step out of `c` stays at `c` iff every step out of the fibre over `c`
   stays in the fibre (`map_absorbing_iff`). That counts a point with no step; `map_selfOnlyAt_iff` asks for a
   self-step as well. In the history tree used here (`ZeroParadox/Order/HistoryTree.lean`) a word is a list of letters
-  and truncation entries, and its contents are the letters left (`replay`). With at least one letter: with the whole word
-  kept, no word steps to itself only; with only the contents kept, no contents does either, along the step or against it
-  (`replay_leaves_both`), though a returned word has the contents of the start (`dp2_tree`); with nothing kept, the one
-  point left steps to itself only.
+  and truncation entries, and its contents are the letters left (`replay`). With the whole word kept, no word steps to itself
+  only. With only the contents kept, and at least one letter, no contents does either, along the step or against it
+  (`replay_leaves_both`), though a letter and then a truncation to length 0 give the contents of the start (an
+  `example`; `dp2_tree` is the case of `Unit`). With nothing kept, the one point left steps to itself only.
 
 `Statement:` INVERSION. Reversing a motion exchanges "nothing leaves" and "nothing else arrives" at every point, by
 definition. Which of the two a tape has is relative to the step.
@@ -46,8 +47,8 @@ definition. Which of the two a tape has is relative to the step.
   single out ⊥ of `ℕ → Bool`.
 - Writing `false` in front keeps ⊥ of `ℕ → Bool`; writing `true` leaves it.
 - A known rule replaces reading: a tape known to be constant is settled by position 0.
-- On `Unit`, for a motion with a self-step, and for the identity map, the role holds in both directions. With an
-  alphabet of one letter no position has to be read.
+- On `Unit`, for a motion with a self-step, and for the identity map, the role holds in both directions. With one
+  possible digit no position has to be read.
 - With no letter, the same history tree still steps, by its truncation entries, and the empty contents step to
   themselves only: `replay_leaves_both` needs its letter.
 
@@ -63,8 +64,7 @@ Searched 2026-12-26. A null result says nothing about what exists.
   ℙⁿ", arXiv:1104.4517, Definition 3.2, p. 8, calls such a point a totally invariant fixed point; G. Levin,
   "Polynomial-like dynamics of analytic maps", arXiv:2508.17308, Example 1.3, p. 4, a completely invariant singleton;
   K. Thomsen, "The C*-algebra of the exponential function", arXiv:1109.5031, p. 4, uses the set of points whose preimage
-  is the point itself. In Lean the preimage form is a hypothesis of `juliaSet_subset_of_isClosed_completelyInvariant`
-  (google-deepmind/formal-papers at commit `73c76b4b`, `PaperLib/Dynamics/Complex/BungeeStructure.lean`).
+  is the point itself.
 - Logical irreversibility. R. Landauer, "Irreversibility and heat generation in the computing process", IBM J. Res.
   Dev. 5 (1961), § 3, p. 186: a device is logically irreversible if its output does not determine its inputs; erasure is
   his example, and keeping extra information restores reversibility. C. H. Bennett, "Logical reversibility of
@@ -76,14 +76,15 @@ Searched 2026-12-26. A null result says nothing about what exists.
   are. That is Mathlib's `Relation.Map`. For quotients whose steps respect the classes, the criterion is
   `quot_selfOnlyAt_mk_iff` (`ZeroParadox/Die.lean`).
 - § III for `n` bits is certificate complexity of OR. H. Buhrman and R. de Wolf, "Complexity measures and decision tree
-  complexity: a survey", Theoret. Comput. Sci. 288 (2002), 21–43, § 4.1: one variable set to 1 is a certificate, and the
-  all-zero input needs all `n`. There too `S` is any set of variables; here the index set is any type, each coordinate
-  has its own type, and the point is any `c`. In Lean: `TauCeti.certComplexity_orFn` (TauCetiProject/TauCeti at commit
-  `0670fb52`, `TauCeti/Combinatorics/DecisionTree/FullSensitivity.lean`). Nearest located for any index set:
-  `dependsOn_iff_subset_of_eq_iff_eqOn` (zariuq/MeTTapedia at commit `e88138a2`,
-  `lean/mettapedia/Mettapedia/GSLT/Core/CoordinateSupport.lean`): a map that separates points exactly by their values on
-  a set of coordinates depends only on `S` iff `S` contains that set. The test "is it `c`?" separates only `c` from the
-  rest. For a `Bool`-valued test and a list of positions: `not_supports_fires_once`
+  complexity: a survey", Theoret. Comput. Sci. 288 (2002), 21–43, § 4.1 (read in the preprint): one variable
+  set to 1 is a certificate, and the all-zero input needs all `n`. There too `S` is any set of variables; here the
+  index set is any type, each coordinate has its own type, and the point is any `c`. In Lean: `TauCeti.certComplexity_orFn` (TauCetiProject/TauCeti at commit
+  `0670fb52`, `TauCeti/Combinatorics/DecisionTree/FullSensitivity.lean`). Nearest located for any index type:
+  `Bondarenko2022.dependsOn_mem_cont_iff` (linglib-community/linglib at commit `094d2b14`,
+  `Studies/Bondarenko2022.lean`, with `Set.DependsOn` from `Linglib/Core/Logic/Function/DependsOn.lean`). It is
+  `dependsOn_eq_iff` for two-valued coordinates, at any point: "is this set the given one?" depends only on which
+  members of `s` it has iff `s` is the whole type. § III extends it to a separate type, with at least two elements, at
+  each coordinate. For a `Bool`-valued test and a list of positions: `not_supports_fires_once`
   (`ZeroParadox/Category/ChoiceSymmetry.lean`).
 - Deciding, for every tape, "⊥ of `ℕ → Bool` or not" is WLPO; "`true` somewhere or `false` everywhere" is LPO
   (`ZeroParadox/Category/LawvereTaboo.lean` § V). V. Brattka and G. Gherardi, "Weihrauch degrees, omniscience principles
@@ -98,12 +99,13 @@ Searched 2026-12-26. A null result says nothing about what exists.
   vanishes from `m` on; `TauCeti.periodicSequencesAddSubmonoid.shift_eq_self_iff` (commit `0670fb52`,
   `TauCeti/Algebra/Algebra/PeriodicSequences.lean`), the shift fixes exactly the constant sequences among the periodic
   ones.
-- Not located as of 2026-12-26: the pairing of § I for a general relation, and § III as stated. Searched as follows:
-  Mathlib, with `exact?`; LeanExplore; theoremsearch; GitHub code search for Lean; pinned public repositories. Also not
-  located: the closed-fibre criterion of § IV as a statement, searched in this corpus, in those places, and in GitHub
-  code search for Agda, Rocq and Isabelle, the set.mm and iset.mm databases of Metamath, Reservoir, the open web, and
-  citation lists in OpenAlex.
+- Not located as of 2026-12-26: the pairing of § I for a general relation, and § III with a separate type
+  at each coordinate. Searched as follows: Mathlib, with `exact?`; LeanExplore; theoremsearch; GitHub code search for
+  Lean; pinned public repositories; for § III also GitHub code search for Agda, Rocq and Isabelle, and the set.mm and
+  iset.mm databases of Metamath. Also not located: `map_absorbing_iff` (§ IV) as a statement, searched in all of those
+  places, in this corpus, in Reservoir, on the open web, and in citation lists in OpenAlex.
 
 The Lean sources outside this repository and Mathlib were read, not built.
 
-Not proved here: anything about how likely a tape is to arrive (`ZeroParadox/Information/StartBit.lean` has two measures).
+Not proved here: anything about how likely a tape is to arrive (`ZeroParadox/Information/StartBit.lean` has two families of
+measures: constant coins and fading coins).

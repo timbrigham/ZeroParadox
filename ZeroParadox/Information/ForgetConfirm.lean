@@ -60,8 +60,8 @@ example (g : α → α) (c : α) :
 example (g : α → α) {c : α} (hc : g c = c) : (Motion.ofFun g).SelfOnlyAt c :=
   (Motion.selfOnlyAt_ofFun_iff g c).2 hc
 
-/-- `Statement:` one line of logic: at a fixed point `c` of `g`, that role fails iff `g` sends some other point to
-`c`.
+/-- `Statement:` one line of logic: in the reverse of `ofFun g`, a fixed point `c` of `g` fails to step to itself only iff
+`g` sends some other point to `c`.
 `Reading:` one step back, with `g` known: where another point is sent to `c`, being at `c` does not tell which state
 came before; where none is, it does, for that one step. -/
 theorem not_reverse_selfOnlyAt_ofFun_iff {g : α → α} {c : α} (hc : g c = c) :
@@ -79,9 +79,8 @@ example {g : α → α} {c : α} (hc : g c = c) :
     let ⟨x, hne, hx⟩ := (not_reverse_selfOnlyAt_ofFun_iff hc).1 h; ⟨x, c, hne, hx.symm, hc.symm⟩⟩
 
 -- Statement: among motions where `false` of `Bool` steps to itself, all four combinations occur, so neither
--- direction gives the other. Both hold: the identity map.
-example : (Motion.ofFun (id : Bool → Bool)).SelfOnlyAt false ∧
-    (Motion.ofFun (id : Bool → Bool)).reverse.SelfOnlyAt false :=
+-- direction gives the other. Both hold: the identity map, at every type and point.
+example (c : α) : (Motion.ofFun (id : α → α)).SelfOnlyAt c ∧ (Motion.ofFun (id : α → α)).reverse.SelfOnlyAt c :=
   ⟨⟨rfl, fun _ h => h⟩, ⟨rfl, fun _ h => Eq.symm h⟩⟩
 -- Statement: only "nothing leaves": the constant map; only "nothing else arrives": the reverse of that motion.
 example : let M := Motion.ofFun (fun _ : Bool => false)
@@ -306,17 +305,19 @@ theorem replay_leaves_both {β : Type} (b : β) (c : List β) :
   · rw [replay_append, replay_map_inl]; rfl
   · rw [replay_append, replay_map_inl]; simp
 
--- Statement: the three amounts kept, with a letter `b`. All of the word: no word steps to itself only. The contents
--- alone: no contents does, though a returned word and the start have equal contents (`dp2_tree`). Nothing: the one point
--- left steps to itself only.
-example {β : Type} (b : β) : (¬ ∃ w, (hist (β ⊕ ℕ)).SelfOnlyAt w) ∧
-    (¬ ∃ c : List β, (Motion.ofTotal id (fun _ => rfl)
+-- Statement: a letter and then a truncation to length 0 give the contents of the start; `dp2_tree` is the case of `Unit`.
+example {β : Type} (b : β) : replay ([Sum.inl b, Sum.inr 0] : List (β ⊕ ℕ)) = replay [] := rfl
+-- Statement: the three amounts kept. All of the word: no word steps to itself only. The contents alone, with a letter:
+-- no contents does, though the word above and the start have equal contents. Nothing: the one point left steps to itself
+-- only.
+example {β : Type} : (¬ ∃ w, (hist (β ⊕ ℕ)).SelfOnlyAt w) ∧
+    (∀ _ : β, ¬ ∃ c : List β, (Motion.ofTotal id (fun _ => rfl)
         (Relation.Map (hist (β ⊕ ℕ)).step replay replay)).SelfOnlyAt c) ∧
     (Motion.ofTotal id (fun _ => rfl)
         (Relation.Map (hist (β ⊕ ℕ)).step (fun _ => ()) (fun _ => ()))).SelfOnlyAt () :=
   ⟨hist_quine_role_unoccupied _,
-    fun ⟨c, h⟩ => Motion.not_selfOnlyAt_and_leavesAt _ c ⟨h, (replay_leaves_both b c).1⟩,
-    ⟨[], [Sum.inl b], ⟨_, rfl⟩, rfl, rfl⟩, fun _ _ => rfl⟩
+    fun b ⟨c, h⟩ => Motion.not_selfOnlyAt_and_leavesAt _ c ⟨h, (replay_leaves_both b c).1⟩,
+    ⟨[], [Sum.inr 0], ⟨_, rfl⟩, rfl, rfl⟩, fun _ _ => rfl⟩
 -- Statement: CONTROL, the letter is needed: with no letter the same tree still steps, by its truncation entries, and
 -- the empty contents, the only one, step to themselves only.
 example : (Motion.ofTotal id (fun _ => rfl)
