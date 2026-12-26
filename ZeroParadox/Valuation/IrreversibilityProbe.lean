@@ -1,7 +1,7 @@
 import ZeroParadox.Valuation.PoleCorners
 import ZeroParadox.Order.Snap
-import ZeroParadox.Computability.SelfCopyReference
 import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.Tactic
 
 set_option maxHeartbeats 400000
@@ -38,8 +38,8 @@ irreversibility is a genuine independent axis; if the other axes force it, it is
 * **Topological face — symmetric, so no direction.** `Statement:` CARRIER: total disconnectedness (axis 4)
   forbids a continuous path between distinct points, either way round (`disconnectedness_forbids_path`,
   `ZeroParadox/Valuation/BranchingSnapChain.lean`).
-* **Pole face — forced at cardinality 2, and only there** (`unique_fp_not_injective_iff`, nonempty types in
-  universe 0). `pole_selfref_forces_irreversible`: at the
+* **Pole face — forced at cardinality 2, and only there** (`unique_fp_not_injective_iff`, nonempty
+  types). `pole_selfref_forces_irreversible`: at the
   two-element pole, a self-map with a **unique fixed point** (self-reference) *cannot be injective* — it must
   be a collapse (`decide`). So self-reference forces irreversibility *on the pole*. But
   `probe3_reversible_with_unique_fp` exhibits a **counter-model at three elements**: `![0,2,1]` on `Fin 3` is
@@ -47,12 +47,12 @@ irreversibility is a genuine independent axis; if the other axes force it, it is
 
 **The finding the probe surfaces.** Irreversibility is not independent — it is forced by the order
 (antisymmetry) and, at the pole, by self-reference. And the pole face
-pins down *why the pole is two-element*: **two is exactly the cardinality at which self-reference forces the
+locates the size: **among nonempty types, two is exactly the cardinality at which self-reference forces the
 one-way collapse** (`unique_fp_not_injective_iff`). So axis 1 (the two-element pole / four corners) and the snap (irreversibility) are
 **linked by cardinality**: the pole's size is what makes the one-way *collapse* unavoidable **given a
 self-map with a unique fixed point**.
 
-`Statement:` non-injectivity at cardinality two, nothing more — no motion appears in it.
+`Statement:` non-injectivity at cardinality two, and at no other size of a nonempty type. No motion appears in it.
 `Reading:` the framework reads that collapse as the snap. Conjectural: the statement mentions no
 transition, so occurrence is not carried by it.
 
@@ -127,10 +127,14 @@ private theorem fin_unique_fp_bijective (n : ℕ) :
   · rw [hq] at h
     simp [p] at h
 
-/-- `Statement:` on a nonempty type in universe 0, finite or infinite, every self-map with a unique fixed
-point is non-injective iff the type has exactly two points. At sizes from 3 up the witness fixes one point
-and rotates the rest; on an infinite type it is `exists_selfCopyRef_of_infinite`. -/
-theorem unique_fp_not_injective_iff {α : Type} [Nonempty α] :
+/-- `Statement:` on a nonempty type of any size, every self-map with a unique fixed point is non-injective iff
+the type has exactly two points. At the other sizes the witness is a permutation: fix one point and derange the
+rest, here by a rotation, or on an infinite type by swapping two copies of it (`exists_derangement_of_nontrivial`,
+cited in `ZeroParadox/Computability/SelfCopyPrice.md`, is that step for any type with two points). Counted, these
+permutations are the rencontres numbers with one fixed point, `h(n,1) = n·h(n-1,0)` (Navarrete,
+arXiv:1610.01987, § 6, p. 11); for `n ≥ 1` that is zero only at `n = 2` (Mathlib `numDerangements_one`,
+`numDerangements_add_two`). -/
+theorem unique_fp_not_injective_iff {α : Type*} [Nonempty α] :
     (∀ f : α → α, (∃! x, f x = x) → ¬ Function.Injective f) ↔ Nat.card α = 2 := by
   cases finite_or_infinite α
   · obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin α
@@ -160,8 +164,18 @@ theorem unique_fp_not_injective_iff {α : Type} [Nonempty α] :
       · exact hfy (e.injective h)
       · exact hy (e.injective h)
       · exact hfx (e.injective h)
-  · obtain ⟨f, hi, -, hf⟩ := exists_selfCopyRef_of_infinite (α := α)
-    exact ⟨fun h => absurd hi (h f hf), fun h => by simp at h⟩
+  · have hc : Cardinal.mk (Option (α ⊕ α)) = Cardinal.mk α := by
+      have h := Cardinal.aleph0_le_mk α
+      rw [Cardinal.mk_option, Cardinal.mk_sum, Cardinal.lift_id, Cardinal.add_eq_self h,
+        Cardinal.add_one_eq h]
+    obtain ⟨e⟩ := Cardinal.eq.1 hc
+    let p : Equiv.Perm (Option (α ⊕ α)) := Equiv.optionCongr (Equiv.sumComm α α)
+    refine ⟨fun h => absurd (e.injective.comp (p.injective.comp e.symm.injective))
+      (h _ ⟨e none, by simp [p], fun y hy => ?_⟩), fun h => by simp at h⟩
+    have h : p (e.symm y) = e.symm y := by simpa using congrArg e.symm hy
+    rcases hq : e.symm y with _ | a | a
+    · rw [← hq]; simp
+    all_goals rw [hq] at h; simp [p] at h
 
 -- Statement: `Nonempty` is needed: on `Empty` no self-map has a fixed point, so the left side holds, and
 -- `Empty` has no points.

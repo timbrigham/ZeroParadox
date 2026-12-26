@@ -1,7 +1,6 @@
 # Why the welded form is not statable, the falsifiers, and how the self-supply residue is closed
 
-Long-form argument and fences for `ZeroParadox/Valuation/ScaleRealization.lean`. Written 2026-09-04.
-Everything below was elaborated or measured; nothing is recalled.
+Long-form argument and fences for `ZeroParadox/Valuation/ScaleRealization.lean`.
 
 ## What this file is for
 
@@ -11,7 +10,7 @@ Everything below was elaborated or measured; nothing is recalled.
 IsDepthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) : Prop := ∀ n, (S n).valuation = (depths n : ℤ)
 ```
 
-and its own Engineer's Take calls it the framework's *"one undischarged modelling commitment"* — the
+and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* — the
 assertion that lattice motion and 2-adic valuation are the same motion.
 
 Two things were measured about it on 2026-09-04, both at the artifact.
@@ -96,8 +95,8 @@ and they stop compiling if either fence ever fails.
 
 **Non-vacuity is checked separately, and without it the file would say nothing.**
 `succ_realized_by_doubling` exhibits a realization satisfying every hypothesis at once: `L := ℕ`, the
-abstract step is the successor, and `ρ n = 2 ^ n`. That map is `ScaleDepthWitness.scaleChain`, so the
-witness built the day before is the instance this file needed.
+abstract step is the successor, and `ρ n = 2 ^ n`. That map is `ScaleDepthWitness.scaleChain`, the
+witness of `ZeroParadox/Valuation/ScaleDepthWitness.lean`.
 
 ## Both banks — how the self-supply residue is closed
 
@@ -143,12 +142,10 @@ unsupplied.** `scale` is onto iff the carrier has one point (`scale_surjective_i
 carrier; the one-point carrier `trivialValBridge` is where `scale` is a bijection
 (`unit_scale_is_bijective`).
 
-⚠ **Which arrow, stated carefully, because `BOTTOMELEMENT.md` records this mis-sort as a correction
-already made once.** `val bot = ⊤`, so climbing the valuation is motion TOWARD the floor. This is the
+⚠ **Which arrow.** `val bot = ⊤`, so climbing the valuation is motion TOWARD the floor. This is the
 **inbound (ν)** face. `c3_irreversible` supplies no direction for it: no continuous path joins two
 distinct points of ℚ₂, either way round (`CLAIMS.md`, ZP-B C3). The climb is **not** `t_snap_irreversible`, the **outbound (μ)**
-face, which says no join returns to `⊥`. The scale's climb and that one are both one-way; they are different arrows, and conflating
-them is the error that once put two irreversibility theorems in the wrong column.
+face, which says no join returns to `⊥`. The scale's climb and that one are both one-way; they are different arrows.
 
 **No lattice content is used.** None of the theorems mention a join, and none needs `[ZPSemilattice L]`.
 ⚠ `L` is a bare type in §§ I–V only; §§ VI–VIII bind `[ValBridge L]`, which carries a `bot` and a
@@ -159,10 +156,8 @@ anywhere on this path, and stating the realization over a bare type makes that v
 implied.
 
 **This does not retire `IsDepthChain`.** What it shows is that ZP-I's downstream conclusion is
-reachable from a hypothesis that is not self-satisfiable. The companion rewiring — `TracksDepth` and
-its two derived consumers, added to `SemilatticeInstance.lean` in the same change — is additive: every
-existing declaration is untouched, and `isDepthChain_tracksDepth` carries the old form into the new one
-so nothing citing `IsDepthChain` loses anything.
+reachable from a hypothesis that is not self-satisfiable. `isDepthChain_tracksDepth`
+(`ZeroParadox/Valuation/SemilatticeInstance.lean`) carries `IsDepthChain` into `TracksDepth`.
 
 ## Prior art
 

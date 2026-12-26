@@ -26995,6 +26995,22 @@
           "run_id": "gate-reconstruct-2026-12-21-choice-percarrier-r3-dcbp3"
         },
         {
+          "blind_reading": "the map 0->0, 1->2, 2->1 on three elements has exactly one fixed point and is bijective. [propext, Quot.sound]",
+          "decl": "ZeroParadox.probe3_reversible_with_unique_fp",
+          "elaborated_type": "(∃! x, ZeroParadox.probe3 x = x) ∧ Function.Bijective ZeroParadox.probe3",
+          "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+          "id": "0da620f0-b17f-529c-80d9-79f0343847ee",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 99,
+          "line_sha256": "0d98e23eb162736fc46686e439a432b53930b4a3ab3ae5cf77a21f8719e2e034",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "In WithBot (WithTop sigma), for any sigma with <=, the adjoined least and greatest points exist, differ, and are the two Option-layer nones.",
           "decl": "example@L164",
           "elaborated_type": "∀ (σ : Type) [inst : LE σ], IsBot ⊥ ∧ IsTop ⊤ ∧ ⊥ ≠ ⊤ ∧ ⊥ = none ∧ ⊤ = some none",
@@ -57857,6 +57873,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a900a11d-DCBP4-2026-11-25"
+        },
+        {
+          "blind_reading": "on the two-element type, a self-map with a unique fixed point is not injective. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.pole_selfref_forces_irreversible",
+          "elaborated_type": "∀ (f : ZeroParadox.Pole → ZeroParadox.Pole), (∃! p, f p = p) → ¬Function.Injective f",
+          "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+          "id": "1d73f6a3-9703-5e0e-9b07-fab3ae068975",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 79,
+          "line_sha256": "a6824ba22fbca58c8e77323f2ee29a609dfd38333078b7853b616a31d4a468c5",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "The identity topological motion isomorphism of the trivial motion on Bool at Mathlib's topology instance; footprint carries choice.",
@@ -95187,6 +95219,22 @@
           "run_id": "rc-9a9c98fc-CollapseDie-2026-11-19"
         },
         {
+          "blind_reading": "a finite binary word followed by the all-zero sequence, as an infinite binary sequence. [propext]",
+          "decl": "ZeroParadox.localBotEnd",
+          "elaborated_type": "List (Fin 2) → ZeroParadox.End",
+          "git_blob_id": "8a94eca183f4d658c282400be98c3a646e71924e",
+          "id": "3173c066-a5ab-51ef-b1aa-c1fb01c4ca75",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 54,
+          "line_sha256": "772c1bf36153f93a78eb1a88edb48a1a677b9125e43d61258a60ab35f86d50bd",
+          "path": "ZeroParadox/Valuation/LocalFloor.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Adding epsilon-zero to the tower stages admits no common closure since epsilon-zero is a landing.",
           "decl": "example@L1151",
           "elaborated_type": "¬∃ c,\n    ZeroParadox.ordinalTowerMotion.StageClosure\n      (insert (Ordinal.epsilon 0) (Set.range fun n => (fun a => Ordinal.omega0 ^ a)^[n] 0)) c",
@@ -111683,6 +111731,22 @@
           "run_id": "rc-d172aa5d-DCBP1-2026-11-22"
         },
         {
+          "blind_reading": "if some point has value 0, the self-map is not surjective. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.scale_not_surjective",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ValBridge L] (x : L), ZeroParadox.ValBridge.val x = 0 → ¬Function.Surjective ZeroParadox.ValBridge.scale",
+          "git_blob_id": "77291d386fa6a672def93c7f0f5a23b05d13c038",
+          "id": "39c8286a-af11-529c-b7e6-c8925d042f06",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 206,
+          "line_sha256": "ec83a11c5fcb02b9fe6955912e66f03165b99f213ff2e9e283d1a7407321b57c",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "034d42a0-fce6-49e3-858b-735591504ede",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "In the round-up-to-even / successor motion, stages 1 and 3 have different closure values, so the set {1,3} has no common closure.",
           "decl": "example@L1148",
           "elaborated_type": "¬∃ c,\n    (ZeroParadox.Motion.ofTotal (fun n => n + n % 2) ⋯ fun a b => b = a + 1).StageClosure {1, 3} c",
@@ -117393,6 +117457,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-da18102f-DCBP2-2026-11-25"
+        },
+        {
+          "blind_reading": "that map is a bijection when the norm of 2 is 2 or 1/2. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.annulusChart_bijective",
+          "elaborated_type": "∀ {K : Type} [inst : NontriviallyNormedField K], ‖2‖ = 2 ∨ ‖2‖ = 2⁻¹ → Function.Bijective (ZeroParadox.annulusChart✝ K)",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "3ca665bb-f5e4-54f0-b8d9-ef3b26c620ee",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 636,
+          "line_sha256": "d1d4afbd12d1a4a1e44f1eb0f6fce3bf61177f851e652089419d24dcaa93f6d0",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "00b107c6-0835-4f82-afce-18ab6225021b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "If the least element is covered by some element, the least element has a cover (trivial existential).",
@@ -157651,6 +157731,22 @@
           "run_id": "rc-ccf2f870-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "in the annulus coordinates doubling is the shift of the integer by one, fixing the two extra points. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lmScale_annulusChart",
+          "elaborated_type": "∀ {K : Type} [inst : NontriviallyNormedField K] (h2 : 2 ≠ 0) (s : ℤ × ZeroParadox.Annulus✝ K ⊕ Bool), (ZeroParadox.lmScale 2 h2) (ZeroParadox.annulusChart✝ K s) = ZeroParadox.annulusChart✝ K (Sum.map (fun p => (p.1 + 1, p.2)) id s)",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "50ccc275-8a5c-5311-9aee-c9d628c579c6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 676,
+          "line_sha256": "8f50c9b5729046eb9be75cd87492fbba9cd6bfdd82c4c81d5b4da9436e86360b",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "48a7b5fc-00e9-489d-9e78-1b2d6389e585",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "If c-scaling contracts x to 0 then 1/c-scaling sends 1/x to infinity.",
           "decl": "ZeroParadox.lm_tendsto_infty_of_conj",
           "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] [ProperSpace K] (c d : K)\n  (hc : c ≠ 0) (hd : d ≠ 0),\n  c * d = 1 →\n    ∀ {x : K},\n      x ≠ 0 →\n        Filter.Tendsto (fun n => (⇑(ZeroParadox.lmScale c hc))^[n] ↑x) Filter.atTop (nhds ↑0) →\n          Filter.Tendsto (fun n => (⇑(ZeroParadox.lmScale d hd))^[n] ↑x⁻¹) Filter.atTop (nhds OnePoint.infty)",
@@ -162753,6 +162849,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a346c837-DCBP2-2026-11-25"
+        },
+        {
+          "blind_reading": "a point of value 0 is not in the range of the self-map. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.no_scale_predecessor_at_val_zero",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ValBridge L] (x : L), ZeroParadox.ValBridge.val x = 0 → ∀ (y : L), ZeroParadox.ValBridge.scale y ≠ x",
+          "git_blob_id": "77291d386fa6a672def93c7f0f5a23b05d13c038",
+          "id": "5365831d-cd47-507d-b5e7-dade88b41cb7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 191,
+          "line_sha256": "b9ca9e3b36d82f2af9f9772dcff7aa21ddec989ebce0848eaae35b8a6e9eac94",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "42fb6f71-fff5-4373-8d33-13075e2a3fd0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "Data definition (numeric helper or code construction) for the choice-free universal machine; no proposition.",
@@ -172243,6 +172355,22 @@
           "run_id": "rc-8d5e325e-DIEP2-2026-11-19"
         },
         {
+          "blind_reading": "every strict isomorphism from 2-adic doubling to real doubling sends 0 to infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.strictIso_zero_to_infty",
+          "elaborated_type": "∀ (φ : ZeroParadox.dblQ2.StrictIso ZeroParadox.dblReal), φ.hom.toFun ↑0 = OnePoint.infty",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "58328abd-3c21-516f-a3ae-d1aa57c38f08",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 575,
+          "line_sha256": "5815814e5936822aa0c60fc8ab2d5c1b14942529960d7731944bcea34536315e",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "089b33bc-a7f5-441e-b5a5-7e07cbc873c1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Some proposition q satisfies q = (q -> P) iff P holds.",
           "decl": "example@L2560",
           "elaborated_type": "∀ (P : Prop), (∃ y, (ZeroParadox.Motion.ofFun fun q => q → P).SelfOnlyAt y) ↔ P",
@@ -174881,6 +175009,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP2-2026-11-20"
+        },
+        {
+          "blind_reading": "the same limit motion of x -> 2x on the one-point compactification of the reals. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.dblReal",
+          "elaborated_type": "ZeroParadox.Motion (OnePoint ℝ)",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "598d35c3-db04-51a3-97fe-e465e8974e63",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 68,
+          "line_sha256": "a21c6f67908dbb9e73e5d19b4af92c7b104ef6bcce40498eea8e5ca027532824",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "be70806b-e8eb-4a8a-8f75-3ae66daa19bc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "At any point, \"no successor\", \"only successor is itself\" and \"has a successor different from itself\" are pairwise exclusive.",
@@ -181313,6 +181457,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-21-choice-percarrier-r2-idx"
+        },
+        {
+          "blind_reading": "if x is strictly below y then no join of y with anything equals x. []",
+          "decl": "ZeroParadox.t_snap_irreversible",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] {x y : L}, ZeroParadox.ZPSemilattice.le x y → x ≠ y → ¬∃ z, ZeroParadox.ZPSemilattice.join y z = x",
+          "git_blob_id": "4d0cff81d990d352b02ab6e441a729987475f94a",
+          "id": "5c93c88b-5a24-5986-bf80-ca438e214033",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 279,
+          "line_sha256": "b06fda3d3c24f3bf851ac97b1453fe84341724b38b199ba37f9d2bf573b769e7",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": "f2480b78-e676-4024-a85c-a1d7ca41425b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "second coordinate of flipG [propext, Classical.choice, Quot.sound]",
@@ -210419,6 +210579,22 @@
           "run_id": "bd-B30-2026-11-16"
         },
         {
+          "blind_reading": "the map from (integer, annulus element) pairs plus two extra points to the one-point compactification, (k,u) to 2^k u, extra points to infinity and 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.annulusChart",
+          "elaborated_type": "(K : Type) → [inst : NontriviallyNormedField K] → ℤ × ZeroParadox.Annulus✝ K ⊕ Bool → OnePoint K",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "6b1f343b-c4c9-502d-a710-5d751cf72687",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 621,
+          "line_sha256": "f7e7b197d2ec68d26d149e26938312850973cec6f664b03378b89397d1f93018",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "ff773679-a8aa-4965-a241-8eafc1377dd8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "For a Markov kernel f on Fin n, any stationary distribution (mu.bind f = mu) gives a vector fixed by the linear operator linMap f; one direction only, existence assumed.",
           "decl": "ZeroParadox.claim_Perron_info_state",
           "elaborated_type": "∀ {n : ℕ} (f : Fin n → PMF (Fin n)) (μ : PMF (Fin n)),\n  μ.bind f = μ →\n    (ZeroParadox.linMap f) (Finsupp.equivFunOnFinite.symm fun i => ↑(μ i).toReal) =\n      Finsupp.equivFunOnFinite.symm fun i => ↑(μ i).toReal",
@@ -238291,6 +238467,22 @@
           "run_id": "rc-be7d3578-ComputationCannotBe-2026-11-21"
         },
         {
+          "blind_reading": "if the norm of 2 is 2 or 1/2 then 2 is not 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.two_ne_zero_of_norm",
+          "elaborated_type": "∀ {K : Type} [inst : NontriviallyNormedField K], ‖2‖ = 2 ∨ ‖2‖ = 2⁻¹ → 2 ≠ 0",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "79f17183-e5df-5b05-aebd-5be9b0f9e140",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 626,
+          "line_sha256": "7004b26a6b9062d2387d168e5ec97c43f4985323793e7440f205c8e62f230cde",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "f7652be3-7c81-4dc5-8525-59cb18891a66",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Auto-generated/structural: auto-generated sizeOf equation for a one-field wrapper of N; nothing claimable.",
           "decl": "Q₂BallDepth.mk.sizeOf_spec",
           "elaborated_type": "∀ (val : ℕ), sizeOf { val := val } = 1 + sizeOf val",
@@ -254547,6 +254739,22 @@
           "run_id": "rc-197f20e6-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "the structure on the extended naturals can be chosen with no point of value 0 and a self-map still not surjective; so a value-0 point is sufficient, not necessary.",
+          "decl": "example@L231",
+          "elaborated_type": "∃ I, (∀ (x : ℕ∞), ZeroParadox.ValBridge.val x ≠ 0) ∧ ¬Function.Surjective ZeroParadox.ValBridge.scale",
+          "git_blob_id": "77291d386fa6a672def93c7f0f5a23b05d13c038",
+          "id": "821f0f6f-ccba-589b-854c-4175c0f2d927",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 231,
+          "line_sha256": "86b8b88baa4a12ce82fbf5140ea7ec2837bf957c27dd4ad23ecee06249654a8b",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "If every Prop-valued step on Option N has a total selector, weak excluded middle holds.",
           "decl": "example@L1416",
           "elaborated_type": "(∀ (s : Option ℕ → Option ℕ → Prop), (ZeroParadox.Motion.ofTotal id ⋯ s).SelectedTotal) →\n  ZeroParadox.WeakExcludedMiddle",
@@ -258369,6 +258577,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-27b90a3d-r2-DCBP3-2026-11-22"
+        },
+        {
+          "blind_reading": "elements of a normed field with norm in [1,2). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.Annulus",
+          "elaborated_type": "(K : Type) → [NontriviallyNormedField K] → Type",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "84202d02-4595-5d44-a31e-2560481469d1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 618,
+          "line_sha256": "1da5c248c3f469fcdb8fd5afc66737e663c1c2ef9bb64bd9fba851d0e69c8f06",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "e277848f-4340-4adb-899c-77087f3bbafb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "The map q ↦ (q → P) on Prop has a fixed point iff P holds (Curry/Löb-type fixed point on Prop).",
@@ -265729,6 +265953,22 @@
           "registry_id": "c16be6fa-d0b5-4e31-9970-1f20204521b0",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP5-2026-11-19"
+        },
+        {
+          "blind_reading": "appending 0 to a word does not change the zero-padded sequence. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.zero_branch_same",
+          "elaborated_type": "∀ (v : List (Fin 2)), ZeroParadox.localBotEnd (v ++ [0]) = ZeroParadox.localBotEnd v",
+          "git_blob_id": "8a94eca183f4d658c282400be98c3a646e71924e",
+          "id": "87dd715a-e6ae-5146-b70f-ac941adf0a90",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 207,
+          "line_sha256": "e760fb3f66b7a1c5475be25373049f8b75cdfd2d57acd8b2a2222b38ee1276c7",
+          "path": "ZeroParadox/Valuation/LocalFloor.lean",
+          "registry_id": "93ec674f-8f1d-4bc9-a09a-7ab7a1d5a1d2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "A named element of the two-element type (the second constructor).",
@@ -288147,6 +288387,22 @@
           "run_id": "gate-reconstruct-2026-12-24-twosol-r1"
         },
         {
+          "blind_reading": "no strict isomorphism between the two doublings is continuous both ways. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.no_homeoIso_dblQ2_dblReal",
+          "elaborated_type": "IsEmpty (ZeroParadox.dblQ2.HomeoIso ZeroParadox.dblReal)",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "9399d7bb-fbbc-5f4b-884b-ae3c68cf127b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 568,
+          "line_sha256": "d208696ee6ec4fdb8abb0cd71c06b374126d8284247a52f3a9fc4659354f7e71",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "9473f9b1-9315-4bfd-afd2-d958be393d57",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Under Nat.pred, 0 is entered from 1 (not only from itself) but is a self-only point.",
           "decl": "example@L3098",
           "elaborated_type": "(¬∀ (a : ℕ), (ZeroParadox.Motion.ofFun Nat.pred).step a 0 → a = 0) ∧\n  (ZeroParadox.Motion.ofFun Nat.pred).SelfOnlyAt 0",
@@ -297873,6 +298129,22 @@
           "registry_id": "da132645-3f5f-494f-9bab-6ec75f6e7d59",
           "registry_id_reason": null,
           "run_id": "bd-M3-2026-11-16"
+        },
+        {
+          "blind_reading": "there is a structure-preserving map (step and limit motion) from 2-adic doubling to real doubling, on the one-point compactifications, which sends every point to infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.const_infty_hom",
+          "elaborated_type": "∃ φ, ∀ (x : ZeroParadox.Sphere), φ.toFun x = OnePoint.infty",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "988ae6b4-76d3-5990-82ba-11d1f5f1fd1f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 593,
+          "line_sha256": "bfe601e6869a8516280307869bf4097bd39e7f388bbba6546dd2d3977e751fc4",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "ad9fef92-21b0-4082-b965-602309a7dc14",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "In WithBot (WithTop sigma) the bottom and top are distinct and are the outer none and some none.",
@@ -328419,6 +328691,22 @@
           "run_id": "bd-B08-2026-11-16"
         },
         {
+          "blind_reading": "for every n there is a bijective self-map with exactly one fixed point (carrier hidden in the printed type; it must be a finite type of a size other than 2). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.fin_unique_fp_bijective",
+          "elaborated_type": "∀ (n : ℕ), ∃ g, (∃! x, g x = x) ∧ Function.Bijective g",
+          "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+          "id": "a7ff525a-60a1-5f5f-aaa5-a38c223b73c9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 118,
+          "line_sha256": "89757b6782c90bee08132a87f2ac6f69b2eba83ea45ece8530b5eb62c46bf8c8",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": "c5438f88-033e-4257-a10b-81491b53980d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Every tower stage is a non-landing whose up-value is epsilon-zero.",
           "decl": "ZeroParadox.ordinalTowerMotion_stageClosure",
           "elaborated_type": "ZeroParadox.ordinalTowerMotion.StageClosure (Set.range fun n => (fun a => Ordinal.omega0 ^ a)^[n] 0) (Part.some (Ordinal.epsilon 0))",
@@ -328705,6 +328993,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-197f20e6-DCBP5-2026-11-19"
+        },
+        {
+          "blind_reading": "in a join-semilattice with least element, an element other than the least one is not an identity for join. [propext]",
+          "decl": "ZeroParadox.c_t_iz_null_balance",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (S : L), S ≠ ZeroParadox.ZPSemilattice.bot → ¬∀ (x : L), ZeroParadox.ZPSemilattice.join S x = x",
+          "git_blob_id": "051d6e2ef360f688aaf611fc6beed5fa1bfe2c43",
+          "id": "a832e218-b0c3-5c6f-ba2b-dd40875f5b51",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 374,
+          "line_sha256": "a0fefda4a040cbe91441c800441a3311bbccba9014710a688eaac5b010bc382b",
+          "path": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+          "registry_id": "52b2c30b-00fe-4b82-bfa3-fc9c4ebe0a8c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "In a join-semilattice, a ≠ b with a ⊔ b = b is exactly a < b in the induced order.",
@@ -333731,6 +334035,22 @@
           "run_id": "rc-8ef2632b-UpAndOver-2026-11-21"
         },
         {
+          "blind_reading": "the \"limit motion\" of x -> 2x on the one-point compactification of Q_2: step is doubling, up is the partial map to the limit of the orbit. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.dblQ2",
+          "elaborated_type": "ZeroParadox.Motion ZeroParadox.Sphere",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "aaa9364c-fcdd-5960-875e-8bc8f533a6f7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 61,
+          "line_sha256": "d8693651727d38e35b2585fff688b5aac69e99a079dc9ff239f24ee954c98e75",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "23634dd5-2818-457f-b613-3519ba226167",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "WLPO is equivalent to every two points of NInf being equal or unequal.",
           "decl": "example@L4754",
           "elaborated_type": "ZeroParadox.WLPO ↔ ∀ (x y : ZeroParadox.NInf), x = y ∨ x ≠ y",
@@ -337041,6 +337361,22 @@
           "registry_id": "1192180a-f746-43bc-9782-3f19ba226f08",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-TowerHeightFloor-2026-11-22"
+        },
+        {
+          "blind_reading": "if x < 2, y >= 1 and 2^a x = 2^b y then b <= a. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.zpow_shell_le",
+          "elaborated_type": "∀ {a b : ℤ} {x y : ℝ}, x < 2 → 1 ≤ y → 2 ^ a * x = 2 ^ b * y → b ≤ a",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "ac3b4888-f649-52a4-bb2e-4caeb4a8a6ac",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 629,
+          "line_sha256": "67566c0e34b195338bfec35f2ca810ea6d11b8eee8bc76dc2376934f3e04f724",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "bc09c082-d75c-433e-be82-7c87f09100b9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "The trichotomy for every Option-valued functional step on every type implies excluded middle.",
@@ -349107,6 +349443,22 @@
           "run_id": "rc-aae9308c-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "an identity for join is the least element. No limit appears in the type. []",
+          "decl": "ZeroParadox.t_iz_limit_is_new_null",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (terminal : L), (∀ (x : L), ZeroParadox.ZPSemilattice.join terminal x = x) → terminal = ZeroParadox.ZPSemilattice.bot",
+          "git_blob_id": "051d6e2ef360f688aaf611fc6beed5fa1bfe2c43",
+          "id": "b20d945c-3c89-5b6a-972b-4564b50d7a1b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 358,
+          "line_sha256": "4285557ccbb330a2abec050f186763f2d96489513cf3df689d1c65530e36d34b",
+          "path": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+          "registry_id": "698e4384-c427-4a0b-9341-6ee1ae25dda1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Non-vacuity: three distinct points for non-landing runs (classical proof).",
           "decl": "example@L758",
           "elaborated_type": "∀ (α : Type) (M : ZeroParadox.Motion α) (s : ℕ → α), (∀ (n : ℕ), ¬M.IsLanding (s n)) → ∀ (n : ℕ), M.up (s n) ≠ M.up (s 0) → ∃ a b c, a ≠ b ∧ b ≠ c ∧ a ≠ c",
@@ -349713,6 +350065,22 @@
           "registry_id": "90976eee-5f3e-4bc9-943d-a8cb40cfdb64",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r1"
+        },
+        {
+          "blind_reading": "the self-map is surjective exactly when the carrier has at most one point; no value-0 point is needed. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.scale_surjective_iff",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ValBridge L], Function.Surjective ZeroParadox.ValBridge.scale ↔ Subsingleton L",
+          "git_blob_id": "77291d386fa6a672def93c7f0f5a23b05d13c038",
+          "id": "b257cb1c-0997-558d-9471-c8473e8f9101",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 215,
+          "line_sha256": "60f9d688d90af032221074fbccc20a6b2d2d7695469a5714f511dd7302b2c5ef",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "0308ac69-595e-41a0-b336-fe10a0531e6a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "An affine map z -> cz + b with |c| = 2^-m shifts the level (radius index) of every vertex of the ball tree by m: the level is equivariant, a Busemann-type function for the end infinity.",
@@ -353057,6 +353425,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP1-2026-11-18"
+        },
+        {
+          "blind_reading": "if in each of two motions every point but one goes up to a given sink, and the exceptional point goes up to itself, an injective map matching sink and exceptional point commutes with going up. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.upStrict_of_sinks",
+          "elaborated_type": "∀ {α β : Type} {M : ZeroParadox.Motion α} {N : ZeroParadox.Motion β} {p q : α} {p' q' : β} (f : α → β), ZeroParadox.lmSinkOf M p q → q ∈ M.up q → ZeroParadox.lmSinkOf N p' q' → q' ∈ N.up q' → f p = p' → f q = q' → Function.Injective f → M.UpStrict N f",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "b43465aa-cbae-51a8-9e78-b1d85b0b9a57",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 716,
+          "line_sha256": "40e565f1bd8d4c21cbdfc71e140bdec76b19b68e0c7cb2bc97e22d6d666f22a2",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "e40363a4-ee12-4435-9fc7-17bd7ed92a91",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "That motion never loops.",
@@ -386798,6 +387182,22 @@
           "run_id": "rc-27b90a3d-r2-Disjunctive-2026-11-22"
         },
         {
+          "blind_reading": "appending 1 to a word changes the zero-padded sequence. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.one_branch_new",
+          "elaborated_type": "∀ (v : List (Fin 2)), ZeroParadox.localBotEnd (v ++ [1]) ≠ ZeroParadox.localBotEnd v",
+          "git_blob_id": "8a94eca183f4d658c282400be98c3a646e71924e",
+          "id": "bfa264e9-9500-5e45-9688-6562ccadf384",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 227,
+          "line_sha256": "d5beeab65aac12aa775cf9582f1f7ea577fcb7a154729462f01c99adaa83e697",
+          "path": "ZeroParadox/Valuation/LocalFloor.lean",
+          "registry_id": "5bf6ee77-5bd2-4e62-a2b0-43924bbc0de6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Counterexample on Fin 4: a surjective strict morphism with back condition sends a climbing, non-looping structure onto a looping, non-climbing one.",
           "decl": "example@L2907",
           "elaborated_type": "have r := fun x => if x = 1 then 2 else if x = 3 then 0 else x;\nhave st := fun a b => a = 0 ∧ b = 1 ∨ a = 2 ∧ b = 3;\nhave N := ZeroParadox.Motion.ofTotal (fun x => false) ⋯ fun a b => a = false ∧ b = true;\n∃ (hr : ∀ (x : Fin 4), r (r x) = r x),\n  ∃ φ,\n    (ZeroParadox.Motion.ofTotal r hr st).StepBack N φ.toFun ∧\n      Function.Surjective φ.toFun ∧\n        (ZeroParadox.Motion.ofTotal r hr st).Climb ∧ ¬(ZeroParadox.Motion.ofTotal r hr st).Loop ∧ N.Loop ∧ ¬N.Climb",
@@ -411292,6 +411692,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8ef2632b-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "under the same condition, for a complete separable field with Borel structures, the annulus is standard Borel, uncountable, and the map is a measurable embedding. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.annulusChart_measurableEmbedding",
+          "elaborated_type": "∀ {K : Type} [inst : NontriviallyNormedField K] [CompleteSpace K] [TopologicalSpace.SeparableSpace K] [inst_3 : MeasurableSpace K] [BorelSpace K] [inst_5 : MeasurableSpace (OnePoint K)] [BorelSpace (OnePoint K)], ‖2‖ = 2 ∨ ‖2‖ = 2⁻¹ → StandardBorelSpace (ZeroParadox.Annulus✝ K) ∧ ¬Countable (ZeroParadox.Annulus✝ K) ∧ MeasurableEmbedding (ZeroParadox.annulusChart✝ K)",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "cb9be24e-721e-5b39-a2b9-5588b881f63b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 685,
+          "line_sha256": "632f1e15f499b982be5fab6da494bc0c7f51113a4af22ec12b944783b665f17d",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "0f0361fd-554d-491c-9061-e8fa59149dbe",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "The constant map to true on Bool satisfies partial idempotence but is not a partial identity; idempotent does not imply restriction-of-identity.",
@@ -444974,6 +445390,22 @@
           "run_id": "bd-B29-2026-11-16"
         },
         {
+          "blind_reading": "a structure class on a type: a distinguished point, a self-map fixing it, and a grading into the extended naturals which is top exactly at the distinguished point and goes up by one under the self-map everywhere else. []",
+          "decl": "ZeroParadox.ValBridge",
+          "elaborated_type": "Type u_1 → Type u_1",
+          "git_blob_id": "77291d386fa6a672def93c7f0f5a23b05d13c038",
+          "id": "dc45acf3-8d0a-554d-b068-50c56e9f36ce",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 37,
+          "line_sha256": "d007369c194cc9941435ab7392f0fbdd681fe18f9d4a3da20ea41daafc587286",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "3213daa8-17be-4c29-b5a7-e09ba452630a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Under the same hypotheses the root lies below every word node.",
           "decl": "ZeroParadox.Motion.root_le_sqWord",
           "elaborated_type": "∀ {α : Type u} (L : α → α → Prop),\n  (∀ (x : α), L x x) →\n    (∀ (x y z : α), L x y → L y z → L x z) →\n      ∀ (j : α × α → α),\n        (∀ (p q : α × α), L (j p) (j q) ↔ L p.1 q.1 ∧ L p.2 q.2) →\n          ∀ (r a : α), L r (j (r, r)) → L r a → ∀ (l : List Bool), L r (ZeroParadox.Motion.sqWord j r a l)",
@@ -450286,6 +450718,22 @@
           "run_id": "rc-aae9308c-BendDie-2026-11-19"
         },
         {
+          "blind_reading": "on the one-point type the self-map (identity) is bijective. []",
+          "decl": "ZeroParadox.unit_scale_is_bijective",
+          "elaborated_type": "Function.Bijective ZeroParadox.ValBridge.scale",
+          "git_blob_id": "77291d386fa6a672def93c7f0f5a23b05d13c038",
+          "id": "debc31f2-3b2e-53e8-9430-995d597236ab",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 276,
+          "line_sha256": "3256a5b0c8b6e1013fcb5250759a145d3626d0326d23cb627746047e95cf54c1",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "3063c04d-97d4-4834-94b1-f9a0cf8c3c55",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "The step relation of the limit motion is the graph of g, the same as the plain function motion of g.",
           "decl": "ZeroParadox.lm_limitMotion_step",
           "elaborated_type": "∀ {X : Type u} [inst : TopologicalSpace X] [inst_1 : T2Space X] {g : X → X}\n  {hg : Continuous g}, (ZeroParadox.limitMotion g hg).step = (ZeroParadox.Motion.ofFun g).step",
@@ -451340,6 +451788,22 @@
           "registry_id": "74af6a38-8f0d-4112-9127-d30d2977c93a",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP3-2026-11-19"
+        },
+        {
+          "blind_reading": "in a normed ring with norm-one unit where doubling halves the norm, doubling has two fixed eleven-entry boolean profiles, for two preorders hidden in the printed type; the one free entry is whether the norm attains a maximum. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.dbl_rows",
+          "elaborated_type": "∀ {R : Type u_2} [inst : NormedRing R] [NormOneClass R], (∀ (x : R), ‖2 * x‖ = ‖x‖ / 2) → ∀ {b : Bool}, ((∃ x, ∀ (y : R), ‖y‖ ≤ ‖x‖) ↔ b = true) → ZeroParadox.ChartRow (fun x => 2 * x) b true true true true false false true true true false ∧ ZeroParadox.ChartRow (fun x => 2 * x) true b true false false true true true false true true",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "df3f69b1-06c5-5ab4-9c01-d6dd2f92cc0e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1734,
+          "line_sha256": "b667f2a644bbd491957d5c971e820324d09fe35945f33568f9d0327e2db72a39",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "a914fab6-f8de-4bc9-b2f9-53cef360e5a1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "A fixed point stepping to b, b mapped to z different from b, and z stepping on, gives both Corner and Elbow.",
@@ -475278,6 +475742,22 @@
           "run_id": "bd-B02a-2026-11-16"
         },
         {
+          "blind_reading": "for a nonempty type (universe 0), all self-maps with a unique fixed point are non-injective exactly when the type has two elements. (Nat.card is 0 on infinite types, so infinite types are on the failing side.) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.unique_fp_not_injective_iff",
+          "elaborated_type": "∀ {α : Type} [Nonempty α], (∀ (f : α → α), (∃! x, f x = x) → ¬Function.Injective f) ↔ Nat.card α = 2",
+          "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+          "id": "eb7bb593-94b0-5f82-abb1-aca6c50878e5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 133,
+          "line_sha256": "f82a73fe00fd8cfb509011d772c82dd089a705f8cc427be0a670cbd1dcd3afc5",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": "0411df20-acfb-4df7-8866-0e0335873743",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "the finite-carrier operation flipCol at b is, pointwise, the swap of the empty set with {b}. []",
           "decl": "ZeroParadox.ShapeSwap.flipCol_same_swapCol",
           "elaborated_type": "∀ {n : ℕ} (E : Fin n → Prop) (b : Fin n), ZeroParadox.ShapeSwap.Same (ZeroParadox.PerCarrier.flipCol E b) (ZeroParadox.ShapeSwap.swapCol (fun x => False) (fun x => x = b) E)",
@@ -481740,6 +482220,22 @@
           "registry_id": "32695ebd-b419-47a4-8643-b9de2c8dc7a4",
           "registry_id_reason": null,
           "run_id": "rc-be7d3578-PadicBallWave-2026-11-21"
+        },
+        {
+          "blind_reading": "on the empty type the unique-fixed-point condition holds vacuously while the cardinality is not two; so \"nonempty\" cannot be dropped.",
+          "decl": "example@L168",
+          "elaborated_type": "(∀ (f : Empty → Empty), (∃! x, f x = x) → ¬Function.Injective f) ∧ Nat.card Empty ≠ 2",
+          "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+          "id": "eed0be6f-7adf-52f8-a694-16b3af44237b",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 168,
+          "line_sha256": "cf3c1da5a61274c9ab36409e9670ec1689381b8ca78fba054ab744a23ba2c1f7",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "If a partial function only ever steps between states with equal observation, the quotient of its graph by the observation kernel has no class stepping elsewhere.",
@@ -497390,6 +497886,22 @@
           "run_id": "rc-d172aa5d-DCBP4-2026-11-22"
         },
         {
+          "blind_reading": "the structure on the one-point type, with identity self-map and constant value top. []",
+          "decl": "ZeroParadox.trivialValBridge",
+          "elaborated_type": "ZeroParadox.ValBridge Unit",
+          "git_blob_id": "77291d386fa6a672def93c7f0f5a23b05d13c038",
+          "id": "f6bc52c3-2dce-51f6-a948-5642a1133753",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 265,
+          "line_sha256": "82bad0dc41b72a35746375d962204dff46a8f1154958d19bb10f7ba2745660df",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "29c5abd2-d841-4ec1-98d5-6bacd930da19",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "Builds a Motion from the structure: total up-map = the closure operator, step relation = covering relation.",
           "decl": "ZeroParadox.UpAndOver.toMotion",
           "elaborated_type": "{α : Type u} → [inst : PartialOrder α] → ZeroParadox.UpAndOver α → ZeroParadox.Motion α",
@@ -500956,6 +501468,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a900a11d-DCBP3-2026-11-25"
+        },
+        {
+          "blind_reading": "on the two-element type every self-map with a unique fixed point is non-injective, and there is a bijective self-map with a unique fixed point on some other type (hidden in the printed type; from the neighbouring declaration, three elements). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.irreversibility_forced_at_pole_not_beyond",
+          "elaborated_type": "(∀ (f : ZeroParadox.Pole → ZeroParadox.Pole), (∃! p, f p = p) → ¬Function.Injective f) ∧ ∃ g, (∃! x, g x = x) ∧ Function.Bijective g",
+          "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+          "id": "f892fb55-5e4b-5cdb-852d-df4dbd002012",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 112,
+          "line_sha256": "6dfc116ef143c53e233105eb6624017b18ba7fa8c85f9684a5162d86b864545f",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
         },
         {
           "blind_reading": "Every numeral other than y is in the image of hmap y on numerals.",
@@ -513886,6 +514414,22 @@
           "run_id": "rc-27b90a3d-r2-DIEP6-2026-11-22"
         },
         {
+          "blind_reading": "2-adic doubling and real doubling (compactified) are isomorphic by a strict isomorphism measurable both ways, and by no strict isomorphism continuous both ways. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.dblQ2_dblReal_borel_not_homeo",
+          "elaborated_type": "(∃ φ, Measurable φ.hom.toFun ∧ Measurable φ.inv.toFun) ∧ IsEmpty (ZeroParadox.dblQ2.HomeoIso ZeroParadox.dblReal)",
+          "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+          "id": "ff039d91-7e30-5b72-babd-343e91164148",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 732,
+          "line_sha256": "51be4f71a6272dde9d111f9dc8a1d19a029d7339e1fe564bb2c3b147bece3d65",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "28cde897-3282-46a0-8459-17dd9bef7897",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
           "blind_reading": "If UP is the identity, every setoid is UP-compatible.",
           "decl": "ZeroParadox.Motion.upCompat_of_up_eq_some",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α},\n  (∀ (x : α), M.up x = Part.some x) → ∀ (s : Setoid α), M.UpCompat s",
@@ -521799,6 +522343,105 @@
           "registry_id_reason": "prose location (docstring or section text), not a declaration",
           "run_id": "gate-reconstruct-2026-12-25-b3-givens-r1",
           "signature": "ZeroParadox.NeverLandsOnFloor : {α : Type u_1} → [P : Preorder α] → (α → α) → Prop []"
+        },
+        {
+          "decl": "ZeroParadox.boundaryDouble_selfCopyRef",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "b37bd6f2255e1ace9739e242439864ccd7abc0f24cfe08ecef9f38a3ed656cbc",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-25. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "32074f6f73110ff9d29d76244a7f1433ada49ac53acda47d24b7bbb04c0ad882",
+              "reason": "accepted by the caller and sent to the author's fix pass of this change; the file's new bytes get their own reading in round 2.",
+              "utc": "2026-12-26T00:43:29+00:00"
+            }
+          ],
+          "git_blob_id": "201188b5d3843d85b930ce100fd3253bb6c92de8",
+          "id": "gate-reconstruct-2026-12-25-b4-new-r1#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "broken back-reference. The two index entries this commit inserted at lines 619-623 now sit between \"such a map\" and the entry it refers to (infinite_iff_exists_selfCopyRef). The nearest preceding map is now ValBridge scale. The parenthesis still names SelfCopyRef, so the sentence is recoverable and not false. The sentence itself is unchanged; its context changed. ORDINARY.",
+          "line": 624,
+          "line_sha256": "b37bd6f2255e1ace9739e242439864ccd7abc0f24cfe08ecef9f38a3ed656cbc",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "`boundaryDouble` on the tree boundary `End` is such a map (`SelfCopyRef boundaryDouble`).",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1",
+          "signature": "ZeroParadox.boundaryDouble_selfCopyRef : type not in the handover; read in the source in phase 3 "
+        },
+        {
+          "decl": "ZeroParadox.unique_fp_not_injective_iff",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "1ef3a98c4595a0ff1d9f38d4e144ff6e3d466a96ce9a7821995a77d6b8385ebc",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-25. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "e7e4265d257035853c5dcee6388a773ab4fb004c0a7ae7d32a580c6498f11104",
+              "reason": "accepted by the caller and sent to the author's fix pass of this change; the file's new bytes get their own reading in round 2.",
+              "utc": "2026-12-26T00:43:29+00:00"
+            }
+          ],
+          "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+          "id": "gate-reconstruct-2026-12-25-b4-new-r1#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Statement label narrower than the theorem now cited above it (PRE-EXISTING text, changed context). The paragraph directly above now rests on unique_fp_not_injective_iff, an iff over every nonempty type in universe 0. Its type also says every other size fails, infinite included. \"Nothing more\" fits pole_selfref_forces_irreversible only. The no-motion half is right. ORDINARY.",
+          "line": 55,
+          "line_sha256": "1ef3a98c4595a0ff1d9f38d4e144ff6e3d466a96ce9a7821995a77d6b8385ebc",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "prose": "`Statement:` non-injectivity at cardinality two, nothing more — no motion appears in it.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1",
+          "signature": "ZeroParadox.unique_fp_not_injective_iff : ∀ {α : Type} [Nonempty α], (∀ (f : α → α), (∃! x, f x = x) → ¬Function.Injective f) ↔ Nat.card α = 2 [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.unique_fp_not_injective_iff",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "40d83db3512f1465dafc9534c0120c1191fcf7c9ffd71c496e18726e478673a8",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-25. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "dbcc01e1c4325624e0df2f78e4f06a97e99e55a5ee39509fffb5ad46b2a63f0f",
+              "reason": "accepted by the caller and sent to the author's fix pass of this change; the file's new bytes get their own reading in round 2.",
+              "utc": "2026-12-26T00:43:29+00:00"
+            }
+          ],
+          "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+          "id": "gate-reconstruct-2026-12-25-b4-new-r1#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "explanation stated with no Reading label (PRE-EXISTING). Pole is an inductive type with two constructors, so its size is by definition. The theorem characterises size two among nonempty types; no type says why Pole has that size. The commit removed a sentence saying the same from the docstring of irreversibility_forced_at_pole_not_beyond and left it in the header. ORDINARY.",
+          "line": 50,
+          "line_sha256": "40d83db3512f1465dafc9534c0120c1191fcf7c9ffd71c496e18726e478673a8",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "prose": "pins down *why the pole is two-element*",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1",
+          "signature": "ZeroParadox.unique_fp_not_injective_iff : ∀ {α : Type} [Nonempty α], (∀ (f : α → α), (∃! x, f x = x) → ¬Function.Injective f) ↔ Nat.card α = 2 [propext, Classical.choice, Quot.sound]"
         },
         {
           "decl": "example@L255",
@@ -566481,6 +567124,62 @@
           "run_id": "gate-reconstruct-2026-12-25-b3-fixes-r2",
           "skipped": [],
           "started_utc": "2026-12-25T23:23:00+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "498a1f301a291dcd67aea8ab17e25c6d0bf305a7",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "201188b5d3843d85b930ce100fd3253bb6c92de8",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "33cca75dd438bbb09fc8f686e2608326dd385fdb",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "894945fe9bf4d917e1b7146d1c6ebfb222535721",
+              "path": "ZeroParadox/Givens.lean"
+            },
+            {
+              "git_blob_id": "4d0cff81d990d352b02ab6e441a729987475f94a",
+              "path": "ZeroParadox/Order/Snap.lean"
+            },
+            {
+              "git_blob_id": "f66396c0a9227e7f715d3927557e804d5a43a586",
+              "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean"
+            },
+            {
+              "git_blob_id": "8a94eca183f4d658c282400be98c3a646e71924e",
+              "path": "ZeroParadox/Valuation/LocalFloor.lean"
+            },
+            {
+              "git_blob_id": "77291d386fa6a672def93c7f0f5a23b05d13c038",
+              "path": "ZeroParadox/Valuation/ScaleBridge.lean"
+            },
+            {
+              "git_blob_id": "954b3c97ec08a997cfe329d415fac85f3bc678ce",
+              "path": "ZeroParadox/Valuation/ScaleRealization.lean"
+            },
+            {
+              "git_blob_id": "051d6e2ef360f688aaf611fc6beed5fa1bfe2c43",
+              "path": "ZeroParadox/Valuation/SemilatticeInstance.lean"
+            }
+          ],
+          "finished_utc": "2026-12-26T00:43:29+00:00",
+          "line_sha256": "6b70e73509c8a8a52a0692063e2a662a8c2856ec0910858d22beab0724081508",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "433f6704ff5c9c99449918aef7d22c5a9b1afe45",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/433f6704ff5c9c99449918aef7d22c5a9b1afe45.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r1",
+          "skipped": [],
+          "started_utc": "2026-12-26T00:35:59+00:00"
         }
       ],
       "schema_version": "1"
@@ -567161,7 +567860,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8061,
+        "declarations": 8063,
         "files": 323
       },
       "entries": [
@@ -681785,6 +682484,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "639b538d-79b4-4f69-84db-e5fb79033c6d",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.dbl_sinkOf",
+            "short": "dbl_sinkOf"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.dbl_sinkOf",
+            "short": "dbl_sinkOf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "two-doublings-1225, second pass: the Borel strict isomorphism of doublings for any two proper fields with 2 of norm 2 or 1/2",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "639ba1f2-6f85-451d-89cd-31c709deea83",
           "new": {
             "file": "ZeroParadox/Order/AtlasDie.lean",
@@ -785542,6 +786278,44 @@
             ]
           },
           "reason": "givens-1125: the v7.0 givens as predicates on die Motions, per chart, with controls, field lines (ruling 84), and limits (ruling 85); ported from the compiled die-givens and field-line probes",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "be745883-04a0-402a-b11b-0ca870b12159",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_borel_strictIso_dbl",
+            "short": "exists_borel_strictIso_dbl"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_borel_strictIso_dbl",
+            "short": "exists_borel_strictIso_dbl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "two-doublings-1225, second pass: the Borel strict isomorphism of doublings for any two proper fields with 2 of norm 2 or 1/2",
           "verify": {
             "axioms": null,
             "sorry_free": null

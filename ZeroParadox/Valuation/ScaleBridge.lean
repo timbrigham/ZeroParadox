@@ -210,8 +210,9 @@ theorem scale_not_surjective (x : L) (hx : ValBridge.val x = 0) :
   exact no_scale_predecessor_at_val_zero x hx y hy
 
 /-- `Statement:` `scale` is onto iff the carrier has one point. A least-element argument: off `bot`, a
-    point of least valuation has no scale-predecessor. The analogue for finitely generated modules is
-    Nakayama's lemma. -/
+    point of least valuation has no scale-predecessor. Nearest module statement:
+    Nakayama's lemma (Mathlib `Submodule.eq_bot_of_le_smul_of_le_jacobson_bot`), for a finitely generated
+    submodule and an ideal inside the Jacobson radical. -/
 theorem scale_surjective_iff :
     Function.Surjective (ValBridge.scale (L := L)) ↔ Subsingleton L := by
   refine ⟨fun hs => ?_, fun _ y => ⟨y, Subsingleton.elim _ _⟩⟩

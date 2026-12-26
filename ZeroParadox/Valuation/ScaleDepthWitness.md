@@ -11,8 +11,8 @@ review gates; every claim below was elaborated or measured, not recalled.
 IsDepthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) : Prop := ∀ n, (S n).valuation = (depths n : ℤ)
 ```
 
-and its own docstring calls this the framework's one *"undischarged modelling commitment"* — the
-bridge asserting that 2-adic depth and lattice motion are the same. Its Engineer's Take is blunter:
+and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* — the
+bridge asserting that 2-adic depth and lattice motion are the same. The file's Engineer's Take is blunter:
 *"nothing derives that these are the same motion. We assert it."*
 
 This file exhibits a family for which it holds by proof. It is important to be exact about what that

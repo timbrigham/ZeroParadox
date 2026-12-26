@@ -616,11 +616,6 @@ example (k : ℕ) : ∀ n, Nat.Partrec.Code.eval (Nat.Partrec.Code.const k) n =
 -- Statement: a type `α : Type` (universe 0) is infinite iff it carries a self-map that is one-to-one, not onto, and has
 -- exactly one fixed point (`SelfCopyRef`).
 #check @ZeroParadox.infinite_iff_exists_selfCopyRef
--- Statement: on a nonempty type in universe 0, every self-map with a unique fixed point is non-injective
--- iff the type has exactly two points.
-#check @ZeroParadox.unique_fp_not_injective_iff
--- Statement: on a `ValBridge` carrier, `scale` (which fixes `bot`) is onto iff the carrier has one point.
-#check @ZeroParadox.scale_surjective_iff
 -- Statement: `boundaryDouble` on the tree boundary `End` is such a map (`SelfCopyRef boundaryDouble`).
 -- That its one fixed point is the all-zeros end `botEnd`, ⊥ of `End` (§ ROLE), is the next two lines.
 #check @ZeroParadox.boundaryDouble_selfCopyRef
@@ -628,6 +623,11 @@ example (k : ℕ) : ∀ n, Nat.Partrec.Code.eval (Nat.Partrec.Code.const k) n =
 #check @ZeroParadox.boundaryDouble_botEnd
 -- Statement: every fixed point of `boundaryDouble` is `botEnd`.
 #check @ZeroParadox.boundaryDouble_unique_fp
+-- Statement: on a nonempty type, every self-map with a unique fixed point is non-injective
+-- iff the type has exactly two points.
+#check @ZeroParadox.unique_fp_not_injective_iff
+-- Statement: on a `ValBridge` carrier, `scale` (which fixes `bot`) is onto iff the carrier has one point.
+#check @ZeroParadox.scale_surjective_iff
 -- Statement: `omegaLoop` and `omegaPair` are bisimilar (`Same`), and after deleting self-loops they
 -- are not.
 #check @ZeroParadox.MemGraph.dropLoops_not_same
