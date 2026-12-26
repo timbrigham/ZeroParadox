@@ -17,10 +17,11 @@ This file took five rounds of review before I trusted it, and what those rounds
 mostly did was take away things I thought the theorem used. Writing down what it
 actually consumes is the useful part, so that is what the rest of this is.
 
-Three hypotheses and one identity reach the norm bound. The chain has to climb
+Two hypotheses and one identity reach the norm bound. The chain has to climb
 strictly at every index, which is IsStrictStateSequence. The 2-adic valuation has
-to track that climb, which is IsDepthChain. The chain has to be nowhere zero, or
-the norm and the valuation are not related at all. And the proof leans on the norm
+to track that climb, which is IsDepthChain. I first thought the chain also had to
+be nowhere zero, but it does not. Only its first term can be zero, and then its
+norm is zero and the bound still holds. And the proof leans on the norm
 and the valuation being inverse to each other, 2 to the minus v, which comes from
 ZP-B's valuation construction. Remove any of them and it does not close.
 
