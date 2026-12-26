@@ -1,6 +1,8 @@
 -- multiplier maps `z ↦ c z` on `OnePoint ℚ_[2]` up to topological conjugacy, the 2-adic companion to BendDie: the discrete twist `u ^ v(z) * z`, every multiplier with `‖c‖ ≠ 1` conjugate to `×2`, four commuting flips, four multipliers on ℂ, and attracting and repelling fixed points of a multiplier map on `OnePoint K`.
 import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Valuation.RiemannSphere
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.NumberTheory.Basic
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 import Mathlib.Tactic
 
@@ -1684,6 +1686,160 @@ theorem dTwist_step_no_arc :
 
 end NoArc
 
+/-! ## § IX. Return times: indifferent multipliers that are not conjugate -/
+
+section ReturnTimes
+
+section Generic
+variable {K : Type*} [NontriviallyNormedField K]
+
+/-- `Statement:` if `×c` and `×d` are conjugate on `OnePoint K` and `c ^ t n → 1`, then
+    `d ^ t n → 1`. One way: agreement of return times is not shown to give a conjugacy. -/
+theorem scaleConj_return_times {c d : K} {hc : c ≠ 0} {hd : d ≠ 0} (h : ScaleConj c d hc hd)
+    (t : ℕ → ℕ) (ht : Tendsto (fun n => c ^ t n) atTop (𝓝 1)) :
+    Tendsto (fun n => d ^ t n) atTop (𝓝 1) := by
+  obtain ⟨e, he⟩ := h
+  set x := e.symm (OnePoint.some 1)
+  have hx : e x = OnePoint.some 1 := e.apply_symm_apply _
+  have h1 : Tendsto (fun n => (lmScale c hc)^[t n] x) atTop (𝓝 x) := by
+    induction x using OnePoint.rec with
+    | infty =>
+      simp only [Function.iterate_fixed (lm_scale_infty c hc)]; exact tendsto_const_nhds
+    | coe z =>
+      show Tendsto (fun n => (lmScale c hc)^[t n] (OnePoint.some z)) atTop (𝓝 (OnePoint.some z))
+      simp only [lm_scale_iterate_some]
+      have := ht.mul_const z
+      rw [one_mul] at this
+      exact (OnePoint.continuous_coe.tendsto z).comp this
+  have h2 := (e.continuous.tendsto x).comp h1
+  have hs : Function.Semiconj e (lmScale c hc) (lmScale d hd) := he
+  have h3 : (e ∘ fun n => (lmScale c hc)^[t n] x) = fun n => OnePoint.some (d ^ t n) := by
+    funext n
+    show e ((lmScale c hc)^[t n] x) = _
+    rw [hs.iterate_right (t n) x, hx, lm_scale_iterate_some, mul_one]
+  rw [h3, hx] at h2
+  exact (OnePoint.isOpenEmbedding_coe.isInducing.tendsto_nhds_iff).2 h2
+
+end Generic
+
+/-- `Statement:` for integers `m ≡ k` mod `p`, `m ^ (p ^ n) - k ^ (p ^ n) → 0` in `ℚ_[p]`. -/
+theorem padic_pow_sub_tendsto_zero (p : ℕ) [Fact p.Prime] {m k : ℤ} (h : (p : ℤ) ∣ m - k) :
+    Tendsto (fun n : ℕ => (m : ℚ_[p]) ^ p ^ n - (k : ℚ_[p]) ^ p ^ n) atTop (𝓝 0) := by
+  rw [tendsto_zero_iff_norm_tendsto_zero]
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
+  refine squeeze_zero (fun _ => norm_nonneg _) (g := fun n : ℕ => ((p : ℝ)⁻¹) ^ n) (fun n => ?_)
+    (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (inv_lt_one_of_one_lt₀ hp1))
+  have h1 : (p : ℤ) ^ (n + 1) ∣ m ^ p ^ n - k ^ p ^ n := dvd_sub_pow_of_dvd_sub h n
+  have h2 := (Padic.norm_int_le_pow_iff_dvd (p := p) (m ^ p ^ n - k ^ p ^ n) n).2
+    ((pow_dvd_pow (p : ℤ) n.le_succ).trans h1)
+  push_cast at h2
+  refine h2.trans (le_of_eq ?_)
+  rw [zpow_neg, zpow_natCast, inv_pow]
+
+/-- `Statement:` for integers `m`, `k` nonzero in `ℚ_[p]`, if `×m` and `×k` are conjugate on
+    `OnePoint ℚ_[p]` then `m` and `k` have the same order mod `p`. One way; the converse is not
+    claimed. -/
+theorem residue_order_invariant (p : ℕ) [Fact p.Prime] {m k : ℤ} (hm : (m : ℚ_[p]) ≠ 0)
+    (hk : (k : ℚ_[p]) ≠ 0) (h : ScaleConj (m : ℚ_[p]) k hm hk) :
+    orderOf (m : ZMod p) = orderOf (k : ZMod p) := by
+  have half : ∀ {m k : ℤ} (hm : (m : ℚ_[p]) ≠ 0) (hk : (k : ℚ_[p]) ≠ 0),
+      ScaleConj (m : ℚ_[p]) k hm hk → ∀ l : ℕ, (m : ZMod p) ^ l = 1 → (k : ZMod p) ^ l = 1 := by
+    intro m k hm hk h l hl
+    have hdvd : (p : ℤ) ∣ m ^ l - 1 := by
+      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]; push_cast; rw [hl, sub_self]
+    have ht : Tendsto (fun n : ℕ => (m : ℚ_[p]) ^ (l * p ^ n)) atTop (𝓝 1) := by
+      simpa [pow_mul] using (padic_pow_sub_tendsto_zero p hdvd).add_const 1
+    have h3 := (tendsto_iff_norm_sub_tendsto_zero.1 (scaleConj_return_times h _ ht)).eventually
+      (gt_mem_nhds one_pos)
+    obtain ⟨n, hn⟩ := h3.exists
+    have h4 : ‖((k ^ (l * p ^ n) - 1 : ℤ) : ℚ_[p])‖ < 1 := by push_cast; exact hn
+    have h5 := Padic.norm_intCast_lt_one_iff.1 h4
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd] at h5
+    push_cast at h5
+    rwa [pow_mul, ZMod.pow_card_pow, sub_eq_zero] at h5
+  exact orderOf_eq_orderOf_iff.2 fun l => ⟨half hm hk h l, half hk hm (scaleConj_symm h) l⟩
+
+/-- `Statement:` `5` is prime, as the instance `ℚ_[5]` needs; local to this file. -/
+local instance tbFactPrimeFive : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+
+/-- `Statement:` in `ℚ_[5]`, `4 ^ (2 * 5 ^ n) → 1`. -/
+theorem q5_four_pow_tendsto :
+    Tendsto (fun n : ℕ => (4 : ℚ_[5]) ^ (2 * 5 ^ n)) atTop (𝓝 1) := by
+  have := (padic_pow_sub_tendsto_zero 5 (m := 16) (k := 1) (by norm_num)).add_const 1
+  refine (by simpa using this :
+    Tendsto (fun n : ℕ => (16 : ℚ_[5]) ^ 5 ^ n) atTop (𝓝 1)).congr fun n => ?_
+  rw [pow_mul]; norm_num
+
+/-- `Statement:` in `ℚ_[5]`, `2 ^ (2 * 5 ^ n) → -1`, along the times of `q5_four_pow_tendsto`. -/
+theorem q5_two_pow_tendsto :
+    Tendsto (fun n : ℕ => (2 : ℚ_[5]) ^ (2 * 5 ^ n)) atTop (𝓝 (-1)) := by
+  have := (padic_pow_sub_tendsto_zero 5 (m := 4) (k := -1) (by norm_num)).add_const (-1)
+  have h5 : ∀ n : ℕ, Odd (5 ^ n) := fun n => Odd.pow (by decide)
+  refine (by simpa [(h5 _).neg_one_pow] using this :
+    Tendsto (fun n : ℕ => (4 : ℚ_[5]) ^ 5 ^ n) atTop (𝓝 (-1))).congr fun n => ?_
+  rw [pow_mul]; norm_num
+
+/-- `Statement:` in `ℚ_[5]`, `2` and `4` have norm 1 and neither is a root of unity. -/
+theorem q5_two_four_indifferent :
+    (‖(2 : ℚ_[5])‖ = 1 ∧ ¬ IsOfFinOrder (2 : ℚ_[5])) ∧
+      ‖(4 : ℚ_[5])‖ = 1 ∧ ¬ IsOfFinOrder (4 : ℚ_[5]) := by
+  have hn : ∀ m : ℤ, ¬ (5 : ℤ) ∣ m → ‖(m : ℚ_[5])‖ = 1 := fun m h =>
+    le_antisymm (Padic.norm_int_le_one m) (not_lt.1 fun hlt => h (by
+      have := Padic.norm_intCast_lt_one_iff.1 hlt; exact_mod_cast this))
+  have hf : ∀ m : ℕ, 1 < m → ¬ IsOfFinOrder (m : ℚ_[5]) := by
+    intro m hm h
+    obtain ⟨n, hn, h1⟩ := isOfFinOrder_iff_pow_eq_one.1 h
+    have : m ^ n = 1 := by exact_mod_cast h1
+    exact absurd this (Nat.one_lt_pow hn.ne' hm).ne'
+  exact ⟨⟨by exact_mod_cast hn 2 (by norm_num), by exact_mod_cast hf 2 (by norm_num)⟩,
+    by exact_mod_cast hn 4 (by norm_num), by exact_mod_cast hf 4 (by norm_num)⟩
+
+/-- `Statement:` on `ℚ_[5]`, no `h` continuous at one point `x` with `h x ≠ 0` has
+    `h (4 ^ n * x) = 2 ^ n * h x` for every `n`. -/
+theorem q5_no_local_intertwiner (h : ℚ_[5] → ℚ_[5]) (x : ℚ_[5]) (hc : ContinuousAt h x)
+    (hx : h x ≠ 0) : ¬ ∀ n : ℕ, h (4 ^ n * x) = 2 ^ n * h x := by
+  intro H
+  have h1 : Tendsto (fun n : ℕ => (4 : ℚ_[5]) ^ (2 * 5 ^ n) * x) atTop (𝓝 x) := by
+    simpa using q5_four_pow_tendsto.mul_const x
+  have h2 := (hc.tendsto.comp h1).congr fun n => H (2 * 5 ^ n)
+  have h3 := tendsto_nhds_unique (q5_two_pow_tendsto.mul_const (h x)) h2
+  exact (by norm_num : (-1 : ℚ_[5]) ≠ 1) (mul_right_cancel₀ hx (h3.trans (one_mul _).symm))
+
+/-- `Statement:` the germ form at `0` of `ℚ_[5]`: no `h` fixing `0`, continuous and injective near
+    `0`, has `h (4 * z) = 2 * h z` for every `z` near `0`. -/
+theorem q5_no_germ_two_four (h : ℚ_[5] → ℚ_[5]) (h0 : h 0 = 0)
+    (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hi : ∃ U ∈ 𝓝 (0 : ℚ_[5]), Set.InjOn h U) :
+    ¬ ∀ᶠ z in 𝓝 0, h (4 * z) = 2 * h z := by
+  intro H
+  obtain ⟨U, hU, hinj⟩ := hi
+  obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 (H.and (hc.and hU))
+  obtain ⟨x, hx0, hxε⟩ := NormedField.exists_norm_lt ℚ_[5] hε
+  have hn : ∀ n : ℕ, ‖(4 : ℚ_[5]) ^ n * x‖ < ε := fun n => by
+    rwa [norm_mul, norm_pow, q5_two_four_indifferent.2.1, one_pow, one_mul]
+  have hx := hb (by rwa [dist_zero_right] : dist x 0 < ε)
+  refine q5_no_local_intertwiner h x hx.2.1 (fun hz => norm_pos_iff.1 hx0
+    (hinj hx.2.2 (mem_of_mem_nhds hU) (hz.trans h0.symm))) fun n => ?_
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ', mul_assoc, (hb (by rw [dist_zero_right]; exact hn n)).1, ih, pow_succ',
+      mul_assoc]
+
+/-- `Statement:` `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]`. On `OnePoint ℚ_[2]` they are
+    (`scaleConj_two_four`). -/
+theorem q5_not_scaleConj_two_four :
+    ¬ ScaleConj (2 : ℚ_[5]) 4 two_ne_zero (by norm_num) := fun h =>
+  (by norm_num : (-1 : ℚ_[5]) ≠ 1) (tendsto_nhds_unique q5_two_pow_tendsto
+    (scaleConj_return_times (scaleConj_symm h) _ q5_four_pow_tendsto))
+
+-- Statement: the other chart. Inversion turns `×a` at `0` of `ℚ_[5]` into `×a⁻¹` at `∞` of
+-- `OnePoint ℚ_[5]` (`scaleConj_inv`), and `×2⁻¹`, `×4⁻¹` are not conjugate either: INVARIANT.
+example : ¬ ScaleConj (2⁻¹ : ℚ_[5]) 4⁻¹ (inv_ne_zero two_ne_zero) (inv_ne_zero (by norm_num)) :=
+  fun h => q5_not_scaleConj_two_four (scaleConj_trans (scaleConj_inv 2 two_ne_zero)
+    (scaleConj_trans h (scaleConj_symm (scaleConj_inv 4 (by norm_num)))))
+
+end ReturnTimes
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -1855,4 +2011,14 @@ open ZeroParadox
 #print axioms complex_control_I_root
 #print axioms q2_arc_zero
 #print axioms dTwist_step_no_arc
+#print axioms scaleConj_return_times
+#print axioms padic_pow_sub_tendsto_zero
+#print axioms residue_order_invariant
+#print axioms tbFactPrimeFive
+#print axioms q5_four_pow_tendsto
+#print axioms q5_two_pow_tendsto
+#print axioms q5_two_four_indifferent
+#print axioms q5_no_local_intertwiner
+#print axioms q5_no_germ_two_four
+#print axioms q5_not_scaleConj_two_four
 end PurityCheck

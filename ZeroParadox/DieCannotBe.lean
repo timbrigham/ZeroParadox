@@ -5710,6 +5710,8 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.q5_third_class             -- Statement: CONTROL — on `OnePoint ℚ_[5]` a scaling of order 4 is strictly isomorphic to neither `×1` nor `×(-1)`; order 4 from a square root of `-1` in `ℚ_[5]` (`q5_exists_sq_eq_neg_one`, Hensel; `four_mem_torsionOrders_q5`, `torsionOrders_q5_ne_q2`)
 #check @ZeroParadox.q2_two_not_sq              -- Statement: no `x` of `ℚ_[2]` has `x ^ 2 = 2` (`ZeroParadox/Multihomed/PowerMap.lean`); none has `x ^ 2 = -1` (`tb_sq_ne_neg_one`)
 #check @ZeroParadox.dTwist_step_no_arc        -- Statement: `dTwist 3` sends `2` to `6` in `ℚ_[2]`, chord `dist 2 6 = 1/4`, and no continuous `γ : ℝ → ℚ_[2]` joins them; on ℂ, `bendTwist_chord_lt_arc`: for `z ≠ 0` and a nonzero twist angle `α log ‖z‖`, the chord from `z` to its twist is shorter than `‖z‖ · |α log ‖z‖|` (arc length proved on the unit circle only, `arc_unitCirc`)
+#check @ZeroParadox.q5_not_scaleConj_two_four -- Statement: `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]`, though both have norm 1 and infinite order there (`q5_two_four_indifferent`); the germ form at `0` of `ℚ_[5]` is `q5_no_germ_two_four`; on `OnePoint ℚ_[2]` they are conjugate (`scaleConj_two_four`)
+#check @ZeroParadox.residue_order_invariant   -- Statement: integers nonzero in `ℚ_[p]` whose multiplier maps are conjugate on `OnePoint ℚ_[p]` have equal order mod `p`; one way, from `scaleConj_return_times`
 
 /-! ### § XXXIX. The givens as predicates on a motion, per chart -/
 -- Reading: CARRIER — each given is a `Prop`, never a class field (all but `GConnected` and `GJoined`

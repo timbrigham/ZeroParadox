@@ -35091,6 +35091,22 @@
           "run_id": "rc-d172aa5d-DIEP2-2026-11-22"
         },
         {
+          "blind_reading": "the motion on the one-point compactification of the 2-adic numbers whose step is multiplication by 2 and whose partial \"up\" map is the limit of iterates. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.dblQ2",
+          "elaborated_type": "ZeroParadox.Motion ZeroParadox.Sphere",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "11de5667-b4d5-5384-88ed-b1b2b944413d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 61,
+          "line_sha256": "9925d0fc340629b64e1874f38ead47a8071b79c2f6a23288ee9e26145c3da2d1",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "23634dd5-2818-457f-b613-3519ba226167",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "Some total motion on Fin 4 does not close all landing-free runs.",
           "decl": "example@L989",
           "elaborated_type": "∃ M, M.UpTotal ∧ ¬M.RunsClose",
@@ -35649,6 +35665,22 @@
           "registry_id": "baf447af-868a-48ef-9c37-3d71f6359e92",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-TwoRequirements-2026-11-22"
+        },
+        {
+          "blind_reading": "between doubling on the 2-adic sphere and doubling on the real circle there is a strict isomorphism of motions with both maps Borel measurable, and there is no strict isomorphism that is a homeomorphism. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.dblQ2_dblReal_borel_not_homeo",
+          "elaborated_type": "(∃ φ, Measurable φ.hom.toFun ∧ Measurable φ.inv.toFun) ∧ IsEmpty (ZeroParadox.dblQ2.HomeoIso ZeroParadox.dblReal)",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "1222ce08-3554-5740-999f-76e59e71625f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 810,
+          "line_sha256": "e02c6923ea85094b2f554b543ebd1a19585898dadf89dfce6c87617ad6eb3772",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "28cde897-3282-46a0-8459-17dd9bef7897",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "On bit tapes with UP constant all-false and prepend-false step: decidable UP, total selector, no fan-in.",
@@ -99091,6 +99123,22 @@
           "run_id": "bd-B30-2026-11-16"
         },
         {
+          "blind_reading": "a class on a type L: a point bot, a self-map scale fixing bot, and a map val to the extended naturals which is infinite exactly at bot and which scale raises by 1 off bot. Data and laws, no axioms. []",
+          "decl": "ZeroParadox.ValBridge",
+          "elaborated_type": "Type u_1 → Type u_1",
+          "git_blob_id": "ab437cb8ac8969605eac4db042c366f3354343b4",
+          "id": "33465a55-fcdd-5947-b538-62d16fa1265a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 37,
+          "line_sha256": "a21ad468d004fabd334c7ba9193d1bbec1da605c491ef5f8e2f4798cd5d6acc1",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "3213daa8-17be-4c29-b5a7-e09ba452630a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "The trivial motions on the real line and on (-1,1) are topologically isomorphic but not bi-Lipschitz isomorphic.",
           "decl": "ZeroParadox.Motion.stillMotion_line_interval_homeo_not_lip",
           "elaborated_type": "Nonempty\n    ((ZeroParadox.Motion.stillMotion ℝ).HomeoIso (ZeroParadox.Motion.stillMotion ZeroParadox.Motion.NegOneOneIoo)) ∧\n  IsEmpty ((ZeroParadox.Motion.stillMotion ℝ).LipIso (ZeroParadox.Motion.stillMotion ZeroParadox.Motion.NegOneOneIoo))",
@@ -110707,6 +110755,22 @@
           "run_id": "rc-a346c837-DCBP1-2026-11-25"
         },
         {
+          "blind_reading": "on the two-element type Pole, a self-map with exactly one fixed point is never injective; and some self-map (of the type hidden by the printer) is a bijection with exactly one fixed point. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.irreversibility_forced_at_pole_not_beyond",
+          "elaborated_type": "(∀ (f : ZeroParadox.Pole → ZeroParadox.Pole), (∃! p, f p = p) → ¬Function.Injective f) ∧ ∃ g, (∃! x, g x = x) ∧ Function.Bijective g",
+          "git_blob_id": "5466455da7b614af2eb097e3e7ebd5caf0cae950",
+          "id": "391ea617-2c51-548e-b268-ba1de4ab7559",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 112,
+          "line_sha256": "f6f8ae68e768fbdc859fae859085f54743d772c20f9ea04621b82de216709bca",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "unpack is not measure preserving from the Dirac mass at the indicator of 0 onto the product of copies of it.",
           "decl": "example@L426",
           "elaborated_type": "¬MeasureTheory.MeasurePreserving (⇑ZeroParadox.unpack)\n    (MeasureTheory.Measure.dirac fun k => decide (k = 0))\n    (MeasureTheory.Measure.infinitePi fun x => MeasureTheory.Measure.dirac fun k => decide (k = 0))",
@@ -110833,6 +110897,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-27b90a3d-r2-DCBP1-2026-11-22"
+        },
+        {
+          "blind_reading": "for any two proper nontrivially normed fields in which the norm of 2 is 2 or 1/2 (each independently), the doubling motions on their one-point compactifications are strictly isomorphic by maps Borel in both directions. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.exists_borel_strictIso_dbl",
+          "elaborated_type": "∀ {K L : Type} [inst : NontriviallyNormedField K] [inst_1 : NontriviallyNormedField L] [inst_2 : ProperSpace K] [inst_3 : ProperSpace L], ‖2‖ = 2 ∨ ‖2‖ = 2⁻¹ → ‖2‖ = 2 ∨ ‖2‖ = 2⁻¹ → ∀ (kK : 2 ≠ 0) (kL : 2 ≠ 0), ∃ φ, Measurable φ.hom.toFun ∧ Measurable φ.inv.toFun",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "3939b355-7b07-5427-a013-61a55ed5a47d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 761,
+          "line_sha256": "a9091b93d1703059d0789e13c637fcbafa631a5493a681de8ed8e8c6b0a65f88",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "be745883-04a0-402a-b11b-0ca870b12159",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "No motion on Unit has a corner.",
@@ -141379,6 +141459,22 @@
           "run_id": "rc-197f20e6-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "the sequence of powers of 2 in the 2-adic numbers. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.scaleChain",
+          "elaborated_type": "ℕ → ℚ_[2]",
+          "git_blob_id": "b286fb40e3a2ae1d7a26559d9e1b08229bf3239c",
+          "id": "4835fe9b-ad91-5332-937b-4114a0eb9a21",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 40,
+          "line_sha256": "a4afc5016acac28d1f5704a3589087438ea8874473c6658b7dc4335cd651a531",
+          "path": "ZeroParadox/Valuation/ScaleDepthWitness.lean",
+          "registry_id": "a656410f-f09f-4521-b599-9246e178a572",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "In one fixed join-semilattice-with-least-element instance on the carrier of c0, the least element is c0 (definitional).",
           "decl": "example@L99",
           "elaborated_type": "ZeroParadox.ZPSemilattice.bot = ZeroParadox.c₀",
@@ -169299,6 +169395,22 @@
           "run_id": "rc-197f20e6-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "on a nonempty type of any size, \"every self-map with exactly one fixed point fails to be injective\" holds if and only if the type has exactly two elements. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.unique_fp_not_injective_iff",
+          "elaborated_type": "∀ {α : Type u_1} [Nonempty α], (∀ (f : α → α), (∃! x, f x = x) → ¬Function.Injective f) ↔ Nat.card α = 2",
+          "git_blob_id": "5466455da7b614af2eb097e3e7ebd5caf0cae950",
+          "id": "56bb667b-a2e2-54e9-8616-99b47ce9a61c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 137,
+          "line_sha256": "d2c65c81fd82cf496d381945dc08525892751627d8058d89cd5f45607a377d84",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": "0411df20-acfb-4df7-8866-0e0335873743",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "Auto-generated recursor (argument order variant).",
           "decl": "ZeroParadox.BinaryState.recOn",
           "elaborated_type": "{motive : ZeroParadox.BinaryState → Sort u} →\n  (t : ZeroParadox.BinaryState) → motive ZeroParadox.BinaryState.null → motive ZeroParadox.BinaryState.exist → motive t",
@@ -170209,6 +170321,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-505b637f-WD-DCBP1-2026-11-26"
+        },
+        {
+          "blind_reading": "the map sending (n, u) to 2^n u, and the two extra points to infinity (true) and 0 (false). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.annulusChart",
+          "elaborated_type": "(K : Type) → [inst : NontriviallyNormedField K] → ℤ × ZeroParadox.Annulus✝ K ⊕ Bool → OnePoint K",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "571e8e35-9d7c-5aff-ad6b-be8a4d96b692",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 621,
+          "line_sha256": "33ee41e79bcd48956f7568ff1b48ca3a52d46dbb5fb80b252ca9b34ff27d09f0",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "ff773679-a8aa-4965-a241-8eafc1377dd8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "Finset form of not_supports_nat. STATEMENT-CARRIED claim VERIFIED BY RUN: `example : notSupportsFinsetNatStatement := not_supports_finset_nat` and an rfl equality of the control with the theorem's type both elaborate; the control prints [propext, Classical.choice, Quot.sound]; pp.explicit shows the coercion is SetLike.coe via Finset.instSetLike, which prints the same triple; a variant with `{a | a ∈ S}` also carries choice (membership resolves through SetLike), consistent with ChoiceSymmetry.md. The list control notSupportsNatStatement prints no axioms.",
@@ -191971,6 +192099,22 @@
           "run_id": "rc-be7d3578-ComputationCannotBe-2026-11-21"
         },
         {
+          "blind_reading": "a sequence of 2-adic numbers has some depth sequence of naturals equal to its valuations if and only if all its valuations are nonnegative. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.depthchain_iff_nonneg",
+          "elaborated_type": "∀ (S : ℕ → ℚ_[2]), (∃ depths, ZeroParadox.IsDepthChain S depths) ↔ ∀ (n : ℕ), 0 ≤ (S n).valuation",
+          "git_blob_id": "b286fb40e3a2ae1d7a26559d9e1b08229bf3239c",
+          "id": "61a4f0bf-bf90-5d3d-93ca-7b601c95f545",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 62,
+          "line_sha256": "d81575e10c76231a2e0a3904b71f0a565e42bcd6ccb2587c14ce48d09758b95c",
+          "path": "ZeroParadox/Valuation/ScaleDepthWitness.lean",
+          "registry_id": "c7d052d9-8eaf-4bd9-94fd-d0113549cecb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "Two nonzero 2-adics are mutually reachable iff they have equal valuation: the equivalence classes are the valuation shells.",
           "decl": "ZeroParadox.unitDouble_mutual_iff",
           "elaborated_type": "∀ {x y : ℚ_[2]},\n  x ≠ 0 →\n    y ≠ 0 →\n      (Relation.ReflTransGen ZeroParadox.unitDoubleStep x y ∧ Relation.ReflTransGen ZeroParadox.unitDoubleStep y x ↔\n        x.valuation = y.valuation)",
@@ -195107,6 +195251,22 @@
           "run_id": "bd-B14-2026-11-16"
         },
         {
+          "blind_reading": "for every n, some self-map (of a finite type whose size is hidden by the printer) is a bijection with exactly one fixed point. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.fin_unique_fp_bijective",
+          "elaborated_type": "∀ (n : ℕ), ∃ g, (∃! x, g x = x) ∧ Function.Bijective g",
+          "git_blob_id": "5466455da7b614af2eb097e3e7ebd5caf0cae950",
+          "id": "634d0046-4fbf-5f96-8f29-fe469730e570",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 118,
+          "line_sha256": "e5c9d00543072d1a832521e5ea82ce3b9675514959b85bf90636810da0a4b206",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": "c5438f88-033e-4257-a10b-81491b53980d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "There is no motion isomorphism with continuous forward and backward maps between 2-adic doubling and real doubling on their one-point compactifications.",
           "decl": "ZeroParadox.no_homeoIso_dblQ2_dblReal",
           "elaborated_type": "IsEmpty (ZeroParadox.dblQ2.HomeoIso ZeroParadox.dblReal)",
@@ -197489,6 +197649,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "that map is a bijection onto the one-point compactification when the norm of 2 is 2 or 1/2. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.annulusChart_bijective",
+          "elaborated_type": "∀ {K : Type} [inst : NontriviallyNormedField K], ‖2‖ = 2 ∨ ‖2‖ = 2⁻¹ → Function.Bijective (ZeroParadox.annulusChart✝ K)",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "648c56f5-3933-59f9-bfd8-3b15f6110962",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 636,
+          "line_sha256": "492681c329c70ac00fc0894a8ef73f12cf5f3cbf55c4f1fad237415ef7649a2f",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "00b107c6-0835-4f82-afce-18ab6225021b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "Auto-generated structure machinery (constructor/recursor/injectivity/sizeOf/ctorIdx/noConfusion); carries no claimable content.",
@@ -217041,6 +217217,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP2-2026-11-18"
+        },
+        {
+          "blind_reading": "on the two-element type Pole, a self-map with exactly one fixed point is not injective. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.pole_selfref_forces_irreversible",
+          "elaborated_type": "∀ (f : ZeroParadox.Pole → ZeroParadox.Pole), (∃! p, f p = p) → ¬Function.Injective f",
+          "git_blob_id": "5466455da7b614af2eb097e3e7ebd5caf0cae950",
+          "id": "6eb1c520-20df-5bf0-87b0-3b5d50d3def6",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 79,
+          "line_sha256": "907dcd4db8b9c2d82bb9d189dbf72ddadf0fc0af4396bc773fa353acc682198a",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "On a characteristic-zero field, no motion homomorphism from doubling to successor on extended naturals sends 0 alone to the top, for any preorder.",
@@ -295299,6 +295491,22 @@
           "run_id": "bd-B13-2026-11-16"
         },
         {
+          "blind_reading": "in a ValBridge with an element of valuation 0, scale is not surjective. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.scale_not_surjective",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ValBridge L] (x : L), ZeroParadox.ValBridge.val x = 0 → ¬Function.Surjective ZeroParadox.ValBridge.scale",
+          "git_blob_id": "ab437cb8ac8969605eac4db042c366f3354343b4",
+          "id": "97235b92-90ba-5661-834e-9e86270f5ee3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 206,
+          "line_sha256": "72e0a87aa5f539e86b978e62aab5c5c3813f13d7d652780072974dedfd2cba09",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "034d42a0-fce6-49e3-858b-735591504ede",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "Cluster reading: Projective line over Q_2 (OnePoint Q_2) and over any proper normed field: the extended inversion swapping 0 and infinity is a continuous involution/homeomorphism; scalings by 2^n fix 0 and infinity and form a Z-action conjugated to n -> -n by inversion; the extended norm is inverted by inversion; the preorder generated by unit multiplication and doubling on nonzero Q_2 is the valuation order; rounding the valuation up/down to even integers gives a closure operator conjugate to the round-down map under inversion.",
           "decl": "ZeroParadox.rScale_add",
           "elaborated_type": "∀ (m n : ℤ) (z : ZeroParadox.Sphere),\n  ZeroParadox.rScale m (ZeroParadox.rScale n z) = ZeroParadox.rScale (m + n) z",
@@ -324723,6 +324931,22 @@
           "run_id": "gate-reconstruct-2026-12-25-henon-cycles-r3"
         },
         {
+          "blind_reading": "the permutation of three points fixing 0 and swapping 1 and 2 has exactly one fixed point and is bijective. No choice used. [propext, Quot.sound]",
+          "decl": "ZeroParadox.probe3_reversible_with_unique_fp",
+          "elaborated_type": "(∃! x, ZeroParadox.probe3 x = x) ∧ Function.Bijective ZeroParadox.probe3",
+          "git_blob_id": "5466455da7b614af2eb097e3e7ebd5caf0cae950",
+          "id": "a5f93e93-d883-542e-9442-051581664b75",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 99,
+          "line_sha256": "e521a52ae5d77a4ffdd36f6f0f58fa7c133b52db6e311867a331518b920645aa",
+          "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "Some endomap of the natural numbers has exactly one fixed point, and ℕ is infinite. Two unrelated trivial facts conjoined.",
           "decl": "ZeroParadox.fork_without_pole",
           "elaborated_type": "(∃ f : ℕ → ℕ, ∃! n, f n = n) ∧ Infinite ℕ",
@@ -341715,6 +341939,22 @@
           "run_id": "rc-0070f2e0-DieBranches-2026-11-21"
         },
         {
+          "blind_reading": "in chart coordinates, doubling raises the integer by 1 and fixes the two extra points. No norm condition. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lmScale_annulusChart",
+          "elaborated_type": "∀ {K : Type} [inst : NontriviallyNormedField K] (h2 : 2 ≠ 0) (s : ℤ × ZeroParadox.Annulus✝ K ⊕ Bool), (ZeroParadox.lmScale 2 h2) (ZeroParadox.annulusChart✝ K s) = ZeroParadox.annulusChart✝ K (Sum.map (fun p => (p.1 + 1, p.2)) id s)",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "ae5a4a56-13a6-587e-a306-ad138e44b394",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 676,
+          "line_sha256": "4117d15a0276b47c6b7b4ef82deeae489bddba4721ae21e5eafa9c97913d6ee4",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "48a7b5fc-00e9-489d-9e78-1b2d6389e585",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "Exhaustiveness of the three cases for all Bool-valued relations on Nat at all points implies the limited principle of omniscience.",
           "decl": "example@L1589",
           "elaborated_type": "(∀ (r : ℕ → ℕ → Bool) (y : ℕ), (ZeroParadox.Motion.ofTotal id ⋯ fun a b => r a b = true).OverTrichotomy y) → ZeroParadox.LPO",
@@ -350291,6 +350531,22 @@
           "run_id": "rc-6749c34a-DIEP2-2026-11-20"
         },
         {
+          "blind_reading": "for a proper such field, one of the two points 0, infinity is the limit under doubling of every point except the other one. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.dbl_sinkOf",
+          "elaborated_type": "∀ {K : Type} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K], ‖2‖ = 2 ∨ ‖2‖ = 2⁻¹ → ∀ (k : 2 ≠ 0), ∃ b, ZeroParadox.lmSinkOf (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 2 k) ⋯) (ZeroParadox.annulusChart✝ K (Sum.inr b)) (ZeroParadox.annulusChart✝ K (Sum.inr !b))",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "b27515f1-5e60-5d65-90cb-0cb36acc0eb2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 727,
+          "line_sha256": "b6db13fdf009e9f70941ad13c671d1b6cd879b3bea34e4e8a73ec77b5815b684",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "639b538d-79b4-4f69-84db-e5fb79033c6d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "A preorder with a bottom and no maximal element is infinite.",
           "decl": "example@L2056",
           "elaborated_type": "∀ {α : Type} [inst : Preorder α] [OrderBot α] [NoMaxOrder α], Infinite α",
@@ -351025,6 +351281,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP4-2026-11-21"
+        },
+        {
+          "blind_reading": "there is no strict isomorphism of the two doubling motions continuous in both directions. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.no_homeoIso_dblQ2_dblReal",
+          "elaborated_type": "IsEmpty (ZeroParadox.dblQ2.HomeoIso ZeroParadox.dblReal)",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "b2d8a1a4-3eaf-5098-af9e-1c053d3d6064",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 568,
+          "line_sha256": "9381a3307992bbbce984c8d9f48545177ecbfbd995f03657b5f919b79545c97c",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "9473f9b1-9315-4bfd-afd2-d958be393d57",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "Its later terms are 2, 4, 8, ...",
@@ -385198,6 +385470,22 @@
           "run_id": "rc-b49b3bb1-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "the binary sequence that begins with the finite word v and is 0 afterwards. [propext]",
+          "decl": "ZeroParadox.localBotEnd",
+          "elaborated_type": "List (Fin 2) → ZeroParadox.End",
+          "git_blob_id": "d05c1c481ce8f8f31b10418d6d6e80346ca15321",
+          "id": "be93ca98-f036-56ae-8828-05d721524e15",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 54,
+          "line_sha256": "5aa570c38d9693130332612876d6a61051459485514d575bdd18d56a1dced705",
+          "path": "ZeroParadox/Valuation/LocalFloor.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "det (into the order dual) and pointwise negation form a Galois connection between Boolean sequences and the conaturals.",
           "decl": "ZeroParadox.NInf.det_gc",
           "elaborated_type": "GaloisConnection (⇑OrderDual.toDual ∘ ZeroParadox.NInf.det)\n  (ZeroParadox.NInf.negS ∘ ⇑OrderDual.ofDual)",
@@ -386556,6 +386844,22 @@
           "registry_id": "3a98e86a-2861-403d-af65-80defba80eed",
           "registry_id_reason": null,
           "run_id": "bd-B08-2026-11-16"
+        },
+        {
+          "blind_reading": "if both motions have a sink p off a point q, and q is its own up value, then an injective map matching sink to sink and source to source commutes with the up maps. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.upStrict_of_sinks",
+          "elaborated_type": "∀ {α β : Type} {M : ZeroParadox.Motion α} {N : ZeroParadox.Motion β} {p q : α} {p' q' : β} (f : α → β), ZeroParadox.lmSinkOf M p q → q ∈ M.up q → ZeroParadox.lmSinkOf N p' q' → q' ∈ N.up q' → f p = p' → f q = q' → Function.Injective f → M.UpStrict N f",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "bf50fe23-d8ea-5c56-8cf7-c5e8977472da",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 716,
+          "line_sha256": "1269251dbf10e37b38ee8e15926d951b5ef0b54af944908c5a866b3a722149b9",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "e40363a4-ee12-4435-9fc7-17bd7ed92a91",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "Under the 'step to any smaller number' relation on N, every start inevitably reaches 0.",
@@ -388924,6 +389228,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a346c837-DCBP2-2026-11-25"
+        },
+        {
+          "blind_reading": "for a complete separable such field with Borel structures, the annulus is standard Borel and uncountable and the chart is a measurable embedding. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.annulusChart_measurableEmbedding",
+          "elaborated_type": "∀ {K : Type} [inst : NontriviallyNormedField K] [CompleteSpace K] [TopologicalSpace.SeparableSpace K] [inst_3 : MeasurableSpace K] [BorelSpace K] [inst_5 : MeasurableSpace (OnePoint K)] [BorelSpace (OnePoint K)], ‖2‖ = 2 ∨ ‖2‖ = 2⁻¹ → StandardBorelSpace (ZeroParadox.Annulus✝ K) ∧ ¬Countable (ZeroParadox.Annulus✝ K) ∧ MeasurableEmbedding (ZeroParadox.annulusChart✝ K)",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "c0896a32-2c9b-50c0-9c61-b5f90bc6c9b4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 685,
+          "line_sha256": "72594ef63923be064f8f64b2f0cb1ff4d9786c2e854d89e6c1cb40d79fb2d485",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "0f0361fd-554d-491c-9061-e8fa59149dbe",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "In a QuineAtomHost, with step a->b when b is a member of a, the host's bottom steps only to itself.",
@@ -407982,6 +408302,22 @@
           "run_id": "rc-140aea6e-DIEP4-2026-11-19"
         },
         {
+          "blind_reading": "appending a single digit d to the word v changes the sequence \"v then zeros\" exactly when d is 1.",
+          "decl": "example@L236",
+          "elaborated_type": "∀ (v : List (Fin 2)) (d : Fin 2), ZeroParadox.localBotEnd (v ++ [d]) ≠ ZeroParadox.localBotEnd v ↔ d = 1",
+          "git_blob_id": "d05c1c481ce8f8f31b10418d6d6e80346ca15321",
+          "id": "c9d1ddb0-70c9-5d9a-afb8-52b8058ada3f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 236,
+          "line_sha256": "20c71ea145ddd55f91e53482e027c022862d763140f22a3e2f43b65f1cf6669e",
+          "path": "ZeroParadox/Valuation/LocalFloor.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "A climb, restated with the step reversed: b steps back to the landing y and UP sends b to a third point.",
           "decl": "example@L501",
           "elaborated_type": "∀ {α : Type} (M : ZeroParadox.Motion α), M.Climb ↔ ∃ y b z, M.IsLanding y ∧ M.reverse.step b y ∧ z ∈ M.reverse.up b ∧ z ≠ b ∧ z ≠ y",
@@ -422622,6 +422958,22 @@
           "run_id": "bd-B21-2026-11-16"
         },
         {
+          "blind_reading": "in any ValBridge, scale is surjective if and only if the type has at most one element. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.scale_surjective_iff",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ValBridge L], Function.Surjective ZeroParadox.ValBridge.scale ↔ Subsingleton L",
+          "git_blob_id": "ab437cb8ac8969605eac4db042c366f3354343b4",
+          "id": "d0fed4eb-5924-530e-bf9c-3abb6fba8327",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 216,
+          "line_sha256": "6151a97b953b7ec95eeab5038259b3f5d60dd50b0c97ebc07f7fdc5402d59c96",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "registry_id": "0308ac69-595e-41a0-b336-fe10a0531e6a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "The continuity iff over the hand-built topologies holds classically. Matches.",
           "decl": "ZeroParadox.cantorContinuousIffSupports_classical",
           "elaborated_type": "ZeroParadox.CantorContinuousIffSupports (axioms: propext, Classical.choice, Quot.sound)",
@@ -424156,6 +424508,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-B02a-2026-11-16"
+        },
+        {
+          "blind_reading": "v followed by 1 then zeros differs from v followed by zeros. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.one_branch_new",
+          "elaborated_type": "∀ (v : List (Fin 2)), ZeroParadox.localBotEnd (v ++ [1]) ≠ ZeroParadox.localBotEnd v",
+          "git_blob_id": "d05c1c481ce8f8f31b10418d6d6e80346ca15321",
+          "id": "d1d95ca0-6f59-59db-8fb0-f582cdaef3d1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 225,
+          "line_sha256": "3f988fd4a4cd853780ffbdd3223eee3168938fc54f8f94239dd1b488e8b71ab5",
+          "path": "ZeroParadox/Valuation/LocalFloor.lean",
+          "registry_id": "5bf6ee77-5bd2-4e62-a2b0-43924bbc0de6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "Trichotomy for every partial-function step on every Type implies excluded middle (witnessed at Prop).",
@@ -426380,6 +426748,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp3"
+        },
+        {
+          "blind_reading": "the elements of a normed field with norm at least 1 and less than 2. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.Annulus",
+          "elaborated_type": "(K : Type) → [NontriviallyNormedField K] → Type",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "d2ec6dba-08d2-5e3d-8460-ea0802ddaf96",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 618,
+          "line_sha256": "cf907b193a245a9e5e4bcf5b8a0408a6298bdb406b656eae1c85367efe7642e0",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "e277848f-4340-4adb-899c-77087f3bbafb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "Finite pigeonhole on N: a map sending 0..n into [0,n) repeats a value at two indices i<j<=n.",
@@ -460764,6 +461148,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-Q2-2026-11-16"
+        },
+        {
+          "blind_reading": "the same limit motion of doubling, on the one-point compactification of the reals. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.dblReal",
+          "elaborated_type": "ZeroParadox.Motion (OnePoint ℝ)",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "e3cd031c-af89-5e3e-bcc3-2d1cd5af1858",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 68,
+          "line_sha256": "321ff0c7c1ea7e8336b291c39157d6219a8a50337f7cc54af5554077005c5fd7",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "be70806b-e8eb-4a8a-8f75-3ae66daa19bc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
         },
         {
           "blind_reading": "Any decidable equality on NInf yields WLPO.",
@@ -498014,6 +498414,22 @@
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp1"
         },
         {
+          "blind_reading": "every strict isomorphism from 2-adic doubling to real doubling sends 0 to infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.strictIso_zero_to_infty",
+          "elaborated_type": "∀ (φ : ZeroParadox.dblQ2.StrictIso ZeroParadox.dblReal), φ.hom.toFun ↑0 = OnePoint.infty",
+          "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+          "id": "f6d3f219-249c-5fc6-890a-ad54e4c95d9b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 575,
+          "line_sha256": "9062781e14cc5d00d6bfd963dcd9955c1aeeb762c01fcbaa1ac38a78818b476b",
+          "path": "ZeroParadox/Givens.lean",
+          "registry_id": "089b33bc-a7f5-441e-b5a5-7e07cbc873c1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "A canonical extended-natural ranking: ncard of the points c with TransGen r c a at accessible a, infinity otherwise (classical).",
           "decl": "ZeroParadox.Motion.accHeight",
           "elaborated_type": "{α : Type u} → (α → α → Prop) → α → ℕ∞",
@@ -513694,6 +514110,22 @@
           "run_id": "rc-be7d3578-GroundZero-2026-11-21"
         },
         {
+          "blind_reading": "v followed by 0 then zeros is the same sequence as v followed by zeros. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.zero_branch_same",
+          "elaborated_type": "∀ (v : List (Fin 2)), ZeroParadox.localBotEnd (v ++ [0]) = ZeroParadox.localBotEnd v",
+          "git_blob_id": "d05c1c481ce8f8f31b10418d6d6e80346ca15321",
+          "id": "feb7d026-39ee-5597-a2e9-7ebb66357703",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 207,
+          "line_sha256": "9f2cdfa90f272960e57d4d3c5446726c2cc3b3f012e44fd6273579ef184cb406",
+          "path": "ZeroParadox/Valuation/LocalFloor.lean",
+          "registry_id": "93ec674f-8f1d-4bc9-a09a-7ab7a1d5a1d2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2"
+        },
+        {
           "blind_reading": "for u, v of norm 2, |u^2 - v^2| <= |u - v|. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.HenonTwo.sq_sub_le",
           "elaborated_type": "∀ {u v : ℚ_[2]}, ‖u‖ = 2 → ‖v‖ = 2 → ‖u ^ 2 - v ^ 2‖ ≤ ‖u - v‖",
@@ -522442,6 +522874,39 @@
           "registry_id_reason": "prose location (docstring or section text), not a declaration",
           "run_id": "gate-reconstruct-2026-12-25-b4-new-r1",
           "signature": "ZeroParadox.unique_fp_not_injective_iff : ∀ {α : Type} [Nonempty α], (∀ (f : α → α), (∃! x, f x = x) → ¬Function.Injective f) ↔ Nat.card α = 2 [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.scale_surjective_iff",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5b0cf144e3ed63452d2569b9e763ef78bc3a748ca274e24b104fea6a7b7080d1",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-25. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "f98802d476f7d8c7fe506bc44acd9e851658afbda5d4268085b97d8d53e306d9",
+              "reason": "ordinary, comment wording only; the theorem is unaffected. Confirmed independently by the adversary and prior-art reviewers of this round. Queued for the next batch in the die-table ticket.",
+              "utc": "2026-12-26T01:02:55+00:00"
+            }
+          ],
+          "git_blob_id": "ab437cb8ac8969605eac4db042c366f3354343b4",
+          "id": "gate-reconstruct-2026-12-25-b4-new-r2#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "unsupported superlative (changed text). The description of the Mathlib lemma is right (checked by #check). \"Nearest\" is not backed: a module separated for the I-adic topology (Mathlib IsHausdorff I M) with M <= I M is trivial, with no finite generation and no Jacobson hypothesis (probe N, exit 0). That matches ValBridge more closely, where val is finite off bot and nothing is finitely generated. ORDINARY.",
+          "line": 213,
+          "line_sha256": "5b0cf144e3ed63452d2569b9e763ef78bc3a748ca274e24b104fea6a7b7080d1",
+          "path": "ZeroParadox/Valuation/ScaleBridge.lean",
+          "prose": "Nearest module statement: Nakayama's lemma (Mathlib `Submodule.eq_bot_of_le_smul_of_le_jacobson_bot`), for a finitely generated submodule and an ideal inside the Jacobson radical.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2",
+          "signature": "ZeroParadox.scale_surjective_iff : ∀ {L : Type u_1} [inst : ZeroParadox.ValBridge L], Function.Surjective ZeroParadox.ValBridge.scale ↔ Subsingleton L [propext, Classical.choice, Quot.sound]"
         },
         {
           "decl": "example@L255",
@@ -567180,6 +567645,54 @@
           "run_id": "gate-reconstruct-2026-12-25-b4-new-r1",
           "skipped": [],
           "started_utc": "2026-12-26T00:35:59+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "e8a823d0d8690296ae7f072d29a0bb1a42bcbb06",
+          "diff1_count": 1,
+          "examined": [
+            {
+              "git_blob_id": "675c5fbb17fd072982d340d4808532d4cb28814a",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            },
+            {
+              "git_blob_id": "bbedb7918968a115ebc726262512ea553edad477",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "1a530e0fe7ee64b9f86d98daf157de21c32ebaca",
+              "path": "ZeroParadox/Givens.lean"
+            },
+            {
+              "git_blob_id": "5466455da7b614af2eb097e3e7ebd5caf0cae950",
+              "path": "ZeroParadox/Valuation/IrreversibilityProbe.lean"
+            },
+            {
+              "git_blob_id": "d05c1c481ce8f8f31b10418d6d6e80346ca15321",
+              "path": "ZeroParadox/Valuation/LocalFloor.lean"
+            },
+            {
+              "git_blob_id": "ab437cb8ac8969605eac4db042c366f3354343b4",
+              "path": "ZeroParadox/Valuation/ScaleBridge.lean"
+            },
+            {
+              "git_blob_id": "b286fb40e3a2ae1d7a26559d9e1b08229bf3239c",
+              "path": "ZeroParadox/Valuation/ScaleDepthWitness.lean"
+            }
+          ],
+          "finished_utc": "2026-12-26T01:02:55+00:00",
+          "line_sha256": "e0e77c6d2ae6b38a9f9271f57701762a149c209e9d6d4e185c530033211f7b80",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "fc2d86d7badd8db79159a98ff3465e817e7e25df",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/fc2d86d7badd8db79159a98ff3465e817e7e25df.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-25-b4-new-r2",
+          "skipped": [],
+          "started_utc": "2026-12-26T00:53:24+00:00"
         }
       ],
       "schema_version": "1"
@@ -567860,7 +568373,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8063,
+        "declarations": 8073,
         "files": 323
       },
       "entries": [
@@ -578316,6 +578829,43 @@
             "role": []
           },
           "reason": "die-coalg-1028: motion as a Part x Set coalgebra (Die § XX) and observation as a parameter of a pair (Die § XXI); Tim ruling 2026-10-28",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "08fa6c08-7df7-42d1-8365-951dffe3cf5b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_two_four_indifferent",
+            "short": "q5_two_four_indifferent"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_two_four_indifferent",
+            "short": "q5_two_four_indifferent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -607014,6 +607564,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "21d087ed-8b72-4920-a5d1-d91a638029cf",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_two_pow_tendsto",
+            "short": "q5_two_pow_tendsto"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_two_pow_tendsto",
+            "short": "q5_two_pow_tendsto",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "21d845c3-c87a-4736-a1be-e7b7c6d64b2c",
           "new": {
             "file": "ZeroParadox/Order/HistoryTree.lean",
@@ -621913,6 +622500,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2f0da7a7-136d-43dd-810d-83d68c6ca53d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_no_local_intertwiner",
+            "short": "q5_no_local_intertwiner"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_no_local_intertwiner",
+            "short": "q5_no_local_intertwiner",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -697690,6 +698314,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "71e5bc63-9766-4a23-88e4-988dd0237606",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.residue_order_invariant",
+            "short": "residue_order_invariant"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.residue_order_invariant",
+            "short": "residue_order_invariant",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "71eec22a-fa68-4005-b1e5-4f8a20208d4e",
           "new": {
             "file": "ZeroParadox/Information/AgreementPoint.lean",
@@ -735990,6 +736651,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "93966634-38e8-4e04-8405-c950d34253b0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_not_scaleConj_two_four",
+            "short": "q5_not_scaleConj_two_four"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_not_scaleConj_two_four",
+            "short": "q5_not_scaleConj_two_four",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "93a3fa45-7388-4c01-b246-f1d3bc674fcb",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoSolenoids.lean",
@@ -760058,6 +760756,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a893f43f-6aeb-4218-b0b6-cd469cccf87f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_no_germ_two_four",
+            "short": "q5_no_germ_two_four"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_no_germ_two_four",
+            "short": "q5_no_germ_two_four",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a8976dfa-034b-4f15-89e9-e71b109549e5",
           "new": {
             "file": "ZeroParadox/State/QubitCHSH.lean",
@@ -764238,6 +764973,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "abd51f81-89f3-4ebb-91c1-fc472377e976",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_pow_sub_tendsto_zero",
+            "short": "padic_pow_sub_tendsto_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_pow_sub_tendsto_zero",
+            "short": "padic_pow_sub_tendsto_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "abd8c358-ed83-46cf-8c15-32e55fd0aaef",
           "new": {
             "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
@@ -767946,6 +768718,43 @@
             ]
           },
           "reason": "Choice-free tree_isTree re-proof: new direct-acyclicity infrastructure + tree_acyclic in PadicTree.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "af10dbf3-1098-44fd-acdf-9ed0f53f2355",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.scaleConj_return_times",
+            "short": "scaleConj_return_times"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.scaleConj_return_times",
+            "short": "scaleConj_return_times",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -791811,6 +792620,43 @@
             ]
           },
           "reason": "die-role-charts-1225: the role table of fourteen charts, one theorem per chart, with one-way columns and controls (ZeroParadox/Givens.lean § VII), indexed in DieCannotBe § XXIX and BottomCannotBe § ROLE",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c313bfff-bb05-4c95-a961-bb459518efa5",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.tbFactPrimeFive",
+            "short": "tbFactPrimeFive"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.tbFactPrimeFive",
+            "short": "tbFactPrimeFive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -857399,6 +858245,43 @@
             "role": []
           },
           "reason": "SnapNucleusConstructive: machine-checked IMPOSSIBILITY - no idempotent endomap of ONote has epsilon-number closed points; obstruction is expressive reach (the carrier cannot name the closure), NOT choice",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f92f6cb5-112c-49df-ac35-d7e9d6825833",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_four_pow_tendsto",
+            "short": "q5_four_pow_tendsto"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.q5_four_pow_tendsto",
+            "short": "q5_four_pow_tendsto",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): a topological conjugacy carries the times with c^t -> 1 to times with d^t -> 1, so the order mod p of an integer multiplier is an invariant (one way), and x2, x4 are not conjugate on OnePoint Q_5 nor as germs at 0 of Q_5.",
           "verify": {
             "axioms": null,
             "sorry_free": null
