@@ -753,8 +753,11 @@ private theorem dbl_sinkOf {K : Type} [NontriviallyNormedField K] [ProperSpace K
 /-- `Statement:` let `K` and `L` be proper (closed balls compact) nontrivially normed fields in universe 0, in
 each of which 2 has norm 2 or 1/2. Doubling on `OnePoint K` and on `OnePoint L`, as limit motions, have a
 `StrictIso` with both maps Borel measurable: `2ⁿu ↦ 2ⁿh₀(u)`, `h₀` a Borel isomorphism of `1 ≤ ‖u‖ < 2` in the
-two fields. For `K = L` the identity already is one. Credit: Jenkins and Spallone, arXiv:1011.2451v1,
-Proposition 7.1 (p. 26), use this construction for contracting dilations of two p-adic fields, with `h₀` a
+two fields. The annulus `1 ≤ ‖u‖ < 2` is the wandering set: its images under the powers of doubling are
+disjoint and cover all but two points. For `K = L` the identity already is one. Credit: Bezuglyi and Medynets,
+arXiv:math/0410504v1, proof of Corollary 2.10 (p. 10), state that any two aperiodic smooth Borel automorphisms
+are conjugate, smooth meaning that some Borel set meets every orbit exactly once, as the annulus does here. Jenkins and
+Spallone, arXiv:1011.2451v1, Proposition 7.1 (p. 26), use this construction for contracting dilations of two p-adic fields, with `h₀` a
 homeomorphism. The Borel conjugacy of the two maps, without the limit operator, also follows from Boyle, Buzzi
 and Gómez, arXiv:1405.7155v1, Remark 2.1 (p. 3): two Borel systems, each containing an uncountable wandering
 Borel set, are Borel isomorphic iff they are so modulo wandering sets. -/

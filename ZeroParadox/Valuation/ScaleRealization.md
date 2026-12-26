@@ -10,10 +10,10 @@ Long-form argument and fences for `ZeroParadox/Valuation/ScaleRealization.lean`.
 IsDepthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) : Prop := ∀ n, (S n).valuation = (depths n : ℤ)
 ```
 
-and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* — the
-assertion that lattice motion and 2-adic valuation are the same motion.
+and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* —
+"it" being the hypothesis that the 2-adic valuation of `S n` is the depth index at `n`.
 
-Two things were measured about it on 2026-09-04, both at the artifact.
+Two facts about it.
 
 **It is strictly stronger than what its consumers use.** Four declarations bind it, and they make
 exactly TWO distinct uses of it, which want different things.
@@ -57,8 +57,8 @@ From it, every valuation fact is **derived**:
   depth chain;
 - `realized_tendsto_zero` — convergence to the floor.
 
-⚠ The limit is not the new part. `PadicAttractor.doubling_orbit_tendsto_zero` already gives it for
-every orbit. What is new is the hypothesis that reaches it.
+⚠ The limit itself is `PadicAttractor.doubling_orbit_tendsto_zero`, for every orbit. What this file
+adds is the hypothesis that reaches it.
 
 ## The expansion joint, and why the welded form is not merely too strong
 

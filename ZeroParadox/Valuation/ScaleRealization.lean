@@ -152,7 +152,8 @@ theorem succ_realized_by_doubling :
   ⟨fun n => by show (2 : Q₂) ^ (n + 1) = 2 * 2 ^ n; ring, by norm_num⟩
 
 /-- `Statement:` `WithTop ℤ` has an element strictly below `0`.
-    `Reading:` **CARRIER** — so it is not order-isomorphic to `ℕ∞`; see `ScaleRealization.md`. -/
+    `Reading:` **CARRIER** — this alone does not separate it from `ℕ∞` up to order isomorphism (the CONTROL
+    below); having no least element does (the second `example`). See `ScaleRealization.md`. -/
 theorem withTopInt_has_negative : ∃ z : WithTop ℤ, z < 0 :=
   ⟨((-1 : ℤ) : WithTop ℤ), by exact_mod_cast (by norm_num : (-1 : ℤ) < 0)⟩
 

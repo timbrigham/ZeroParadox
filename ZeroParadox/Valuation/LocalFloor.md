@@ -6,20 +6,20 @@ declarations, the Engineer's Take and the per-declaration glosses.
 ## The discriminator is a nonzero digit
 
 `zero_branch_same` and `one_branch_new` make the file's prose claim checkable: a child's local floor
-is a NEW floor only when the step branches away. Descending 0-ward returns the same floor.
+differs from its parent's only when the step branches away. Descending 0-ward returns the same floor.
 
 > **You only get a different local floor, a point of `End`, if you actually branch away. Going 0-ward is standing still.**
 
 ⚠ **The distinctness is earned, not stipulated.** `localBotEnd` is deliberately NOT injective, so
 `one_branch_new` is a fact about digits rather than about a label. The alternative construction —
-bolt an instantiation counter onto the state and let the index do the work — would prove novelty by
+bolt an instantiation counter onto the state and let the index do the work — would prove distinctness by
 stipulation, and would be exactly as empty as a trivially-inhabited requirements class.
 
 ⚠ **SCOPE, and it is narrower than "branches in general".** The content is about the **0-spine**:
 appending `0` lands on the same end because an all-zero tail is the floor's own tail. `one_branch_new`
 is the single-digit case, and nothing here treats an arbitrary branching pattern.
 
-**What it settles for the framework.** It is about one level only: the local floors
+**Which level this is about.** One level only: the local floors
 `localBotEnd v` of the subtrees of the rooted binary tree `tree` (`ZeroParadox/Valuation/PadicTree.lean`,
 nodes `v : List (Fin 2)`), each a point of `End`, the ends `ℕ → Fin 2`. A child's local floor is a different point
 of `End` exactly when the appended digit is `1` (`one_branch_new`), and the same point when it is `0`
