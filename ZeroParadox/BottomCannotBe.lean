@@ -66,6 +66,7 @@ import ZeroParadox.Valuation.OneWayFlow
 import ZeroParadox.Information.TapeHalting
 import ZeroParadox.Valuation.TowerTape
 import ZeroParadox.Information.StartBit
+import ZeroParadox.Information.ForgetConfirm
 import ZeroParadox.Valuation.TreeNotForced
 import ZeroParadox.Valuation.DoublingAndTree
 import ZeroParadox.Valuation.PadicStillPoint
@@ -1009,6 +1010,10 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 #check @ZeroParadox.exists_lastBit_iff
 -- Statement: the eventually-`false` tapes are `⋃ k, shiftTape k ⁻¹' {⊥}`, ⊥ of `ℕ → Bool`.
 #check @ZeroParadox.eventuallyFalse_eq_iUnion_shift
+-- Statement: under the shift, ⊥ of `ℕ → Bool` steps to itself only; in the reversed motion it does not.
+#check @ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse
+-- Statement: `false` at every position of `S` implies the tape is ⊥ of `ℕ → Bool` iff `S` is every position.
+#check @ZeroParadox.ForgetConfirm.false_on_imp_bot_iff
 -- Statement: they are the local floors `localBotEnd v` read through `tapeIso`; the subtape of each
 -- after `v` is ⊥ of `ℕ → Bool` (`localFloor_subtape_pole_limit`, above).
 -- Reading: returning to a floor is one set.

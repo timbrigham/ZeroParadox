@@ -217,6 +217,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Information/FairCoinLadder.lean` - The fair coin's ladder: timing against a reference tape versus the coin's behaviour
   - ride-along docs: `ZeroParadox/Information/FairCoinLadder.md` - The fair coin's ladder: prior art, directions and fences
 - `ZeroParadox/Information/FinSuppHaar.lean` - Finitely supported translations force the fair coin
+- `ZeroParadox/Information/ForgetConfirm.lean` - Forgetting and confirming: one role read along the step and against it, at the all-`false` tape
+  - ride-along docs: `ZeroParadox/Information/ForgetConfirm.md` - ForgetConfirm: one role read along the step and against it, at the all-`false` tape
 - `ZeroParadox/Information/MaxEntropy.lean` - Maximum entropy: the fair coin, missing information, and incompressible tapes
 - `ZeroParadox/Information/PadicSurprisal.lean` - B3 (pipeline): information surprisal ≡ 2-adic depth at the floor
 - `ZeroParadox/Information/PoleWithinEnsemble.lean` - The never-firing tape inside the firing ensemble
