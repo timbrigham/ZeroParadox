@@ -152,7 +152,8 @@ theorem succ_realized_by_doubling :
   ⟨fun n => by show (2 : Q₂) ^ (n + 1) = 2 * 2 ^ n; ring, by norm_num⟩
 
 /-- `Statement:` `WithTop ℤ` has an element strictly below `0`.
-    `Reading:` **CARRIER** — so it is not order-isomorphic to `ℕ∞`; see `ScaleRealization.md`. -/
+    `Reading:` **CARRIER** — this alone does not separate it from `ℕ∞` up to order isomorphism (the CONTROL
+    below); having no least element does (the second `example`). See `ScaleRealization.md`. -/
 theorem withTopInt_has_negative : ∃ z : WithTop ℤ, z < 0 :=
   ⟨((-1 : ℤ) : WithTop ℤ), by exact_mod_cast (by norm_num : (-1 : ℤ) < 0)⟩
 
@@ -186,8 +187,8 @@ theorem is that the realization makes them advance in lockstep. -/
 /-- **The bridge, with a bank on each side.** The abstract valuation climbs by `n` from its own
     origin (`ScaleBridge.orbit_ne_bot_and_val_free`, no realization anywhere in it), and the metric
     valuation climbs by `n` from ITS own origin (equivariance). Two independent citations; neither
-    conjunct is derived from the other. The origins differ and are never identified — they do not
-    even share a value monoid (`withTopInt_has_negative`). -/
+    conjunct is derived from the other. The origins differ and are never identified: `ℕ∞` and
+    `WithTop ℤ` are not order isomorphic (the second `example` after `withTopInt_has_negative`). -/
 theorem realization_bridges_both_valuations {L : Type*} [ValBridge L] (ρ : L → Q₂)
     (hsemi : Function.Semiconj ρ ValBridge.scale (fun q => 2 * q))
     (x : L) (hxb : x ≠ ValBridge.bot) (hx : ρ x ≠ 0) (n : ℕ) :

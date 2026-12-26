@@ -361,6 +361,8 @@ proved about where choice does work. -/
 -- arXiv:2006.01613v4, Rem. 43.14); dependent choice gives a one-to-one, not-onto self-map
 -- (Prop. 43.12), and the unique fixed point is not in that result.
 #check @ZeroParadox.exists_selfCopyRef_of_infinite
+-- Statement: the same map for an infinite type in every universe.
+#check @ZeroParadox.exists_selfCopyRef_of_infinite_univ
 
 -- The choice fragment is NON-VACUOUS: `Classical.choice` supplies it. Without this, `em_of_choiceFragment`
 -- could be dismissed as an implication with an unsatisfiable hypothesis. Classical by construction —

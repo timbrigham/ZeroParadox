@@ -610,34 +610,134 @@ theorem const_infty_hom : ∃ φ : Motion.Hom dblQ2 dblReal, ∀ x, φ.toFun x =
     obtain ⟨_, _, rfl⟩ := (Part.mem_map_iff _).1 hq
     exact hlandR
 
+/-! ### § II-3b. Where the two ends of a scaling go -/
+
+section Ends
+
+variable {K L : Type*} [NontriviallyNormedField K] [NontriviallyNormedField L] [ProperSpace K]
+  [ProperSpace L]
+
+/-- `Statement:` for `1 < ‖a‖`, `∞` of `OnePoint K` is the limit sink of `lmScale a` off 0 of `K`. -/
+theorem scale_sinkOf_infty {a : K} (ha : a ≠ 0) (h : 1 < ‖a‖) :
+    lmSinkOf (limitMotion (lmScale a ha) (lmScale a ha).continuous) ∞ (OnePoint.some 0) := by
+  refine fun x hx => lm_mem_limitRetraction_iff.2 ?_
+  induction x using OnePoint.rec with
+  | infty =>
+    simp only [Function.iterate_fixed (lm_scale_infty a ha)]
+    exact tendsto_const_nhds
+  | coe z =>
+    have hz : z ≠ 0 := fun e => hx (by rw [e])
+    simp only [lm_scale_iterate_some]
+    refine OnePoint.tendsto_coe_infty.comp ?_
+    rw [coclosedCompact_eq_cocompact, ← Metric.cobounded_eq_cocompact,
+      ← tendsto_norm_atTop_iff_cobounded]
+    simp only [norm_mul, norm_pow]
+    exact (tendsto_pow_atTop_atTop_of_one_lt h).atTop_mul_const (norm_pos_iff.2 hz)
+
+/-- `Statement:` the other chart: for `‖a‖ < 1`, 0 of `K` is the limit sink of `lmScale a` off `∞`. -/
+theorem scale_sinkOf_zero {a : K} (ha : a ≠ 0) (h : ‖a‖ < 1) :
+    lmSinkOf (limitMotion (lmScale a ha) (lmScale a ha).continuous) (OnePoint.some 0) ∞ := by
+  refine fun x hx => lm_mem_limitRetraction_iff.2 ?_
+  induction x using OnePoint.rec with
+  | infty => exact absurd rfl hx
+  | coe z =>
+    exact lm_tendsto_zero_of_field ha
+      (by simpa using (tendsto_pow_atTop_nhds_zero_of_norm_lt_one h).mul_const z)
+
+/-- `Statement:` let `p` be the limit sink of `M` off `q`, `p'` the limit sink of `N` off `q'`, `p ≠ q`, a third
+point in `M`, and `q` its own UP value. An injective strict map (`Motion.Hom`) sends `p` to `p'` and `q`
+to `q'`. One way: it is assumed that the map exists. -/
+theorem injHom_sinkOf {α β : Type*} {M : Motion α} {N : Motion β} (φ : Motion.Hom M N)
+    (hi : Function.Injective φ.toFun) {p q x : α} {p' q' : β} (hpq : p ≠ q) (hxp : x ≠ p) (hxq : x ≠ q)
+    (hM : lmSinkOf M p q) (hq : q ∈ M.up q) (hN : lmSinkOf N p' q') : φ.toFun p = p' ∧ φ.toFun q = q' := by
+  have push : ∀ {y z}, z ∈ M.up y → φ.toFun z ∈ N.up (φ.toFun y) := fun {y z} h => by
+    rw [φ.map_up y]; exact Part.mem_map _ h
+  have hp : φ.toFun p = p' := by
+    by_contra hne
+    have key : ∀ y, y ≠ q → φ.toFun y = q' := fun y hy => by
+      by_contra h
+      exact hne (Part.mem_unique (push (hM y hy)) (hN _ h))
+    exact hxp (hi ((key x hxq).trans (key p hpq).symm))
+  refine ⟨hp, ?_⟩
+  by_contra hc
+  exact hpq (hi (hp.trans (Part.mem_unique (hN _ hc) (push hq))))
+
+/-- `Statement:` let `φ` be an injective strict map from the limit motion of `lmScale a` to that of `lmScale b`,
+`‖a‖ ≠ 1`, `‖b‖ ≠ 1`, on two proper fields. `φ` keeps the two ends (0 to 0, `∞` to `∞`) iff the two norms are on the
+same side of 1, and exchanges them iff they are on opposite sides. `const_infty_hom` shows injectivity is needed. -/
+theorem scale_injHom_ends {a : K} {b : L} (ha : a ≠ 0) (hb : b ≠ 0) (ha1 : ‖a‖ ≠ 1) (hb1 : ‖b‖ ≠ 1)
+    (φ : Motion.Hom (limitMotion (lmScale a ha) (lmScale a ha).continuous)
+      (limitMotion (lmScale b hb) (lmScale b hb).continuous)) (hi : Function.Injective φ.toFun) :
+    ((φ.toFun (OnePoint.some 0) = OnePoint.some 0 ∧ φ.toFun ∞ = ∞) ↔ (1 < ‖a‖ ↔ 1 < ‖b‖)) ∧
+    ((φ.toFun (OnePoint.some 0) = ∞ ∧ φ.toFun ∞ = OnePoint.some 0) ↔ ¬ (1 < ‖a‖ ↔ 1 < ‖b‖)) := by
+  have n0 : (OnePoint.some 0 : OnePoint L) ≠ ∞ := OnePoint.coe_ne_infty 0
+  have m0 : (OnePoint.some 0 : OnePoint K) ≠ ∞ := OnePoint.coe_ne_infty 0
+  have x0 : (OnePoint.some 1 : OnePoint K) ≠ OnePoint.some 0 := fun e =>
+    one_ne_zero (OnePoint.coe_injective e)
+  have xi : (OnePoint.some 1 : OnePoint K) ≠ ∞ := OnePoint.coe_ne_infty 1
+  have fa0 := (lm_isLanding_iff (hg := (lmScale a ha).continuous) (OnePoint.some 0)).2
+    (by rw [lm_scale_some, mul_zero])
+  have fai := (lm_isLanding_iff (hg := (lmScale a ha).continuous) ∞).2 (lm_scale_infty a ha)
+  rcases lt_or_gt_of_ne ha1 with h | h <;> rcases lt_or_gt_of_ne hb1 with k | k
+  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0 x0 xi (scale_sinkOf_zero ha h) fai (scale_sinkOf_zero hb k)
+    simp [h1, h2, not_lt.2 h.le, not_lt.2 k.le]
+  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0 x0 xi (scale_sinkOf_zero ha h) fai (scale_sinkOf_infty hb k)
+    simp [h1, h2, not_lt.2 h.le, k]
+  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0.symm xi x0 (scale_sinkOf_infty ha h) fa0 (scale_sinkOf_zero hb k)
+    simp [h1, h2, h, not_lt.2 k.le]
+  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0.symm xi x0 (scale_sinkOf_infty ha h) fa0 (scale_sinkOf_infty hb k)
+    simp [h1, h2, h, k]
+
+end Ends
+
+/-- `Statement:` every injective strict map from 2-adic to real doubling sends 0 of `ℚ_[2]` to `∞` of `OnePoint ℝ`
+and `∞` of `OnePoint ℚ_[2]` to 0 of ℝ; the case of `scale_injHom_ends` that contains `strictIso_zero_to_infty`. -/
+theorem injHom_dblQ2_dblReal_exchange (φ : Motion.Hom dblQ2 dblReal) (hi : Function.Injective φ.toFun) :
+    φ.toFun (OnePoint.some 0) = ∞ ∧ φ.toFun ∞ = OnePoint.some 0 := by
+  have h2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by simpa using Padic.norm_p (p := 2)
+  exact (scale_injHom_ends two_ne_zero two_ne_zero (by rw [h2]; norm_num) (by norm_num) φ hi).2.2
+    (by rw [h2]; norm_num)
+
+-- Statement: the forward map of a `StrictIso` is such a map.
+example (φ : Motion.StrictIso dblQ2 dblReal) :
+    φ.hom.toFun (OnePoint.some 0) = ∞ ∧ φ.hom.toFun ∞ = OnePoint.some 0 :=
+  injHom_dblQ2_dblReal_exchange φ.hom φ.toEquiv.injective
+
+/-! ### § II-3c. Any two scalings off norm 1 match by a Borel map -/
+
 section BorelMatch
 
 variable {K : Type} [NontriviallyNormedField K]
 
-/-- `1 ≤ ‖u‖ < 2`: a fundamental domain for doubling off 0 when `‖2‖` is 2 or 1/2. -/
-private abbrev Annulus (K : Type) [NontriviallyNormedField K] : Type := {u : K // 1 ≤ ‖u‖ ∧ ‖u‖ < 2}
+/-- `1 ≤ ‖u‖ < r`: a fundamental domain for `lmScale a` off 0 when `‖a‖` is `r` or `r⁻¹`, `1 < r`. -/
+private abbrev ScaleAnnulus (K : Type) [NontriviallyNormedField K] (r : ℝ) : Type :=
+  {u : K // 1 ≤ ‖u‖ ∧ ‖u‖ < r}
 
-/-- `(n, u) ↦ 2ⁿu`, with the two remaining points of `OnePoint K` indexed by `Bool`. -/
-private def annulusChart (K : Type) [NontriviallyNormedField K] : (ℤ × Annulus K) ⊕ Bool → OnePoint K
-  | .inl p => OnePoint.some (2 ^ p.1 * p.2.1)
+/-- `(n, u) ↦ aⁿu`, with the two remaining points of `OnePoint K` indexed by `Bool`. -/
+private def scaleChart (a : K) (r : ℝ) : (ℤ × ScaleAnnulus K r) ⊕ Bool → OnePoint K
+  | .inl p => OnePoint.some (a ^ p.1 * p.2.1)
   | .inr true => ∞
   | .inr false => OnePoint.some 0
 
-private theorem two_ne_zero_of_norm (h2 : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹) : (2 : K) ≠ 0 :=
-  norm_ne_zero_iff.1 (by rcases h2 with h | h <;> rw [h] <;> norm_num)
+private theorem scale_radius {a : K} (h0 : a ≠ 0) (h : ‖a‖ ≠ 1) :
+    ∃ r : ℝ, 1 < r ∧ (‖a‖ = r ∨ ‖a‖ = r⁻¹) := by
+  rcases lt_or_gt_of_ne h with h | h
+  · exact ⟨‖a‖⁻¹, (one_lt_inv₀ (norm_pos_iff.2 h0)).2 h, .inr (inv_inv _).symm⟩
+  · exact ⟨‖a‖, h, .inl rfl⟩
 
-private theorem zpow_shell_le {a b : ℤ} {x y : ℝ} (hx : x < 2) (hy : 1 ≤ y)
-    (e : (2 : ℝ) ^ a * x = 2 ^ b * y) : b ≤ a := by
-  have hb : (2 : ℝ) ^ b ≤ 2 ^ b * y := le_mul_of_one_le_right (by positivity) hy
-  have ha : (2 : ℝ) ^ a * x < 2 ^ (a + 1) := by
-    rw [zpow_add_one₀ two_ne_zero]; exact mul_lt_mul_of_pos_left hx (by positivity)
-  exact Int.lt_add_one_iff.1 ((zpow_lt_zpow_iff_right₀ one_lt_two).1 (hb.trans_lt (e ▸ ha)))
+private theorem zpow_shell_le_of {r : ℝ} (hr : 1 < r) {a b : ℤ} {x y : ℝ} (hx : x < r) (hy : 1 ≤ y)
+    (e : r ^ a * x = r ^ b * y) : b ≤ a := by
+  have r0 : 0 < r := by linarith
+  have hb : r ^ b ≤ r ^ b * y := le_mul_of_one_le_right (by positivity) hy
+  have ha : r ^ a * x < r ^ (a + 1) := by
+    rw [zpow_add_one₀ r0.ne']; exact mul_lt_mul_of_pos_left hx (by positivity)
+  exact Int.lt_add_one_iff.1 ((zpow_lt_zpow_iff_right₀ hr).1 (hb.trans_lt (e ▸ ha)))
 
-private theorem annulusChart_bijective (h2 : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹) :
-    Function.Bijective (annulusChart K) := by
-  have h20 := two_ne_zero_of_norm h2
-  have hne : ∀ p : ℤ × Annulus K, (2 : K) ^ p.1 * p.2.1 ≠ 0 := fun p =>
-    mul_ne_zero (zpow_ne_zero _ h20) (norm_pos_iff.1 (by linarith [p.2.2.1]))
+private theorem scaleChart_bijective {a : K} {r : ℝ} (hr : 1 < r) (ha : a ≠ 0)
+    (h2 : ‖a‖ = r ∨ ‖a‖ = r⁻¹) : Function.Bijective (scaleChart a r) := by
+  have r0 : 0 < r := by linarith
+  have hne : ∀ p : ℤ × ScaleAnnulus K r, a ^ p.1 * p.2.1 ≠ 0 := fun p =>
+    mul_ne_zero (zpow_ne_zero _ ha) (norm_pos_iff.1 (by linarith [p.2.2.1]))
   constructor
   · rintro (⟨n, u⟩ | _ | _) (⟨m, v⟩ | _ | _) h <;> try first
       | rfl
@@ -645,58 +745,59 @@ private theorem annulusChart_bijective (h2 : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖
       | exact absurd h (OnePoint.infty_ne_coe _)
       | exact absurd (OnePoint.coe_injective h) (hne _)
       | exact absurd (OnePoint.coe_injective h).symm (hne _)
-    have h' : (2 : K) ^ n * u.1 = 2 ^ m * v.1 := OnePoint.coe_injective h
+    have h' : a ^ n * u.1 = a ^ m * v.1 := OnePoint.coe_injective h
     have hn := congrArg norm h'
     simp only [norm_mul, norm_zpow] at hn
     obtain rfl : n = m := by
       rcases h2 with e | e <;> rw [e] at hn
-      · exact le_antisymm (zpow_shell_le v.2.2 u.2.1 hn.symm) (zpow_shell_le u.2.2 v.2.1 hn)
+      · exact le_antisymm (zpow_shell_le_of hr v.2.2 u.2.1 hn.symm) (zpow_shell_le_of hr u.2.2 v.2.1 hn)
       · rw [inv_zpow', inv_zpow'] at hn
-        have := zpow_shell_le v.2.2 u.2.1 hn.symm
-        have := zpow_shell_le u.2.2 v.2.1 hn
+        have := zpow_shell_le_of hr v.2.2 u.2.1 hn.symm
+        have := zpow_shell_le_of hr u.2.2 v.2.1 hn
         omega
-    rw [Subtype.ext (mul_left_cancel₀ (zpow_ne_zero _ h20) h')]
+    rw [Subtype.ext (mul_left_cancel₀ (zpow_ne_zero _ ha) h')]
   · intro z
     induction z using OnePoint.rec with
     | infty => exact ⟨.inr true, rfl⟩
     | coe x =>
       by_cases hx : x = 0
       · exact ⟨.inr false, by rw [hx]; rfl⟩
-      obtain ⟨n, h1, h3⟩ := exists_mem_Ico_zpow (norm_pos_iff.2 hx) (one_lt_two (α := ℝ))
-      obtain ⟨m, hm⟩ : ∃ m : ℤ, ‖(2 : K) ^ m‖ = 2 ^ n := by
+      obtain ⟨n, h1, h3⟩ := exists_mem_Ico_zpow (norm_pos_iff.2 hx) hr
+      obtain ⟨m, hm⟩ : ∃ m : ℤ, ‖a ^ m‖ = r ^ n := by
         rcases h2 with e | e
         · exact ⟨n, by rw [norm_zpow, e]⟩
         · exact ⟨-n, by rw [norm_zpow, e, inv_zpow', neg_neg]⟩
-      have hp : (0 : ℝ) < 2 ^ n := by positivity
-      refine ⟨.inl (m, ⟨x / 2 ^ m, ?_, ?_⟩),
-        congrArg OnePoint.some (mul_div_cancel₀ x (zpow_ne_zero m h20))⟩
+      have hp : (0 : ℝ) < r ^ n := by positivity
+      refine ⟨.inl (m, ⟨x / a ^ m, ?_, ?_⟩),
+        congrArg OnePoint.some (mul_div_cancel₀ x (zpow_ne_zero m ha))⟩
       · rwa [norm_div, hm, le_div_iff₀ hp, one_mul]
-      · rwa [norm_div, hm, div_lt_iff₀ hp, mul_comm, ← zpow_add_one₀ two_ne_zero]
+      · rwa [norm_div, hm, div_lt_iff₀ hp, mul_comm, ← zpow_add_one₀ r0.ne']
 
-private theorem lmScale_annulusChart (h2 : (2 : K) ≠ 0) (s : (ℤ × Annulus K) ⊕ Bool) :
-    lmScale 2 h2 (annulusChart K s) = annulusChart K (s.map (fun p => (p.1 + 1, p.2)) id) := by
+private theorem lmScale_scaleChart {a : K} (r : ℝ) (ha : a ≠ 0) (s : (ℤ × ScaleAnnulus K r) ⊕ Bool) :
+    lmScale a ha (scaleChart a r s) = scaleChart a r (s.map (fun p => (p.1 + 1, p.2)) id) := by
   rcases s with p | _ | _
-  · show lmScale 2 h2 (OnePoint.some _) = OnePoint.some _
-    rw [lm_scale_some, zpow_add_one₀ h2]; ring_nf
-  · exact (lm_scale_some _ h2 0).trans (by rw [mul_zero]; rfl)
-  · exact lm_scale_infty _ h2
+  · show lmScale a ha (OnePoint.some _) = OnePoint.some _
+    rw [lm_scale_some, zpow_add_one₀ ha]; ring_nf
+  · exact (lm_scale_some _ ha 0).trans (by rw [mul_zero]; rfl)
+  · exact lm_scale_infty _ ha
 
 /-- The chart is a Borel isomorphism, by Lusin–Souslin (`Measurable.measurableEmbedding`). -/
-private theorem annulusChart_measurableEmbedding [CompleteSpace K]
+private theorem scaleChart_measurableEmbedding [CompleteSpace K]
     [TopologicalSpace.SeparableSpace K] [MeasurableSpace K] [BorelSpace K]
     [MeasurableSpace (OnePoint K)] [BorelSpace (OnePoint K)]
-    (h2 : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹) : StandardBorelSpace (Annulus K) ∧
-      ¬ Countable (Annulus K) ∧ MeasurableEmbedding (annulusChart K) := by
+    {a : K} {r : ℝ} (hr : 1 < r) (ha : a ≠ 0) (h2 : ‖a‖ = r ∨ ‖a‖ = r⁻¹) :
+    StandardBorelSpace (ScaleAnnulus K r) ∧ ¬ Countable (ScaleAnnulus K r) ∧
+      MeasurableEmbedding (scaleChart a r) := by
   have : SecondCountableTopology K := UniformSpace.secondCountable_of_separable K
-  have hs : MeasurableSet {u : K | 1 ≤ ‖u‖ ∧ ‖u‖ < 2} :=
+  have hs : MeasurableSet {u : K | 1 ≤ ‖u‖ ∧ ‖u‖ < r} :=
     (measurableSet_le measurable_const measurable_norm).inter
       (measurableSet_lt measurable_norm measurable_const)
-  have : StandardBorelSpace (Annulus K) := hs.standardBorel
-  have hb := annulusChart_bijective h2
-  have hm : Measurable fun p : ℤ × Annulus K => (2 : K) ^ p.1 * p.2.1 :=
+  have : StandardBorelSpace (ScaleAnnulus K r) := hs.standardBorel
+  have hb := scaleChart_bijective hr ha h2
+  have hm : Measurable fun p : ℤ × ScaleAnnulus K r => a ^ p.1 * p.2.1 :=
     measurable_from_prod_countable_right fun n =>
-      show Measurable fun u : Annulus K => (2 : K) ^ n * u.1 from measurable_subtype_coe.const_mul _
-  have he : MeasurableEmbedding fun p => annulusChart K (.inl p) :=
+      show Measurable fun u : ScaleAnnulus K r => a ^ n * u.1 from measurable_subtype_coe.const_mul _
+  have he : MeasurableEmbedding fun p => scaleChart a r (.inl p) :=
     OnePoint.isOpenEmbedding_coe.measurableEmbedding.comp (hm.measurableEmbedding fun p q h =>
       Sum.inl_injective (hb.1 (congrArg OnePoint.some h)))
   refine ⟨this, fun _ => ?_, hb.1, measurable_fun_sum he.measurable (measurable_of_countable _),
@@ -705,11 +806,20 @@ private theorem annulusChart_measurableEmbedding [CompleteSpace K]
     exact absurd (Cardinal.mk_le_aleph0_iff.2 (OnePoint.coe_injective (X := K)).countable)
       (not_le.2 (Cardinal.aleph0_lt_continuum.trans_le
         (continuum_le_cardinal_of_nontriviallyNormedField K)))
-  · have e : annulusChart K '' s = (fun p => annulusChart K (.inl p)) '' (Sum.inl ⁻¹' s) ∪
-        (fun b => annulusChart K (.inr b)) '' (Sum.inr ⁻¹' s) := by
+  · have e : scaleChart a r '' s = (fun p => scaleChart a r (.inl p)) '' (Sum.inl ⁻¹' s) ∪
+        (fun b => scaleChart a r (.inr b)) '' (Sum.inr ⁻¹' s) := by
       ext x; simp only [Set.mem_image, Set.mem_union, Set.mem_preimage, Sum.exists]
     rw [e]
     exact (he.measurableSet_image.2 (measurable_inl hs)).union (Set.toFinite _).measurableSet
+
+/-- One of the two fixed points is the limit sink of `lmScale a`, off the other. -/
+private theorem scaleChart_sinkOf [ProperSpace K] {a : K} {r : ℝ} (hr : 1 < r) (ha : a ≠ 0)
+    (h2 : ‖a‖ = r ∨ ‖a‖ = r⁻¹) :
+    ∃ b, lmSinkOf (limitMotion (lmScale a ha) (lmScale a ha).continuous)
+      (scaleChart a r (.inr b)) (scaleChart a r (.inr !b)) := by
+  rcases h2 with h | h
+  · exact ⟨true, scale_sinkOf_infty ha (h ▸ hr)⟩
+  · exact ⟨false, scale_sinkOf_zero ha (h ▸ inv_lt_one_of_one_lt₀ hr)⟩
 
 end BorelMatch
 
@@ -723,72 +833,51 @@ private theorem upStrict_of_sinks {α β : Type} {M : Motion α} {N : Motion β}
   · rw [Part.eq_some_iff.2 (hN (f x) fun h => hx (hf (h.trans hq.symm))),
       Part.eq_some_iff.2 (hM x hx), Part.map_some, hp]
 
-/-- One of the two fixed points is the limit sink of doubling, off the other. -/
-private theorem dbl_sinkOf {K : Type} [NontriviallyNormedField K] [ProperSpace K]
-    (h2 : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹) (k : (2 : K) ≠ 0) :
-    ∃ b, lmSinkOf (limitMotion (lmScale 2 k) (lmScale 2 k).continuous)
-      (annulusChart K (.inr b)) (annulusChart K (.inr !b)) := by
-  rcases h2 with h | h
-  · refine ⟨true, fun x hx => lm_mem_limitRetraction_iff.2 ?_⟩
-    induction x using OnePoint.rec with
-    | infty =>
-      simp only [Function.iterate_fixed (lm_scale_infty (2 : K) k)]
-      exact tendsto_const_nhds
-    | coe z =>
-      have hz : z ≠ 0 := fun e => hx (by rw [e]; rfl)
-      simp only [lm_scale_iterate_some]
-      refine OnePoint.tendsto_coe_infty.comp ?_
-      rw [coclosedCompact_eq_cocompact, ← Metric.cobounded_eq_cocompact,
-        ← tendsto_norm_atTop_iff_cobounded]
-      simp only [norm_mul, norm_pow, h]
-      exact (tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const (norm_pos_iff.2 hz)
-  · refine ⟨false, fun x hx => lm_mem_limitRetraction_iff.2 ?_⟩
-    induction x using OnePoint.rec with
-    | infty => exact absurd rfl hx
-    | coe z =>
-      refine lm_tendsto_zero_of_field k ?_
-      simpa using (tendsto_pow_atTop_nhds_zero_of_norm_lt_one
-        (show ‖(2 : K)‖ < 1 by rw [h]; norm_num)).mul_const z
-
-/-- `Statement:` let `K` and `L` be proper (closed balls compact) nontrivially normed fields in universe 0, in
-each of which 2 has norm 2 or 1/2. Doubling on `OnePoint K` and on `OnePoint L`, as limit motions, have a
-`StrictIso` with both maps Borel measurable: `2ⁿu ↦ 2ⁿh₀(u)`, `h₀` a Borel isomorphism of `1 ≤ ‖u‖ < 2` in the
-two fields. For `K = L` the identity already is one. Credit: Jenkins and Spallone, arXiv:1011.2451v1,
-Proposition 7.1 (p. 26), use this construction for contracting dilations of two p-adic fields, with `h₀` a
-homeomorphism. The Borel conjugacy of the two maps, without the limit operator, also follows from Boyle, Buzzi
-and Gómez, arXiv:1405.7155v1, Remark 2.1 (p. 3): two Borel systems, each containing an uncountable wandering
-Borel set, are Borel isomorphic iff they are so modulo wandering sets. -/
-theorem exists_borel_strictIso_dbl {K L : Type} [NontriviallyNormedField K]
-    [NontriviallyNormedField L] [ProperSpace K] [ProperSpace L] (hK : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹)
-    (hL : ‖(2 : L)‖ = 2 ∨ ‖(2 : L)‖ = 2⁻¹) (kK : (2 : K) ≠ 0) (kL : (2 : L) ≠ 0) :
-    ∃ φ : Motion.StrictIso (limitMotion (lmScale 2 kK) (lmScale 2 kK).continuous)
-        (limitMotion (lmScale 2 kL) (lmScale 2 kL).continuous),
+/-- `Statement:` let `K` and `L` be proper (closed balls compact) nontrivially normed fields in universe 0, and `a` of
+`K`, `b'` of `L` nonzero with norm different from 1. The limit motions of `lmScale a` on `OnePoint K` and of
+`lmScale b'` on `OnePoint L` have a `StrictIso` with both maps Borel measurable: `aⁿu ↦ b'ⁿh₀(u)`, `h₀` a Borel
+isomorphism of the annuli `1 ≤ ‖u‖ < r`, where `r` is, in each field, the larger of the multiplier's norm and its
+inverse. The annulus is the wandering set: its images under the powers of the multiplier are disjoint and cover all
+but two points. Which end goes where is `scale_injHom_ends`. Credit: Bezuglyi and Medynets,
+arXiv:math/0410504v1, proof of Corollary 2.10 (p. 10), state that any two aperiodic smooth Borel automorphisms
+are conjugate, smooth meaning that some Borel set meets every orbit exactly once, as the annulus does here off 0 and
+`∞`, the two fixed points. Jenkins and Spallone, arXiv:1011.2451v1, Proposition 7.1 (p. 26), use this construction for
+contracting dilations of two p-adic fields, with `h₀` a homeomorphism. The Borel conjugacy of the two maps, without the limit operator, also follows from
+Boyle, Buzzi and Gómez, arXiv:1405.7155v1, Remark 2.1 (p. 3): two Borel systems, each containing an uncountable
+wandering Borel set, are Borel isomorphic iff they are so modulo wandering sets. -/
+theorem exists_borel_strictIso_scale {K L : Type} [NontriviallyNormedField K]
+    [NontriviallyNormedField L] [ProperSpace K] [ProperSpace L] {a : K} {b' : L} (kK : a ≠ 0) (kL : b' ≠ 0)
+    (hK1 : ‖a‖ ≠ 1) (hL1 : ‖b'‖ ≠ 1) :
+    ∃ φ : Motion.StrictIso (limitMotion (lmScale a kK) (lmScale a kK).continuous)
+        (limitMotion (lmScale b' kL) (lmScale b' kL).continuous),
       @Measurable _ _ (borel _) (borel _) φ.hom.toFun ∧
       @Measurable _ _ (borel _) (borel _) φ.inv.toFun := by
+  obtain ⟨r, hr, hK⟩ := scale_radius kK hK1
+  obtain ⟨t, ht, hL⟩ := scale_radius kL hL1
   borelize K L (OnePoint K) (OnePoint L)
-  obtain ⟨_, uK, mK⟩ := annulusChart_measurableEmbedding hK
-  obtain ⟨_, uL, mL⟩ := annulusChart_measurableEmbedding hL
-  obtain ⟨b, sK⟩ := dbl_sinkOf hK kK
-  obtain ⟨c, sL⟩ := dbl_sinkOf hL kL
-  let cK := Equiv.ofBijective _ (annulusChart_bijective hK)
-  let cL := Equiv.ofBijective _ (annulusChart_bijective hL)
-  let e : (ℤ × Annulus K) ⊕ Bool ≃ᵐ (ℤ × Annulus L) ⊕ Bool :=
+  obtain ⟨_, uK, mK⟩ := scaleChart_measurableEmbedding hr kK hK
+  obtain ⟨_, uL, mL⟩ := scaleChart_measurableEmbedding ht kL hL
+  obtain ⟨b, sK⟩ := scaleChart_sinkOf hr kK hK
+  obtain ⟨c, sL⟩ := scaleChart_sinkOf ht kL hL
+  let cK := Equiv.ofBijective _ (scaleChart_bijective hr kK hK)
+  let cL := Equiv.ofBijective _ (scaleChart_bijective ht kL hL)
+  let e : (ℤ × ScaleAnnulus K r) ⊕ Bool ≃ᵐ (ℤ × ScaleAnnulus L t) ⊕ Bool :=
     ((MeasurableEquiv.refl ℤ).prodCongr (PolishSpace.measurableEquivOfNotCountable uK uL)).sumCongr
       ⟨Equiv.swap b c, measurable_of_countable _, measurable_of_countable _⟩
   let φ : OnePoint K ≃ OnePoint L := cK.symm.trans (e.toEquiv.trans cL)
-  have hφ : ∀ s, φ (annulusChart _ s) = annulusChart _ (e s) := fun s =>
-    congrArg (fun t => cL (e t)) (cK.symm_apply_apply s)
-  have step : ∀ z, φ (lmScale 2 kK z) = lmScale 2 kL (φ z) := fun z => by
-    obtain ⟨s, rfl⟩ := (annulusChart_bijective hK).2 z
-    rw [lmScale_annulusChart, hφ, hφ, lmScale_annulusChart]
+  have hφ : ∀ s, φ (scaleChart a r s) = scaleChart b' t (e s) := fun s =>
+    congrArg (fun x => cL (e x)) (cK.symm_apply_apply s)
+  have step : ∀ z, φ (lmScale a kK z) = lmScale b' kL (φ z) := fun z => by
+    obtain ⟨s, rfl⟩ := (scaleChart_bijective hr kK hK).2 z
+    rw [lmScale_scaleChart, hφ, hφ, lmScale_scaleChart]
     rcases s with _ | _ <;> rfl
-  have hp : φ (annulusChart K (.inr b)) = annulusChart L (.inr c) :=
-    (hφ _).trans (congrArg (fun d => annulusChart L (.inr d)) (Equiv.swap_apply_left b c))
-  have hq : φ (annulusChart K (.inr !b)) = annulusChart L (.inr !c) :=
-    (hφ _).trans (congrArg (fun d => annulusChart L (.inr d))
+  have hp : φ (scaleChart a r (.inr b)) = scaleChart b' t (.inr c) :=
+    (hφ _).trans (congrArg (fun d => scaleChart b' t (.inr d)) (Equiv.swap_apply_left b c))
+  have hq : φ (scaleChart a r (.inr !b)) = scaleChart b' t (.inr !c) :=
+    (hφ _).trans (congrArg (fun d => scaleChart b' t (.inr d))
       ((by decide : ∀ b c : Bool, Equiv.swap b c (!b) = !c) b c))
-  have fK := (lm_isLanding_iff (hg := (lmScale 2 kK).continuous) _).2 (lmScale_annulusChart kK (.inr !b))
-  have fL := (lm_isLanding_iff (hg := (lmScale 2 kL).continuous) _).2 (lmScale_annulusChart kL (.inr !c))
+  have fK := (lm_isLanding_iff (hg := (lmScale a kK).continuous) _).2 (lmScale_scaleChart r kK (.inr !b))
+  have fL := (lm_isLanding_iff (hg := (lmScale b' kL).continuous) _).2 (lmScale_scaleChart t kL (.inr !c))
   refine ⟨⟨⟨φ, ?_, upStrict_of_sinks _ sK fK sL fL hp hq φ.injective⟩,
     ⟨φ.symm, ?_, upStrict_of_sinks _ sL fL sK fK (φ.symm_apply_eq.2 hp.symm)
       (φ.symm_apply_eq.2 hq.symm) φ.symm.injective⟩,
@@ -798,10 +887,34 @@ theorem exists_borel_strictIso_dbl {K L : Type} [NontriviallyNormedField K]
     exact φ.symm_apply_eq.2 ((congrArg _ (φ.apply_symm_apply a)).symm.trans (step _).symm)
   · exact fun s hs => by
       have := mK.measurableSet_image.2 (e.measurable (mL.measurable hs))
-      rwa [show annulusChart _ '' _ = _ from cK.image_eq_preimage_symm _] at this
+      rwa [show scaleChart _ _ '' _ = _ from cK.image_eq_preimage_symm _] at this
   · exact fun s hs => by
       have := mL.measurableSet_image.2 (e.symm.measurable (mK.measurable hs))
-      rwa [show annulusChart _ '' _ = _ from cL.image_eq_preimage_symm _] at this
+      rwa [show scaleChart _ _ '' _ = _ from cL.image_eq_preimage_symm _] at this
+
+-- Statement: tripling on `OnePoint ℚ_[3]` and doubling on `OnePoint ℝ`, a pair `exists_borel_strictIso_dbl` does not
+-- reach.
+example : ∃ φ : Motion.StrictIso
+    (limitMotion (lmScale (3 : ℚ_[3]) three_ne_zero) (lmScale (3 : ℚ_[3]) three_ne_zero).continuous) dblReal,
+    @Measurable _ _ (borel _) (borel _) φ.hom.toFun ∧ @Measurable _ _ (borel _) (borel _) φ.inv.toFun :=
+  exists_borel_strictIso_scale three_ne_zero two_ne_zero
+    (by have h : ‖(3 : ℚ_[3])‖ = 3⁻¹ := by simpa using Padic.norm_p (p := 3)
+        rw [h]; norm_num) (by norm_num)
+
+/-- `Statement:` doubling on `OnePoint K` and on `OnePoint L`, as limit motions, have a `StrictIso` with both maps
+Borel measurable, for proper nontrivially normed fields `K` and `L` in universe 0, in each of which 2 has norm 2 or
+1/2: the case `a = 2`, `b' = 2` of `exists_borel_strictIso_scale`, where the credit is. For `K = L` the identity
+already is one. -/
+theorem exists_borel_strictIso_dbl {K L : Type} [NontriviallyNormedField K]
+    [NontriviallyNormedField L] [ProperSpace K] [ProperSpace L] (hK : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹)
+    (hL : ‖(2 : L)‖ = 2 ∨ ‖(2 : L)‖ = 2⁻¹) (kK : (2 : K) ≠ 0) (kL : (2 : L) ≠ 0) :
+    ∃ φ : Motion.StrictIso (limitMotion (lmScale 2 kK) (lmScale 2 kK).continuous)
+        (limitMotion (lmScale 2 kL) (lmScale 2 kL).continuous),
+      @Measurable _ _ (borel _) (borel _) φ.hom.toFun ∧
+      @Measurable _ _ (borel _) (borel _) φ.inv.toFun := by
+  have h1 : ∀ {F : Type} [NontriviallyNormedField F], ‖(2 : F)‖ = 2 ∨ ‖(2 : F)‖ = 2⁻¹ → ‖(2 : F)‖ ≠ 1 :=
+    fun h => by rcases h with h | h <;> rw [h] <;> norm_num
+  exact exists_borel_strictIso_scale kK kL (h1 hK) (h1 hL)
 
 /-- `Statement:` some `StrictIso` from 2-adic to real doubling has both maps Borel measurable (Borel
 σ-algebras of `OnePoint ℚ_[2]` and `OnePoint ℝ`), the case `K = ℚ_[2]`, `L = ℝ` of
@@ -2091,15 +2204,21 @@ open ZeroParadox
 #print axioms no_homeoIso_dblQ2_dblReal
 #print axioms strictIso_zero_to_infty
 #print axioms const_infty_hom
-#print axioms Annulus
-#print axioms annulusChart
-#print axioms two_ne_zero_of_norm
-#print axioms zpow_shell_le
-#print axioms annulusChart_bijective
-#print axioms lmScale_annulusChart
-#print axioms annulusChart_measurableEmbedding
+#print axioms scale_sinkOf_infty
+#print axioms scale_sinkOf_zero
+#print axioms injHom_sinkOf
+#print axioms scale_injHom_ends
+#print axioms injHom_dblQ2_dblReal_exchange
+#print axioms ScaleAnnulus
+#print axioms scaleChart
+#print axioms scale_radius
+#print axioms zpow_shell_le_of
+#print axioms scaleChart_bijective
+#print axioms lmScale_scaleChart
+#print axioms scaleChart_measurableEmbedding
+#print axioms scaleChart_sinkOf
 #print axioms upStrict_of_sinks
-#print axioms dbl_sinkOf
+#print axioms exists_borel_strictIso_scale
 #print axioms exists_borel_strictIso_dbl
 #print axioms dblQ2_dblReal_borel_not_homeo
 #print axioms q2_GMinMax

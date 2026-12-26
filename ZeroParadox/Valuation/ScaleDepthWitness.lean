@@ -31,9 +31,9 @@ open ZPSemilattice
 
 /-! ## § I. The family
 
-⚠ **The valuation fact is NOT new here.** `ZeroParadox/Valuation/InfinitudeFloor.lean` proves
-`two_pow_valuation` — the same statement, on the same carrier — and this file consumes it rather than
-reproving it. What is and is not new, and the axiom-footprint fence, are in
+⚠ **The valuation fact is consumed, not proved here.** `ZeroParadox/Valuation/InfinitudeFloor.lean` proves
+`two_pow_valuation` — the same statement, on the same carrier. What is stated elsewhere, and the
+axiom-footprint fence, are in
 `ZeroParadox/Valuation/ScaleDepthWitness.md`, beside this file. -/
 
 /-- The powers of two, as a `Q₂` sequence. -/
@@ -77,8 +77,7 @@ theorem depthId_isStrictStateSequence : IsStrictStateSequence (fun n : ℕ => n)
    fun n => by show n ≠ n + 1; omega⟩
 
 /-- With both sides in hand, ZP-I's own bridge yields its geometric bound, so `t_iz_cauchy` applies.
-    ⚠ The LIMIT is not the new part — `PadicAttractor.doubling_orbit_tendsto_zero` already gives it
-    for every orbit. What this routing shows is that ZP-I's hypotheses suffice to reach it. -/
+    ⚠ The limit itself is `PadicAttractor.doubling_orbit_tendsto_zero`, for every orbit. What this routing shows is that ZP-I's hypotheses suffice to reach it. -/
 theorem scaleChain_tendsto_zero :
     Filter.Tendsto scaleChain Filter.atTop (nhds 0) :=
   t_iz_cauchy scaleChain
@@ -87,9 +86,9 @@ theorem scaleChain_tendsto_zero :
 
 /-! ## § IV. NO-GO gauge — being a depth chain buys NOTHING about motion
 
-The file this witnesses retracted *"because there is no top element, the chain cannot stop"* and
-replaced it with a gauge showing a constant sequence that never moves. The same fence is owed here,
-because a family that DOES move invites that reading again. The constant sequence `1` is a perfectly
+Having no top element does not make a chain move (the constant-sequence gauge in
+`SemilatticeInstance.lean`). The same fence is owed here, because a family that DOES move invites the
+opposite reading. The constant sequence `1` is a perfectly
 good depth chain, at depth `0` forever; what it fails is strictness, which lives on the LATTICE side.
 ⚠ The strictness half restates an anonymous `example` in `SemilatticeInstance.lean`; it is named here
 only because the `Q₂` conjunct has to be stated somewhere. -/

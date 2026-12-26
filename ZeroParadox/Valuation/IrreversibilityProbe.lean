@@ -130,7 +130,8 @@ private theorem fin_unique_fp_bijective (n : ℕ) :
 /-- `Statement:` on a nonempty type of any size, every self-map with a unique fixed point is non-injective iff
 the type has exactly two points. At the other sizes the witness is a permutation: fix one point and derange the
 rest, here by a rotation, or on an infinite type by swapping two copies of it (`exists_derangement_of_nontrivial`,
-cited in `ZeroParadox/Computability/SelfCopyPrice.md`, is that step for any type with two points). Counted, these
+in google-deepmind/formal-papers, is that step for any type with at least two points; commit and file in
+`ZeroParadox/Computability/SelfCopyPrice.md`). Counted, these
 permutations are the rencontres numbers with one fixed point, `h(n,1) = n·h(n-1,0)` (Navarrete,
 arXiv:1610.01987, § 6, p. 11); for `n ≥ 1` that is zero only at `n = 2` (Mathlib `numDerangements_one`,
 `numDerangements_add_two`). -/

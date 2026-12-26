@@ -196,10 +196,10 @@ example : ¬ Function.Surjective (prependEnd [1]) := fun h => by
 
 /-! ## § The discriminator is a nonzero digit — descending 0-ward is standing still
 
-The two theorems below make the prose claim above checkable: a child's local floor is NEW only when
-the step branches away. ⚠ The distinctness is **earned, not stipulated** — `localBotEnd` is
+The two theorems below make the prose claim above checkable: a child's local floor differs from its
+parent's only when the step branches away. ⚠ The distinctness is **earned, not stipulated** — `localBotEnd` is
 deliberately NOT injective. ⚠ Scope is the **0-spine**, not branching in general. Prior art
-(`Nat.ofDigits_append`, `Turing.ListBlank`, Cobos & Navas) and what it settles:
+(`Nat.ofDigits_append`, `Turing.ListBlank`, Cobos & Navas) and the level this is about:
 `ZeroParadox/Valuation/LocalFloor.md`. -/
 
 /-- `Statement:` the 0-branch gives back the SAME local floor: `localBotEnd (v ++ [0]) = localBotEnd v`.

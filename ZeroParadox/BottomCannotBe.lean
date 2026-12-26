@@ -616,6 +616,8 @@ example (k : ℕ) : ∀ n, Nat.Partrec.Code.eval (Nat.Partrec.Code.const k) n =
 -- Statement: a type `α : Type` (universe 0) is infinite iff it carries a self-map that is one-to-one, not onto, and has
 -- exactly one fixed point (`SelfCopyRef`).
 #check @ZeroParadox.infinite_iff_exists_selfCopyRef
+-- Statement: the same for a type in every universe.
+#check @ZeroParadox.infinite_iff_exists_selfCopyRef_univ
 -- Statement: `boundaryDouble` on the tree boundary `End` is such a map (`SelfCopyRef boundaryDouble`).
 -- That its one fixed point is the all-zeros end `botEnd`, ⊥ of `End` (§ ROLE), is the next two lines.
 #check @ZeroParadox.boundaryDouble_selfCopyRef

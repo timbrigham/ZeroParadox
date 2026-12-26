@@ -1,4 +1,5 @@
 import ZeroParadox.Valuation.Scale
+import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.Tactic
 
 /-!
@@ -180,8 +181,7 @@ theorem orbit_ne_bot_and_val_free (x : L) (hx : x ≠ ValBridge.bot) (k : ℕ) :
 
 The scale orbit climbs the valuation, and `scale` is onto only on a one-point carrier
 (`scale_surjective_iff`). A point of valuation `0`, where there is one, is outside the image.
-⚠ **DIRECTION, and `BOTTOMELEMENT.md` records this mis-sort as a correction already made once.**
-`val bot = ⊤`, so climbing valuation is motion TOWARD the floor: the INBOUND (ν) face.
+⚠ **DIRECTION.** `val bot = ⊤`, so climbing valuation is motion TOWARD the floor: the INBOUND (ν) face.
 `c3_irreversible` is about paths into `0` too, but the same holds either way round between any two distinct
 points (`disconnectedness_forbids_path`, `ZeroParadox/Valuation/BranchingSnapChain.lean`), so it has no direction. NOT `t_snap_irreversible`, the OUTBOUND (μ) face. Different arrows. -/
 
@@ -210,9 +210,8 @@ theorem scale_not_surjective (x : L) (hx : ValBridge.val x = 0) :
   exact no_scale_predecessor_at_val_zero x hx y hy
 
 /-- `Statement:` `scale` is onto iff the carrier has one point. A least-element argument: off `bot`, a
-    point of least valuation has no scale-predecessor. Nearest module statement:
-    Nakayama's lemma (Mathlib `Submodule.eq_bot_of_le_smul_of_le_jacobson_bot`), for a finitely generated
-    submodule and an ideal inside the Jacobson radical. -/
+    point of least valuation has no scale-predecessor. Module form: the `example`
+    below, for a module separated in the `I`-adic topology (Mathlib `IsHausdorff`). -/
 theorem scale_surjective_iff :
     Function.Surjective (ValBridge.scale (L := L)) ↔ Subsingleton L := by
   refine ⟨fun hs => ?_, fun _ y => ⟨y, Subsingleton.elim _ _⟩⟩
@@ -226,6 +225,18 @@ theorem scale_surjective_iff :
     rw [ValBridge.val_scale z hz]
     exact (ENat.lt_add_one_iff (val_finite_free z hz)).2 le_rfl
   exact ⟨fun a b => (h a).trans (h b).symm⟩
+
+-- Statement: a module `M` with `IsHausdorff I M` and `I • M = M` has one point; no finite generation and no
+-- condition on `I` is assumed (Mathlib `IsHausdorff.iInf_pow_smul`).
+example {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (I : Ideal R) (hs : IsHausdorff I M)
+    (h : (I • ⊤ : Submodule R M) = ⊤) : Subsingleton M := by
+  have hn : ∀ n : ℕ, (I ^ n • ⊤ : Submodule R M) = ⊤ := fun n => by
+    induction n with
+    | zero => rw [pow_zero, Ideal.one_eq_top, Submodule.top_smul]
+    | succ n ih => rw [pow_succ, Submodule.mul_smul, h, ih]
+  have hi := hs.iInf_pow_smul
+  simp only [hn, iInf_const] at hi
+  exact (Submodule.subsingleton_iff R).1 (subsingleton_of_bot_eq_top hi.symm)
 
 -- Statement: CONTROL, on `ℕ∞` with `bot := ⊤` and `scale`, `val` both `x ↦ x + 1`, no point has
 -- valuation `0` and `scale` is not onto.

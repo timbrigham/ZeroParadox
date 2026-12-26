@@ -10,13 +10,12 @@ Long-form argument and fences for `ZeroParadox/Valuation/ScaleRealization.lean`.
 IsDepthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) : Prop := ∀ n, (S n).valuation = (depths n : ℤ)
 ```
 
-and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* — the
-assertion that lattice motion and 2-adic valuation are the same motion.
+and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* —
+"it" being the hypothesis that the 2-adic valuation of `S n` is the depth index at `n`.
 
-Two things were measured about it on 2026-09-04, both at the artifact.
+Two facts about it.
 
-**It is strictly stronger than what its consumers use.** Four declarations bind it, and they make
-exactly TWO distinct uses of it, which want different things.
+**It is strictly stronger than what its consumers use.** Two uses of it want different things.
 
 `h_strict_from_r1_t3` rewrites with the equality twice and transports strictness, producing
 `∀ n, (S n).valuation < (S (n+1)).valuation` — a pure *difference* condition. `t_iz_r1_t3_geometric_bound`
@@ -57,8 +56,8 @@ From it, every valuation fact is **derived**:
   depth chain;
 - `realized_tendsto_zero` — convergence to the floor.
 
-⚠ The limit is not the new part. `PadicAttractor.doubling_orbit_tendsto_zero` already gives it for
-every orbit. What is new is the hypothesis that reaches it.
+⚠ The limit itself is `PadicAttractor.doubling_orbit_tendsto_zero`, for every orbit. What this file
+adds is the hypothesis that reaches it.
 
 ## The expansion joint, and why the welded form is not merely too strong
 
@@ -93,7 +92,7 @@ hypotheses were tested by **refutation**, which is stronger than "the proof stop
 Both refutations are anonymous `example`s in § IV, so they declare nothing and owe no purity entry,
 and they stop compiling if either fence ever fails.
 
-**Non-vacuity is checked separately, and without it the file would say nothing.**
+**That the hypotheses can hold together is checked separately; if they could not, the theorems would be true of nothing.**
 `succ_realized_by_doubling` exhibits a realization satisfying every hypothesis at once: `L := ℕ`, the
 abstract step is the successor, and `ρ n = 2 ^ n`. That map is `ScaleDepthWitness.scaleChain`, the
 witness of `ZeroParadox/Valuation/ScaleDepthWitness.lean`.

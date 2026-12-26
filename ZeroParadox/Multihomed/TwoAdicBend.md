@@ -12,8 +12,8 @@ expanding if `1 < ‖c‖`, and indifferent if `‖c‖ = 1`. `ScaleConj c d` sa
 `OnePoint K` conjugates `lmScale c` to `lmScale d` (topological conjugacy on the one-point
 compactification, a global relation; it is not Jenkins–Spallone's local one, see Prior art);
 `scaleConj_homeoIso` turns it into a `Motion.HomeoIso` of the limit motions
-(`ZeroParadox/DieSameness.lean`). ℂ and `ℚ_[2]` are two carriers below; no statement equates a
-point of one with a point of the other.
+(`ZeroParadox/DieSameness.lean`). ℂ, `ℚ_[2]` and `ℚ_[5]` are separate carriers below; no statement
+equates a point of one with a point of another.
 
 - § I. `ScaleConj` is an equivalence relation (`scaleConj_refl`, `scaleConj_symm`,
   `scaleConj_trans`); inversion gives `×c ~ ×c⁻¹` (`scaleConj_inv`); a homeomorphism of `K` with
@@ -82,6 +82,15 @@ point of one with a point of the other.
   never a root of unity (`q2_near_one_not_root`), while in ℂ the turns `exp(2πi/n)` tend to `1`
   (`complex_turns_tendsto_one`); the control is `complex_control_I_root` (`i ^ 4 = 1`, `i ≠ ±1`).
   `Reading:` the 2-adic chart has, among multiplier maps, no turn other than the flip `×(-1)`.
+- § IX. Return times. If `×c` and `×d` are conjugate on `OnePoint K` and `c ^ t n → 1`, then
+  `d ^ t n → 1` (`scaleConj_return_times`, one way). For integers nonzero in `ℚ_[p]`, conjugate
+  multipliers have equal order mod `p` (`residue_order_invariant`); the converse fails, by 1 and 6 at `p = 5` (the
+  `example` after `tbFactPrimeFive`). On `ℚ_[5]`,
+  `4 ^ (2 * 5 ^ n) → 1` while `2 ^ (2 * 5 ^ n) → -1` (`q5_four_pow_tendsto`, `q5_two_pow_tendsto`), so
+  `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]` (`q5_not_scaleConj_two_four`), nor as germs at
+  `0` of `ℚ_[5]` (`q5_no_germ_two_four`, from `q5_no_local_intertwiner`, which uses continuity at one
+  point). The `example` after `q5_not_scaleConj_two_four` is the chart at `∞` of `OnePoint ℚ_[5]`, with
+  multipliers `2⁻¹` and `4⁻¹`: INVARIANT.
 
 Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
 
@@ -105,9 +114,27 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   and for `π = 4` that domain is units plus twice units. Its § 7 opening (p. 26) also asserts, without proof there, that
   for `a` a primitive `k`-th root of unity, `L_a` and `L_a'` are homeomorphically equivalent iff
   `a'` is also a primitive `k`-th root of unity, so for a root of unity the order `k` is an
-  invariant; the same paragraph states that any two irrational indifferent multiplier maps are
-  homeomorphically equivalent (and Proposition 7.5, p. 27, for `a, a'` in `ℤ_p^×` not roots of
-  unity).
+  invariant. The same paragraph asserts that any two irrational indifferent multiplier maps are
+  homeomorphically equivalent; Proposition 7.5, p. 27, asserts it for `a, a'` in `ℤ_p^×` not roots of
+  unity, and the text after it speaks of a homeomorphism between `L_2` and `L_4` on `ℚ_5`. Page 1 (§ 1) asserts
+  it for all indifferent maps with no power equal to the identity. For the pair `L_2`, `L_4` on `ℚ_5` the
+  assertion fails: `q5_no_germ_two_four` for germs at `0` of `ℚ_[5]`,
+  `q5_not_scaleConj_two_four` on `OnePoint ℚ_[5]`; both multipliers meet the hypotheses
+  (`q5_two_four_indifferent`). Proposition 7.6, p. 27, is touched too: it makes one map, tangent to the identity
+  at 0, conjugate near 0 to `L_b` for every `b` in `ℤ_p^×` not a root of unity, so to both `L_2` and `L_4` on
+  `ℚ_5`. Not touched: their statement that `L_2` and `L_4` are not lipeomorphically equivalent, the root-of-unity
+  statement, and Proposition 7.1. No correction located
+  as of 2026-12-25, searched as follows: the arXiv listing (v1 only); OpenAlex, for a journal version
+  and for the titles of citing works. The null is uninformative.
+- A. Fan, S. Fan, L. Liao and Y. Wang, arXiv:1305.0762, the closest earlier result located. Theorem 3.2, p. 12, with
+  the text at the top of p. 13: for `λ` a unit of `ℚ_p` not a root of unity, each minimal component of multiplication
+  by `λ` is conjugate to the adding machine on the odometer `(δ, δp, δp², …)`; for odd `p`, `δ` is the order of `λ`
+  mod `p` (definition, p. 11). At `p = 5`, `δ = 4` for `λ = 2` and `δ = 2` for `λ = 4`, so this already conflicts
+  with the assertion above for that pair. The step from the components to the whole maps, and to germs at 0, is ours
+  and is not a sentence of that paper. For units not roots of unity, at odd `p`, `residue_order_invariant` is an
+  instance of that known invariant.
+- A. H. Fan and Y. Fares, Arch. Math. 96 (2011), 423–434, doi:10.1007/s00013-011-0245-2: not read here. The paper
+  above says its Theorem 3.2 rephrases a theorem of this one.
 - The roots of unity of `ℚ_[2]` (`q2_eq_one_or_neg_one_of_pow_eq_one`) are a known result, restated
   here and proved by hand. Two Lean statements, both outside this project's dependency closure,
   read at source. `Padic.isOfFinOrder_iff_eq_one_or_eq_neg_one` ("`IsOfFinOrder x ↔ x = 1 ∨

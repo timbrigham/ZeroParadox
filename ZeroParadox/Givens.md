@@ -55,8 +55,12 @@ Tim named three. Each one splits into the predicates below.
   other, and one rational orbit `2ⁿ` that tends to 0 in `ℚ_[2]` and to infinity in ℝ
   (`doubling_place_dichotomy`). The two carriers are not homeomorphic (`no_homeo_sphere_real`), so the
   two doubling motions are never `HomeoIso` (`no_homeoIso_dblQ2_dblReal`). They are strictly isomorphic,
-  by a map Borel measurable in both directions (`dblQ2_dblReal_borel_not_homeo`, credit there), and every
-  strict isomorphism sends 0 of `ℚ_[2]` to ∞ of `OnePoint ℝ` (`strictIso_zero_to_infty`). A strict `Hom`
+  by a map Borel measurable in both directions (`dblQ2_dblReal_borel_not_homeo`; credit at `exists_borel_strictIso_scale`), and every
+  strict isomorphism sends 0 of `ℚ_[2]` to ∞ of `OnePoint ℝ` (`strictIso_zero_to_infty`); so does every
+  injective strict `Hom` (`injHom_dblQ2_dblReal_exchange`). Over proper nontrivially normed fields in universe 0,
+  any two nonzero multipliers of norm different from 1 match in the same Borel way (`exists_borel_strictIso_scale`). For
+  every injective strict `Hom` between two such scalings, in any universe, the two norms decide whether 0 and ∞ are
+  kept or exchanged (`scale_injHom_ends`). A strict `Hom`
   exists too, the constant map at ∞ (`const_infty_hom`), so a `Hom` alone carries nothing.
 
 **(c) Breaking away, and returning to zero the long way round.**

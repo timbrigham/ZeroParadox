@@ -1,7 +1,6 @@
 # What satisfying the depth-chain seam is worth, and what it is not
 
-Long-form analysis for `ZeroParadox/Valuation/ScaleDepthWitness.lean`. Written 2026-09-04 after two
-review gates; every claim below was elaborated or measured, not recalled.
+Long-form analysis for `ZeroParadox/Valuation/ScaleDepthWitness.lean`.
 
 ## What ZP-I's `IsDepthChain` actually buys
 
@@ -11,14 +10,13 @@ review gates; every claim below was elaborated or measured, not recalled.
 IsDepthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) : Prop := ∀ n, (S n).valuation = (depths n : ℤ)
 ```
 
-and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* — the
-bridge asserting that 2-adic depth and lattice motion are the same. The file's Engineer's Take is blunter:
-*"nothing derives that these are the same motion. We assert it."*
+and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* —
+the hypothesis that the 2-adic valuation of `S n` is the depth index at `n`. The file's Engineer's Take is blunter,
+of the lattice's move and the rise of the 2-adic valuation: *"nothing
+derives that these are the same motion. We assert it."*
 
-This file exhibits a family for which it holds by proof. It is important to be exact about what that
-is worth, because the first draft overstated it as *the seam, discharged*.
-
-`depthchain_iff_nonneg` measures it:
+This file exhibits a family for which it holds by proof. That does not discharge the commitment, and
+`depthchain_iff_nonneg` measures what it is worth:
 
 ```
 (∃ depths, IsDepthChain S depths) ↔ ∀ n, 0 ≤ (S n).valuation
@@ -36,27 +34,24 @@ off the valuation — is the one the valuation tracks. Nothing here touches that
 
 What the file does establish is that the two sides are simultaneously satisfiable by a non-degenerate
 family: the depth index is a strict state sequence (`depthId_isStrictStateSequence`), so the pair
-`IsDepthChain ∧ IsStrictStateSequence` is not vacuous, and ZP-I's own bridge then carries it to
+`IsDepthChain ∧ IsStrictStateSequence` holds of some family, and ZP-I's own bridge then carries it to
 convergence. The content is in the **conjunction**, never in the depth chain alone.
 
 ## The no-go gauge, and why it is owed
 
-ZP-I retracted the claim *"because there is no top element, the chain cannot stop"* in commit
-`62b5b61`, replacing it with a gauge: a constant sequence is a perfectly good state sequence in a
-lattice with no top, and it never moves. A family that *does* move invites that reading straight back,
-so the same fence is owed here. `constChain_isDepthChain_not_strict` is it: the constant chain `1` is a
+Having no top element does not make a chain move: a constant sequence is a perfectly good state
+sequence in a lattice with no top, and it never moves (the gauge in `SemilatticeInstance.lean`). A
+family that *does* move invites the opposite reading, so the same fence is owed here. `constChain_isDepthChain_not_strict` is it: the constant chain `1` is a
 depth chain, at depth `0` forever, and what it fails is strictness — which lives on the lattice side.
 
 ⚠ Its strictness conjunct restates an anonymous `example` at `SemilatticeInstance.lean`, in the file
-this one imports. It is named here only because the `Q₂` conjunct has to be stated somewhere; the
-lattice half is not new.
+this one imports. It is named here only because the `Q₂` conjunct has to be stated somewhere.
 
-## What is NOT new here
+## What is stated elsewhere
 
-- **The valuation fact.** `ZeroParadox/Valuation/InfinitudeFloor.lean` already proves
-  `two_pow_valuation (k : ℕ) : ((2 : Q₂) ^ k).valuation = (k : ℤ)`. An earlier draft of this file
-  restated it as `scaleChain_valuation`; that declaration has been deleted and
-  `scaleChain_isDepthChain` now consumes `two_pow_valuation` directly. The same fact also appears
+- **The valuation fact.** `ZeroParadox/Valuation/InfinitudeFloor.lean` proves
+  `two_pow_valuation (k : ℕ) : ((2 : Q₂) ^ k).valuation = (k : ℤ)`, and `scaleChain_isDepthChain`
+  consumes it directly. The same fact also appears
   inline at `ZeroParadox/Multihomed/TopNumEdge.lean`, with the inverted twin at
   `ZeroParadox/Valuation/PolarityFlip.lean`.
 - **The limit.** `ZeroParadox/Valuation/PadicAttractor.lean`'s `doubling_orbit_tendsto_zero` gives
@@ -66,8 +61,8 @@ lattice half is not new.
 - **The choice-free shift.** `ZeroParadox/Valuation/PricedPadicInterface.lean` proves the
   corresponding scaling shift on ℕ (`v2_scale_nat`), choice-free.
 
-What is new is `scaleChain_isDepthChain` — as far as the prior-art gate could find, the first concrete
-`IsDepthChain` witness anywhere in the corpus — and `depthchain_iff_nonneg`, which prices it.
+This file's own content is `scaleChain_isDepthChain`, a concrete `IsDepthChain` witness, and
+`depthchain_iff_nonneg`, which prices it.
 
 ## The axiom footprint
 

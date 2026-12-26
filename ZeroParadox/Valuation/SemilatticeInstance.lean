@@ -245,9 +245,9 @@ theorem h_strict_from_r1_t3
 
 /-! ### The two loads `IsDepthChain` actually carries, separated
 
-Measured 2026-09-04 by tracing every consumer. The equality is used for exactly two things, and
-neither needs it: `h_strict_from_r1_t3` transports STRICTNESS (a difference), and
+`h_strict_from_r1_t3` uses the equality to transport STRICTNESS (a difference), and
 `t_iz_h_bound_from_depth_chain` uses `h_depth 0` for NON-NEGATIVITY at the base (an inequality).
+Neither needs the equality.
 `TracksDepth` asks for those two directly. It is strictly weaker — `tracksDepth_not_isDepthChain`
 exhibits the gap — and both consumers go through it unchanged. ⚠ It does NOT fix self-supply:
 `depthchain_iff_nonneg` (`ScaleDepthWitness.lean`) applies to this form too, and
@@ -501,6 +501,32 @@ theorem t_iz_h_bound_from_depth_chain
     _ ≤ 1    * (2⁻¹ : ℝ) ^ n          := mul_le_mul_of_nonneg_right h0_le_one (by positivity)
     _ = (2⁻¹ : ℝ) ^ n                 := one_mul _
 
+/-- `Statement:` the same bound without `hS`: a term equal to 0 of `ℚ_[2]`, which can only be `S 0` (the `example`
+    below), has norm 0, so `IsDepthChain` and `IsStrictStateSequence` suffice. -/
+theorem t_iz_h_bound_of_depthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) (h_depth : IsDepthChain S depths)
+    (h_seq : IsStrictStateSequence depths) : ∀ n : ℕ, ‖S n‖ ≤ (2⁻¹ : ℝ) ^ n := by
+  have hs := nat_strict_of_strict_state_seq depths h_seq
+  have hd : ∀ n, n ≤ depths n := by
+    intro n
+    induction n with
+    | zero => omega
+    | succ k ih => have := hs k; omega
+  intro n
+  by_cases h0 : S n = 0
+  · rw [h0, norm_zero]; positivity
+  · rw [Padic.norm_eq_zpow_neg_valuation h0, h_depth n, zpow_neg, zpow_natCast, ← inv_pow]
+    exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (hd n)
+
+-- Statement: under the same two hypotheses only `S 0` can be 0 of `ℚ_[2]`.
+example (S : ℕ → Q₂) (depths : ℕ → ℕ) (h_depth : IsDepthChain S depths)
+    (h_seq : IsStrictStateSequence depths) (n : ℕ) (h0 : S n = 0) : n = 0 := by
+  rcases n with _ | k
+  · rfl
+  · have h1 := h_depth (k + 1)
+    rw [h0, Padic.valuation_zero] at h1
+    have := nat_strict_of_strict_state_seq depths h_seq k
+    omega
+
 /-- T-IZ (from first principles): replaces the bare h_bound hypothesis in t_iz_complete
     with THREE hypotheses, of which only `IsStrictStateSequence` is a ZP-A lattice condition
     (and it constrains the DEPTH INDEX). The other two live in ℚ_[2]: `hS`, that the chain is
@@ -523,6 +549,15 @@ theorem t_iz_complete_from_axioms
     ZeroParadox.IsQuineAtom (bot : L') ∧
     join (bot : L') ε₀' = ε₀' :=
   t_iz_complete S (t_iz_h_bound_from_depth_chain S depths hS h_depth h_seq) terminal ε₀' h_role
+
+/-- `Statement:` `t_iz_complete_from_axioms` without `hS`, by `t_iz_h_bound_of_depthChain`. The other two
+    hypotheses and `h_role` stay. -/
+theorem t_iz_complete_of_depthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) (h_depth : IsDepthChain S depths)
+    (h_seq : IsStrictStateSequence depths) {L' : Type*} [ZPSemilattice L'] [ZeroParadox.KleeneStructure L']
+    (terminal : L') (ε₀' : L') (h_role : ∀ x : L', join terminal x = x) :
+    Filter.Tendsto S Filter.atTop (nhds 0) ∧ terminal = bot ∧
+    ZeroParadox.IsQuineAtom (bot : L') ∧ join (bot : L') ε₀' = ε₀' :=
+  t_iz_complete S (t_iz_h_bound_of_depthChain S depths h_depth h_seq) terminal ε₀' h_role
 
 end ZeroParadox
 
@@ -574,5 +609,7 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox ZeroParadox
 #print axioms t_iz_c3_compatible
 #print axioms t_iz_h_bound_from_depth_chain
 #print axioms t_iz_complete_from_axioms
+#print axioms t_iz_h_bound_of_depthChain
+#print axioms t_iz_complete_of_depthChain
 
 end PurityCheck

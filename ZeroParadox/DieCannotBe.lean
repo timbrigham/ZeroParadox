@@ -83,6 +83,7 @@ import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
 import ZeroParadox.Multihomed.TwoSolenoids
+import ZeroParadox.Multihomed.IterationCell
 import ZeroParadox.Multihomed.WeylTwist
 import ZeroParadox.Valuation.HenonTwo
 import ZeroParadox.DieSameness
@@ -5685,6 +5686,8 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.Motion.stillMotion_nat_rat_strict_not_homeo -- Statement: CONTROL — `ℕ` and `ℚ` with identity UP and no step: a `StrictIso`, no `HomeoIso`
 #check @ZeroParadox.Motion.stillMotion_line_interval_homeo_not_lip -- Statement: CONTROL — `ℝ` and `(-1, 1)` with identity UP and no step: a `HomeoIso`, no `LipIso`
 #check @ZeroParadox.Motion.scale24_not_lip     -- Statement: CONTROL — steps `x ↦ 2x` and `x ↦ 4x` on `ℝ`: a `HomeoIso` (by `x ↦ x * |x|`), no `LipIso`
+#check @ZeroParadox.exists_borel_strictIso_scale -- Statement: the limit motions of `lmScale a` on `OnePoint K` and `lmScale b'` on `OnePoint L`, for nonzero multipliers of norm different from 1 on proper nontrivially normed fields in universe 0, have a `StrictIso` with both maps Borel measurable (`ZeroParadox/Givens.lean`)
+#check @ZeroParadox.scale_injHom_ends          -- Statement: an injective strict map between two such motions keeps 0 and `∞` iff the two norms are on the same side of 1, and exchanges them iff they are on opposite sides; the constant map `const_infty_hom` is not injective and does neither. From 2-adic to real doubling: exchanged (`injHom_dblQ2_dblReal_exchange`)
 #check @ZeroParadox.exists_borel_strictIso_dbl -- Statement: for proper nontrivially normed fields `K`, `L` in universe 0 with 2 of norm 2 or 1/2 in each: doubling on `OnePoint K` and on `OnePoint L`, as limit motions, has a `StrictIso` with both maps Borel measurable (`ZeroParadox/Givens.lean`)
 #check @ZeroParadox.dblQ2_dblReal_borel_not_homeo -- Statement: doubling on `OnePoint ℚ_[2]` and on `OnePoint ℝ`, as limit motions: a `StrictIso` with both maps Borel measurable, no `HomeoIso` (`ZeroParadox/Givens.lean`); every `StrictIso` sends 0 of `ℚ_[2]` to ∞ of `OnePoint ℝ` (`strictIso_zero_to_infty`)
 #check @ZeroParadox.lmHomeoIsoOfConj           -- Statement: `lmIsoOfConj` at the `HomeoIso` level; its `toStrictIso` is `lmIsoOfConj` by `rfl` (`lmHomeoIsoOfConj_toStrictIso`)
@@ -5710,6 +5713,8 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.q5_third_class             -- Statement: CONTROL — on `OnePoint ℚ_[5]` a scaling of order 4 is strictly isomorphic to neither `×1` nor `×(-1)`; order 4 from a square root of `-1` in `ℚ_[5]` (`q5_exists_sq_eq_neg_one`, Hensel; `four_mem_torsionOrders_q5`, `torsionOrders_q5_ne_q2`)
 #check @ZeroParadox.q2_two_not_sq              -- Statement: no `x` of `ℚ_[2]` has `x ^ 2 = 2` (`ZeroParadox/Multihomed/PowerMap.lean`); none has `x ^ 2 = -1` (`tb_sq_ne_neg_one`)
 #check @ZeroParadox.dTwist_step_no_arc        -- Statement: `dTwist 3` sends `2` to `6` in `ℚ_[2]`, chord `dist 2 6 = 1/4`, and no continuous `γ : ℝ → ℚ_[2]` joins them; on ℂ, `bendTwist_chord_lt_arc`: for `z ≠ 0` and a nonzero twist angle `α log ‖z‖`, the chord from `z` to its twist is shorter than `‖z‖ · |α log ‖z‖|` (arc length proved on the unit circle only, `arc_unitCirc`)
+#check @ZeroParadox.q5_not_scaleConj_two_four -- Statement: `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]`, though both have norm 1 and infinite order there (`q5_two_four_indifferent`); the germ form at `0` of `ℚ_[5]` is `q5_no_germ_two_four`; on `OnePoint ℚ_[2]` they are conjugate (`scaleConj_two_four`)
+#check @ZeroParadox.residue_order_invariant   -- Statement: integers nonzero in `ℚ_[p]` whose multiplier maps are conjugate on `OnePoint ℚ_[p]` have equal order mod `p`, from `scaleConj_return_times`; the converse fails (1 and 6 at `p = 5`)
 
 /-! ### § XXXIX. The givens as predicates on a motion, per chart -/
 -- Reading: CARRIER — each given is a `Prop`, never a class field (all but `GConnected` and `GJoined`
@@ -5836,5 +5841,23 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HenonTwo.flip_F         -- Statement: for every `a`, exchanging the two coordinates turns the map into its inverse
 #check @ZeroParadox.HenonTwo.cycle_twelve   -- Statement: for `a` a square with `‖a‖ = 4`, some point returns after twelve steps and not before
 #check @ZeroParadox.HenonTwo.cycle_three_iff -- Statement: for every `a`, some point returns after three steps and not before iff `a - 1` is a square; for `‖a‖ = 4` and the bounded set nonempty, iff `a` is not a square (`cycle_three_iff_not_square`)
+
+/-! ### § XLVI. Where repeated steps settle: stability at the two ends of a scaling -/
+-- Reading: INVERSION — each statement at 0 of `K` has its partner at `∞` for the inverse multiplier; the results are
+-- in `ZeroParadox/Multihomed/IterationCell.lean`, credits in `ZeroParadox/Multihomed/IterationCell.md`.
+#check @ZeroParadox.IterationCell.settled_iff_stable -- Statement: in a Hausdorff space, at a fixed point `q` where `f` is continuous: `f^[n] x` has one limit as `x → q`, `x ≠ q`, `n → ∞` together iff `q` is Lyapunov stable; in a uniform space, iff the iterates are equicontinuous at `q` (`stable_iff_equicontinuousAt`)
+#check @ZeroParadox.IterationCell.settled_zero_iff -- Statement: 0 of `K` is settled under `lmScale a` on `OnePoint K` iff `‖a‖ ≤ 1`; `K` need not be proper
+#check @ZeroParadox.IterationCell.settled_infty_iff -- Statement: the other end, `K` proper: `∞` is settled iff `1 ≤ ‖a‖`
+#check @ZeroParadox.IterationCell.strictIso_dbl_settled_iff -- Statement: the doublings: every `StrictIso` from 2-adic to real doubling keeps settled and not settled at every point, and carries the settled end to the settled end: 0 of `ℚ_[2]` (`q2_dbl_cells`) to `∞` of `OnePoint ℝ` (`real_dbl_cells`)
+#check @ZeroParadox.IterationCell.strictIso_scale_settled_iff -- Statement: INVARIANT: a `StrictIso` between scalings of two proper fields keeps settled and not settled, at every point
+#check @ZeroParadox.IterationCell.climb_top_settled -- Statement: in an order topology, a map with `x ≤ f x` everywhere is settled at the greatest element; with `f x ≤ x` everywhere, at the least (`descend_bot_settled`); CONTROL `ceiling_control`
+#check @ZeroParadox.IterationCell.int_addOne_not_settled -- Statement: CONTROL: on `OnePoint ℤ` every orbit of `x ↦ x + 1` tends to `∞`, and `∞` is not settled; the same on `OnePoint ℝ` (`real_addOne_not_settled`)
+#check @ZeroParadox.IterationCell.settled_conj_iff -- Statement: INVARIANT: a homeomorphism carrying one map to the other keeps settled and not settled
+#check @ZeroParadox.IterationCell.strictIso_not_settled -- Statement: CONTROL: a `StrictIso` carries `∞` of `OnePoint ℤ`, not settled under `x ↦ x + 1`, to ⊤ of `WithTop ℤ`, settled under the same step
+#check @ZeroParadox.IterationCell.strict_iff -- Statement: on one proper field, `lmScale a` and `lmScale b` are strictly isomorphic as limit motions iff `a`, `b` have the same multiplicative order and `‖a‖ = 1 ↔ ‖b‖ = 1`
+#check @ZeroParadox.IterationCell.bare_conj_iff -- Statement: on `OnePoint K`, `lmScale a` and `lmScale b` are conjugate by a bijection iff `a`, `b` have the same multiplicative order
+#check @ZeroParadox.IterationCell.norm_needed -- Statement: CONTROL: 2 and 3 over `ℚ_[2]`: conjugate by a bijection, and no `StrictIso`; the norm clause of `strict_iff` cannot be dropped
+#check @ZeroParadox.IterationCell.strict_kept_iff -- Statement: with 0 and `∞` each sent to itself, iff the orders agree and the two are settled at the same ends
+#check @ZeroParadox.IterationCell.real_conj_kept_iff -- Statement: on `OnePoint ℝ`, conjugate by a homeomorphism keeping 0 and `∞` iff same sign and settled at the same ends; `real_conj_iff` with the ends free; CONTROLS `sign_needed` (2 and -2), `side_needed` (2 and 1/2)
 
 end DieCannotBeIndex
