@@ -643,7 +643,7 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 
 **Relationship to Mathlib:** A `Filter.Tendsto` on the product of the punctured neighbourhood filter of a point and `atTop`, for the map `(x, n) ↦ f^[n] x`, with the limit existentially quantified.
 
-**Reason:** the predicate is defined at every point, fixed or not. At a non-isolated fixed point of a continuous map of a Hausdorff space it is Lyapunov stability (`settled_iff_stable`).
+**Reason:** the predicate is defined at every point, fixed or not. In a Hausdorff space, at a fixed point where the map is continuous, it is Lyapunov stability (`settled_iff_stable`). At an isolated point every map is settled.
 
 ### `Stable` — `ZeroParadox/Multihomed/IterationCell.lean`
 

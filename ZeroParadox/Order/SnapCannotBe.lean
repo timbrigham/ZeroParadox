@@ -341,7 +341,7 @@ example : Nonempty (ZeroParadox.ZPSemilattice (Set ℝ)) ∧
 #check @ZeroParadox.snap_arc_z2_loop                  -- Statement: the `cnfToZp2` image of tower stage 0 is ℤ_[2]'s 0, every stage `n ≥ 1` has a nonzero image, and the images tend to that same 0
 #check @ZeroParadox.arc_q2Val                         -- Statement: read by `q2Val`, those images are ⊤ of `ℕ∞` at stage 0, `n` at every stage `n ≥ 1`, and tend to ⊤, which is `q2Val` of ℤ_[2]'s 0 (`q2Val_bot`; `ZeroParadox/Valuation/PolePassage.lean`)
 #check @ZeroParadox.no_path_zero_infty                -- Statement: no continuous path in `Sphere` (`OnePoint ℚ_[2]`) runs from 0 of `ℚ_[2]` to ∞ of `Sphere`. Reading: the loop returns to 0 of `ℚ_[2]` without passing ∞ of `Sphere` (`arc_never_meets_infty`); its `rInv` image is the loop at ∞ (`rInv_arcS`)
-#check @ZeroParadox.t_iz_complete_of_depthChain       -- Statement: for `IsDepthChain S depths` and `IsStrictStateSequence depths`, S tends to 0 of `ℚ_[2]`; terminal = bot of `L'` comes from the hypothesis `h_role` alone. S may take the value 0
+#check @ZeroParadox.t_iz_complete_of_depthChain       -- Statement: for `IsDepthChain S depths` and `IsStrictStateSequence depths`, S tends to 0 of `ℚ_[2]`; terminal = bot of `L'` comes from the hypothesis `h_role` alone. Of the terms of S only `S 0` can be 0
 #check @ZeroParadox.t_iz_limit_is_new_null            -- Statement: role half only, in any `ZPSemilattice`: (∀ x, join terminal x = x) → terminal = bot of that semilattice. Novelty is NOT in this statement; do not cite it as the novelty witness
 
 /-! ### § V. WHERE the snap is RULED OUT — and what only removes the obstruction

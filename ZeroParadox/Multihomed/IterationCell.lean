@@ -16,8 +16,8 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ---
 
 ## Formal Overview (AI-assisted)
-`q` is *settled* for `f` if `f^[n] x` has one limit as `x → q`, `x ≠ q`, `n → ∞` together; at a non-isolated fixed
-point of a continuous map of a Hausdorff space this is Lyapunov stability (`settled_iff_stable`). For `x ↦ a * x` on
+`q` is *settled* for `f` if `f^[n] x` has one limit as `x → q`, `x ≠ q`, `n → ∞` together; in a Hausdorff space, at a
+fixed point where `f` is continuous, this is Lyapunov stability (`settled_iff_stable`). For `x ↦ a * x` on
 `OnePoint K` the norm of `a` decides each end. Credits: `ZeroParadox/Multihomed/IterationCell.md`.
 -/
 
@@ -38,9 +38,17 @@ def IterLim (f : X → X) (l : Filter X) (L : X) : Prop :=
   Tendsto (fun z : X × ℕ => f^[z.2] z.1) (l ×ˢ atTop) (𝓝 L)
 
 /-- `Statement:` the joint limit exists at `q`: `x → q` with `x ≠ q`, `n → ∞`. -/
--- [ZP-CUSTOM] a Mathlib `Filter.Tendsto` on a product filter | reason: at a fixed point of a continuous map it is
--- Lyapunov stability (`settled_iff_stable`); the predicate is defined at every point, fixed or not.
+-- [ZP-CUSTOM] a Mathlib `Filter.Tendsto` on a product filter | reason: in a Hausdorff space, at a fixed point
+-- where `f` is continuous, it is Lyapunov stability (`settled_iff_stable`); the predicate is defined at every point,
+-- fixed or not, and at an isolated point it holds for every `f` (the `example` below).
 def Settled (f : X → X) (q : X) : Prop := ∃ L, IterLim f (𝓝[≠] q) L
+
+-- Statement: at an isolated point every map is settled.
+example (f : X → X) (q : X) (h : ¬ NeBot (𝓝[≠] q)) : Settled f q := by
+  rw [not_neBot] at h
+  refine ⟨q, ?_⟩
+  rw [IterLim, h, bot_prod]
+  exact tendsto_bot
 
 /-- `Statement:` `q` is Lyapunov stable under iteration of `f`, in the form used in
 `ZeroParadox/Valuation/HenonTwo.lean` § IV. Textbook form: Teschl, *Ordinary Differential Equations and Dynamical
@@ -94,17 +102,20 @@ theorem stable_of_iterLim {f : X → X} {q : X} (hc : ∀ n, ContinuousAt (f^[n]
     · exact hx2 n hn
     · exact hab (hx1 hxq) (hN n hn)
 
-/-- `Statement:` in a Hausdorff space, at a non-isolated fixed point where every iterate is continuous, settled and
-Lyapunov stable are the same, both directions. -/
-theorem settled_iff_stable [T2Space X] {f : X → X} {q : X} [NeBot (𝓝[≠] q)]
-    (hc : ∀ n, ContinuousAt (f^[n]) q) (hq : f q = q) : Settled f q ↔ Stable f q := by
-  constructor
-  · rintro ⟨L, hL⟩
-    have := iterLim_eq hc hq hL
-    subst this
-    exact stable_of_iterLim hc hq hL
-  · intro h
-    exact ⟨q, h.iterLim.mono_left (prod_mono_left _ nhdsWithin_le_nhds)⟩
+/-- `Statement:` in a Hausdorff space, at a fixed point where `f` is continuous, settled and Lyapunov stable are the
+same, both directions. At an isolated fixed point both hold. -/
+theorem settled_iff_stable [T2Space X] {f : X → X} {q : X} (hc : ContinuousAt f q) (hq : f q = q) :
+    Settled f q ↔ Stable f q := by
+  have hn : ∀ n, ContinuousAt (f^[n]) q := fun n => hc.iterate hq n
+  refine ⟨?_, fun h => ⟨q, h.iterLim.mono_left (prod_mono_left _ nhdsWithin_le_nhds)⟩⟩
+  rintro ⟨L, hL⟩
+  by_cases hb : NeBot (𝓝[≠] q)
+  · obtain rfl := iterLim_eq hn hq hL
+    exact stable_of_iterLim hn hq hL
+  · refine stable_of_iterLim hn hq ?_
+    rw [not_neBot] at hb
+    rw [IterLim, hb, bot_prod]
+    exact tendsto_bot
 
 /-- `Statement:` in a uniform space, a fixed point is stable iff the iterates are equicontinuous there (Mathlib's
 `EquicontinuousAt`). -/
@@ -128,7 +139,7 @@ theorem not_settled_of_frequently [T2Space X] {f : X → X} {p q : X} (hc : ∀ 
     (hq : f q = q) (hpq : p ≠ q)
     (h : ∃ᶠ x in 𝓝[≠] q, Tendsto (fun n => f^[n] x) atTop (𝓝 p)) : ¬ Settled f q := by
   have : NeBot (𝓝[≠] q) := ⟨fun e => by simp [e] at h⟩
-  rw [settled_iff_stable hc hq]
+  rw [settled_iff_stable (f := f) (hc 1) hq]
   intro hs
   obtain ⟨U, V, hU, hV, hUV⟩ := t2_separation_nhds hpq
   obtain ⟨W, hW, hWV⟩ := (hs V hV).exists_mem
@@ -245,7 +256,7 @@ private theorem addOne_attracts [NoncompactSpace A]
     | coe x =>
       simp only [addOne_iterate]
       exact hinf.comp ((Homeomorph.addLeft x).isClosedEmbedding.tendsto_cocompact.comp h)
-  · rw [settled_iff_stable (fun n => (addOne.continuous.iterate n).continuousAt) addOne_infty]
+  · rw [settled_iff_stable addOne.continuous.continuousAt addOne_infty]
     intro hst
     obtain ⟨V, hV, hVU⟩ := (hst {OnePoint.some (0 : A)}ᶜ
       (isOpen_compl_singleton.mem_nhds (by simp))).exists_mem
@@ -298,24 +309,37 @@ variable {K : Type*} [NontriviallyNormedField K]
 private theorem scale_fix_zero (a : K) (ha : a ≠ 0) :
     lmScale a ha (OnePoint.some 0) = OnePoint.some 0 := by rw [lm_scale_some, mul_zero]
 
-private theorem scale_iter_cont (a : K) (ha : a ≠ 0) (q : OnePoint K) (n : ℕ) :
-    ContinuousAt ((lmScale a ha)^[n]) q := ((lmScale a ha).continuous.iterate n).continuousAt
+/-- `Statement:` if 0 of `K` is settled under `lmScale a`, then `‖a‖ ≤ 1`: otherwise the points `a⁻ⁿ y` tend to 0 and
+each reaches `y`, for every `y ≠ 0`. -/
+private theorem norm_le_of_settled_zero (a : K) (ha : a ≠ 0) (h : Settled (lmScale a ha) (OnePoint.some 0)) :
+    ‖a‖ ≤ 1 := by
+  obtain ⟨L, hL⟩ := h
+  by_contra hlt
+  rw [not_le] at hlt
+  have ha1 : a ≠ 1 := by rintro rfl; simp at hlt
+  obtain ⟨y, hy0, hyL⟩ : ∃ y : K, y ≠ 0 ∧ L ≠ (y : OnePoint K) := by
+    by_cases h : L = ((1 : K) : OnePoint K)
+    · exact ⟨a, ha, by rw [h]; exact_mod_cast ha1.symm⟩
+    · exact ⟨1, one_ne_zero, h⟩
+  have ht : Tendsto (fun n : ℕ => ((OnePoint.some (a⁻¹ ^ n * y) : OnePoint K), n)) atTop
+      (𝓝[≠] (OnePoint.some 0) ×ˢ atTop) := by
+    refine Tendsto.prodMk (tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun n h => ?_⟩) tendsto_id
+    · have := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one (x := a⁻¹)
+        (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ hlt)).mul_const y
+      rw [zero_mul] at this
+      exact (OnePoint.continuous_coe.tendsto 0).comp this
+    · exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero ha)) hy0 (OnePoint.coe_injective (Set.mem_singleton_iff.1 h))
+  obtain ⟨n, hn⟩ := (ht.eventually (hL (isOpen_compl_singleton.mem_nhds hyL))).exists
+  apply hn
+  show (lmScale a ha)^[n] (OnePoint.some (a⁻¹ ^ n * y)) = _
+  rw [lm_scale_iterate_some, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ ha, one_pow, one_mul]
 
-variable [ProperSpace K]
-
-/-- `Statement:` 0 of `K` is stable under `lmScale a` iff `‖a‖ ≤ 1`. -/
+/-- `Statement:` 0 of `K` is stable under `lmScale a` iff `‖a‖ ≤ 1`. `K` need not be proper. -/
 theorem stable_zero_iff (a : K) (ha : a ≠ 0) :
     Stable (lmScale a ha) (OnePoint.some 0) ↔ ‖a‖ ≤ 1 := by
   constructor
   · intro h
-    by_contra hlt
-    rw [not_le] at hlt
-    refine not_settled_of_frequently (scale_iter_cont a ha _) (scale_fix_zero a ha)
-      (p := OnePoint.infty) (by simp) ?_ ((settled_iff_stable (scale_iter_cont a ha _)
-        (scale_fix_zero a ha)).2 h)
-    refine Eventually.frequently ?_
-    filter_upwards [self_mem_nhdsWithin] with x hx
-    exact lm_mem_limitRetraction_iff.1 (scale_sinkOf_infty ha hlt x hx)
+    exact norm_le_of_settled_zero a ha ⟨_, h.iterLim.mono_left (prod_mono_left _ nhdsWithin_le_nhds)⟩
   · intro h U hU
     rw [OnePoint.nhds_coe_eq, mem_map] at hU
     obtain ⟨ε, hε, hεU⟩ := Metric.mem_nhds_iff.1 hU
@@ -328,6 +352,14 @@ theorem stable_zero_iff (a : K) (ha : a ≠ 0) :
       rw [norm_mul, norm_pow]
       exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg x)
         (pow_le_one₀ (norm_nonneg a) h)) hx
+
+/-- `Statement:` 0 of `K` is settled under `lmScale a` iff `‖a‖ ≤ 1`. `K` need not be proper. -/
+theorem settled_zero_iff (a : K) (ha : a ≠ 0) :
+    Settled (lmScale a ha) (OnePoint.some 0) ↔ ‖a‖ ≤ 1 :=
+  ⟨norm_le_of_settled_zero a ha, fun h =>
+    ⟨_, ((stable_zero_iff a ha).2 h).iterLim.mono_left (prod_mono_left _ nhdsWithin_le_nhds)⟩⟩
+
+variable [ProperSpace K]
 
 /-- `Statement:` the other chart, through `z ↦ 1/z`: `∞` of `OnePoint K` is stable under `lmScale a` iff `1 ≤ ‖a‖`.
 -/
@@ -344,15 +376,50 @@ theorem stable_infty_iff (a : K) (ha : a ≠ 0) :
 
 private instance : NoncompactSpace K := NormedSpace.noncompactSpace K K
 
-/-- `Statement:` 0 of `K` is settled under `lmScale a` iff `‖a‖ ≤ 1`. -/
-theorem settled_zero_iff (a : K) (ha : a ≠ 0) :
-    Settled (lmScale a ha) (OnePoint.some 0) ↔ ‖a‖ ≤ 1 :=
-  (settled_iff_stable (scale_iter_cont a ha _) (scale_fix_zero a ha)).trans (stable_zero_iff a ha)
+section NotProper
+
+attribute [local instance] tbFactPrimeFive
+
+-- Statement: CONTROL: `stable_infty_iff` needs a proper `K`, `stable_zero_iff` does not. In the rationals with the
+-- 5-adic norm, 2 has norm 1 and `∞` is not stable under `lmScale 2`: the powers of `2⁻¹` lie in no compact set.
+example : ∃ (K : Type) (_ : NontriviallyNormedField K) (a : K) (ha : a ≠ 0),
+    1 ≤ ‖a‖ ∧ Stable (lmScale a ha) (OnePoint.some 0) ∧ ¬ Stable (lmScale a ha) OnePoint.infty := by
+  let F := (algebraMap ℚ ℚ_[5]).fieldRange
+  let i : NontriviallyNormedField F :=
+    { (inferInstance : NormedField F) with
+      non_trivial := ⟨(5 : F)⁻¹, by
+        have h5 : ‖(5 : ℚ_[5])‖ = 5⁻¹ := by simpa using Padic.norm_p (p := 5)
+        show 1 < ‖((5 : F)⁻¹ : ℚ_[5])‖
+        rw [norm_inv]
+        show 1 < ‖(5 : ℚ_[5])‖⁻¹
+        rw [h5]; norm_num⟩ }
+  have h2 : ‖(2 : F)‖ = 1 := q5_two_four_indifferent.1.1
+  have h20 : (2 : F) ≠ 0 := by rw [← norm_ne_zero_iff, h2]; exact one_ne_zero
+  refine ⟨F, i, 2, h20, h2.ge, (stable_zero_iff _ _).2 h2.le, fun h => ?_⟩
+  have h1 := h {OnePoint.some (1 : F)}ᶜ (isOpen_compl_singleton.mem_nhds (OnePoint.infty_ne_coe _))
+  obtain ⟨D, ⟨-, hD⟩, hDs⟩ := OnePoint.hasBasis_nhds_infty.mem_iff.1 h1
+  have hy : ∀ n : ℕ, (2⁻¹ : F) ^ 5 ^ n ∈ D := fun n => by
+    by_contra hn
+    refine hDs (Or.inl ⟨_, hn, rfl⟩) (5 ^ n) ?_
+    rw [lm_scale_iterate_some, ← mul_pow, mul_inv_cancel₀ h20, one_pow]; rfl
+  obtain ⟨z, -, φ, hφ, hz⟩ := hD.tendsto_subseq hy
+  have hz' := (((continuous_subtype_val.tendsto z).comp hz).pow 2).mul
+    (q5_two_pow_tendsto.comp hφ.tendsto_atTop)
+  have hc : ∀ n : ℕ, ((2 : ℚ_[5])⁻¹ ^ 5 ^ n) ^ 2 * 2 ^ (2 * 5 ^ n) = 1 := fun n => by
+    rw [← pow_mul, mul_comm (5 ^ n) 2, ← mul_pow, inv_mul_cancel₀ two_ne_zero, one_pow]
+  have h3 := tendsto_nhds_unique hz' (tendsto_const_nhds.congr fun n => (hc (φ n)).symm)
+  obtain ⟨r, hr⟩ := z.2
+  rw [← hr] at h3
+  have h4 : (r : ℚ_[5]) ^ 2 * -1 = 1 := h3
+  have h5 : r ^ 2 * -1 = 1 := by exact_mod_cast h4
+  nlinarith [sq_nonneg r]
+
+end NotProper
 
 /-- `Statement:` `∞` of `OnePoint K` is settled under `lmScale a` iff `1 ≤ ‖a‖`. -/
 theorem settled_infty_iff (a : K) (ha : a ≠ 0) :
     Settled (lmScale a ha) OnePoint.infty ↔ 1 ≤ ‖a‖ :=
-  (settled_iff_stable (scale_iter_cont a ha _) (lm_scale_infty a ha)).trans (stable_infty_iff a ha)
+  (settled_iff_stable (lmScale a ha).continuous.continuousAt (lm_scale_infty a ha)).trans (stable_infty_iff a ha)
 
 -- Statement: at least one end is settled, and both are iff `‖a‖ = 1`.
 example (a : K) (ha : a ≠ 0) :
@@ -377,17 +444,6 @@ private theorem norm_two_q2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by
 theorem q2_dbl_cells : Settled (lmScale (2 : ℚ_[2]) two_ne_zero) (OnePoint.some 0) ∧
     ¬ Settled (lmScale (2 : ℚ_[2]) two_ne_zero) OnePoint.infty := by
   rw [settled_zero_iff, settled_infty_iff, norm_two_q2]; norm_num
-
-/-- `Statement:` every `StrictIso` from 2-adic to real doubling carries the settled end to the settled end and the
-end that is not settled to the one that is not. None of them is a homeomorphism (`no_homeoIso_dblQ2_dblReal`). -/
-theorem strictIso_dbl_settled_iff (φ : Motion.StrictIso dblQ2 dblReal) {q : Sphere}
-    (hq : q = OnePoint.some 0 ∨ q = OnePoint.infty) :
-    Settled (lmScale (2 : ℚ_[2]) two_ne_zero) q ↔
-      Settled (lmScale (2 : ℝ) two_ne_zero) (φ.hom.toFun q) := by
-  obtain ⟨h0, hi⟩ := injHom_dblQ2_dblReal_exchange φ.hom φ.toEquiv.injective
-  rcases hq with rfl | rfl
-  · rw [h0]; exact iff_of_true q2_dbl_cells.1 real_dbl_cells.2
-  · rw [hi]; exact iff_of_false q2_dbl_cells.2 real_dbl_cells.1
 
 /-! ## § VI. A `StrictIso` does not keep the settled ends in general -/
 
@@ -587,6 +643,8 @@ private theorem mk_quot_zpowers {G : Type*} [CommGroup G] (hG : Cardinal.aleph0 
 
 end Bare
 
+universe u
+
 section Classify
 
 variable {K : Type*} [NontriviallyNormedField K] [ProperSpace K]
@@ -645,6 +703,13 @@ private theorem order_of_bare {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) (e : OnePo
   · refine bend_pow_eq_one_of_semiconj hb ha e.symm (fun y => ?_) (e (OnePoint.some 1))
       (e.symm_apply_apply _) hl
     apply e.injective; rw [he, e.apply_symm_apply, e.apply_symm_apply]
+
+/-- `Statement:` on `OnePoint K` two scalings are conjugate by a bijection, nothing kept but the steps, iff the
+multipliers have the same multiplicative order. Credit, a count of cycles: `ZeroParadox/Multihomed/IterationCell.md`. -/
+theorem bare_conj_iff {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) :
+    (∃ e : OnePoint K ≃ OnePoint K, ∀ x, e (lmScale a ha x) = lmScale b hb (e x)) ↔ orderOf a = orderOf b :=
+  ⟨fun ⟨e, he⟩ => order_of_bare ha hb e he, fun h => by
+    obtain ⟨e, he, -⟩ := bare_of_order ha hb h; exact ⟨e, he⟩⟩
 
 private theorem lim_of_sink {f : OnePoint K → OnePoint K} (hf : Continuous f) {p q' : OnePoint K}
     (hs : lmSinkOf (limitMotion f hf) p q') (hq : f q' = q') (z q : OnePoint K) :
@@ -765,8 +830,9 @@ private theorem scaleStrict_exists {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) (ho :
   · rw [lim_norm_one ha h1, lim_norm_one hb h2, ← he, e.injective.eq_iff, e.injective.eq_iff]
 
 /-- `Statement:` on one proper field, the limit motions of `lmScale a` and `lmScale b` are strictly isomorphic iff
-`a` and `b` have the same multiplicative order and `‖a‖ = 1 ↔ ‖b‖ = 1`. The two ends may be exchanged. For both
-norms off 1, in universe 0, some such map is Borel (`exists_borel_strictIso_scale`). -/
+`a` and `b` have the same multiplicative order and `‖a‖ = 1 ↔ ‖b‖ = 1`. The two ends may be exchanged. The order
+clause is conjugacy by a bijection alone (`bare_conj_iff`); the norm clause is what matching the limits of orbits adds
+(`norm_needed`). For both norms off 1, in universe 0, some such map is Borel (`exists_borel_strictIso_scale`). -/
 theorem strict_iff {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) :
     Nonempty (Motion.StrictIso (limitMotion (lmScale a ha) (lmScale a ha).continuous)
       (limitMotion (lmScale b hb) (lmScale b hb).continuous)) ↔
@@ -798,6 +864,26 @@ theorem strict_iff {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) :
           (Or.inl ⟨ha1, lt_inv b hb hb1⟩)
         exact ⟨_, he.trans (invI b hb)⟩
       · obtain ⟨e, he, -⟩ := scaleStrict_exists ha hb ho (Or.inl ⟨ha1, hb1⟩); exact ⟨e, he⟩
+
+/-- `Statement:` CONTROL: over `ℚ_[2]`, multiplication by 2 and by 3 are conjugate by a bijection of `OnePoint ℚ_[2]`
+and have no `StrictIso`. The norm clause of `strict_iff` cannot be dropped. -/
+theorem norm_needed :
+    (∃ e : OnePoint ℚ_[2] ≃ OnePoint ℚ_[2], ∀ x, e (lmScale (2 : ℚ_[2]) two_ne_zero x) =
+      lmScale (3 : ℚ_[2]) three_ne_zero (e x)) ∧
+    ¬ Nonempty (Motion.StrictIso
+      (limitMotion (lmScale (2 : ℚ_[2]) two_ne_zero) (lmScale (2 : ℚ_[2]) two_ne_zero).continuous)
+      (limitMotion (lmScale (3 : ℚ_[2]) three_ne_zero) (lmScale (3 : ℚ_[2]) three_ne_zero).continuous)) := by
+  have key : ∀ n : ℕ, 1 < n → orderOf (n : ℚ_[2]) = 0 := fun n hn => orderOf_eq_zero_iff'.2 fun m hm h =>
+    (Nat.one_lt_pow hm.ne' hn).ne' (by exact_mod_cast h)
+  have o2 : orderOf (2 : ℚ_[2]) = 0 := by exact_mod_cast key 2 (by norm_num)
+  have o3 : orderOf (3 : ℚ_[2]) = 0 := by exact_mod_cast key 3 (by norm_num)
+  refine ⟨(bare_conj_iff _ _).2 (o2.trans o3.symm), ?_⟩
+  rw [strict_iff]
+  rintro ⟨-, h⟩
+  have h3 : ‖(3 : ℚ_[2])‖ = 1 := by
+    exact_mod_cast (Padic.norm_natCast_eq_one_iff (p := 2) (n := 3)).2 (by norm_num)
+  have h2 := h.2 h3
+  rw [norm_two_q2] at h2; norm_num at h2
 
 /-- `Statement:` the same with 0 of `K` and `∞` each sent to itself: iff the orders agree and the two scalings are
 settled at the same ends. -/
@@ -844,7 +930,122 @@ theorem strict_kept_iff {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) :
       · exact Or.inl ⟨h, not_le.1 fun h' => absurd (h1.2 h') (not_le.2 h)⟩)
     exact ⟨e, he.1, he.2, h0, hi⟩
 
+/-- `Statement:` a joint limit at `q`, in a regular space and with continuous iterates, is the limit of the orbit of `q`.
+-/
+private theorem iterLim_orbit {X : Type*} [TopologicalSpace X] [RegularSpace X] {f : X → X} {q L : X}
+    [NeBot (𝓝[≠] q)] (hc : ∀ n, ContinuousAt (f^[n]) q) (h : IterLim f (𝓝[≠] q) L) :
+    Tendsto (fun n => f^[n] q) atTop (𝓝 L) := by
+  rw [(closed_nhds_basis L).tendsto_right_iff]
+  rintro V ⟨hV, hVc⟩
+  obtain ⟨s, hs, t, ht, hst⟩ := mem_prod_iff.1 (h hV)
+  filter_upwards [ht] with n hn
+  exact hVc.mem_of_tendsto ((hc n).tendsto.mono_left nhdsWithin_le_nhds)
+    (by filter_upwards [hs] with x hx using hst (Set.mk_mem_prod hx hn))
+
+private theorem settled_iff_of_lt {a : K} (ha : a ≠ 0) (h : ‖a‖ < 1) (q : OnePoint K) :
+    Settled (lmScale a ha) q ↔ q ≠ OnePoint.infty := by
+  constructor
+  · rintro hs rfl; exact absurd ((settled_infty_iff a ha).1 hs) (not_le.2 h)
+  · intro hq
+    induction q using OnePoint.rec with
+    | infty => exact absurd rfl hq
+    | coe x =>
+      refine ⟨OnePoint.some 0, Tendsto.mono_left ?_ (prod_mono_left _ nhdsWithin_le_nhds)⟩
+      rw [OnePoint.nhds_coe_eq, ← map_id (f := (atTop : Filter ℕ)), prod_map_map_eq, tendsto_map'_iff]
+      have : Tendsto (fun z : K × ℕ => a ^ z.2 * z.1) (𝓝 x ×ˢ atTop) (𝓝 0) := by
+        simpa using ((tendsto_pow_atTop_nhds_zero_of_norm_lt_one h).comp tendsto_snd).mul
+          (tendsto_fst : Tendsto (fun z : K × ℕ => z.1) (𝓝 x ×ˢ atTop) (𝓝 x))
+      exact ((OnePoint.continuous_coe.tendsto 0).comp this).congr fun z =>
+        (lm_scale_iterate_some _ _ _ _).symm
+
+private theorem settled_iff_of_gt {a : K} (ha : a ≠ 0) (h : 1 < ‖a‖) (q : OnePoint K) :
+    Settled (lmScale a ha) q ↔ q ≠ OnePoint.some 0 := by
+  have hs : Semiconj (onePointInvHomeo : OnePoint K ≃ₜ OnePoint K) (lmScale a ha) (lmScale a⁻¹ (inv_ne_zero ha)) :=
+    lm_onePointInv_conj_scale a a⁻¹ ha (inv_ne_zero ha) (mul_inv_cancel₀ ha)
+  rw [settled_conj_iff _ hs, settled_iff_of_lt _ (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ h)]
+  exact (onePointInvHomeo : OnePoint K ≃ₜ OnePoint K).injective.ne_iff' onePointInv_zero
+
+private theorem settled_iff_of_eq {a : K} (ha : a ≠ 0) (h : ‖a‖ = 1) (q : OnePoint K) :
+    Settled (lmScale a ha) q ↔ lmScale a ha q = q := by
+  constructor
+  · rintro ⟨L, hL⟩
+    have : NeBot (𝓝[≠] q) := by
+      induction q using OnePoint.rec with
+      | infty => infer_instance
+      | coe x => infer_instance
+    exact ((lim_norm_one ha h q L).1
+      (iterLim_orbit (fun n => ((lmScale a ha).continuous.iterate n).continuousAt) hL)).1
+  · intro hq
+    refine (settled_iff_stable (lmScale a ha).continuous.continuousAt hq).2 ?_
+    induction q using OnePoint.rec with
+    | infty => exact (stable_infty_iff a ha).2 h.ge
+    | coe x =>
+      rcases eq_or_ne x 0 with rfl | hx
+      · exact (stable_zero_iff a ha).2 h.le
+      · obtain rfl : a = 1 := mul_right_cancel₀ hx ((OnePoint.coe_injective hq).trans (one_mul x).symm)
+        have hid : ∀ z : OnePoint K, lmScale (1 : K) ha z = z := fun z => by
+          induction z using OnePoint.rec with
+          | infty => rfl
+          | coe y => rw [lm_scale_some, one_mul]
+        intro U hU
+        filter_upwards [hU] with z hz n
+        rwa [iterate_fixed (hid z)]
+
+/-- `T z L`: every point but `r` has limit `p`, and `r` has limit `r`. Then `r` is singled out by `T`. -/
+private theorem sink_char {X : Type*} {T : X → X → Prop} {p r w : X} (hpr : p ≠ r) (hwp : w ≠ p) (hwr : w ≠ r)
+    (h : ∀ z L, T z L ↔ (z = r ∧ L = r) ∨ (z ≠ r ∧ L = p)) (q : X) :
+    ((∃ L, T q L) ∧ (¬ T q q ∨ (∃ z, z ≠ q ∧ T z q) ∨ ∀ z L, T z L → L = z)) ↔ q ≠ r := by
+  constructor
+  · rintro ⟨-, h1 | ⟨z, hz, h1⟩ | h1⟩ rfl
+    · exact h1 ((h _ _).2 (Or.inl ⟨rfl, rfl⟩))
+    · rcases (h _ _).1 h1 with ⟨h2, -⟩ | ⟨-, h2⟩
+      exacts [hz h2, hpr h2.symm]
+    · exact hwp (h1 w p ((h _ _).2 (Or.inr ⟨hwr, rfl⟩))).symm
+  · intro hq
+    refine ⟨⟨p, (h _ _).2 (Or.inr ⟨hq, rfl⟩)⟩, ?_⟩
+    by_cases hqp : q = p
+    · exact Or.inr (Or.inl ⟨w, hqp ▸ hwp, (h _ _).2 (Or.inr ⟨hwr, hqp⟩)⟩)
+    · refine Or.inl fun h1 => ?_
+      rcases (h _ _).1 h1 with ⟨h2, -⟩ | ⟨-, h2⟩
+      exacts [hq h2, hqp h2]
+
+/-- `Statement:` for a scaling, settled at `q` is read off the limits of single orbits: the orbit of `q` has a limit,
+and `q` is not fixed, or is the limit of another point's orbit, or no orbit that moves has a limit. -/
+private theorem settled_iff_lim {a : K} (ha : a ≠ 0) (q : OnePoint K) :
+    Settled (lmScale a ha) q ↔ (∃ L, Tendsto (fun n => (lmScale a ha)^[n] q) atTop (𝓝 L)) ∧
+      (¬ Tendsto (fun n => (lmScale a ha)^[n] q) atTop (𝓝 q) ∨
+        (∃ z, z ≠ q ∧ Tendsto (fun n => (lmScale a ha)^[n] z) atTop (𝓝 q)) ∨
+        ∀ z L, Tendsto (fun n => (lmScale a ha)^[n] z) atTop (𝓝 L) → L = z) := by
+  have w0 : (OnePoint.some 1 : OnePoint K) ≠ OnePoint.some 0 := fun e => one_ne_zero (OnePoint.coe_injective e)
+  have wi : (OnePoint.some 1 : OnePoint K) ≠ OnePoint.infty := OnePoint.coe_ne_infty 1
+  have h0 : (OnePoint.some 0 : OnePoint K) ≠ OnePoint.infty := OnePoint.coe_ne_infty 0
+  rcases lt_trichotomy ‖a‖ 1 with h | h | h
+  · rw [settled_iff_of_lt ha h]; exact (sink_char h0 w0 wi (lim_lt ha h) q).symm
+  · rw [settled_iff_of_eq ha h]
+    refine ⟨fun hq => ⟨⟨q, (lim_norm_one ha h _ _).2 ⟨hq, rfl⟩⟩, Or.inr (Or.inr fun z L hz =>
+      ((lim_norm_one ha h _ _).1 hz).2)⟩, fun ⟨⟨L, hL⟩, _⟩ => ((lim_norm_one ha h _ _).1 hL).1⟩
+  · rw [settled_iff_of_gt ha h]; exact (sink_char h0.symm wi w0 (lim_gt ha h) q).symm
+
 end Classify
+
+/-- `Statement:` INVARIANT: a `StrictIso` between scalings of two proper fields keeps settled and not settled, at every
+point. Among limit motions in general it does not (`strictIso_not_settled`). -/
+theorem strictIso_scale_settled_iff {K L : Type u} [NontriviallyNormedField K] [ProperSpace K]
+    [NontriviallyNormedField L] [ProperSpace L] {a : K} {b : L} (ha : a ≠ 0) (hb : b ≠ 0)
+    (φ : Motion.StrictIso (limitMotion (lmScale a ha) (lmScale a ha).continuous)
+      (limitMotion (lmScale b hb) (lmScale b hb).continuous)) (q : OnePoint K) :
+    Settled (lmScale a ha) q ↔ Settled (lmScale b hb) (φ.hom.toFun q) := by
+  obtain ⟨e, -, hl, he⟩ := (strictIso_limitMotion_iff (lmScale a ha).continuous (lmScale b hb).continuous
+    (fun f => f = φ.hom.toFun)).1 ⟨φ, rfl⟩
+  rw [← he, settled_iff_lim, settled_iff_lim]
+  simp only [e.surjective.exists, e.surjective.forall, ← hl, ne_eq, e.injective.eq_iff]
+
+/-- `Statement:` the doublings: every `StrictIso` from 2-adic to real doubling keeps settled and not settled, at every
+point. The ends are exchanged (`injHom_dblQ2_dblReal_exchange`): 0 of `ℚ_[2]` (`q2_dbl_cells`) goes to `∞` of
+`OnePoint ℝ` (`real_dbl_cells`). None of these maps is a homeomorphism (`no_homeoIso_dblQ2_dblReal`). -/
+theorem strictIso_dbl_settled_iff (φ : Motion.StrictIso dblQ2 dblReal) (q : Sphere) :
+    Settled (lmScale (2 : ℚ_[2]) two_ne_zero) q ↔ Settled (lmScale (2 : ℝ) two_ne_zero) (φ.hom.toFun q) :=
+  strictIso_scale_settled_iff two_ne_zero two_ne_zero φ q
 
 /-! ## § VIII. Scalings of the real line up to homeomorphism -/
 
@@ -1092,7 +1293,7 @@ open ZeroParadox.IterationCell
 #print axioms real_addOne_not_settled
 #print axioms ceiling_control
 #print axioms scale_fix_zero
-#print axioms scale_iter_cont
+#print axioms norm_le_of_settled_zero
 #print axioms stable_zero_iff
 #print axioms stable_infty_iff
 #print axioms settled_zero_iff
@@ -1123,7 +1324,16 @@ open ZeroParadox.IterationCell
 #print axioms scaleStrict_of_homeo
 #print axioms ScaleStrict.norm_one
 #print axioms scaleStrict_exists
+#print axioms bare_conj_iff
 #print axioms strict_iff
+#print axioms norm_needed
+#print axioms iterLim_orbit
+#print axioms settled_iff_of_lt
+#print axioms settled_iff_of_gt
+#print axioms settled_iff_of_eq
+#print axioms sink_char
+#print axioms settled_iff_lim
+#print axioms strictIso_scale_settled_iff
 #print axioms strict_kept_iff
 #print axioms realRadial
 #print axioms realRadial_coe

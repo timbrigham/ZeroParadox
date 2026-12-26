@@ -53,7 +53,7 @@ be satisfied that way.
 
 ⚠ Two measurements worth keeping, both from running rather than reading. The unlinkedness is
 **not** an artifact of degenerate inputs: it still discharges at `S n = 2ⁿ` (nonzero at every
-stage) with `ε₀' = MachinePhase.running`. And the `L'` interface is **not** vacuous — discharging
+stage) with `ε₀' = MachinePhase.running`. And the `L'` interface is **not** empty of demands — discharging
 at `ℕ` fails on `KleeneStructure`/`AFAStructure`, so "arbitrary semilattice" understates it; it is
 an arbitrary *Kleene-structured* one.
 
@@ -122,7 +122,7 @@ role depends on the join chosen; reading the occupant as a successor ⊥′ is r
   NOT all ZP-A conditions: only `IsStrictStateSequence` is, and it constrains the depth index.
   `hS` (nowhere zero) and `IsDepthChain` live in ℚ_[2], and `IsDepthChain` binds no semilattice.
   `t_iz_complete_of_depthChain` proves the same conclusion without `hS`.
-  ⚠ It still carries `h_role` explicitly, which is the one hypothesis nothing here grounds.
+  ⚠ Both still carry `h_role` explicitly, which is the one hypothesis nothing here grounds.
 
 ## The Kolmogorov bridge is refuted, and T-IZ never used it
 

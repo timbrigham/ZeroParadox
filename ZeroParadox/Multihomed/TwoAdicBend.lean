@@ -1737,8 +1737,9 @@ theorem padic_pow_sub_tendsto_zero (p : ℕ) [Fact p.Prime] {m k : ℤ} (h : (p 
   rw [zpow_neg, zpow_natCast, inv_pow]
 
 /-- `Statement:` for integers `m`, `k` nonzero in `ℚ_[p]`, if `×m` and `×k` are conjugate on
-    `OnePoint ℚ_[p]` then `m` and `k` have the same order mod `p`. One way; the converse is not
-    claimed. -/
+    `OnePoint ℚ_[p]` then `m` and `k` have the same order mod `p`. One way: the converse is false
+    (the `example` after `tbFactPrimeFive`). For units that are not roots of
+    unity, at odd `p`, the invariant is known: `ZeroParadox/Multihomed/TwoAdicBend.md`. -/
 theorem residue_order_invariant (p : ℕ) [Fact p.Prime] {m k : ℤ} (hm : (m : ℚ_[p]) ≠ 0)
     (hk : (k : ℚ_[p]) ≠ 0) (h : ScaleConj (m : ℚ_[p]) k hm hk) :
     orderOf (m : ZMod p) = orderOf (k : ZMod p) := by
@@ -1761,6 +1762,19 @@ theorem residue_order_invariant (p : ℕ) [Fact p.Prime] {m k : ℤ} (hm : (m : 
 
 /-- `Statement:` `5` is prime, as the instance `ℚ_[5]` needs; local to this file. -/
 local instance tbFactPrimeFive : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+
+-- Statement: the converse of `residue_order_invariant` fails: 1 and 6 have the same order mod 5, and `×1` is not
+-- conjugate to `×6` on `OnePoint ℚ_[5]`.
+example : orderOf ((1 : ℤ) : ZMod 5) = orderOf ((6 : ℤ) : ZMod 5) ∧
+    ¬ ScaleConj (1 : ℚ_[5]) 6 one_ne_zero (by norm_num) := by
+  refine ⟨congrArg orderOf (by decide), fun ⟨e, he⟩ => ?_⟩
+  have h1 : ∀ y : OnePoint ℚ_[5], lmScale (1 : ℚ_[5]) one_ne_zero y = y := fun y => by
+    induction y using OnePoint.rec with
+    | infty => rfl
+    | coe y => rw [lm_scale_some, one_mul]
+  have h2 := he (e.symm (OnePoint.some 1))
+  rw [h1, e.apply_symm_apply, lm_scale_some] at h2
+  exact absurd (OnePoint.coe_injective h2) (by norm_num)
 
 /-- `Statement:` in `ℚ_[5]`, `4 ^ (2 * 5 ^ n) → 1`. -/
 theorem q5_four_pow_tendsto :
@@ -1805,12 +1819,16 @@ theorem q5_no_local_intertwiner (h : ℚ_[5] → ℚ_[5]) (x : ℚ_[5]) (hc : Co
   have h3 := tendsto_nhds_unique (q5_two_pow_tendsto.mul_const (h x)) h2
   exact (by norm_num : (-1 : ℚ_[5]) ≠ 1) (mul_right_cancel₀ hx (h3.trans (one_mul _).symm))
 
-/-- `Statement:` the germ form at `0` of `ℚ_[5]`: no `h` fixing `0`, continuous and injective near
-    `0`, has `h (4 * z) = 2 * h z` for every `z` near `0`. -/
-theorem q5_no_germ_two_four (h : ℚ_[5] → ℚ_[5]) (h0 : h 0 = 0)
+/-- `Statement:` the germ form at `0` of `ℚ_[5]`: no `h` continuous and injective near
+    `0` has `h (4 * z) = 2 * h z` for every `z` near `0`. That equation at `0` gives `h 0 = 0`. -/
+theorem q5_no_germ_two_four (h : ℚ_[5] → ℚ_[5])
     (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hi : ∃ U ∈ 𝓝 (0 : ℚ_[5]), Set.InjOn h U) :
     ¬ ∀ᶠ z in 𝓝 0, h (4 * z) = 2 * h z := by
   intro H
+  have h0 : h 0 = 0 := by
+    have := H.self_of_nhds
+    rw [mul_zero] at this
+    linear_combination -this
   obtain ⟨U, hU, hinj⟩ := hi
   obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 (H.and (hc.and hU))
   obtain ⟨x, hx0, hxε⟩ := NormedField.exists_norm_lt ℚ_[5] hε
@@ -1833,7 +1851,7 @@ theorem q5_not_scaleConj_two_four :
     (scaleConj_return_times (scaleConj_symm h) _ q5_four_pow_tendsto))
 
 -- Statement: the other chart. Inversion turns `×a` at `0` of `ℚ_[5]` into `×a⁻¹` at `∞` of
--- `OnePoint ℚ_[5]` (`scaleConj_inv`), and `×2⁻¹`, `×4⁻¹` are not conjugate either: INVARIANT.
+-- `OnePoint ℚ_[5]` (`lm_onePointInv_conj_scale`), and `×2⁻¹`, `×4⁻¹` are not conjugate either: INVARIANT.
 example : ¬ ScaleConj (2⁻¹ : ℚ_[5]) 4⁻¹ (inv_ne_zero two_ne_zero) (inv_ne_zero (by norm_num)) :=
   fun h => q5_not_scaleConj_two_four (scaleConj_trans (scaleConj_inv 2 two_ne_zero)
     (scaleConj_trans h (scaleConj_symm (scaleConj_inv 4 (by norm_num)))))

@@ -187,8 +187,8 @@ theorem is that the realization makes them advance in lockstep. -/
 /-- **The bridge, with a bank on each side.** The abstract valuation climbs by `n` from its own
     origin (`ScaleBridge.orbit_ne_bot_and_val_free`, no realization anywhere in it), and the metric
     valuation climbs by `n` from ITS own origin (equivariance). Two independent citations; neither
-    conjunct is derived from the other. The origins differ and are never identified — they do not
-    even share a value monoid (`withTopInt_has_negative`). -/
+    conjunct is derived from the other. The origins differ and are never identified: `ℕ∞` and
+    `WithTop ℤ` are not order isomorphic (the second `example` after `withTopInt_has_negative`). -/
 theorem realization_bridges_both_valuations {L : Type*} [ValBridge L] (ρ : L → Q₂)
     (hsemi : Function.Semiconj ρ ValBridge.scale (fun q => 2 * q))
     (x : L) (hxb : x ≠ ValBridge.bot) (hx : ρ x ≠ 0) (n : ℕ) :

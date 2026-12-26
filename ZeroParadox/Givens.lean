@@ -645,18 +645,19 @@ theorem scale_sinkOf_zero {a : K} (ha : a ≠ 0) (h : ‖a‖ < 1) :
       (by simpa using (tendsto_pow_atTop_nhds_zero_of_norm_lt_one h).mul_const z)
 
 /-- `Statement:` let `p` be the limit sink of `M` off `q`, `p'` the limit sink of `N` off `q'`, `p ≠ q`, a third
-point in `M`, and `q`, `q'` each its own UP value. An injective strict map (`Motion.Hom`) sends `p` to `p'` and `q`
+point in `M`, and `q` its own UP value. An injective strict map (`Motion.Hom`) sends `p` to `p'` and `q`
 to `q'`. One way: it is assumed that the map exists. -/
 theorem injHom_sinkOf {α β : Type*} {M : Motion α} {N : Motion β} (φ : Motion.Hom M N)
     (hi : Function.Injective φ.toFun) {p q x : α} {p' q' : β} (hpq : p ≠ q) (hxp : x ≠ p) (hxq : x ≠ q)
-    (hM : lmSinkOf M p q) (hq : q ∈ M.up q) (hN : lmSinkOf N p' q') (hq' : q' ∈ N.up q') :
-    φ.toFun p = p' ∧ φ.toFun q = q' := by
+    (hM : lmSinkOf M p q) (hq : q ∈ M.up q) (hN : lmSinkOf N p' q') : φ.toFun p = p' ∧ φ.toFun q = q' := by
   have push : ∀ {y z}, z ∈ M.up y → φ.toFun z ∈ N.up (φ.toFun y) := fun {y z} h => by
     rw [φ.map_up y]; exact Part.mem_map _ h
   have hp : φ.toFun p = p' := by
-    by_cases hc : φ.toFun x = q'
-    · exact absurd (hi (hc.trans (Part.mem_unique hq' (hc ▸ push (hM x hxq))))) hxp
-    · exact Part.mem_unique (push (hM x hxq)) (hN _ hc)
+    by_contra hne
+    have key : ∀ y, y ≠ q → φ.toFun y = q' := fun y hy => by
+      by_contra h
+      exact hne (Part.mem_unique (push (hM y hy)) (hN _ h))
+    exact hxp (hi ((key x hxq).trans (key p hpq).symm))
   refine ⟨hp, ?_⟩
   by_contra hc
   exact hpq (hi (hp.trans (Part.mem_unique (hN _ hc) (push hq))))
@@ -676,18 +677,15 @@ theorem scale_injHom_ends {a : K} {b : L} (ha : a ≠ 0) (hb : b ≠ 0) (ha1 : �
   have xi : (OnePoint.some 1 : OnePoint K) ≠ ∞ := OnePoint.coe_ne_infty 1
   have fa0 := (lm_isLanding_iff (hg := (lmScale a ha).continuous) (OnePoint.some 0)).2
     (by rw [lm_scale_some, mul_zero])
-  have fb0 := (lm_isLanding_iff (hg := (lmScale b hb).continuous) (OnePoint.some 0)).2
-    (by rw [lm_scale_some, mul_zero])
   have fai := (lm_isLanding_iff (hg := (lmScale a ha).continuous) ∞).2 (lm_scale_infty a ha)
-  have fbi := (lm_isLanding_iff (hg := (lmScale b hb).continuous) ∞).2 (lm_scale_infty b hb)
   rcases lt_or_gt_of_ne ha1 with h | h <;> rcases lt_or_gt_of_ne hb1 with k | k
-  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0 x0 xi (scale_sinkOf_zero ha h) fai (scale_sinkOf_zero hb k) fbi
+  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0 x0 xi (scale_sinkOf_zero ha h) fai (scale_sinkOf_zero hb k)
     simp [h1, h2, not_lt.2 h.le, not_lt.2 k.le]
-  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0 x0 xi (scale_sinkOf_zero ha h) fai (scale_sinkOf_infty hb k) fb0
+  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0 x0 xi (scale_sinkOf_zero ha h) fai (scale_sinkOf_infty hb k)
     simp [h1, h2, not_lt.2 h.le, k]
-  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0.symm xi x0 (scale_sinkOf_infty ha h) fa0 (scale_sinkOf_zero hb k) fbi
+  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0.symm xi x0 (scale_sinkOf_infty ha h) fa0 (scale_sinkOf_zero hb k)
     simp [h1, h2, h, not_lt.2 k.le]
-  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0.symm xi x0 (scale_sinkOf_infty ha h) fa0 (scale_sinkOf_infty hb k) fb0
+  · obtain ⟨h1, h2⟩ := injHom_sinkOf φ hi m0.symm xi x0 (scale_sinkOf_infty ha h) fa0 (scale_sinkOf_infty hb k)
     simp [h1, h2, h, k]
 
 end Ends
@@ -842,9 +840,9 @@ isomorphism of the annuli `1 ≤ ‖u‖ < r`, where `r` is, in each field, the 
 inverse. The annulus is the wandering set: its images under the powers of the multiplier are disjoint and cover all
 but two points. Which end goes where is `scale_injHom_ends`. Credit: Bezuglyi and Medynets,
 arXiv:math/0410504v1, proof of Corollary 2.10 (p. 10), state that any two aperiodic smooth Borel automorphisms
-are conjugate, smooth meaning that some Borel set meets every orbit exactly once, as the annulus does here. Jenkins and
-Spallone, arXiv:1011.2451v1, Proposition 7.1 (p. 26), use this construction for contracting dilations of two p-adic
-fields, with `h₀` a homeomorphism. The Borel conjugacy of the two maps, without the limit operator, also follows from
+are conjugate, smooth meaning that some Borel set meets every orbit exactly once, as the annulus does here off 0 and
+`∞`, the two fixed points. Jenkins and Spallone, arXiv:1011.2451v1, Proposition 7.1 (p. 26), use this construction for
+contracting dilations of two p-adic fields, with `h₀` a homeomorphism. The Borel conjugacy of the two maps, without the limit operator, also follows from
 Boyle, Buzzi and Gómez, arXiv:1405.7155v1, Remark 2.1 (p. 3): two Borel systems, each containing an uncountable
 wandering Borel set, are Borel isomorphic iff they are so modulo wandering sets. -/
 theorem exists_borel_strictIso_scale {K L : Type} [NontriviallyNormedField K]

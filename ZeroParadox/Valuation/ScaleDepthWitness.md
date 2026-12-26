@@ -11,8 +11,9 @@ IsDepthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) : Prop := ∀ n, (S n).va
 ```
 
 and the docstring of `t_iz_complete_from_axioms` there calls it *"an undischarged modelling commitment"* —
-the hypothesis that the 2-adic valuation of `S n` is the depth index at `n`. The file's Engineer's Take is blunter:
-*"nothing derives that these are the same motion. We assert it."*
+the hypothesis that the 2-adic valuation of `S n` is the depth index at `n`. The file's Engineer's Take is blunter,
+of the lattice's move and the rise of the 2-adic valuation: *"nothing
+derives that these are the same motion. We assert it."*
 
 This file exhibits a family for which it holds by proof. That does not discharge the commitment, and
 `depthchain_iff_nonneg` measures what it is worth:

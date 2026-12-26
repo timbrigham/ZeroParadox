@@ -568373,7 +568373,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8151,
+        "declarations": 8160,
         "files": 324
       },
       "entries": [
@@ -602672,6 +602672,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1c8603e9-5842-47bf-82cd-f23c91515d4d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_of_gt",
+            "short": "settled_iff_of_gt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_of_gt",
+            "short": "settled_iff_of_gt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1c88eb75-45c6-4b64-915c-855040bd36dd",
           "new": {
             "file": "ZeroParadox/Information/MaxEntropy.lean",
@@ -621301,6 +621338,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2d733cb1-c9c3-4a74-b260-2f5c900ba2f2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_of_lt",
+            "short": "settled_iff_of_lt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_of_lt",
+            "short": "settled_iff_of_lt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -676646,6 +676720,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5d2fc0cf-04f9-408d-9009-a57fc20ff7c3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.norm_needed",
+            "short": "norm_needed"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.norm_needed",
+            "short": "norm_needed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5d433560-a5fe-4655-88c6-784758f68cdc",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -686996,6 +687107,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "661f3c31-7799-4983-be51-1954e1cda0d0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_lim",
+            "short": "settled_iff_lim"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_lim",
+            "short": "settled_iff_lim",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "663118ba-8015-40e4-ade0-c22ea55aca53",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -692451,6 +692599,44 @@
             "role": []
           },
           "reason": "Per-carrier calibrations of ChoiceCannotBe § IV cases against local operators (ChoicePerCarrier.lean, 2026-12-20)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6b000dcf-af18-4877-8d8b-89258ac43917",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.bare_conj_iff",
+            "short": "bare_conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.bare_conj_iff",
+            "short": "bare_conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -718866,6 +719052,43 @@
             ]
           },
           "reason": "Succession-as-representation arc: the offset structure, the carrier split, the fiber, and the fiber-supported distribution",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8264574c-6ed8-4e7d-a98d-f8efddee03bb",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_of_eq",
+            "short": "settled_iff_of_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.settled_iff_of_eq",
+            "short": "settled_iff_of_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -808692,6 +808915,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ce624afd-cfef-4b56-b0a5-fdb9407f2edb",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.iterLim_orbit",
+            "short": "iterLim_orbit"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.iterLim_orbit",
+            "short": "iterLim_orbit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ce6fa84e-8adb-4c5d-ba67-6e33d3922902",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -827112,43 +827372,6 @@
             "witness_of": []
           },
           "disposition": "new",
-          "id": "dd72ba20-1519-4714-8c01-00e0a3a85c68",
-          "new": {
-            "file": "ZeroParadox/Multihomed/IterationCell.lean",
-            "namespace": "ZeroParadox.IterationCell",
-            "qualified": "ZeroParadox.IterationCell.scale_iter_cont",
-            "short": "scale_iter_cont"
-          },
-          "old": {
-            "file": "ZeroParadox/Multihomed/IterationCell.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox.IterationCell",
-            "qualified": "ZeroParadox.IterationCell.scale_iter_cont",
-            "short": "scale_iter_cont",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "valuation"
-            ],
-            "object": [],
-            "role": [
-              "scaffolding"
-            ]
-          },
-          "reason": "IterationCell.lean: joint limits of iterates and Lyapunov stability, the two ends of a scaling, scalings up to StrictIso and on the real line up to homeomorphism",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
           "id": "dd749285-a5a3-415c-865f-fea23fbe1ad5",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -827175,6 +827398,44 @@
             ]
           },
           "reason": "UniversalChoiceFree § IX: a self-printing universal code at [propext, Quot.sound] (restated SelfPrints ∧ Universal via encodeCode/ofNatCodeCF), faithfulness bridges, statement controls, controls zero_selfPrints_not_universal / universal_not_selfPrints_cf / unshifted_incompatible",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dd78cfc5-4a18-4df8-b9e6-a2840afa091e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strictIso_scale_settled_iff",
+            "short": "strictIso_scale_settled_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.strictIso_scale_settled_iff",
+            "short": "strictIso_scale_settled_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -848692,6 +848953,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ee36f7cc-8420-4a7b-a498-7ee92b30673f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.norm_le_of_settled_zero",
+            "short": "norm_le_of_settled_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.norm_le_of_settled_zero",
+            "short": "norm_le_of_settled_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ee37759a-34b6-4d20-adda-5046ac0f7f1b",
           "new": {
             "file": "ZeroParadox/Category/ChoiceCalibration.lean",
@@ -850898,6 +851196,43 @@
             ]
           },
           "reason": "Dial § IV: one carrier, Bool x N-inf order dual (product order), whose bottom has a first step (cover (true, bot)) and is the greatest lower bound and limit of a strictly decreasing run of covers; supBotZPS from any SemilatticeSup with OrderBot; controls N-inf dual alone and Bool alone.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f084e7fc-49df-441c-881e-615b109fb121",
+          "new": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "namespace": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.sink_char",
+            "short": "sink_char"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/IterationCell.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.IterationCell",
+            "qualified": "ZeroParadox.IterationCell.sink_char",
+            "short": "sink_char",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "IterationCell.lean: wider hypotheses, conjugacy by a bijection alone, settled points under a StrictIso of scalings",
           "verify": {
             "axioms": null,
             "sorry_free": null
