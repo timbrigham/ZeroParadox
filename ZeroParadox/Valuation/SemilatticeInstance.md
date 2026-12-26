@@ -121,6 +121,7 @@ role depends on the join chosen; reading the occupant as a successor ⊥′ is r
 - **§ III-C** `t_iz_complete_from_axioms` — the depth-chain bridge (proved). Its hypotheses are
   NOT all ZP-A conditions: only `IsStrictStateSequence` is, and it constrains the depth index.
   `hS` (nowhere zero) and `IsDepthChain` live in ℚ_[2], and `IsDepthChain` binds no semilattice.
+  `t_iz_complete_of_depthChain` proves the same conclusion without `hS`.
   ⚠ It still carries `h_role` explicitly, which is the one hypothesis nothing here grounds.
 
 ## The Kolmogorov bridge is refuted, and T-IZ never used it

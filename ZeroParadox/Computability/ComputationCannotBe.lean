@@ -573,6 +573,9 @@ example {σ : Type} (f : σ → Option σ) :
 --   (the `example` below).
 #check @ZeroParadox.infinite_iff_exists_selfCopyRef
 
+-- Statement: the same equivalence for a type in every universe.
+#check @ZeroParadox.infinite_iff_exists_selfCopyRef_univ
+
 -- Statement: the price of the infinite-to-map direction, asked of every `Type`, an equivalence.
 #check @ZeroParadox.SelfCopyPrice.scrAll_iff
 

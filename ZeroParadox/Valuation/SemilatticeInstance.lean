@@ -501,6 +501,22 @@ theorem t_iz_h_bound_from_depth_chain
     _ ≤ 1    * (2⁻¹ : ℝ) ^ n          := mul_le_mul_of_nonneg_right h0_le_one (by positivity)
     _ = (2⁻¹ : ℝ) ^ n                 := one_mul _
 
+/-- `Statement:` the same bound without `hS`: a term equal to 0 of `ℚ_[2]` has norm 0, so `IsDepthChain` and
+    `IsStrictStateSequence` suffice. -/
+theorem t_iz_h_bound_of_depthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) (h_depth : IsDepthChain S depths)
+    (h_seq : IsStrictStateSequence depths) : ∀ n : ℕ, ‖S n‖ ≤ (2⁻¹ : ℝ) ^ n := by
+  have hs := nat_strict_of_strict_state_seq depths h_seq
+  have hd : ∀ n, n ≤ depths n := by
+    intro n
+    induction n with
+    | zero => omega
+    | succ k ih => have := hs k; omega
+  intro n
+  by_cases h0 : S n = 0
+  · rw [h0, norm_zero]; positivity
+  · rw [Padic.norm_eq_zpow_neg_valuation h0, h_depth n, zpow_neg, zpow_natCast, ← inv_pow]
+    exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (hd n)
+
 /-- T-IZ (from first principles): replaces the bare h_bound hypothesis in t_iz_complete
     with THREE hypotheses, of which only `IsStrictStateSequence` is a ZP-A lattice condition
     (and it constrains the DEPTH INDEX). The other two live in ℚ_[2]: `hS`, that the chain is
@@ -523,6 +539,15 @@ theorem t_iz_complete_from_axioms
     ZeroParadox.IsQuineAtom (bot : L') ∧
     join (bot : L') ε₀' = ε₀' :=
   t_iz_complete S (t_iz_h_bound_from_depth_chain S depths hS h_depth h_seq) terminal ε₀' h_role
+
+/-- `Statement:` `t_iz_complete_from_axioms` without `hS`, by `t_iz_h_bound_of_depthChain`. The other two
+    hypotheses and `h_role` stay. -/
+theorem t_iz_complete_of_depthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) (h_depth : IsDepthChain S depths)
+    (h_seq : IsStrictStateSequence depths) {L' : Type*} [ZPSemilattice L'] [ZeroParadox.KleeneStructure L']
+    (terminal : L') (ε₀' : L') (h_role : ∀ x : L', join terminal x = x) :
+    Filter.Tendsto S Filter.atTop (nhds 0) ∧ terminal = bot ∧
+    ZeroParadox.IsQuineAtom (bot : L') ∧ join (bot : L') ε₀' = ε₀' :=
+  t_iz_complete S (t_iz_h_bound_of_depthChain S depths h_depth h_seq) terminal ε₀' h_role
 
 end ZeroParadox
 
@@ -574,5 +599,7 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox ZeroParadox
 #print axioms t_iz_c3_compatible
 #print axioms t_iz_h_bound_from_depth_chain
 #print axioms t_iz_complete_from_axioms
+#print axioms t_iz_h_bound_of_depthChain
+#print axioms t_iz_complete_of_depthChain
 
 end PurityCheck

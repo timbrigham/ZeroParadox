@@ -568373,7 +568373,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8073,
+        "declarations": 8083,
         "files": 323
       },
       "entries": [
@@ -569084,13 +569084,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "00b107c6-0835-4f82-afce-18ab6225021b",
           "new": {
             "file": "ZeroParadox/Givens.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.annulusChart_bijective",
-            "short": "annulusChart_bijective"
+            "qualified": "ZeroParadox.scaleChart_bijective",
+            "short": "scaleChart_bijective"
           },
           "old": {
             "file": "ZeroParadox/Givens.lean",
@@ -569110,7 +569110,7 @@
               "scaffolding"
             ]
           },
-          "reason": "two-doublings-1225: a Borel strict isomorphism between 2-adic and real doubling, scale onto iff one point, and the unique-fixed-point size theorem",
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -576064,6 +576064,43 @@
             ]
           },
           "reason": "Land the die collapse (simplification action, Die § XXI + DieProjection § VI), the Vladimirov gap on Z_p (PadicStillPoint § V), and the Glauber-type hand-off to occurrence (PoleWithinEnsemble § VIII) (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "06b2a569-affb-4edd-9a04-0fa7fb4f1e73",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.scale_sinkOf_infty",
+            "short": "scale_sinkOf_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.scale_sinkOf_infty",
+            "short": "scale_sinkOf_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -586165,13 +586202,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "0f0361fd-554d-491c-9061-e8fa59149dbe",
           "new": {
             "file": "ZeroParadox/Givens.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.annulusChart_measurableEmbedding",
-            "short": "annulusChart_measurableEmbedding"
+            "qualified": "ZeroParadox.scaleChart_measurableEmbedding",
+            "short": "scaleChart_measurableEmbedding"
           },
           "old": {
             "file": "ZeroParadox/Givens.lean",
@@ -586191,7 +586228,7 @@
               "scaffolding"
             ]
           },
-          "reason": "two-doublings-1225: a Borel strict isomorphism between 2-adic and real doubling, scale onto iff one point, and the unique-fixed-point size theorem",
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -606452,6 +606489,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "20e4ba45-178c-446f-9ad1-11c3c0505ee1",
+          "new": {
+            "file": "ZeroParadox/Computability/SelfCopyReference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_selfCopyRef_of_infinite_univ",
+            "short": "exists_selfCopyRef_of_infinite_univ"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/SelfCopyReference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_selfCopyRef_of_infinite_univ",
+            "short": "exists_selfCopyRef_of_infinite_univ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "20ec1a21-cec4-46a0-b827-40507f9af642",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTape.lean",
@@ -610701,6 +610775,44 @@
             ]
           },
           "reason": "Bridge-audit C5/C7 cited formalizations: GroundZero § V-b (Acc of stepRel = eval.Dom = wfPart, clock-machine wfPart r.e. not decidable, complement unfolds to natInfinity; Mathlib PFun.fix, AMM); GapDecoder ML-random tapes decode and halt (0 < p); BrudnoBridge MLRandom implies FreqBalanced at computable p (Milovanov, SUV Thm 34).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "24bfa47e-aeac-4934-974e-e7ed4191b1ea",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.injHom_dblQ2_dblReal_exchange",
+            "short": "injHom_dblQ2_dblReal_exchange"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.injHom_dblQ2_dblReal_exchange",
+            "short": "injHom_dblQ2_dblReal_exchange",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651339,13 +651451,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "48a7b5fc-00e9-489d-9e78-1b2d6389e585",
           "new": {
             "file": "ZeroParadox/Givens.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.lmScale_annulusChart",
-            "short": "lmScale_annulusChart"
+            "qualified": "ZeroParadox.lmScale_scaleChart",
+            "short": "lmScale_scaleChart"
           },
           "old": {
             "file": "ZeroParadox/Givens.lean",
@@ -651365,7 +651477,7 @@
               "scaffolding"
             ]
           },
-          "reason": "two-doublings-1225: a Borel strict isomorphism between 2-adic and real doubling, scale onto iff one point, and the unique-fixed-point size theorem",
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -683107,13 +683219,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "639b538d-79b4-4f69-84db-e5fb79033c6d",
           "new": {
             "file": "ZeroParadox/Givens.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.dbl_sinkOf",
-            "short": "dbl_sinkOf"
+            "qualified": "ZeroParadox.scaleChart_sinkOf",
+            "short": "scaleChart_sinkOf"
           },
           "old": {
             "file": "ZeroParadox/Givens.lean",
@@ -683133,7 +683245,7 @@
               "scaffolding"
             ]
           },
-          "reason": "two-doublings-1225, second pass: the Borel strict isomorphism of doublings for any two proper fields with 2 of norm 2 or 1/2",
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -700469,6 +700581,44 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "73fd37e6-2c8a-4de0-88f4-4f0e261eeecb",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_borel_strictIso_scale",
+            "short": "exists_borel_strictIso_scale"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.exists_borel_strictIso_scale",
+            "short": "exists_borel_strictIso_scale",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -748807,6 +748957,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9d6e5ff8-08ae-422c-a391-8606ee8fe2be",
+          "new": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_h_bound_of_depthChain",
+            "short": "t_iz_h_bound_of_depthChain"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_h_bound_of_depthChain",
+            "short": "t_iz_h_bound_of_depthChain",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9d731b38-d86b-4a2f-9402-7aa9f415d28d",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -750784,6 +750971,43 @@
             ]
           },
           "reason": "2026-07-26 ZP-K occurrence arc: NO-GO gauges (SelfApp, Snap) + new Occurrence.lean (machine model, trap, trilemma, inversion, occurrence-is-halting). ComputationCannotBe.lean is #check-only, 0 decls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9ef97b10-bc59-43c6-9a41-37bd42f15e05",
+          "new": {
+            "file": "ZeroParadox/Computability/SelfCopyReference.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.infinite_iff_exists_selfCopyRef_univ",
+            "short": "infinite_iff_exists_selfCopyRef_univ"
+          },
+          "old": {
+            "file": "ZeroParadox/Computability/SelfCopyReference.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.infinite_iff_exists_selfCopyRef_univ",
+            "short": "infinite_iff_exists_selfCopyRef_univ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -778362,6 +778586,44 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b706deaf-2d31-4245-acde-20bd2c71aae3",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.scale_injHom_ends",
+            "short": "scale_injHom_ends"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.scale_injHom_ends",
+            "short": "scale_injHom_ends",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order",
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b70b4236-4538-4d55-a8a4-0f7ed131f3dc",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -779722,6 +779984,43 @@
             ]
           },
           "reason": "Land DoublingAndTree: one-point self-reference at the bottom of Comb does not force the binary tree; an order embedding of the square into the carrier does, one way; four formalizations of one-point-and-two measured (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b81acd9e-274d-462b-b869-ecf00328df5c",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.injHom_sinkOf",
+            "short": "injHom_sinkOf"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.injHom_sinkOf",
+            "short": "injHom_sinkOf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -784245,13 +784544,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "bc09c082-d75c-433e-be82-7c87f09100b9",
           "new": {
             "file": "ZeroParadox/Givens.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.zpow_shell_le",
-            "short": "zpow_shell_le"
+            "qualified": "ZeroParadox.zpow_shell_le_of",
+            "short": "zpow_shell_le_of"
           },
           "old": {
             "file": "ZeroParadox/Givens.lean",
@@ -784271,7 +784570,7 @@
               "scaffolding"
             ]
           },
-          "reason": "two-doublings-1225: a Borel strict isomorphism between 2-adic and real doubling, scale onto iff one point, and the unique-fixed-point size theorem",
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -830399,13 +830698,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "e277848f-4340-4adb-899c-77087f3bbafb",
           "new": {
             "file": "ZeroParadox/Givens.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.Annulus",
-            "short": "Annulus"
+            "qualified": "ZeroParadox.ScaleAnnulus",
+            "short": "ScaleAnnulus"
           },
           "old": {
             "file": "ZeroParadox/Givens.lean",
@@ -830425,7 +830724,7 @@
               "scaffolding"
             ]
           },
-          "reason": "two-doublings-1225: a Borel strict isomorphism between 2-adic and real doubling, scale onto iff one point, and the unique-fixed-point size theorem",
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -839591,6 +839890,46 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e908be68-176f-4736-a026-1d7eaf3b6789",
+          "new": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_complete_of_depthChain",
+            "short": "t_iz_complete_of_depthChain"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_complete_of_depthChain",
+            "short": "t_iz_complete_of_depthChain",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation",
+              "order",
+              "set-theory",
+              "computability"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e90afdc7-4761-4c76-aed5-e8b5b1010d77",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -843161,6 +843500,43 @@
             ]
           },
           "reason": "NextTimeCategorical.lean § V-VI: categorical recursive coalgebra (AMM Def 3.2), initial-algebra link, polynomial bridge (2026-11-28, r4)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ec03cbdd-7cfb-4d67-a929-be34a4091f3b",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.scale_sinkOf_zero",
+            "short": "scale_sinkOf_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.scale_sinkOf_zero",
+            "short": "scale_sinkOf_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -856424,13 +856800,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "f7652be3-7c81-4dc5-8525-59cb18891a66",
           "new": {
             "file": "ZeroParadox/Givens.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.two_ne_zero_of_norm",
-            "short": "two_ne_zero_of_norm"
+            "qualified": "ZeroParadox.scale_radius",
+            "short": "scale_radius"
           },
           "old": {
             "file": "ZeroParadox/Givens.lean",
@@ -856450,7 +856826,7 @@
               "scaffolding"
             ]
           },
-          "reason": "two-doublings-1225: a Borel strict isomorphism between 2-adic and real doubling, scale onto iff one point, and the unique-fixed-point size theorem",
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -865951,13 +866327,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "ff773679-a8aa-4965-a241-8eafc1377dd8",
           "new": {
             "file": "ZeroParadox/Givens.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.annulusChart",
-            "short": "annulusChart"
+            "qualified": "ZeroParadox.scaleChart",
+            "short": "scaleChart"
           },
           "old": {
             "file": "ZeroParadox/Givens.lean",
@@ -865977,7 +866353,7 @@
               "scaffolding"
             ]
           },
-          "reason": "two-doublings-1225: a Borel strict isomorphism between 2-adic and real doubling, scale onto iff one point, and the unique-fixed-point size theorem",
+          "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
           "verify": {
             "axioms": null,
             "sorry_free": null

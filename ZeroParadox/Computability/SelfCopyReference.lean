@@ -33,12 +33,12 @@ is onto, Mathlib `Finite.injective_iff_surjective`). -/
 theorem no_selfCopyRef_of_finite {α : Type} [Finite α] (f : α → α) : ¬ SelfCopyRef f :=
   fun ⟨hi, hns, _⟩ => hns (Finite.injective_iff_surjective.mp hi)
 
-/-- `Statement:` every infinite carrier has a `SelfCopyRef` map: fix `none` and shift each ℕ-column
+/-- `Statement:` every infinite carrier, in every universe, has a `SelfCopyRef` map: fix `none` and shift each ℕ-column
 of `Option (α × ℕ)` up by one, transported along an equivalence `α ≃ Option (α × ℕ)` obtained from
 cardinal arithmetic. -/
-theorem exists_selfCopyRef_of_infinite {α : Type} [Infinite α] : ∃ f : α → α, SelfCopyRef f := by
+theorem exists_selfCopyRef_of_infinite_univ {α : Type*} [Infinite α] : ∃ f : α → α, SelfCopyRef f := by
   have hc : Cardinal.mk (Option (α × ℕ)) = Cardinal.mk α := by
-    rw [Cardinal.mk_option, Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, Cardinal.mk_nat,
+    rw [Cardinal.mk_option, Cardinal.mk_prod, Cardinal.lift_uzero, Cardinal.mk_nat, Cardinal.lift_aleph0,
       Cardinal.mul_aleph0_eq (Cardinal.aleph0_le_mk α),
       Cardinal.add_one_eq (Cardinal.aleph0_le_mk α)]
   obtain ⟨e⟩ := Cardinal.eq.mp hc
@@ -69,7 +69,12 @@ theorem exists_selfCopyRef_of_infinite {α : Type} [Infinite α] : ∃ f : α �
     have : g (e.symm y) = e.symm y := e.injective (by simpa using hy)
     rw [← gfix _ this]; simp
 
-/-- `Statement:` a type is infinite iff it carries a `SelfCopyRef` map. -/
+/-- `Statement:` the case `α : Type` of `exists_selfCopyRef_of_infinite_univ`. -/
+theorem exists_selfCopyRef_of_infinite {α : Type} [Infinite α] : ∃ f : α → α, SelfCopyRef f :=
+  exists_selfCopyRef_of_infinite_univ
+
+/-- `Statement:` a type in universe 0 is infinite iff it carries a `SelfCopyRef` map; for every universe,
+`infinite_iff_exists_selfCopyRef_univ` (§ III). -/
 theorem infinite_iff_exists_selfCopyRef {α : Type} : Infinite α ↔ ∃ f : α → α, SelfCopyRef f := by
   constructor
   · intro _; exact exists_selfCopyRef_of_infinite
@@ -184,7 +189,12 @@ theorem no_selfCopyRef_of_finite_constructive {α : Type*} [hfin : Finite α] (f
         List.length_filter_lt_length_iff_exists.mpr ⟨y, hc y, by simp⟩
       omega
 
--- Statement: it proves the statement of `no_selfCopyRef_of_finite` as written.
+/-- `Statement:` in every universe, a type is infinite iff it carries a `SelfCopyRef` map. -/
+theorem infinite_iff_exists_selfCopyRef_univ {α : Type*} : Infinite α ↔ ∃ f : α → α, SelfCopyRef f :=
+  ⟨fun _ => exists_selfCopyRef_of_infinite_univ, fun ⟨f, hf⟩ =>
+    not_finite_iff_infinite.1 fun _ => no_selfCopyRef_of_finite_constructive f hf⟩
+
+-- Statement: `no_selfCopyRef_of_finite_constructive` proves the statement of `no_selfCopyRef_of_finite` as written.
 example {α : Type} [Finite α] (f : α → α) : ¬ SelfCopyRef f :=
   no_selfCopyRef_of_finite_constructive f
 
@@ -293,7 +303,7 @@ open ZeroParadox
 
 #print axioms SelfCopyRef
 #print axioms natSCR
--- Measured: the three below carry `Classical.choice` (Mathlib routes). For the ⟹ half it enters
+-- Measured: the five below carry `Classical.choice` (Mathlib routes). For the ⟹ half it enters
 -- turning bare `Infinite α` into a counting — `Cardinal.aleph0_le_mk`, `Cardinal.mul_aleph0_eq`,
 -- `Cardinal.add_one_eq`, `Cardinal.mk_option` (and `Infinite.natEmbedding`) each report it;
 -- `Cardinal.eq` does not. A proof's footprint, never a principle's necessity: the ⟹ half, over every
@@ -306,6 +316,8 @@ open ZeroParadox
 #print axioms no_selfCopyRef_of_finite
 #print axioms exists_selfCopyRef_of_infinite
 #print axioms infinite_iff_exists_selfCopyRef
+#print axioms exists_selfCopyRef_of_infinite_univ
+#print axioms infinite_iff_exists_selfCopyRef_univ
 -- Measured `[propext, Quot.sound]`: the counting is data here (ℕ itself, a given `α ≃ ℕ`, digit
 -- positions on `End`).
 #print axioms natSCR_selfCopyRef
