@@ -251,8 +251,9 @@ example :
 
 /-- T-SNAP (irreversibility): Algebraic form of ZP-A R1 (no subtraction operator).
     If x ≼ y and x ≠ y, no join from y can return to x.
-    `c3_irreversible` is a different fact: no continuous path in Q₂ joins two distinct points, in either
-    direction, so it supplies no direction.
+    A different fact. `Statement:` CARRIER: total disconnectedness forbids a continuous path between
+    distinct points, either way round, so it supplies no direction (`disconnectedness_forbids_path`,
+    `ZeroParadox/Valuation/BranchingSnapChain.lean`).
 
     **Scope — which slot ⊥ occupies changes the answer (Tim, 2026-07-31).** The statement is
     parametric in `x y`, holding at every comparable pair, and
@@ -265,8 +266,7 @@ example :
     * `x := ⊥` — `le ⊥ y` holds for every `y` (`bot_le`), so for any `y ≠ ⊥` the instance is
       **live**, and says no join from `y` returns to the bottom. This is the framework's headline
       reading, indexed at `ZeroParadox/Order/SnapCannotBe.lean` (the `t_snap_irreversible` line).
-      The direction is the order's: `c3_irreversible` (`ZeroParadox/Valuation/Padic.lean`) holds between
-      any two distinct points, either way round (the `example` after it).
+      The direction is the order's: `disconnectedness_forbids_path` holds either way round.
 
     `Reading:` R1 has two faces here — its *subtraction* face is empty at ⊥ and has content at every
     other element, while its *no-return* face is exactly the snap's

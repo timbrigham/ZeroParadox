@@ -47,6 +47,8 @@ import ZeroParadox.Reals.MarkovSpectralGap
 import ZeroParadox.Category.Node4Generation
 import ZeroParadox.Multihomed.TwoFacesBot
 import ZeroParadox.Computability.SelfCopyReference
+import ZeroParadox.Valuation.IrreversibilityProbe
+import ZeroParadox.Valuation.ScaleBridge
 import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Order.HistoryTree
 import ZeroParadox.Order.HistoryAlphabet
@@ -621,6 +623,11 @@ example (k : ℕ) : ∀ n, Nat.Partrec.Code.eval (Nat.Partrec.Code.const k) n =
 #check @ZeroParadox.boundaryDouble_botEnd
 -- Statement: every fixed point of `boundaryDouble` is `botEnd`.
 #check @ZeroParadox.boundaryDouble_unique_fp
+-- Statement: on a nonempty type, every self-map with a unique fixed point is non-injective
+-- iff the type has exactly two points.
+#check @ZeroParadox.unique_fp_not_injective_iff
+-- Statement: on a `ValBridge` carrier, `scale` (which fixes `bot`) is onto iff the carrier has one point.
+#check @ZeroParadox.scale_surjective_iff
 -- Statement: `omegaLoop` and `omegaPair` are bisimilar (`Same`), and after deleting self-loops they
 -- are not.
 #check @ZeroParadox.MemGraph.dropLoops_not_same

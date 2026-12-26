@@ -48,9 +48,9 @@ At the far end the same discipline applies. Convergence to zero is proved. That
 anything filling the bottom role in a lattice is that lattice's bottom is proved, as
 an implication. Reading the 2-adic limit as the thing filling that role is a
 commitment, and the two do not live in the same type, so the condition is not even
-statable of the limit. Calling what you arrive at a new bottom rather than the one
-you started from is a further commitment, and in the one realization we can compute,
-the arc returns to the same zero.
+statable of the limit. Read that way, the arc is returning to the bottom, via a
+different route, and in the one realization we can compute, it returns to the same
+zero.
 
 On the Classical.choice in the convergence proof, do not re-derive it here and do
 not read a commitment into it. The framing is settled elsewhere and this file should

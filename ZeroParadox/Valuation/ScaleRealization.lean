@@ -212,10 +212,9 @@ theorem banks_are_independent {L : Type*} [ValBridge L] (x : L) (hxb : x ≠ Val
 `ValBridge.scale` iterates forward only; `RiemannSphere.rScale` is defined for every `n : ℤ` and
 composes additively, so it is a GROUP. The realization carries the first into the second.
 
-⭐ On a carrier with a valuation-`0` point the backward direction is REFUSED rather than unsupplied:
-`ScaleBridge.scale_not_surjective` proves that layer has no scale-predecessor. ⚠ That is CONDITIONAL
-— `ScaleBridge.unit_scale_is_bijective` is the carrier where it fails. Which arrow, and why it is
-the INBOUND one, is in `ScaleRealization.md`. -/
+⭐ On every `ValBridge` carrier with more than one point the backward direction is REFUSED rather than
+unsupplied: `scale` is not onto there (`scale_surjective_iff`, `ZeroParadox/Valuation/ScaleBridge.lean`).
+Which arrow, and why it is the INBOUND one, is in `ScaleRealization.md`. -/
 
 /-- **The embedding.** The realized `n`-step orbit is the sphere's `rScale n` orbit of the base
     point, so the abstract step and the sphere's ℤ-action agree wherever both are defined. -/

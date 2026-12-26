@@ -20,7 +20,7 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ---
 ## Formal Overview (AI-assisted)
 
-ZP-I names `IsDepthChain` its one *"undischarged modelling commitment"*. Here it holds of
+ZP-I's `t_iz_complete_from_axioms` docstring calls `IsDepthChain` *"an undischarged modelling commitment"*. Here it holds of
 `scaleChain n = 2 ^ n` by proof — but `depthchain_iff_nonneg` measures what that is worth, and the
 answer is: exactly non-negativity of the valuation. The content is in the CONJUNCTION with strictness.
 -/

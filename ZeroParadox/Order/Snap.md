@@ -111,10 +111,10 @@ Nearby statements: `join_run_never_returns` (`ZeroParadox/Valuation/PolePassage.
 never-at-⊥-of-`L` half for a join run from stage 1; the no-later-stage `example` for state sequences in
 `ZeroParadox/DieCannotBe.lean`; `c3_irreversible` (`ZeroParadox/Valuation/Padic.lean`), about continuous
 paths; `unit_orbit_not_tendsto_zero` (`ZeroParadox/Valuation/ContractionRate.lean`), about norm-one
-multipliers on ℚ_[2]. Two in `ZeroParadox/Information/Dial.lean` are about sets and families, with no
+multipliers on ℚ_[2]. Three in `ZeroParadox/Information/Dial.lean` are about sets and families, with no
 sequence: on a linear order where ⊥ is covered, no set avoiding ⊥ has ⊥ as greatest lower bound (an
-`example`), and `bool_bot_not_isGLB`, the same for nonempty families in `Bool`. A third, the next
-`example` there, has the same exclusion on `WithBot (Bool × Bool)`, which is not linear. The near relative
+`example`); the next `example` there has the same exclusion on `WithBot (Bool × Bool)`, which is not
+linear; and `bool_bot_not_isGLB`, later in the file, has it for nonempty families in `Bool`. The near relative
 in Mathlib is `IsGLB.isPredPrelimit_of_notMem`, on a linear order: a greatest lower bound of a set that
 does not contain it is covered by no element (`Order.IsPredPrelimit`).
 
