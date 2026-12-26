@@ -17,8 +17,7 @@ assertion that lattice motion and 2-adic valuation are the same motion.
 Two things were measured about it on 2026-09-04, both at the artifact.
 
 **It is strictly stronger than what its consumers use.** Four declarations bind it, and they make
-exactly TWO distinct uses of it, which want different things. (An earlier revision of this file said
-"exactly two consumers"; two USES, four BINDERS.)
+exactly TWO distinct uses of it, which want different things.
 
 `h_strict_from_r1_t3` rewrites with the equality twice and transports strictness, producing
 `∀ n, (S n).valuation < (S (n+1)).valuation` — a pure *difference* condition. `t_iz_r1_t3_geometric_bound`
@@ -30,10 +29,8 @@ difference: because `depths 0` is a natural number, the equality gives `0 ≤ (S
 `‖S₀‖ ≤ 1`, which absorbs the `‖S₀‖` factor and turns the relative bound into the absolute
 `‖Sₙ‖ ≤ (½)ⁿ`.
 
-⚠ **An earlier revision of this file said "nothing on the path consumes the absolute valuation." That
-was false** — it was written after tracing one consumer and generalising to all of them, and the
-second use is exactly an absolute fact. What is true is narrower and is the useful statement: **neither
-use needs the EQUALITY.** Strictness needs order-correspondence; the base bound needs one inequality.
+⚠ That second use is an absolute fact. **Neither use needs the EQUALITY.** Strictness needs
+order-correspondence; the base bound needs one inequality.
 That is what `SemilatticeInstance.TracksDepth` asks for, and `tracksDepth_not_isDepthChain` shows the
 weakening is real rather than a rename.
 
@@ -140,19 +137,11 @@ exactly `RiemannSphere.rScale`'s orbit of the base point, so the abstract step a
 `ℤ`-action agree wherever both are defined. **The abstract side is a monoid and the sphere side is a
 group; the realization is the embedding of the first in the second.**
 
-⭐ **And on a carrier with somewhere to fall from, the missing half is refused rather than unsupplied.**
-`ScaleBridge.scale_not_surjective` proves that GIVEN a point of valuation `0`, `scale` is not
-surjective: that layer has no scale-predecessor, because `bot` maps to itself and carries `⊤`, and any
-other predecessor would force `0 = val y + 1`, which `ℕ∞` refuses. A surjective `scale` would be
-invertible along its orbit, and invertible motion is what this framework denies.
-
-⚠⚠ **THAT IS CONDITIONAL, AND AN EARLIER REVISION OF THIS FILE STATED IT AS A UNIVERSAL** — *"the
-abstract family cannot be a group"*, with the valuation-`0` hypothesis dropped. It is false in that
-form, and the corpus ships the refutation: `ScaleBridge.unit_scale_is_bijective` on `trivialValBridge`,
-where `val ≡ ⊤`, so no valuation-`0` point exists, the hypothesis is unsatisfiable, and `scale = id` is
-a bijection. **One-wayness is a property of carriers that HAVE a valuation-`0` point — `ℤ_[2]` among
-them, where `1` sits there — never of the class.** The degenerate one-point carrier is exactly where it
-fails, which is unsurprising: nothing moves there at all.
+⭐ **On every `ValBridge` carrier with more than one point, the missing half is refused rather than
+unsupplied.** `scale` is onto iff the carrier has one point (`scale_surjective_iff`,
+`ZeroParadox/Valuation/ScaleBridge.lean`), so the abstract step has no inverse there. `ℤ_[2]` is such a
+carrier; the one-point carrier `trivialValBridge` is where `scale` is a bijection
+(`unit_scale_is_bijective`).
 
 ⚠ **Which arrow, stated carefully, because `BOTTOMELEMENT.md` records this mis-sort as a correction
 already made once.** `val bot = ⊤`, so climbing the valuation is motion TOWARD the floor. This is the

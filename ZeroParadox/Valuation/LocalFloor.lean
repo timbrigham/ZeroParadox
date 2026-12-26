@@ -222,9 +222,8 @@ theorem zero_branch_same (v : List (Fin 2)) :
 /-- `Statement:` the 1-branch gives a DIFFERENT local floor: `localBotEnd (v ++ [1]) ≠ localBotEnd v`.
     They differ at position `|v|`, where the child carries digit 1 and the parent's tail is 0.
 
-    `Reading:` taken with `zero_branch_same`, this QUALIFIES the framework's commitment that the
-    snap-arc returns to a new bottom — it neither confirms nor refutes it. A new bottom is obtained
-    exactly when the step branches away; 0-ward is standing still. -/
+    `Reading:` taken with `zero_branch_same`, a child's local floor differs from its parent's exactly
+    when the step branches away; 0-ward is standing still. -/
 theorem one_branch_new (v : List (Fin 2)) :
     localBotEnd (v ++ [1]) ≠ localBotEnd v := by
   intro h

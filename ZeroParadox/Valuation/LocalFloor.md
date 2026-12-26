@@ -19,8 +19,7 @@ stipulation, and would be exactly as empty as a trivially-inhabited requirements
 appending `0` lands on the same end because an all-zero tail is the floor's own tail. `one_branch_new`
 is the single-digit case, and nothing here treats an arbitrary branching pattern.
 
-**What it settles for the framework.** It QUALIFIES the commitment that the snap-arc returns to a new
-bottom (the role, not ⊥ of `Ordinal`), neither confirming nor refuting it, at one level: the local floors
+**What it settles for the framework.** One level only: the local floors
 `localBotEnd v` of the subtrees of the rooted binary tree `tree` (`ZeroParadox/Valuation/PadicTree.lean`,
 nodes `v : List (Fin 2)`), each a point of `End`, the ends `ℕ → Fin 2`. A child's local floor is a different point
 of `End` exactly when the appended digit is `1` (`one_branch_new`), and the same point when it is `0`

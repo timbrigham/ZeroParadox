@@ -54,9 +54,10 @@ Tim named three. Each one splits into the predicates below.
 - Both at once: `givens_two_charts`. Two dipoles, poles disconnected in one carrier and connected in the
   other, and one rational orbit `2ⁿ` that tends to 0 in `ℚ_[2]` and to infinity in ℝ
   (`doubling_place_dichotomy`). The two carriers are not homeomorphic (`no_homeo_sphere_real`), so the
-  two doubling motions are never `HomeoIso` (`no_homeoIso_dblQ2_dblReal`). Any strict isomorphism
-  between them would send 0 of `ℚ_[2]` to ∞ of `OnePoint ℝ` (`strictIso_zero_to_infty`). A strict `Hom`
-  exists, the constant map at ∞ (`const_infty_hom`), so a `Hom` alone carries nothing.
+  two doubling motions are never `HomeoIso` (`no_homeoIso_dblQ2_dblReal`). They are strictly isomorphic,
+  by a map Borel measurable in both directions (`dblQ2_dblReal_borel_not_homeo`, credit there), and every
+  strict isomorphism sends 0 of `ℚ_[2]` to ∞ of `OnePoint ℝ` (`strictIso_zero_to_infty`). A strict `Hom`
+  exists too, the constant map at ∞ (`const_infty_hom`), so a `Hom` alone carries nothing.
 
 **(c) Breaking away, and returning to zero the long way round.**
 - Breaking away: `GLeavesByRun M y`. It holds at `c₀` of `MachinePhase`, at 0 of `Ordinal` (universe 0) and at `false`

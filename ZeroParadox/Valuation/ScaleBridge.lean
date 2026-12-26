@@ -176,11 +176,10 @@ theorem orbit_ne_bot_and_val_free (x : L) (hx : x ≠ ValBridge.bot) (k : ℕ) :
       push_cast
       ring
 
-/-! ### The motion is ONE-WAY on any carrier that HAS a valuation-`0` point
+/-! ### The motion is ONE-WAY on every carrier with more than one point
 
-The scale orbit climbs the valuation. The two results below say it never climbs back to the `0`
-layer — ⚠⚠ **GIVEN a point at valuation `0`, a HYPOTHESIS of both and not a property of the class**;
-`unit_scale_is_bijective` (§ VI) is the carrier where it fails.
+The scale orbit climbs the valuation, and `scale` is onto only on a one-point carrier
+(`scale_surjective_iff`). A point of valuation `0`, where there is one, is outside the image.
 ⚠ **DIRECTION, and `BOTTOMELEMENT.md` records this mis-sort as a correction already made once.**
 `val bot = ⊤`, so climbing valuation is motion TOWARD the floor: the INBOUND (ν) face.
 `c3_irreversible` is about paths into `0` too, but the same holds either way round between any two distinct
@@ -202,15 +201,39 @@ theorem no_scale_predecessor_at_val_zero (x : L) (hx : ValBridge.val x = 0) :
     exact absurd hv.symm (by simp)
 
 /-- `Statement:` given any point of valuation `0`, `scale` is not surjective.
-    `Reading:` **INVARIANT** — the one-wayness at the valuation layer, CONDITIONAL on that
-    hypothesis. A surjective `scale` would be invertible along its orbit, which is the reversibility
-    the framework denies. ⚠ Where the hypothesis fails so does the conclusion —
-    `unit_scale_is_bijective`. -/
+    `Reading:` **INVARIANT** — the one-wayness at the valuation layer. The hypothesis is sufficient,
+    not necessary: `scale_surjective_iff`. -/
 theorem scale_not_surjective (x : L) (hx : ValBridge.val x = 0) :
     ¬ Function.Surjective (ValBridge.scale (L := L)) := by
   intro hsurj
   obtain ⟨y, hy⟩ := hsurj x
   exact no_scale_predecessor_at_val_zero x hx y hy
+
+/-- `Statement:` `scale` is onto iff the carrier has one point. A least-element argument: off `bot`, a
+    point of least valuation has no scale-predecessor. The analogue for finitely generated modules is
+    Nakayama's lemma. -/
+theorem scale_surjective_iff :
+    Function.Surjective (ValBridge.scale (L := L)) ↔ Subsingleton L := by
+  refine ⟨fun hs => ?_, fun _ y => ⟨y, Subsingleton.elim _ _⟩⟩
+  have h : ∀ x : L, x = ValBridge.bot := fun x => by
+    by_contra hx
+    obtain ⟨_, ⟨y, hy, rfl⟩, hmin⟩ := (wellFounded_lt (α := ℕ∞)).has_min
+      (ValBridge.val '' {y : L | y ≠ ValBridge.bot}) ⟨_, x, hx, rfl⟩
+    obtain ⟨z, rfl⟩ := hs y
+    have hz : z ≠ ValBridge.bot := fun e => hy (by rw [e, ValBridge.scale_bot])
+    refine hmin _ ⟨z, hz, rfl⟩ ?_
+    rw [ValBridge.val_scale z hz]
+    exact (ENat.lt_add_one_iff (val_finite_free z hz)).2 le_rfl
+  exact ⟨fun a b => (h a).trans (h b).symm⟩
+
+-- Statement: CONTROL, on `ℕ∞` with `bot := ⊤` and `scale`, `val` both `x ↦ x + 1`, no point has
+-- valuation `0` and `scale` is not onto.
+example : ∃ I : ValBridge ℕ∞, (∀ x, I.val x ≠ 0) ∧ ¬ Function.Surjective I.scale := by
+  refine ⟨{ bot := ⊤, scale := (· + 1), val := (· + 1), scale_bot := rfl, val_bot := rfl
+            val_unique := fun x h => (WithTop.add_eq_top.1 h).resolve_right ENat.one_ne_top
+            val_scale := fun _ _ => rfl }, fun x h => by simp at h, fun hs => ?_⟩
+  obtain ⟨x, hx⟩ := hs 0
+  simp at hx
 
 /-- **The gauge.** A `ValBridge` carrier holding any point other than `bot` is infinite: the scale
     orbit of that point embeds ℕ. -/
@@ -249,8 +272,7 @@ theorem valBridge_bool_isEmpty : IsEmpty (ValBridge Bool) := no_valBridge_of_fin
   val_scale := fun x hx => absurd (Subsingleton.elim x ()) hx
 
 /-- `Statement:` on `trivialValBridge`, `scale` IS bijective.
-    `Reading:` **INVARIANT** — the no-go above: `val ≡ ⊤` leaves no valuation-`0` point, so the
-    hypothesis is unsatisfiable and `scale = id`. -/
+    `Reading:` **INVARIANT** — the one-point side of `scale_surjective_iff`. -/
 theorem unit_scale_is_bijective :
     Function.Bijective (@ValBridge.scale Unit trivialValBridge) :=
   Function.bijective_id
@@ -390,6 +412,7 @@ open ZeroParadox
 #print axioms orbit_ne_bot_and_val_free
 #print axioms no_scale_predecessor_at_val_zero
 #print axioms scale_not_surjective
+#print axioms scale_surjective_iff
 #print axioms valBridge_forces_infinite
 #print axioms no_valBridge_of_finite
 #print axioms valBridge_bool_isEmpty

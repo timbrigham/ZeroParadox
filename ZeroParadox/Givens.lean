@@ -14,6 +14,8 @@ import ZeroParadox.Information.Dial
 import ZeroParadox.Order.DieJoints
 import ZeroParadox.Computability.Kleene
 import ZeroParadox.Valuation.TowerHeightFloor
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.Topology.Algebra.Module.Cardinality
 
 /-!
 # The givens at the die level: each a `Prop` (all but `GConnected`, `GJoined` on a die `Motion`), proved or refuted per chart; and a table of the limit roles in fourteen charts
@@ -607,6 +609,166 @@ theorem const_infty_hom : ∃ φ : Motion.Hom dblQ2 dblReal, ∀ x, φ.toFun x =
   · intro hq
     obtain ⟨_, _, rfl⟩ := (Part.mem_map_iff _).1 hq
     exact hlandR
+
+section BorelMatch
+
+variable {K : Type} [NontriviallyNormedField K]
+
+/-- `1 ≤ ‖u‖ < 2`: a fundamental domain for doubling off 0 when `‖2‖` is 2 or 1/2. -/
+private abbrev Annulus (K : Type) [NontriviallyNormedField K] : Type := {u : K // 1 ≤ ‖u‖ ∧ ‖u‖ < 2}
+
+/-- `(n, u) ↦ 2ⁿu`, with the two remaining points of `OnePoint K` indexed by `Bool`. -/
+private def annulusChart (K : Type) [NontriviallyNormedField K] : (ℤ × Annulus K) ⊕ Bool → OnePoint K
+  | .inl p => OnePoint.some (2 ^ p.1 * p.2.1)
+  | .inr true => ∞
+  | .inr false => OnePoint.some 0
+
+private theorem two_ne_zero_of_norm (h2 : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹) : (2 : K) ≠ 0 :=
+  norm_ne_zero_iff.1 (by rcases h2 with h | h <;> rw [h] <;> norm_num)
+
+private theorem zpow_shell_le {a b : ℤ} {x y : ℝ} (hx : x < 2) (hy : 1 ≤ y)
+    (e : (2 : ℝ) ^ a * x = 2 ^ b * y) : b ≤ a := by
+  have hb : (2 : ℝ) ^ b ≤ 2 ^ b * y := le_mul_of_one_le_right (by positivity) hy
+  have ha : (2 : ℝ) ^ a * x < 2 ^ (a + 1) := by
+    rw [zpow_add_one₀ two_ne_zero]; exact mul_lt_mul_of_pos_left hx (by positivity)
+  exact Int.lt_add_one_iff.1 ((zpow_lt_zpow_iff_right₀ one_lt_two).1 (hb.trans_lt (e ▸ ha)))
+
+private theorem annulusChart_bijective (h2 : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹) :
+    Function.Bijective (annulusChart K) := by
+  have h20 := two_ne_zero_of_norm h2
+  have hne : ∀ p : ℤ × Annulus K, (2 : K) ^ p.1 * p.2.1 ≠ 0 := fun p =>
+    mul_ne_zero (zpow_ne_zero _ h20) (norm_pos_iff.1 (by linarith [p.2.2.1]))
+  constructor
+  · rintro (⟨n, u⟩ | _ | _) (⟨m, v⟩ | _ | _) h <;> try first
+      | rfl
+      | exact absurd h (OnePoint.coe_ne_infty _)
+      | exact absurd h (OnePoint.infty_ne_coe _)
+      | exact absurd (OnePoint.coe_injective h) (hne _)
+      | exact absurd (OnePoint.coe_injective h).symm (hne _)
+    have h' : (2 : K) ^ n * u.1 = 2 ^ m * v.1 := OnePoint.coe_injective h
+    have hn := congrArg norm h'
+    simp only [norm_mul, norm_zpow] at hn
+    obtain rfl : n = m := by
+      rcases h2 with e | e <;> rw [e] at hn
+      · exact le_antisymm (zpow_shell_le v.2.2 u.2.1 hn.symm) (zpow_shell_le u.2.2 v.2.1 hn)
+      · rw [inv_zpow', inv_zpow'] at hn
+        have := zpow_shell_le v.2.2 u.2.1 hn.symm
+        have := zpow_shell_le u.2.2 v.2.1 hn
+        omega
+    rw [Subtype.ext (mul_left_cancel₀ (zpow_ne_zero _ h20) h')]
+  · intro z
+    induction z using OnePoint.rec with
+    | infty => exact ⟨.inr true, rfl⟩
+    | coe x =>
+      by_cases hx : x = 0
+      · exact ⟨.inr false, by rw [hx]; rfl⟩
+      obtain ⟨n, h1, h3⟩ := exists_mem_Ico_zpow (norm_pos_iff.2 hx) (one_lt_two (α := ℝ))
+      obtain ⟨m, hm⟩ : ∃ m : ℤ, ‖(2 : K) ^ m‖ = 2 ^ n := by
+        rcases h2 with e | e
+        · exact ⟨n, by rw [norm_zpow, e]⟩
+        · exact ⟨-n, by rw [norm_zpow, e, inv_zpow', neg_neg]⟩
+      have hp : (0 : ℝ) < 2 ^ n := by positivity
+      refine ⟨.inl (m, ⟨x / 2 ^ m, ?_, ?_⟩),
+        congrArg OnePoint.some (mul_div_cancel₀ x (zpow_ne_zero m h20))⟩
+      · rwa [norm_div, hm, le_div_iff₀ hp, one_mul]
+      · rwa [norm_div, hm, div_lt_iff₀ hp, mul_comm, ← zpow_add_one₀ two_ne_zero]
+
+private theorem lmScale_annulusChart (h2 : (2 : K) ≠ 0) (s : (ℤ × Annulus K) ⊕ Bool) :
+    lmScale 2 h2 (annulusChart K s) = annulusChart K (s.map (fun p => (p.1 + 1, p.2)) id) := by
+  rcases s with p | _ | _
+  · show lmScale 2 h2 (OnePoint.some _) = OnePoint.some _
+    rw [lm_scale_some, zpow_add_one₀ h2]; ring_nf
+  · exact (lm_scale_some _ h2 0).trans (by rw [mul_zero]; rfl)
+  · exact lm_scale_infty _ h2
+
+/-- The chart is a Borel isomorphism, by Lusin–Souslin (`Measurable.measurableEmbedding`). -/
+private theorem annulusChart_measurableEmbedding [CompleteSpace K]
+    [TopologicalSpace.SeparableSpace K] [MeasurableSpace K] [BorelSpace K]
+    [MeasurableSpace (OnePoint K)] [BorelSpace (OnePoint K)]
+    (h2 : ‖(2 : K)‖ = 2 ∨ ‖(2 : K)‖ = 2⁻¹) : StandardBorelSpace (Annulus K) ∧
+      ¬ Countable (Annulus K) ∧ MeasurableEmbedding (annulusChart K) := by
+  have : SecondCountableTopology K := UniformSpace.secondCountable_of_separable K
+  have hs : MeasurableSet {u : K | 1 ≤ ‖u‖ ∧ ‖u‖ < 2} :=
+    (measurableSet_le measurable_const measurable_norm).inter
+      (measurableSet_lt measurable_norm measurable_const)
+  have : StandardBorelSpace (Annulus K) := hs.standardBorel
+  have hb := annulusChart_bijective h2
+  have hm : Measurable fun p : ℤ × Annulus K => (2 : K) ^ p.1 * p.2.1 :=
+    measurable_from_prod_countable_right fun n =>
+      show Measurable fun u : Annulus K => (2 : K) ^ n * u.1 from measurable_subtype_coe.const_mul _
+  have he : MeasurableEmbedding fun p => annulusChart K (.inl p) :=
+    OnePoint.isOpenEmbedding_coe.measurableEmbedding.comp (hm.measurableEmbedding fun p q h =>
+      Sum.inl_injective (hb.1 (congrArg OnePoint.some h)))
+  refine ⟨this, fun _ => ?_, hb.1, measurable_fun_sum he.measurable (measurable_of_countable _),
+    fun s hs => ?_⟩
+  · have := hb.2.countable
+    exact absurd (Cardinal.mk_le_aleph0_iff.2 (OnePoint.coe_injective (X := K)).countable)
+      (not_le.2 (Cardinal.aleph0_lt_continuum.trans_le
+        (continuum_le_cardinal_of_nontriviallyNormedField K)))
+  · have e : annulusChart K '' s = (fun p => annulusChart K (.inl p)) '' (Sum.inl ⁻¹' s) ∪
+        (fun b => annulusChart K (.inr b)) '' (Sum.inr ⁻¹' s) := by
+      ext x; simp only [Set.mem_image, Set.mem_union, Set.mem_preimage, Sum.exists]
+    rw [e]
+    exact (he.measurableSet_image.2 (measurable_inl hs)).union (Set.toFinite _).measurableSet
+
+end BorelMatch
+
+private theorem upStrict_of_sinks {α β : Type} {M : Motion α} {N : Motion β} {p q : α} {p' q' : β}
+    (f : α → β) (hM : lmSinkOf M p q) (hMq : q ∈ M.up q) (hN : lmSinkOf N p' q') (hNq : q' ∈ N.up q')
+    (hp : f p = p') (hq : f q = q') (hf : Function.Injective f) : Motion.UpStrict M N f := by
+  intro x
+  by_cases hx : x = q
+  · subst hx
+    rw [hq, Part.eq_some_iff.2 hNq, Part.eq_some_iff.2 hMq, Part.map_some, hq]
+  · rw [Part.eq_some_iff.2 (hN (f x) fun h => hx (hf (h.trans hq.symm))),
+      Part.eq_some_iff.2 (hM x hx), Part.map_some, hp]
+
+/-- `Statement:` some `StrictIso` from 2-adic to real doubling has both maps Borel measurable (Borel
+σ-algebras of `OnePoint ℚ_[2]` and `OnePoint ℝ`), and none is a `HomeoIso`
+(`no_homeoIso_dblQ2_dblReal`). Every one of them sends 0 of `ℚ_[2]` to ∞ of `OnePoint ℝ`
+(`strictIso_zero_to_infty`). The map is `2ⁿu ↦ 2ⁿh₀(u)`, `h₀` a Borel isomorphism of `1 ≤ ‖u‖ < 2` in the
+two fields. Credit: Jenkins and Spallone, arXiv:1011.2451v1, Proposition 7.1 (p. 26), use this
+construction for contracting dilations of two p-adic fields, with `h₀` a homeomorphism. -/
+theorem dblQ2_dblReal_borel_not_homeo :
+    (∃ φ : Motion.StrictIso dblQ2 dblReal, @Measurable _ _ (borel _) (borel _) φ.hom.toFun ∧
+      @Measurable _ _ (borel _) (borel _) φ.inv.toFun) ∧
+    IsEmpty (Motion.HomeoIso dblQ2 dblReal) := by
+  refine ⟨?_, no_homeoIso_dblQ2_dblReal⟩
+  borelize ℚ_[2] (OnePoint ℚ_[2]) (OnePoint ℝ)
+  have nQ : ‖(2 : ℚ_[2])‖ = 2 ∨ ‖(2 : ℚ_[2])‖ = 2⁻¹ := .inr (by simpa using Padic.norm_p (p := 2))
+  have nR : ‖(2 : ℝ)‖ = 2 ∨ ‖(2 : ℝ)‖ = 2⁻¹ := .inl (by norm_num)
+  obtain ⟨_, uQ, mQ⟩ := annulusChart_measurableEmbedding nQ
+  obtain ⟨_, uR, mR⟩ := annulusChart_measurableEmbedding nR
+  let cQ := Equiv.ofBijective _ (annulusChart_bijective nQ)
+  let cR := Equiv.ofBijective _ (annulusChart_bijective nR)
+  let e : (ℤ × Annulus ℚ_[2]) ⊕ Bool ≃ᵐ (ℤ × Annulus ℝ) ⊕ Bool :=
+    ((MeasurableEquiv.refl ℤ).prodCongr (PolishSpace.measurableEquivOfNotCountable uQ uR)).sumCongr
+      ⟨Bool.involutive_not.toPerm, measurable_of_countable _, measurable_of_countable _⟩
+  let φ : OnePoint ℚ_[2] ≃ OnePoint ℝ := cQ.symm.trans (e.toEquiv.trans cR)
+  have hφ : ∀ s, φ (annulusChart _ s) = annulusChart _ (e s) := fun s =>
+    congrArg (fun t => cR (e t)) (cQ.symm_apply_apply s)
+  have step : ∀ z, φ (lmScale 2 two_ne_zero z) = lmScale 2 two_ne_zero (φ z) := fun z => by
+    obtain ⟨s, rfl⟩ := (annulusChart_bijective nQ).2 z
+    rw [lmScale_annulusChart, hφ, hφ, lmScale_annulusChart]
+    rcases s with _ | _ <;> rfl
+  have h0 : φ (OnePoint.some 0) = ∞ := hφ (.inr false)
+  have hi : φ ∞ = OnePoint.some 0 := hφ (.inr true)
+  have hQ : (∞ : Sphere) ∈ dblQ2.up ∞ := (lm_isLanding_iff _).2 (lm_scale_infty _ _)
+  have hR : (OnePoint.some 0 : OnePoint ℝ) ∈ dblReal.up (OnePoint.some 0) :=
+    (lm_isLanding_iff _).2 (by rw [lm_scale_some, mul_zero])
+  refine ⟨⟨⟨φ, ?_, upStrict_of_sinks _ lm_dbl_sinkOf hQ lm_real_dipole.2.1 hR h0 hi φ.injective⟩,
+    ⟨φ.symm, ?_, upStrict_of_sinks _ lm_real_dipole.2.1 hR lm_dbl_sinkOf hQ
+      (φ.symm_apply_eq.2 h0.symm) (φ.symm_apply_eq.2 hi.symm) φ.symm.injective⟩,
+    φ.symm_apply_apply, φ.apply_symm_apply⟩, ?_, ?_⟩
+  · rintro a b (rfl : b = _); exact step a
+  · rintro a b (rfl : b = _)
+    exact φ.symm_apply_eq.2 ((congrArg _ (φ.apply_symm_apply a)).symm.trans (step _).symm)
+  · exact fun s hs => by
+      have := mQ.measurableSet_image.2 (e.measurable (mR.measurable hs))
+      rwa [show annulusChart _ '' _ = _ from cQ.image_eq_preimage_symm _] at this
+  · exact fun s hs => by
+      have := mR.measurableSet_image.2 (e.symm.measurable (mQ.measurable hs))
+      rwa [show annulusChart _ '' _ = _ from cR.image_eq_preimage_symm _] at this
 
 /-! ### § II-4. Given (a), minimal and maximal at one point -/
 
@@ -1556,7 +1718,7 @@ theorem firstRecPhi_row :
 
 section Doubling
 
-variable {R : Type*} [NormedCommRing R] [NormOneClass R]
+variable {R : Type*} [NormedRing R] [NormOneClass R]
 
 private theorem dbl_norm_pow (h2 : ∀ x : R, ‖2 * x‖ = ‖x‖ / 2) (n : ℕ) :
     ‖(2 : R) ^ n‖ = (2⁻¹ : ℝ) ^ n := by
@@ -1885,6 +2047,15 @@ open ZeroParadox
 #print axioms no_homeoIso_dblQ2_dblReal
 #print axioms strictIso_zero_to_infty
 #print axioms const_infty_hom
+#print axioms Annulus
+#print axioms annulusChart
+#print axioms two_ne_zero_of_norm
+#print axioms zpow_shell_le
+#print axioms annulusChart_bijective
+#print axioms lmScale_annulusChart
+#print axioms annulusChart_measurableEmbedding
+#print axioms upStrict_of_sinks
+#print axioms dblQ2_dblReal_borel_not_homeo
 #print axioms q2_GMinMax
 #print axioms q2_hlv_GMinMax
 #print axioms real_GMinMax_infty

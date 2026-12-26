@@ -5685,6 +5685,7 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.Motion.stillMotion_nat_rat_strict_not_homeo -- Statement: CONTROL — `ℕ` and `ℚ` with identity UP and no step: a `StrictIso`, no `HomeoIso`
 #check @ZeroParadox.Motion.stillMotion_line_interval_homeo_not_lip -- Statement: CONTROL — `ℝ` and `(-1, 1)` with identity UP and no step: a `HomeoIso`, no `LipIso`
 #check @ZeroParadox.Motion.scale24_not_lip     -- Statement: CONTROL — steps `x ↦ 2x` and `x ↦ 4x` on `ℝ`: a `HomeoIso` (by `x ↦ x * |x|`), no `LipIso`
+#check @ZeroParadox.dblQ2_dblReal_borel_not_homeo -- Statement: doubling on `OnePoint ℚ_[2]` and on `OnePoint ℝ`, as limit motions: a `StrictIso` with both maps Borel measurable, no `HomeoIso` (`ZeroParadox/Givens.lean`); every `StrictIso` sends 0 of `ℚ_[2]` to ∞ of `OnePoint ℝ` (`strictIso_zero_to_infty`)
 #check @ZeroParadox.lmHomeoIsoOfConj           -- Statement: `lmIsoOfConj` at the `HomeoIso` level; its `toStrictIso` is `lmIsoOfConj` by `rfl` (`lmHomeoIsoOfConj_toStrictIso`)
 #check @ZeroParadox.padicEndHomeo              -- Statement: a homeomorphism `ℤ_[2] ≃ₜ End`, `x ↦ tapeIso.symm (padicTape x)`; it sends `2 * x` to `boundaryDouble` of the image (`padicEndHomeo_semiconj`, `ZeroParadox/Valuation/DepthIsWait.lean`). Reading: the homeomorphic level for doubling on ℤ_[2] and `boundaryDouble` on `End`, typed as a `Homeomorph` with `Function.Semiconj`, not as a `Motion.HomeoIso`
 #check @ZeroParadox.bendFiveIso                -- Statement: stated at the `StrictIso` level (§ XXXVI)

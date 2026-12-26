@@ -47,6 +47,8 @@ import ZeroParadox.Reals.MarkovSpectralGap
 import ZeroParadox.Category.Node4Generation
 import ZeroParadox.Multihomed.TwoFacesBot
 import ZeroParadox.Computability.SelfCopyReference
+import ZeroParadox.Valuation.IrreversibilityProbe
+import ZeroParadox.Valuation.ScaleBridge
 import ZeroParadox.Multihomed.BoundaryOrder
 import ZeroParadox.Order.HistoryTree
 import ZeroParadox.Order.HistoryAlphabet
@@ -614,6 +616,11 @@ example (k : ℕ) : ∀ n, Nat.Partrec.Code.eval (Nat.Partrec.Code.const k) n =
 -- Statement: a type `α : Type` (universe 0) is infinite iff it carries a self-map that is one-to-one, not onto, and has
 -- exactly one fixed point (`SelfCopyRef`).
 #check @ZeroParadox.infinite_iff_exists_selfCopyRef
+-- Statement: on a nonempty type in universe 0, every self-map with a unique fixed point is non-injective
+-- iff the type has exactly two points.
+#check @ZeroParadox.unique_fp_not_injective_iff
+-- Statement: on a `ValBridge` carrier, `scale` (which fixes `bot`) is onto iff the carrier has one point.
+#check @ZeroParadox.scale_surjective_iff
 -- Statement: `boundaryDouble` on the tree boundary `End` is such a map (`SelfCopyRef boundaryDouble`).
 -- That its one fixed point is the all-zeros end `botEnd`, ⊥ of `End` (§ ROLE), is the next two lines.
 #check @ZeroParadox.boundaryDouble_selfCopyRef
