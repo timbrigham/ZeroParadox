@@ -1734,11 +1734,9 @@ theorem eventually_eq_zero_of_pow_tendsto_one {K : Type*} [NormedField K] {a : K
     by_contra h0
     exact absurd (le_self_pow₀ hl.le h0) (not_le.2 hh)
 
-variable {K : Type*} [NontriviallyNormedField K]
-
-/-- `Statement:` for `‖a‖ ≤ 1`, if `h (a * z) = b * h z` for every `z` near `0` of `K`, then near `0`
+/-- `Statement:` `K` a normed field; for `‖a‖ ≤ 1`, if `h (a * z) = b * h z` for every `z` near `0` of `K`, then near `0`
     also `h (a ^ n * z) = b ^ n * h z` for every `n`, on one neighbourhood. -/
-theorem germ_orbit_eq {a b : K} (ha : ‖a‖ ≤ 1) {h : K → K}
+theorem germ_orbit_eq {K : Type*} [NormedField K] {a b : K} (ha : ‖a‖ ≤ 1) {h : K → K}
     (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) :
     ∀ᶠ z in 𝓝 0, ∀ n : ℕ, h (a ^ n * z) = b ^ n * h z := by
   obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 H
@@ -1752,9 +1750,9 @@ theorem germ_orbit_eq {a b : K} (ha : ‖a‖ ≤ 1) {h : K → K}
       exact (mul_le_of_le_one_left (norm_nonneg z) (pow_le_one₀ (norm_nonneg a) ha)).trans_lt hz
     rw [pow_succ', mul_assoc, hb hn, ih, pow_succ', mul_assoc]
 
-/-- `Statement:` the germ form at `0` of `K`, one way: for `h` continuous near `0`, with nonzero values
+/-- `Statement:` the germ form at `0` of a normed field `K`, one way: for `h` continuous near `0`, with nonzero values
     arbitrarily near `0` and `h (a * z) = b * h z` near `0`, `a ^ t n → 1` gives `b ^ t n → 1`. -/
-theorem germ_return_times {a b : K} {h : K → K}
+theorem germ_return_times {K : Type*} [NormedField K] {a b : K} {h : K → K}
     (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hne : ∃ᶠ z in 𝓝 0, h z ≠ 0)
     (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) (t : ℕ → ℕ)
     (ht : Tendsto (fun n => a ^ t n) atTop (𝓝 1)) : Tendsto (fun n => b ^ t n) atTop (𝓝 1) := by
@@ -1770,7 +1768,7 @@ theorem germ_return_times {a b : K} {h : K → K}
 
 /-- `Statement:` both ways, for `K` with compact closed balls and `h` injective near `0`: the same
     times return `a` and `b` to `1`. No inverse germ is assumed. -/
-theorem germ_return_times_iff [ProperSpace K] {a b : K} {h : K → K}
+theorem germ_return_times_iff {K : Type*} [NontriviallyNormedField K] [ProperSpace K] {a b : K} {h : K → K}
     (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hi : ∃ U ∈ 𝓝 (0 : K), Set.InjOn h U)
     (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) (t : ℕ → ℕ) :
     Tendsto (fun n => a ^ t n) atTop (𝓝 1) ↔ Tendsto (fun n => b ^ t n) atTop (𝓝 1) := by
@@ -1877,8 +1875,8 @@ theorem orderOf_toZMod_eq_of_return {p : ℕ} [Fact p.Prime] {x y : ℤ_[p]}
   Nat.dvd_antisymm (orderOf_toZMod_dvd_of_return h') (orderOf_toZMod_dvd_of_return h)
 
 /-- `Statement:` for `a` and `b` in `ℤ_[p]`, a germ `h` at `0` of `ℚ_[p]`, continuous and
-    injective near `0`, with `h (a * z) = b * h z` near `0`, forces equal order mod `p`. The germ is
-    one-sided: neither an inverse nor an open image is assumed. -/
+    injective near `0`, with `h (a * z) = b * h z` near `0`, forces equal order mod `p` (0 for a multiple
+    of `p`). The germ is one-sided: neither an inverse nor an open image is assumed. -/
 theorem orderOf_toZMod_eq_of_germ {p : ℕ} [Fact p.Prime] {a b : ℤ_[p]}
     {h : ℚ_[p] → ℚ_[p]} (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z)
     (hi : ∃ U ∈ 𝓝 (0 : ℚ_[p]), Set.InjOn h U)

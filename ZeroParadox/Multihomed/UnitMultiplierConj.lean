@@ -343,7 +343,8 @@ section
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- `Statement:` for an open subgroup `H` of a topological group, `G ≃ₜ (G ⧸ H) × H`, with left multiplication by `H`
-    acting on the second factor. -/
+    acting on the second factor. Mathlib has a bijection of sets `G ≃ (G ⧸ H) × H`, for any subgroup:
+    `Subgroup.groupEquivQuotientProdSubgroup`. -/
 theorem exists_coset_homeo (H : Subgroup G) (hH : IsOpen (H : Set G)) :
     ∃ f : G ≃ₜ (G ⧸ H) × H, ∀ (h : H) (g : G), f (h * g) = ((f g).1, h * (f g).2) := by
   have := QuotientGroup.discreteTopology hH
@@ -580,11 +581,21 @@ theorem unit_ne_zero (a : ℤ_[p]ˣ) : ((a : ℤ_[p]) : ℚ_[p]) ≠ 0 := fun h 
   a.ne_zero (PadicInt.ext h)
 
 /-- `Statement:` the "only if" half on `OnePoint ℚ_[p]`, for any two nonzero elements of `ℤ_[p]`,
-    roots of unity and multiples of `p` included: `ScaleConj` forces equal order mod `p`. -/
+    roots of unity and multiples of `p` included: `ScaleConj` forces equal order mod `p`. Mathlib's
+    `orderOf` is 0 at an element of infinite order, and in `ZMod p` at 0 only (the `example` below), so
+    here order 0 means a multiple of `p`. -/
 theorem orderOf_eq_of_scaleConj {x y : ℤ_[p]} {hx : (x : ℚ_[p]) ≠ 0} {hy : (y : ℚ_[p]) ≠ 0}
     (h : ScaleConj (x : ℚ_[p]) (y : ℚ_[p]) hx hy) :
     orderOf (PadicInt.toZMod x) = orderOf (PadicInt.toZMod y) :=
   orderOf_toZMod_eq_of_return (scaleConj_return_times h) (scaleConj_return_times (scaleConj_symm h))
+
+-- Statement: in `ZMod p`, `orderOf a = 0` iff `a = 0`.
+example (a : ZMod p) : orderOf a = 0 ↔ a = 0 := by
+  constructor
+  · intro h; by_contra ha
+    exact (orderOf_eq_zero_iff.1 h) (isOfFinOrder_iff_pow_eq_one.2
+      ⟨p - 1, Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt, ZMod.pow_card_sub_one_eq_one ha⟩)
+  · rintro rfl; exact orderOf_zero _
 
 /-- `Statement:` on `OnePoint ℚ_[p]`, for units `a`, `b` that are not roots of unity, `×a` and `×b`
     satisfy `ScaleConj` iff `a` and `b` have equal order mod `p`. The bridge between `ℚ_[p]` and
@@ -791,7 +802,7 @@ theorem translation_conj {K : Type*} [DivisionRing K] [TopologicalSpace K] [Cont
 example {K : Type*} [DivisionRing K] {b : K} (hb : b ≠ 0) (d x : K) :
     d / b * (x + b) = d / b * x + d := by rw [mul_add, div_mul_cancel₀ d hb]
 
--- Statement: a topological field, the case of Theorem 5.3 (1), is an instance.
+-- Statement: a topological field is an instance; Theorem 5.3 (1) is stated for `ℚ_p`.
 example {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] {b d : K} (hb : b ≠ 0)
     (hd : d ≠ 0) : ∃ e : K ≃ₜ K, ∀ x, e (x + b) = e x + d := translation_conj hb hd
 

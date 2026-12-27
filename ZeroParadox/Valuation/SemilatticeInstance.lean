@@ -203,7 +203,7 @@ example : ¬ ∀ S : ℕ → Q₂, (∀ n, (S n).valuation < (S (n + 1)).valuati
 /-- "sup v(Sₙ) = ∞", for any prime p: a strictly increasing ℤ-sequence is unbounded above.
 
     Given h_strict (at p = 2, the Q₂ expression of a chain that actually ascends — `IsStrictStateSequence`
-    is the hypothesis that supplies it),
+    and `IsDepthChain` together supply it, `h_strict_from_r1_t3`),
     the p-adic valuation has no ceiling. For any target K, some term Sₙ satisfies
     v(Sₙ) ≥ K.
 

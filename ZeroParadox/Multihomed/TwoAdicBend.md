@@ -33,7 +33,8 @@ equates a point of one with a point of another.
   contracting `c` (`scaleConj_two_of_norm_lt_one`), every `c` with `‖c‖ ≠ 1`
   (`scaleConj_two_of_norm_ne_one`, an expanding `c` through `scaleConj_inv`), and any two such
   multipliers (`scaleConj_of_norm_ne_one`, `homeoIso_of_norm_ne_one`); for every prime `p`,
-  `ContractingMultiplierConj.scaleConj_padic_of_norm_ne_one`. The control
+  `ContractingMultiplierConj.scaleConj_padic_of_norm_ne_one` and
+  `ContractingMultiplierConj.homeoIso_padic_of_norm_ne_one`. The control
   `scaleConj_two_not_norm_one`: an indifferent `d` (`‖d‖ = 1`) is never conjugate to `×2`.
 - § V. Four flips. `uFlip z = 4 ^ v(z) * z⁻¹` (the unit-inverse flip, `2 ^ v * w ↦ 2 ^ v * w⁻¹`)
   and group inversion give automorphisms `flipU`, `flipI` of `ℚ_[2]ˣ`, both continuous
@@ -128,9 +129,10 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   unequal order mod `p` are not conjugate as germs at `0` of `ℚ_[p]` (`orderOf_toZMod_eq_of_germ`). For the pair `L_2`, `L_4`
   on `ℚ_5` that is `q5_no_germ_two_four`, and `q5_not_scaleConj_two_four` on `OnePoint ℚ_[5]`; both multipliers meet the
   hypotheses of Proposition 7.5 (`q5_two_four_indifferent`). The comparison with Theorem 5.3 of Fan and Fares, below, is in
-  `ZeroParadox/Multihomed/UnitMultiplierConj.md`, Sources. The same comparison applies to Proposition 7.6, p. 27, which makes one map, tangent to the identity
+  `ZeroParadox/Multihomed/UnitMultiplierConj.md`, Sources. Proposition 7.6, p. 27, makes one map, tangent to the identity
   at 0, conjugate near 0 to `L_b` for every `b` in `ℤ_p^×` not a root of unity, so to both `L_2` and `L_4` on
-  `ℚ_5`. It does not concern their statement that `L_2` and `L_4` are not lipeomorphically equivalent, the
+  `ℚ_5`. It and `orderOf_toZMod_eq_of_germ` do not agree on that pair (`q5_no_germ_two_four`).
+  None of this concerns their statement that `L_2` and `L_4` are not lipeomorphically equivalent, the
   root-of-unity statement, or Proposition 7.1. No correction located
   as of 2026-12-25, searched as follows: the arXiv listing (v1 only); OpenAlex, for a journal version
   and for the titles of citing works. The null is uninformative.

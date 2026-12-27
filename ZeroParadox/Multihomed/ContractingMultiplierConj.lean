@@ -1,4 +1,4 @@
--- for nonzero `c`, `d` in `ℚ_[p]` with `‖c‖ < 1`, `x ↦ c x` and `x ↦ d x` are conjugate by a homeomorphism of `ℚ_[p]` iff `‖d‖ < 1`: a formal proof of a known result, the one-prime case of Jenkins and Spallone, arXiv:1011.2451v1, Proposition 7.1, without its growth exponent; the expanding case; on `OnePoint ℚ_[p]`, one class off norm 1; the contrast with norm 1 at `p = 5`.
+-- for nonzero `c`, `d` in `ℚ_[p]` with `‖c‖ < 1`, `x ↦ c x` and `x ↦ d x` are conjugate by a homeomorphism of `ℚ_[p]` iff `‖d‖ < 1`, and by a local homeomorphism at `0` under the same condition: a formal proof of known results of Jenkins and Spallone, arXiv:1011.2451v1, the "if" half Proposition 7.1 for one prime and without its growth exponent, the "only if" half contained in their class statement for germs at `0` (p. 1); the expanding case; on `OnePoint ℚ_[p]`, one class off norm 1; the contrast with norm 1 at `p = 5`.
 import ZeroParadox.Multihomed.UnitMultiplierConj
 import Mathlib.Tactic
 
@@ -16,8 +16,8 @@ defer to my AI assistant regarding the specifics of how the internals work.
 
 ## Formal Overview (AI-assisted)
 
-A formal proof of a known result, Jenkins and Spallone, arXiv:1011.2451v1, Proposition 7.1, p. 26, for
-one prime and without the exponent. Scope, source, search: `ContractingMultiplierConj.md`.
+A formal proof of known results of Jenkins and Spallone, arXiv:1011.2451v1 (Proposition 7.1, p. 26, and
+the classes of p. 1), for multiplier maps, one prime. Credits, search: `ContractingMultiplierConj.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -59,9 +59,10 @@ theorem units_sum_padicInt_homeo : Nonempty (ℤ_[p]ˣ ⊕ ℤ_[p] ≃ₜ ℤ_[p
         exact ⟨.inl u, hu⟩
   exact ⟨Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hb) hf⟩
 
-/-- `Statement:` for `s ≠ 0`, the units congruent to `1` mod `p ^ s` are a copy of `ℤ_[p]`, by
-    `z ↦ 1 + p ^ s * z`. -/
-theorem padicInt_homeo_oneModPow {s : ℕ} (hs : s ≠ 0) : Nonempty (ℤ_[p] ≃ₜ oneModPow p s) := by
+/-- `Statement:` for `s ≠ 0`, `z ↦ 1 + p ^ s * z` is a homeomorphism of `ℤ_[p]` onto the units
+    congruent to `1` mod `p ^ s`. -/
+theorem padicInt_homeo_oneModPow {s : ℕ} (hs : s ≠ 0) :
+    ∃ f : ℤ_[p] ≃ₜ oneModPow p s, ∀ z, ((f z : ℤ_[p]ˣ) : ℤ_[p]) = 1 + (p : ℤ_[p]) ^ s * z := by
   have hp0 : (p : ℤ_[p]) ^ s ≠ 0 :=
     pow_ne_zero _ (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
   have hu : ∀ z : ℤ_[p], IsUnit (1 + (p : ℤ_[p]) ^ s * z) := fun z => by
@@ -87,7 +88,8 @@ theorem padicInt_homeo_oneModPow {s : ℕ} (hs : s ≠ 0) : Nonempty (ℤ_[p] �
       refine ⟨z, Subtype.ext (Units.ext ?_)⟩
       show 1 + (p : ℤ_[p]) ^ s * z = u
       linear_combination -hz
-  exact ⟨Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hb) hf⟩
+  exact ⟨Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hb) hf,
+    fun z => (hu z).unit_spec⟩
 
 /-- `Statement:` `m + 1` copies of a space are `m` copies and one more. -/
 theorem fin_succ_prod_homeo (m : ℕ) (X : Type*) [TopologicalSpace X] :
@@ -99,7 +101,7 @@ theorem fin_succ_prod_homeo (m : ℕ) (X : Type*) [TopologicalSpace X] :
 /-- `Statement:` the unit shell is homeomorphic to two disjoint copies of itself. -/
 theorem units_homeo_sum_self : Nonempty (ℤ_[p]ˣ ≃ₜ ℤ_[p]ˣ ⊕ ℤ_[p]ˣ) := by
   obtain ⟨s⟩ := units_sum_padicInt_homeo (p := p)
-  obtain ⟨b⟩ := padicInt_homeo_oneModPow (p := p) one_ne_zero
+  obtain ⟨b, -⟩ := padicInt_homeo_oneModPow (p := p) one_ne_zero
   have hH : IsOpen (oneModPow p 1 : Set ℤ_[p]ˣ) := isOpen_oneModPow 1
   obtain ⟨f, -⟩ := exists_coset_homeo _ hH
   have := QuotientGroup.discreteTopology hH
@@ -127,11 +129,11 @@ end Shell
 
 /-! ## § II. Untwisting -/
 
-/-- `Statement:` for any homeomorphism `T` of any space `X`, a homeomorphism of `ℤ × X` that keeps the
-    integer carries `(n, x) ↦ (n + 1, x)` to `(n, x) ↦ (n + 1, T x)`; it applies `T ^ n` at `n`.
+/-- `Statement:` for any homeomorphism `T` of any space `X`, the map `(n, x) ↦ (n, (T ^ n) x)` is a
+    homeomorphism of `ℤ × X` and carries `(n, x) ↦ (n + 1, x)` to `(n, x) ↦ (n + 1, T x)`.
     `Reading:` once the index moves, `T` is a choice of coordinates. -/
 theorem exists_untwist {X : Type*} [TopologicalSpace X] (T : X ≃ₜ X) :
-    ∃ f : ℤ × X ≃ₜ ℤ × X, (∀ y, (f y).1 = y.1) ∧
+    ∃ f : ℤ × X ≃ₜ ℤ × X, (∀ y, f y = (y.1, (T ^ y.1) y.2)) ∧
       ∀ n x, f (n + 1, x) = (n + 1, T (f (n, x)).2) := by
   refine ⟨{ Equiv.prodShear (Equiv.refl ℤ) (fun n => (T ^ n).toEquiv) with
             continuous_toFun := continuous_prod_of_discrete_left.2 fun n =>
@@ -170,8 +172,9 @@ theorem exists_homeo_prime_mul {c : ℚ_[p]} (hc : c ≠ 0) (h : ‖c‖ < 1) :
     rw [norm_polar, zpow_lt_one_iff_right₀ hp1] at h; simpa using h
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, K = ((k + 1 : ℕ) : ℤ) := ⟨(K - 1).toNat, by omega⟩
   obtain ⟨θ⟩ := units_homeo_fin_prod (p := p) k
-  obtain ⟨f, hf1, hf⟩ :=
+  obtain ⟨f, hf0, hf⟩ :=
     exists_untwist ((Homeomorph.refl (Fin (k + 1))).prodCongr (Homeomorph.mulLeft u))
+  have hf1 : ∀ y, (f y).1 = y.1 := fun y => by rw [hf0]
   let R : ℤ × (Fin (k + 1) × ℤ_[p]ˣ) ≃ₜ ℤ × ℤ_[p]ˣ := (Homeomorph.prodAssoc ℤ _ _).symm.trans
     ((Int.divModEquiv (k + 1)).symm.toHomeomorphOfDiscrete.prodCongr (.refl _))
   have hR : ∀ y, R y = (y.1 * ((k + 1 : ℕ) : ℤ) + (y.2.1 : ℕ), y.2.2) := fun y => by
@@ -210,30 +213,51 @@ theorem exists_homeo_prime_mul {c : ℚ_[p]} (hc : c ≠ 0) (h : ‖c‖ < 1) :
     have hpp : (p : ℚ_[p]) = polar (1, (1 : ℤ_[p]ˣ)) := by simp [polar]
     rw [hpp, polar_mul_polar, extendZero_polar, extendZero_polar, polar_mul_polar, one_mul, hstep]
 
-/-- `Statement:` a map `e` between two normed fields, onto and continuous at `0`, with
-    `e (c * x) = d * e x` for every `x`, carries a contracting multiplier to a contracting one. -/
+/-- `Statement:` let `e` be a map between two normed fields, continuous at `0`, with values other than
+    `e 0` at points arbitrarily near `0`. If `e (c * x) = d * e x` for `x` near `0` and `‖c‖ < 1`, then
+    `‖d‖ < 1`. -/
 theorem norm_lt_one_of_semiconj {K L : Type*} [NormedField K] [NormedField L] {c : K} {d : L}
-    {e : K → L} (he0 : ContinuousAt e 0) (hs : Function.Surjective e)
-    (he : ∀ x, e (c * x) = d * e x) (hc : ‖c‖ < 1) : ‖d‖ < 1 := by
-  have hit : ∀ (n : ℕ) x, e (c ^ n * x) = d ^ n * e x := fun n => by
+    {e : K → L} (he0 : ContinuousAt e 0) (hne : ∃ᶠ x in 𝓝 0, e x ≠ e 0)
+    (he : ∀ᶠ x in 𝓝 0, e (c * x) = d * e x) (hc : ‖c‖ < 1) : ‖d‖ < 1 := by
+  obtain ⟨r, hr, hb⟩ := Metric.eventually_nhds_iff.1 he
+  have hit : ∀ (n : ℕ) {x : K}, dist x 0 < r → e (c ^ n * x) = d ^ n * e x := fun n x hx => by
     induction n with
     | zero => simp
-    | succ n ih => intro x; rw [pow_succ', mul_assoc, he, ih, pow_succ', mul_assoc]
-  have ht : ∀ y, Tendsto (fun n : ℕ => d ^ n * y) atTop (𝓝 (e 0)) := fun y => by
-    obtain ⟨x, rfl⟩ := hs y
-    have h1 : Tendsto (fun n : ℕ => c ^ n * x) atTop (𝓝 0) := by
-      simpa using (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hc).mul_const x
-    exact (he0.tendsto.comp h1).congr fun n => hit n x
-  have h0 : e 0 = 0 := tendsto_nhds_unique (ht 0) (by simp only [mul_zero]; exact tendsto_const_nhds)
-  exact tendsto_pow_atTop_nhds_zero_iff_norm_lt_one.1 (by simpa [h0] using ht 1)
+    | succ n ih =>
+      rw [pow_succ', mul_assoc, hb, ih, pow_succ', mul_assoc]
+      rw [dist_zero_right] at hx ⊢
+      rw [norm_mul, norm_pow]
+      exact (mul_le_of_le_one_left (norm_nonneg x) (pow_le_one₀ (norm_nonneg c) hc.le)).trans_lt hx
+  obtain ⟨x, hx, hxr⟩ := (hne.and_eventually (Metric.ball_mem_nhds 0 hr)).exists
+  have h1 : Tendsto (fun n : ℕ => c ^ n * x) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hc).mul_const x
+  have h2 : Tendsto (fun n : ℕ => d ^ n * (e x - e 0)) atTop (𝓝 0) := by
+    rw [← sub_self (e 0)]
+    refine ((he0.tendsto.comp h1).sub_const (e 0)).congr fun n => ?_
+    have h0 := hit n (x := 0) (by simpa using hr)
+    rw [mul_zero] at h0
+    rw [mul_sub, ← hit n hxr, ← h0]; rfl
+  have h3 := h2.mul_const (e x - e 0)⁻¹
+  simp only [mul_inv_cancel_right₀ (sub_ne_zero.2 hx), zero_mul] at h3
+  exact tendsto_pow_atTop_nhds_zero_iff_norm_lt_one.1 h3
+
+/-- `Statement:` a map injective near `0` of a nontrivially normed field takes values other than its
+    value at `0` at points arbitrarily near `0`. -/
+theorem frequently_ne_of_injOn {K Y : Type*} [NontriviallyNormedField K] {e : K → Y} {U : Set K}
+    (hU : U ∈ 𝓝 0) (hi : Set.InjOn e U) : ∃ᶠ x in 𝓝 0, e x ≠ e 0 := fun h => by
+  obtain ⟨r, hr, hb⟩ := Metric.eventually_nhds_iff.1 (h.and (eventually_mem_set.2 hU))
+  obtain ⟨x, hx0, hx⟩ := NormedField.exists_norm_lt K hr
+  have hx := hb (by rwa [dist_zero_right] : dist x 0 < r)
+  exact norm_pos_iff.1 hx0 (hi hx.2 (mem_of_mem_nhds hU) (not_not.1 hx.1))
 
 /-- `Statement:` for nonzero `c`, `d` in `ℚ_[p]` with `‖c‖ < 1`, `x ↦ c x` and `x ↦ d x` are conjugate
     by a homeomorphism of `ℚ_[p]` iff `‖d‖ < 1`. The "if" half is Jenkins and Spallone,
-    arXiv:1011.2451v1, Proposition 7.1, p. 26, for one prime and without the exponent. -/
+    arXiv:1011.2451v1, Proposition 7.1, p. 26, for one prime and without the exponent; for the "only if"
+    half see `germ_contraction_conj_iff`. -/
 theorem contraction_conj_iff {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (h : ‖c‖ < 1) :
     (∃ e : ℚ_[p] ≃ₜ ℚ_[p], ∀ x, e (c * x) = d * e x) ↔ ‖d‖ < 1 := by
-  refine ⟨fun ⟨e, he⟩ => norm_lt_one_of_semiconj e.continuous.continuousAt e.surjective he h,
-    fun h' => ?_⟩
+  refine ⟨fun ⟨e, he⟩ => norm_lt_one_of_semiconj e.continuous.continuousAt
+    (frequently_ne_of_injOn univ_mem e.injective.injOn) (.of_forall he) h, fun h' => ?_⟩
   obtain ⟨e, he⟩ := exists_homeo_prime_mul hc h
   obtain ⟨f, hf⟩ := exists_homeo_prime_mul hd h'
   refine ⟨e.symm.trans f, fun x => ?_⟩
@@ -257,10 +281,44 @@ example {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (h : ‖c‖ < 1) (h' : 1 
     ¬ ∃ e : ℚ_[p] ≃ₜ ℚ_[p], ∀ x, e (c * x) = d * e x := fun he =>
   lt_asymm h' ((contraction_conj_iff hc hd h).1 he)
 
+/-- `Statement:` the germ form at `0` of `ℚ_[p]`: for nonzero `c`, `d` with `‖c‖ < 1`, a local
+    homeomorphism `e` at `0` with `e (c z) = d (e z)` near `0` exists iff `‖d‖ < 1`. This is the relation
+    of Jenkins and Spallone, for multiplier maps: p. 1, the contracting maps form one class. -/
+theorem germ_contraction_conj_iff {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (h : ‖c‖ < 1) :
+    (∃ e : OpenPartialHomeomorph ℚ_[p] ℚ_[p], 0 ∈ e.source ∧ ∀ᶠ z in 𝓝 0, e (c * z) = d * e z) ↔
+      ‖d‖ < 1 := by
+  refine ⟨fun ⟨e, h0, he⟩ => norm_lt_one_of_semiconj (e.continuousAt h0)
+    (frequently_ne_of_injOn (e.open_source.mem_nhds h0) e.injOn) he h, fun h' => ?_⟩
+  obtain ⟨e, he⟩ := (contraction_conj_iff hc hd h).2 h'
+  exact ⟨e.toOpenPartialHomeomorph, trivial, .of_forall he⟩
+
+/-- `Statement:` for nonzero `c`, `d`, a map with `h (c z) = d (h z)` near `0` has
+    `h (c⁻¹ z) = d⁻¹ (h z)` near `0`. -/
+theorem eventually_semiconj_inv {K L : Type*} [NormedField K] [Field L] {c : K} {d : L} (hc : c ≠ 0)
+    (hd : d ≠ 0) {h : K → L} (H : ∀ᶠ z in 𝓝 0, h (c * z) = d * h z) :
+    ∀ᶠ z in 𝓝 0, h (c⁻¹ * z) = d⁻¹ * h z := by
+  have hm : Tendsto (fun z : K => c⁻¹ * z) (𝓝 0) (𝓝 0) := by
+    simpa using (continuous_const_mul c⁻¹).tendsto (0 : K)
+  filter_upwards [hm.eventually H] with z hz
+  rw [mul_inv_cancel_left₀ hc] at hz
+  rw [hz, inv_mul_cancel_left₀ hd]
+
+/-- `Statement:` the germ form at `0` of `ℚ_[p]` for `1 < ‖c‖`: such a local homeomorphism exists iff
+    `1 < ‖d‖`. -/
+theorem germ_expansion_conj_iff {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (h : 1 < ‖c‖) :
+    (∃ e : OpenPartialHomeomorph ℚ_[p] ℚ_[p], 0 ∈ e.source ∧ ∀ᶠ z in 𝓝 0, e (c * z) = d * e z) ↔
+      1 < ‖d‖ := by
+  have hinv : ∀ {a : ℚ_[p]}, a ≠ 0 → (‖a⁻¹‖ < 1 ↔ 1 < ‖a‖) := fun ha => by
+    rw [norm_inv, inv_lt_one₀ (norm_pos_iff.2 ha)]
+  rw [← hinv hd, ← germ_contraction_conj_iff (inv_ne_zero hc) (inv_ne_zero hd) ((hinv hc).2 h)]
+  refine exists_congr fun e => and_congr_right fun _ => ⟨eventually_semiconj_inv hc hd, fun H => ?_⟩
+  simpa using eventually_semiconj_inv (inv_ne_zero hc) (inv_ne_zero hd) H
+
 /-! ## § IV. On `OnePoint ℚ_[p]` -/
 
 /-- `Statement:` any two multipliers with `‖c‖ ≠ 1`, `‖d‖ ≠ 1` satisfy `ScaleConj c d` on
-    `OnePoint ℚ_[p]`, every prime `p`: `z ↦ z⁻¹` joins the two classes of § III. -/
+    `OnePoint ℚ_[p]`, every prime `p`. The type does not name the map; the one built joins the two
+    classes of § III through `onePointInvHomeo` (`lm_onePointInv_conj_scale`). -/
 theorem scaleConj_padic_of_norm_ne_one {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (hc1 : ‖c‖ ≠ 1)
     (hd1 : ‖d‖ ≠ 1) : ScaleConj c d hc hd := by
   have key : ∀ {c : ℚ_[p]} (hc : c ≠ 0), ‖c‖ ≠ 1 →
@@ -278,9 +336,45 @@ theorem scaleConj_padic_of_norm_ne_one {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d �
 example {c d : ℚ_[2]} (hc : c ≠ 0) (hd : d ≠ 0) (hc1 : ‖c‖ ≠ 1) (hd1 : ‖d‖ ≠ 1) :
     ScaleConj c d hc hd := scaleConj_padic_of_norm_ne_one hc hd hc1 hd1
 
-/-- `Statement:` on `OnePoint K`, `K` a nontrivially normed field with compact closed balls, conjugate
-    multipliers have norm 1 together. -/
-theorem norm_eq_one_iff_of_scaleConj {K : Type*} [NontriviallyNormedField K] [ProperSpace K]
+/-- `Statement:` for `‖c‖ ≠ 1`, `‖d‖ ≠ 1`, the limit motions of `lmScale c` and `lmScale d` on
+    `OnePoint ℚ_[p]` are related by a `Motion.HomeoIso`, every prime `p`. -/
+theorem homeoIso_padic_of_norm_ne_one {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (hc1 : ‖c‖ ≠ 1)
+    (hd1 : ‖d‖ ≠ 1) :
+    Nonempty (Motion.HomeoIso (limitMotion (lmScale c hc) (lmScale c hc).continuous)
+      (limitMotion (lmScale d hd) (lmScale d hd).continuous)) :=
+  scaleConj_homeoIso (scaleConj_padic_of_norm_ne_one hc hd hc1 hd1)
+
+/-- `Statement:` if some homeomorphism of `OnePoint K` sends `0` of `K` to `∞`, the closed balls of `K`
+    are compact. -/
+theorem properSpace_of_homeo_zero_infty {K : Type*} [NontriviallyNormedField K]
+    {e : OnePoint K ≃ₜ OnePoint K} (h : e (OnePoint.some 0) = OnePoint.infty) : ProperSpace K := by
+  obtain ⟨w, hw⟩ := OnePoint.ne_infty_iff_exists.1 fun h1 : e (OnePoint.some 1) = OnePoint.infty =>
+    one_ne_zero (OnePoint.coe_injective (e.injective (h1.trans h.symm)))
+  have h1 : Disjoint (𝓝 (OnePoint.some (1 : K))) (𝓝 (OnePoint.some 0)) := by
+    rw [OnePoint.nhds_coe_eq, OnePoint.nhds_coe_eq, disjoint_map OnePoint.coe_injective]
+    exact disjoint_nhds_nhds.2 one_ne_zero
+  rw [← disjoint_map e.injective, e.map_nhds_eq, e.map_nhds_eq, h, ← hw] at h1
+  have h2 := disjoint_comap (m := ((↑) : K → OnePoint K)) h1
+  rw [OnePoint.comap_coe_nhds, OnePoint.comap_coe_nhds_infty] at h2
+  obtain ⟨s, ⟨-, hs⟩, hsw⟩ := (hasBasis_coclosedCompact.disjoint_iff_right).1 h2
+  rw [compl_compl] at hsw
+  have := hs.locallyCompactSpace_of_mem_nhds_of_addGroup hsw
+  exact ProperSpace.of_locallyCompactSpace K
+
+/-- `Statement:` `ScaleConj c d` gives `ScaleConj c⁻¹ d⁻¹`, over any normed field. -/
+theorem scaleConj_inv_inv {K : Type*} [NormedField K] {c d : K} {hc : c ≠ 0} {hd : d ≠ 0}
+    (h : ScaleConj c d hc hd) : ScaleConj c⁻¹ d⁻¹ (inv_ne_zero hc) (inv_ne_zero hd) := by
+  have hz : ∀ {a : K} (ha : a ≠ 0) x, lmScale a ha (lmScale a⁻¹ (inv_ne_zero ha) x) = x :=
+    fun {a} ha x => by
+      induction x using OnePoint.rec with
+      | infty => rfl
+      | coe z => rw [lm_scale_some, lm_scale_some, mul_inv_cancel_left₀ ha]
+  obtain ⟨e, he⟩ := h
+  exact ⟨e, fun x => (lmScale d hd).injective (by rw [← he, hz, hz])⟩
+
+/-- `Statement:` on `OnePoint K`, `K` any nontrivially normed field, conjugate multipliers have norm 1
+    together. -/
+theorem norm_eq_one_iff_of_scaleConj {K : Type*} [NontriviallyNormedField K]
     {c d : K} {hc : c ≠ 0} {hd : d ≠ 0} (h : ScaleConj c d hc hd) : ‖c‖ = 1 ↔ ‖d‖ = 1 := by
   have key : ∀ {c d : K} {hc : c ≠ 0} {hd : d ≠ 0}, ScaleConj c d hc hd → ‖c‖ < 1 → ‖d‖ ≠ 1 := by
     rintro c d hc hd ⟨e, he⟩ h1 h2
@@ -297,14 +391,15 @@ theorem norm_eq_one_iff_of_scaleConj {K : Type*} [NontriviallyNormedField K] [Pr
       rw [h5, norm_one] at h1; exact lt_irrefl _ h1
     · rcases tb_fixed_cases hd hd1 hA.1 with h3 | h3 <;> rw [h3] at hA
       · exact tb_zero_not_attracting_of_norm_one hd h2 hA
-      · exact (scale_infty_neither_of_norm_one hd h2).1 hA
+      · have := properSpace_of_homeo_zero_infty h3
+        exact (scale_infty_neither_of_norm_one hd h2).1 hA
   have key' : ∀ {c d : K} {hc : c ≠ 0} {hd : d ≠ 0}, ScaleConj c d hc hd → ‖d‖ = 1 → ‖c‖ = 1 := by
     intro c d hc hd h h2
     by_contra h1
     rcases lt_or_gt_of_ne h1 with h1 | h1
     · exact key h h1 h2
-    · exact key (scaleConj_trans (scaleConj_symm (scaleConj_inv c hc)) h)
-        (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ h1) h2
+    · exact key (scaleConj_inv_inv h) (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ h1)
+        (by rw [norm_inv, h2, inv_one])
   exact ⟨key' (scaleConj_symm h), key' h⟩
 
 /-- `Statement:` for `‖c‖ ≠ 1`, `×c` and `×d` satisfy `ScaleConj` on `OnePoint ℚ_[p]` iff `‖d‖ ≠ 1`. -/
@@ -338,7 +433,9 @@ example : (∃ e : ℚ_[5] ≃ₜ ℚ_[5], ∀ x, e (5 * x) = 10 * e x) ∧ orde
 -- Statement: the same two unit parts, 2 and 4, of orders 4 and 2 mod 5. Shell fixed: `×2` and `×4` are
 -- not conjugate on `ℚ_[5]`, the order mod `p` deciding (`conj_iff`). Shell moved: `×(5 * 2)` and
 -- `×(5 * 4)` are conjugate.
--- Reading: turning is an invariant while the shell stays put, and a choice of coordinates once it moves.
+-- Reading: with the shell fixed, off the roots of unity, the order mod `p` decides, not the unit itself
+-- (2 and 3 at `p = 5` are conjugate, an `example` of `UnitMultiplierConj.lean`). With the shell moving,
+-- turning is a choice of coordinates.
 example : (¬ ∃ e : ℚ_[5] ≃ₜ ℚ_[5], ∀ x, e (2 * x) = 4 * e x) ∧
     ∃ e : ℚ_[5] ≃ₜ ℚ_[5], ∀ x, e (5 * 2 * x) = 5 * 4 * e x := by
   refine ⟨fun ⟨e, he⟩ => q5_not_scaleConj_two_four (scaleConj_of_homeo _ _ e he),
@@ -363,9 +460,16 @@ open ZeroParadox.ContractingMultiplierConj
 #print axioms polar_mul_polar
 #print axioms exists_homeo_prime_mul
 #print axioms norm_lt_one_of_semiconj
+#print axioms frequently_ne_of_injOn
 #print axioms contraction_conj_iff
 #print axioms expansion_conj_iff
+#print axioms germ_contraction_conj_iff
+#print axioms eventually_semiconj_inv
+#print axioms germ_expansion_conj_iff
 #print axioms scaleConj_padic_of_norm_ne_one
+#print axioms homeoIso_padic_of_norm_ne_one
+#print axioms properSpace_of_homeo_zero_infty
+#print axioms scaleConj_inv_inv
 #print axioms norm_eq_one_iff_of_scaleConj
 #print axioms scaleConj_iff_of_norm_ne_one
 #print axioms cmFactPrimeFive
