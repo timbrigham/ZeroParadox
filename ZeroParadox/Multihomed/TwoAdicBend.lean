@@ -1694,8 +1694,10 @@ section Generic
 variable {K : Type*} [NontriviallyNormedField K]
 
 /-- `Statement:` if `×c` and `×d` are conjugate on `OnePoint K` and `c ^ t n → 1`, then
-    `d ^ t n → 1`. One way, for any `K`; on `ℚ_[p]` the converse for units that are not roots of unity
-    is `UnitMultiplierConj.scaleConj_iff`, through `orderOf_toZMod_eq_of_return`. -/
+    `d ^ t n → 1`. One way, for any `K`. That every such `t` for `c` is one for `d` does not make them
+    conjugate (the `example` after `q5_not_scaleConj_two_four`); the same `t` for both do, for units of
+    `ℤ_[p]` that are not roots of unity (`orderOf_toZMod_eq_of_return`, then
+    `UnitMultiplierConj.scaleConj_iff`). -/
 theorem scaleConj_return_times {c d : K} {hc : c ≠ 0} {hd : d ≠ 0} (h : ScaleConj c d hc hd)
     (t : ℕ → ℕ) (ht : Tendsto (fun n => c ^ t n) atTop (𝓝 1)) :
     Tendsto (fun n => d ^ t n) atTop (𝓝 1) := by
@@ -1721,6 +1723,65 @@ theorem scaleConj_return_times {c d : K} {hc : c ≠ 0} {hd : d ≠ 0} (h : Scal
   rw [h3, hx] at h2
   exact (OnePoint.isOpenEmbedding_coe.isInducing.tendsto_nhds_iff).2 h2
 
+/-- `Statement:` for `‖a‖ = 1`, if `h (a * z) = b * h z` for every `z` near `0` of `K`, then near `0`
+    also `h (a ^ n * z) = b ^ n * h z` for every `n`, on one neighbourhood. -/
+theorem germ_orbit_eq {a b : K} (ha : ‖a‖ = 1) {h : K → K}
+    (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) :
+    ∀ᶠ z in 𝓝 0, ∀ n : ℕ, h (a ^ n * z) = b ^ n * h z := by
+  obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 H
+  refine Metric.eventually_nhds_iff.2 ⟨ε, hε, fun z hz n => ?_⟩
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ', mul_assoc, hb (by simpa [norm_mul, norm_pow, ha] using hz), ih, pow_succ',
+      mul_assoc]
+
+/-- `Statement:` the germ form at `0` of `K`, one way: for `‖a‖ = 1` and `h` continuous near `0`,
+    with nonzero values arbitrarily near `0` and `h (a * z) = b * h z` near `0`, `a ^ t n → 1` gives
+    `b ^ t n → 1`. -/
+theorem germ_return_times {a b : K} (ha : ‖a‖ = 1) {h : K → K}
+    (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hne : ∃ᶠ z in 𝓝 0, h z ≠ 0)
+    (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) (t : ℕ → ℕ)
+    (ht : Tendsto (fun n => a ^ t n) atTop (𝓝 1)) : Tendsto (fun n => b ^ t n) atTop (𝓝 1) := by
+  obtain ⟨x, hx, hcx, ho⟩ := (hne.and_eventually (hc.and (germ_orbit_eq ha H))).exists
+  have h1 : Tendsto (fun n => a ^ t n * x) atTop (𝓝 x) := by simpa using ht.mul_const x
+  have h2 := ((hcx.tendsto.comp h1).congr fun n => ho (t n)).mul_const (h x)⁻¹
+  simpa [mul_assoc, mul_inv_cancel₀ hx] using h2
+
+/-- `Statement:` both ways, for `K` with compact closed balls and `h` injective near `0`: the same
+    times return `a` and `b` to `1`. No inverse germ is assumed. -/
+theorem germ_return_times_iff [ProperSpace K] {a b : K} (ha : ‖a‖ = 1) {h : K → K}
+    (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hi : ∃ U ∈ 𝓝 (0 : K), Set.InjOn h U)
+    (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) (t : ℕ → ℕ) :
+    Tendsto (fun n => a ^ t n) atTop (𝓝 1) ↔ Tendsto (fun n => b ^ t n) atTop (𝓝 1) := by
+  obtain ⟨U, hU, hinj⟩ := hi
+  refine ⟨germ_return_times ha hc (fun h0 => ?_) H t, fun ht => ?_⟩
+  · obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 (h0.and (eventually_mem_set.2 hU))
+    obtain ⟨x, hx0, hxε⟩ := NormedField.exists_norm_lt K hε
+    have hx := hb (by rwa [dist_zero_right] : dist x 0 < ε)
+    exact norm_pos_iff.1 hx0 (hinj hx.2 (mem_of_mem_nhds hU)
+      ((not_not.1 hx.1).trans (not_not.1 h0.self_of_nhds).symm))
+  · obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1
+      (hc.and ((eventually_mem_set.2 hU).and (germ_orbit_eq ha H)))
+    obtain ⟨x, hx0, hxε⟩ := NormedField.exists_norm_lt K hε
+    have hB : ∀ z ∈ Metric.closedBall (0 : K) ‖x‖, dist z 0 < ε := fun z hz =>
+      (Metric.mem_closedBall.1 hz).trans_lt hxε
+    have : CompactSpace (Metric.closedBall (0 : K) ‖x‖) :=
+      isCompact_iff_compactSpace.1 (isCompact_closedBall _ _)
+    have hg : IsClosedEmbedding fun z : Metric.closedBall (0 : K) ‖x‖ => h z :=
+      Continuous.isClosedEmbedding
+        (continuous_iff_continuousAt.2 fun z => (hb (hB z z.2)).1.comp continuousAt_subtype_val)
+        fun z w e => Subtype.ext (hinj (hb (hB z z.2)).2.1 (hb (hB w w.2)).2.1 e)
+    have hm : ∀ n, a ^ t n * x ∈ Metric.closedBall (0 : K) ‖x‖ := fun n => by simp [ha]
+    have hxB : x ∈ Metric.closedBall (0 : K) ‖x‖ := by simp
+    have h1 : Tendsto (fun n => (⟨_, hm n⟩ : Metric.closedBall (0 : K) ‖x‖)) atTop
+        (𝓝 ⟨x, hxB⟩) := by
+      rw [hg.isInducing.tendsto_nhds_iff]
+      refine Tendsto.congr (fun n => ((hb (hB x hxB)).2.2 (t n)).symm) ?_
+      simpa using ht.mul_const (h x)
+    have h2 := (((continuous_subtype_val.tendsto _).comp h1).mul_const x⁻¹)
+    simpa [Function.comp_def, mul_assoc, mul_inv_cancel₀ (norm_pos_iff.1 hx0)] using h2
+
 end Generic
 
 /-- `Statement:` for `x ≡ y` mod `p` in `ℤ_[p]`, `x ^ (p ^ n) - y ^ (p ^ n) → 0` in `ℚ_[p]`. -/
@@ -1745,6 +1806,25 @@ theorem padic_pow_sub_tendsto_zero (p : ℕ) [Fact p.Prime] {m k : ℤ} (h : (p 
     simpa using map_dvd (Int.castRingHom ℤ_[p]) h
   simpa using padicInt_pow_sub_tendsto_zero h1
 
+/-- `Statement:` one way, for `x`, `y` in `ℤ_[p]`: if every `t` with `x ^ t n → 1` in `ℚ_[p]` has
+    `y ^ t n → 1`, then the order of `y` mod `p` divides the order of `x` mod `p`. -/
+theorem orderOf_toZMod_dvd_of_return {p : ℕ} [Fact p.Prime] {x y : ℤ_[p]}
+    (h : ∀ t : ℕ → ℕ, Tendsto (fun n => (x : ℚ_[p]) ^ t n) atTop (𝓝 1) →
+      Tendsto (fun n => (y : ℚ_[p]) ^ t n) atTop (𝓝 1)) :
+    orderOf (PadicInt.toZMod y) ∣ orderOf (PadicInt.toZMod x) := by
+  set l := orderOf (PadicInt.toZMod x) with hl
+  have hdvd : (p : ℤ_[p]) ∣ x ^ l - 1 := by
+    rw [← Ideal.mem_span_singleton, ← PadicInt.maximalIdeal_eq_span_p, ← PadicInt.ker_toZMod,
+      RingHom.mem_ker, map_sub, map_pow, map_one, hl, pow_orderOf_eq_one, sub_self]
+  have ht : Tendsto (fun n : ℕ => (x : ℚ_[p]) ^ (l * p ^ n)) atTop (𝓝 1) := by
+    simpa [pow_mul] using (padicInt_pow_sub_tendsto_zero hdvd).add_const 1
+  obtain ⟨n, hn⟩ := ((tendsto_iff_norm_sub_tendsto_zero.1 (h _ ht)).eventually
+    (gt_mem_nhds one_pos)).exists
+  have h4 : ‖y ^ (l * p ^ n) - 1‖ < 1 := by rw [PadicInt.norm_def]; push_cast; exact hn
+  rw [← PadicInt.mem_nonunits, ← IsLocalRing.mem_maximalIdeal, ← PadicInt.ker_toZMod,
+    RingHom.mem_ker, map_sub, map_one, sub_eq_zero, map_pow, pow_mul, ZMod.pow_card_pow] at h4
+  exact orderOf_dvd_of_pow_eq_one h4
+
 /-- `Statement:` `x`, `y` in `ℤ_[p]` with the same return times to `1` in `ℚ_[p]` have the same order
     mod `p`. -/
 theorem orderOf_toZMod_eq_of_return {p : ℕ} [Fact p.Prime] {x y : ℤ_[p]}
@@ -1752,22 +1832,19 @@ theorem orderOf_toZMod_eq_of_return {p : ℕ} [Fact p.Prime] {x y : ℤ_[p]}
       Tendsto (fun n => (y : ℚ_[p]) ^ t n) atTop (𝓝 1))
     (h' : ∀ t : ℕ → ℕ, Tendsto (fun n => (y : ℚ_[p]) ^ t n) atTop (𝓝 1) →
       Tendsto (fun n => (x : ℚ_[p]) ^ t n) atTop (𝓝 1)) :
-    orderOf (PadicInt.toZMod x) = orderOf (PadicInt.toZMod y) := by
-  have half : ∀ {x y : ℤ_[p]}, (∀ t : ℕ → ℕ, Tendsto (fun n => (x : ℚ_[p]) ^ t n) atTop (𝓝 1) →
-      Tendsto (fun n => (y : ℚ_[p]) ^ t n) atTop (𝓝 1)) →
-      ∀ l : ℕ, PadicInt.toZMod x ^ l = 1 → PadicInt.toZMod y ^ l = 1 := by
-    intro x y h l hl
-    have hdvd : (p : ℤ_[p]) ∣ x ^ l - 1 := by
-      rw [← Ideal.mem_span_singleton, ← PadicInt.maximalIdeal_eq_span_p, ← PadicInt.ker_toZMod,
-        RingHom.mem_ker, map_sub, map_pow, map_one, hl, sub_self]
-    have ht : Tendsto (fun n : ℕ => (x : ℚ_[p]) ^ (l * p ^ n)) atTop (𝓝 1) := by
-      simpa [pow_mul] using (padicInt_pow_sub_tendsto_zero hdvd).add_const 1
-    obtain ⟨n, hn⟩ := ((tendsto_iff_norm_sub_tendsto_zero.1 (h _ ht)).eventually
-      (gt_mem_nhds one_pos)).exists
-    have h4 : ‖y ^ (l * p ^ n) - 1‖ < 1 := by rw [PadicInt.norm_def]; push_cast; exact hn
-    rwa [← PadicInt.mem_nonunits, ← IsLocalRing.mem_maximalIdeal, ← PadicInt.ker_toZMod,
-      RingHom.mem_ker, map_sub, map_one, sub_eq_zero, map_pow, pow_mul, ZMod.pow_card_pow] at h4
-  exact orderOf_eq_orderOf_iff.2 fun l => ⟨half h l, half h' l⟩
+    orderOf (PadicInt.toZMod x) = orderOf (PadicInt.toZMod y) :=
+  Nat.dvd_antisymm (orderOf_toZMod_dvd_of_return h') (orderOf_toZMod_dvd_of_return h)
+
+/-- `Statement:` for `a` of norm 1 and `b` in `ℤ_[p]`, a germ `h` at `0` of `ℚ_[p]`, continuous and
+    injective near `0`, with `h (a * z) = b * h z` near `0`, forces equal order mod `p`. The germ is
+    one-sided: neither an inverse nor an open image is assumed. -/
+theorem orderOf_toZMod_eq_of_germ {p : ℕ} [Fact p.Prime] {a b : ℤ_[p]} (ha : ‖a‖ = 1)
+    {h : ℚ_[p] → ℚ_[p]} (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z)
+    (hi : ∃ U ∈ 𝓝 (0 : ℚ_[p]), Set.InjOn h U)
+    (H : ∀ᶠ z in 𝓝 0, h ((a : ℚ_[p]) * z) = (b : ℚ_[p]) * h z) :
+    orderOf (PadicInt.toZMod a) = orderOf (PadicInt.toZMod b) :=
+  have := germ_return_times_iff (K := ℚ_[p]) (by rwa [← PadicInt.norm_def]) hc hi H
+  orderOf_toZMod_eq_of_return (fun t => (this t).1) fun t => (this t).2
 
 /-- `Statement:` for integers `m`, `k` nonzero in `ℚ_[p]`, if `×m` and `×k` are conjugate on
     `OnePoint ℚ_[p]` then `m` and `k` have the same order mod `p`. One way: the converse is false
@@ -1844,25 +1921,9 @@ theorem q5_no_local_intertwiner (h : ℚ_[5] → ℚ_[5]) (x : ℚ_[5]) (hc : Co
     `0` has `h (4 * z) = 2 * h z` for every `z` near `0`. That equation at `0` gives `h 0 = 0`. -/
 theorem q5_no_germ_two_four (h : ℚ_[5] → ℚ_[5])
     (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hi : ∃ U ∈ 𝓝 (0 : ℚ_[5]), Set.InjOn h U) :
-    ¬ ∀ᶠ z in 𝓝 0, h (4 * z) = 2 * h z := by
-  intro H
-  have h0 : h 0 = 0 := by
-    have := H.self_of_nhds
-    rw [mul_zero] at this
-    linear_combination -this
-  obtain ⟨U, hU, hinj⟩ := hi
-  obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 (H.and (hc.and hU))
-  obtain ⟨x, hx0, hxε⟩ := NormedField.exists_norm_lt ℚ_[5] hε
-  have hn : ∀ n : ℕ, ‖(4 : ℚ_[5]) ^ n * x‖ < ε := fun n => by
-    rwa [norm_mul, norm_pow, q5_two_four_indifferent.2.1, one_pow, one_mul]
-  have hx := hb (by rwa [dist_zero_right] : dist x 0 < ε)
-  refine q5_no_local_intertwiner h x hx.2.1 (fun hz => norm_pos_iff.1 hx0
-    (hinj hx.2.2 (mem_of_mem_nhds hU) (hz.trans h0.symm))) fun n => ?_
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ', mul_assoc, (hb (by rw [dist_zero_right]; exact hn n)).1, ih, pow_succ',
-      mul_assoc]
+    ¬ ∀ᶠ z in 𝓝 0, h (4 * z) = 2 * h z := fun H =>
+  (by norm_num : (-1 : ℚ_[5]) ≠ 1) (tendsto_nhds_unique q5_two_pow_tendsto
+    ((germ_return_times_iff q5_two_four_indifferent.2.1 hc hi H _).1 q5_four_pow_tendsto))
 
 /-- `Statement:` `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]`. On `OnePoint ℚ_[2]` they are
     (`scaleConj_two_four`). -/
@@ -1870,6 +1931,20 @@ theorem q5_not_scaleConj_two_four :
     ¬ ScaleConj (2 : ℚ_[5]) 4 two_ne_zero (by norm_num) := fun h =>
   (by norm_num : (-1 : ℚ_[5]) ≠ 1) (tendsto_nhds_unique q5_two_pow_tendsto
     (scaleConj_return_times (scaleConj_symm h) _ q5_four_pow_tendsto))
+
+-- Statement: CONTROL: in `ℚ_[5]` all times returning 2 to `1` return 4, and `×2`, `×4` are not conjugate.
+-- The germ is `z ↦ z ^ 2`, not injective near `0`. The times of `q5_four_pow_tendsto` return 4 and not 2
+-- (`q5_two_pow_tendsto`), so `germ_return_times_iff` needs its injectivity.
+example : (∀ t : ℕ → ℕ, Tendsto (fun n => (2 : ℚ_[5]) ^ t n) atTop (𝓝 1) →
+      Tendsto (fun n => (4 : ℚ_[5]) ^ t n) atTop (𝓝 1)) ∧
+    ¬ ScaleConj (2 : ℚ_[5]) 4 two_ne_zero (by norm_num) :=
+  ⟨germ_return_times (h := fun z => z ^ 2) q5_two_four_indifferent.1.1
+    (.of_forall fun _ => (continuous_pow 2).continuousAt)
+    (fun h0 => by
+      obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 h0
+      obtain ⟨x, hx0, hxε⟩ := NormedField.exists_norm_lt ℚ_[5] hε
+      exact hb (by rwa [dist_zero_right]) (pow_ne_zero 2 (norm_pos_iff.1 hx0)))
+    (.of_forall fun z => by ring), q5_not_scaleConj_two_four⟩
 
 -- Statement: the other chart. Inversion turns `×a` at `0` of `ℚ_[5]` into `×a⁻¹` at `∞` of
 -- `OnePoint ℚ_[5]` (`lm_onePointInv_conj_scale`), and `×2⁻¹`, `×4⁻¹` are not conjugate either: INVARIANT.
@@ -2051,9 +2126,14 @@ open ZeroParadox
 #print axioms q2_arc_zero
 #print axioms dTwist_step_no_arc
 #print axioms scaleConj_return_times
+#print axioms germ_orbit_eq
+#print axioms germ_return_times
+#print axioms germ_return_times_iff
 #print axioms padicInt_pow_sub_tendsto_zero
 #print axioms padic_pow_sub_tendsto_zero
+#print axioms orderOf_toZMod_dvd_of_return
 #print axioms orderOf_toZMod_eq_of_return
+#print axioms orderOf_toZMod_eq_of_germ
 #print axioms residue_order_invariant
 #print axioms tbFactPrimeFive
 #print axioms q5_four_pow_tendsto

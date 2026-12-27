@@ -141,9 +141,11 @@ ZP-E (full synthesis: ZP-A, ZP-B, ZP-C, ZP-D), ZP-K (`KleeneStructure`), plus
 ## § III-C, the depth-chain bridge, in full
 
 `t_iz_complete` is formally complete without this section; it exists as a transparency layer for a
-reviewer who wants to trace the chain from its hypotheses to convergence. The shortest form takes two,
-`IsDepthChain` and `IsStrictStateSequence` (`t_iz_h_bound_of_depthChain`, `t_iz_complete_of_depthChain`);
-`IsDepthChain` lives in ℚ₂ and no ZP-A condition discharges it. The weaker `TracksDepth` in its place gives
+reviewer who wants to trace the chain from its hypotheses to convergence. Convergence alone takes one
+hypothesis, that the valuation climbs at every step (`padic_tendsto_zero_of_valuation_strict`). The bound
+`‖Sₙ‖ ≤ (2⁻¹)ⁿ` follows from two, `IsDepthChain` and `IsStrictStateSequence` (`t_iz_h_bound_of_depthChain`);
+`t_iz_complete_of_depthChain` takes those two and `h_role`. `IsDepthChain` lives in ℚ₂ and no ZP-A condition
+discharges it. The weaker `TracksDepth` in its place gives
 the same bound (`t_iz_h_bound_of_tracksDepth`). `t_iz_h_bound_from_depth_chain` and
 `t_iz_complete_from_axioms`, worked through below, also ask that the chain is nowhere zero (`hS`).
 

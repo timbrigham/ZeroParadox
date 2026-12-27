@@ -57,7 +57,7 @@ point, by definition. Which of them a tape has is relative to the step.
 ## Controls
 
 - The shift leaves every constant tape alone, the all-`true` tape ⊤ of `ℕ → Bool` included, so the shift does not
-  single out ⊥ of `ℕ → Bool`: exchanging the digits is the reason (`complementIso`).
+  single out ⊥ of `ℕ → Bool`. `Reading:` exchanging the digits is the reason (`complementIso`).
 - Writing `false` in front keeps ⊥ of `ℕ → Bool`; writing `true` leaves it.
 - A known rule replaces reading: a tape known to be constant is settled by position 0.
 - On `Unit`, for a motion with a self-step, and for the identity map, the role holds in both directions. With one
@@ -101,7 +101,11 @@ Searched 2026-12-26. A null result says nothing about what exists.
   `lean/mettapedia/Mettapedia/GSLT/Core/CoordinateSupport.lean`). If a reading takes equal values at two points exactly
   when they agree on a set `keys` of coordinates, it depends only on `seen` iff `seen` contains every coordinate in `keys`
   at which some two points differ. § III has the same condition on the coordinates for another reading: the test "is this point
-  `c`?", for one `c`, which in general does not separate points that way. For a `Bool`-valued test and a list of positions: `not_supports_fires_once`
+  `c`?", for one `c`, which in general does not separate points that way. For any reading, with a separate type at each coordinate and a
+  finite index type: `Function.dependsOn_iff_essentialCoords_subset` (google-deepmind/formal-papers at commit `73c76b4b`,
+  `PaperLib/Probability/Independence/ProductCoords.lean`). A reading depends only on `s` iff `s` contains every coordinate
+  whose change alone can change it. For the test "is this point `c`?" those are the coordinates with at least two
+  values, so it gives the finite case of `dependsOn_eq_iff_subsingleton`. For a `Bool`-valued test and a list of positions: `not_supports_fires_once`
   (`ZeroParadox/Category/ChoiceSymmetry.lean`).
 - Deciding, for every tape, "⊥ of `ℕ → Bool` or not" is WLPO; "`true` somewhere or `false` everywhere" is LPO
   (`ZeroParadox/Category/LawvereTaboo.lean` § V). V. Brattka and G. Gherardi, "Weihrauch degrees, omniscience principles
@@ -118,7 +122,7 @@ Searched 2026-12-26. A null result says nothing about what exists.
   ones. Homeomorphisms that commute with the shift are its automorphisms: D. Calegari, "Sausages and butcher paper",
   arXiv:2105.11265, § 10.2, p. 38, for right-infinite words on `d` letters; exchanging the digits is one, for `d = 2`.
 - Not located as of 2026-12-26: the pairing of § I for a general relation, and § III as stated, for the test "is this point
-  `c`?" with a separate type at each coordinate. Searched as follows: Mathlib, with `exact?`; LeanExplore; theoremsearch; GitHub code search for
+  `c`?" with any index type and a separate type at each coordinate. Searched as follows: Mathlib, with `exact?`; LeanExplore; theoremsearch; GitHub code search for
   Lean; pinned public repositories; for § III also GitHub code search for Agda, Rocq and Isabelle, and the set.mm and
   iset.mm databases of Metamath. Also not located: `map_absorbing_iff` (§ IV) as a statement, searched in all of those
   places, in this corpus, in Reservoir, on the open web, and in citation lists in OpenAlex.

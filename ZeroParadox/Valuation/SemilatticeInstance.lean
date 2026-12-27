@@ -130,7 +130,7 @@ h_bound (∀ n, ‖Sₙ‖ ≤ (2⁻¹)ⁿ), a hypothesis of `t_iz_cauchy`, is p
   IsStrictStateSequence → a PROPER step at every index (T3 rides inside it)
   IsDepthChain          → the 2-adic valuation tracks the ℕ depth index
   Together → v₂(Sₙ) ≥ v₂(S₀) + n and v₂(S₀) ≥ 0  →  ‖Sₙ‖₂ ≤ (2⁻¹)ⁿ  (`t_iz_h_bound_of_depthChain`, § III-C)
-This section has the step for S nowhere zero, relative to the first term: ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ.
+This section: a climbing valuation alone gives convergence to 0 of Q₂, and with S₀ ≠ 0 it gives ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ.
 
 ⚠ `HasNoTop` is NOT among these and appears in NO binder of this file: it is the order condition
 making ascent available, never a premise here. Nor is it ZP-A's R1 (no-subtraction). Gauge: § Ib. -/
@@ -146,31 +146,47 @@ private lemma int_strict_mono_ge (v : ℕ → ℤ)
       push_cast
       linarith [h n]
 
-/-- Strict valuation growth → geometric norm bound in Q₂.
-    h_strict is the strict valuation growth condition. It can be derived from
-    ZP-A axioms via h_strict_from_r1_t3 (§ Ib) given an IsDepthChain and
-    IsStrictStateSequence — h_strict is no longer a bare assumption (R-IZ-A closed).
-    From h_strict and hS (S nowhere zero) we derive ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ. This is not yet the h_bound of
-    t_iz_cauchy: the factor ‖S₀‖₂ is absorbed in § III-C. -/
+/-- `Statement:` for any prime p, if the valuation climbs at every step then
+    ‖Sₙ‖ ≤ p ^ (-v(S₀)) · (p⁻¹)ⁿ. Mathlib gives 0 of `ℚ_[p]` the valuation 0, so a term may be 0; at
+    `S 0 = 0` the constant is 1, not `‖S 0‖`. -/
+theorem padic_norm_le_of_valuation_strict {p : ℕ} [Fact p.Prime] (S : ℕ → ℚ_[p])
+    (h_strict : ∀ n, (S n).valuation < (S (n + 1)).valuation) (n : ℕ) :
+    ‖S n‖ ≤ (p : ℝ) ^ (-(S 0).valuation) * ((p : ℝ)⁻¹) ^ n := by
+  have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
+  have hv := int_strict_mono_ge (fun k => (S k).valuation) h_strict n
+  by_cases hn : S n = 0
+  · rw [hn, norm_zero]; positivity
+  · rw [Padic.norm_eq_zpow_neg_valuation hn, inv_pow, ← zpow_natCast, ← zpow_neg,
+      ← zpow_add₀ (by positivity)]
+    exact zpow_le_zpow_right₀ hp.le (by omega)
+
+/-- `Statement:` for any prime p, a sequence in `ℚ_[p]` whose valuation climbs at every step tends to
+    0 of `ℚ_[p]`. No other hypothesis. -/
+theorem padic_tendsto_zero_of_valuation_strict {p : ℕ} [Fact p.Prime] (S : ℕ → ℚ_[p])
+    (h_strict : ∀ n, (S n).valuation < (S (n + 1)).valuation) :
+    Filter.Tendsto S Filter.atTop (nhds 0) := by
+  have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
+  refine squeeze_zero_norm (padic_norm_le_of_valuation_strict S h_strict) ?_
+  simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity)
+    (inv_lt_one_of_one_lt₀ hp)).const_mul ((p : ℝ) ^ (-(S 0).valuation))
+
+/-- `Statement:` in Q₂, with `S 0 ≠ 0` and h_strict: ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ. -/
+theorem t_iz_geometric_bound_of_ne_zero (S : ℕ → Q₂) (h0 : S 0 ≠ 0)
+    (h_strict : ∀ n, (S n).valuation < (S (n + 1)).valuation) :
+    ∀ n : ℕ, ‖S n‖ ≤ ‖S 0‖ * (2⁻¹ : ℝ) ^ n := fun n => by
+  rw [Padic.norm_eq_zpow_neg_valuation h0]
+  exact_mod_cast padic_norm_le_of_valuation_strict S h_strict n
+
+/-- `Statement:` strict valuation growth → geometric norm bound in Q₂, for S nowhere zero; of hS only
+    `S 0 ≠ 0` is used (`t_iz_geometric_bound_of_ne_zero`).
+    h_strict follows from IsDepthChain and IsStrictStateSequence (`h_strict_from_r1_t3`, § Ib). This is
+    not yet the h_bound of t_iz_cauchy: the factor ‖S₀‖₂ is absorbed in § III-C. -/
 theorem t_iz_r1_t3_geometric_bound
     (S : ℕ → Q₂)
     (hS : ∀ n, S n ≠ 0)
     (h_strict : ∀ n, (S n).valuation < (S (n + 1)).valuation) :
-    ∀ n : ℕ, ‖S n‖ ≤ ‖S 0‖ * (2⁻¹ : ℝ) ^ n := by
-  intro n
-  have hval : (S 0).valuation + (n : ℤ) ≤ (S n).valuation :=
-    int_strict_mono_ge (fun k => (S k).valuation) h_strict n
-  rw [Padic.norm_eq_zpow_neg_valuation (hS n), Padic.norm_eq_zpow_neg_valuation (hS 0)]
-  have h_ineq : -(S n).valuation ≤ -(S 0).valuation - (n : ℤ) := by linarith
-  calc (2 : ℝ) ^ (-(S n).valuation)
-      ≤ (2 : ℝ) ^ (-(S 0).valuation - (n : ℤ)) :=
-          zpow_le_zpow_right₀ (by norm_num : (1 : ℝ) ≤ 2) h_ineq
-    _ = (2 : ℝ) ^ (-(S 0).valuation) * (2⁻¹ : ℝ) ^ n := by
-          rw [show -(S 0).valuation - (n : ℤ) = -(S 0).valuation + (-(n : ℤ)) from by ring,
-              zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)]
-          congr 1
-          rw [zpow_neg (2 : ℝ), zpow_natCast]
-          exact (inv_pow 2 n).symm
+    ∀ n : ℕ, ‖S n‖ ≤ ‖S 0‖ * (2⁻¹ : ℝ) ^ n :=
+  t_iz_geometric_bound_of_ne_zero S (hS 0) h_strict
 
 -- Statement: CONTROL, `h_strict` alone does not give that bound: S 0 = 0 of `ℚ_[2]` and S n = 2 ^ n after it.
 example : ¬ ∀ S : ℕ → Q₂, (∀ n, (S n).valuation < (S (n + 1)).valuation) →
@@ -299,7 +315,7 @@ theorem t_iz_h_bound_of_tracksDepth (S : ℕ → Q₂) (depths : ℕ → ℕ)
 /-- `Statement:` a chain whose valuations climb by TWO while the index climbs by one satisfies
     `TracksDepth` and refutes `IsDepthChain`.
     `Reading:` **INVARIANT** — the weakening is real, not a rename. Any rate of ascent is admitted;
-    only the ORDER has to correspond. -/
+    the ORDER has to correspond, and the first valuation has to be non-negative. -/
 theorem tracksDepth_not_isDepthChain :
     TracksDepth (fun n => (2 : Q₂) ^ (2 * n)) (fun n => n) ∧
     ¬ IsDepthChain (fun n => (2 : Q₂) ^ (2 * n)) (fun n => n) := by
@@ -587,8 +603,8 @@ Verified results (all sorries filled; no sorryAx anywhere):
     (tendsto_zero_iff_norm_tendsto_zero — standard Mathlib normed group)
 - t_iz_cauchy: propext, Classical.choice, Quot.sound (no sorryAx)
 - t_inside_zero: propext, Classical.choice, Quot.sound (no sorryAx)
-- t_iz_r1_t3_geometric_bound: propext, Classical.choice, Quot.sound
-    (Padic.norm_eq_zpow_neg_valuation + zpow_le_zpow_right₀ — standard Mathlib p-adics)
+- padic_norm_le_of_valuation_strict, padic_tendsto_zero_of_valuation_strict, t_iz_geometric_bound_of_ne_zero,
+    t_iz_r1_t3_geometric_bound: propext, Classical.choice, Quot.sound (standard Mathlib p-adics)
 - t_iz_valuation_unbounded: propext, Classical.choice, Quot.sound
     ("sup v₂ = ∞" — proof obligation table row 3, now formally proved)
 - t_iz_limit_is_new_null: does not depend on any axioms (axiom-free!)
@@ -620,6 +636,9 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox ZeroParadox
 #print axioms t_iz_cauchy
 #print axioms t_inside_zero
 #print axioms int_strict_mono_ge
+#print axioms padic_norm_le_of_valuation_strict
+#print axioms padic_tendsto_zero_of_valuation_strict
+#print axioms t_iz_geometric_bound_of_ne_zero
 #print axioms t_iz_r1_t3_geometric_bound
 #print axioms t_iz_valuation_unbounded
 #print axioms t_iz_limit_is_new_null

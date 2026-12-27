@@ -23,14 +23,17 @@ the same condition on `a` and `b` decides both.
   subgroup `H` of a compact `G`, `ℤ × G ≃ₜ ℤ × H` by division with remainder (`exists_int_prod_homeo`), so spheres made of
   different numbers of cosets can be matched.
 - § III. Joining: `ℤ × ℤ_[p]ˣ` is the set of nonzero points of `ℚ_[p]` by `(n, u) ↦ p ^ n * u`
-  (`isOpenEmbedding_polar`, `exists_polar`), and a map there extends continuously by `0 ↦ 0` if large valuations go to
-  large ones (`continuous_extendZero`). Together these give the "if" half (`exists_homeo_of_orderOf_eq`).
+  (`isOpenEmbedding_polar`, `exists_polar`), and a continuous map there extends continuously by `0 ↦ 0` if large
+  valuations go to large ones (`continuous_extendZero`). Together these give the "if" half (`exists_homeo_of_orderOf_eq`).
 - § IV. The classification on `ℚ_[p]` (`conj_iff`) and on `OnePoint ℚ_[p]` (`scaleConj_iff`); for integers,
   `scaleConj_int_iff`; at `p = 2`, any two units that are not roots of unity (`conj_two`); the affine maps
-  `x ↦ a x + c` (`affine_conj_iff`). The "only if" half is the lemma `orderOf_toZMod_eq_of_return` of
-  `TwoAdicBend.lean`, which `residue_order_invariant` uses too.
-- § V. Theorem 5.3 (1): any two nonzero translations are conjugate, by a linear map (`translation_conj`); and a map
-  `x ↦ a x + c` with `a ≠ 1` is conjugate to no nonzero translation (`translation_not_conj`).
+  `x ↦ a x + c` (`affine_conj_iff`). The "only if" half holds for any two units, roots of unity included
+  (`orderOf_eq_of_scaleConj`), by the lemma `orderOf_toZMod_eq_of_return` of
+  `TwoAdicBend.lean`, which `residue_order_invariant` uses too. The same condition decides conjugacy by a local
+  homeomorphism fixing `0` of `ℚ_[p]` (`germ_conj_iff`).
+- § V. Theorem 5.3 (1): any two nonzero translations are conjugate (`translation_conj`; the map built there is linear);
+  and a map `x ↦ a x + c` with `a ≠ 1` is conjugate to no nonzero translation (`translation_not_conj`), not even by a
+  function that is neither continuous nor bijective (`translation_no_intertwiner`).
 
 `Statement:` both sides of the "iff". Equal orders: a homeomorphism carries one map to the other. Unequal orders: some
 sequence of times brings the powers of one unit to 1 and not those of the other (`exists_separating_times`), and a
@@ -68,8 +71,12 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   two maps of their kind are conjugate. Their scope, p. 24: homeomorphisms of bounded neighbourhoods of 0 in `ℚ_p` that
   fix 0 and preserve the norm, with open `ℤ_p`-orbits, and with `z ↦ f^z(x)` Lipschitz for the `p`-adic metric on `ℤ`.
   Covered here instead: multiplication by a unit that is not a root of unity, on all of `ℚ_[p]`, for every order mod `p`.
-- Proposition 7.5, p. 27, of the same paper and Theorem 5.3 of Fan and Fares do not agree for odd `p`. This file and
-  `q5_no_germ_two_four` agree with Theorem 5.3.
+- Two statements that do not agree for odd `p`. Proposition 7.5, p. 27, of the same paper says that any two units of `ℤ_p`
+  that are not roots of unity give homeomorphically equivalent maps; in the abstract, p. 1, that relation is conjugacy by an
+  invertible germ at 0, and § 7 does not restate it. Theorem 5.3 (2) of Fan and Fares says that, for `p ≥ 3`, the whole maps
+  on `ℚ_p` are conjugate iff the orders mod `p` are equal. The difference between the two relations does not account for
+  this: unequal orders rule out both, a germ at 0 of `ℚ_[p]` (`germ_conj_iff`) and a homeomorphism of `ℚ_[p]` (`conj_iff`).
+  At `p = 2` the two papers agree (Theorem 5.3 (3); `conj_two`).
 - Openness (`isOpen_closure_zpowers`) is known, and more generally. In Lean:
   `Subgroup.isOpen_padicUnits_of_isClosed_of_not_finite` (TauCetiProject/TauCeti at commit `0670fb52`,
   `TauCeti/NumberTheory/Padics/UnitsDecomposition/ClosedSubgroup.lean`): every infinite closed subgroup of `ℤ_[p]ˣ` is open. On
@@ -81,8 +88,9 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   `PaperLib.Dynamics.Odometer.isTopologicallyConjugate_addOne_iff_multiplicityFn_eq` (google-deepmind/formal-papers at
   commit `73c76b4b`, `PaperLib/Dynamics/Topological/Odometer/Multiplicity.lean`), an "iff" for odometers of any base
   sequence with entries at least 2; it does not mention `ℚ_[p]`.
-- Orbit closures as cosets of a closed subgroup: R. Oselies and H. Zieschang (1975) and Z. Coelho and W. Parry (2001),
-  as credited in A. Fan, S. Fan, L. Liao and Y. Wang, arXiv:1305.0762v2, p. 2; not opened here. The number of minimal
+- Orbit closures as cosets of a closed subgroup: R. Oselies and H. Zieschang (1975), as credited in A. Fan, S. Fan,
+  L. Liao and Y. Wang, arXiv:1305.0762v2, pp. 1-2, which names Z. Coelho and W. Parry (2001) for a study of the same
+  multiplications; neither was opened here. The number of minimal
   components in a sphere is not computed in this file. It is in Theorem 3.2 (2), p. 12, of that paper, and in Jenkins and
   Spallone, Corollary 7.4, p. 27.
 

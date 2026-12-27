@@ -221,7 +221,7 @@ theorem zpow_near_one_transfer {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a)
     exact hs (mem_oneModPow.2 (by simp))
   refine ⟨oneModPow p s, (isOpen_oneModPow s).mem_nhds (one_mem _), fun n hn => hj ?_⟩
   have hQ := (hker s n).1 hn
-  -- `d ∣ Q ∣ d * p ^ (s - 1)`
+  -- `d ∣ Q ∣ d * p ^ s`, for `Q` the order of `π s a`
   have h1 : d ∣ orderOf (π s a) := by
     have h0 : a ^ ((orderOf (π s a) : ℕ) : ℤ) ∈ oneModPow p 1 :=
       oneModPow_anti hs1 ((hker s _).2 dvd_rfl)
@@ -372,7 +372,8 @@ theorem exists_coset_homeo (H : Subgroup G) (hH : IsOpen (H : Set G)) :
       rw [hq, mul_left_comm]
 
 /-- `Statement:` for `H` open in a compact `G`, `ℤ × G ≃ₜ ℤ × H`, the integer coordinate `k` of the
-    image of `(n, g)` having `k / N = n` for a fixed `N`, by division with remainder. -/
+    image of `(n, g)` having `k / N = n` for a fixed `N`, by division with remainder; and multiplying
+    `g` by an element of `H` keeps `k` and multiplies the `H` coordinate by it. -/
 theorem exists_int_prod_homeo [CompactSpace G] (H : Subgroup G) (hH : IsOpen (H : Set G)) :
     ∃ N : ℕ, 0 < N ∧ ∃ f : ℤ × G ≃ₜ ℤ × H, (∀ x, (f x).1 / (N : ℤ) = x.1) ∧
       ∀ (h : H) (n : ℤ) (g : G), f (n, h * g) = ((f (n, g)).1, h * (f (n, g)).2) := by
@@ -576,6 +577,14 @@ theorem exists_homeo_of_orderOf_eq {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (h
 theorem unit_ne_zero (a : ℤ_[p]ˣ) : ((a : ℤ_[p]) : ℚ_[p]) ≠ 0 := fun h =>
   a.ne_zero (PadicInt.ext h)
 
+/-- `Statement:` the "only if" half on `OnePoint ℚ_[p]`, for any two units, roots of unity included:
+    `ScaleConj` forces equal order mod `p`. -/
+theorem orderOf_eq_of_scaleConj {a b : ℤ_[p]ˣ} {ha0 : ((a : ℤ_[p]) : ℚ_[p]) ≠ 0}
+    {hb0 : ((b : ℤ_[p]) : ℚ_[p]) ≠ 0}
+    (h : ScaleConj ((a : ℤ_[p]) : ℚ_[p]) ((b : ℤ_[p]) : ℚ_[p]) ha0 hb0) :
+    orderOf (PadicInt.toZMod (a : ℤ_[p])) = orderOf (PadicInt.toZMod (b : ℤ_[p])) :=
+  orderOf_toZMod_eq_of_return (scaleConj_return_times h) (scaleConj_return_times (scaleConj_symm h))
+
 /-- `Statement:` on `OnePoint ℚ_[p]`, for units `a`, `b` that are not roots of unity, `×a` and `×b`
     satisfy `ScaleConj` iff `a` and `b` have equal order mod `p`. The bridge between `ℚ_[p]` and
     `OnePoint ℚ_[p]`. -/
@@ -583,8 +592,7 @@ theorem scaleConj_iff {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (hb : ¬ IsOfFi
     (ha0 : ((a : ℤ_[p]) : ℚ_[p]) ≠ 0) (hb0 : ((b : ℤ_[p]) : ℚ_[p]) ≠ 0) :
     ScaleConj ((a : ℤ_[p]) : ℚ_[p]) ((b : ℤ_[p]) : ℚ_[p]) ha0 hb0 ↔
       orderOf (PadicInt.toZMod (a : ℤ_[p])) = orderOf (PadicInt.toZMod (b : ℤ_[p])) := by
-  refine ⟨fun h => orderOf_toZMod_eq_of_return (scaleConj_return_times h)
-    (scaleConj_return_times (scaleConj_symm h)), fun h => ?_⟩
+  refine ⟨orderOf_eq_of_scaleConj, fun h => ?_⟩
   obtain ⟨e, he⟩ := exists_homeo_of_orderOf_eq ha hb h
   exact scaleConj_of_homeo _ _ e he
 
@@ -594,8 +602,31 @@ theorem scaleConj_iff {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (hb : ¬ IsOfFi
 theorem conj_iff {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (hb : ¬ IsOfFinOrder b) :
     (∃ e : ℚ_[p] ≃ₜ ℚ_[p], ∀ x, e (((a : ℤ_[p]) : ℚ_[p]) * x) = ((b : ℤ_[p]) : ℚ_[p]) * e x) ↔
       orderOf (PadicInt.toZMod (a : ℤ_[p])) = orderOf (PadicInt.toZMod (b : ℤ_[p])) :=
-  ⟨fun ⟨e, he⟩ => (scaleConj_iff ha hb (unit_ne_zero a) (unit_ne_zero b)).1
-    (scaleConj_of_homeo _ _ e he), exists_homeo_of_orderOf_eq ha hb⟩
+  ⟨fun ⟨e, he⟩ => orderOf_eq_of_scaleConj
+    (scaleConj_of_homeo (unit_ne_zero a) (unit_ne_zero b) e he), exists_homeo_of_orderOf_eq ha hb⟩
+
+/-- `Statement:` the germ form at `0` of `ℚ_[p]`, for units that are not roots of unity: a local
+    homeomorphism `h` fixing `0` with `h (a z) = b (h z)` near `0` exists iff `a` and `b` have equal
+    order mod `p`; so iff `×a` and `×b` are conjugate on all of `ℚ_[p]` (`conj_iff`). -/
+theorem germ_conj_iff {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (hb : ¬ IsOfFinOrder b) :
+    (∃ h : OpenPartialHomeomorph ℚ_[p] ℚ_[p], 0 ∈ h.source ∧ h 0 = 0 ∧
+        ∀ᶠ z in 𝓝 0, h (((a : ℤ_[p]) : ℚ_[p]) * z) = ((b : ℤ_[p]) : ℚ_[p]) * h z) ↔
+      orderOf (PadicInt.toZMod (a : ℤ_[p])) = orderOf (PadicInt.toZMod (b : ℤ_[p])) := by
+  constructor
+  · rintro ⟨h, h0, -, H⟩
+    have hs := h.open_source.mem_nhds h0
+    exact orderOf_toZMod_eq_of_germ (PadicInt.norm_units a)
+      (mem_of_superset hs fun z hz => h.continuousAt hz) ⟨_, hs, h.injOn⟩ H
+  · intro h
+    obtain ⟨e, he⟩ := exists_homeo_of_orderOf_eq ha hb h
+    refine ⟨e.toOpenPartialHomeomorph, trivial, ?_, .of_forall he⟩
+    show e 0 = 0
+    have h0 := he 0
+    rw [mul_zero] at h0
+    by_contra hne
+    refine hb ((?_ : b = 1) ▸ IsOfFinOrder.one)
+    apply Units.ext; apply PadicInt.ext; push_cast
+    exact mul_right_cancel₀ hne (by rw [one_mul, ← h0])
 
 /-- `Statement:` the other pole: units of unequal order mod `p` are told apart by return times.
     Along some `t`, one of `a ^ t n`, `b ^ t n` tends to `1` and the other does not. -/
@@ -745,8 +776,8 @@ end Integers
 section Translations
 variable {K : Type*} [Field K] [TopologicalSpace K]
 
-/-- `Statement:` any two nonzero translations of a topological field are conjugate, by a linear
-    map. -/
+/-- `Statement:` any two nonzero translations of a topological field are conjugate. The type does not
+    name the map; the one built is `x ↦ d / b * x`, linear (the `example` below). -/
 theorem translation_conj [IsTopologicalRing K] {b d : K} (hb : b ≠ 0) (hd : d ≠ 0) :
     ∃ e : K ≃ₜ K, ∀ x, e (x + b) = e x + d :=
   have h : d / b ≠ 0 := div_ne_zero hd hb
@@ -759,15 +790,24 @@ theorem translation_conj [IsTopologicalRing K] {b d : K} (hb : b ≠ 0) (hd : d 
     show d / b * (x + b) = d / b * x + d
     field_simp⟩
 
-/-- `Statement:` for `a ≠ 1`, `x ↦ a x + c` has a fixed point and is conjugate to no nonzero
-    translation. -/
-theorem translation_not_conj {a b c : K} (hb : b ≠ 0) (ha : a ≠ 1) :
-    ¬ ∃ e : K ≃ₜ K, ∀ x, e (a * x + c) = e x + b := by
+-- Statement: the conjugacy equation for the linear map `x ↦ d / b * x`.
+example {b : K} (hb : b ≠ 0) (d x : K) : d / b * (x + b) = d / b * x + d := by field_simp
+
+omit [TopologicalSpace K] in
+/-- `Statement:` over any field, for `a ≠ 1` and `b ≠ 0`, no function `e : K → K` at all has
+    `e (a * x + c) = e x + b` for every `x`. -/
+theorem translation_no_intertwiner {a b c : K} (hb : b ≠ 0) (ha : a ≠ 1) :
+    ¬ ∃ e : K → K, ∀ x, e (a * x + c) = e x + b := by
   rintro ⟨e, he⟩
   have h1 : (1 - a) ≠ 0 := sub_ne_zero.2 ha.symm
   have h2 := he (c / (1 - a))
   rw [show a * (c / (1 - a)) + c = c / (1 - a) by field_simp; ring] at h2
   exact hb (by simpa using h2)
+
+/-- `Statement:` for `a ≠ 1`, no homeomorphism conjugates `x ↦ a x + c` to a nonzero translation. -/
+theorem translation_not_conj {a b c : K} (hb : b ≠ 0) (ha : a ≠ 1) :
+    ¬ ∃ e : K ≃ₜ K, ∀ x, e (a * x + c) = e x + b :=
+  fun ⟨e, he⟩ => translation_no_intertwiner hb ha ⟨e, he⟩
 
 end Translations
 
@@ -811,8 +851,10 @@ open ZeroParadox.UnitMultiplierConj
 #print axioms mem_oneModPow_one
 #print axioms exists_homeo_of_orderOf_eq
 #print axioms unit_ne_zero
+#print axioms orderOf_eq_of_scaleConj
 #print axioms scaleConj_iff
 #print axioms conj_iff
+#print axioms germ_conj_iff
 #print axioms exists_separating_times
 #print axioms conj_two
 #print axioms isOfFinOrder_of_homeo
@@ -820,5 +862,6 @@ open ZeroParadox.UnitMultiplierConj
 #print axioms scaleConj_int_iff
 #print axioms factPrimeFive
 #print axioms translation_conj
+#print axioms translation_no_intertwiner
 #print axioms translation_not_conj
 end PurityCheck

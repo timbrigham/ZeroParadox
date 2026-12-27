@@ -89,8 +89,12 @@ equates a point of one with a point of another.
   (`UnitMultiplierConj.scaleConj_int_iff`, `ZeroParadox/Multihomed/UnitMultiplierConj.lean`). On `ℚ_[5]`,
   `4 ^ (2 * 5 ^ n) → 1` while `2 ^ (2 * 5 ^ n) → -1` (`q5_four_pow_tendsto`, `q5_two_pow_tendsto`), so
   `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]` (`q5_not_scaleConj_two_four`), nor as germs at
-  `0` of `ℚ_[5]` (`q5_no_germ_two_four`, from `q5_no_local_intertwiner`, which uses continuity at one
-  point). The `example` after `q5_not_scaleConj_two_four` is the chart at `∞` of `OnePoint ℚ_[5]`, with
+  `0` of `ℚ_[5]` (`q5_no_germ_two_four`; `q5_no_local_intertwiner` uses continuity at one point only). For every
+  prime `p`: a germ at `0` of `ℚ_[p]`, continuous and injective near `0`, that carries `×a` to `×b` keeps the return times
+  both ways (`germ_return_times_iff`), so `a` and `b` have equal order mod `p` (`orderOf_toZMod_eq_of_germ`, `a` of norm 1
+  and `b` in `ℤ_[p]`; no inverse germ is assumed). Return times kept one way give divisibility of the orders only
+  (`orderOf_toZMod_dvd_of_return`; control: 2 and 4 at `p = 5`, the `example` with `z ↦ z ^ 2`).
+  The last `example` of § IX, after `q5_not_scaleConj_two_four`, is the chart at `∞` of `OnePoint ℚ_[5]`, with
   multipliers `2⁻¹` and `4⁻¹`: INVARIANT.
 
 Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
@@ -118,10 +122,11 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   invariant. The same paragraph asserts that any two irrational indifferent multiplier maps are
   homeomorphically equivalent; Proposition 7.5, p. 27, asserts it for `a, a'` in `ℤ_p^×` not roots of
   unity, and the text after it speaks of a homeomorphism between `L_2` and `L_4` on `ℚ_5`. Page 1 (§ 1) asserts
-  it for all indifferent maps with no power equal to the identity. For the pair `L_2`, `L_4` on `ℚ_5` the
-  assertion fails: `q5_no_germ_two_four` for germs at `0` of `ℚ_[5]`,
-  `q5_not_scaleConj_two_four` on `OnePoint ℚ_[5]`; both multipliers meet the hypotheses
-  (`q5_two_four_indifferent`). Proposition 7.6, p. 27, is touched too: it makes one map, tangent to the identity
+  it for all indifferent maps with no power equal to the identity. Proved here: units of
+  unequal order mod `p` are not conjugate as germs at `0` of `ℚ_[p]` (`orderOf_toZMod_eq_of_germ`). For the pair `L_2`, `L_4`
+  on `ℚ_5` that is `q5_no_germ_two_four`, and `q5_not_scaleConj_two_four` on `OnePoint ℚ_[5]`; both multipliers meet the
+  hypotheses of Proposition 7.5 (`q5_two_four_indifferent`). The comparison with Theorem 5.3 of Fan and Fares, below, is in
+  `ZeroParadox/Multihomed/UnitMultiplierConj.md`, Sources. Proposition 7.6, p. 27, is touched too: it makes one map, tangent to the identity
   at 0, conjugate near 0 to `L_b` for every `b` in `ℤ_p^×` not a root of unity, so to both `L_2` and `L_4` on
   `ℚ_5`. Not touched: their statement that `L_2` and `L_4` are not lipeomorphically equivalent, the root-of-unity
   statement, and Proposition 7.1. No correction located
@@ -136,14 +141,14 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   of unity, the invariant of `residue_order_invariant` is theirs, and by their theorem it is complete there. At `p = 5` the
   orders of 2 and 4 are 4 and 2, so by that theorem `×2` and `×4` are not conjugate on `ℚ_5`. Proved in this file:
   `residue_order_invariant`, on `OnePoint ℚ_[p]`, for all integers nonzero in `ℚ_[p]`, roots of unity and multiples of `p`
-  included; and `q5_no_germ_two_four`, for germs at `0` of `ℚ_[5]`. A formal proof of Theorem 5.3 itself, both ways:
+  included; and `orderOf_toZMod_eq_of_germ`, for germs at `0` of `ℚ_[p]`. A formal proof of Theorem 5.3 itself, both ways:
   `ZeroParadox/Multihomed/UnitMultiplierConj.lean`.
 - A conjugating map built from maps of single orbit closures is written out, locally at `0`, in § 6 of the paper of Jenkins and
   Spallone above: Propositions 6.3 (p. 21), 6.13 and 6.14 (p. 25), under the conditions listed on p. 24, one of them
   that `z ↦ f^z(x)` is Lipschitz for the `p`-adic metric on `ℤ`.
 - A. Fan, S. Fan, L. Liao and Y. Wang, "On minimal decomposition of p-adic homographic dynamical systems",
-  arXiv:1305.0762. Theorem 3.2, p. 12, which they say rephrases a theorem of the paper above, decomposes multiplication by
-  `λ`, a unit of `ℚ_p` not a root of unity; the text at the top of p. 13 says, without proof there, that each minimal
+  arXiv:1305.0762. Theorem 3.2, p. 12, which they say rephrases Theorem 4.2 of Fan and Fares, decomposes a homographic map with
+  two fixed points in `ℚ_p` that is conjugate to multiplication by `λ`, a unit of `ℚ_p` not a root of unity; the text at the top of p. 13 says, without proof there, that each minimal
   component in it is conjugate to the adding machine on the odometer `(δ, δp, δp², …)`; for odd `p`, `δ` is the order of
   `λ` mod `p` (definition, p. 11). At `p = 5`, `δ = 4` for `λ = 2` and `δ = 2` for `λ = 4`.
 - The roots of unity of `ℚ_[2]` (`q2_eq_one_or_neg_one_of_pow_eq_one`) are a known result, restated

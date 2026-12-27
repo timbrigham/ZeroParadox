@@ -667,4 +667,4 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 
 **Relationship to Mathlib:** `Function.extend` along `polar`, with the value 0 off its image.
 
-**Reason:** carries a map of `ℤ × ℤ_[p]ˣ` to a map of `ℚ_[p]` that fixes 0; continuity at 0 is `continuous_extendZero`.
+**Reason:** carries a map of `ℤ × ℤ_[p]ˣ` to a map of `ℚ_[p]` that fixes 0; that map is continuous if the given one is and large valuations go to large ones (`continuous_extendZero`).

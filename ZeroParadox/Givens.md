@@ -215,11 +215,11 @@ Twelve of the fourteen never close in on a floor; `firstRecPhi` is proved direct
 floor and does not close in on it (`control_lands_without_closing_in`), and the norm charts close in without
 landing, so neither column gives the other.
 
-**Reached only from itself.** The self-loop column asks which points step to themselves only. In the reversed
-motion the same question asks which points are reached only from themselves.
+**Reached only from itself.** The self-loop column says whether some point steps to itself only, not which. In
+the reversed motion the same question is whether some point is reached only from itself.
 - For a map, such a point is fixed (`selfOnlyAt_of_reverse_ofFun`). The other way fails: the constant map at
   `true` on `Bool` has a self-loop and no such point (the `example` after `bool_const_true_row`). For a
-  relation that is not a map the first way fails too (`reverse_const_true_control`).
+  relation that is not a map the first way can fail too (`reverse_const_true_control`).
 - In a partial order, a floor is reached only from itself iff it is fixed and the map never lands on it from
   off it (`floor_reachedOnlyFromItself_iff`; the other end is `ceiling_reachedOnlyFromItself_iff`). In a
   preorder this can fail (`floor_reachedOnlyFromItself_preorder_control`).

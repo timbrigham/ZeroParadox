@@ -295,7 +295,7 @@ theorem forall_slotRun_eq_false_iff (w : ℕ → Bool) : (∀ n, slotRun w n = f
   ⟨fun h => funext fun k => (slotRun_eq_false_iff w (k + 1)).1 (h _) k (Nat.lt_succ_self k),
     fun h n => (slotRun_eq_false_iff w n).2 fun _ _ => h ▸ rfl⟩
 
--- Statement: `false` at any one `n` does not settle it: the tape `fireAt n` is not ⊥ and reads `false` there.
+-- Statement: `false` at any one `n` does not settle it: the tape `fireAt n` is not ⊥, and its record `slotRun` reads `false` there.
 example (n : ℕ) : fireAt n ≠ ⊥ ∧ slotRun (fireAt n) n = false :=
   ⟨fun h => by simpa [fireAt] using congrFun h n,
     (slotRun_eq_false_iff _ n).2 fun _ hk => decide_eq_false hk.ne⟩
