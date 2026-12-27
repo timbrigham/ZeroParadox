@@ -79,6 +79,7 @@ import ZeroParadox.Multihomed.CollapseDie
 import ZeroParadox.Multihomed.LimitMotion
 import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Multihomed.TwoAdicBend
+import ZeroParadox.Multihomed.UnitMultiplierConj
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5459,6 +5460,9 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 #check @ZeroParadox.sphere_halve_row           -- Statement: the 2-adic sphere by `lmSphN`, halving: the truth values of `sphere_double_row`; 0 of ℚ_[2] the floor
 #check @ZeroParadox.never_floor_of_le_map      -- Statement: ruled out: in any preorder, `x ≤ g x` for every `x` leaves no landing on a least point from off one, and no run from off one that closes in on it; one way. The other end is `never_ceiling_of_map_le`
 #check @ZeroParadox.control_lands_without_closing_in -- Statement: CONTROL: a self-map of `Fin 3` lands on 0 of `Fin 3` and no run from off it closes in on it
+#check @ZeroParadox.selfOnlyAt_of_reverse_ofFun -- Statement: for a map, a point reached only from itself steps to itself only; one way; CONTROL for a relation: `reverse_const_true_control`
+#check @ZeroParadox.floor_reachedOnlyFromItself_iff -- Statement: in a partial order, a floor is reached only from itself iff it is fixed and never landed on from off it; the other end is `ceiling_reachedOnlyFromItself_iff`; CONTROL in a preorder: `floor_reachedOnlyFromItself_preorder_control`
+#check @ZeroParadox.halving_reverse_no_limit_role -- Statement: reversing the motion is not reversing the order: on `ℝ≥0` halving fills the strict role from above, and its reverse, doubling, fills no limit role
 #check @ZeroParadox.NInf.wlpo_of_iso           -- Statement: identifying the two carriers by an order isomorphism `NInf ≃o WithTop ℕ` gives WLPO (`[propext, Quot.sound]`); `lpo_of_iso`, next, gives LPO
 #check @ZeroParadox.NInf.lpo_of_iso            -- Statement: any order isomorphism `NInf ≃o WithTop ℕ` gives `∀ r : ℕ → Bool, (∃ n, r n = true) ∨ ∀ n, r n = false`, LPO (`[propext, Quot.sound]`)
 #check @ZeroParadox.NInf.iso_ofNat             -- Statement: any order isomorphism `e : NInf ≃o WithTop ℕ` has `e (ofNat n) = ↑n` at every `n`
@@ -5716,6 +5720,16 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.dTwist_step_no_arc        -- Statement: `dTwist 3` sends `2` to `6` in `ℚ_[2]`, chord `dist 2 6 = 1/4`, and no continuous `γ : ℝ → ℚ_[2]` joins them; on ℂ, `bendTwist_chord_lt_arc`: for `z ≠ 0` and a nonzero twist angle `α log ‖z‖`, the chord from `z` to its twist is shorter than `‖z‖ · |α log ‖z‖|` (arc length proved on the unit circle only, `arc_unitCirc`)
 #check @ZeroParadox.q5_not_scaleConj_two_four -- Statement: `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]`, though both have norm 1 and infinite order there (`q5_two_four_indifferent`); the germ form at `0` of `ℚ_[5]` is `q5_no_germ_two_four`; on `OnePoint ℚ_[2]` they are conjugate (`scaleConj_two_four`)
 #check @ZeroParadox.residue_order_invariant   -- Statement: integers nonzero in `ℚ_[p]` whose multiplier maps are conjugate on `OnePoint ℚ_[p]` have equal order mod `p`, from `scaleConj_return_times`; the converse fails (1 and 6 at `p = 5`)
+#check @ZeroParadox.UnitMultiplierConj.conj_iff -- Statement: on `ℚ_[p]`, for units `a`, `b` of `ℤ_[p]` that are not roots of unity, `x ↦ a x` and `x ↦ b x` are topologically conjugate iff `a` and `b` have equal order mod `p`; a formal proof of Fan and Fares 2011, Theorem 5.3, by another route (credits: `ZeroParadox/Multihomed/UnitMultiplierConj.md`); affine maps in `affine_conj_iff`, any two such units at `p = 2` in `conj_two`
+#check @ZeroParadox.UnitMultiplierConj.scaleConj_iff -- Statement: the same condition decides conjugacy on `OnePoint ℚ_[p]`; for integers, `scaleConj_int_iff`
+#check @ZeroParadox.UnitMultiplierConj.orderOf_eq_of_scaleConj -- Statement: the "only if" half on `OnePoint ℚ_[p]`, for any two units of `ℤ_[p]`, roots of unity included
+#check @ZeroParadox.germ_return_times_iff     -- Statement: germs at `0` of `K` (closed balls compact): if `h` is continuous and injective near `0` with `h (a z) = b h z` there and `‖a‖ = 1`, the same times return `a` and `b` to `1`; `germ_return_times` is the one-way form, for `h` with nonzero values arbitrarily near `0`
+#check @ZeroParadox.orderOf_toZMod_eq_of_germ -- Statement: such a germ at `0` of `ℚ_[p]`, for `a`, `b` in `ℤ_[p]`, forces equal order mod `p`; no inverse germ is assumed
+#check @ZeroParadox.orderOf_toZMod_dvd_of_return -- Statement: one way: if all times returning `x` of `ℤ_[p]` to `1` return `y`, the order of `y` mod `p` divides that of `x`; 2 and 4 at `p = 5` are not conjugate and satisfy it (an `example`)
+#check @ZeroParadox.UnitMultiplierConj.germ_conj_iff -- Statement: for units of `ℤ_[p]` that are not roots of unity, `×a` and `×b` are conjugate by a local homeomorphism fixing `0` of `ℚ_[p]` iff `a` and `b` have equal order mod `p`, the condition of `conj_iff`
+#check @ZeroParadox.UnitMultiplierConj.translation_no_intertwiner -- Statement: over any field, for `a ≠ 1` and `b ≠ 0`, no function `e` has `e (a x + c) = e x + b` for every `x`
+#check @ZeroParadox.UnitMultiplierConj.exists_separating_times -- Statement: unequal orders mod `p`: along some times the powers of one unit tend to 1 and those of the other do not
+#check @ZeroParadox.UnitMultiplierConj.isOfFinOrder_of_homeo -- Statement: CONTROL: a unit multiplier conjugate on `ℚ_[p]` to a root of unity is a root of unity; `-1` and 3 at `p = 2` have equal order mod 2 and are not conjugate (an `example`)
 
 /-! ### § XXXIX. The givens as predicates on a motion, per chart -/
 -- Reading: CARRIER — each given is a `Prop`, never a class field (all but `GConnected` and `GJoined`
@@ -5868,7 +5882,11 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 -- `ZeroParadox/Information/ForgetConfirm.md`.
 #check @ZeroParadox.ForgetConfirm.reverse_selfOnlyAt_ofFun_iff -- Statement: in the reverse of `ofFun g`, `c` steps to itself only iff the fibre of `g` over `c` is `{c}`; `g` need not be one-to-one
 #check @ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_ofFun_iff -- Statement: at a fixed point `c` of `g`, that fails iff `g` sends some other point to `c`
+#check @ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_iff -- Statement: in any motion with a self-step at `c`, the role fails in the reversed motion iff some other point steps to `c`
+#check @ZeroParadox.ForgetConfirm.strictIso_selfOnlyAt_iff -- Statement: INVARIANT: an isomorphism of motions keeps "steps to itself only", along the step and against it
 #check @ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse -- Statement: under the shift, ⊥ of `ℕ → Bool` steps to itself only, and in the reversed motion it does not
+#check @ZeroParadox.ForgetConfirm.shift_selfOnlyAt_iff -- Statement: under the shift the tapes that step to themselves only are ⊥ and ⊤ of `ℕ → Bool`
+#check @ZeroParadox.ForgetConfirm.complementIso -- Statement: the complement map is an isomorphism of the shift's motion with itself; it exchanges ⊥ and ⊤ of `ℕ → Bool` (the `example` after it)
 #check @ZeroParadox.ForgetConfirm.reverse_shift_leavesAt -- Statement: in the reversed shift every tape of `ℕ → Bool` steps elsewhere, so none steps to itself only
 #check @ZeroParadox.ForgetConfirm.map_selfOnlyAt_iff -- Statement: after a map `F` on states, `c` steps to itself only iff some step stays in the fibre over `c` and every step out of it does; no `StepCompat`
 

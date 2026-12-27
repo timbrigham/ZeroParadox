@@ -32,6 +32,8 @@ open ZeroParadox ZeroParadox.HistoryTree
 
 section Role
 
+universe u
+
 variable {α : Type*}
 
 -- Statement: INVERSION: reversing the motion exchanges the role along the step and the role against it, at every point,
@@ -60,16 +62,22 @@ example (g : α → α) (c : α) :
 example (g : α → α) {c : α} (hc : g c = c) : (Motion.ofFun g).SelfOnlyAt c :=
   (Motion.selfOnlyAt_ofFun_iff g c).2 hc
 
-/-- `Statement:` one line of logic: in the reverse of `ofFun g`, a fixed point `c` of `g` fails to step to itself only iff
-`g` sends some other point to `c`.
+/-- `Statement:` for any motion with a self-step at `c`, not only a function: in the reversed motion `c` fails to step to
+itself only iff some other point steps to `c`. -/
+theorem not_reverse_selfOnlyAt_iff {M : Motion α} {c : α} (hc : M.step c c) :
+    ¬ M.reverse.SelfOnlyAt c ↔ ∃ x, x ≠ c ∧ M.step x c :=
+  ⟨fun h => ((Motion.selfOnlyAt_or_step_self_and_leavesAt (M := M.reverse) hc).resolve_left h).2.imp
+      fun _ hx => ⟨hx.2, hx.1⟩,
+    fun ⟨x, hne, hx⟩ h => hne (h.2 x hx)⟩
+
+/-- `Statement:` the case of a function: in the reverse of `ofFun g`, a fixed point `c` of `g` fails to step to itself only
+iff `g` sends some other point to `c`.
 `Reading:` one step back, with `g` known: where another point is sent to `c`, being at `c` does not tell which state
 came before; where none is, it does, for that one step. -/
 theorem not_reverse_selfOnlyAt_ofFun_iff {g : α → α} {c : α} (hc : g c = c) :
     ¬ (Motion.ofFun g).reverse.SelfOnlyAt c ↔ ∃ x, x ≠ c ∧ g x = c :=
-  ⟨fun h => by
-    by_contra hn
-    exact h ⟨hc.symm, fun x (hx : c = g x) => by_contra fun hne => hn ⟨x, hne, hx.symm⟩⟩,
-    fun ⟨_, hne, hx⟩ h => hne (h.2 _ hx.symm)⟩
+  (not_reverse_selfOnlyAt_iff (M := Motion.ofFun g) hc.symm).trans
+    ⟨fun ⟨x, hne, hx⟩ => ⟨x, hne, Eq.symm hx⟩, fun ⟨x, hne, hx⟩ => ⟨x, hne, Eq.symm hx⟩⟩
 
 -- Statement: at a fixed point the same condition is fan-in (`Motion.FanIn`); `fanIn_ofFun_of_arrives`
 -- (`ZeroParadox/Die.lean`) gets it from a point other than `c` that arrives in any number of steps.
@@ -78,8 +86,19 @@ example {g : α → α} {c : α} (hc : g c = c) :
   ⟨fun h h' => Motion.not_noEntry_of_fanIn h h'.2, fun h =>
     let ⟨x, hne, hx⟩ := (not_reverse_selfOnlyAt_ofFun_iff hc).1 h; ⟨x, c, hne, hx.symm, hc.symm⟩⟩
 
--- Statement: among motions where `false` of `Bool` steps to itself, all four combinations occur, so neither
--- direction gives the other. Both hold: the identity map, at every type and point.
+/-- `Statement:` INVARIANT: an isomorphism of motions keeps the role, along the step and against it; both directions
+(`Motion.LaxHom.selfOnlyAt`, `Motion.LaxHom.selfOnlyAt_of_image`, `ZeroParadox/Die.lean`). -/
+theorem strictIso_selfOnlyAt_iff {α β : Type u} {M : Motion α} {N : Motion β} (e : Motion.StrictIso M N) (x : α) :
+    (M.SelfOnlyAt x ↔ N.SelfOnlyAt (e.hom.toFun x)) ∧
+      (M.reverse.SelfOnlyAt x ↔ N.reverse.SelfOnlyAt (e.hom.toFun x)) := by
+  have key : ∀ {M : Motion α} {N : Motion β} (e : Motion.StrictIso M N),
+      M.SelfOnlyAt x ↔ N.SelfOnlyAt (e.hom.toFun x) := fun e =>
+    ⟨e.hom.toLax.selfOnlyAt e.stepBack_hom,
+      e.hom.toLax.selfOnlyAt_of_image e.stepBack_hom (Function.LeftInverse.injective e.left_inv)⟩
+  exact ⟨key e, key ⟨e.hom.reverse, e.inv.reverse, e.left_inv, e.right_inv⟩⟩
+
+-- Statement: among motions with a self-step all four combinations occur, so neither direction gives the other: one here,
+-- three on `Bool` below. Both hold: the identity map, at every type and point.
 example (c : α) : (Motion.ofFun (id : α → α)).SelfOnlyAt c ∧ (Motion.ofFun (id : α → α)).reverse.SelfOnlyAt c :=
   ⟨⟨rfl, fun _ h => h⟩, ⟨rfl, fun _ h => Eq.symm h⟩⟩
 -- Statement: only "nothing leaves": the constant map; only "nothing else arrives": the reverse of that motion.
@@ -133,14 +152,43 @@ example : (Motion.ofFun (tapeCons true)).LeavesAt (⊥ : ℕ → Bool) ∧
   ⟨(Motion.leavesAt_ofFun_iff _ _).2 fun h => Bool.noConfusion (congrFun h 0),
     (Motion.selfOnlyAt_ofFun_iff _ _).2 (tapeCons_const false)⟩
 
--- Statement: CONTROL, the shift does not single out ⊥ of `ℕ → Bool`: the tapes that step to themselves only are the
--- constant ones (`tapeCons_isFixedPt_iff`), ⊤ of `ℕ → Bool` among them.
+-- Statement: CONTROL, the tapes that step to themselves only under the shift are the constant ones
+-- (`tapeCons_isFixedPt_iff`).
 example (w : ℕ → Bool) : (Motion.ofFun (shiftTape 1)).SelfOnlyAt w ↔ w = fun _ => w 0 := by
   rw [Motion.selfOnlyAt_ofFun_iff]
   refine ⟨fun h => (tapeCons_isFixedPt_iff (w 0) w).1 (funext fun n => ?_), fun h => by rw [h]; rfl⟩
   cases n with
   | zero => rfl
   | succ n => exact (congrFun h n).symm.trans (congrArg w (Nat.add_comm 1 n))
+
+/-- `Statement:` those are two: under the shift a tape steps to itself only iff it is ⊥ or ⊤ of `ℕ → Bool`. -/
+theorem shift_selfOnlyAt_iff (w : ℕ → Bool) :
+    (Motion.ofFun (shiftTape 1)).SelfOnlyAt w ↔ w = ⊥ ∨ w = ⊤ := by
+  rw [Motion.selfOnlyAt_ofFun_iff]
+  refine ⟨fun h => ?_, fun h => by rcases h with rfl | rfl <;> rfl⟩
+  have hc : ∀ n, w n = w 0 := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => exact (congrArg w (Nat.add_comm n 1)).trans ((congrFun h n).trans ih)
+  cases h0 : w 0
+  · exact Or.inl (funext fun n => (hc n).trans h0)
+  · exact Or.inr (funext fun n => (hc n).trans h0)
+
+/-- `Statement:` the complement map `w ↦ fun n => !(w n)` commutes with the shift and is its own inverse, so it is an
+isomorphism of the shift's motion with itself. On a coin's law the same map is not free: `map_complement_trials` and the
+`example`s after it (`ZeroParadox/Information/EnsembleTape.lean`). -/
+def complementIso : Motion.StrictIso (Motion.ofFun (shiftTape 1)) (Motion.ofFun (shiftTape 1)) :=
+  ⟨⟨fun w n => !(w n), fun h => congrArg (fun (w : ℕ → Bool) n => !(w n)) h, fun _ => rfl⟩,
+   ⟨fun w n => !(w n), fun h => congrArg (fun (w : ℕ → Bool) n => !(w n)) h, fun _ => rfl⟩,
+    fun w => funext fun n => Bool.not_not (w n), fun w => funext fun n => Bool.not_not (w n)⟩
+
+-- Statement: INVERSION: it exchanges ⊥ and ⊤ of `ℕ → Bool`, so the two have the same roles under the shift.
+-- Reading: that is why the shift does not single out ⊥ of `ℕ → Bool`.
+example : (complementIso.hom.toFun ⊥ = ⊤ ∧ complementIso.hom.toFun ⊤ = ⊥) ∧
+    ((Motion.ofFun (shiftTape 1)).SelfOnlyAt (⊥ : ℕ → Bool) ↔ (Motion.ofFun (shiftTape 1)).SelfOnlyAt (⊤ : ℕ → Bool)) ∧
+    ((Motion.ofFun (shiftTape 1)).reverse.SelfOnlyAt (⊥ : ℕ → Bool) ↔
+      (Motion.ofFun (shiftTape 1)).reverse.SelfOnlyAt (⊤ : ℕ → Bool)) :=
+  ⟨⟨rfl, rfl⟩, strictIso_selfOnlyAt_iff complementIso ⊥⟩
 
 /-- `Statement:` a tape arrives at ⊥ of `ℕ → Bool` under the shift iff it is eventually `false`; both directions
 (`eventuallyFalse_eq_iUnion_shift`). -/
@@ -161,26 +209,45 @@ theorem arrives_shift_bot_iff (w : ℕ → Bool) :
 
 section Product
 
-variable {ι : Type*} {A : ι → Type*} [∀ i, Nontrivial (A i)]
+variable {ι : Type*} {A : ι → Type*}
+
+/-- `Statement:` in any product, "`w` agrees with `c` on `S`" implies `w = c` iff every factor outside `S` has at most one
+element. -/
+theorem agree_on_imp_eq_iff_subsingleton (c : ∀ i, A i) (S : Set ι) :
+    (∀ w : ∀ i, A i, (∀ i ∈ S, w i = c i) → w = c) ↔ ∀ i ∉ S, Subsingleton (A i) := by
+  classical
+  refine ⟨fun h i hi => ?_, fun h w hw => funext fun i => ?_⟩
+  · have key : ∀ a, a = c i := fun a => by
+      simpa using congrFun (h (Function.update c i a) fun j hj =>
+        Function.update_of_ne (fun e : j = i => hi (e ▸ hj)) _ _) i
+    exact ⟨fun a b => (key a).trans (key b).symm⟩
+  · by_cases hi : i ∈ S
+    · exact hw i hi
+    · exact (h i hi).elim _ _
+
+/-- `Statement:` in any product, "is this point `c`?" depends only on the coordinates in `S` (Mathlib's `DependsOn`) iff
+every factor outside `S` has at most one element. -/
+theorem dependsOn_eq_iff_subsingleton (c : ∀ i, A i) (S : Set ι) :
+    DependsOn (fun w : ∀ i, A i => w = c) S ↔ ∀ i ∉ S, Subsingleton (A i) :=
+  Iff.trans ⟨fun h w hw => (h (x := w) (y := c) hw).mpr rfl, fun h x y hxy =>
+    propext ⟨fun e => h y fun i hi => (hxy i hi).symm.trans (congrFun e i),
+      fun e => h x fun i hi => (hxy i hi).trans (congrFun e i)⟩⟩ (agree_on_imp_eq_iff_subsingleton c S)
+
+variable [∀ i, Nontrivial (A i)]
 
 /-- `Statement:` in a product of types with at least two elements each, "`w` agrees with `c` on `S`" implies `w = c` iff
 `S` is every coordinate. -/
 theorem agree_on_imp_eq_iff (c : ∀ i, A i) (S : Set ι) :
     (∀ w : ∀ i, A i, (∀ i ∈ S, w i = c i) → w = c) ↔ S = Set.univ := by
-  classical
-  refine ⟨fun h => Set.eq_univ_of_forall fun i => by_contra fun hi => ?_, fun h w hw =>
-    funext fun i => hw i (h ▸ Set.mem_univ i)⟩
-  obtain ⟨a, ha⟩ := exists_ne (c i)
-  have h2 := h (Function.update c i a) fun j hj =>
-    Function.update_of_ne (fun e : j = i => hi (e ▸ hj)) _ _
-  exact ha (by simpa using congrFun h2 i)
+  rw [agree_on_imp_eq_iff_subsingleton, Set.eq_univ_iff_forall]
+  exact ⟨fun h i => by_contra fun hi => not_subsingleton _ (h i hi), fun h i hi => (hi (h i)).elim⟩
 
 /-- `Statement:` "is this point `c`?" depends only on the coordinates in `S` (Mathlib's `DependsOn`) iff `S` is every
 coordinate. -/
 theorem dependsOn_eq_iff (c : ∀ i, A i) (S : Set ι) :
     DependsOn (fun w : ∀ i, A i => w = c) S ↔ S = Set.univ :=
-  ⟨fun h => (agree_on_imp_eq_iff c S).1 fun w hw => (h (x := w) (y := c) hw).mpr rfl,
-    fun h => h ▸ dependsOn_univ _⟩
+  (dependsOn_eq_iff_subsingleton c S).trans
+    ((agree_on_imp_eq_iff_subsingleton c S).symm.trans (agree_on_imp_eq_iff c S))
 
 end Product
 
@@ -200,8 +267,9 @@ example {w v : ℕ → Bool} {n : ℕ} (hw : w n = true) (hv : v n = w n) : v �
 -- Statement: CONTROL, a known rule in place of reading: a tape known to be constant is settled by position 0.
 example {w : ℕ → Bool} (hc : ∀ n, w n = w 0) (h0 : w 0 = false) : w = ⊥ := funext fun n => (hc n).trans h0
 
--- Statement: CONTROL, `Nontrivial` is needed: over `Unit` no position has to be read.
-example (w v : ℕ → Unit) : w = v := funext fun _ => rfl
+-- Statement: CONTROL, `Nontrivial` is needed for "every coordinate": over `Unit` no position has to be read.
+example (c : ℕ → Unit) : DependsOn (fun w : ℕ → Unit => w = c) ∅ :=
+  (dependsOn_eq_iff_subsingleton c ∅).2 fun _ _ => inferInstance
 
 /-- `Statement:` `slotRun w` is carried by one bit: its next value is the present one or the digit just read. -/
 theorem slotRun_succ (w : ℕ → Bool) (n : ℕ) : slotRun w (n + 1) = (slotRun w n || w n) := by
@@ -227,7 +295,7 @@ theorem forall_slotRun_eq_false_iff (w : ℕ → Bool) : (∀ n, slotRun w n = f
   ⟨fun h => funext fun k => (slotRun_eq_false_iff w (k + 1)).1 (h _) k (Nat.lt_succ_self k),
     fun h n => (slotRun_eq_false_iff w n).2 fun _ _ => h ▸ rfl⟩
 
--- Statement: `false` at any one `n` does not settle it: the tape `fireAt n` is not ⊥ and reads `false` there.
+-- Statement: `false` at any one `n` does not settle it: the tape `fireAt n` is not ⊥, and its record `slotRun` reads `false` there.
 example (n : ℕ) : fireAt n ≠ ⊥ ∧ slotRun (fireAt n) n = false :=
   ⟨fun h => by simpa [fireAt] using congrFun h n,
     (slotRun_eq_false_iff _ n).2 fun _ hk => decide_eq_false hk.ne⟩
@@ -242,6 +310,12 @@ example (m : ℕ) : fireAt m ≠ ⊥ ∧ ∀ n, slotRun (Function.update (fireAt
   refine ⟨fun h => by simpa [fireAt] using congrFun h m, (forall_slotRun_eq_false_iff _).2 (funext fun k => ?_)⟩
   by_cases h : k = m <;> simp [fireAt, h]
 -- Reading: what has no bound is the positions read; the record carried along them is one bit.
+-- Statement: `slotRun` looks for `true`, so exchanging the digits neither keeps it (at ⊥ of `ℕ → Bool`) nor flips it (at
+-- `fireAt 0`); after the exchange it records whether a `false` has been read.
+example : slotRun (complementIso.hom.toFun ⊥) 1 ≠ slotRun ⊥ 1 ∧
+    slotRun (complementIso.hom.toFun (fireAt 0)) 2 ≠ !(slotRun (fireAt 0) 2) := by decide
+example (w : ℕ → Bool) (n : ℕ) : slotRun (complementIso.hom.toFun w) n = true ↔ ∃ k < n, w k = false := by
+  simp [slotRun, complementIso]
 
 /-! ### § IV. After a map that forgets part of the state -/
 
@@ -331,11 +405,17 @@ end ZeroParadox.ForgetConfirm
 section PurityCheck
 open ZeroParadox.ForgetConfirm
 #print axioms reverse_selfOnlyAt_ofFun_iff
+#print axioms not_reverse_selfOnlyAt_iff
 #print axioms not_reverse_selfOnlyAt_ofFun_iff
+#print axioms strictIso_selfOnlyAt_iff
 #print axioms reverse_shift_step_iff
 #print axioms reverse_shift_leavesAt
 #print axioms shift_bot_selfOnly_not_reverse
+#print axioms shift_selfOnlyAt_iff
+#print axioms complementIso
 #print axioms arrives_shift_bot_iff
+#print axioms agree_on_imp_eq_iff_subsingleton
+#print axioms dependsOn_eq_iff_subsingleton
 #print axioms agree_on_imp_eq_iff
 #print axioms dependsOn_eq_iff
 #print axioms slotRun_succ

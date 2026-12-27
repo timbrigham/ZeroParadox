@@ -1028,9 +1028,19 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 #check @ZeroParadox.returning_two_charts
 -- Statement: under the shift, ⊥ of `ℕ → Bool` steps to itself only; in the reversed motion it does not.
 #check @ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse
+-- Statement: under the shift the tapes that step to themselves only are ⊥ and ⊤ of `ℕ → Bool`.
+#check @ZeroParadox.ForgetConfirm.shift_selfOnlyAt_iff
+-- Statement: the complement map is an isomorphism of the shift's motion with itself; it exchanges those two (the `example`
+-- after it).
+#check @ZeroParadox.ForgetConfirm.complementIso
+-- Statement: in a partial order, a least point is reached only from itself under a map iff it is fixed and the
+-- map never lands on it from off it.
+#check @ZeroParadox.floor_reachedOnlyFromItself_iff
 -- Statement: in a product of nontrivial types, agreeing with a point `c` on `S` implies being `c` iff `S` is every
 -- coordinate; at ⊥ of `ℕ → Bool`, `false` at every position of `S` confirms that tape iff `S` is every position.
 #check @ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff
+-- Statement: with no condition on the types: iff every factor outside `S` has at most one element.
+#check @ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff_subsingleton
 
 /-! ### The infinitude in two charts: content and self -/
 

@@ -8883,6 +8883,22 @@
           "run_id": "gate-reconstruct-2026-12-25-b12-snap-r2"
         },
         {
+          "blind_reading": "With an empty entry type, the empty list is self-only in the replay image.",
+          "decl": "example@L323",
+          "elaborated_type": "(ZeroParadox.Motion.ofTotal id ⋯ (Relation.Map (ZeroParadox.HistoryTree.hist (Empty ⊕ ℕ)).step ZeroParadox.HistoryTree.replay ZeroParadox.HistoryTree.replay)).SelfOnlyAt []",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "046429c7-7030-5a24-b3a4-f0948667f6b3",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 323,
+          "line_sha256": "ef785ac8f40544186e75b414d283abfd2ff9cf51da5a3f2aab16e521e8591520",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "Some self-map of N has exactly one fixed point, and N is infinite (trivial witnesses).",
           "decl": "ZeroParadox.fork_without_pole",
           "elaborated_type": "(∃ f, ∃! n, f n = n) ∧ Infinite ℕ",
@@ -12787,6 +12803,22 @@
           "run_id": "rc-a900a11d-DCBP2-2026-11-25"
         },
         {
+          "blind_reading": "The quotient motion is the image of the step relation under the quotient map.",
+          "decl": "example@L272",
+          "elaborated_type": "∀ {α : Type u_1} (M : ZeroParadox.Motion α) (s : Setoid α), M.quot s = ZeroParadox.Motion.ofTotal id ⋯ (Relation.Map M.step (Quotient.mk s) (Quotient.mk s))",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "0676d6ec-9e2d-5a92-9102-d9370153ac66",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 272,
+          "line_sha256": "a58dc34734f47c553a5ec843a184a53a4151b4fd6896857e5a0674b750352e31",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "floorCone is a limit cone, and the nested balls q2Ball n intersect exactly in {0}.",
           "decl": "ZeroParadox.claim_MC1_cat_valuation",
           "elaborated_type": "Nonempty (CategoryTheory.Limits.IsLimit ZeroParadox.floorCone) ∧\n  ⋂ n, ZeroParadox.q2Ball n = {0}",
@@ -14785,6 +14817,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-55e0da61-DCBP4-2026-11-20"
+        },
+        {
+          "blind_reading": "If w has a one at n and v agrees with w at n, then v is not zero: one coordinate refutes.",
+          "decl": "example@L197",
+          "elaborated_type": "∀ {w v : ℕ → Bool} {n : ℕ}, w n = true → v n = w n → v ≠ ⊥",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "07741c98-664f-5853-adf1-5fb8f32a1205",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 197,
+          "line_sha256": "6069f6bef4170b597529a35f33abe0c1d4647440c1a30051e90904d91ae8bb40",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "p -> orb a p n is continuous. [propext, Classical.choice, Quot.sound]",
@@ -21185,6 +21233,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP3-2026-11-20"
+        },
+        {
+          "blind_reading": "In the image of a step relation under F, c steps to itself and only itself exactly when some step lies inside the fibre over c and every step starting in the fibre stays in it. [propext]",
+          "decl": "ZeroParadox.ForgetConfirm.map_selfOnlyAt_iff",
+          "elaborated_type": "∀ {α : Type u_1} {γ : Type u_2} (M : ZeroParadox.Motion α) (F : α → γ) (c : γ), (ZeroParadox.Motion.ofTotal id ⋯ (Relation.Map M.step F F)).SelfOnlyAt c ↔ (∃ x y, M.step x y ∧ F x = c ∧ F y = c) ∧ ∀ (x y : α), M.step x y → F x = c → F y = c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "0ab088ce-4d18-53a2-8887-f36ea5d78605",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 266,
+          "line_sha256": "b5ffc1b99c593e90f8fa85c1416a6a685cfbc7b3cf5a70cb405499cf23d6348e",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "884885d1-1477-41c0-a8ba-8b02304fbaed",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "At p = 0 the all-false sequence is in the support and the entropy is 0.",
@@ -41489,6 +41553,22 @@
           "registry_id": "67693f9a-12ab-4ed3-981d-1f0ee62489da",
           "registry_id_reason": null,
           "run_id": "rc-59b3cce5-WD2-Dial-2026-11-26"
+        },
+        {
+          "blind_reading": "Every binary sequence has a shift-preimage different from itself. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.reverse_shift_leavesAt",
+          "elaborated_type": "∀ (w : ℕ → Bool), (ZeroParadox.Motion.ofFun (ZeroParadox.shiftTape 1)).reverse.LeavesAt w",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "15092221-5ff1-538f-8202-469e8bc7b714",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 118,
+          "line_sha256": "0cd0dda941a50665d32e72dc32d4a764c35f205f3136c2864f4165fa5a6d9b86",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "4d5a5262-b06f-4faf-9fbc-9117af81c6f3",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "Not a theorem: a Prop-valued term over a generic carrier L, elaborated only with error recovery; in source it sits under #guard_msgs asserting that equating a Code with the bottom of L is a type mismatch.",
@@ -69459,6 +69539,22 @@
           "run_id": "rc-0823929e-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "Under the always-true relation on Bool, false steps to itself and is self-only in neither direction.",
+          "decl": "example@L93",
+          "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True; M.step false false ∧ ¬M.SelfOnlyAt false ∧ ¬M.reverse.SelfOnlyAt false",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "235fd797-8d68-5a30-9e2a-0a6f151fe0c2",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 93,
+          "line_sha256": "d45c0b65415ca08437df61fd2b249f686c8eb981dfaad44c32d77996f21995f6",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "With identity closure no motion has a corner.",
           "decl": "example@L467",
           "elaborated_type": "∀ {α : Type} (s : α → α → Prop), ¬(ZeroParadox.Motion.ofTotal id ⋯ s).Corner",
@@ -83777,6 +83873,22 @@
           "registry_id": "863e1fde-b77a-442d-9839-b3ea9bcacc43",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP3-2026-11-19"
+        },
+        {
+          "blind_reading": "The sequence with one at n only is nonzero yet its running OR at stage n is still false.",
+          "decl": "example@L231",
+          "elaborated_type": "∀ (n : ℕ), ZeroParadox.fireAt n ≠ ⊥ ∧ ZeroParadox.slotRun (ZeroParadox.fireAt n) n = false",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "2b2a05b5-72b8-5fb6-9e45-9e1cab397916",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 231,
+          "line_sha256": "48ed85d97b97eea541b06a6384ea0a956ed565b1d86b13dd052660a9dffb847e",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "Auto-generated/structural: the structure constructor from N for a one-field wrapper of N; nothing claimable.",
@@ -113555,6 +113667,22 @@
           "run_id": "bd-Q3-2026-11-16"
         },
         {
+          "blind_reading": "Replaying a log with one more event appends the pushed entry, or keeps the first k entries, of the replay so far. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.replay_append",
+          "elaborated_type": "∀ {β : Type} (xs : List (β ⊕ ℕ)) (e : β ⊕ ℕ), ZeroParadox.HistoryTree.replay (xs ++ [e]) = Sum.elim (fun b => ZeroParadox.HistoryTree.replay xs ++ [b]) (fun k => List.take k (ZeroParadox.HistoryTree.replay xs)) e",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "3a686f0c-bb94-5519-98e0-ea9bb08d6562",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 288,
+          "line_sha256": "ace0ec2cb0165f62f21a3467cc4f51877b21255b53157a09c4b0b76bf2bcdac3",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "06108910-6c78-4c9a-a196-7782923cc64d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "If a partial step function never changes the observed value (stutters), then in the quotient by the observation's kernel no class steps to a different class.",
           "decl": "example@L4547",
           "elaborated_type": "∀ {σ O : Type} (f : σ → Option σ) (obs : σ → O),\n  ZeroParadox.Stutters f obs → ∀ (a : σ), ¬((ZeroParadox.Motion.ofPartialFun f).quot (Setoid.ker obs)).LeavesAt ⟦a⟧",
@@ -126755,6 +126883,22 @@
           "run_id": "rc-8edea4ab-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "The zero sequence is self-only under the shift and not self-only under its converse. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse",
+          "elaborated_type": "(ZeroParadox.Motion.ofFun (ZeroParadox.shiftTape 1)).SelfOnlyAt ⊥ ∧ ¬(ZeroParadox.Motion.ofFun (ZeroParadox.shiftTape 1)).reverse.SelfOnlyAt ⊥",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "40cb5fbe-05cf-5a28-a221-93366ae25258",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 123,
+          "line_sha256": "279afb43428ae57896d4b70b874f8e8b1dba241d05b733a8ad2aa941dd855cf0",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "a69b384c-2178-4104-a1f2-de9af65d0ccf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "Top of ℕ∞ is the supremum of the naturals and the least element of the successor's fixed-point set, which by enat_fp_iff is the singleton {⊤}, so the 'least' conjunct is equivalent to ⊤ being a fixed point.",
           "decl": "ZeroParadox.Miniature.tower_min_eq_max",
           "elaborated_type": "⨆ n, ↑n = ⊤ ∧ IsLeast {x | x + 1 = x} ⊤",
@@ -136387,6 +136531,22 @@
           "run_id": "rc-d172aa5d-DCBP5-2026-11-22"
         },
         {
+          "blind_reading": "With a one-point alphabet any two sequences are equal, so nothing need be read.",
+          "decl": "example@L204",
+          "elaborated_type": "∀ (w v : ℕ → Unit), w = v",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "45392000-42f0-5502-88a8-d78bb8108dde",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 204,
+          "line_sha256": "b23f74ce0ca5053f873b992f4689222a6d58525298ccec7630c58700ef51d2cd",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "The open interval (eps_o, eps_{o+1}) has order type eps_{o+1} (universe-lifted).",
           "decl": "ZeroParadox.successor_cell_width",
           "elaborated_type": "∀ (o : Ordinal.{u}),\n  (Ordinal.type fun x1 x2 => x1 < x2) = Ordinal.lift.{u + 1, u} (Order.succ o).epsilon",
@@ -139187,6 +139347,22 @@
           "run_id": "rc-140aea6e-LimitMotion-2026-11-19"
         },
         {
+          "blind_reading": "The running OR at n+1 is the running OR at n, or'ed with bit n. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.slotRun_succ",
+          "elaborated_type": "∀ (w : ℕ → Bool) (n : ℕ), ZeroParadox.slotRun w (n + 1) = (ZeroParadox.slotRun w n || w n)",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "46af871c-23b1-53a1-b2b1-c5d32c8331ad",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 207,
+          "line_sha256": "af0b15f43ff2b167679e5d8e92bca9375f0536883b54689242f456f894c4960a",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "d58a4e22-7ddd-4e0f-9da8-d74a90a48437",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "PUnit has both a least and a greatest element (the same point), Empty has neither, Fin 3 has both.",
           "decl": "example@L3708",
           "elaborated_type": "ZeroParadox.PoleEnds PUnit.{u_1 + 1} true true ∧\n  (IsBot PUnit.unit ∧ IsTop PUnit.unit) ∧\n    ZeroParadox.PoleEnds Empty false false ∧ ZeroParadox.PoleEnds (Fin 3) true true",
@@ -140801,6 +140977,22 @@
           "registry_id": "f694a291-06db-4196-a5e3-dfca69929aa1",
           "registry_id_reason": null,
           "run_id": "bd-B17-2026-11-16"
+        },
+        {
+          "blind_reading": "At a fixed point, having fan-in (some other point mapping in) is the same as not being self-only in reverse.",
+          "decl": "example@L76",
+          "elaborated_type": "∀ {α : Type u_1} {g : α → α} {c : α}, g c = c → ((ZeroParadox.Motion.ofFun g).FanIn c ↔ ¬(ZeroParadox.Motion.ofFun g).reverse.SelfOnlyAt c)",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "476902d0-37d6-5044-98b3-45518e236773",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 76,
+          "line_sha256": "75f09c93d37aea606a35363bf0c7160ab0ad4373f28388d2db86db36d4f28f20",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "If D has a fixed-point-free endomap, no map D -> (D -> D) is surjective (Lawvere contrapositive).",
@@ -160739,6 +160931,22 @@
           "run_id": "bd-Q2-2026-11-16"
         },
         {
+          "blind_reading": "Under a constant map every image step from c ends at c.",
+          "decl": "example@L276",
+          "elaborated_type": "∀ {α : Type u_1} {γ : Type u_2} (R : α → α → Prop) (c d : γ), Relation.Map R (fun x => c) (fun x => c) c d → d = c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "51e862a6-f984-5837-9f8b-1e46fbdfc8e2",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 276,
+          "line_sha256": "4eb6d2e97088491160354834f02299abdcb6b584c27c3995fc86ae1c35773c75",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "epsilon-zero is a fixed point of the tower record's map (a landing).",
           "decl": "example@L1031",
           "elaborated_type": "ZeroParadox.ordinalTowerMotion.IsLanding (Ordinal.epsilon 0)",
@@ -161489,6 +161697,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-RiemannSphere-2026-11-22"
+        },
+        {
+          "blind_reading": "Prepending true moves the zero sequence; prepending false leaves it self-only.",
+          "decl": "example@L131",
+          "elaborated_type": "(ZeroParadox.Motion.ofFun (ZeroParadox.tapeCons true)).LeavesAt ⊥ ∧ (ZeroParadox.Motion.ofFun (ZeroParadox.tapeCons false)).SelfOnlyAt ⊥",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "5255e077-45fb-5c58-a395-d2bc3246be82",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 131,
+          "line_sha256": "5742b12eb36e08a5c56e8db3798adfa34a150be9bc67e7bda400cf8fef0a27d4",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "The S rule: from a → (b → c) and a → b derive a → c.",
@@ -186817,6 +187041,22 @@
           "registry_id": "df3ce7d2-59ae-4e57-9dd4-253d655b709e",
           "registry_id_reason": null,
           "run_id": "bd-B15-2026-11-16"
+        },
+        {
+          "blind_reading": "The running OR of a binary sequence is false at every stage exactly when the sequence is zero. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.forall_slotRun_eq_false_iff",
+          "elaborated_type": "∀ (w : ℕ → Bool), (∀ (n : ℕ), ZeroParadox.slotRun w n = false) ↔ w = ⊥",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "5ea26231-4e3c-5cc1-985a-70eb2c1d2f88",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 226,
+          "line_sha256": "55295357c82f7295538259709d4092e5c5c4f1f9161dafb4d8175aa8ef5d08ca",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "2a02c379-05d9-4a67-90a7-3c63247da8b2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "Under the IN-collapse hypotheses any source step forces a self-loop at the image of y.",
@@ -270115,6 +270355,22 @@
           "run_id": "rc-b49b3bb1-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "Replaying a log consisting only of pushes gives back the pushed list; so replay is surjective. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.replay_map_inl",
+          "elaborated_type": "∀ {β : Type} (c : List β), ZeroParadox.HistoryTree.replay (List.map Sum.inl c) = c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "893a5d11-87a6-5094-82b3-231c41f3429f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 293,
+          "line_sha256": "a09bc9c148fb7062adf9a62d2289ca8bdf82563a5f8785352ce931ac0b96d316",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "ca70b648-d788-42f1-a2ef-29ab48b539e0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "In ℕ the bottom is covered but a particular run from 0 can jump to 2 without covering.",
           "decl": "example@L4296",
           "elaborated_type": "have S := fun n =>\n  match n with\n  | 0 => 0\n  | n.succ => 2;\nZeroParadox.BotCovered ℕ ∧ S 0 = ZeroParadox.ZPSemilattice.bot ∧ S 1 ≠ S 0 ∧ ¬S 0 ⋖ S 1",
@@ -278177,6 +278433,22 @@
           "registry_id": "fa2d3fab-0a98-44e6-b111-3ab2ce2778bc",
           "registry_id_reason": null,
           "run_id": "rc-72faba06-Snap-2026-11-25"
+        },
+        {
+          "blind_reading": "The running OR of w at stage n is false exactly when the first n bits are all zero. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.slotRun_eq_false_iff",
+          "elaborated_type": "∀ (w : ℕ → Bool) (n : ℕ), ZeroParadox.slotRun w n = false ↔ ∀ k < n, w k = false",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "8d8bc679-1860-5577-b9c5-d5dac04081ce",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 220,
+          "line_sha256": "1e9f02552702120bb4b6ab3eb346f72cbdbed63435187fad8d3c6d4259eed753",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "79723b3c-a832-4daf-b44f-1daef4d0ebd4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "If K is subordinate to a measurable step relation, almost every chain path follows the relation at every step.",
@@ -300465,6 +300737,22 @@
           "registry_id": "62056177-989e-4ce6-bd8c-ba6c47474529",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-Kleene-2026-11-22"
+        },
+        {
+          "blind_reading": "If the entry type is inhabited, then in the replay image of the history-extension relation every list has a step to a different list and a step from a different list. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.replay_leaves_both",
+          "elaborated_type": "∀ {β : Type} (b : β) (c : List β), have N := ZeroParadox.Motion.ofTotal id ⋯ (Relation.Map (ZeroParadox.HistoryTree.hist (β ⊕ ℕ)).step ZeroParadox.HistoryTree.replay ZeroParadox.HistoryTree.replay); N.LeavesAt c ∧ N.reverse.LeavesAt c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "98c38a5d-ad6e-5b52-8e0a-ed8bfeacb164",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 300,
+          "line_sha256": "5585a4d3e67a6afc8853d9952c0d33aaba4a1e5f9b618cd40b17c10b96cb3ed7",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "29050cb7-36d0-48b1-9ead-f9fb8a2e724f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "curry is primitive recursive and realizes the s-m-n property for every code.",
@@ -326531,6 +326819,22 @@
           "run_id": "bd-B05-2026-11-16"
         },
         {
+          "blind_reading": "Under the one-sided shift on binary sequences, the zero sequence is reached from w exactly when w is eventually zero. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.arrives_shift_bot_iff",
+          "elaborated_type": "∀ (w : ℕ → Bool), (ZeroParadox.Motion.ofFun (ZeroParadox.shiftTape 1)).Arrives ⊥ w ↔ w ∈ ZeroParadox.eventuallyFalse",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "a5c9c58f-c4db-5984-9384-48cf69ee8808",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 147,
+          "line_sha256": "250dcca61a82f7a9057e910caba3813792bac4a3386e4dd469637e8ad3e6262d",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "84c166bd-f195-40f3-84fc-f69d4a4333e9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "u + 1 - e in a commutative ring. []",
           "decl": "ZeroParadox.HenonTwo.s2",
           "elaborated_type": "{A : Type u_1} → [CommRing A] → A → A → A",
@@ -332097,6 +332401,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8edea4ab-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "No finite set of zero readings forces the zero sequence.",
+          "decl": "example@L192",
+          "elaborated_type": "∀ (S : Finset ℕ), ¬∀ (w : ℕ → Bool), (∀ n ∈ S, w n = false) → w = ⊥",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "a8923ce6-429d-5cd1-9e92-44278dd545ef",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 192,
+          "line_sha256": "b62327558cdff0da42c06b7200c00c41b9257b739d047b1bda7655dd4c4b2395",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "Successor on N is injective but 0 has no predecessor (reverse step) - injective does not give total reverse.",
@@ -357345,6 +357665,22 @@
           "registry_id": "7df646a3-2fb5-417a-a5c1-0f492fb391ba",
           "registry_id_reason": null,
           "run_id": "bd-B05-2026-11-16"
+        },
+        {
+          "blind_reading": "Once the running OR is true, the sequence is nonzero and it stays true at every later stage.",
+          "decl": "example@L235",
+          "elaborated_type": "∀ {w : ℕ → Bool} {n : ℕ}, ZeroParadox.slotRun w n = true → w ≠ ⊥ ∧ ∀ (m : ℕ), n ≤ m → ZeroParadox.slotRun w m = true",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "b4e798a8-4898-5c93-bf5d-0f41ec725480",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 235,
+          "line_sha256": "c8b19000a9b20e9ab1864b0b305d0cd8212738b834864e302f52c43c504af27d",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "A base-2 expansion with some 0 digit is < 1.",
@@ -388110,6 +388446,22 @@
           "run_id": "rc-da18102f-DCBP2-2026-11-25"
         },
         {
+          "blind_reading": "For the converse of the graph of g, c is related to itself and nothing else exactly when the fibre of g over c is the singleton c. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.reverse_selfOnlyAt_ofFun_iff",
+          "elaborated_type": "∀ {α : Type u_1} (g : α → α) (c : α), (ZeroParadox.Motion.ofFun g).reverse.SelfOnlyAt c ↔ g ⁻¹' {c} = {c}",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "bebe743e-810e-5d3a-815f-75552d24d48b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 44,
+          "line_sha256": "75444d2a6ca1464b48b0fe1642ae102c560afd6c7a70ec1e43e751b333e231f9",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "9c3fd2be-4c4b-4562-a52b-fda2da0246c1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "Sending a Boolean sequence to its support set is monotone and injective, and only the bottom sequence has empty support.",
           "decl": "example@L842",
           "elaborated_type": "(∀ (a b : ℕ → Bool), a ≤ b → a ⁻¹' {true} ⊆ b ⁻¹' {true}) ∧\n  (Function.Injective fun t => t ⁻¹' {true}) ∧ ∀ (t : ℕ → Bool), t ⁻¹' {true} = ∅ ↔ t = ⊥",
@@ -404206,6 +404558,22 @@
           "run_id": "rc-55e0da61-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "Reversing twice does not change whether c is self-only.",
+          "decl": "example@L39",
+          "elaborated_type": "∀ {α : Type u_1} (M : ZeroParadox.Motion α) (c : α), M.reverse.reverse.SelfOnlyAt c ↔ M.SelfOnlyAt c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "c65da908-edf3-5a6a-9eda-7b3a131d0567",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 39,
+          "line_sha256": "da4b23ab7756af3c94206e758efdf0dae01ed53f8ca2dbc2c91306f72d48348c",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "For a partial order with bottom: no atom, or an atom without full covering, or full covering with bottom non-maximal; and not both the first and third.",
           "decl": "example@L710",
           "elaborated_type": "∀ {α : Type} [inst : PartialOrder α] [inst_1 : OrderBot α],\n  (¬ZeroParadox.BotCovered α ∨\n      ZeroParadox.BotCovered α ∧ ¬ZeroParadox.EveryStepCovered α ∨ ZeroParadox.EveryStepCovered α ∧ ¬IsMax ⊥) ∧\n    ¬(¬ZeroParadox.BotCovered α ∧ ZeroParadox.EveryStepCovered α ∧ ¬IsMax ⊥)",
@@ -404364,6 +404732,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-27b90a3d-r2-Epsilon0CannotBe-2026-11-22"
+        },
+        {
+          "blind_reading": "For a function g, c is self-only forward and backward exactly when both image and preimage of the singleton c are the singleton; and the preimage condition alone gives the forward one.",
+          "decl": "example@L51",
+          "elaborated_type": "∀ {α : Type u_1} (g : α → α) (c : α), ((ZeroParadox.Motion.ofFun g).SelfOnlyAt c ∧ (ZeroParadox.Motion.ofFun g).reverse.SelfOnlyAt c ↔ g '' {c} = {c} ∧ g ⁻¹' {c} = {c}) ∧ (g ⁻¹' {c} = {c} → (ZeroParadox.Motion.ofFun g).SelfOnlyAt c)",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "c679d655-a256-5227-b0f3-184f0ae32d2e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 51,
+          "line_sha256": "c37c87b5bd53c3f551dc1e3af844bfe29127b294ded565d25c202ead9c83bd1c",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "padId respects equal eval.",
@@ -408540,6 +408924,22 @@
           "registry_id": "758a83dd-6580-4458-84e2-16a7276397e0",
           "registry_id_reason": null,
           "run_id": "bd-B15-2026-11-16"
+        },
+        {
+          "blind_reading": "In a product of types each with at least two elements, agreement with a fixed point c on a set S of coordinates forces equality with c exactly when S is all the coordinates. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff",
+          "elaborated_type": "∀ {ι : Type u_1} {A : ι → Type u_2} [∀ (i : ι), Nontrivial (A i)] (c : (i : ι) → A i) (S : Set ι), (∀ (w : (i : ι) → A i), (∀ i ∈ S, w i = c i) → w = c) ↔ S = Set.univ",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "c8a38cf1-a63e-5738-915d-b39255785157",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 168,
+          "line_sha256": "c8ec329743fb6af5d382fe30c6794f1dd3f6c0278b431d0d55aab55048a4a57f",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "0ccff2e4-e73e-4dcf-8130-6378b493399e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "On Bool with empty steps, id is not UP-lax from UP-identity to UP-constant-true, but is UP-lax from UP-identity to itself.",
@@ -417710,6 +418110,22 @@
           "run_id": "gate-reconstruct-2026-12-25-b3-givens-r1"
         },
         {
+          "blind_reading": "A fixed point of a function is self-only in its graph.",
+          "decl": "example@L60",
+          "elaborated_type": "∀ {α : Type u_1} (g : α → α) {c : α}, g c = c → (ZeroParadox.Motion.ofFun g).SelfOnlyAt c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "cd5368dd-769b-55a2-9c05-840c276191fc",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 60,
+          "line_sha256": "31f8be886cdda245ef4f36bbc6afb3ebeaef3d193409d32e9b1f82d448c8bd82",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "The kernel of the definedness predicate a -> (up a).Dom is always retraction-compatible.",
           "decl": "ZeroParadox.Motion.upCompat_ker_dom",
           "elaborated_type": "∀ {α : Type u_1} {M : ZeroParadox.Motion α},\n  M.UpCompat (Setoid.ker fun a => (M.up a).Dom)",
@@ -423918,6 +424334,22 @@
           "run_id": "rc-d172aa5d-WellFoundedObstruct-2026-11-22"
         },
         {
+          "blind_reading": "In such a product, the predicate \"w = c\" depends only on the coordinates in S exactly when S is everything. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.dependsOn_eq_iff",
+          "elaborated_type": "∀ {ι : Type u_1} {A : ι → Type u_2} [∀ (i : ι), Nontrivial (A i)] (c : (i : ι) → A i) (S : Set ι), DependsOn (fun w => w = c) S ↔ S = Set.univ",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "d03b8c24-9bb2-58b0-b0d6-aa769b3c3235",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 180,
+          "line_sha256": "78b6c660539bd1414ba0425f4f2da3e884d52fb9788a1a65b221294b7c8192de",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "a8a7adac-5868-4780-a1bd-71f76330b4b3",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "Predicate: y has no successor (normal form).",
           "decl": "ZeroParadox.Motion.NoStepAt",
           "elaborated_type": "{α : Type u} → ZeroParadox.Motion α → α → Prop",
@@ -425724,6 +426156,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-21-choice-percarrier-r3-dcbp5"
+        },
+        {
+          "blind_reading": "Every point is self-only both ways under the identity.",
+          "decl": "example@L83",
+          "elaborated_type": "∀ {α : Type u_1} (c : α), (ZeroParadox.Motion.ofFun id).SelfOnlyAt c ∧ (ZeroParadox.Motion.ofFun id).reverse.SelfOnlyAt c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "d12f098c-bf9a-5925-8f17-c6b9bb58a4e3",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 83,
+          "line_sha256": "072475dd9e3d956373027b2353847de0b467b1ff812e056df33e2578e7084f25",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "A motion on Bool with up defined only at true (fixed) and no steps.",
@@ -432428,6 +432876,22 @@
           "registry_id": "2a5c4b35-cf78-4b09-925d-d7e90f4d43cf",
           "registry_id_reason": null,
           "run_id": "bd-B15-2026-11-16"
+        },
+        {
+          "blind_reading": "For the constant-false map on Bool, false is self-only forward and not in reverse; the reverse still steps false to false; reversing again restores it.",
+          "decl": "example@L86",
+          "elaborated_type": "have M := ZeroParadox.Motion.ofFun fun x => false; (M.SelfOnlyAt false ∧ ¬M.reverse.SelfOnlyAt false) ∧ M.reverse.step false false ∧ ¬M.reverse.SelfOnlyAt false ∧ M.reverse.reverse.SelfOnlyAt false",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "d487fa24-b575-51a9-a4d2-dea38b50471f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 86,
+          "line_sha256": "041616faf78fb50bb22d257a2beb2d9c52bf2eac451be1eb06e379078fd5f13d",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "A partial order with bottom and an atom is not densely ordered.",
@@ -451582,6 +452046,22 @@
           "run_id": "rc-d172aa5d-DIEP1-2026-11-22"
         },
         {
+          "blind_reading": "For a fixed point c of g, c fails to be its own only predecessor exactly when another point maps to c. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_ofFun_iff",
+          "elaborated_type": "∀ {α : Type u_1} {g : α → α} {c : α}, g c = c → (¬(ZeroParadox.Motion.ofFun g).reverse.SelfOnlyAt c ↔ ∃ x, x ≠ c ∧ g x = c)",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "dda579cb-65ac-5db3-ae30-8f1c584b2997",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 67,
+          "line_sha256": "1e97781e2390646d433345cdb653d1a0f40e8e54a5e5492a2e4a1625dc94ffa5",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "fa2a4feb-fb63-4915-abd5-dac49092bb40",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "At p = 1 the first trial succeeds a.s. and the expected first-success index is 1.",
           "decl": "example@L383",
           "elaborated_type": "(ZeroParadox.trials 1 ⋯) (ZeroParadox.fires 0) = 1 ∧\n  ∫⁻ (w : ℕ → Bool), ↑(ZeroParadox.waitENat (ZeroParadox.NInf.det w)) + 1 ∂ZeroParadox.trials 1 ⋯ = 1",
@@ -451708,6 +452188,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B08-2026-11-16"
+        },
+        {
+          "blind_reading": "The image of a relation under the identity is the relation.",
+          "decl": "example@L279",
+          "elaborated_type": "∀ {α : Type u_1} (R : α → α → Prop), Relation.Map R id id = R",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "ddbc7baa-6213-5749-9e9f-d983cc18de70",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 279,
+          "line_sha256": "22569442265aa21afc3b55e9d3d22bc0c4cf67534872e9cd4755e8a437daef7f",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "That map is a strict morphism of transition systems from doubling on Q_2 to the 1/4 Markov system (doubling halves the norm, the kernel halves the imbalance).",
@@ -475374,6 +475870,22 @@
           "run_id": "bd-Q2-2026-11-16"
         },
         {
+          "blind_reading": "The points self-only under the shift are exactly the constant sequences.",
+          "decl": "example@L138",
+          "elaborated_type": "∀ (w : ℕ → Bool), (ZeroParadox.Motion.ofFun (ZeroParadox.shiftTape 1)).SelfOnlyAt w ↔ w = fun x => w 0",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "e9d9a3f0-ed8a-536f-9221-89a9b257568c",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 138,
+          "line_sha256": "15d3438413489f08837e873d38c79c8c09f9d9ffd26e9c63799e173ab4bb9ddb",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "Extensionality: equal val implies equal.",
           "decl": "Q₂BallDepth.ext",
           "elaborated_type": "∀ {a b : Q₂BallDepth}, a.val = b.val → a = b",
@@ -491134,6 +491646,22 @@
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-bcb"
         },
         {
+          "blind_reading": "Dual of map_absorbing_iff: every predecessor of c in the image is c exactly when every step ending in the fibre starts in it.",
+          "decl": "example@L259",
+          "elaborated_type": "∀ {α : Type u_1} {γ : Type u_2} (R : α → α → Prop) (F : α → γ) (c : γ), (∀ (d : γ), Relation.Map R F F d c → d = c) ↔ ∀ (x y : α), R x y → F y = c → F x = c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "f18908fd-ed48-510e-a120-22101839c282",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 259,
+          "line_sha256": "fc83dcb5e11348ef94a32c011c927d4a37dd9820ba84b054ecd5ec2e60435f1f",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "Goodstein's theorem: every Goodstein sequence reaches 0. Standard ordinal-descent proof below epsilon-zero (bound not stated).",
           "decl": "ZeroParadox.goodstein_terminates",
           "elaborated_type": "∀ (n : ℕ), ∃ k, ZeroParadox.gseq n k = 0",
@@ -497518,6 +498046,22 @@
           "run_id": "bd-Q3-2026-11-16"
         },
         {
+          "blind_reading": "The sequence with one at m only, after erasing bit m, has running OR false at every stage though the original was nonzero.",
+          "decl": "example@L241",
+          "elaborated_type": "∀ (m : ℕ), ZeroParadox.fireAt m ≠ ⊥ ∧ ∀ (n : ℕ), ZeroParadox.slotRun (Function.update (ZeroParadox.fireAt m) m false) n = false",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "f4c15020-a573-52c8-b4f9-3f1ecf92b15f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 241,
+          "line_sha256": "6f4e7b7856361505443f323b82b62f49f71a2d5d8601c6cb7a1c654a094b189f",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "For any map w from Q_2 to a nontrivial partial order with w(0) the top, no order-reversing involution s satisfies w(1/x) = s(w(x)) for all x (because 1/0 = 0 forces s to fix the top).",
           "decl": "ZeroParadox.no_total_mirror_on_field",
           "elaborated_type": "∀ {β : Type u_1} [inst : PartialOrder β] (w : ℚ_[2] → β),\n  IsTop (w 0) → (∃ b, b ≠ w 0) → ∀ (σ : β → β), Antitone σ → Function.Involutive σ → ¬∀ (x : ℚ_[2]), w x⁻¹ = σ (w x)",
@@ -501566,6 +502110,22 @@
           "run_id": "bd-B25-2026-11-16"
         },
         {
+          "blind_reading": "The shift-preimages of y are exactly the sequences got by prepending one bit to y. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.reverse_shift_step_iff",
+          "elaborated_type": "∀ (y x : ℕ → Bool), (ZeroParadox.Motion.ofFun (ZeroParadox.shiftTape 1)).reverse.step y x ↔ ∃ d, x = ZeroParadox.tapeCons d y",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "f6e3be9d-a1ff-5b70-87ea-c7b73cd048f0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 107,
+          "line_sha256": "211f656f469dca58f447ff9438adb6d18e8f4df92cd5f3ba511a3eb1ba8d8d46",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "2812e0e0-d4a7-4379-bc9a-a41bc2574205",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "Every computable eval-respecting map on eval-classes of codes has a fixed point (recursion-theorem shape).",
           "decl": "example@L2730",
           "elaborated_type": "∀ (G : ZeroParadox.EvalClass → ZeroParadox.EvalClass),\n  ZeroParadox.ComputableOnEval G → ∃ y, (ZeroParadox.Motion.ofFun G).SelfOnlyAt y",
@@ -503742,6 +504302,22 @@
           "run_id": "bd-B02c-2026-11-16"
         },
         {
+          "blind_reading": "For the image of a relation R under F, every successor of c is c exactly when every R-step starting in the fibre of c stays in that fibre. No axioms. []",
+          "decl": "ZeroParadox.ForgetConfirm.map_absorbing_iff",
+          "elaborated_type": "∀ {α : Type u_1} {γ : Type u_2} (R : α → α → Prop) (F : α → γ) (c : γ), (∀ (d : γ), Relation.Map R F F c d → d = c) ↔ ∀ (x y : α), R x y → F x = c → F y = c",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "f7f176c3-96ff-5b3a-9785-3132f578e728",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 254,
+          "line_sha256": "92ad152fea1a3f61615b2449171c5496d7bcb11d7f7f357e620412369aeb6a79",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "f3274ba6-62ae-48e6-81b8-076fd9d1b572",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "(1/2)^n -> 0.",
           "decl": "ZeroParadox.env_tendsto",
           "elaborated_type": "Filter.Tendsto (fun n => (1 / 2) ^ n) Filter.atTop (nhds 0)",
@@ -505822,6 +506398,22 @@
           "run_id": "rc-a900a11d-P-TWRP1-2026-11-25"
         },
         {
+          "blind_reading": "In the history motion no point is self-only; for inhabited entry type none is after replay either; after collapsing all to one point that point is self-only.",
+          "decl": "example@L313",
+          "elaborated_type": "∀ {β : Type}, (¬∃ w, (ZeroParadox.HistoryTree.hist (β ⊕ ℕ)).SelfOnlyAt w) ∧ (∀ (x : β), ¬∃ c, (ZeroParadox.Motion.ofTotal id ⋯ (Relation.Map (ZeroParadox.HistoryTree.hist (β ⊕ ℕ)).step ZeroParadox.HistoryTree.replay ZeroParadox.HistoryTree.replay)).SelfOnlyAt c) ∧ (ZeroParadox.Motion.ofTotal id ⋯ (Relation.Map (ZeroParadox.HistoryTree.hist (β ⊕ ℕ)).step (fun x => ()) fun x => ())).SelfOnlyAt ()",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "f9110659-0b58-58bc-b0b8-3371a1c84274",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 313,
+          "line_sha256": "fd1ff8977b9a1a4bc16ba51c4e984da2cddf005e53467e8ef89fb3dbe576b670",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "A kernel supported on the graph of a function g gives zero mass off g a at every a.",
           "decl": "ZeroParadox.ofFun_kernel_dirac",
           "elaborated_type": "∀ {α : Type u_1} [inst : MeasurableSpace α] (K : ProbabilityTheory.Kernel α α)\n  (g : α → α), ZeroParadox.Subordinate (ZeroParadox.Motion.ofFun g) K → ∀ (a : α), (K a) {g a}ᶜ = 0",
@@ -506444,6 +507036,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-46e18639-PoleWithinEnsemble-2026-11-21"
+        },
+        {
+          "blind_reading": "Zeros on S force the zero binary sequence exactly when S is all of the naturals.",
+          "decl": "example@L188",
+          "elaborated_type": "∀ (S : Set ℕ), (∀ (w : ℕ → Bool), (∀ n ∈ S, w n = false) → w = ⊥) ↔ S = Set.univ",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "f95caf3e-e50f-5ee4-bd9e-fbde0ff9b31e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 188,
+          "line_sha256": "b028dc94dfc27899c9513c228058e3cac4c7feab9d7535b1a1df183ae6145fe6",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "A defined closure of the empty stage set need not be a landing.",
@@ -507516,6 +508124,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8ef2632b-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "A constant sequence with first bit zero is the zero sequence: one reading suffices under constancy.",
+          "decl": "example@L201",
+          "elaborated_type": "∀ {w : ℕ → Bool}, (∀ (n : ℕ), w n = w 0) → w 0 = false → w = ⊥",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "f9f087f7-40f5-538c-9bd7-8dc9fb59c1c7",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 201,
+          "line_sha256": "8532aa85d7efeba7d18c02c3aa17332465ecadc85ed5863b913cfe2a4e0d75e9",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "identity on ℕ StepRaises, 0→0, only 0 enters 0.",
@@ -513102,6 +513726,22 @@
           "run_id": "rc-c8a2c52d-DCBP2-2026-11-18"
         },
         {
+          "blind_reading": "On a one-point set, a motion with its loop is self-only both ways.",
+          "decl": "example@L98",
+          "elaborated_type": "∀ (M : ZeroParadox.Motion Unit), M.step () () → M.SelfOnlyAt () ∧ M.reverse.SelfOnlyAt ()",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "fcabb111-90c0-529d-b571-492f416b7882",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 98,
+          "line_sha256": "2b0e35702a0c55b7faf9f32ef7597272b52d2ec76a63d677af19d5fc55bdcf56",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
+        },
+        {
           "blind_reading": "Boolean negation is not monotone.",
           "decl": "example@L2583",
           "elaborated_type": "¬Monotone fun b => !b",
@@ -514876,6 +515516,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8edea4ab-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "Pushing b and then truncating to zero replays to the same list as the empty log.",
+          "decl": "example@L309",
+          "elaborated_type": "∀ {β : Type} (b : β), ZeroParadox.HistoryTree.replay [Sum.inl b, Sum.inr 0] = ZeroParadox.HistoryTree.replay []",
+          "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+          "id": "fd93d237-f89b-55f4-bc45-e50322144f50",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 309,
+          "line_sha256": "f1ec720b587166f410d70425896322569285e8002ab752de2abfeb4f772ef0db",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3"
         },
         {
           "blind_reading": "Any retraction of the inclusion Option N -> N-infinity is also a section of it.",
@@ -571589,6 +572245,38 @@
           "run_id": "gate-reconstruct-2026-12-26-b6-take-r1",
           "skipped": [],
           "started_utc": "2026-12-26T21:37:50+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "c5ef412e7a679cfd6e3b8ab848ec375ebd3e58b8",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "4db24368f327b809d572f0a0cdd9ab245e29ac1f",
+              "path": "ZeroParadox/Information/ForgetConfirm.lean"
+            },
+            {
+              "git_blob_id": "e6bf0c577a3ba9cebbdfc2f0d51fb33d33e9f1c6",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "eb4ad30816fc6e78851a0bffd06e2133e674c6e5",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-26T22:40:50+00:00",
+          "line_sha256": "79f0ebc166b5df5ba8a167c2522a07c5332a2952bf3525ad0e80685db18c074e",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "391846f53e009ca5da50d79a5e8645ba41c62947",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/391846f53e009ca5da50d79a5e8645ba41c62947.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-26-b6-forget-r3",
+          "skipped": [],
+          "started_utc": "2026-12-26T22:35:34+00:00"
         }
       ],
       "schema_version": "1"
@@ -572269,8 +572957,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8176,
-        "files": 325
+        "declarations": 8247,
+        "files": 326
       },
       "entries": [
         {
@@ -576216,6 +576904,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0393fb23-aee3-4226-ad9d-778cb6eab7e0",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff_subsingleton",
+            "short": "agree_on_imp_eq_iff_subsingleton"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff_subsingleton",
+            "short": "agree_on_imp_eq_iff_subsingleton",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -580491,6 +581216,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "06d2f229-b78a-4165-9c81-17e6507e1460",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar_injective",
+            "short": "polar_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar_injective",
+            "short": "polar_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "06d9c2a0-3119-4396-9f2e-7461525b9898",
           "new": {
             "file": "ZeroParadox/Order/PerspectiveReplication.lean",
@@ -584652,6 +585414,43 @@
             ]
           },
           "reason": "Limit retraction (Abate-Bedford) as the UP leg of a die motion: orbit convergence is finite arrival at a landing or a stage closure, with controls, healed/torn conjugacy and Q2/R instances (ZeroParadox/Multihomed/LimitMotion.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0a4dd71a-db30-4280-9d69-cefe910f5ac8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.germ_return_times",
+            "short": "germ_return_times"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.germ_return_times",
+            "short": "germ_return_times",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -589289,6 +590088,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0e224b65-6718-47b6-aaec-7d6657aeef16",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_int_prod_homeo",
+            "short": "exists_int_prod_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_int_prod_homeo",
+            "short": "exists_int_prod_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -596362,6 +597198,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "1398268a-83db-485c-978a-14ff0dfd148c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.conj_iff",
+            "short": "conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.conj_iff",
+            "short": "conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "13b98ce7-9131-4a76-9cd4-0c3fbc4221dd",
           "new": {
@@ -602123,6 +602996,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "18be820a-8dfd-4193-bdb1-903f4d9b91de",
+          "new": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_geometric_bound_of_ne_zero",
+            "short": "t_iz_geometric_bound_of_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_geometric_bound_of_ne_zero",
+            "short": "t_iz_geometric_bound_of_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "18c13175-872a-4fd9-a7c8-a5d2f8a0b7df",
           "new": {
             "file": "ZeroParadox/State/QubitCHSH.lean",
@@ -604241,6 +605151,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1a86507a-023a-44b1-9ac9-4f7a4eca3ff0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.affine_conj_iff",
+            "short": "affine_conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.affine_conj_iff",
+            "short": "affine_conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1a887c3a-529d-49d0-ba76-bafb15ad68f6",
           "new": {
             "file": "ZeroParadox/Order/Snap.lean",
@@ -606010,6 +606957,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1bf73d80-537d-45b2-9110-c93da7b92e88",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.pow_prime_pow_mem_oneModPow",
+            "short": "pow_prime_pow_mem_oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.pow_prime_pow_mem_oneModPow",
+            "short": "pow_prime_pow_mem_oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1c03f7f7-6861-4276-a4b5-a76c9a85e552",
           "new": {
             "file": "ZeroParadox/Valuation/LocalTowers.lean",
@@ -606409,6 +607393,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1c71ee3c-e174-47fd-ac2e-7b01901cfec8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_one_add_pow_prime_pow",
+            "short": "exists_one_add_pow_prime_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_one_add_pow_prime_pow",
+            "short": "exists_one_add_pow_prime_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -611351,6 +612372,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "210750a1-487e-47e8-a117-783fa9d466df",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.eq_one_of_forall_mem_oneModPow",
+            "short": "eq_one_of_forall_mem_oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.eq_one_of_forall_mem_oneModPow",
+            "short": "eq_one_of_forall_mem_oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "210843b5-5ed1-40e5-bd47-0a83cdfad954",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -615599,6 +616657,43 @@
             ]
           },
           "reason": "givens-r1: ruling 86 (a) native absolute value (discrete vs dense value group) and order-relativity control; (b) real halving return",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "25232340-2612-433b-b1b2-7943c5edba87",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_coset_homeo",
+            "short": "exists_coset_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_coset_homeo",
+            "short": "exists_coset_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -621208,6 +622303,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2961f167-f0ed-4907-9cfc-e6ff052fdfdd",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_iff",
+            "short": "not_reverse_selfOnlyAt_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_iff",
+            "short": "not_reverse_selfOnlyAt_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "29668f64-5120-4576-a9f2-68759deb6230",
           "new": {
             "file": "ZeroParadox/Settheory/HypersetOrder.lean",
@@ -624045,6 +625177,43 @@
             ]
           },
           "reason": "GraphBisim round-1 gate fold-in: Same is symmetric/transitive; wfPart zeroStar = wfPart one; no map recovers the input",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2c522d21-3c1d-49c3-9b3b-17487af5c46d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.germ_conj_iff",
+            "short": "germ_conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.germ_conj_iff",
+            "short": "germ_conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627659,6 +628828,43 @@
             ]
           },
           "reason": "One flip exchanging two dyadic solenoids in the 3-sphere (TwoSolenoids.lean, 2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2f2f7429-1e85-4f86-b8c0-db1baac31306",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.unit_ne_zero",
+            "short": "unit_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.unit_ne_zero",
+            "short": "unit_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -632012,6 +633218,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "32e0aae1-8460-4c44-9c9e-b9e269e81b28",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow_one",
+            "short": "mem_oneModPow_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow_one",
+            "short": "mem_oneModPow_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "32e3a177-9746-49b0-8e78-2a228e539c7c",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -632593,6 +633836,43 @@
             ]
           },
           "reason": "Ruling 280 (a): universe-zoom probe landed (UniverseZoom.lean). Below Ordinal.univ a copy of the lower level, one succ over it leaves every copy; lift commutes with omega-power and fixes epsilon-zero; roleAbove gives epsilon-zero at {0} and univ at the range of lift (H-ONE-MOVE, ordinal instance) (2026-11-15).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "33714c2f-e355-4e73-9d79-04d3bf8d49f0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow",
+            "short": "oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow",
+            "short": "oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -633257,6 +634537,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "34199970-2a3a-4838-88fb-9eacda88d610",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_closure_zpowers_homeo",
+            "short": "exists_closure_zpowers_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_closure_zpowers_homeo",
+            "short": "exists_closure_zpowers_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -635782,6 +637099,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "36791f52-0ae2-4285-b7db-e7829ff2044d",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceiling_reachedOnlyFromItself_iff",
+            "short": "ceiling_reachedOnlyFromItself_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceiling_reachedOnlyFromItself_iff",
+            "short": "ceiling_reachedOnlyFromItself_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "367d536c-6075-4c57-ab56-c08effee6a92",
           "new": {
@@ -636030,6 +637384,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "36baa2cd-3642-4f4c-aa43-8aa3aa241baf",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpenEmbedding_polar",
+            "short": "isOpenEmbedding_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpenEmbedding_polar",
+            "short": "isOpenEmbedding_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637424,6 +638815,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "380b57b3-42ba-41f1-9b32-64de996af24e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_polar",
+            "short": "extendZero_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_polar",
+            "short": "extendZero_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -648238,6 +649666,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "418fd60c-4d74-4a49-ae9e-95fbd3ad96c8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_one_add_pow_prime",
+            "short": "exists_one_add_pow_prime"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_one_add_pow_prime",
+            "short": "exists_one_add_pow_prime",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "41903655-622c-4eed-b666-d8c3345eded5",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoSolenoids.lean",
@@ -654381,6 +655846,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "46e8add5-06b2-404c-8174-056c0569459a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padicInt_pow_sub_tendsto_zero",
+            "short": "padicInt_pow_sub_tendsto_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padicInt_pow_sub_tendsto_zero",
+            "short": "padicInt_pow_sub_tendsto_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -668254,6 +669756,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "521a32da-3f52-49a8-9b1a-090507a24dfb",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.dependsOn_eq_iff_subsingleton",
+            "short": "dependsOn_eq_iff_subsingleton"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.dependsOn_eq_iff_subsingleton",
+            "short": "dependsOn_eq_iff_subsingleton",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "521ff82a-4093-4569-8e5a-efe8a613301c",
           "new": {
             "file": "ZeroParadox/State/QubitDie.lean",
@@ -671312,6 +672851,43 @@
             ]
           },
           "reason": "CnfLogFibres § IV link items (Tim ruling D-1201-13, 2026-12-01): the converse log ω e = e ↔ ω ^ e = e for e ≠ 0, and the floor-0 bridge from § IV to §§ I-III (nfp (ω^·) (succ 0) = ε₀, omegaTowerAbove 0 n = omegaTower (n+1), cellLogDepth 0 = cnfLogDepth, cnf_log_encode = 2 ^ cellLogDepth 0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5526430b-fd8e-4196-8f25-cfaf707cc313",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_no_intertwiner",
+            "short": "translation_no_intertwiner"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_no_intertwiner",
+            "short": "translation_no_intertwiner",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -674561,6 +676137,43 @@
             ]
           },
           "reason": "QubitSign: rotation matrix from cosine and sine, Hadamard as rotation times reflection, plane chart of rot4 with controls (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "57d7e92c-470f-4511-9623-2935a6a53eda",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar_ne",
+            "short": "polar_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar_ne",
+            "short": "polar_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -677921,6 +679534,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5a89e741-19eb-484a-8c85-b63c7286d042",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.strictIso_selfOnlyAt_iff",
+            "short": "strictIso_selfOnlyAt_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.strictIso_selfOnlyAt_iff",
+            "short": "strictIso_selfOnlyAt_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5a8e3b26-ac7b-48e4-b042-6b8c8ef9f130",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -678909,6 +680559,43 @@
             ]
           },
           "reason": "Adjoint template landed in Order/AdjointTemplate.lean: no upper adjoint when the least element moves (and dual), inflationary map and upper adjoint share fixed points, descent and climb land in finitely many steps on well-founded carriers, injective climb never lands, lower adjoints on a well-order; controls jumpR on R and round_gc",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5b7157c8-1300-4d3e-b86a-036eee999516",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orderOf_toZMod_dvd_of_return",
+            "short": "orderOf_toZMod_dvd_of_return"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orderOf_toZMod_dvd_of_return",
+            "short": "orderOf_toZMod_dvd_of_return",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -693403,6 +695090,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "67d94078-3bcf-4c8f-b404-9357aeeba85c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.germ_return_times_iff",
+            "short": "germ_return_times_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.germ_return_times_iff",
+            "short": "germ_return_times_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "67dee84e-502b-4f96-ab2b-1c95107fb213",
           "new": {
@@ -694717,6 +696441,43 @@
             ]
           },
           "reason": "Die: orthogonal projection as a motion; UpOrthogonal premise, landings determine UP with it, oblique control without it, StrictIso blind to the angle (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "69488931-d780-4577-9441-896f942b4094",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_closure_fst_homeo",
+            "short": "exists_closure_fst_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_closure_fst_homeo",
+            "short": "exists_closure_fst_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -699728,6 +701489,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6da8ce3e-046a-4935-9f9f-dbf1d4fedced",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.norm_polar",
+            "short": "norm_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.norm_polar",
+            "short": "norm_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6dab7a77-9c8b-40e7-8cdd-96ff9121814c",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
@@ -703944,6 +705742,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "71fe825a-c283-4528-ad3a-3e93e460a97e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpen_closure_zpowers",
+            "short": "isOpen_closure_zpowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpen_closure_zpowers",
+            "short": "isOpen_closure_zpowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -715602,6 +717437,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7c473488-6da7-4a5b-9906-94c8bbdf20e4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_extendZero",
+            "short": "extendZero_extendZero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_extendZero",
+            "short": "extendZero_extendZero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7c485e9c-7300-4fc2-8d3a-f55208f7c46c",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -720501,6 +722373,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "803d4237-13e1-4e0a-a9c9-6d27b5332275",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.complementIso",
+            "short": "complementIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.complementIso",
+            "short": "complementIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "803d4f38-be92-4ef4-989c-e00ff27273d1",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -723842,6 +725753,45 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "830c02e4-e8ce-4e63-b637-e75e9ead10e5",
+          "new": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_h_bound_of_tracksDepth",
+            "short": "t_iz_h_bound_of_tracksDepth"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_h_bound_of_tracksDepth",
+            "short": "t_iz_h_bound_of_tracksDepth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -728731,6 +730681,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "873f68d6-4a55-456d-81ec-9da9a0ec810b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_homeo_of_orderOf_eq",
+            "short": "exists_homeo_of_orderOf_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_homeo_of_orderOf_eq",
+            "short": "exists_homeo_of_orderOf_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "874dd6de-c471-4d69-9cff-a427ecab32ed",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -730251,6 +732238,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "888a9ff7-8401-47f3-a639-0f759dc23dd3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow",
+            "short": "mem_oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow",
+            "short": "mem_oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "889f7787-5882-4f2b-abb1-af7dc5ae60c1",
           "new": {
             "file": "ZeroParadox/Order/HistoryTip.lean",
@@ -730570,6 +732594,43 @@
             ]
           },
           "reason": "PadicBallWave: ball integrals of every additive character of Z_p (general subgroup form), the paChar level, and continuous characters factor through paChar (2026-11-21).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "88fd93aa-5b5c-4403-b7d6-22d406b24c05",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_dvd_sub_natCast_mul",
+            "short": "exists_dvd_sub_natCast_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_dvd_sub_natCast_mul",
+            "short": "exists_dvd_sub_natCast_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -740057,6 +742118,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "917552d4-b249-4aa1-81d0-6ea7b4e3761f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_separating_times",
+            "short": "exists_separating_times"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_separating_times",
+            "short": "exists_separating_times",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9182c661-fe9b-435a-ad2f-b4e904d88dba",
           "new": {
             "file": "ZeroParadox/Information/FinSuppHaar.lean",
@@ -748722,6 +750820,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "985f0faa-3de9-4011-8958-61300bcb7eda",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow_anti",
+            "short": "oneModPow_anti"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow_anti",
+            "short": "oneModPow_anti",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9861f358-c77e-4897-99b2-adad3847e719",
           "new": {
             "file": "ZeroParadox/Category/LawvereTaboo.lean",
@@ -748893,6 +751028,43 @@
             ]
           },
           "reason": "BendDie order ladder of turns; TwoAdicBend landing set at 0 and infinity, roots of unity of Q_2",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "986c5358-a941-4c25-83f6-9c809bcf2d71",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.continuous_extendZero",
+            "short": "continuous_extendZero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.continuous_extendZero",
+            "short": "continuous_extendZero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -752317,6 +754489,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9af7b758-1f92-4b54-933d-27fdeffe14df",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.conj_two",
+            "short": "conj_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.conj_two",
+            "short": "conj_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9aff295b-1a06-400e-aa22-e6ae6504e4ce",
           "new": {
             "file": "ZeroParadox/Order/DieJoints.lean",
@@ -754076,6 +756285,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9c9a29b2-96e4-4dcf-a8b9-c119429804d7",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_oneModPow_subset",
+            "short": "exists_oneModPow_subset"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_oneModPow_subset",
+            "short": "exists_oneModPow_subset",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -762616,6 +764862,45 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a4043bca-d824-4724-bfd7-2362d716d947",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.shift_selfOnlyAt_iff",
+            "short": "shift_selfOnlyAt_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.shift_selfOnlyAt_iff",
+            "short": "shift_selfOnlyAt_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -773247,6 +775532,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ad81dfff-d4ab-4c4b-835b-36da3d9ca470",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.germ_orbit_eq",
+            "short": "germ_orbit_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.germ_orbit_eq",
+            "short": "germ_orbit_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ad832c5d-2800-49d3-9db9-151afdd66c94",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -777399,6 +779721,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b083fa49-f26d-40fd-a66b-6ec7f263fc94",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.swap_mem_closure_zpowers",
+            "short": "swap_mem_closure_zpowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.swap_mem_closure_zpowers",
+            "short": "swap_mem_closure_zpowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -784489,6 +786848,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b6733ad5-2a6a-4a05-8b9b-bf74524ba33d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_not_conj",
+            "short": "translation_not_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_not_conj",
+            "short": "translation_not_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b679515a-5ea6-4181-834a-885e219c80e8",
           "new": {
             "file": "ZeroParadox/Computability/OmegaRole.lean",
@@ -784660,6 +787056,43 @@
             ]
           },
           "reason": "The Henon map over the 2-adic numbers (HenonTwo.lean, 2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b6a9f9d8-4e45-41d5-980e-1e84c2682dd1",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.halving_reverse_no_limit_role",
+            "short": "halving_reverse_no_limit_role"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.halving_reverse_no_limit_role",
+            "short": "halving_reverse_no_limit_role",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -795113,6 +797546,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bf987a60-9bb5-4d71-85ad-4fa84b19a33a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow_le_closure_zpowers",
+            "short": "oneModPow_le_closure_zpowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow_le_closure_zpowers",
+            "short": "oneModPow_le_closure_zpowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bfa1ae5c-ed6d-4e73-8f0b-9c3e0b96c91d",
           "new": {
             "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
@@ -798854,6 +801324,43 @@
             ]
           },
           "reason": "Land the local-bottom probe (Tim 2026-12-01, criterion D-1201-13): CnfLogFibres § V, one log ω step is infinite-to-one, its fixed points (0 of Ordinal and the epsilon numbers) absorb exactly their cells; LogStepPoles reads it through ExecutionPoles.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c2a82a31-8529-4c1b-8ad1-3b5d326580ab",
+          "new": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_norm_le_of_valuation_strict",
+            "short": "padic_norm_le_of_valuation_strict"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_norm_le_of_valuation_strict",
+            "short": "padic_norm_le_of_valuation_strict",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -809375,6 +811882,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cb632213-cd30-45ed-bd7a-d601bf63355a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_conj",
+            "short": "translation_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_conj",
+            "short": "translation_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cb647618-67c2-440e-8e37-ab99b86fd958",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -809509,6 +812053,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cb7a15f4-ce96-4563-baf0-b63e7e7b4898",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.scaleConj_int_iff",
+            "short": "scaleConj_int_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.scaleConj_int_iff",
+            "short": "scaleConj_int_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -810100,6 +812681,43 @@
             ]
           },
           "reason": "Dial § XV + Givens (Tim 2026-11-28, key/keyway/tolerance): bands of Int.log 2 (fibres of Mathlib's Galois coinsertion Int.zpowLogGi); 2-adic norms on the left ends (rounding = valuation); § XIII gaps = bands minus left end; no first step off bottom of WithBot Int.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cbfdcab0-736c-421d-bf3f-c348b45b9136",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_zero",
+            "short": "extendZero_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_zero",
+            "short": "extendZero_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -814089,6 +816707,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cef6cd65-6931-495a-a903-e8426550c4ca",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.orderOf_eq_of_scaleConj",
+            "short": "orderOf_eq_of_scaleConj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.orderOf_eq_of_scaleConj",
+            "short": "orderOf_eq_of_scaleConj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cf1c51c8-5b63-4ceb-9963-089152f55d83",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -816263,6 +818918,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "d0c5066b-8188-4c64-8446-32f8e465a713",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.scaleConj_iff",
+            "short": "scaleConj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.scaleConj_iff",
+            "short": "scaleConj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "d0c67aea-32b3-4cbb-8b8c-af3ff2f8ece7",
           "new": {
@@ -817817,6 +820509,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d2366d99-b822-4e8e-9909-108824f73934",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar",
+            "short": "polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar",
+            "short": "polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d23ed130-66cd-4346-a3d5-12185281b0e1",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -817877,6 +820606,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d25041c3-1734-4471-9f40-b3eb8a435cb3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.zpow_near_one_transfer",
+            "short": "zpow_near_one_transfer"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.zpow_near_one_transfer",
+            "short": "zpow_near_one_transfer",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -819912,6 +822678,43 @@
             ]
           },
           "reason": "Hyperset/die round-1 fold-in: restated on two nodes and renamed from empty_cell_not_principal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d3ca2d50-a70b-49a5-9c71-7290c29109e3",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_reachedOnlyFromItself_preorder_control",
+            "short": "floor_reachedOnlyFromItself_preorder_control"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_reachedOnlyFromItself_preorder_control",
+            "short": "floor_reachedOnlyFromItself_preorder_control",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -823777,6 +826580,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d73ab9bd-343a-43c9-9788-5062d3f72c65",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOfFinOrder_of_homeo",
+            "short": "isOfFinOrder_of_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOfFinOrder_of_homeo",
+            "short": "isOfFinOrder_of_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d73e6156-dcfa-42d2-b052-dae5bab9494d",
           "new": {
             "file": "ZeroParadox/Category/RoundingDie.lean",
@@ -824982,6 +827822,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d820b59e-dffa-4932-954b-84bd0d37cb69",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpen_oneModPow",
+            "short": "isOpen_oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpen_oneModPow",
+            "short": "isOpen_oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -826310,6 +829187,43 @@
             ]
           },
           "reason": "Land CnfLogFibres (2026-11-30 probe): fibres of cnfLogDepth are the tower intervals; cnfRank = cnfLogDepth + 1; cnf_log_encode not injective, no left inverse; retraction onto the tower.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d927be9f-ab96-46c5-8693-7d5626e4429e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow_iff_norm",
+            "short": "mem_oneModPow_iff_norm"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow_iff_norm",
+            "short": "mem_oneModPow_iff_norm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -831334,6 +834248,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dd21513f-7699-4860-93c3-f5a6a9c02fd8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero",
+            "short": "extendZero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero",
+            "short": "extendZero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dd248c26-7fb2-4b9c-9c79-bc1b862af3d9",
           "new": {
             "file": "ZeroParadox/Order/HistoryTip.lean",
@@ -832441,6 +835392,43 @@
             ]
           },
           "reason": "New file GraphBisim.lean: finite membership graphs, Aczel bisimulation, dropLoops (control) vs wfPart (bisimulation-invariant), Omega/empty/zero-star/one/two-cycle examples",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "de1bbf5b-dcbf-495a-9d63-27ec32889c80",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.le_ediv_of_abs_mul_le",
+            "short": "le_ediv_of_abs_mul_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.le_ediv_of_abs_mul_le",
+            "short": "le_ediv_of_abs_mul_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -845425,6 +848413,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e85911b9-bcb2-4924-9dbf-167143e124d9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_polar",
+            "short": "exists_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_polar",
+            "short": "exists_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e862204b-e9b5-4b9a-9051-6e28108b629e",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -851038,6 +854063,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "eca55350-35b2-47f2-b32f-b81e6f9a8891",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.reverse_const_true_control",
+            "short": "reverse_const_true_control"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.reverse_const_true_control",
+            "short": "reverse_const_true_control",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "eca7406a-860d-4119-8de6-6367b43ed5a1",
           "new": {
             "file": "ZeroParadox/Ordinal/DyadicCollapse.lean",
@@ -851280,6 +854342,43 @@
             "role": []
           },
           "reason": "ninf-retraction-1030: the round trip through ofOption: a left inverse is a right inverse (Escardó's density lemma), hence LPO; LPO data gives NInf ≃ Option ℕ; ofOption onto iff LPO; the round trip as a motion on Option ℕ ⊕ NInf (Die § XXIII); Tim ruling 2026-10-30",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ece46c83-4195-4fa0-9ddb-0d81f7dda1e7",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orderOf_toZMod_eq_of_return",
+            "short": "orderOf_toZMod_eq_of_return"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orderOf_toZMod_eq_of_return",
+            "short": "orderOf_toZMod_eq_of_return",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -854641,6 +857740,43 @@
             ]
           },
           "reason": "Land RoundingDie (2026-11-30 probe): rounding R onto Z and free-group word reduction as die UP legs; nearest rounding outside the nucleus class; same landings, different collapses; non-idempotent controls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ef4ef0d5-2ff6-4ccc-9b98-a921813082ca",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.factPrimeFive",
+            "short": "factPrimeFive"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.factPrimeFive",
+            "short": "factPrimeFive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -858300,6 +861436,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f2c2b5bf-303a-4626-9525-6c3f92098780",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.natCast_prime_ne_zero",
+            "short": "natCast_prime_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.natCast_prime_ne_zero",
+            "short": "natCast_prime_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f2d5ab25-10cc-469c-9fe8-072051efad63",
           "new": {
             "file": "ZeroParadox/Order/HistoryTree.lean",
@@ -859030,6 +862203,43 @@
             ]
           },
           "reason": "HenonTwo: cycles of length twelve and three (2026-12-25)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f3579358-3a8f-4379-b53b-65f13e8823b0",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_reachedOnlyFromItself_iff",
+            "short": "floor_reachedOnlyFromItself_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_reachedOnlyFromItself_iff",
+            "short": "floor_reachedOnlyFromItself_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -863066,6 +866276,43 @@
             ]
           },
           "reason": "New lemma: backward spreading of bottom along a decoration path (APG.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f6b6a433-5789-4e45-a178-fac2caa0e3c5",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.selfOnlyAt_of_reverse_ofFun",
+            "short": "selfOnlyAt_of_reverse_ofFun"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.selfOnlyAt_of_reverse_ofFun",
+            "short": "selfOnlyAt_of_reverse_ofFun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -869893,6 +873140,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "fc5ae605-8f9b-4a0a-a3ea-c695f48d9a75",
+          "new": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_tendsto_zero_of_valuation_strict",
+            "short": "padic_tendsto_zero_of_valuation_strict"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padic_tendsto_zero_of_valuation_strict",
+            "short": "padic_tendsto_zero_of_valuation_strict",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "fc617f9f-a4d7-486e-b675-923a30a4c45c",
           "new": {
             "file": "ZeroParadox/Valuation/PadicWavelet.lean",
@@ -870326,6 +873612,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fca8758c-0ea0-4c33-8267-a3398dd2c308",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orderOf_toZMod_eq_of_germ",
+            "short": "orderOf_toZMod_eq_of_germ"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orderOf_toZMod_eq_of_germ",
+            "short": "orderOf_toZMod_eq_of_germ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
           "verify": {
             "axioms": null,
             "sorry_free": null
