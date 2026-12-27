@@ -28,8 +28,8 @@ the same condition on `a` and `b` decides both.
 - § IV. The classification on `ℚ_[p]` (`conj_iff`) and on `OnePoint ℚ_[p]` (`scaleConj_iff`); for integers,
   `scaleConj_int_iff`; at `p = 2`, any two units that are not roots of unity (`conj_two`); the affine maps
   `x ↦ a x + c` (`affine_conj_iff`). The "only if" half holds for any two nonzero elements of `ℤ_[p]`, roots of unity
-  and multiples of `p` included (Mathlib's `orderOf` is 0 at an element of infinite order, and in `ZMod p` at 0 only,
-  the `example` after the theorem) (`orderOf_eq_of_scaleConj`), by the lemma `orderOf_toZMod_eq_of_return` of
+  and multiples of `p` included (`orderOf_eq_of_scaleConj`). Mathlib's `orderOf` is 0 at an element of infinite order, and in
+  `ZMod p` at 0 only: the `example` after the theorem. The proof is by the lemma `orderOf_toZMod_eq_of_return` of
   `TwoAdicBend.lean`, which `residue_order_invariant` uses too. The same condition decides conjugacy by a local
   homeomorphism at `0` of `ℚ_[p]` (`germ_conj_iff`). Multipliers of norm other than 1:
   `ZeroParadox/Multihomed/ContractingMultiplierConj.lean`.

@@ -45,7 +45,7 @@ a defined first-class operation. The resulting structure has two special element
 
 **The ZP Conjecture, in two halves; §VIII holds the canonical statement.** *Construction, proved:*
 any commutative semiring with a multiplicative submonoid gives a wheel, Carlström 2001:11's wheel of
-fractions (pp. 4-5, 10), formalized as `instWheel` (`ZeroParadox/Algebra/WheelFrac.lean`).
+fractions (printed p. 22; for rings, pp. 4-5), formalized as `instWheel` (`ZeroParadox/Algebra/WheelFrac.lean`).
 *Pinning, open:* as stated in §VIII.
 
 **Structural alignment (not proof):**
@@ -54,7 +54,7 @@ fractions (pp. 4-5, 10), formalized as `instWheel` (`ZeroParadox/Algebra/WheelFr
 - In ZFC⁻ + AFA: the Quine atom `⊥ = {⊥}` is admitted as the unique x with x = {x} (Aczel 1988, p. 19)
 - In wheel theory: /0 is a first-class defined element — the 0/∞ exchange is a defined operation
 
-**The gap:** Derivation requires semiring structure not present in the current ZP typeclasses.
+**The gap:** the construction uses a semiring structure, which the current ZP typeclasses do not carry.
 `WheelValuationStructure` (§VII) is the intended bridge, and §VII-b is the NO-GO gauge showing it is
 degenerately inhabited and so constrains nothing on its own. See §VIII for the full status.
 
@@ -75,9 +75,8 @@ Status: Sorry-free. Construction half proved: `instWheel` (`ZeroParadox/Algebra/
 (`Classical.choice`-free, `[propext, Quot.sound]`). Pinning half open: §VIII anchors it, with no
 theorem object. §VII defines WheelValuationStructure — the bridge typeclass: a commutative ring +
 multiplicative valuation, with val(0) = ⊤ pinning the special element (motivated by the ZFC⁻ + AFA
-Quine atom `⊥ = {⊥}`; nothing in the Lean derives it from the Quine atom). `instWheel` takes the ring
+Quine atom `⊥ = {⊥}`; nothing in the Lean derives it from the Quine atom). `instWheel` takes the semiring
 as an input, so it does not prove the pinning half (§VIII); §VI checks the identification on `ZPWheelElem` only.
-See notes/wheel_conjecture_proof_gap_2026-05-31.md for the original three-tier diagnosis.
 -/
 
 namespace ZeroParadox
@@ -610,17 +609,17 @@ theorem zpw_top_val_iff_inv_is_inf (x : ZPWheelElem) :
     `scale : L → L` (a unary endomorphism, "multiply by p"), not a binary product.
     WheelValuationStructure closes this gap by adding ring structure explicitly.
 
-    **From a commutative ring + multiplicative submonoid, the wheel of fractions construction**
+    **From a commutative semiring + multiplicative submonoid, the wheel of fractions construction**
       ⊙_S L = (L × L) / ≡_S   where   (a,b) ≡_S (c,d)  iff  ∃ s s' ∈ S, s·a = s'·c ∧ s·b = s'·d
     (the submonoid-quotient relation; naive cross-multiplication `a·d = b·c` is *not* an
-    equivalence on a general commutative ring — transitivity fails without cancellation)
+    equivalence on a general commutative semiring — transitivity fails without cancellation)
     yields a Wheel instance where:
       - wzero  = [0, 1]          — the zero that winv sends to ∞ = [1, 0]
       - winv([a, b]) = [b, a]    — involution is pair-swap
-      - wmul([a,b],[c,d]) = [a·c, b·d] — inherited from ring multiplication
-    The wheel axioms (Carlström Def 1.1) follow from the ring axioms on L plus the submonoid structure of S.
+      - wmul([a,b],[c,d]) = [a·c, b·d] — inherited from the multiplication of L
+    The wheel axioms (Carlström Def 1.1) follow from the semiring axioms on L plus the submonoid structure of S.
     This construction is formalized in `ZeroParadox/Algebra/WheelFrac.lean` (`instWheel`). It takes
-    the ring as an input, so it proves the §VIII conjecture's construction half and not its pinning
+    the semiring as an input, so it proves the §VIII conjecture's construction half and not its pinning
     half. -/
 -- [ZP-CUSTOM] incomparable with: Mathlib `AddValuation A ℕ∞` (RingTheory/Valuation/Basic.lean) | reason:
 -- INCOMPARABLE, not ordered — it drops `map_one'` AND the ultrametric `map_add_le_max'`, so it is not a
@@ -820,8 +819,8 @@ without a cycle) has `instWheel`, any commutative semiring with a submonoid `S` 
 `zpw_top_val_iff_inv_is_inf` (§VI) ties val = ⊤ to the element the inverse sends to ∞. "Infinitudes of
 zero" closes the IDENTIFICATION gap, leaving `wvs_val 0 = ⊤` an assumed field (§VII), recoverable from
 `wvs_val_mul` once some element has valuation other than `0` (the `example`s after
-`nondegenerate_iff_map_one`). It does not supply the ring: `scale` is unary and `wmul` binary, so semiring
-structure is the missing hypothesis (`WithTop L` + `selfApp` does not close it). See § VII-b. -/
+`nondegenerate_iff_map_one`). It does not supply the semiring: `scale` is unary and `wmul` binary, and a
+commutative semiring is a sufficient input (`instWheel`), not shown to be a necessary one. See § VII-b. -/
 
 -- ============================================================
 -- § IX. Purity Check

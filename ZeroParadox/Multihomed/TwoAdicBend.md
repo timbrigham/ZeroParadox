@@ -65,7 +65,7 @@ equates a point of one with a point of another.
   contracting and repelling iff it is expanding (`scale_zero_classification`); `∞` the reverse,
   derived by transport through `onePointInvHomeo` (`scale_infty_classification`); for `‖c‖ = 1`,
   neither `0` of `K` (`tb_zero_not_attracting_of_norm_one`, `tb_zero_not_repelling_of_norm_one`)
-  nor `∞` (`scale_infty_neither_of_norm_one`) is attracting or repelling. `conj_swaps_poles`:
+  nor `∞` (`scale_infty_neither_of_norm_one`) is attracting or repelling. `conj_swaps_poles`, over any normed field:
   every homeomorphism conjugating an expanding multiplier to a contracting one exchanges `0` of `K` and `∞`. Instances, one per
   carrier: `×2` on `OnePoint ℂ` (`complex_two_poles`, `1 < ‖2‖`) and `×2` on `OnePoint ℚ_[2]`
   (`padic_two_poles`, `‖2‖ < 1` in `ℚ_[2]`), with the attracting and repelling roles of `0` and `∞`
@@ -86,7 +86,8 @@ equates a point of one with a point of another.
   `Reading:` the 2-adic chart has, among multiplier maps, no turn other than the flip `×(-1)`.
 - § IX. Return times. If `×c` and `×d` are conjugate on `OnePoint K` and `c ^ t n → 1`, then
   `d ^ t n → 1` (`scaleConj_return_times`, one way). For integers nonzero in `ℚ_[p]`, conjugate
-  multipliers have equal order mod `p` (`residue_order_invariant`); the converse fails, by 1 and 6 at `p = 5` (the
+  multipliers have equal order mod `p` (`residue_order_invariant`; Mathlib's `orderOf`,
+  which is 0 at a multiple of `p`); the converse fails, by 1 and 6 at `p = 5` (the
   `example` after `tbFactPrimeFive`), and holds for integers prime to `p` other than 1 and `-1`
   (`UnitMultiplierConj.scaleConj_int_iff`, `ZeroParadox/Multihomed/UnitMultiplierConj.lean`). On `ℚ_[5]`,
   `4 ^ (2 * 5 ^ n) → 1` while `2 ^ (2 * 5 ^ n) → -1` (`q5_four_pow_tendsto`, `q5_two_pow_tendsto`), so
@@ -132,8 +133,9 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   `ZeroParadox/Multihomed/UnitMultiplierConj.md`, Sources. Proposition 7.6, p. 27, makes one map, tangent to the identity
   at 0, conjugate near 0 to `L_b` for every `b` in `ℤ_p^×` not a root of unity, so to both `L_2` and `L_4` on
   `ℚ_5`. It and `orderOf_toZMod_eq_of_germ` do not agree on that pair (`q5_no_germ_two_four`).
-  None of this concerns their statement that `L_2` and `L_4` are not lipeomorphically equivalent, the
-  root-of-unity statement, or Proposition 7.1. No correction located
+  `q5_no_germ_two_four` agrees with their statement that `L_2` and `L_4` are not lipeomorphically equivalent, and implies it, a
+  lipeomorphic equivalence being a homeomorphic one. Proposition 7.1, for one prime and without its exponent, is
+  `contraction_conj_iff`, above. No correction located
   as of 2026-12-25, searched as follows: the arXiv listing (v1 only); OpenAlex, for a journal version
   and for the titles of citing works. The null is uninformative.
 - A. H. Fan and Y. Fares, "Minimal subsystems of affine dynamics on local fields", Arch. Math. 96 (2011), 423–434,
@@ -191,7 +193,9 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   elliptic or loxodromic g is g(z) = (a/d)z) and Proposition 3.4 (two
   non-identity p-adic Möbius maps "are conjugate if and only if trace(f) = trace(g)"). That is
   algebraic conjugacy by a Möbius map in `PSL(2, ℂ_p)` on `P¹(ℂ_p)`, not a topological
-  classification on `OnePoint ℚ_[2]`.
+  classification on `OnePoint ℚ_[2]`. A topological one, for the maps with north-south dynamics on the Cantor space, is
+  J. Epperlein and T. Meyerovitch, arXiv:2009.09221v2, Proposition 6.2, p. 18, who credit G. Levitt; how multipliers of norm
+  other than 1 fit it is in `ZeroParadox/Multihomed/ContractingMultiplierConj.md`, Sources.
 - Corpus: `lmScale`, `lmHomeoIsoOfConj`, `lm_onePointInv_conj_scale`
   (`ZeroParadox/Multihomed/LimitMotion.lean`), `onePointInvHomeo`, `rInv`
   (`ZeroParadox/Valuation/RiemannSphere.lean`), `bend_conj_conj` (`BendDie.lean`). Mathlib:

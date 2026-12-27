@@ -22,8 +22,8 @@ Formal Overview names.
 
 **Status: complete.** Fully `sorry`-free: `≡_S` is an equivalence, the five operations are well-defined
 on the quotient, every axiom of the ZP `Wheel` typeclass holds (a faithful encoding of Carlström's
-8-axiom Def 1.1, with his two commutative-monoid axioms unbundled), and `inf_ne_bot` holds given
-`0 ∉ S`. Both `instWheel` and `inf_ne_bot` are `Classical.choice`-free (`[propext, Quot.sound]`).
+8-axiom Def 1.1, with his two commutative-monoid axioms unbundled), and `inf_ne_bot` says
+`wheelInf ≠ wheelBot` exactly when `0 ∉ S`. Both `instWheel` and `inf_ne_bot` are `Classical.choice`-free (`[propext, Quot.sound]`).
 
 ## The involutive fork, and why it does NOT unify with the ordered μ/ν fork
 
@@ -69,8 +69,9 @@ degenerates.** So this is not a weaker form of one implication; it is a differen
 statement off a shared hypothesis. Do not present the collapse as a framework finding.
 
 His remark that *"Clearly, 0 can't be inverted unless 0 ∈ S, but if that is the case, then ∼_S is the
-improper relation, so that `A × S/ ∼_S` is trivial"* (PDF p. 6, printed p. 4) motivates
-`wheelFrac_fork_open`'s `0 ∉ S` hypothesis. Two points on that quotation. It is stated there of the
+improper relation, so that `A × S/ ∼_S` is trivial"* (PDF p. 6, printed p. 4) is the
+source of the condition `0 ∉ S` in `wheelFrac_fork_open` and `inf_ne_bot`, which here is necessary and
+sufficient. Two points on that quotation. It is stated there of the
 *ordinary* ring of fractions `A × S/∼_S` — the object named inside the quote — with the corresponding
 **wheel** statement a separate sentence (PDF p. 7, printed p. 5): *"unless 0 ∈ S, but then ≡_S is
 improper and `⊙_S A` is trivial"* — where what is improper is again a RELATION, the wheel congruence
@@ -84,6 +85,13 @@ commutative semiring — so "Carlström's" here means that general form. This fi
 that generality (`[CommSemiring A]` in `ZeroParadox/Algebra/WheelFrac.lean`). The quotations and the
 full credit chain are in `ZeroParadox/Algebra/Wheel.lean`
 § "Lineage" (the `Wheel` class docstring).
+
+Another Lean development of wheels, after Carlström 2004:
+[YanYablonovskiy/AlgebraicWheelTheory](https://github.com/YanYablonovskiy/AlgebraicWheelTheory)
+at commit `abf216a066284cb64591a36632a5cc1d35dc9454`, `AlgebraicWheelTheory/Basic.lean`, read, not built. It defines a class `Wheel`
+(an additive and a multiplicative commutative monoid with a unary division), shows that several collapses are equivalent to
+triviality (`triv_tfae`), and builds, inside a wheel, the semiring of the elements `x` with `0 * x = 0`, a commutative group,
+and modules over a wheel. The wheel of fractions is not in that file.
 
 ## Standard names for what is written by hand
 

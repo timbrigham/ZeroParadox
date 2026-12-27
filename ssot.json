@@ -1219,6 +1219,22 @@
           "run_id": "rc-27b90a3d-r2-DIEP4-2026-11-22"
         },
         {
+          "blind_reading": "definition; the inverse of zero. []",
+          "decl": "ZeroParadox.wheelInf",
+          "elaborated_type": "{W : Type u_1} → [ZeroParadox.Wheel W] → W",
+          "git_blob_id": "5ede30d942e4e01936b601610c3e6c1e7be237a8",
+          "id": "0086aa80-d6fb-5ae5-a7e8-0346d8563e24",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 176,
+          "line_sha256": "78a92f2e7d4570f414eb5c20bd7cbc9d55ccfa00f8cd97c77e331c8219fcb839",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "registry_id": "99412fb7-8558-4e28-a8b7-87f5327a3c7f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "In the 2-adic numbers, the doubling orbit of nonzero x converges asymptotically to 0 (all orbit points share limit value 0, none fixed) without ever reaching 0.",
           "decl": "ZeroParadox.lm_q2_doubling_closure_at_zero",
           "elaborated_type": "∀ (x : ℚ_[2]),\n  x ≠ 0 →\n    (∃ c,\n        (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 2 ⋯) ⋯).StageClosure\n            (Set.range fun n => (⇑(ZeroParadox.lmScale 2 ⋯))^[n] ↑x) c ∧\n          ↑0 ∈ c) ∧\n      ¬(ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 2 ⋯) ⋯).Arrives ↑0 ↑x",
@@ -3203,6 +3219,22 @@
           "run_id": "rc-c8a2c52d-DCBP1-2026-11-18"
         },
         {
+          "blind_reading": "from anything other than the new zero, no finite chain of additive steps reaches the new zero. [propext]",
+          "decl": "ZeroParadox.TwoZeros.ne_zero_of_reach",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] {x y : WithZero R}, x ≠ 0 → Relation.ReflTransGen (ZeroParadox.TwoZeros.addAny R).step x y → y ≠ 0",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "01befda8-63f6-502c-be9b-ea9f078b34c8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 123,
+          "line_sha256": "f7646a87e4cdd8303038170f8a836fa0542d705a29312d614c1f9e934ba14c0d",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "6505fc6c-2da5-465e-9d07-389451d8c522",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "At 0 of the 2-adic integers the natural-valued valuation is 0 while the multiplicity additive valuation is top.",
           "decl": "example@L882",
           "elaborated_type": "PadicInt.valuation 0 = 0 ∧ (multiplicity_addValuation ⋯) 0 = ⊤",
@@ -4529,6 +4561,22 @@
           "registry_id": "0bc4b1b2-ab8b-4ef0-bb77-5d1ac0f7539e",
           "registry_id_reason": null,
           "run_id": "rc-c1855ce6-P-TWRP1-2026-11-25"
+        },
+        {
+          "blind_reading": "no element at all (the new zero included) has an additive step to the new zero. [propext]",
+          "decl": "ZeroParadox.TwoZeros.not_step_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : WithZero R), ¬(ZeroParadox.TwoZeros.addAny R).step x 0",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "02626fee-88bf-56f9-b6ae-f627263f269c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 106,
+          "line_sha256": "2d5dacb6ae9ad3aada449abe0e3fd87423fed97c4fad06dc5f05781a4d8832d1",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "7373bc8e-91f0-48d1-bfca-a84a66d6e30f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "'No proper incoming edge at y' is antitone in the step relation.",
@@ -26739,6 +26787,22 @@
           "run_id": "rc-505b637f-WD-DCBP1-2026-11-26"
         },
         {
+          "blind_reading": "definition; nonzero elements of a domain as a submonoid. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.nz",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [IsDomain R] → Submonoid R",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "0d39b669-59f5-5b34-9c64-010affd019e7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 255,
+          "line_sha256": "ff5c664d55d6b9f6dbb6d620cac37319d30e0852eb06a4d3faed65de742260e2",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "4c89f453-6b02-4f36-a233-d792eb9ed402",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "Two systems are isomorphic iff their coalgebras are.",
           "decl": "ZeroParadox.Motion.nonempty_strictIso_iff",
           "elaborated_type": "∀ {α β : Type u} {M : ZeroParadox.Motion α} {N : ZeroParadox.Motion β},\n  Nonempty (M.StrictIso N) ↔ Nonempty (M.toCoalgebra ≅ N.toCoalgebra)",
@@ -29809,6 +29873,22 @@
           "registry_id": "1ef47329-81f7-4a27-a84d-a21401276ace",
           "registry_id_reason": null,
           "run_id": "bd-B07-2026-11-16"
+        },
+        {
+          "blind_reading": "for an integral domain R, the four named fractions over WithZero R (0/1, 1/0, oldzero/1, 1/oldzero), indexed by pole and Bool, are pairwise distinct. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.ends_injective",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R], Function.Injective (ZeroParadox.TwoZeros.ends R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "0ee30f83-2dc7-5dc6-99cf-ee30f70f9189",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 302,
+          "line_sha256": "7acca74eb2720e707a89d5c9f979fa6c974d05aea3c7e2b87b52b83d4ce30141",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "f4780b54-5421-45bb-9d59-17a3f963b511",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "Data: 0 is initial in the order category on the nonnegative reals.",
@@ -34609,6 +34689,22 @@
           "registry_id": "20e368ae-a2d6-48c1-8aa2-2a6d071327da",
           "registry_id_reason": null,
           "run_id": "w8r1-reconstruct-2026-11-15"
+        },
+        {
+          "blind_reading": "in the reversed additive step relation the new zero has no successor. [propext]",
+          "decl": "ZeroParadox.TwoZeros.reverse_noStepAt_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R], (ZeroParadox.TwoZeros.addAny R).reverse.NoStepAt 0",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "11509701-0558-5bd7-b865-752b753252ba",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 120,
+          "line_sha256": "26d8146c580a701bf121fdc7eb6185476f0cc917b04db6e64c2cd509451a32f1",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "aa2187d0-eb39-4c7a-9079-fddd2250dd60",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "On Bool, constant-true map with the inequality relation: the fixed point true steps away and is mapped back.",
@@ -39667,6 +39763,22 @@
           "run_id": "bd-Q2-2026-11-16"
         },
         {
+          "blind_reading": "nothing, the new zero included, steps to the new zero. [propext]",
+          "decl": "ZeroParadox.TwoZeros.not_step_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : WithZero R), ¬(ZeroParadox.TwoZeros.addAny R).step x 0",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "13fea16b-9b0b-5ffd-9a92-098bd5fcb9c2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 106,
+          "line_sha256": "7936b6fac4973c9a57d64fe3bb9b88c508ae6f887566c5d3abcf246981f4dae0",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "7373bc8e-91f0-48d1-bfca-a84a66d6e30f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "If every Bool-valued relation on N satisfies the trichotomy at every point, LPO holds.",
           "decl": "ZeroParadox.Motion.lpo_of_trichotomy_nat_boolStep",
           "elaborated_type": "(∀ (r : ℕ → ℕ → Bool) (y : ℕ), (ZeroParadox.Motion.ofTotal id ⋯ fun a b => r a b = true).OverTrichotomy y) → ∀ (r : ℕ → Bool), (∃ n, r n = true) ∨ ∀ (n : ℕ), r n = false",
@@ -42403,6 +42515,22 @@
           "run_id": "rc-d172aa5d-Epsilon0LeastFP-2026-11-22"
         },
         {
+          "blind_reading": "constructor; two commutative associative operations, an involution distributing over product, zero and one, and the weakened distributive and absorption laws of a wheel. []",
+          "decl": "ZeroParadox.Wheel.mk",
+          "elaborated_type": "{W : Type u_1} → (wadd wmul : W → W → W) → (winv : W → W) → (wzero wone : W) → (∀ (x y z : W), wadd (wadd x y) z = wadd x (wadd y z)) → (∀ (x y : W), wadd x y = wadd y x) → (∀ (x : W), wadd x wzero = x) → (∀ (x y z : W), wmul (wmul x y) z = wmul x (wmul y z)) → (∀ (x y : W), wmul x y = wmul y x) → (∀ (x : W), wmul x wone = x) → (∀ (x : W), winv (winv x) = x) → (∀ (x y : W), winv (wmul x y) = wmul (winv x) (winv y)) → (∀ (x y z : W), wadd (wmul (wadd x y) z) (wmul wzero z) = wadd (wmul x z) (wmul y z)) → (∀ (x y z : W), wadd (wadd (wmul x (winv y)) z) (wmul wzero y) = wmul (wadd x (wmul y z)) (winv y)) → wmul wzero wzero = wzero → (∀ (x y z : W), wmul (wadd x (wmul wzero y)) z = wadd (wmul x z) (wmul wzero y)) → (∀ (x y : W), winv (wadd x (wmul wzero y)) = wadd (winv x) (wmul wzero y)) → (∀ (x : W), wadd x (wmul wzero (winv wzero)) = wmul wzero (winv wzero)) → ZeroParadox.Wheel W",
+          "git_blob_id": "5ede30d942e4e01936b601610c3e6c1e7be237a8",
+          "id": "153f7f69-1a33-5c08-b099-0a033d0298f0",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "7fdf4ff7392f1861155ec4683223d44ecb4e70c6204429ec77ea9fa6533acc48",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "registry_id": null,
+          "registry_id_reason": "generated by Lean from the declaration at this line",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "if |c| = 2 and z is in J(c^2), there is a corner w = (+-c, +-c) with |z - w| <= 1/2, F^4 w = w, F^4 moves z by exactly |z - w|, and F^12 moves z by at most half of that. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.HenonTwo.full_turn",
           "elaborated_type": "∀ {c : ℚ_[2]}, ‖c‖ = 2 → ∀ {z : ℚ_[2] × ℚ_[2]}, z ∈ ZeroParadox.HenonTwo.J (c ^ 2) → ∃ w, (w.1 = c ∨ w.1 = -c) ∧ (w.2 = c ∨ w.2 = -c) ∧ ‖z - w‖ ≤ 1 / 2 ∧ (ZeroParadox.HenonTwo.F (c ^ 2) ^ 4) w = w ∧ ‖(ZeroParadox.HenonTwo.F (c ^ 2) ^ 4) z - z‖ = ‖z - w‖ ∧ ‖(ZeroParadox.HenonTwo.F (c ^ 2) ^ 12) z - z‖ ≤ ‖z - w‖ / 2",
@@ -44595,6 +44723,22 @@
           "run_id": "rc-1c741f69-InfoFunctor-2026-11-22"
         },
         {
+          "blind_reading": "definition; fraction addition (a/b)+(c/d) = (ad+cb)/(bd) on the wheel of fractions. [propext, Quot.sound]",
+          "decl": "ZeroParadox.waddF",
+          "elaborated_type": "{A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac S",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "1655cf4a-24fc-52a6-81f7-df206ac790a1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 51,
+          "line_sha256": "96be12921dd6e42f4b4b83c0879044f4c21645d029c48ec8829b2c66d49c6880",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "3e65e83d-358b-44dd-9c2c-9e91a3a841a5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "In a ZP semilattice the bottom element steps to every point under join steps.",
           "decl": "example@L3077",
           "elaborated_type": "∀ {L : Type} [inst : ZeroParadox.ZPSemilattice L] (a : L),\n  (ZeroParadox.Motion.ofTotal id ⋯ fun x y => ∃ z, y = ZeroParadox.ZPSemilattice.join x z).step\n    ZeroParadox.ZPSemilattice.bot a",
@@ -46627,6 +46771,22 @@
           "run_id": "rc-8ef2632b-DCBP1-2026-11-21"
         },
         {
+          "blind_reading": "under multiplication by a fixed element c of R, both the new and the old zero are fixed (the only successor of each is itself). [propext]",
+          "decl": "ZeroParadox.TwoZeros.selfOnlyAt_mul",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (c : R), (ZeroParadox.Motion.ofFun fun x => x * ↑c).SelfOnlyAt 0 ∧ (ZeroParadox.Motion.ofFun fun x => x * ↑c).SelfOnlyAt (ZeroParadox.TwoZeros.oldZero R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "172a18c4-a681-5807-858b-110f6b17cd67",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 147,
+          "line_sha256": "b20393b86f71b75b4fd61a526867c36c00856dfe48b17551d52bf7b259a78242",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "9645c184-1c0f-4373-b7e4-ec7bb2b47ca2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "The double contravariant Prop-powerset (neighbourhood-type) functor fails elementwise weak-pullback preservation.",
           "decl": "example@L3167",
           "elaborated_type": "¬ZeroParadox.PreservesWeakPullbacksElementwise\n    { obj := fun S => (S → Prop) → Prop,\n      map := fun {X Y} f => TypeCat.ofHom fun x V => x fun a => V ((CategoryTheory.ConcreteCategory.hom f) a),\n      map_id := ⋯, map_comp := ⋯ }",
@@ -47457,6 +47617,22 @@
           "registry_id": "e69bfd17-760f-40af-ad71-6b6d5eee820a",
           "registry_id_reason": null,
           "run_id": "bd-B02a-2026-11-16"
+        },
+        {
+          "blind_reading": "for a ring R, in the reversed relation the new zero has no successor; that is, nothing steps to it. [propext]",
+          "decl": "ZeroParadox.TwoZeros.reverse_noStepAt_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R], (ZeroParadox.TwoZeros.addAny R).reverse.NoStepAt 0",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "17ad15ce-c8ef-5826-9b7e-4ef5e508fd4b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 120,
+          "line_sha256": "0aa54ef9b2eaca0700034eec5e87cc999990bd8617f6a9d7c7e9e66b2205cb75",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "aa2187d0-eb39-4c7a-9079-fddd2250dd60",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "The lifted least ordinal is not a fixed point of the nucleus snapNucleusTop on WithTop Ordinal.",
@@ -57779,6 +57955,22 @@
           "run_id": "rc-8edea4ab-DIEP4-2026-11-19"
         },
         {
+          "blind_reading": "definition; the four fractions 0/1, 1/0, old/1, 1/old in the wheel of WithZero R. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.ends",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [inst_1 : IsDomain R] → ZeroParadox.Pole × Bool → ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nzW R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "1cf946ca-ed73-5484-9dbe-b1402261f202",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 275,
+          "line_sha256": "6c085cd218b744423ca660cf485353186e071b73c7f3fc66fb10ee8332e81104",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "11b5e741-f091-4d09-9021-489e1508e003",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "The designated least element of some semilattice structure equals the named constant c₀, by definition.",
           "decl": "example@L118",
           "elaborated_type": "ZeroParadox.ZPSemilattice.bot = ZeroParadox.c₀",
@@ -63761,6 +63953,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "reconstruct-2026-12-13-c2b"
+        },
+        {
+          "blind_reading": "for a Hausdorff ring there is SOME Hausdorff topology on WithZero R with translation by the old zero continuous everywhere, in which every sequence null in R converges to the old zero. It does not say addition or multiplication as a whole is continuous, nor that R embeds. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.exists_topology_tendsto_oldZero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] [inst_1 : TopologicalSpace R] [T2Space R], ∃ t, T2Space (WithZero R) ∧ (Continuous fun x => x + ZeroParadox.TwoZeros.oldZero R) ∧ ∀ (u : ℕ → R), Filter.Tendsto u Filter.atTop (nhds 0) → Filter.Tendsto (fun n => ↑(u n)) Filter.atTop (nhds (ZeroParadox.TwoZeros.oldZero R))",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "1fea62fd-a172-5ef9-ad09-d648e1b03920",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 189,
+          "line_sha256": "943a4527b1bca10388f7fc879abf74339b14310b9d0745c489214cb2bcb86eee",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "c061333f-a393-48ab-8a05-31c6cf864b82",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "The fair-coin product measure is invariant under every xor translation (it is Haar measure on (Z/2)^N).",
@@ -71587,6 +71795,22 @@
           "run_id": "rc-6749c34a-DIEP7-2026-11-20"
         },
         {
+          "blind_reading": "over a domain 0/1 and 1/0 are distinct. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.pole_injective",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R], Function.Injective (ZeroParadox.TwoZeros.pole R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "23f313b1-0b88-510d-8cd7-3029c2fdbd2a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 296,
+          "line_sha256": "2e337b9b3e834bb3bddaeaae99c8fd375c9eeb4c6a02739736384156619bcb34",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "946fd658-d53c-40cc-8db1-8148d9e73c14",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "The alternating sequence is computable.",
           "decl": "example@L1010",
           "elaborated_type": "Computable fun k => decide (k % 2 = 0)",
@@ -74097,6 +74321,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0070f2e0-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "collapsing the zeros sends both ends over a pole to that pole. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.mergeW_ends",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (p : ZeroParadox.Pole) (b : Bool), ZeroParadox.TwoZeros.mergeW R (ZeroParadox.TwoZeros.ends R (p, b)) = ZeroParadox.TwoZeros.pole R p",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "25407205-1e9f-508f-ac60-bc2bfcf45d3e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 292,
+          "line_sha256": "0cf088861aefb44532559f31893e900817bc91efdd5b5e7236b59b5b15145a09",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "4676688c-f9d8-42a9-8f63-b817c5ec730f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "A not-eventually-constant sequence has, beyond every n, both a 1 digit and a 0 digit.",
@@ -84371,6 +84611,22 @@
           "run_id": "rc-dcb55a0b-DX-BottomCannotBe-2026-11-26"
         },
         {
+          "blind_reading": "definition; the submonoid of R with a new zero consisting of the copies of the nonzero elements of a domain R; it leaves out both zeros. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.nzW",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [IsDomain R] → Submonoid (WithZero R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "2ad7397d-c794-561f-8174-f2bfcbe3c5f2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 261,
+          "line_sha256": "db91a3cfcd7758df850484ed8f7751d31d216a1981ae970c313cc0ff6503c564",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "c2b10133-5b54-44d4-bae1-863335d2116b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "Every zero-block test is a blind Martin-Löf test for the same measure.",
           "decl": "ZeroParadox.zeroBlockTest_isMLTest",
           "elaborated_type": "∀ {μ : MeasureTheory.Measure (ℕ → Bool)} {U : ℕ → Set (ℕ → Bool)},\n  ZeroParadox.ZeroBlockTest μ U → ZeroParadox.MLTest μ U",
@@ -85953,6 +86209,22 @@
           "registry_id": "4a4532ba-d92f-4bc1-87e1-00a83faa4251",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r3"
+        },
+        {
+          "blind_reading": "the kernel of the map collapsing the new zero onto the old is exactly the two zeros. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.merge_eq_zero_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : WithZero R), (ZeroParadox.TwoZeros.merge R) x = 0 ↔ x = 0 ∨ x = ZeroParadox.TwoZeros.oldZero R",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "2bbe88d0-758b-5320-be75-b7a324e4334d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 87,
+          "line_sha256": "28c416425676bac8a3194b8192a6f646828ce29930cb72cd9ace341636f42d04",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "4f5d23c9-5a0b-404b-98e5-8bef05f4865f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "The specific motion on Phase (UP a closure, steps the covers of a bottom-adjoined ordinal order) has some landing whose step is followed by a non-trivial UP to a third point (Climb), hence a corner.",
@@ -87585,6 +87857,22 @@
           "registry_id": "9db38496-7763-46c1-b256-7738e903e123",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-LimitMotion-2026-11-22"
+        },
+        {
+          "blind_reading": "definition; swapping numerator and denominator on fractions. [Quot.sound]",
+          "decl": "ZeroParadox.winvF",
+          "elaborated_type": "{A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac S",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "2c90241d-bc9a-5355-8665-3858a807b0b1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 76,
+          "line_sha256": "7a5ced552d8815fe7c5a70ef3f1fee1653545a9833df56ac79d5d83bed9c8185",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "a427150d-b277-4968-b71b-54102335dd33",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "On Bool with any Bool-valued step relation the trichotomy holds at every point.",
@@ -93953,6 +94241,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-ccf2f870-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "definition; the copy of the original 0 inside R with a new zero. []",
+          "decl": "ZeroParadox.TwoZeros.oldZero",
+          "elaborated_type": "(R : Type u_2) → [Ring R] → WithZero R",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "2fe00fb4-874b-5ebb-9b35-ea08ce90fcbc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 38,
+          "line_sha256": "7f0f79b5c2df10371ce229bd7ade974680357d53635c4a9130f8aa3d8d610ab6",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "bf012be6-21b6-4739-95aa-32a6b1f8039a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "At p=1 the all-true sequence is Martin-Löf random, eventually constant and has binary value 1, so p<1 cannot be dropped.",
@@ -112035,6 +112339,22 @@
           "run_id": "rc-da18102f-DCBP5-2026-11-25"
         },
         {
+          "blind_reading": "for ANY Hausdorff topology on WithZero R in which translation by the old zero is continuous at the new zero, no sequence of elements of R converges to the new zero. Nothing about other translations or multiplication is assumed, and only sequences (atTop on Nat) are covered. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.not_tendsto_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] [inst_1 : TopologicalSpace (WithZero R)] [T2Space (WithZero R)], ContinuousAt (fun x => x + ZeroParadox.TwoZeros.oldZero R) 0 → ∀ (u : ℕ → R), ¬Filter.Tendsto (fun n => ↑(u n)) Filter.atTop (nhds 0)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "38c29194-c5a2-5261-85bd-7718b494cee1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 178,
+          "line_sha256": "8fa79e9b0df4ab27cdd95490b715371fe9603ebbf26896d44616961ef50bb818",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "656f12db-90a6-456f-9e31-2d0ebc44134f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "Inclusion embeddings between restrictions compose (definitionally).",
           "decl": "ZeroParadox.Motion.restrictInclusion_trans",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {S T U : Set α}\n  (hS : M.UpClosed S) (hT : M.UpClosed T) (hU : M.UpClosed U) (hTS : T ⊆ S) (hUT : U ⊆ T) (x : ↑U),\n  (M.restrictInclusion hS hT hTS) ((M.restrictInclusion hT hU hUT) x) = (M.restrictInclusion hS hU ⋯) x",
@@ -113587,6 +113907,22 @@
           "run_id": "bd-M1-2026-11-16"
         },
         {
+          "blind_reading": "over a domain the two poles are distinct. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.pole_injective",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R], Function.Injective (ZeroParadox.TwoZeros.pole R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "39b73e06-3a7f-5760-957a-bf6047917a08",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 296,
+          "line_sha256": "d71240a24565075d28e5faf9a2af630b3fa1cd65e12d6a75c536cf94b08988bb",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "946fd658-d53c-40cc-8db1-8148d9e73c14",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "A coalgebra isomorphism yields an isomorphism of systems.",
           "decl": "ZeroParadox.Motion.StrictIso.ofCoalgIso",
           "elaborated_type": "{α β : Type u} →\n  {M : ZeroParadox.Motion α} → {N : ZeroParadox.Motion β} → (M.toCoalgebra ≅ N.toCoalgebra) → M.StrictIso N",
@@ -114545,6 +114881,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP2-2026-11-20"
+        },
+        {
+          "blind_reading": "definition; pairs are related when scaling each by a multiplier makes them equal in both coordinates. []",
+          "decl": "ZeroParadox.rel",
+          "elaborated_type": "{A : Type u_1} → [inst : CommSemiring A] → Submonoid A → A × A → A × A → Prop",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "3a2e6e08-aafa-55cf-b7c8-df2f2afc0007",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 29,
+          "line_sha256": "ff60fc9357b33eaf519da0ec930fd119de1c53e1ffab1605f655b67c0ebf423f",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "7d86efbe-f402-418a-879c-f00777d6cb21",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "a bijective conjugacy of M_a to M_b forces equal orders; no properness and no fixing of 0 or infinity assumed. [propext, Classical.choice, Quot.sound]",
@@ -116609,6 +116961,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B02b-2026-11-16"
+        },
+        {
+          "blind_reading": "for a commutative domain R, the fibre of the induced map of wheels of fractions over each of the two poles 0/1 and 1/0 is exactly the two corresponding ends. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.mergeW_eq_pole_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (p : ZeroParadox.Pole) (x : ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nzW R)), ZeroParadox.TwoZeros.mergeW R x = ZeroParadox.TwoZeros.pole R p ↔ x = ZeroParadox.TwoZeros.ends R (p, false) ∨ x = ZeroParadox.TwoZeros.ends R (p, true)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "3b381ed3-9ab5-5b77-9f1d-661e6fe41d6a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 326,
+          "line_sha256": "2e55a112af31afa877257947bc3dcb9ec3e764472059ac1d868ece39ef754a48",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "d36c4c33-7b14-4df2-b331-4d2880729a55",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "Any injection conaturals -> WithTop N gives WLPO.",
@@ -129363,6 +129731,22 @@
           "run_id": "gate-reconstruct-2026-12-21-choice-percarrier-r3-idx"
         },
         {
+          "blind_reading": "the old zero is still an additive identity for everything except the new zero. []",
+          "decl": "ZeroParadox.TwoZeros.add_oldZero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] {x : WithZero R}, x ≠ 0 → x + ZeroParadox.TwoZeros.oldZero R = x",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "41501885-3679-5605-ab05-126b188a2845",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 60,
+          "line_sha256": "c654d99140a0da902f60ecde98c83a2067a62cd201afd5ac37abbcd3b8878872",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "2a480780-162a-4091-af44-8874bf5e5a6c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "Under an involutive anti-automorphism sigma of the step relation, y has no predecessor iff sigma y has no successor.",
           "decl": "example@L2004",
           "elaborated_type": "∀ {α : Type} (M : ZeroParadox.Motion α) (σ : α → α),\n  Function.Involutive σ →\n    (∀ (a b : α), M.step a b ↔ M.step (σ b) (σ a)) → ∀ (y : α), (∀ (a : α), ¬M.step a y) ↔ M.NoStepAt (σ y)",
@@ -131137,6 +131521,22 @@
           "registry_id": "dc2f792e-6b2f-43a3-8799-ec012c8f1f50",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP7-2026-11-22"
+        },
+        {
+          "blind_reading": "constructor; an involution and two named points, the first sent to the second; the two are not required to be distinct. []",
+          "decl": "ZeroParadox.InvolutiveFork.mk",
+          "elaborated_type": "{α : Type u_2} → (dual : α → α) → Function.Involutive dual → (pole₀ pole₁ : α) → dual pole₀ = pole₁ → ZeroParadox.InvolutiveFork α",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "4246a350-49e2-516f-88c1-b04559773f20",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 168,
+          "line_sha256": "896a849b7a6aeb9a54712d9b638998af20957f57e627072f4ce50cdef7c0e2b1",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": null,
+          "registry_id_reason": "generated by Lean from the declaration at this line",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "For P nonzero, 0 of Q2 is the unique fixed point (conjugate of rShift_fixed_iff).",
@@ -146851,6 +147251,22 @@
           "run_id": "rc-0070f2e0-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "if 0 is not a multiplier, then 0/1 and its reciprocal 1/0 are different fractions. [propext, Quot.sound]",
+          "decl": "ZeroParadox.wheelFrac_fork_open",
+          "elaborated_type": "∀ {A : Type u_1} [inst : CommSemiring A] (S : Submonoid A), 0 ∉ S → ZeroParadox.Wheel.wzero ≠ ZeroParadox.wheelInf",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "49e42eda-ee30-5aee-88c9-0ac9826af07a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 208,
+          "line_sha256": "fae4513543f32cee52398385c106d43c7e8348e5d05a048e6a69636387a54341",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "9e6a8111-310e-4d80-af58-269157ccf533",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "On a finite type, the reversed graph of an injective self-map is total and is the graph of a function (the inverse permutation).",
           "decl": "example@L1722",
           "elaborated_type": "∀ {α : Type} [Finite α] (g : α → α),\n  Function.Injective g →\n    (∀ (y : α), ∃ a, (ZeroParadox.Motion.ofFun g).reverse.step y a) ∧\n      ∃ h, ∀ (y a : α), (ZeroParadox.Motion.ofFun g).reverse.step y a ↔ a = h y (re-elaborated as zpExample_L1722)",
@@ -153075,6 +153491,22 @@
           "run_id": "rc-8edea4ab-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "definition; the submonoid of nonzero elements of a commutative domain. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.nz",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [IsDomain R] → Submonoid R",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "4cce7e16-c637-5180-97c6-606657c424c9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 255,
+          "line_sha256": "84778563aaf06096490b734c127ef307c67ddc91d354c0d321a05c7c117e9dec",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "4c89f453-6b02-4f36-a233-d792eb9ed402",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "For every partial order with a closure operator having a non-closed cover above some closed point and covers above non-maximal closed points, the cover-step motion climbs and never loops (choice-free).",
           "decl": "ZeroParadox.upAndOver_GClimbNotLoop",
           "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] (U : ZeroParadox.UpAndOver α),\n  ZeroParadox.GClimbNotLoop U.toMotion",
@@ -153809,6 +154241,22 @@
           "registry_id": "644e0745-f462-44c8-a446-95b82d49a14d",
           "registry_id_reason": null,
           "run_id": "rc-0070f2e0-DieBranches-2026-11-21"
+        },
+        {
+          "blind_reading": "for each c in R, under right multiplication by c in WithZero R both zeros step to themselves and to nothing else. c ranges over R only (the new zero as multiplier is excluded; by it the old zero would go to the new). [propext]",
+          "decl": "ZeroParadox.TwoZeros.selfOnlyAt_mul",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (c : R), (ZeroParadox.Motion.ofFun fun x => x * ↑c).SelfOnlyAt 0 ∧ (ZeroParadox.Motion.ofFun fun x => x * ↑c).SelfOnlyAt (ZeroParadox.TwoZeros.oldZero R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "4d2ef07e-7ec3-5fe7-a0b4-fc6a36d6b31f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 147,
+          "line_sha256": "f41a282dcbf73d22264625dcf9c7a80ef65afe52dcfab473975441a882998ea3",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "9645c184-1c0f-4373-b7e4-ec7bb2b47ca2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "Definition: a map ConatNat -> ConatNat, parametrized by y, that steers finite inputs away from y.",
@@ -157185,6 +157633,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-9a9c98fc-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "reciprocal exchanges the two poles and keeps the choice of zero. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.winv_ends",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (p : ZeroParadox.Pole) (b : Bool), ZeroParadox.Wheel.winv (ZeroParadox.TwoZeros.ends R (p, b)) = ZeroParadox.TwoZeros.ends R (p.swap, b)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "4ed8df4e-7821-5e2d-afb7-4a37d1a9f4a1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 282,
+          "line_sha256": "f0939ca6c985d090a50d3a04e4778e5d178ac5cf91489f0bf1322be14290125c",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "2e9f5e38-34af-4f46-8512-1bfef30a331b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "On Bool with the always-true step, true steps to itself and also leaves, so it is not self-only (self-loop does not exclude leaving in a relation).",
@@ -169843,6 +170307,22 @@
           "run_id": "reconstruct-fd934186d24b"
         },
         {
+          "blind_reading": "definition; the motion on WithZero R whose step relation is \"y = x + a for some a in R\" and whose up-map is the identity. [propext]",
+          "decl": "ZeroParadox.TwoZeros.addAny",
+          "elaborated_type": "(R : Type u_2) → [Ring R] → ZeroParadox.Motion (WithZero R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "557b5a8a-a83d-50dd-a1b2-99d143085c42",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 102,
+          "line_sha256": "40cb69444852dabf7a4a3410f1de5b0c1da169d8e0dee2cf9dfd5025c072eab3",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "64dff490-6795-42a6-8553-7a676834b80d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "If one of the three always holds, for all small motions, excluded middle holds.",
           "decl": "example@L1536",
           "elaborated_type": "(∀ (α : Type) (M : ZeroParadox.Motion α) (y : α), M.OverTrichotomy y) → ZeroParadox.ExcludedMiddle",
@@ -172177,6 +172657,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP1-2026-11-20"
+        },
+        {
+          "blind_reading": "the induced map preserves the wheel addition, multiplication and inverse. It does not mention the constants zero and one. [propext, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.wheelMap_ops",
+          "elaborated_type": "∀ {A : Type u_1} {B : Type u_2} [inst : CommSemiring A] [inst_1 : CommSemiring B] {S : Submonoid A} {T : Submonoid B} (f : A →+* B) (h : ∀ s ∈ S, f s ∈ T) (x y : ZeroParadox.WheelFrac S), ZeroParadox.TwoZeros.wheelMap f h (ZeroParadox.Wheel.wadd x y) = ZeroParadox.Wheel.wadd (ZeroParadox.TwoZeros.wheelMap f h x) (ZeroParadox.TwoZeros.wheelMap f h y) ∧ ZeroParadox.TwoZeros.wheelMap f h (ZeroParadox.Wheel.wmul x y) = ZeroParadox.Wheel.wmul (ZeroParadox.TwoZeros.wheelMap f h x) (ZeroParadox.TwoZeros.wheelMap f h y) ∧ ZeroParadox.TwoZeros.wheelMap f h (ZeroParadox.Wheel.winv x) = ZeroParadox.Wheel.winv (ZeroParadox.TwoZeros.wheelMap f h x)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "56afb233-50bf-5116-a991-766d093e98d8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 234,
+          "line_sha256": "3624eb8d03745e4fa91af1f366a0c217f9228549c135524e62d4940b2ffcc50f",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "f602f2d2-6e37-4464-909e-b5f659d0e3c8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "IsQuineAtom bot on MachinePhase without the Kleene instance.",
@@ -186707,6 +187203,22 @@
           "run_id": "rc-8edea4ab-DieSameness-2026-11-19"
         },
         {
+          "blind_reading": "definition; the fractions over any commutative semiring with any multiplicative submonoid of multipliers form a wheel. [propext, Quot.sound]",
+          "decl": "ZeroParadox.instWheel",
+          "elaborated_type": "{A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → ZeroParadox.Wheel (ZeroParadox.WheelFrac S)",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "5d8f9993-f766-5ef0-a6b0-89d1e39c735c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 83,
+          "line_sha256": "8f573de9d7a7091bd81aa37af203dbde39d2288f7e31a69dc1bd39426266f2e8",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "5711c592-7be1-4a77-b967-ef2a3be42740",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "the first coordinate of the n-th iterate. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.HenonTwo.orb",
           "elaborated_type": "ℚ_[2] → ℚ_[2] × ℚ_[2] → ℤ → ℚ_[2]",
@@ -190929,6 +191441,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP3-2026-11-18"
+        },
+        {
+          "blind_reading": "in the additive motion, the point from which some point is reachable with no way back is exactly the new zero. [propext]",
+          "decl": "ZeroParadox.TwoZeros.nonDegenerateAt_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : WithZero R), (ZeroParadox.TwoZeros.addAny R).NonDegenerateAt x ↔ x = 0",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "5f8396b8-dd34-5fa2-9bca-2bd3b1369bd9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 131,
+          "line_sha256": "68168f0ccfb6ab4c2022b63a4d7bbcadfbacf4058e3432e9d0e1a76646691d8f",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "8b58b566-018b-4695-b1d9-546faa46d529",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "epsilon-zero is a fixed point of omega^ and of its next-fixed-point closure.",
@@ -205315,6 +205843,22 @@
           "run_id": "gate-reconstruct-2026-12-25-b12-snap-r2"
         },
         {
+          "blind_reading": "the embedding of R in WithZero R preserves addition. []",
+          "decl": "ZeroParadox.TwoZeros.withZero_coe_add",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (a b : R), ↑a + ↑b = ↑(a + b)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "666d7c11-8a8e-502e-910d-7e866c4a6ad0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 41,
+          "line_sha256": "edfcdb01b5b5966a3102baa3ce481cf385a60343e364fa5122bb7cd497e9a467",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "0d108501-4fc2-4278-b6f9-b2990d9cff33",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "every unit of Z_2 is a sign times an element of 1 + 4 Z_2. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.HenonTwo.unit_form",
           "elaborated_type": "∀ {y : ℤ_[2]}, ‖y‖ = 1 → ∃ b m, y = ZeroParadox.HenonTwo.sg b * (1 + 4 * m)",
@@ -211059,6 +211603,22 @@
           "run_id": "rc-9a9c98fc-LimitMotion-2026-11-19"
         },
         {
+          "blind_reading": "the induced map sends each named end to the pole it is named for, forgetting the Bool. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.mergeW_ends",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (p : ZeroParadox.Pole) (b : Bool), ZeroParadox.TwoZeros.mergeW R (ZeroParadox.TwoZeros.ends R (p, b)) = ZeroParadox.TwoZeros.pole R p",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "6965ef8d-3a7f-5d3d-90b7-5f15b575d990",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 292,
+          "line_sha256": "8075f0ea65c410dc6336846c0a4f1d8f2f8b58a445a03ca91b2e134eaea411fe",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "4676688c-f9d8-42a9-8f63-b817c5ec730f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "The tower is strictly increasing.",
           "decl": "ZeroParadox.fundamentalSeq_strictMono",
           "elaborated_type": "∀ (n : ℕ), ZeroParadox.fundamentalSeq n < ZeroParadox.fundamentalSeq (n + 1)",
@@ -211795,6 +212355,22 @@
           "run_id": "bd-B22-2026-11-16"
         },
         {
+          "blind_reading": "starting at the new zero, adding a and then its negative lands at the old zero. [propext]",
+          "decl": "ZeroParadox.TwoZeros.zero_add_add_neg",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (a : R), 0 + ↑a + ↑(-a) = ZeroParadox.TwoZeros.oldZero R",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "69c3a8df-85ba-503c-9568-ad470c031683",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 55,
+          "line_sha256": "838ca9c3f762ee847642aa42a94e9a931cb2b4c532b7111acac017f307203561",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "04b0b432-0a5f-437f-b82b-f0480ddafd68",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "There is a Kleene computational quine c whose shift motion on inputs loops and does not climb, while the ordinal successor motion climbs and does not loop; two independent conjuncts.",
           "decl": "example@L2860",
           "elaborated_type": "(∃ c,\n    ZeroParadox.IsComputationalQuine c ∧ (ZeroParadox.shiftMotion c).Loop ∧ ¬(ZeroParadox.shiftMotion c).Climb) ∧\n  ZeroParadox.ordinalSuccMotion.Climb ∧ ¬ZeroParadox.ordinalSuccMotion.Loop (re-elaborated as zpExample_L2860)",
@@ -211985,6 +212561,22 @@
           "registry_id": null,
           "registry_id_reason": "not carried into this file: the sjv declarations collection holds an entry per name (find new.qualified); this reader keyed by qualified name",
           "run_id": "reconstruct-2026-12-13-c2a"
+        },
+        {
+          "blind_reading": "over a domain, all four pairs with both coordinates in {new zero, old zero} map to 0/0 under the merge, and their four classes in the wheel over WithZero R are pairwise distinct. It says \"at least four over 0/0\", not \"exactly four\".",
+          "decl": "example@L364",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R], (∀ x ∈ [0, ZeroParadox.TwoZeros.oldZero R], ∀ y ∈ [0, ZeroParadox.TwoZeros.oldZero R], ZeroParadox.TwoZeros.mergeW R (ZeroParadox.mk (ZeroParadox.TwoZeros.nzW R) (x, y)) = ZeroParadox.wheelBot) ∧ [ZeroParadox.mk (ZeroParadox.TwoZeros.nzW R) (0, 0), ZeroParadox.mk (ZeroParadox.TwoZeros.nzW R) (0, ZeroParadox.TwoZeros.oldZero R), ZeroParadox.mk (ZeroParadox.TwoZeros.nzW R) (ZeroParadox.TwoZeros.oldZero R, 0), ZeroParadox.mk (ZeroParadox.TwoZeros.nzW R) (ZeroParadox.TwoZeros.oldZero R, ZeroParadox.TwoZeros.oldZero R)].Nodup",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "69e83db5-ff0a-5776-a9da-0fa23b34e719",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 364,
+          "line_sha256": "8b7f9bfaf1f8ba8d7629208530ef03f0303e7838ed446b44058f2de7cb7d564d",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "Ordinal's < is well-founded and n -> Ici n is a strictly decreasing chain of sets of ordinals.",
@@ -213171,6 +213763,22 @@
           "run_id": "bd-M5-2026-11-16"
         },
         {
+          "blind_reading": "definition; a commutative ring with a new zero adjoined is a commutative semiring. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.withZeroCommSemiring",
+          "elaborated_type": "(R : Type u_2) → [CommRing R] → CommSemiring (WithZero R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "6a724ece-f722-5560-ac0a-d6d5bc9bf74f",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 251,
+          "line_sha256": "1ce49b77ef7ed32d320eb70f46080a90194837e03033bc04ef82c96f9178d625",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "Cylinders over a prefix-free domain are pairwise disjoint.",
           "decl": "ZeroParadox.pairwise_disjoint_domCyl",
           "elaborated_type": "∀ (D : List Bool → Option (List Bool)),\n  ZeroParadox.PrefixFree {d | (D d).isSome = true} →\n    Pairwise (Function.onFun Disjoint fun d => if (D d).isSome = true then ZeroParadox.prefixCyl d else ∅)",
@@ -213921,6 +214529,22 @@
           "registry_id": "18c2c1ec-5868-4958-abe6-bddcd14579b2",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-TwoRequirements-2026-11-22"
+        },
+        {
+          "blind_reading": "definition; the quotient of pairs by the relation above. []",
+          "decl": "ZeroParadox.WheelFrac",
+          "elaborated_type": "{A : Type u_1} → [inst : CommSemiring A] → Submonoid A → Type u_1",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "6aeae18e-ca8c-574c-89b9-20c7205fedcb",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 45,
+          "line_sha256": "8e4491afa4f92e63118119fa3e83fa9408caa062b3e0ba2597b823bbe3e29299",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "7df646a3-2fb5-417a-a5c1-0f492fb391ba",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "Double-negation elimination for the corner predicate on Bool motions is equivalent to excluded middle.",
@@ -221921,6 +222545,22 @@
           "registry_id": "5e82158a-2853-4fc6-97cb-86e1aa5792a5",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP2-2026-11-19"
+        },
+        {
+          "blind_reading": "for a commutative domain R, the four fractions 0/1, 1/0, old/1, 1/old over R with a new zero adjoined are pairwise distinct. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.ends_injective",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R], Function.Injective (ZeroParadox.TwoZeros.ends R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "6f1dbc4b-cc7d-5417-95ed-fbf38ed98ee0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 302,
+          "line_sha256": "652ffedca9a21052f555c8ae2213285c998e92280e25f701b9ed068e6e9e822f",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "f4780b54-5421-45bb-9d59-17a3f963b511",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "A motion with the empty step relation has no step out of a landing, whatever its closure.",
@@ -231811,6 +232451,22 @@
           "run_id": "rc-140aea6e-DIEP1-2026-11-19"
         },
         {
+          "blind_reading": "starting off the new zero, no finite chain of steps ends at the new zero. [propext]",
+          "decl": "ZeroParadox.TwoZeros.ne_zero_of_reach",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] {x y : WithZero R}, x ≠ 0 → Relation.ReflTransGen (ZeroParadox.TwoZeros.addAny R).step x y → y ≠ 0",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "74512ebf-de2b-5ae5-8d8f-279ae8737037",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 123,
+          "line_sha256": "bfda6f1e8578d752d1b4b83e2d95f280df19d0fd19e1f6881f012ed601998d1f",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "6505fc6c-2da5-465e-9d07-389451d8c522",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "Successor of finite n is finite n+1.",
           "decl": "ZeroParadox.NInf.succ_ofNat",
           "elaborated_type": "∀ (n : ℕ), (ZeroParadox.NInf.ofNat n).succ = ZeroParadox.NInf.ofNat (n + 1)",
@@ -237745,6 +238401,22 @@
           "registry_id": "91ee63c0-f834-4723-bba8-ab498a031868",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-twosol-r3"
+        },
+        {
+          "blind_reading": "in a Hausdorff space with an addition having 0 as identity, if a nonzero e is absorbed by every nonzero element and translation by e is continuous at 0, then 0 is isolated. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot",
+          "elaborated_type": "∀ {M : Type u_1} [inst : AddZeroClass M] [inst_1 : TopologicalSpace M] [T2Space M] {e : M}, e ≠ 0 → (∀ (x : M), x ≠ 0 → x + e = x) → ContinuousAt (fun x => x + e) 0 → nhdsWithin 0 {0}ᶜ = ⊥",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "7758ab70-9fa3-5c59-bfe2-cab15cd16a97",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 162,
+          "line_sha256": "809b76aad5c44f91c6c4dfde269de89b76f67a1810693f0823c29974e24299c6",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "5960b4a2-6246-4008-9e4d-929772f08498",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "Three nodes: 0 = {node2 (empty), node1}, node1 = {node0}.",
@@ -264755,6 +265427,22 @@
           "run_id": "rc-8ef2632b-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "definition; the class of a pair in the wheel of fractions. []",
+          "decl": "ZeroParadox.mk",
+          "elaborated_type": "{A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → A × A → ZeroParadox.WheelFrac S",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "84fb546b-644a-506e-890b-5fc29e7a49c6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 48,
+          "line_sha256": "b26cfc652c67d8b4b4215b1449759e390ad3339b5b36847ba76b3a8b3eb5cfd8",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "de2f88dc-e277-4d40-9f7d-73d108b03adb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "Auto-generated congruence lemma for the Option-valued constructor; nothing claimable.",
           "decl": "ZeroParadox.Motion.ofOption.congr_simp",
           "elaborated_type": "∀ {α : Type u} (u u_1 : α → Option α) (e_u : u = u_1)\n  (hu : ∀ (x y : α), y ∈ u x → y ∈ u y) (s s_1 : α → α → Prop),\n  s = s_1 → ZeroParadox.Motion.ofOption u hu s = ZeroParadox.Motion.ofOption u_1 ⋯ s_1",
@@ -271057,6 +271745,22 @@
           "registry_id": "380dbc73-cff3-4620-8d54-6776fcf6ffff",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-LimitMotion-2026-11-22"
+        },
+        {
+          "blind_reading": "definition; that relation as an equivalence relation. []",
+          "decl": "ZeroParadox.srel",
+          "elaborated_type": "{A : Type u_1} → [inst : CommSemiring A] → Submonoid A → Setoid (A × A)",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "8823317d-f4a3-569b-91f2-5bc6d461154b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 33,
+          "line_sha256": "03b7385845fe72661532401cffacbdffa899d1c34288934256f9a3d7b5c2bde3",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "46e2def8-6b53-4f94-bea1-70c661a8720e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "A state sequence is exactly a monotone sequence in the induced order.",
@@ -280131,6 +280835,22 @@
           "run_id": "rc-26e2ba68-DXII-BottomCannotBe-2026-11-27"
         },
         {
+          "blind_reading": "definition; WithZero of a commutative ring is a commutative semiring, extending an inferred semiring instance. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.withZeroCommSemiring",
+          "elaborated_type": "(R : Type u_2) → [CommRing R] → CommSemiring (WithZero R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "8d032674-a6b0-5d29-8a3d-604d1180ac50",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 251,
+          "line_sha256": "8d99e395f5a9e0f3ff3b02a51083f0389ab596bf35f6dcee89cb3cfe03045836",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "not located in ssot.json by this qualified name and file",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "The proposition cantorTop = Pi.topologicalSpace, as a bare Prop (statement control). Matches.",
           "decl": "ZeroParadox.CantorTopEqStatement",
           "elaborated_type": "Prop (axioms: propext, Classical.choice, Quot.sound)",
@@ -280865,6 +281585,22 @@
           "registry_id": "973f2c54-c88b-474a-b7c1-227075c73cf4",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DieSameness-2026-11-19"
+        },
+        {
+          "blind_reading": "definition; the two named points 0/1 and 1/0 of the fraction wheel of R. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.pole",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [inst_1 : IsDomain R] → ZeroParadox.Pole → ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nz R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "8d640d2d-fa51-509e-8808-56765d68f966",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 269,
+          "line_sha256": "67f85aac72da8d3324027d8492c5345b66e3341c1f0c85c448da14f0e43670cf",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "5714ee23-e120-4dff-a496-5563dd486c6d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "No self-map of a nonempty finite preorder is strictly inflationary.",
@@ -284947,6 +285683,22 @@
           "run_id": "bd-Q1-2026-11-16"
         },
         {
+          "blind_reading": "definition; coordinatewise multiplication of fractions. [propext, Quot.sound]",
+          "decl": "ZeroParadox.wmulF",
+          "elaborated_type": "{A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac S",
+          "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+          "id": "8f3b82a2-0819-56cc-9e6e-1defda10b5dd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 64,
+          "line_sha256": "d5ef45d631fb444fba5bcce0c3e57bc041cb49b511d2a4a62b494c6b4e4efae8",
+          "path": "ZeroParadox/Algebra/WheelFrac.lean",
+          "registry_id": "50e7e6b8-4af1-4dba-91f7-060cd5bddc9f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "The two constructors of MachinePhase are distinct (c0 != c1); axiom-free, by decide.",
           "decl": "ZeroParadox.l_run",
           "elaborated_type": "ZeroParadox.c₀ ≠ ZeroParadox.c₁",
@@ -286001,6 +286753,22 @@
           "registry_id": "d608354a-fc35-43d2-aa12-5d62b80b1019",
           "registry_id_reason": null,
           "run_id": "bd-M3-2026-11-16"
+        },
+        {
+          "blind_reading": "a sum in WithZero R is the new zero only when both summands are. [propext]",
+          "decl": "ZeroParadox.TwoZeros.add_eq_zero_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x y : WithZero R), x + y = 0 ↔ x = 0 ∧ y = 0",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "8fd560dd-1679-596f-afca-1178ddcb3567",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 46,
+          "line_sha256": "67bc442cb03f108f7f54962b182db30628e4fc1b7e53beb6652b567353fb9118",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "e5e30cb1-e1d6-4fe4-9529-e592e1785169",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "b is the least element strictly above y iff b is the least element of the open ray above y (definitional).",
@@ -288915,6 +289683,22 @@
           "run_id": "rc-d7091882-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "definition; the semiring homomorphism WithZero R to R sending both zeros to 0 and otherwise the identity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.merge",
+          "elaborated_type": "(R : Type u_2) → [inst : Ring R] → WithZero R →+* R",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "913a7d03-c8f0-57f6-b312-b021ec16ce7b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 67,
+          "line_sha256": "22b8d626caec5aa2c0a47421c694f75ed59fe96e34a106be6784b6f2d88abb18",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "9b8fdfe0-2ee4-40d8-82cc-5427c5366523",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "For the Bernoulli(p) product measure, XOR translation by t is measure preserving iff t is all-false or p = 1/2.",
           "decl": "ZeroParadox.xorOffset_measurePreserving_iff",
           "elaborated_type": "∀ (p : NNReal) (hp : p ≤ 1) (t : ℕ → Bool),\n  MeasureTheory.MeasurePreserving (⇑(ZeroParadox.xorOffset t)) (ZeroParadox.trials p hp) (ZeroParadox.trials p hp) ↔\n    t = ⊥ ∨ p = 1 / 2",
@@ -290609,6 +291393,22 @@
           "registry_id": "d86abcd3-9f63-42c9-9d0b-ecda16313561",
           "registry_id_reason": null,
           "run_id": "bd-B08-2026-11-16"
+        },
+        {
+          "blind_reading": "definition; zero times the inverse of zero. []",
+          "decl": "ZeroParadox.wheelBot",
+          "elaborated_type": "{W : Type u_1} → [ZeroParadox.Wheel W] → W",
+          "git_blob_id": "5ede30d942e4e01936b601610c3e6c1e7be237a8",
+          "id": "92010c42-6059-5c00-b91f-a3540f34105f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 180,
+          "line_sha256": "b7c7b31671f1fed4aa9d0dccec545f70f3d383e3036adaba6be393e9ea2150b0",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "registry_id": "c6f4dda4-1a9a-4a4d-aaf7-577b0114c4e8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "On the naturals with x below y iff x = y + 1, 0 is not accessible (infinite ascending chain) yet the relation has no cycle, so finiteness is needed in the cycle characterization of non-accessibility.",
@@ -295043,6 +295843,22 @@
           "run_id": "rc-8ef2632b-DieBranches-2026-11-21"
         },
         {
+          "blind_reading": "for a ring R with any Hausdorff topology, there is a Hausdorff topology on R with a new zero in which translation by the old zero is continuous everywhere and null sequences of R converge to the old zero. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.exists_topology_tendsto_oldZero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] [inst_1 : TopologicalSpace R] [T2Space R], ∃ t, T2Space (WithZero R) ∧ (Continuous fun x => x + ZeroParadox.TwoZeros.oldZero R) ∧ ∀ (u : ℕ → R), Filter.Tendsto u Filter.atTop (nhds 0) → Filter.Tendsto (fun n => ↑(u n)) Filter.atTop (nhds (ZeroParadox.TwoZeros.oldZero R))",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "945c0fe8-2842-50aa-a581-333b0d430d98",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 189,
+          "line_sha256": "fd88234b9aaeb0eff5906aa17316d5ab63fbc337b30f4a15dd0b9bf4ea65fc03",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "c061333f-a393-48ab-8a05-31c6cf864b82",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "ZPWheelElem is equivalent to Option (Option Q).",
           "decl": "example@L2379",
           "elaborated_type": "ZeroParadox.ZPWheelElem ≃ Option (Option ℚ)",
@@ -296001,6 +296817,22 @@
           "registry_id": "d3087c27-6ca9-4366-b790-37a702f0fc6d",
           "registry_id_reason": null,
           "run_id": "rc-c2b3e465-Occurrence-2026-11-21"
+        },
+        {
+          "blind_reading": "the new zero has an additive step to something other than itself. [propext]",
+          "decl": "ZeroParadox.TwoZeros.leavesAt_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R], (ZeroParadox.TwoZeros.addAny R).LeavesAt 0",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "94d40ffb-c815-50e8-981d-58b4b9d7434c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 116,
+          "line_sha256": "4a8618f22044e1996309dc80037c9396d39b51612a73396b0eddd11736b774a0",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "2d441f2e-3167-4a2c-bfab-4ebe8710c14c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "A transition system on ℝ² (from use: the graph of the symmetric two-state Markov kernel at 1/4).",
@@ -322659,6 +323491,22 @@
           "run_id": "rc-27b90a3d-r2-DCBP1-2026-11-22"
         },
         {
+          "blind_reading": "from the new zero there is a step to a different element. [propext]",
+          "decl": "ZeroParadox.TwoZeros.leavesAt_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R], (ZeroParadox.TwoZeros.addAny R).LeavesAt 0",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "a218c87b-6ca3-5f37-a83f-df037fce39b0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 116,
+          "line_sha256": "839bdb46947f34ad9ee56ff2a1c3c9218fea6034f42209f04dc071ac2cb105b3",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "2d441f2e-3167-4a2c-bfab-4ebe8710c14c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "On List Bool, partialAddOne is self-only exactly at [], and partialDouble leaves everywhere.",
           "decl": "example@L2655",
           "elaborated_type": "∀ (w : List Bool),\n  ((ZeroParadox.Motion.ofFun ZeroParadox.partialAddOne).SelfOnlyAt w ↔ w = []) ∧\n    (ZeroParadox.Motion.ofFun ZeroParadox.partialDouble).LeavesAt w",
@@ -328419,6 +329267,22 @@
           "run_id": "rc-d172aa5d-DCBP1-2026-11-22"
         },
         {
+          "blind_reading": "definition; a semiring homomorphism carrying multipliers to multipliers induces a map of fractions, numerator and denominator separately. [Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.wheelMap",
+          "elaborated_type": "{A : Type u_1} → {B : Type u_2} → [inst : CommSemiring A] → [inst_1 : CommSemiring B] → {S : Submonoid A} → {T : Submonoid B} → (f : A →+* B) → (∀ s ∈ S, f s ∈ T) → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac T",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "a4d73d63-e5ae-5e7a-bbc3-e1c1cc940f66",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 227,
+          "line_sha256": "01dde067cffdbbbf301b19e5c81b5531350414608b5b506184e1f5e61205c2f8",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "d43c8b32-a803-4a48-8f5b-06092d7fd50d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "q is the unique selfMem element iff q = ⊥ of L and q is a join identity.",
           "decl": "ZeroParadox.t_exec_triple_iff",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] [inst_1 : ZeroParadox.AFAStructure L] (q : L), ZeroParadox.IsQuineAtom q ↔ q = ZeroParadox.ZPSemilattice.bot ∧ ∀ (x : L), ZeroParadox.ZPSemilattice.join q x = x",
@@ -329411,6 +330275,22 @@
           "run_id": "rc-be7d3578-GroundZero-2026-11-21"
         },
         {
+          "blind_reading": "definition; the semiring homomorphism from R with a new zero to R sending the new zero to 0 and fixing R. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.merge",
+          "elaborated_type": "(R : Type u_2) → [inst : Ring R] → WithZero R →+* R",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "a5689794-7905-5db0-9050-74dbe989fb13",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 67,
+          "line_sha256": "de08935519f8a3159c81e03e65f1e72c71fbe175f5923635359e5ff01005fb2a",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "9b8fdfe0-2ee4-40d8-82cc-5427c5366523",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "For any sigma with LE, in the doubly adjoined carrier (WithBot over WithTop, as ⊥ = none and ⊤ = some none show), ⊥ is least, ⊤ is greatest, and they are distinct.",
           "decl": "example@L160",
           "elaborated_type": "∀ (σ : Type) [inst : LE σ], IsBot ⊥ ∧ IsTop ⊤ ∧ ⊥ ≠ ⊤ ∧ ⊥ = none ∧ ⊤ = some none",
@@ -330163,6 +331043,22 @@
           "run_id": "rc-27b90a3d-r2-DCBP1-2026-11-22"
         },
         {
+          "blind_reading": "for a domain, the fibre of the induced wheel map over 0/1 (resp. 1/0) is exactly the two named ends with that pole, new-zero one and old-zero one. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.mergeW_eq_pole_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (p : ZeroParadox.Pole) (x : ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nzW R)), ZeroParadox.TwoZeros.mergeW R x = ZeroParadox.TwoZeros.pole R p ↔ x = ZeroParadox.TwoZeros.ends R (p, false) ∨ x = ZeroParadox.TwoZeros.ends R (p, true)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "a5c245d9-b6a9-594a-a141-c98e1128e8a8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 326,
+          "line_sha256": "6993065d88674d443dd35c9c41cc327197944dbb4aa60680b1e889965b6550fc",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "d36c4c33-7b14-4df2-b331-4d2880729a55",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "Predicate: r reaches some a that does not reach r back (reachability is not symmetric at r).",
           "decl": "ZeroParadox.Motion.NonDegenerateAt",
           "elaborated_type": "{α : Type u} → ZeroParadox.Motion α → α → Prop",
@@ -330433,6 +331329,22 @@
           "registry_id": "53fa258c-c75d-4548-91ec-58c15692734e",
           "registry_id_reason": null,
           "run_id": "rc-59b3cce5-WD2-Dial-2026-11-26"
+        },
+        {
+          "blind_reading": "in any Hausdorff type with an addition having two-sided unit 0, if some e distinct from 0 satisfies x + e = x for every nonzero x and x -> x + e is continuous at 0, then 0 is an isolated point. (No continuity of addition jointly, no associativity.) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot",
+          "elaborated_type": "∀ {M : Type u_1} [inst : AddZeroClass M] [inst_1 : TopologicalSpace M] [T2Space M] {e : M}, e ≠ 0 → (∀ (x : M), x ≠ 0 → x + e = x) → ContinuousAt (fun x => x + e) 0 → nhdsWithin 0 {0}ᶜ = ⊥",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "a5e15859-b5f4-563d-898e-dee2d0e48d01",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 162,
+          "line_sha256": "64a092a388be2ae6fc04676a0543134ed5b1c1dd5a97c10a395e9994276d6f15",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "5960b4a2-6246-4008-9e4d-929772f08498",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "A monotone self-map of the ordinals exists (data, not a proposition).",
@@ -332625,6 +333537,22 @@
           "registry_id": "5a8e3b26-ac7b-48e4-b042-6b8c8ef9f130",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP2-2026-11-19"
+        },
+        {
+          "blind_reading": "for a ring R itself, with steps \"add any element\", every point can be returned to from whatever it reaches: no point is non-degenerate.",
+          "decl": "example@L141",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : R), ¬(ZeroParadox.Motion.ofTotal id ⋯ fun x y => ∃ a, y = x + a).NonDegenerateAt x",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "a6f5cffc-3f96-5cf9-a2e0-5b91a3bf2ee3",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 141,
+          "line_sha256": "e098d63f8adb428b02090495d89c25f196d3beee45e4aa57fe65aab7022ef193",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "The radial power map z -> |z|^{p-1} z.",
@@ -342049,6 +342977,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B03a-2026-11-16"
+        },
+        {
+          "blind_reading": "the kernel fibre of merge over 0 is exactly {new zero, old zero}. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.merge_eq_zero_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : WithZero R), (ZeroParadox.TwoZeros.merge R) x = 0 ↔ x = 0 ∨ x = ZeroParadox.TwoZeros.oldZero R",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "ab69d521-8e20-5e0d-97dc-fd9d94f6491b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 87,
+          "line_sha256": "0b2bdc16e5a2c884c3b8fe082fa02289123514435d95fdc68b09ee11fc2d305b",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "4f5d23c9-5a0b-404b-98e5-8bef05f4865f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "For a monotone sequence, any consecutive pair ending at the least element starts there.",
@@ -365139,6 +366083,22 @@
           "run_id": "bd-B24-2026-11-16"
         },
         {
+          "blind_reading": "a point reaches something that cannot reach it back exactly when it is the new zero. [propext]",
+          "decl": "ZeroParadox.TwoZeros.nonDegenerateAt_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : WithZero R), (ZeroParadox.TwoZeros.addAny R).NonDegenerateAt x ↔ x = 0",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "b6a78a97-ef31-5e8f-adce-9c595ba5367a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 131,
+          "line_sha256": "e629a6bd1c15e35f882e18dd04aabfcc7da9573b500760c582c2777399a0d21e",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "8b58b566-018b-4695-b1d9-546faa46d529",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "natEmb_of_cc_decAll, natEmb_iff_choiceFragment_of_cc: with countable choice NatEmb iff a boolean choice function. [propext, Quot.sound]",
           "decl": "ZeroParadox.SelfCopyPrice.natEmb_of_cc_decAll",
           "elaborated_type": "ZeroParadox.SelfCopyPrice.CountableChoice → ZeroParadox.PerCarrier.DecAll → ZeroParadox.SelfCopyPrice.NatEmb",
@@ -373137,6 +374097,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8ef2632b-RiemannSphere-2026-11-21"
+        },
+        {
+          "blind_reading": "for a ring R itself, with no zero adjoined, no point reaches something that cannot reach it back under the same relation.",
+          "decl": "example@L141",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : R), ¬(ZeroParadox.Motion.ofTotal id ⋯ fun x y => ∃ a, y = x + a).NonDegenerateAt x",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "bb2df354-75f8-5eb6-8a5a-cb1fbbd55337",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 141,
+          "line_sha256": "d604cc278572b830e897a7a233361db8f5f330c3d4519085a0e300cc4af75ff8",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "On N, round-up-to-even with successor steps is a total motion that climbs.",
@@ -397710,6 +398686,22 @@
           "run_id": "rc-6749c34a-DCBP3-2026-11-20"
         },
         {
+          "blind_reading": "for a ring R, in any Hausdorff topology on R with a new zero for which translation by the old zero is continuous at the new zero, no sequence of elements of R converges to the new zero. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.not_tendsto_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] [inst_1 : TopologicalSpace (WithZero R)] [T2Space (WithZero R)], ContinuousAt (fun x => x + ZeroParadox.TwoZeros.oldZero R) 0 → ∀ (u : ℕ → R), ¬Filter.Tendsto (fun n => ↑(u n)) Filter.atTop (nhds 0)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "c1556891-f68a-5729-bb95-ea47c2364297",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 178,
+          "line_sha256": "cdfeb25bde92156f57b17a4bcf9a0467a22cb6e91dc114e91ea04e8ec31cf5d2",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "656f12db-90a6-456f-9e31-2d0ebc44134f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "Under a locally supplied preorder on the 2-adic numbers (ℚ_[2] has no global LT, per L103), 1 covers 2 and the order is not dense.",
           "decl": "example@L128",
           "elaborated_type": "2 ⋖ 1 ∧ ¬DenselyOrdered ℚ_[2]",
@@ -404174,6 +405166,22 @@
           "run_id": "bd-B16-2026-11-16"
         },
         {
+          "blind_reading": "every element of R with a new zero steps, in one step, to every element of R. [propext]",
+          "decl": "ZeroParadox.TwoZeros.step_coe",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : WithZero R) (b : R), (ZeroParadox.TwoZeros.addAny R).step x ↑b",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "c4672d5d-e8e4-538e-9ccf-70647a01beb4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 110,
+          "line_sha256": "6c0257c4bf8aedbecac8513db13ae86b9c73b5c407c1919c1696fe3091b23c05",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "705ba6e3-2e17-46eb-a9f4-cc02160ba99f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "No involution of Option N reverses the step b = map succ a.",
           "decl": "example@L2034",
           "elaborated_type": "¬∃ σ,\n    Function.Involutive σ ∧ ∀ (a b : OnePoint ℕ), b = Option.map Nat.succ a ↔ σ a = Option.map Nat.succ (σ b)",
@@ -408604,6 +409612,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-M1-2026-11-16"
+        },
+        {
+          "blind_reading": "the wheel inverse exchanges 0-end and infinity-end and keeps the Bool. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.winv_ends",
+          "elaborated_type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (p : ZeroParadox.Pole) (b : Bool), ZeroParadox.Wheel.winv (ZeroParadox.TwoZeros.ends R (p, b)) = ZeroParadox.TwoZeros.ends R (p.swap, b)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "c647d258-b7bc-543f-ae84-57550e8fcbaa",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 282,
+          "line_sha256": "4ec03f51a612bf20d277d06d5eaa2b0744d8e979422c97d810a495274e0a385b",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "2e9f5e38-34af-4f46-8512-1bfef30a331b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "Wheel addition step: fin 0 steps to fin 0 and to fin 1 (distinct).",
@@ -432046,6 +433070,22 @@
           "run_id": "rc-f53a7c9e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "definition; four named fractions, indexed by pole and by which zero is used: false gives the new zero, true the old. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.ends",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [inst_1 : IsDomain R] → ZeroParadox.Pole × Bool → ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nzW R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "d1df8cbb-a4a4-5825-a58c-6fd6bf927866",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 275,
+          "line_sha256": "312d72646a9219bf1daec4c40e334c7110cde4a4168f3ec68ee7e7a992afdfe1",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "11b5e741-f091-4d09-9021-489e1508e003",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "In that Fin 4 graph, the only source is 0 and the only sink is 3.",
           "decl": "example@L2296",
           "elaborated_type": "have M :=\n  ZeroParadox.Motion.ofTotal id ⋯ fun a b => a = 0 ∧ b = 1 ∨ a = 1 ∧ b = 2 ∨ a = 2 ∧ b = 3 ∨ a = 0 ∧ b = 2;\n{y | M.reverse.NoStepAt y} = {0} ∧ {y | M.NoStepAt y} = {3}",
@@ -434700,6 +435740,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-M2-2026-11-16"
+        },
+        {
+          "blind_reading": "definition; a semiring homomorphism carrying S into T induces a map of fraction wheels. [Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.wheelMap",
+          "elaborated_type": "{A : Type u_1} → {B : Type u_2} → [inst : CommSemiring A] → [inst_1 : CommSemiring B] → {S : Submonoid A} → {T : Submonoid B} → (f : A →+* B) → (∀ s ∈ S, f s ∈ T) → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac T",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "d32b7904-f0ba-5731-b2a4-a320517a385d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 227,
+          "line_sha256": "8b41a928bea978d92f3c528b51f1d54b2ecb12aa6797ee887882770c682e868c",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "d43c8b32-a803-4a48-8f5b-06092d7fd50d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "the set of points with |b| ≤ |a|, the complementary closed solid torus. [propext, Classical.choice, Quot.sound]",
@@ -440126,6 +441182,22 @@
           "run_id": "bd-M5-2026-11-16"
         },
         {
+          "blind_reading": "adding a and then its negative to the new zero gives the old zero, not the new. [propext]",
+          "decl": "ZeroParadox.TwoZeros.zero_add_add_neg",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (a : R), 0 + ↑a + ↑(-a) = ZeroParadox.TwoZeros.oldZero R",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "d5c608b4-e954-5f27-abed-8224ff9b1bcd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 55,
+          "line_sha256": "fccd59edb942a6afbb1cabfebb4046e945f887e477031c05740b4551bb17a29b",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "04b0b432-0a5f-437f-b82b-f0480ddafd68",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "The four least/greatest-element profiles are each realized: ℕ has a least and no greatest, its dual the reverse, ℤ neither, WithTop ℕ both.",
           "decl": "example@L3647",
           "elaborated_type": "ZeroParadox.PoleEnds ℕ true false ∧\n  ZeroParadox.PoleEnds ℕᵒᵈ false true ∧ ZeroParadox.PoleEnds ℤ false false ∧ ZeroParadox.PoleEnds (WithTop ℕ) true true",
@@ -441724,6 +442796,22 @@
           "registry_id": "7bc9dbc2-1cbf-4379-9a66-afed1dd516be",
           "registry_id_reason": null,
           "run_id": "rc-8ef2632b-UpAndOver-2026-11-21"
+        },
+        {
+          "blind_reading": "definition; the relation on R with a new zero relating x to y when y = x + a for some a in R, with the identity as the up map. [propext]",
+          "decl": "ZeroParadox.TwoZeros.addAny",
+          "elaborated_type": "(R : Type u_2) → [Ring R] → ZeroParadox.Motion (WithZero R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "d6b02c14-9bf5-53ae-9d40-8a3fa68315b5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 102,
+          "line_sha256": "855a8402ff1d51062d75160d6be647d5a43af88c883d3e6ae65ec7f92c8fbc8b",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "64dff490-6795-42a6-8553-7a676834b80d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "In ENNReal, the accumulation points of the radius set are exactly 0 and top.",
@@ -444156,6 +445244,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-41399419-S4-SnapCannotBe-2026-11-25"
+        },
+        {
+          "blind_reading": "the inclusion of R into R with a new zero preserves addition. []",
+          "decl": "ZeroParadox.TwoZeros.withZero_coe_add",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (a b : R), ↑a + ↑b = ↑(a + b)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "d7f0990d-c72b-528a-8133-17abdaa4b5d5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 41,
+          "line_sha256": "9d1f72ce646deda4d7f75ece226bc3d836a51380ff9f01fc565d1aa1e5b3ce32",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "0d108501-4fc2-4278-b6f9-b2990d9cff33",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "The three-constructor type TriStep s is equivalent to s with two adjoined points, Option (Option s).",
@@ -450574,6 +451678,22 @@
           "run_id": "rc-d7091882-DCBP1-2026-11-21"
         },
         {
+          "blind_reading": "adding the old zero fixes everything except the new zero (stated for x not the new zero). []",
+          "decl": "ZeroParadox.TwoZeros.add_oldZero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] {x : WithZero R}, x ≠ 0 → x + ZeroParadox.TwoZeros.oldZero R = x",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "daeca020-3ac4-5216-8ec2-dc78c19f49cd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 60,
+          "line_sha256": "c021bbc71f733172e8942418f66f3bb68c57c923a988522da0d44817ed328317",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "2a480780-162a-4091-af44-8874bf5e5a6c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "Definition: the 2-adic digit stream of x in Z_2 (digit k = whether appr changes from k to k+1).",
           "decl": "ZeroParadox.padicTape",
           "elaborated_type": "ℤ_[2] → ℕ → Bool",
@@ -455182,6 +456302,22 @@
           "run_id": "rc-8d5e325e-LimitMotion-2026-11-19"
         },
         {
+          "blind_reading": "definition; the two poles 0/1 and 1/0 of the wheel of fractions of a domain. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.pole",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [inst_1 : IsDomain R] → ZeroParadox.Pole → ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nz R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "dcfbc116-3827-5120-951c-23d3eac4617e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 269,
+          "line_sha256": "3fdbaca005d83e66f6e8ddc7a921d7993236a4345c57629620647315038dfdc1",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "5714ee23-e120-4dff-a496-5563dd486c6d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
+        },
+        {
           "blind_reading": "A data selector together with pointwise decidability of having a successor gives a total selector.",
           "decl": "ZeroParadox.Motion.selectedTotal_of_selectedData",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α}\n  (hd : (a : α) → Decidable (∃ b, M.step a b)), M.SelectedData → M.SelectedTotal",
@@ -459070,6 +460206,22 @@
           "run_id": "bd-M3-2026-11-16"
         },
         {
+          "blind_reading": "definition; the wheel map induced by merge. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.mergeW",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [inst_1 : IsDomain R] → ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nzW R) → ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nz R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "deba68b8-f374-5a95-b8e7-62500ad1011a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 288,
+          "line_sha256": "981c7e8cbf76b0821ec3b30e9ca040a5c11bbb627fb2f32a938d3117f754aa0f",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "12e6ac5f-c514-4446-b996-f7951d6290da",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "Under predecessor every natural number inevitably arrives at 0.",
           "decl": "example@L3164",
           "elaborated_type": "∀ (n : ℕ), (ZeroParadox.Motion.ofFun Nat.pred).Arrives 0 n",
@@ -460028,6 +461180,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a346c837-DCBP1-2026-11-25"
+        },
+        {
+          "blind_reading": "a sum is the new zero only if both summands are. [propext]",
+          "decl": "ZeroParadox.TwoZeros.add_eq_zero_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x y : WithZero R), x + y = 0 ↔ x = 0 ∧ y = 0",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "df2285ec-eb12-5e11-b40c-d5db9c4c6bea",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 46,
+          "line_sha256": "50415170eb9fcfc05e0023df5a77a1b1d86f7fa9cc425d5e9054ce92627747cb",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "e5e30cb1-e1d6-4fe4-9529-e592e1785169",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "A total selector gives a data selector.",
@@ -477150,6 +478318,22 @@
           "run_id": "reconstruct-2026-12-13-c2b"
         },
         {
+          "blind_reading": "definition; the submonoid of WithZero R of images of nonzero elements of a domain; it contains neither zero. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.nzW",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [IsDomain R] → Submonoid (WithZero R)",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "e7f30136-04d4-5c96-adbb-e2ce3baf2818",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 261,
+          "line_sha256": "75e6d73d06f7260f69e390da2a83423d358e4719792169e0c3a8d0d3c30f6d2b",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "c2b10133-5b54-44d4-bae1-863335d2116b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "On Fin 3 with double-complement closure, the middle point is not a landing.",
           "decl": "example@L1977",
           "elaborated_type": "¬(ZeroParadox.Motion.ofTotal (fun x => xᶜᶜ) ⋯ fun x x_1 => False).IsLanding 1",
@@ -477804,6 +478988,22 @@
           "registry_id": "1d2a5e37-9dfb-493c-b10b-fb3345f3d3f9",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP7-2026-11-22"
+        },
+        {
+          "blind_reading": "definition; the image of R's zero in WithZero R. []",
+          "decl": "ZeroParadox.TwoZeros.oldZero",
+          "elaborated_type": "(R : Type u_2) → [Ring R] → WithZero R",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "e857a62d-a7e9-5e3e-bb4a-caf83bfa074f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 38,
+          "line_sha256": "d25cfce5668540206ef9cf40d2d131cbf3fad9947ba69cbc2503030affdb75ee",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "bf012be6-21b6-4739-95aa-32a6b1f8039a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "SCRAll iff NatEmb and FixFree. [propext, Quot.sound]",
@@ -483340,6 +484540,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-9a9c98fc-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "constructor; a commutative ring with a function to extended naturals, multiplicative-to-additive, sending 0 to top. No condition that only 0 goes to top, and none on sums. []",
+          "decl": "ZeroParadox.WheelValuationStructure.mk",
+          "elaborated_type": "{L : Type u_1} → [toCommRing : CommRing L] → (wvs_val : L → ℕ∞) → (∀ (x y : L), wvs_val (x * y) = wvs_val x + wvs_val y) → wvs_val 0 = ⊤ → ZeroParadox.WheelValuationStructure L",
+          "git_blob_id": "5ede30d942e4e01936b601610c3e6c1e7be237a8",
+          "id": "eaee721d-43c4-5d18-851a-44ff250aac96",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": null,
+          "line_sha256": "5e41d1e04c99dc9d111cafb7a8205b9b50a20407bed63760338c569d55f8cb4a",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "registry_id": null,
+          "registry_id_reason": "generated by Lean from the declaration at this line",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
         },
         {
           "blind_reading": "A map from infinite binary sequences to the reals (by the endpoint controls and the ofDigits lemmas, the binary-expansion value 0.w0w1w2... in base 2).",
@@ -508478,6 +509694,22 @@
           "run_id": "rc-0823929e-Miniature-2026-11-19"
         },
         {
+          "blind_reading": "every element of WithZero R steps in one step to every element of R (this uses negatives). [propext]",
+          "decl": "ZeroParadox.TwoZeros.step_coe",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Ring R] (x : WithZero R) (b : R), (ZeroParadox.TwoZeros.addAny R).step x ↑b",
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "f75d4ff5-2e80-555b-a46e-5b548fd03e80",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 110,
+          "line_sha256": "038b664e8bec049aed1d6331ddcc4574f3d64b70d677ef3ab60f68a1ece4219e",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "705ba6e3-2e17-46eb-a9f4-cc02160ba99f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2"
+        },
+        {
           "blind_reading": "In a QuineAtomHost, the bottom element is a pure self-loop of the membership-step motion (it is its own unique member).",
           "decl": "example@L2684",
           "elaborated_type": "∀ {L : Type} [inst : ZeroParadox.QuineAtomHost L],\n  (ZeroParadox.Motion.ofTotal id ⋯ fun a b => ZeroParadox.QuineAtomHost.mem b a).SelfOnlyAt\n    ZeroParadox.QuineAtomHost.bot",
@@ -512828,6 +514060,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-55e0da61-DCBP2-2026-11-20"
+        },
+        {
+          "blind_reading": "the induced map on fractions preserves sum, product and reciprocal. [propext, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.wheelMap_ops",
+          "elaborated_type": "∀ {A : Type u_1} {B : Type u_2} [inst : CommSemiring A] [inst_1 : CommSemiring B] {S : Submonoid A} {T : Submonoid B} (f : A →+* B) (h : ∀ s ∈ S, f s ∈ T) (x y : ZeroParadox.WheelFrac S), ZeroParadox.TwoZeros.wheelMap f h (ZeroParadox.Wheel.wadd x y) = ZeroParadox.Wheel.wadd (ZeroParadox.TwoZeros.wheelMap f h x) (ZeroParadox.TwoZeros.wheelMap f h y) ∧ ZeroParadox.TwoZeros.wheelMap f h (ZeroParadox.Wheel.wmul x y) = ZeroParadox.Wheel.wmul (ZeroParadox.TwoZeros.wheelMap f h x) (ZeroParadox.TwoZeros.wheelMap f h y) ∧ ZeroParadox.TwoZeros.wheelMap f h (ZeroParadox.Wheel.winv x) = ZeroParadox.Wheel.winv (ZeroParadox.TwoZeros.wheelMap f h x)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "f9ac5c08-95d3-5e0b-8ab0-b9433728ac6a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 234,
+          "line_sha256": "16212348ae8dc0e1492897e3016edcfd548b68445d230a670f10187e6575e686",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "f602f2d2-6e37-4464-909e-b5f659d0e3c8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "Definition: every proposition is Rosolini (equivalent to existence of a true term in some Boolean sequence).",
@@ -520380,6 +521628,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-140aea6e-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "definition; the map of wheels of fractions induced by collapsing the new zero onto the old. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.mergeW",
+          "elaborated_type": "(R : Type u_2) → [inst : CommRing R] → [inst_1 : IsDomain R] → ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nzW R) → ZeroParadox.WheelFrac (ZeroParadox.TwoZeros.nz R)",
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "fd623a38-496b-5f19-992d-40a47c154f48",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 288,
+          "line_sha256": "0c4f05ef4a1626d5dc28fc84f5df19ca1fa4ec77a296109f7c386cc94655b53a",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "12e6ac5f-c514-4446-b996-f7951d6290da",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1"
         },
         {
           "blind_reading": "Valuation preorder is reversed norm preorder on Z_2 and on the line. Gloss matches.",
@@ -533099,6 +534363,237 @@
           "registry_id_reason": "prose location (docstring or section text), not a declaration",
           "run_id": "gate-reconstruct-2026-12-26-b8-mult-r2",
           "signature": "ZeroParadox.germ_return_times_iff : ∀ {K : Type u_1} [inst : NontriviallyNormedField K] [ProperSpace K] {a b : K} {h : K → K}, (∀ᶠ (z : K) in nhds 0, ContinuousAt h z) → (∃ U ∈ nhds 0, Set.InjOn h U) → (∀ᶠ (z : K) in nhds 0, h (a * z) = b * h z) → ∀ (t : ℕ → ℕ), Filter.Tendsto (fun n => a ^ t n) Filter.atTop (nhds 1) ↔ Filter.Tendsto (fun n => b ^ t n) Filter.atTop (nhds 1) [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e572c9ec309ef94ad1979d63932d089c0fd4b373c0f344cb584261f273808733",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-27. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "3b267785a4589055d3565e9231afc7a2816e5a583c1d869c1ac4ca87c349aee8",
+              "reason": "accepted by the caller and fixed by the author's pass in commit 2f2f1d6c; the file's new bytes got their own reading in round 2 (gate-reconstruct-2026-12-27-tz-two-r2).",
+              "utc": "2026-12-27T14:58:39+00:00"
+            }
+          ],
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "gate-reconstruct-2026-12-27-tz-two-r1#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "gloss states fewer hypotheses than the type. The type asks [AddZeroClass M], which also requires x + 0 = x. The worded statement is true (probe C3) but the declaration does not apply to it. ORDINARY.",
+          "line": 159,
+          "line_sha256": "e572c9ec309ef94ad1979d63932d089c0fd4b373c0f344cb584261f273808733",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "prose": "let `M` have a zero, an addition with `0 + x = x`",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1",
+          "signature": "ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot : ∀ {M : Type u_1} [inst : AddZeroClass M] [inst_1 : TopologicalSpace M] [T2Space M] {e : M}, e ≠ 0 → (∀ (x : M), x ≠ 0 → x + e = x) → ContinuousAt (fun x => x + e) 0 → nhdsWithin 0 {0}ᶜ = ⊥ [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.TwoZeros.not_tendsto_zero",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "c71a5e84b7247b7d3e5beea2c3b68ad2ddb71c95188650dd64f5198676d2f60a",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-27. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "7d03064855ccfa4527e975cca30c6aa0f8f7cf81f84e508e44956bb04813d500",
+              "reason": "accepted by the caller and fixed by the author's pass in commit 2f2f1d6c; the file's new bytes got their own reading in round 2 (gate-reconstruct-2026-12-27-tz-two-r2).",
+              "utc": "2026-12-27T14:58:39+00:00"
+            }
+          ],
+          "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+          "id": "gate-reconstruct-2026-12-27-tz-two-r1#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "heading drops the hypothesis. False without continuity of adding the old zero at the new zero: probe C4 builds a Hausdorff topology on WithZero Z with a sequence of integers tending to the new zero. The docstring below states the hypothesis. ORDINARY.",
+          "line": 155,
+          "line_sha256": "c71a5e84b7247b7d3e5beea2c3b68ad2ddb71c95188650dd64f5198676d2f60a",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "prose": "## § III. No sequence of elements of `R` tends to the new zero",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1",
+          "signature": "ZeroParadox.TwoZeros.not_tendsto_zero : ∀ {R : Type u_1} [inst : Ring R] [inst_1 : TopologicalSpace (WithZero R)] [T2Space (WithZero R)], ContinuousAt (fun x => x + ZeroParadox.TwoZeros.oldZero R) 0 → ∀ (u : ℕ → R), ¬Filter.Tendsto (fun n => ↑(u n)) Filter.atTop (nhds 0) [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.TwoZeros.winv_ends",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "5d7d24705732aba9a96a4e593b0c39253ee3c55701f2a68ca33d09c0022261be",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-27. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "3740378397733744acee6c81f88a01834eee2d50e9890f11697646f3cb2b20bb",
+              "reason": "accepted by the caller and fixed by the author's pass in commit 2f2f1d6c; the file's new bytes got their own reading in round 2 (gate-reconstruct-2026-12-27-tz-two-r2).",
+              "utc": "2026-12-27T14:58:39+00:00"
+            }
+          ],
+          "git_blob_id": "c78c3fd904ceadb41ee9d0bae6bf31af23d0a36c",
+          "id": "gate-reconstruct-2026-12-27-tz-two-r1#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "Statement gloss wider than the checked type. winv_ends says only winv (ends (p, b)) = ends (p.swap, b). That there are two zeros, so that the four are distinct, is ends_injective, which this gloss does not name. True, but not in the #check it sits on. ORDINARY.",
+          "line": 519,
+          "line_sha256": "5d7d24705732aba9a96a4e593b0c39253ee3c55701f2a68ca33d09c0022261be",
+          "path": "ZeroParadox/BottomCannotBe.lean",
+          "prose": "with a new zero adjoined has two zeros; in its wheel of fractions they and their reciprocals are `ends (p, b)`",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1",
+          "signature": "ZeroParadox.TwoZeros.winv_ends : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (p : ZeroParadox.Pole) (b : Bool), ZeroParadox.Wheel.winv (ZeroParadox.TwoZeros.ends R (p, b)) = ZeroParadox.TwoZeros.ends R (p.swap, b) [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "a20fa49cef6cd8328c658cb31ce1f7663da52110a83c50dacef5f9ffc8e6692c",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-27. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "9ee6307ec3ebbbfd5cb4c14b36dffc8e2576320914e8c832b869bddca7a7bf80",
+              "reason": "ordinary: the section heading leaves out Hausdorff; the theorem, its docstring, the module header and the page all state it, and nothing rests on the heading. Queued for the next batch.",
+              "utc": "2026-12-27T15:03:10+00:00"
+            }
+          ],
+          "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+          "id": "gate-reconstruct-2026-12-27-tz-two-r2#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "missing hypothesis (Hausdorff). The declaration takes [T2Space M]. Without it the heading is false: in the indiscrete topology on WithZero Z adding the old zero is continuous and the new zero is not isolated (probe D1, exit 0). The docstrings under the heading, header line 1 and TwoZeros.md:21 all say Hausdorff. Changed text. ORDINARY.",
+          "line": 155,
+          "line_sha256": "a20fa49cef6cd8328c658cb31ce1f7663da52110a83c50dacef5f9ffc8e6692c",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "prose": "/-! ## § III. When adding the old zero is continuous at the new zero, the new zero is isolated -/",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2",
+          "signature": "ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot : ∀ {M : Type u_1} [inst : AddZeroClass M] [inst_1 : TopologicalSpace M] [T2Space M] {e : M}, e ≠ 0 → (∀ (x : M), x ≠ 0 → x + e = x) → ContinuousAt (fun x => x + e) 0 → nhdsWithin 0 {0}ᶜ = ⊥ [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.instWheel",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "0492b7d5e2a576669541f28187a60671d38b09fb15141800027ce734ad836680",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-27. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "6a67e9119b887d2713d8c35e0d4dbd84fea4359fe4a2a4823d804f58a06c9479",
+              "reason": "ordinary, citation scope: the statement is proved (instWheel); the semiring form is on printed p. 22 of the cited paper, not on the pages given. The prior-art reviewer of this round found the same. Queued for the next batch.",
+              "utc": "2026-12-27T15:03:10+00:00"
+            }
+          ],
+          "git_blob_id": "5ede30d942e4e01936b601610c3e6c1e7be237a8",
+          "id": "gate-reconstruct-2026-12-27-tz-two-r2#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "citation scope: pages do not carry the stated generality. The mathematics is backed by instWheel. The pages are not: p. 4 has 'A is a commutative ring with identity' and p. 5 continues that setting; p. 10 is about commutative monoids. The semiring generality is announced on p. 3 and stated on printed p. 22, which says A may be any commutative semiring, not only a ring as in section 1.2. The pages fitted the earlier word 'ring'; the change to 'semiring' left them behind. ORDINARY.",
+          "line": 47,
+          "line_sha256": "0492b7d5e2a576669541f28187a60671d38b09fb15141800027ce734ad836680",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "any commutative semiring with a multiplicative submonoid gives a wheel, Carlström 2001:11's wheel of fractions (pp. 4-5, 10)",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2",
+          "signature": "ZeroParadox.instWheel : {A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → ZeroParadox.Wheel (ZeroParadox.WheelFrac S) [propext, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.instWheel",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "cf25a6fd9ba257d36a932ff98918e6665fc904201cf39aa6b940b3507a033177",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-27. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "3f9005eaed4e8191054bd220f56467c874791548138dc866982e8c16832ded3f",
+              "reason": "ordinary, older than this change: the lemma shows the structure is enough, not that it is needed. The sentence describes this file's route, and no theorem rests on it. Queued for the next batch.",
+              "utc": "2026-12-27T15:03:10+00:00"
+            }
+          ],
+          "git_blob_id": "5ede30d942e4e01936b601610c3e6c1e7be237a8",
+          "id": "gate-reconstruct-2026-12-27-tz-two-r2#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "necessity stated, sufficiency proved. instWheel takes [CommSemiring A] as an input and shows it is enough. No delivered declaration says a derivation needs it. Lines 823-824 also call the missing object 'the ring' and then 'semiring structure' in one sentence, since only one of the two words was changed. The necessity form is older than this change; the word 'semiring' is new. ORDINARY.",
+          "line": 57,
+          "line_sha256": "cf25a6fd9ba257d36a932ff98918e6665fc904201cf39aa6b940b3507a033177",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "**The gap:** Derivation requires semiring structure not present in the current ZP typeclasses. (and lines 823-824: \"It does not supply the ring: `scale` is unary and `wmul` binary, so semiring structure is the missing hypothesis\")",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2",
+          "signature": "ZeroParadox.instWheel : {A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → ZeroParadox.Wheel (ZeroParadox.WheelFrac S) [propext, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.instWheel",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "ed56e6e894b580fcb3e67bb2b9102813e4f4b98a705f93a692bf7a666256bc45",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-27. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "1ae8d3ac66c1e9e160373476bfb268d07906eba95f529bca394fabb996e7f62d",
+              "reason": "ordinary, pre-existing: four older places still say ring where the type takes a commutative semiring; each is true but narrower. Queued for the next batch.",
+              "utc": "2026-12-27T15:03:10+00:00"
+            }
+          ],
+          "git_blob_id": "5ede30d942e4e01936b601610c3e6c1e7be237a8",
+          "id": "gate-reconstruct-2026-12-27-tz-two-r2#4",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "PRE-EXISTING, stale against the type. instWheel takes [CommSemiring A]. Lines 47, 74, 660 and 817 were updated and these were not, so the file now says both; line 78 is four lines below the updated line 74. True for rings, narrower than the type (probe D4 finds the instance over N). ORDINARY.",
+          "line": 78,
+          "line_sha256": "ed56e6e894b580fcb3e67bb2b9102813e4f4b98a705f93a692bf7a666256bc45",
+          "path": "ZeroParadox/Algebra/Wheel.lean",
+          "prose": "`instWheel` takes the ring as an input (also 613 \"From a commutative ring + multiplicative submonoid\", 621 \"follow from the ring axioms on L\", 622-623 \"It takes the ring as an input\")",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2",
+          "signature": "ZeroParadox.instWheel : {A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → ZeroParadox.Wheel (ZeroParadox.WheelFrac S) [propext, Quot.sound]"
         },
         {
           "decl": "example@L255",
@@ -578269,6 +579764,78 @@
           "run_id": "gate-reconstruct-2026-12-26-b8-mult-r2",
           "skipped": [],
           "started_utc": "2026-12-27T04:02:13+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "b9c9ea6ee3959067c42756953494548051fb2182",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "067c5d7666a33ab4c453e388f948ac5dfb646985",
+              "path": "ZeroParadox/Algebra/TwoZeros.lean"
+            },
+            {
+              "git_blob_id": "48d39ab39bcd0da369d9261e72a4d759fb0998fd",
+              "path": "ZeroParadox/Algebra/WheelFrac.lean"
+            },
+            {
+              "git_blob_id": "f2fb84fa364b6b4eccc04ba733a4b3dbdbccebee",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "c78c3fd904ceadb41ee9d0bae6bf31af23d0a36c",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-27T14:58:39+00:00",
+          "line_sha256": "8966da42e572cd8e1886a0983f8afc4c4d2c7e3af568e965c4202e4572608cc1",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "310d9875d8ae272de9392f0cfce8fa6e6414bd7e",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/310d9875d8ae272de9392f0cfce8fa6e6414bd7e.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r1",
+          "skipped": [],
+          "started_utc": "2026-12-27T14:44:09+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "2f2f1d6c2d8e6b3c6e19c22c9ff869061ef7dca3",
+          "diff1_count": 4,
+          "examined": [
+            {
+              "git_blob_id": "954e801a09df253498d1f544e0339b07af01fa1d",
+              "path": "ZeroParadox/Algebra/TwoZeros.lean"
+            },
+            {
+              "git_blob_id": "5ede30d942e4e01936b601610c3e6c1e7be237a8",
+              "path": "ZeroParadox/Algebra/Wheel.lean"
+            },
+            {
+              "git_blob_id": "8530d66538a0e4beadc96b16b7ed23f4ad2860b2",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            },
+            {
+              "git_blob_id": "8ae33e8d6dd9ec9410eacac4a05772cf714d592f",
+              "path": "ZeroParadox/BottomCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-27T15:03:10+00:00",
+          "line_sha256": "cb7f83a222d9315a401bc3f61a91ee1b152b7f8ea2bc9fe465126c3f48d8b238",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "fbb50e5be0990061810d5fb2164e40c800dba26a",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/fbb50e5be0990061810d5fb2164e40c800dba26a.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-27-tz-two-r2",
+          "skipped": [],
+          "started_utc": "2026-12-27T14:57:37+00:00"
         }
       ],
       "schema_version": "1"
@@ -578949,7 +580516,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8301,
+        "declarations": 8308,
         "files": 328
       },
       "entries": [
@@ -627621,6 +629188,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "289be8e5-cabb-4939-a1e3-24cd0427698f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "namespace": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.scale_apply_inv_apply",
+            "short": "scale_apply_inv_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.scale_apply_inv_apply",
+            "short": "scale_apply_inv_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 9: north-south dynamics of a multiplier on OnePoint K; weaker hypotheses for multiplier and two-zeros lemmas",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -699048,6 +700652,43 @@
             ]
           },
           "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "65668bf9-6ed7-432b-8b15-33dfa542eef2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "namespace": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.not_scaleConj_of_not_properSpace",
+            "short": "not_scaleConj_of_not_properSpace"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.not_scaleConj_of_not_properSpace",
+            "short": "not_scaleConj_of_not_properSpace",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Batch 9: north-south dynamics of a multiplier on OnePoint K; weaker hypotheses for multiplier and two-zeros lemmas",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -772737,6 +774378,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a4b8c434-f43d-48df-b461-91bb47d1de99",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "namespace": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.scale_south_north_iff",
+            "short": "scale_south_north_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.scale_south_north_iff",
+            "short": "scale_south_north_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 9: north-south dynamics of a multiplier on OnePoint K; weaker hypotheses for multiplier and two-zeros lemmas",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a4b9e463-7ef2-44df-b72a-b5043a8ce251",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -781986,6 +783664,43 @@
             ]
           },
           "reason": "2026-07-26 ZP-K occurrence arc: NO-GO gauges (SelfApp, Snap) + new Occurrence.lean (machine model, trap, trilemma, inversion, occurrence-is-halting). ComputationCannotBe.lean is #check-only, 0 decls.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ac74f5b3-0be1-4fba-9316-762134c1aba0",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.continuousAt_iff_nhdsNE_eq_bot",
+            "short": "continuousAt_iff_nhdsNE_eq_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.continuousAt_iff_nhdsNE_eq_bot",
+            "short": "continuousAt_iff_nhdsNE_eq_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 9: north-south dynamics of a multiplier on OnePoint K; weaker hypotheses for multiplier and two-zeros lemmas",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -794517,6 +796232,43 @@
             "role": []
           },
           "reason": "Choice as symmetry breaking (ZeroParadox/Category/ChoiceSymmetry.lean): for any self-map with no fixed point on a type with a point, the quotient class is invariant and no section is fixed; under flips of the pairs of ι × Bool (data with an SMul action), a list supports a selector iff it meets every pair, so finite subfamilies are finitely supported and no selector over N is; on tests (ι → Bool) → β, support is Mathlib's DependsOn on the coordinates met, and the fires-once test has no finite support; no independence result (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b69d98ae-d988-428e-81d5-cb7c26d8f554",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "namespace": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.scale_north_south_iff",
+            "short": "scale_north_south_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.scale_north_south_iff",
+            "short": "scale_north_south_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 9: north-south dynamics of a multiplier on OnePoint K; weaker hypotheses for multiplier and two-zeros lemmas",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -841677,6 +843429,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dcefafe6-2a4b-498f-9747-9c33eda45275",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.mk_eq_zero_iff",
+            "short": "mk_eq_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.mk_eq_zero_iff",
+            "short": "mk_eq_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 9: north-south dynamics of a multiplier on OnePoint K; weaker hypotheses for multiplier and two-zeros lemmas",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dcf611b5-c55d-4732-a4d0-3c554b117bfa",
           "new": {
             "file": "ZeroParadox/Ordinal/Incompleteness.lean",
@@ -879408,6 +881197,43 @@
             ]
           },
           "reason": "New experimental probe RequirementsGap.lean — instance-vs-requirements gap as a fork instance (object-level of Tim's conjecture)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fb154f05-7963-48de-837d-da05188a5412",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "namespace": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.scale_mapsTo_iff_inv",
+            "short": "scale_mapsTo_iff_inv"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ContractingMultiplierConj",
+            "qualified": "ZeroParadox.ContractingMultiplierConj.scale_mapsTo_iff_inv",
+            "short": "scale_mapsTo_iff_inv",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 9: north-south dynamics of a multiplier on OnePoint K; weaker hypotheses for multiplier and two-zeros lemmas",
           "verify": {
             "axioms": null,
             "sorry_free": null

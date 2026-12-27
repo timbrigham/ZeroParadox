@@ -534,7 +534,7 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Algebra/TwoZeros.lean` - Two zeros: a ring with a new zero, as a die motion and as two copies of the pole
   - ride-along docs: `ZeroParadox/Algebra/TwoZeros.md` - TwoZeros: a ring with a new zero, as a die motion and as two copies of the pole
 - `ZeroParadox/Algebra/Wheel.lean` - ZPJ — Wheel Theory Formalization: /0 as a First-Class Element
-- `ZeroParadox/Algebra/WheelFrac.lean` - The Wheel of Fractions `⊙_S A` (Carlström 2001:11, pp. 4-5, 10)
+- `ZeroParadox/Algebra/WheelFrac.lean` - The Wheel of Fractions `⊙_S A` (Carlström 2001:11, pp. 4-5; semirings, p. 22)
   - ride-along docs: `ZeroParadox/Algebra/WheelFrac.md` - Two forks that do not unify, and what Carlström proves instead
 
 ## Root

@@ -7,8 +7,9 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § I (the new zero
 
 ## What is proved
 
-`R` is a ring. `WithZero R` is `R` with one more element, `0`, which is its zero; the zero of `R` stays, as an ordinary element,
-`oldZero`. It is a semiring and not a ring: by `add_eq_zero_iff` no element but `0` has a negative.
+`R` is a ring; where less is enough, a declaration asks for less. `WithZero R` is `R` with one more element, `0`, which is its
+zero; the zero of `R` stays, as an ordinary element, `oldZero`. It is a semiring and not a ring: by
+`add_eq_zero_iff` no element but `0` has a negative.
 
 - § I. A sum is the new zero iff both terms are (`add_eq_zero_iff`). Add `a` to the new zero and then `-a`: the result is the
   old zero (`zero_add_add_neg`). `merge` is the semiring homomorphism to `R` that sends both zeros to `0` of `R` and fixes the
@@ -18,20 +19,24 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § I (the new zero
   not reach back, holds at the new zero and nowhere else (`nonDegenerateAt_iff`).
   With the arrow reversed the new zero has no step (`reverse_noStepAt_zero`). Multiplying by an element of `R` fixes both
   zeros (`selfOnlyAt_mul`).
-- § III. In a Hausdorff topology in which adding the old zero is continuous at the new zero, the new zero is isolated
+- § III. A map that moves one point of a Hausdorff space and fixes the rest is continuous there iff the point is isolated
+  (`continuousAt_iff_nhdsNE_eq_bot`; on a T1 space this can fail, an `example`). So, in a Hausdorff topology in which
+  adding the old zero is continuous at the new zero, the new zero is isolated
   (`nhdsNE_zero_eq_bot`), so no sequence of elements of `R` tends to it (`not_tendsto_zero`). For `R` with a
-  Hausdorff topology such a topology exists in which, moreover, a sequence tending to `0` in `R` tends to the old zero
+  Hausdorff topology such a topology exists in which, moreover, `R` is openly embedded and a sequence tending to
+  `0` in `R` tends to the old zero
   (`exists_topology_tendsto_oldZero`).
-- § IV. `R` a commutative domain. In the wheel of fractions over `WithZero R` the two zeros and their reciprocals are four
-  distinct elements, `ends (p, b)` with `p` in `Pole` and `b` a mark (`ends_injective`). The reciprocal acts as `Pole.swap` on
-  `p` and fixes `b` (`winv_ends`). `mergeW`, which keeps sums, products and reciprocals (`wheelMap_ops`), sends the four to the
-  two poles `0` and `/0` of the wheel of fractions of `R` by dropping `b` (`mergeW_ends`), and over each pole lie exactly its two
-  copies (`mergeW_eq_pole_iff`). This is about the two poles only: over the third element, `0·/0`, lie at least four (the `example`
-  after `mergeW_eq_pole_iff`).
+- § IV. `R` a commutative semiring, `S` a submonoid of it. In the wheel of fractions over `WithZero R` at the image of `S`, the
+  two zeros and their reciprocals are `ends S (p, b)`, with `p` in `Pole` and `b` a mark; they are four distinct elements iff
+  `0` of `R` is not in `S` (`ends_injective`). The reciprocal acts as `Pole.swap` on `p` and fixes `b` (`winv_ends`). `mergeW`,
+  which keeps sums, products, reciprocals, `0` and `1` (`wheelMap_ops`), sends the four to the two poles `0` and `/0` of the wheel
+  of fractions of `R` by dropping `b` (`mergeW_ends`). If `R` is nontrivial and `S` has no zero-divisors, over each pole lie
+  exactly its two copies (`mergeW_eq_pole_iff`), and over `0·/0` exactly four elements, `[x, y]` with `x` and `y` each one of the
+  two zeros (the `example` after it). The nonzero elements of a domain are such an `S` (`nz`, an `example`).
 
 `Reading:` start a run of § II at the new zero. Before its first step it is at the new zero; after that it is in `R` for good
 (`ne_zero_of_reach`), and the zero it can come back to is the old one. For such a run `b` records whether a step has been taken,
-one bit, and not how many.
+one bit, and not how many. The mark is on the two zeros and their reciprocals only; the other elements carry none.
 
 `Reading:` the four elements of § IV are not the four corners of `ZeroParadox/Valuation/PoleCorners.lean`. Those are the four
 maps from `Pole` to itself; these are four points.
@@ -51,7 +56,7 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   writes the map. Adjoining a zero to a semiring that already has one is older: Bertman and Selden, below.
 - `add_eq_zero_iff`. The standard word is zerosumfree. Proposition 6.1 of hexagon:2611.00993v1 states it for this construction, `R` commutative;
   that paper is AI-produced and says that no human has checked its proofs.
-- `nhdsNE_zero_eq_bot`. M. O. Bertman and J. Selden, "Double ideals in compact semirings", J. Austral. Math. Soc. 15 (1973), 123–128,
+- `nhdsNE_zero_eq_bot`. M. Bertman and J. Selden, "Double ideals in compact semirings", J. Austral. Math. Soc. 15 (1973), 123–128,
   doi:10.1017/S1446788700012842, pp. 124–125: for a topological semiring that already has a zero, the adjoined zero has to be isolated;
   stated there in one sentence, without a proof, for both operations continuous.
 - `exists_topology_tendsto_oldZero`. K. R. Pearson, "Embedding semirings in semirings with multiplicative unit", J. Austral. Math.
@@ -63,10 +68,11 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   `b07bbb5034259f76d49d708c0976b62d9b12fe25`, chapter 684. Proposition 684.294 has the four points and the map that sends both zeros to `0`
   and both infinities to `∞`; Proposition 684.408 exchanges each zero with its infinity; Corollary 684.414 separates the two
   infinities; Corollary 684.137 is `merge_eq_zero_iff` for commutative `R`. AI-produced, and it says that no human has checked
-  the results. § IV here takes a commutative domain, works in the wheel, where the map keeps sums, products and reciprocals,
-  and computes the fibre over each pole there.
-- Two zeros with a reciprocal each, in a different arithmetic: L. S. Aouadene, "Mathematics from Observation", 2026,
-  doi:10.5281/zenodo.25536875, Theorem 3.6, p. 7. There the zeros are `+0` and `−0`, their reciprocals are two elements, and a
+  the results. § IV here takes a commutative semiring and a submonoid, works in the wheel, where the map keeps sums, products and
+  reciprocals, and computes the fibres over the poles and over `0·/0` there.
+- Two zeros with a reciprocal each, in a different arithmetic: L. S. Aouadene, "Mathematics from Observation: RA, KA, Two Zeros
+  and the Emergence of Objects", version 1.0, 2026, doi:10.5281/zenodo.25536876, Theorem 3.6, p. 7. There the
+  zeros are `+0` and `−0`, their reciprocals are two elements, and a
   second symmetry, the minus sign, exchanges the pairs.
 
 ## Search

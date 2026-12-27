@@ -103,7 +103,8 @@ if it has two fixed points `x+ ≠ x−` with `gⁿ(x) → x+` for every `x ≠ 
 algebraic elements of plane Cremona groups are bounded", arXiv:2307.01334 (v2), Definition 4.8, give
 the uniform form: a homeomorphism `a` of a Hausdorff space `P` fixing `p` and `q`, such that for any
 disjoint open `U ∋ p` and `V ∋ q` there is `n` with `aⁿ(P ∖ V) ⊂ U` and `a⁻ⁿ(P ∖ U) ⊂ V`. No
-statement in § VI is the uniform form. Mathlib, searched 2026-11-22: a case-insensitive grep of the
+statement in § VI is the uniform form; for multipliers it is `scale_north_south_iff`
+(`ZeroParadox/Multihomed/ContractingMultiplierConj.lean`). Mathlib, searched 2026-11-22: a case-insensitive grep of the
 pinned `Mathlib/Dynamics` for `attractor`, `repeller`, `attracting`, `repelling`, `north-south` (any
 separator), `basin`, `sink` and `source`, and of all of the pinned `Mathlib` for `north-south`,
 `attractor` and `repeller`. No attractor, repeller or north–south notion was located as of
