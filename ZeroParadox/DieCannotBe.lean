@@ -5868,7 +5868,11 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 -- `ZeroParadox/Information/ForgetConfirm.md`.
 #check @ZeroParadox.ForgetConfirm.reverse_selfOnlyAt_ofFun_iff -- Statement: in the reverse of `ofFun g`, `c` steps to itself only iff the fibre of `g` over `c` is `{c}`; `g` need not be one-to-one
 #check @ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_ofFun_iff -- Statement: at a fixed point `c` of `g`, that fails iff `g` sends some other point to `c`
+#check @ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_iff -- Statement: in any motion with a self-step at `c`, the role fails in the reversed motion iff some other point steps to `c`
+#check @ZeroParadox.ForgetConfirm.strictIso_selfOnlyAt_iff -- Statement: INVARIANT: an isomorphism of motions keeps "steps to itself only", along the step and against it
 #check @ZeroParadox.ForgetConfirm.shift_bot_selfOnly_not_reverse -- Statement: under the shift, ⊥ of `ℕ → Bool` steps to itself only, and in the reversed motion it does not
+#check @ZeroParadox.ForgetConfirm.shift_selfOnlyAt_iff -- Statement: under the shift the tapes that step to themselves only are ⊥ and ⊤ of `ℕ → Bool`
+#check @ZeroParadox.ForgetConfirm.complementIso -- Statement: the complement map is an isomorphism of the shift's motion with itself; it exchanges ⊥ and ⊤ of `ℕ → Bool` (the `example` after it)
 #check @ZeroParadox.ForgetConfirm.reverse_shift_leavesAt -- Statement: in the reversed shift every tape of `ℕ → Bool` steps elsewhere, so none steps to itself only
 #check @ZeroParadox.ForgetConfirm.map_selfOnlyAt_iff -- Statement: after a map `F` on states, `c` steps to itself only iff some step stays in the fibre over `c` and every step out of it does; no `StepCompat`
 

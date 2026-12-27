@@ -126,10 +126,11 @@ theorem t_iz_cauchy
 
 /-! ## Ia. Strict Ascent → Geometric Bound — Deriving h_bound from ZP-A Conditions
 
-h_bound (∀ n, ‖Sₙ‖ ≤ (2⁻¹)ⁿ), a hypothesis of `t_iz_cauchy`, is proved here from:
+h_bound (∀ n, ‖Sₙ‖ ≤ (2⁻¹)ⁿ), a hypothesis of `t_iz_cauchy`, is proved in this file from:
   IsStrictStateSequence → a PROPER step at every index (T3 rides inside it)
   IsDepthChain          → the 2-adic valuation tracks the ℕ depth index
-  Together → v₂(Sₙ) ≥ v₂(S₀) + n  →  ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ
+  Together → v₂(Sₙ) ≥ v₂(S₀) + n and v₂(S₀) ≥ 0  →  ‖Sₙ‖₂ ≤ (2⁻¹)ⁿ  (`t_iz_h_bound_of_depthChain`, § III-C)
+This section has the step for S nowhere zero, relative to the first term: ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ.
 
 ⚠ `HasNoTop` is NOT among these and appears in NO binder of this file: it is the order condition
 making ascent available, never a premise here. Nor is it ZP-A's R1 (no-subtraction). Gauge: § Ib. -/
@@ -149,7 +150,8 @@ private lemma int_strict_mono_ge (v : ℕ → ℤ)
     h_strict is the strict valuation growth condition. It can be derived from
     ZP-A axioms via h_strict_from_r1_t3 (§ Ib) given an IsDepthChain and
     IsStrictStateSequence — h_strict is no longer a bare assumption (R-IZ-A closed).
-    From h_strict we derive ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ — the h_bound for t_iz_cauchy. -/
+    From h_strict and hS (S nowhere zero) we derive ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ. This is not yet the h_bound of
+    t_iz_cauchy: the factor ‖S₀‖₂ is absorbed in § III-C. -/
 theorem t_iz_r1_t3_geometric_bound
     (S : ℕ → Q₂)
     (hS : ∀ n, S n ≠ 0)
@@ -169,6 +171,17 @@ theorem t_iz_r1_t3_geometric_bound
           congr 1
           rw [zpow_neg (2 : ℝ), zpow_natCast]
           exact (inv_pow 2 n).symm
+
+-- Statement: CONTROL, `h_strict` alone does not give that bound: S 0 = 0 of `ℚ_[2]` and S n = 2 ^ n after it.
+example : ¬ ∀ S : ℕ → Q₂, (∀ n, (S n).valuation < (S (n + 1)).valuation) →
+    ∀ n : ℕ, ‖S n‖ ≤ ‖S 0‖ * (2⁻¹ : ℝ) ^ n := fun h => by
+  have hv : ∀ k : ℕ, ((2 : Q₂) ^ k).valuation = (k : ℤ) := fun k => by
+    rw [Padic.valuation_pow, show (2 : Q₂).valuation = 1 by simp]; ring
+  have h1 := h (fun n => if n = 0 then 0 else 2 ^ n) (fun n => by
+    cases n with
+    | zero => simp
+    | succ n => simp only [Nat.succ_ne_zero, ite_false, hv]; push_cast; omega) 1
+  simp at h1
 
 /-- "sup v₂(Sₙ) = ∞": a strictly increasing ℤ-sequence is unbounded above.
 
@@ -250,9 +263,9 @@ theorem h_strict_from_r1_t3
 `t_iz_h_bound_from_depth_chain` uses `h_depth 0` for NON-NEGATIVITY at the base (an inequality).
 Neither needs the equality.
 `TracksDepth` asks for those two directly. It is strictly weaker — `tracksDepth_not_isDepthChain`
-exhibits the gap — and both consumers go through it unchanged. ⚠ It does NOT fix self-supply:
-`depthchain_iff_nonneg` (`ScaleDepthWitness.lean`) applies to this form too, and
-`tracksDepth_is_self_supplied` says so in the file. -/
+exhibits the gap — and both conclusions follow from it: `h_strict_of_tracksDepth`, `t_iz_h_bound_of_tracksDepth`.
+⚠ It does NOT fix self-supply: a strictly ascending chain with 0 ≤ v₂(S₀) tracks the position `n`
+(`tracksDepth_is_self_supplied`). -/
 
 /-- What the depth chain is USED for: strictness transports, and the base valuation is non-negative.
     Neither conjunct pins an absolute valuation to an index. -/
@@ -269,6 +282,19 @@ theorem h_strict_of_tracksDepth (S : ℕ → Q₂) (depths : ℕ → ℕ)
     (h_track : TracksDepth S depths) (h_seq : IsStrictStateSequence depths) :
     ∀ n, (S n).valuation < (S (n + 1)).valuation :=
   fun n => h_track.1 n (n + 1) (nat_strict_of_strict_state_seq depths h_seq n)
+
+/-- `Statement:` the absolute bound, the `h_bound` of `t_iz_cauchy`, from the weaker hypothesis, with no
+    condition that S is nowhere zero. -/
+theorem t_iz_h_bound_of_tracksDepth (S : ℕ → Q₂) (depths : ℕ → ℕ)
+    (h_track : TracksDepth S depths) (h_seq : IsStrictStateSequence depths) :
+    ∀ n : ℕ, ‖S n‖ ≤ (2⁻¹ : ℝ) ^ n := by
+  intro n
+  have hv := int_strict_mono_ge (fun k => (S k).valuation) (h_strict_of_tracksDepth S depths h_track h_seq) n
+  have h0 := h_track.2
+  by_cases hn : S n = 0
+  · rw [hn, norm_zero]; positivity
+  · rw [Padic.norm_eq_zpow_neg_valuation hn, inv_pow, ← zpow_natCast, ← zpow_neg]
+    exact zpow_le_zpow_right₀ (by norm_num) (by omega)
 
 /-- `Statement:` a chain whose valuations climb by TWO while the index climbs by one satisfies
     `TracksDepth` and refutes `IsDepthChain`.
@@ -292,8 +318,8 @@ theorem tracksDepth_not_isDepthChain :
     rw [hpow] at h1
     norm_num at h1
 
-/-- `Statement:` a chain with strictly ascending, non-negative valuations satisfies `TracksDepth` for
-    an index read off the chain itself.
+/-- `Statement:` a chain with strictly ascending valuations, non-negative at the first term, satisfies `TracksDepth` for
+    the index `fun n => n`, the position, the same for every chain.
     `Reading:` **INVARIANT** — the fence: this weakening fixes RIGIDITY, never INDEPENDENCE. The index
     is still a free parameter, so it is still manufacturable. See `ScaleRealization.md`. -/
 theorem tracksDepth_is_self_supplied (S : ℕ → Q₂)
@@ -505,18 +531,8 @@ theorem t_iz_h_bound_from_depth_chain
 /-- `Statement:` the same bound without `hS`: a term equal to 0 of `ℚ_[2]`, which can only be `S 0` (the `example`
     below), has norm 0, so `IsDepthChain` and `IsStrictStateSequence` suffice. -/
 theorem t_iz_h_bound_of_depthChain (S : ℕ → Q₂) (depths : ℕ → ℕ) (h_depth : IsDepthChain S depths)
-    (h_seq : IsStrictStateSequence depths) : ∀ n : ℕ, ‖S n‖ ≤ (2⁻¹ : ℝ) ^ n := by
-  have hs := nat_strict_of_strict_state_seq depths h_seq
-  have hd : ∀ n, n ≤ depths n := by
-    intro n
-    induction n with
-    | zero => omega
-    | succ k ih => have := hs k; omega
-  intro n
-  by_cases h0 : S n = 0
-  · rw [h0, norm_zero]; positivity
-  · rw [Padic.norm_eq_zpow_neg_valuation h0, h_depth n, zpow_neg, zpow_natCast, ← inv_pow]
-    exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (hd n)
+    (h_seq : IsStrictStateSequence depths) : ∀ n : ℕ, ‖S n‖ ≤ (2⁻¹ : ℝ) ^ n :=
+  t_iz_h_bound_of_tracksDepth S depths (isDepthChain_tracksDepth S depths h_depth) h_seq
 
 -- Statement: under the same two hypotheses only `S 0` can be 0 of `ℚ_[2]`.
 example (S : ℕ → Q₂) (depths : ℕ → ℕ) (h_depth : IsDepthChain S depths)
@@ -583,8 +599,8 @@ Verified results (all sorries filled; no sorryAx anywhere):
     (Padic.norm_eq_zpow_neg_valuation + zpow_le_zpow_right₀ + mul_le_mul_of_nonneg_right;
      optional transparency lemma — t_iz_complete verified without it)
 - t_iz_complete_from_axioms: propext, Classical.choice, Quot.sound
-    (delegates to t_iz_h_bound_from_depth_chain + t_iz_complete — same axiom set;
-     optional transparency variant — t_iz_complete is the canonical theorem) -/
+    (optional transparency variant — t_iz_complete is the canonical theorem)
+- t_iz_h_bound_of_tracksDepth, t_iz_h_bound_of_depthChain, t_iz_complete_of_depthChain: the same -/
 
 section PurityCheck
 open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox ZeroParadox
@@ -595,6 +611,7 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox ZeroParadox
 #print axioms TracksDepth
 #print axioms isDepthChain_tracksDepth
 #print axioms h_strict_of_tracksDepth
+#print axioms t_iz_h_bound_of_tracksDepth
 #print axioms tracksDepth_not_isDepthChain
 #print axioms tracksDepth_is_self_supplied
 #print axioms t_iz_complete

@@ -126,15 +126,24 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   statement, and Proposition 7.1. No correction located
   as of 2026-12-25, searched as follows: the arXiv listing (v1 only); OpenAlex, for a journal version
   and for the titles of citing works. The null is uninformative.
-- A. Fan, S. Fan, L. Liao and Y. Wang, arXiv:1305.0762, the closest earlier result located. Theorem 3.2, p. 12, with
-  the text at the top of p. 13: for `λ` a unit of `ℚ_p` not a root of unity, each minimal component of multiplication
-  by `λ` is conjugate to the adding machine on the odometer `(δ, δp, δp², …)`; for odd `p`, `δ` is the order of `λ`
-  mod `p` (definition, p. 11). At `p = 5`, `δ = 4` for `λ = 2` and `δ = 2` for `λ = 4`, so this already conflicts
-  with the assertion above for that pair. The step from the components to the whole maps, and to germs at 0, is ours
-  and is not a sentence of that paper. For units not roots of unity, at odd `p`, `residue_order_invariant` is an
-  instance of that known invariant.
-- A. H. Fan and Y. Fares, Arch. Math. 96 (2011), 423–434, doi:10.1007/s00013-011-0245-2: not read here. The paper
-  above says its Theorem 3.2 rephrases a theorem of this one.
+- A. H. Fan and Y. Fares, "Minimal subsystems of affine dynamics on local fields", Arch. Math. 96 (2011), 423–434,
+  doi:10.1007/s00013-011-0245-2, read in an author version with its own page numbers: the closest earlier result
+  located. Theorem 5.3, p. 8 (stated first as Theorem 1.1, p. 2), is about topological conjugacy on `ℚ_p` of affine maps
+  `x ↦ a x + b` with `a = 1` and `b ≠ 0`, or `a` a unit that is not a root of unity. Any two with multiplier 1 are
+  conjugate; for `p ≥ 3`, two with multipliers other than 1 are conjugate iff the multipliers have the same order mod `p`;
+  for `p = 2` any two with multipliers other than 1 are conjugate. So for whole maps on `ℚ_p`, odd `p` and units not roots
+  of unity, the invariant of `residue_order_invariant` is theirs, and by their theorem it is complete there. At `p = 5` the
+  orders of 2 and 4 are 4 and 2, so by that theorem `×2` and `×4` are not conjugate on `ℚ_5`. Proved in this file:
+  `residue_order_invariant`, on `OnePoint ℚ_[p]`, for all integers nonzero in `ℚ_[p]`, roots of unity and multiples of `p`
+  included; and `q5_no_germ_two_four`, for germs at `0` of `ℚ_[5]`.
+- A conjugating map built from maps of single orbit closures is written out, locally at `0`, in § 6 of the paper of Jenkins and
+  Spallone above: Propositions 6.3 (p. 21), 6.13 and 6.14 (p. 25), under the conditions listed on p. 24, one of them
+  that `z ↦ f^z(x)` is Lipschitz for the `p`-adic metric on `ℤ`.
+- A. Fan, S. Fan, L. Liao and Y. Wang, "On minimal decomposition of p-adic homographic dynamical systems",
+  arXiv:1305.0762. Theorem 3.2, p. 12, which they say rephrases a theorem of the paper above, decomposes multiplication by
+  `λ`, a unit of `ℚ_p` not a root of unity; the text at the top of p. 13 says, without proof there, that each minimal
+  component in it is conjugate to the adding machine on the odometer `(δ, δp, δp², …)`; for odd `p`, `δ` is the order of
+  `λ` mod `p` (definition, p. 11). At `p = 5`, `δ = 4` for `λ = 2` and `δ = 2` for `λ = 4`.
 - The roots of unity of `ℚ_[2]` (`q2_eq_one_or_neg_one_of_pow_eq_one`) are a known result, restated
   here and proved by hand. Two Lean statements, both outside this project's dependency closure,
   read at source. `Padic.isOfFinOrder_iff_eq_one_or_eq_neg_one` ("`IsOfFinOrder x ↔ x = 1 ∨

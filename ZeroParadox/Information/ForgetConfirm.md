@@ -12,29 +12,41 @@ Most of these are one-line facts, stated because the two directions belong side 
   fibre over `c` is `{c}` (`reverse_selfOnlyAt_ofFun_iff`), with no need for `g` to be one-to-one. The standard name is a
   completely (or totally) invariant singleton, and it gives `g c = c`, the role along the step, as well. At a fixed point
   the role in the reversed motion fails iff some other point is sent to `c`
-  (`not_reverse_selfOnlyAt_ofFun_iff`). Among motions with a self-step all
-  four combinations occur (the `example`s on `Bool`); those where the role along the step fails need a relation.
+  (`not_reverse_selfOnlyAt_ofFun_iff`), and for any motion with a self-step at `c`, iff some other point steps to `c`
+  (`not_reverse_selfOnlyAt_iff`). Among motions with a self-step all
+  four combinations occur (the identity map has both; the other three are `example`s on `Bool`); those where the role
+  along the step fails need a relation. An isomorphism of motions (`Motion.StrictIso`) keeps the role in both directions
+  (`strictIso_selfOnlyAt_iff`).
 - § II. Under the shift, which drops the first digit, ⊥ of `ℕ → Bool`, the all-`false` tape, steps to itself only, and
   in the reversed motion it does not (`shift_bot_selfOnly_not_reverse`). The reversed step writes a digit, either one,
   in front (`reverse_shift_step_iff`), so there every tape steps elsewhere (`reverse_shift_leavesAt`). The tapes that
   arrive at ⊥ of `ℕ → Bool` under the shift are the eventually-`false` ones (`arrives_shift_bot_iff`).
+  Exchanging the two digits at every position commutes with the shift, so it is an isomorphism of that motion with itself
+  (`complementIso`), and it exchanges ⊥ and ⊤ of `ℕ → Bool`. Those two are the only tapes that step to themselves only
+  (`shift_selfOnlyAt_iff`), and they have the same roles, along the step and against it. The exchange is not free
+  everywhere: a coin with `p ≠ 1/2` is changed by it (`map_complement_trials` and the `example`s after it,
+  `ZeroParadox/Information/EnsembleTape.lean`), and so is the record `slotRun` of § III, which looks for `true`.
 - § III. In a product of types with at least two elements each, agreeing with a point `c` on a set `S` of coordinates
-  confirms `c` iff `S` is every coordinate (`agree_on_imp_eq_iff`, `dependsOn_eq_iff`). So `false` on `S` confirms ⊥ of
+  confirms `c` iff `S` is every coordinate (`agree_on_imp_eq_iff`, `dependsOn_eq_iff`). With no condition on the types
+  it does iff every coordinate outside `S` has at most one possible value (`agree_on_imp_eq_iff_subsingleton`,
+  `dependsOn_eq_iff_subsingleton`). So `false` on `S` confirms ⊥ of
   `ℕ → Bool` iff `S` is every position, and no finite `S` does. The other answer, "not that tape", is settled by one
   position that reads `true`. A single bit, `slotRun` (`ZeroParadox/Information/CrossingTrials.lean`), records whether a
   `true` has been read; its next value needs only itself and the digit just read (`slotRun_succ`). It is `false` at `n`
   iff every digit before `n` is `false` (`slotRun_eq_false_iff`), which leaves open whether the tape is ⊥ of
   `ℕ → Bool`; it is `false` at every `n` iff the tape is (`forall_slotRun_eq_false_iff`).
-- § IV. After a map `F` on states, every visible step out of `c` stays at `c` iff every step out of the fibre over `c`
-  stays in the fibre (`map_absorbing_iff`). That counts a point with no step; `map_selfOnlyAt_iff` asks for a
+- § IV. After a map `F` on states the steps are those of the image relation, Mathlib's `Relation.Map`: `c` steps to `d`
+  iff some state over `c` steps to some state over `d`. Every such step out of `c` stays at `c` iff every step out of the
+  fibre over `c` stays in the fibre (`map_absorbing_iff`). That counts a point with no step; `map_selfOnlyAt_iff` asks for a
   self-step as well. In the history tree used here (`ZeroParadox/Order/HistoryTree.lean`) a word is a list of letters
   and truncation entries, and its contents are the letters left (`replay`). With the whole word kept, no word steps to itself
   only. With only the contents kept, and at least one letter, no contents does either, along the step or against it
   (`replay_leaves_both`), though a letter and then a truncation to length 0 give the contents of the start (an
   `example`; `dp2_tree` is the case of `Unit`). With nothing kept, the one point left steps to itself only.
 
-`Statement:` INVERSION. Reversing a motion exchanges "nothing leaves" and "nothing else arrives" at every point, by
-definition. Which of the two a tape has is relative to the step.
+`Statement:` INVERSION. Write "nothing leaves `c`" for `Motion.SelfOnlyAt c`, and "nothing else arrives at `c`" for the
+same in the reversed motion; both include the step from `c` to itself. Reversing a motion exchanges the two at every
+point, by definition. Which of them a tape has is relative to the step.
 
 `Reading:` a state reached by erasure cannot certify its own past: where another point is also sent to `c`, being at
 `c` does not say which one came before. This is about one step back, with the map known. Where the fibre is
@@ -44,7 +56,7 @@ definition. Which of the two a tape has is relative to the step.
 ## Controls
 
 - The shift leaves every constant tape alone, the all-`true` tape ⊤ of `ℕ → Bool` included, so the shift does not
-  single out ⊥ of `ℕ → Bool`.
+  single out ⊥ of `ℕ → Bool`: exchanging the digits is the reason (`complementIso`).
 - Writing `false` in front keeps ⊥ of `ℕ → Bool`; writing `true` leaves it.
 - A known rule replaces reading: a tape known to be constant is settled by position 0.
 - On `Unit`, for a motion with a self-step, and for the identity map, the role holds in both directions. With one
@@ -83,8 +95,12 @@ Searched 2026-12-26. A null result says nothing about what exists.
   `Bondarenko2022.dependsOn_mem_cont_iff` (linglib-community/linglib at commit `094d2b14`,
   `Studies/Bondarenko2022.lean`, with `Set.DependsOn` from `Linglib/Core/Logic/Function/DependsOn.lean`). It is
   `dependsOn_eq_iff` for two-valued coordinates, at any point: "is this set the given one?" depends only on which
-  members of `s` it has iff `s` is the whole type. § III extends it to a separate type, with at least two elements, at
-  each coordinate. For a `Bool`-valued test and a list of positions: `not_supports_fires_once`
+  members of `s` it has iff `s` is the whole type. For a separate type at each coordinate, with no condition on the types:
+  `dependsOn_iff_varying_subset` (zariuq/MeTTapedia at commit `c25804cf`,
+  `lean/mettapedia/Mettapedia/GSLT/Core/CoordinateSupport.lean`). If a reading takes equal values at two points exactly
+  when they agree on a set `keys` of coordinates, it depends only on `seen` iff `seen` contains every coordinate in `keys`
+  at which some two points differ. § III has the same condition on the coordinates for another reading: the test "is this point
+  `c`?", for one `c`, which in general does not separate points that way. For a `Bool`-valued test and a list of positions: `not_supports_fires_once`
   (`ZeroParadox/Category/ChoiceSymmetry.lean`).
 - Deciding, for every tape, "⊥ of `ℕ → Bool` or not" is WLPO; "`true` somewhere or `false` everywhere" is LPO
   (`ZeroParadox/Category/LawvereTaboo.lean` § V). V. Brattka and G. Gherardi, "Weihrauch degrees, omniscience principles
@@ -98,9 +114,10 @@ Searched 2026-12-26. A null result says nothing about what exists.
   `3ce8edf4`, `TauCeti/Analysis/Normed/Lp/Shift.lean`), the `m`-th power of the left shift on `ℓ^p` sends `f` to 0 iff `f`
   vanishes from `m` on; `TauCeti.periodicSequencesAddSubmonoid.shift_eq_self_iff` (commit `0670fb52`,
   `TauCeti/Algebra/Algebra/PeriodicSequences.lean`), the shift fixes exactly the constant sequences among the periodic
-  ones.
-- Not located as of 2026-12-26: the pairing of § I for a general relation, and § III with a separate type
-  at each coordinate. Searched as follows: Mathlib, with `exact?`; LeanExplore; theoremsearch; GitHub code search for
+  ones. Homeomorphisms that commute with the shift are its automorphisms: D. Calegari, "Sausages and butcher paper",
+  arXiv:2105.11265, § 10.2, p. 38, for right-infinite words on `d` letters; exchanging the digits is one, for `d = 2`.
+- Not located as of 2026-12-26: the pairing of § I for a general relation, and § III as stated, for the test "is this point
+  `c`?" with a separate type at each coordinate. Searched as follows: Mathlib, with `exact?`; LeanExplore; theoremsearch; GitHub code search for
   Lean; pinned public repositories; for § III also GitHub code search for Agda, Rocq and Isabelle, and the set.mm and
   iset.mm databases of Metamath. Also not located: `map_absorbing_iff` (§ IV) as a statement, searched in all of those
   places, in this corpus, in Reservoir, on the open web, and in citation lists in OpenAlex.

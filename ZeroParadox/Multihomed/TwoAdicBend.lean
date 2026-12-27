@@ -1738,8 +1738,8 @@ theorem padic_pow_sub_tendsto_zero (p : ℕ) [Fact p.Prime] {m k : ℤ} (h : (p 
 
 /-- `Statement:` for integers `m`, `k` nonzero in `ℚ_[p]`, if `×m` and `×k` are conjugate on
     `OnePoint ℚ_[p]` then `m` and `k` have the same order mod `p`. One way: the converse is false
-    (the `example` after `tbFactPrimeFive`). For units that are not roots of
-    unity, at odd `p`, the invariant is known: `ZeroParadox/Multihomed/TwoAdicBend.md`. -/
+    (the `example` after `tbFactPrimeFive`). For units that are not roots of unity, at odd `p`, on
+    `ℚ_p`, the invariant is Fan and Fares, Theorem 5.3: `ZeroParadox/Multihomed/TwoAdicBend.md`. -/
 theorem residue_order_invariant (p : ℕ) [Fact p.Prime] {m k : ℤ} (hm : (m : ℚ_[p]) ≠ 0)
     (hk : (k : ℚ_[p]) ≠ 0) (h : ScaleConj (m : ℚ_[p]) k hm hk) :
     orderOf (m : ZMod p) = orderOf (k : ZMod p) := by

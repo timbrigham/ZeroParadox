@@ -572269,7 +572269,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8176,
+        "declarations": 8183,
         "files": 325
       },
       "entries": [
@@ -613623,6 +613623,45 @@
             ]
           },
           "reason": "Choice-free tree_isTree re-proof: new direct-acyclicity infrastructure + tree_acyclic in PadicTree.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "231bc789-4446-4a59-b7f5-3306eacf8c09",
+          "new": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_h_bound_of_tracksDepth",
+            "short": "t_iz_h_bound_of_tracksDepth"
+          },
+          "old": {
+            "file": "ZeroParadox/Valuation/SemilatticeInstance.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.t_iz_h_bound_of_tracksDepth",
+            "short": "t_iz_h_bound_of_tracksDepth",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "face"
+            ]
+          },
+          "reason": "The norm bound from TracksDepth, without the nowhere-zero hypothesis",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -700133,6 +700172,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6e23a0ea-dbdf-4f95-9cd4-f2c19b931a0a",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.shift_selfOnlyAt_iff",
+            "short": "shift_selfOnlyAt_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.shift_selfOnlyAt_iff",
+            "short": "shift_selfOnlyAt_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "The tapes that step to themselves only under the shift: bottom and top",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6e280426-2bb1-4a35-9bd0-4b02affe5812",
           "new": {
@@ -701015,6 +701093,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6f247802-6423-460b-bd26-5701c13559c9",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.dependsOn_eq_iff_subsingleton",
+            "short": "dependsOn_eq_iff_subsingleton"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.dependsOn_eq_iff_subsingleton",
+            "short": "dependsOn_eq_iff_subsingleton",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "The form of dependsOn_eq_iff with no condition on the types",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -729174,6 +729289,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "87a371b2-f779-48aa-8f05-ec17280ebca9",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.complementIso",
+            "short": "complementIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.complementIso",
+            "short": "complementIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "The digit exchange as an isomorphism of the shift with itself",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "87addf13-e19a-41d4-b583-f6f8944d068c",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoSolenoids.lean",
@@ -730389,6 +730543,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "88e3e71c-8aa7-4d5b-97be-432d88b3b634",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff_subsingleton",
+            "short": "agree_on_imp_eq_iff_subsingleton"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff_subsingleton",
+            "short": "agree_on_imp_eq_iff_subsingleton",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "The form of agree_on_imp_eq_iff with no condition on the types",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -782520,6 +782711,43 @@
             ]
           },
           "reason": "Closed form for the tower of every base b >= omega (2026-12-04, ruling D-1204-3): nfp (b^.) a = nfp (omega^.) (succ b), the least epsilon number above b; Veblen 1908 Cor. 5 to Thm 4 at x = 1.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b504bf06-0f23-4e1e-b4d6-3d6d2b2f3e1d",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_iff",
+            "short": "not_reverse_selfOnlyAt_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.not_reverse_selfOnlyAt_iff",
+            "short": "not_reverse_selfOnlyAt_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "The reversed role at a self-step, for any motion",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -847849,6 +848077,43 @@
             ]
           },
           "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e9bc38c5-c98e-4768-98cf-5403d5347a14",
+          "new": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "namespace": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.strictIso_selfOnlyAt_iff",
+            "short": "strictIso_selfOnlyAt_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Information/ForgetConfirm.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ForgetConfirm",
+            "qualified": "ZeroParadox.ForgetConfirm.strictIso_selfOnlyAt_iff",
+            "short": "strictIso_selfOnlyAt_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "information"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "An isomorphism of motions keeps the role in both directions",
           "verify": {
             "axioms": null,
             "sorry_free": null

@@ -141,13 +141,16 @@ ZP-E (full synthesis: ZP-A, ZP-B, ZP-C, ZP-D), ZP-K (`KleeneStructure`), plus
 ## § III-C, the depth-chain bridge, in full
 
 `t_iz_complete` is formally complete without this section; it exists as a transparency layer for a
-reviewer who wants to trace the chain from its hypotheses to convergence. Two of those hypotheses,
-`hS` (the chain is nowhere zero) and `IsDepthChain`, live in ℚ₂ and no ZP-A condition discharges them.
+reviewer who wants to trace the chain from its hypotheses to convergence. The shortest form takes two,
+`IsDepthChain` and `IsStrictStateSequence` (`t_iz_h_bound_of_depthChain`, `t_iz_complete_of_depthChain`);
+`IsDepthChain` lives in ℚ₂ and no ZP-A condition discharges it. The weaker `TracksDepth` in its place gives
+the same bound (`t_iz_h_bound_of_tracksDepth`). `t_iz_h_bound_from_depth_chain` and
+`t_iz_complete_from_axioms`, worked through below, also ask that the chain is nowhere zero (`hS`).
 
 The gap it closes is one factor wide. `t_iz_complete` takes `h_bound : ∀ n, ‖Sₙ‖ ≤ (2⁻¹)ⁿ`. The §Ib
 theorems derive strict valuation growth from IsDepthChain plus IsStrictStateSequence, but `t_iz_r1_t3_geometric_bound`
 produces `‖Sₙ‖ ≤ ‖S₀‖ · (2⁻¹)ⁿ` — one `‖S₀‖` factor short of that.
 
-The bridge absorbs the factor: `IsDepthChain` forces `(S 0).valuation = depths 0 ≥ 0`, which in `Q₂`
+The bridge absorbs the factor: `IsDepthChain` forces `(S 0).valuation = depths 0 ≥ 0`, which for `S 0 ≠ 0`
 means `‖S 0‖₂ = 2^{-depths(0)} ≤ 1`. Multiplying through by `‖S 0‖ ≤ 1` recovers the exact `(2⁻¹)ⁿ`
 bound.
