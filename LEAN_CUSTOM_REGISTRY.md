@@ -650,3 +650,21 @@ The concrete model confirming that `ValuationStructure`'s abstract axioms have a
 **Relationship to Mathlib:** At a fixed point of a uniform space it is Mathlib's `EquicontinuousAt` of the iterates (`stable_iff_equicontinuousAt`). A Lyapunov stability predicate was not located in the pinned Mathlib as of 2026-12-25, searched as follows: `Mathlib/` for "lyapunov" in any case (no hit); definitions in `Mathlib/Dynamics` and `Mathlib/Topology` whose name contains `Stable` (`StableUnderSpecialization` and `StableUnderGeneralization`, about sets).
 
 **Reason:** the statement is needed on `OnePoint K` and in an order topology, where no uniformity is chosen. The form is that of `ZeroParadox/Valuation/HenonTwo.lean` § IV.
+
+### `oneModPow` — `ZeroParadox/Multihomed/UnitMultiplierConj.lean`
+
+**Relationship to Mathlib:** The kernel of `Units.map` of `PadicInt.toZModPow s`, as a `Subgroup ℤ_[p]ˣ`.
+
+**Reason:** a name for the units congruent to 1 mod `p ^ s`, for every `s`, which are the basic neighbourhoods of 1 used in § I.
+
+### `polar` — `ZeroParadox/Multihomed/UnitMultiplierConj.lean`
+
+**Relationship to Mathlib:** `p ^ n * u` in `ℚ_[p]`, for `n : ℤ` and `u : ℤ_[p]ˣ`; `Padic.valuation` and `PadicInt.mkUnits` give its inverse on nonzero points.
+
+**Reason:** one map on `ℤ × ℤ_[p]ˣ`, so that the nonzero points of `ℚ_[p]` are the image of an open embedding (`isOpenEmbedding_polar`).
+
+### `extendZero` — `ZeroParadox/Multihomed/UnitMultiplierConj.lean`
+
+**Relationship to Mathlib:** `Function.extend` along `polar`, with the value 0 off its image.
+
+**Reason:** carries a map of `ℤ × ℤ_[p]ˣ` to a map of `ℚ_[p]` that fixes 0; continuity at 0 is `continuous_extendZero`.

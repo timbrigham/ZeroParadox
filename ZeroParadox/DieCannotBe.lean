@@ -79,6 +79,7 @@ import ZeroParadox.Multihomed.CollapseDie
 import ZeroParadox.Multihomed.LimitMotion
 import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Multihomed.TwoAdicBend
+import ZeroParadox.Multihomed.UnitMultiplierConj
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5459,6 +5460,9 @@ example : (∀ n, ZeroParadox.slotRun (fun _ => false) n = false) ∧
 #check @ZeroParadox.sphere_halve_row           -- Statement: the 2-adic sphere by `lmSphN`, halving: the truth values of `sphere_double_row`; 0 of ℚ_[2] the floor
 #check @ZeroParadox.never_floor_of_le_map      -- Statement: ruled out: in any preorder, `x ≤ g x` for every `x` leaves no landing on a least point from off one, and no run from off one that closes in on it; one way. The other end is `never_ceiling_of_map_le`
 #check @ZeroParadox.control_lands_without_closing_in -- Statement: CONTROL: a self-map of `Fin 3` lands on 0 of `Fin 3` and no run from off it closes in on it
+#check @ZeroParadox.selfOnlyAt_of_reverse_ofFun -- Statement: for a map, a point reached only from itself steps to itself only; one way; CONTROL for a relation: `reverse_const_true_control`
+#check @ZeroParadox.floor_reachedOnlyFromItself_iff -- Statement: in a partial order, a floor is reached only from itself iff it is fixed and never landed on from off it; the other end is `ceiling_reachedOnlyFromItself_iff`; CONTROL in a preorder: `floor_reachedOnlyFromItself_preorder_control`
+#check @ZeroParadox.halving_reverse_no_limit_role -- Statement: reversing the motion is not reversing the order: on `ℝ≥0` halving fills the strict role from above, and its reverse, doubling, fills no limit role
 #check @ZeroParadox.NInf.wlpo_of_iso           -- Statement: identifying the two carriers by an order isomorphism `NInf ≃o WithTop ℕ` gives WLPO (`[propext, Quot.sound]`); `lpo_of_iso`, next, gives LPO
 #check @ZeroParadox.NInf.lpo_of_iso            -- Statement: any order isomorphism `NInf ≃o WithTop ℕ` gives `∀ r : ℕ → Bool, (∃ n, r n = true) ∨ ∀ n, r n = false`, LPO (`[propext, Quot.sound]`)
 #check @ZeroParadox.NInf.iso_ofNat             -- Statement: any order isomorphism `e : NInf ≃o WithTop ℕ` has `e (ofNat n) = ↑n` at every `n`
@@ -5716,6 +5720,10 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.dTwist_step_no_arc        -- Statement: `dTwist 3` sends `2` to `6` in `ℚ_[2]`, chord `dist 2 6 = 1/4`, and no continuous `γ : ℝ → ℚ_[2]` joins them; on ℂ, `bendTwist_chord_lt_arc`: for `z ≠ 0` and a nonzero twist angle `α log ‖z‖`, the chord from `z` to its twist is shorter than `‖z‖ · |α log ‖z‖|` (arc length proved on the unit circle only, `arc_unitCirc`)
 #check @ZeroParadox.q5_not_scaleConj_two_four -- Statement: `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]`, though both have norm 1 and infinite order there (`q5_two_four_indifferent`); the germ form at `0` of `ℚ_[5]` is `q5_no_germ_two_four`; on `OnePoint ℚ_[2]` they are conjugate (`scaleConj_two_four`)
 #check @ZeroParadox.residue_order_invariant   -- Statement: integers nonzero in `ℚ_[p]` whose multiplier maps are conjugate on `OnePoint ℚ_[p]` have equal order mod `p`, from `scaleConj_return_times`; the converse fails (1 and 6 at `p = 5`)
+#check @ZeroParadox.UnitMultiplierConj.conj_iff -- Statement: on `ℚ_[p]`, for units `a`, `b` of `ℤ_[p]` that are not roots of unity, `x ↦ a x` and `x ↦ b x` are topologically conjugate iff `a` and `b` have equal order mod `p`; a formal proof of Fan and Fares 2011, Theorem 5.3, by another route (credits: `ZeroParadox/Multihomed/UnitMultiplierConj.md`); affine maps in `affine_conj_iff`, any two such units at `p = 2` in `conj_two`
+#check @ZeroParadox.UnitMultiplierConj.scaleConj_iff -- Statement: the same condition decides conjugacy on `OnePoint ℚ_[p]`; for integers, `scaleConj_int_iff`
+#check @ZeroParadox.UnitMultiplierConj.exists_separating_times -- Statement: unequal orders mod `p`: along some times the powers of one unit tend to 1 and those of the other do not
+#check @ZeroParadox.UnitMultiplierConj.isOfFinOrder_of_homeo -- Statement: CONTROL: a unit multiplier conjugate on `ℚ_[p]` to a root of unity is a root of unity; `-1` and 3 at `p = 2` have equal order mod 2 and are not conjugate (an `example`)
 
 /-! ### § XXXIX. The givens as predicates on a motion, per chart -/
 -- Reading: CARRIER — each given is a `Prop`, never a class field (all but `GConnected` and `GJoined`

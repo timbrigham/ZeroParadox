@@ -16,7 +16,8 @@ Most of these are one-line facts, stated because the two directions belong side 
   (`not_reverse_selfOnlyAt_iff`). Among motions with a self-step all
   four combinations occur (the identity map has both; the other three are `example`s on `Bool`); those where the role
   along the step fails need a relation. An isomorphism of motions (`Motion.StrictIso`) keeps the role in both directions
-  (`strictIso_selfOnlyAt_iff`).
+  (`strictIso_selfOnlyAt_iff`). At a least or a greatest point of a partial order, "reached only from itself" is a fixed
+  point that no other point lands on: `floor_reachedOnlyFromItself_iff` and its dual, `ZeroParadox/Givens.lean` § VII.
 - § II. Under the shift, which drops the first digit, ⊥ of `ℕ → Bool`, the all-`false` tape, steps to itself only, and
   in the reversed motion it does not (`shift_bot_selfOnly_not_reverse`). The reversed step writes a digit, either one,
   in front (`reverse_shift_step_iff`), so there every tape steps elsewhere (`reverse_shift_leavesAt`). The tapes that

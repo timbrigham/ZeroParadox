@@ -1694,7 +1694,8 @@ section Generic
 variable {K : Type*} [NontriviallyNormedField K]
 
 /-- `Statement:` if `×c` and `×d` are conjugate on `OnePoint K` and `c ^ t n → 1`, then
-    `d ^ t n → 1`. One way: agreement of return times is not shown to give a conjugacy. -/
+    `d ^ t n → 1`. One way, for any `K`; on `ℚ_[p]` the converse for units that are not roots of unity
+    is `UnitMultiplierConj.scaleConj_iff`, through `orderOf_toZMod_eq_of_return`. -/
 theorem scaleConj_return_times {c d : K} {hc : c ≠ 0} {hd : d ≠ 0} (h : ScaleConj c d hc hd)
     (t : ℕ → ℕ) (ht : Tendsto (fun n => c ^ t n) atTop (𝓝 1)) :
     Tendsto (fun n => d ^ t n) atTop (𝓝 1) := by
@@ -1722,43 +1723,63 @@ theorem scaleConj_return_times {c d : K} {hc : c ≠ 0} {hd : d ≠ 0} (h : Scal
 
 end Generic
 
-/-- `Statement:` for integers `m ≡ k` mod `p`, `m ^ (p ^ n) - k ^ (p ^ n) → 0` in `ℚ_[p]`. -/
-theorem padic_pow_sub_tendsto_zero (p : ℕ) [Fact p.Prime] {m k : ℤ} (h : (p : ℤ) ∣ m - k) :
-    Tendsto (fun n : ℕ => (m : ℚ_[p]) ^ p ^ n - (k : ℚ_[p]) ^ p ^ n) atTop (𝓝 0) := by
+/-- `Statement:` for `x ≡ y` mod `p` in `ℤ_[p]`, `x ^ (p ^ n) - y ^ (p ^ n) → 0` in `ℚ_[p]`. -/
+theorem padicInt_pow_sub_tendsto_zero {p : ℕ} [Fact p.Prime] {x y : ℤ_[p]}
+    (h : (p : ℤ_[p]) ∣ x - y) :
+    Tendsto (fun n : ℕ => (x : ℚ_[p]) ^ p ^ n - (y : ℚ_[p]) ^ p ^ n) atTop (𝓝 0) := by
   rw [tendsto_zero_iff_norm_tendsto_zero]
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   refine squeeze_zero (fun _ => norm_nonneg _) (g := fun n : ℕ => ((p : ℝ)⁻¹) ^ n) (fun n => ?_)
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (inv_lt_one_of_one_lt₀ hp1))
-  have h1 : (p : ℤ) ^ (n + 1) ∣ m ^ p ^ n - k ^ p ^ n := dvd_sub_pow_of_dvd_sub h n
-  have h2 := (Padic.norm_int_le_pow_iff_dvd (p := p) (m ^ p ^ n - k ^ p ^ n) n).2
-    ((pow_dvd_pow (p : ℤ) n.le_succ).trans h1)
-  push_cast at h2
-  refine h2.trans (le_of_eq ?_)
+  have h1 := (PadicInt.norm_le_pow_iff_mem_span_pow (x ^ p ^ n - y ^ p ^ n) n).2
+    (Ideal.mem_span_singleton.2 ((pow_dvd_pow _ n.le_succ).trans (dvd_sub_pow_of_dvd_sub h n)))
+  rw [PadicInt.norm_def] at h1
+  push_cast at h1
+  refine h1.trans (le_of_eq ?_)
   rw [zpow_neg, zpow_natCast, inv_pow]
+
+/-- `Statement:` for integers `m ≡ k` mod `p`, `m ^ (p ^ n) - k ^ (p ^ n) → 0` in `ℚ_[p]`. -/
+theorem padic_pow_sub_tendsto_zero (p : ℕ) [Fact p.Prime] {m k : ℤ} (h : (p : ℤ) ∣ m - k) :
+    Tendsto (fun n : ℕ => (m : ℚ_[p]) ^ p ^ n - (k : ℚ_[p]) ^ p ^ n) atTop (𝓝 0) := by
+  have h1 : (p : ℤ_[p]) ∣ (m : ℤ_[p]) - (k : ℤ_[p]) := by
+    simpa using map_dvd (Int.castRingHom ℤ_[p]) h
+  simpa using padicInt_pow_sub_tendsto_zero h1
+
+/-- `Statement:` `x`, `y` in `ℤ_[p]` with the same return times to `1` in `ℚ_[p]` have the same order
+    mod `p`. -/
+theorem orderOf_toZMod_eq_of_return {p : ℕ} [Fact p.Prime] {x y : ℤ_[p]}
+    (h : ∀ t : ℕ → ℕ, Tendsto (fun n => (x : ℚ_[p]) ^ t n) atTop (𝓝 1) →
+      Tendsto (fun n => (y : ℚ_[p]) ^ t n) atTop (𝓝 1))
+    (h' : ∀ t : ℕ → ℕ, Tendsto (fun n => (y : ℚ_[p]) ^ t n) atTop (𝓝 1) →
+      Tendsto (fun n => (x : ℚ_[p]) ^ t n) atTop (𝓝 1)) :
+    orderOf (PadicInt.toZMod x) = orderOf (PadicInt.toZMod y) := by
+  have half : ∀ {x y : ℤ_[p]}, (∀ t : ℕ → ℕ, Tendsto (fun n => (x : ℚ_[p]) ^ t n) atTop (𝓝 1) →
+      Tendsto (fun n => (y : ℚ_[p]) ^ t n) atTop (𝓝 1)) →
+      ∀ l : ℕ, PadicInt.toZMod x ^ l = 1 → PadicInt.toZMod y ^ l = 1 := by
+    intro x y h l hl
+    have hdvd : (p : ℤ_[p]) ∣ x ^ l - 1 := by
+      rw [← Ideal.mem_span_singleton, ← PadicInt.maximalIdeal_eq_span_p, ← PadicInt.ker_toZMod,
+        RingHom.mem_ker, map_sub, map_pow, map_one, hl, sub_self]
+    have ht : Tendsto (fun n : ℕ => (x : ℚ_[p]) ^ (l * p ^ n)) atTop (𝓝 1) := by
+      simpa [pow_mul] using (padicInt_pow_sub_tendsto_zero hdvd).add_const 1
+    obtain ⟨n, hn⟩ := ((tendsto_iff_norm_sub_tendsto_zero.1 (h _ ht)).eventually
+      (gt_mem_nhds one_pos)).exists
+    have h4 : ‖y ^ (l * p ^ n) - 1‖ < 1 := by rw [PadicInt.norm_def]; push_cast; exact hn
+    rwa [← PadicInt.mem_nonunits, ← IsLocalRing.mem_maximalIdeal, ← PadicInt.ker_toZMod,
+      RingHom.mem_ker, map_sub, map_one, sub_eq_zero, map_pow, pow_mul, ZMod.pow_card_pow] at h4
+  exact orderOf_eq_orderOf_iff.2 fun l => ⟨half h l, half h' l⟩
 
 /-- `Statement:` for integers `m`, `k` nonzero in `ℚ_[p]`, if `×m` and `×k` are conjugate on
     `OnePoint ℚ_[p]` then `m` and `k` have the same order mod `p`. One way: the converse is false
-    (the `example` after `tbFactPrimeFive`). For units that are not roots of unity, at odd `p`, on
-    `ℚ_p`, the invariant is Fan and Fares, Theorem 5.3: `ZeroParadox/Multihomed/TwoAdicBend.md`. -/
+    (the `example` after `tbFactPrimeFive`). Both ways, for integers prime to `p` other than `1` and
+    `-1`: `UnitMultiplierConj.scaleConj_int_iff` (`ZeroParadox/Multihomed/UnitMultiplierConj.lean`). -/
 theorem residue_order_invariant (p : ℕ) [Fact p.Prime] {m k : ℤ} (hm : (m : ℚ_[p]) ≠ 0)
     (hk : (k : ℚ_[p]) ≠ 0) (h : ScaleConj (m : ℚ_[p]) k hm hk) :
     orderOf (m : ZMod p) = orderOf (k : ZMod p) := by
-  have half : ∀ {m k : ℤ} (hm : (m : ℚ_[p]) ≠ 0) (hk : (k : ℚ_[p]) ≠ 0),
-      ScaleConj (m : ℚ_[p]) k hm hk → ∀ l : ℕ, (m : ZMod p) ^ l = 1 → (k : ZMod p) ^ l = 1 := by
-    intro m k hm hk h l hl
-    have hdvd : (p : ℤ) ∣ m ^ l - 1 := by
-      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]; push_cast; rw [hl, sub_self]
-    have ht : Tendsto (fun n : ℕ => (m : ℚ_[p]) ^ (l * p ^ n)) atTop (𝓝 1) := by
-      simpa [pow_mul] using (padic_pow_sub_tendsto_zero p hdvd).add_const 1
-    have h3 := (tendsto_iff_norm_sub_tendsto_zero.1 (scaleConj_return_times h _ ht)).eventually
-      (gt_mem_nhds one_pos)
-    obtain ⟨n, hn⟩ := h3.exists
-    have h4 : ‖((k ^ (l * p ^ n) - 1 : ℤ) : ℚ_[p])‖ < 1 := by push_cast; exact hn
-    have h5 := Padic.norm_intCast_lt_one_iff.1 h4
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd] at h5
-    push_cast at h5
-    rwa [pow_mul, ZMod.pow_card_pow, sub_eq_zero] at h5
-  exact orderOf_eq_orderOf_iff.2 fun l => ⟨half hm hk h l, half hk hm (scaleConj_symm h) l⟩
+  have := orderOf_toZMod_eq_of_return (p := p) (x := m) (y := k)
+    (by simpa using scaleConj_return_times h)
+    (by simpa using scaleConj_return_times (scaleConj_symm h))
+  simpa using this
 
 /-- `Statement:` `5` is prime, as the instance `ℚ_[5]` needs; local to this file. -/
 local instance tbFactPrimeFive : Fact (Nat.Prime 5) := ⟨by norm_num⟩
@@ -2030,7 +2051,9 @@ open ZeroParadox
 #print axioms q2_arc_zero
 #print axioms dTwist_step_no_arc
 #print axioms scaleConj_return_times
+#print axioms padicInt_pow_sub_tendsto_zero
 #print axioms padic_pow_sub_tendsto_zero
+#print axioms orderOf_toZMod_eq_of_return
 #print axioms residue_order_invariant
 #print axioms tbFactPrimeFive
 #print axioms q5_four_pow_tendsto

@@ -572269,7 +572269,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8183,
+        "declarations": 8236,
         "files": 325
       },
       "entries": [
@@ -586263,6 +586263,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0b72f4df-542e-4732-bf0f-1b67f651e52d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_one_add_pow_prime",
+            "short": "exists_one_add_pow_prime"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_one_add_pow_prime",
+            "short": "exists_one_add_pow_prime",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0b8cf4e3-1839-4068-97f7-f221a64360b9",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -592020,6 +592057,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1046e68c-dd3d-4b3a-a3a5-a57d6fefe69c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_closure_fst_homeo",
+            "short": "exists_closure_fst_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_closure_fst_homeo",
+            "short": "exists_closure_fst_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1047ae15-977a-414c-9054-745dc06140b0",
           "new": {
             "file": "ZeroParadox/Valuation/TreeNotForced.lean",
@@ -595504,6 +595578,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "12eb81c2-f2b3-4188-a8cc-04233f4bc0e5",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.zpow_near_one_transfer",
+            "short": "zpow_near_one_transfer"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.zpow_near_one_transfer",
+            "short": "zpow_near_one_transfer",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "12ece306-60b1-408b-b4f7-7d2957c601da",
           "new": {
             "file": "ZeroParadox/Multihomed/Tumble.lean",
@@ -598252,6 +598363,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1532c342-8aba-4bad-b0d2-64ef4f5616e8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpen_oneModPow",
+            "short": "isOpen_oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpen_oneModPow",
+            "short": "isOpen_oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -603719,6 +603867,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "1a1f4495-f5bb-4055-85cb-68b0cc5ee519",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.unit_ne_zero",
+            "short": "unit_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.unit_ne_zero",
+            "short": "unit_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "1a229763-0c56-45bf-bdd0-e552dc4d5169",
           "new": {
@@ -607664,6 +607849,43 @@
             ]
           },
           "reason": "Die views batch: views (order as data), restriction to an up-closed set, adjoined points and the empty carrier, arrival and fan-in",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1d5d2e1e-0c42-4df9-b583-ee0ed620cc4b",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_reachedOnlyFromItself_preorder_control",
+            "short": "floor_reachedOnlyFromItself_preorder_control"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_reachedOnlyFromItself_preorder_control",
+            "short": "floor_reachedOnlyFromItself_preorder_control",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Reached only from itself: the self-loop column of the role table in the reversed motion",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -613747,6 +613969,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "23433110-ab66-4e73-aac9-ca898d4414cc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow_le_closure_zpowers",
+            "short": "oneModPow_le_closure_zpowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow_le_closure_zpowers",
+            "short": "oneModPow_le_closure_zpowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "234b530f-3c1e-44d1-bc12-5ac9219f1d84",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -616132,6 +616391,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "257664f6-bae4-4206-a583-db94bc122438",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar_ne",
+            "short": "polar_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar_ne",
+            "short": "polar_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "258050cf-dd93-4986-befd-c3014536c968",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -617593,6 +617889,43 @@
             ]
           },
           "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "26d2946c-515d-4aad-b554-e869073f09df",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.reverse_const_true_control",
+            "short": "reverse_const_true_control"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.reverse_const_true_control",
+            "short": "reverse_const_true_control",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Reached only from itself: the self-loop column of the role table in the reversed motion",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -628336,6 +628669,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2fbef880-116d-4cf6-b897-fb64a92db955",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_extendZero",
+            "short": "extendZero_extendZero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_extendZero",
+            "short": "extendZero_extendZero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2fc1abfd-4440-44c8-9a44-06c01dc74bdd",
           "new": {
             "file": "ZeroParadox/Ordinal/CnfLogFibres.lean",
@@ -633564,6 +633934,80 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "348f6b7a-7dda-49ce-9090-2be8402b2fd7",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.continuous_extendZero",
+            "short": "continuous_extendZero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.continuous_extendZero",
+            "short": "continuous_extendZero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "349959d0-bbc0-4cab-8772-7baaba5cc64e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow",
+            "short": "mem_oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow",
+            "short": "mem_oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "349a83eb-7526-4fe1-bc45-660b846444ca",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -635603,6 +636047,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "36411975-4a5d-4c6d-a384-f0eb7a38ede8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_homeo_of_orderOf_eq",
+            "short": "exists_homeo_of_orderOf_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_homeo_of_orderOf_eq",
+            "short": "exists_homeo_of_orderOf_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "364a2d5e-f37f-44c3-80cd-557fe89e5d27",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -636364,6 +636845,43 @@
             "role": []
           },
           "reason": "Per-carrier calibrations of ChoiceCannotBe § IV cases against local operators (ChoicePerCarrier.lean, 2026-12-20)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3722299f-9017-44ad-8a0e-8ed7a3a5f220",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.scaleConj_iff",
+            "short": "scaleConj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.scaleConj_iff",
+            "short": "scaleConj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -638501,6 +639019,43 @@
             ]
           },
           "reason": "Arc p round-1 fixes (2026-12-03): atom avoidance for any test class with null intersections; the stay sum (K x0 {x0}^c)^-1 for every Markov kernel; the exponential base three-way split (omega iff b < omega, epsilon-zero exactly for omega <= b < epsilon-zero, strictly above for b >= epsilon-zero).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "38c11077-08bc-46ab-9798-32fdc6fe9fbe",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.swap_mem_closure_zpowers",
+            "short": "swap_mem_closure_zpowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.swap_mem_closure_zpowers",
+            "short": "swap_mem_closure_zpowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -646134,6 +646689,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3fdf527a-8c25-43f3-bdda-d3f2211e6822",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar",
+            "short": "polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar",
+            "short": "polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3ff6763c-c2dc-438a-800a-316591efba5a",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -650535,6 +651127,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "437a776b-8e54-4144-b3bd-0f130eae0f97",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpenEmbedding_polar",
+            "short": "isOpenEmbedding_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpenEmbedding_polar",
+            "short": "isOpenEmbedding_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4388d7ae-4218-46c0-843f-c4edd2df4e6f",
           "new": {
@@ -653021,6 +653650,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "45b1ae8c-ed81-4e31-be2d-820f860945f2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.le_ediv_of_abs_mul_le",
+            "short": "le_ediv_of_abs_mul_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.le_ediv_of_abs_mul_le",
+            "short": "le_ediv_of_abs_mul_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "45b8de8e-6ba2-4611-b645-93d6e2f9db94",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -655457,6 +656123,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "47abeafd-43f4-49cb-830c-d4084f4aee88",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow_iff_norm",
+            "short": "mem_oneModPow_iff_norm"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow_iff_norm",
+            "short": "mem_oneModPow_iff_norm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -659460,6 +660163,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4b41b548-f7d8-4022-a064-b25b9b714eea",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.selfOnlyAt_of_reverse_ofFun",
+            "short": "selfOnlyAt_of_reverse_ofFun"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.selfOnlyAt_of_reverse_ofFun",
+            "short": "selfOnlyAt_of_reverse_ofFun",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Reached only from itself: the self-loop column of the role table in the reversed motion",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4b52846c-bb70-4196-8429-fba61e18761a",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -663384,6 +664124,43 @@
             ]
           },
           "reason": "arc h item h2 (ruling D-1201-19, 2026-12-01): padicTape carries Haar measure on Z_[2] to fairTape (PoleWithinEnsemble § XI, closes § X deferral); the ±1 coordinates under trials p hp: uncentred inner product (2p-1)^2, orthogonal iff p = 1/2, covariance 0 at every p; orthonormal digit functions on Z_[2] (FairCoinLadder § E).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4e48bd4a-fc4a-4b64-b812-e6cfd9409460",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.norm_polar",
+            "short": "norm_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.norm_polar",
+            "short": "norm_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -669992,6 +670769,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "53b3973e-bc6d-46e9-8483-3efa37ce31d9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_polar",
+            "short": "extendZero_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_polar",
+            "short": "extendZero_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "53b40479-bf82-48a5-9059-cde588135ee5",
           "new": {
@@ -671351,6 +672165,43 @@
             ]
           },
           "reason": "CnfLogFibres § IV link items (Tim ruling D-1201-13, 2026-12-01): the converse log ω e = e ↔ ω ^ e = e for e ≠ 0, and the floor-0 bridge from § IV to §§ I-III (nfp (ω^·) (succ 0) = ε₀, omegaTowerAbove 0 n = omegaTower (n+1), cellLogDepth 0 = cnfLogDepth, cnf_log_encode = 2 ^ cellLogDepth 0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "55259d65-f97e-4140-b36d-02702f1f5fdc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero",
+            "short": "extendZero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero",
+            "short": "extendZero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -697326,6 +698177,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6b90a90b-455a-4a08-9bed-b9d38d12dd82",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_separating_times",
+            "short": "exists_separating_times"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_separating_times",
+            "short": "exists_separating_times",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6b965a7b-5812-486f-8d6b-4010334e70d3",
           "new": {
             "file": "ZeroParadox/Computability/SelfCopyPrice.lean",
@@ -700505,6 +701393,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6e734d79-4002-4f77-a9a2-de33d7ba129a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_coset_homeo",
+            "short": "exists_coset_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_coset_homeo",
+            "short": "exists_coset_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6e795d49-9ac7-4ff6-9b1d-7ffd6a0f70f0",
           "new": {
@@ -702505,6 +703430,43 @@
             ]
           },
           "reason": "land_three part 3: BallTree",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "703d6239-c4a6-48cc-b932-dd5515432e62",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOfFinOrder_of_homeo",
+            "short": "isOfFinOrder_of_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOfFinOrder_of_homeo",
+            "short": "isOfFinOrder_of_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -713300,6 +714262,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "79bfba56-4a0b-4013-850b-983c25b73b3e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_closure_zpowers_homeo",
+            "short": "exists_closure_zpowers_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_closure_zpowers_homeo",
+            "short": "exists_closure_zpowers_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "79c79252-1120-47fd-9e68-e8edd36d5a3b",
           "new": {
             "file": "ZeroParadox/Order/Atlas.lean",
@@ -714442,6 +715441,43 @@
             ]
           },
           "reason": "One flip exchanging two dyadic solenoids in the 3-sphere (TwoSolenoids.lean, 2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7b144b23-1972-43c5-8cc2-4dc918cce518",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.natCast_prime_ne_zero",
+            "short": "natCast_prime_ne_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.natCast_prime_ne_zero",
+            "short": "natCast_prime_ne_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -716110,6 +717146,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7c8157c2-505c-455b-8642-5ec65ac0f78d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpen_closure_zpowers",
+            "short": "isOpen_closure_zpowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.isOpen_closure_zpowers",
+            "short": "isOpen_closure_zpowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -719128,6 +720201,43 @@
             ]
           },
           "reason": "Land CnfLogFibres (2026-11-30 probe): fibres of cnfLogDepth are the tower intervals; cnfRank = cnfLogDepth + 1; cnf_log_encode not injective, no left inverse; retraction onto the tower.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7f469b1f-c631-42dd-b793-0239e71aec32",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_reachedOnlyFromItself_iff",
+            "short": "floor_reachedOnlyFromItself_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.floor_reachedOnlyFromItself_iff",
+            "short": "floor_reachedOnlyFromItself_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Reached only from itself: the self-loop column of the role table in the reversed motion",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -733860,6 +734970,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8ba5e2d9-f95f-4ebe-aba6-04e20e67c521",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.padicInt_pow_sub_tendsto_zero",
+            "short": "padicInt_pow_sub_tendsto_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.padicInt_pow_sub_tendsto_zero",
+            "short": "padicInt_pow_sub_tendsto_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): the lemma shared by residue_order_invariant and scaleConj_iff",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8bb3e85b-4245-430d-acf0-042784ae6e33",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -737728,6 +738875,43 @@
             ]
           },
           "reason": "CnfLogFibres § IV link items (Tim ruling D-1201-13, 2026-12-01): the converse log ω e = e ↔ ω ^ e = e for e ≠ 0, and the floor-0 bridge from § IV to §§ I-III (nfp (ω^·) (succ 0) = ε₀, omegaTowerAbove 0 n = omegaTower (n+1), cellLogDepth 0 = cnfLogDepth, cnf_log_encode = 2 ^ cellLogDepth 0).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8faeb91a-2d43-48e3-8996-5fefc1e2d0d2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_zero",
+            "short": "extendZero_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.extendZero_zero",
+            "short": "extendZero_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -744386,6 +745570,43 @@
             ]
           },
           "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "94f6471c-1852-469d-9e69-f878bed4d0d3",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.halving_reverse_no_limit_role",
+            "short": "halving_reverse_no_limit_role"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.halving_reverse_no_limit_role",
+            "short": "halving_reverse_no_limit_role",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Reached only from itself: the self-loop column of the role table in the reversed motion",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -755929,6 +757150,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9e0ee69f-c330-49bc-9f54-8264bf432a38",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar_injective",
+            "short": "polar_injective"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.polar_injective",
+            "short": "polar_injective",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9e141fe5-9a14-49bb-810e-636dd90dee1d",
           "new": {
             "file": "ZeroParadox/Order/HistoryReverse.lean",
@@ -763221,6 +764479,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a4a61cc1-7c2c-472f-8aa3-6866eda1f40e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.orderOf_toZMod_eq_of_return",
+            "short": "orderOf_toZMod_eq_of_return"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.orderOf_toZMod_eq_of_return",
+            "short": "orderOf_toZMod_eq_of_return",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Return times of multiplier maps (TwoAdicBend § IX): the lemma shared by residue_order_invariant and scaleConj_iff",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a4b05084-cb52-43e4-ab4d-38cb88a32db6",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -763686,6 +764981,43 @@
             ]
           },
           "reason": "Price of a self-copy map on every infinite type (SelfCopyPrice.lean, 2026-12-23)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a51ac28a-1257-48b9-ae10-c6b3a3fa72dd",
+          "new": {
+            "file": "ZeroParadox/Givens.lean",
+            "namespace": "ZeroParadox",
+            "qualified": "ZeroParadox.ceiling_reachedOnlyFromItself_iff",
+            "short": "ceiling_reachedOnlyFromItself_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Givens.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox",
+            "qualified": "ZeroParadox.ceiling_reachedOnlyFromItself_iff",
+            "short": "ceiling_reachedOnlyFromItself_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Reached only from itself: the self-loop column of the role table in the reversed motion",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -772365,6 +773697,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ac6a4238-c787-45a1-907c-5311e8acbe35",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.conj_iff",
+            "short": "conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.conj_iff",
+            "short": "conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ac6c4bf8-cd3a-4324-b17e-7b323667935c",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -775883,6 +777252,43 @@
             ]
           },
           "reason": "Die computability face (halting as arrival, clock machine), quotients of a motion (drawing vs set: hypersets, codes), carrier-changing steps (wrap, Option), PoleEnds with inhabitation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "af62bc85-f920-477b-814b-74b71bb7e5f0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_polar",
+            "short": "exists_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_polar",
+            "short": "exists_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -792703,6 +794109,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bd447fa5-b8e4-4faf-bc4c-500398bcb2c6",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow_one",
+            "short": "mem_oneModPow_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.mem_oneModPow_one",
+            "short": "mem_oneModPow_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bd458bef-d775-47fe-9f5c-eceaceb365fd",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -793130,6 +794573,43 @@
             ]
           },
           "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bdb543b3-5b13-44a7-8a86-9c069ea1d730",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.affine_conj_iff",
+            "short": "affine_conj_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.affine_conj_iff",
+            "short": "affine_conj_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -801055,6 +802535,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c444ae63-ac12-4359-8870-7924f16f303d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_not_conj",
+            "short": "translation_not_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_not_conj",
+            "short": "translation_not_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c44e1261-8136-4502-964e-42878370af6a",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -801647,6 +803164,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c4b0cc83-c58f-493c-96e7-67a69252464a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_oneModPow_subset",
+            "short": "exists_oneModPow_subset"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_oneModPow_subset",
+            "short": "exists_oneModPow_subset",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c4b62a35-ff3e-4bed-bdef-538fb1a848f5",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -801853,6 +803407,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c4e4258a-6aad-47cb-81ff-a69e44a1313f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_dvd_sub_natCast_mul",
+            "short": "exists_dvd_sub_natCast_mul"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_dvd_sub_natCast_mul",
+            "short": "exists_dvd_sub_natCast_mul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -807601,6 +809192,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c9c854ef-3845-49f9-8a82-60823ca702a4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow",
+            "short": "oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow",
+            "short": "oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -818598,6 +820226,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d2a25d63-0fe0-4a5b-a6ce-41ddc85f6704",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_one_add_pow_prime_pow",
+            "short": "exists_one_add_pow_prime_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_one_add_pow_prime_pow",
+            "short": "exists_one_add_pow_prime_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d2a798d1-3363-46ed-b19d-f90146f11de1",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -821096,6 +822761,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d4c39d79-6ff3-454e-86f8-da52d5b2b44f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_conj",
+            "short": "translation_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.translation_conj",
+            "short": "translation_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -830961,6 +832663,43 @@
             ]
           },
           "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dcaa2643-9248-4476-9af5-d5be876d9c4f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.pow_prime_pow_mem_oneModPow",
+            "short": "pow_prime_pow_mem_oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.pow_prime_pow_mem_oneModPow",
+            "short": "pow_prime_pow_mem_oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -856620,6 +858359,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f13c5b69-3af9-4056-ae9b-dcc48b470478",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.scaleConj_int_iff",
+            "short": "scaleConj_int_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.scaleConj_int_iff",
+            "short": "scaleConj_int_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f146a2d6-a7e2-41f0-aea9-5216079874a8",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -860442,6 +862218,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f4697eab-059e-45dd-add0-88db9ac58ff0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.conj_two",
+            "short": "conj_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.conj_two",
+            "short": "conj_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f46bfa5c-e63b-469c-b8be-7ba9031285e7",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -861049,6 +862862,43 @@
             ]
           },
           "reason": "FermiStepDie: the cold logistic step as a die (sign as total UP, landings -1/0/1, sigmoid cold limit) and negation as a die symmetry (self-iso under symmetric OVER, iso onto reverse under <, control) (Tim approved Take 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f4f1b1e4-c289-448a-aecd-fdf9d3064d28",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.factPrimeFive",
+            "short": "factPrimeFive"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.factPrimeFive",
+            "short": "factPrimeFive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -865936,6 +867786,43 @@
             ]
           },
           "reason": "WeylTwist: twisted commutation from an eigenfunction of a pullback (weyl_eigen), re-deriving phaseZ_shiftX, dTwist_conj_mul, bendTwist_conj, bendFive_conj; controls at 0 of Q_2 / 0 of C and non-characters (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f91a901d-919c-48dd-ac5e-56519b52f545",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.eq_one_of_forall_mem_oneModPow",
+            "short": "eq_one_of_forall_mem_oneModPow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.eq_one_of_forall_mem_oneModPow",
+            "short": "eq_one_of_forall_mem_oneModPow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -870900,6 +872787,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "fcea583e-4f86-45ce-b77a-0f5a1b3566b9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow_anti",
+            "short": "oneModPow_anti"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.oneModPow_anti",
+            "short": "oneModPow_anti",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "fced9f87-09db-4b50-9f29-ab372053a9b2",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -872072,6 +873996,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fdf9c97c-398d-4ebe-aa9a-0dd0aeebe560",
+          "new": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "namespace": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_int_prod_homeo",
+            "short": "exists_int_prod_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.UnitMultiplierConj",
+            "qualified": "ZeroParadox.UnitMultiplierConj.exists_int_prod_homeo",
+            "short": "exists_int_prod_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Unit multipliers on Q_p up to topological conjugacy: a formal proof of Fan and Fares 2011, Theorem 5.3",
           "verify": {
             "axioms": null,
             "sorry_free": null

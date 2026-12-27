@@ -1033,6 +1033,9 @@ noncomputable example : Ordinal.{0} →o Ordinal.{0} :=
 -- Statement: the complement map is an isomorphism of the shift's motion with itself; it exchanges those two (the `example`
 -- after it).
 #check @ZeroParadox.ForgetConfirm.complementIso
+-- Statement: in a partial order, a least point is reached only from itself under a map iff it is fixed and the
+-- map never lands on it from off it.
+#check @ZeroParadox.floor_reachedOnlyFromItself_iff
 -- Statement: in a product of nontrivial types, agreeing with a point `c` on `S` implies being `c` iff `S` is every
 -- coordinate; at ⊥ of `ℕ → Bool`, `false` at every position of `S` confirms that tape iff `S` is every position.
 #check @ZeroParadox.ForgetConfirm.agree_on_imp_eq_iff

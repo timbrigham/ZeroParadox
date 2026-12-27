@@ -85,7 +85,8 @@ equates a point of one with a point of another.
 - § IX. Return times. If `×c` and `×d` are conjugate on `OnePoint K` and `c ^ t n → 1`, then
   `d ^ t n → 1` (`scaleConj_return_times`, one way). For integers nonzero in `ℚ_[p]`, conjugate
   multipliers have equal order mod `p` (`residue_order_invariant`); the converse fails, by 1 and 6 at `p = 5` (the
-  `example` after `tbFactPrimeFive`). On `ℚ_[5]`,
+  `example` after `tbFactPrimeFive`), and holds for integers prime to `p` other than 1 and `-1`
+  (`UnitMultiplierConj.scaleConj_int_iff`, `ZeroParadox/Multihomed/UnitMultiplierConj.lean`). On `ℚ_[5]`,
   `4 ^ (2 * 5 ^ n) → 1` while `2 ^ (2 * 5 ^ n) → -1` (`q5_four_pow_tendsto`, `q5_two_pow_tendsto`), so
   `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]` (`q5_not_scaleConj_two_four`), nor as germs at
   `0` of `ℚ_[5]` (`q5_no_germ_two_four`, from `q5_no_local_intertwiner`, which uses continuity at one
@@ -135,7 +136,8 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   of unity, the invariant of `residue_order_invariant` is theirs, and by their theorem it is complete there. At `p = 5` the
   orders of 2 and 4 are 4 and 2, so by that theorem `×2` and `×4` are not conjugate on `ℚ_5`. Proved in this file:
   `residue_order_invariant`, on `OnePoint ℚ_[p]`, for all integers nonzero in `ℚ_[p]`, roots of unity and multiples of `p`
-  included; and `q5_no_germ_two_four`, for germs at `0` of `ℚ_[5]`.
+  included; and `q5_no_germ_two_four`, for germs at `0` of `ℚ_[5]`. A formal proof of Theorem 5.3 itself, both ways:
+  `ZeroParadox/Multihomed/UnitMultiplierConj.lean`.
 - A conjugating map built from maps of single orbit closures is written out, locally at `0`, in § 6 of the paper of Jenkins and
   Spallone above: Propositions 6.3 (p. 21), 6.13 and 6.14 (p. 25), under the conditions listed on p. 24, one of them
   that `z ↦ f^z(x)` is Lipschitz for the `p`-adic metric on `ℤ`.

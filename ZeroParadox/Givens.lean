@@ -1792,6 +1792,13 @@ theorem bool_const_true_row :
       (fun t => absurd (t true) (by decide)) true h fun m => ⟨fun _ _ => h _, fun b hb => ?_⟩
     exact hb ⟨m + 1, Nat.le_succ m, by simp⟩
 
+-- `Statement:` the same map: `true` steps to itself only, and no point is reached from itself only.
+example : (∃ y, (Motion.ofFun fun _ : Bool => true).SelfOnlyAt y) ∧
+    ¬ ∃ y, (Motion.ofFun fun _ : Bool => true).reverse.SelfOnlyAt y := by
+  refine ⟨selfOnly_iff.2 ⟨true, rfl⟩, ?_⟩
+  rintro ⟨y, h, k⟩
+  exact Bool.noConfusion ((k true h).trans (k false h).symm)
+
 /-! ### Charts of computation -/
 
 /-- `Statement:` `Computation Unit` in the order pulled back from `NInf`, `Computation.think`: the row of
@@ -2156,6 +2163,109 @@ theorem control_lands_without_closing_in :
 
 end RoleTable
 
+/-! ### Reached only from itself: the self-loop column, read in the reversed motion
+Already proved elsewhere: for a one-to-one map the two readings agree at every point
+(`Motion.reverse_ofFun_of_injective`), and the reversed motion is again a map iff the map is one-to-one
+and onto (`Motion.reverse_ofFun_isFun_iff_bijective`), both in `ZeroParadox/Die.lean`. -/
+
+section ReachedOnlyFromItself
+
+/-- `Statement:` for a map, a point reached only from itself steps to itself only. One way: the constant
+    map after `bool_const_true_row` is the control. -/
+theorem selfOnlyAt_of_reverse_ofFun {α : Type*} {g : α → α} {y : α}
+    (h : (Motion.ofFun g).reverse.SelfOnlyAt y) : (Motion.ofFun g).SelfOnlyAt y :=
+  (Motion.selfOnlyAt_ofFun_iff g y).2 h.1.symm
+
+/-- `Statement:` CONTROL: for a relation that is not a map this fails. In the reverse of the constant map
+    at `true` on `Bool`, `true` is reached only from itself, and no point steps to itself only. -/
+theorem reverse_const_true_control :
+    let M := (Motion.ofFun fun _ : Bool => true).reverse
+    (∃ y, M.reverse.SelfOnlyAt y) ∧ ¬ ∃ y, M.SelfOnlyAt y := by
+  refine ⟨⟨true, (Motion.selfOnlyAt_ofFun_iff (fun _ : Bool => true) true).2 rfl⟩, ?_⟩
+  rintro ⟨y, h, k⟩
+  exact Bool.noConfusion ((k true h).trans (k false h).symm)
+
+/-- `Statement:` in a partial order, a least point is reached only from itself iff it is fixed and `g`
+    never lands on a least point from off one; both directions. -/
+theorem floor_reachedOnlyFromItself_iff {α : Type*} [PartialOrder α] {g : α → α} :
+    (∃ b, IsBot b ∧ (Motion.ofFun g).reverse.SelfOnlyAt b) ↔
+      (∃ b, IsBot b ∧ g b = b) ∧ NeverLandsOnFloor g := by
+  constructor
+  · rintro ⟨b, hb, h, k⟩
+    refine ⟨⟨b, hb, h.symm⟩, fun x hx hg => hx ?_⟩
+    rw [k x (le_antisymm (hb _) (hg b))]; exact hb
+  · rintro ⟨⟨b, hb, e⟩, h⟩
+    refine ⟨b, hb, e.symm, fun x (hx : b = g x) => ?_⟩
+    by_contra hne
+    exact h x (fun k => hne (le_antisymm (k b) (hb x))) (hx ▸ hb)
+
+/-- `Statement:` the other end, for a greatest point: `floor_reachedOnlyFromItself_iff` in the dual order. -/
+theorem ceiling_reachedOnlyFromItself_iff {α : Type*} [PartialOrder α] {g : α → α} :
+    (∃ t, IsTop t ∧ (Motion.ofFun g).reverse.SelfOnlyAt t) ↔
+      (∃ t, IsTop t ∧ g t = t) ∧ NeverLandsOnCeiling g :=
+  floor_reachedOnlyFromItself_iff (α := αᵒᵈ) (g := OrderDual.toDual ∘ g ∘ OrderDual.ofDual)
+
+/-- `Statement:` CONTROL: a preorder is not enough. With each point of `Bool` below the other, the
+    constant map at `false` fixes a least point and never lands on one from off one, and no point is reached
+    only from itself. -/
+theorem floor_reachedOnlyFromItself_preorder_control : ∃ P : Preorder Bool,
+    (∃ b, @IsBot Bool P.toLE b ∧ (fun _ => false) b = b) ∧
+      NeverLandsOnFloor (P := P) (fun _ => false) ∧
+      ¬ ∃ b, (Motion.ofFun fun _ : Bool => false).reverse.SelfOnlyAt b := by
+  refine ⟨Preorder.lift fun _ => (), ⟨false, fun _ => le_refl (), rfl⟩,
+    fun x hx => (hx fun _ => le_refl ()).elim, ?_⟩
+  rintro ⟨y, h, k⟩
+  exact Bool.noConfusion ((k true h).trans (k false h).symm)
+
+open NNReal in
+/-- `Statement:` reversing the motion is not exchanging the two ends of the order (`ChartRow.dual`). On
+    `ℝ≥0` the reverse of halving is doubling; halving fills the strict role from above, and doubling fills
+    no role from below and none from above. -/
+theorem halving_reverse_no_limit_role :
+    (∀ x y : ℝ≥0, (Motion.ofFun fun x : ℝ≥0 => x / 2).reverse.step x y ↔ y = 2 * x) ∧
+      StrictlyReachedFromAbove (fun x : ℝ≥0 => x / 2) ∧
+      ¬ ReachedFromBelow (fun x : ℝ≥0 => 2 * x) ∧ ¬ ReachedFromAbove (fun x : ℝ≥0 => 2 * x) := by
+  have fix {x : ℝ≥0} (h : 2 * x = x) : x = 0 := by
+    have h' := congrArg NNReal.toReal h; push_cast at h'; exact NNReal.eq (by push_cast; linarith)
+  have fix' {x : ℝ≥0} (h : x / 2 = x) : x = 0 := by
+    have h' := congrArg NNReal.toReal h; push_cast at h'; exact NNReal.eq (by push_cast; linarith)
+  refine ⟨fun x y => ?_, ⟨fun n => OrderDual.toDual ((1 / 2 : ℝ≥0) ^ n), OrderDual.toDual 0,
+    fun n => ?_, ⟨?_, fun b hb => ?_⟩, ?_, ⟨?_, fun x hx => ?_⟩, fun m n h => ?_⟩, ?_, ?_⟩
+  · show x = y / 2 ↔ y = 2 * x
+    rw [eq_div_iff two_ne_zero, mul_comm, eq_comm]
+  · show (1 / 2 : ℝ≥0) ^ (n + 1) = (1 / 2) ^ n / 2
+    rw [pow_succ]; ring
+  · rintro _ ⟨n, rfl⟩; exact zero_le (a := (1 / 2 : ℝ≥0) ^ n)
+  · show OrderDual.ofDual b ≤ (0 : ℝ≥0)
+    have t := tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    have : ((OrderDual.ofDual b : ℝ≥0) : ℝ) ≤ 0 := ge_of_tendsto' t fun n => by
+      have k : OrderDual.ofDual b ≤ (1 / 2 : ℝ≥0) ^ n := hb ⟨n, rfl⟩
+      exact_mod_cast k
+    exact_mod_cast this
+  · rintro ⟨n, h⟩; exact pow_ne_zero n (by norm_num : (1 / 2 : ℝ≥0) ≠ 0) h
+  · show (0 : ℝ≥0) / 2 = 0; simp
+  · have : OrderDual.ofDual x = 0 := fix' hx
+    show OrderDual.ofDual x ≤ (0 : ℝ≥0); rw [this]
+  · show (1 / 2 : ℝ≥0) ^ n ≤ (1 / 2) ^ m
+    have : (1 / 2 : ℝ) ^ n ≤ (1 / 2) ^ m := pow_le_pow_of_le_one (by norm_num) (by norm_num) h
+    exact_mod_cast this
+  · rintro ⟨s, c, _, l, n, q, _⟩
+    have hc : c = 0 := fix q.1.1
+    subst hc; exact n ⟨0, le_antisymm (l.1 ⟨0, rfl⟩) zero_le⟩
+  · rintro ⟨s, c, hs, l, n, q, m⟩
+    have hc : OrderDual.ofDual c = 0 := fix q.1.1
+    have h1 : 2 * OrderDual.ofDual (s 0) ≤ OrderDual.ofDual (s 0) := by
+      have a : OrderDual.ofDual (s 1) = 2 * OrderDual.ofDual (s 0) := hs 0
+      have b : OrderDual.ofDual (s 1) ≤ OrderDual.ofDual (s 0) := m (Nat.zero_le 1)
+      exact a ▸ b
+    have h2 : OrderDual.ofDual (s 0) = 0 := by
+      have k : 2 * ((OrderDual.ofDual (s 0) : ℝ≥0) : ℝ) ≤ (OrderDual.ofDual (s 0) : ℝ≥0) := by
+        exact_mod_cast h1
+      exact NNReal.eq (le_antisymm (by push_cast; linarith) (by simp))
+    exact n ⟨0, (h2.trans hc.symm : OrderDual.ofDual (s 0) = OrderDual.ofDual c)⟩
+
+end ReachedOnlyFromItself
+
 end ZeroParadox
 
 section PurityCheck
@@ -2329,4 +2439,10 @@ open ZeroParadox
 #print axioms sphere_halve_row
 #print axioms control_lands_on_floor
 #print axioms control_lands_without_closing_in
+#print axioms selfOnlyAt_of_reverse_ofFun
+#print axioms reverse_const_true_control
+#print axioms floor_reachedOnlyFromItself_iff
+#print axioms ceiling_reachedOnlyFromItself_iff
+#print axioms floor_reachedOnlyFromItself_preorder_control
+#print axioms halving_reverse_no_limit_role
 end PurityCheck

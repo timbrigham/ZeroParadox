@@ -398,6 +398,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/TwoFacesBot.lean` - Direction B — the two faces of ⊥ at the seam: VACUOUS (they coincide, but only as a bare singleton)
 - `ZeroParadox/Multihomed/TwoSolenoids.lean` - Two dyadic solenoids in the 3-sphere, exchanged by one flip that reverses the motion
   - ride-along docs: `ZeroParadox/Multihomed/TwoSolenoids.md` - TwoSolenoids — two dyadic solenoids in the 3-sphere, exchanged by one flip that reverses the motion
+- `ZeroParadox/Multihomed/UnitMultiplierConj.lean` - Unit multipliers on `ℚ_[p]` up to topological conjugacy
+  - ride-along docs: `ZeroParadox/Multihomed/UnitMultiplierConj.md` - UnitMultiplierConj: unit multipliers on `ℚ_[p]` up to topological conjugacy
 - `ZeroParadox/Multihomed/WallSpanRobust.lean` - Spans into the ordinals: the wall bites on non-well-founded apexes (#1 vs #2, #2 taken as ℝ)
 - `ZeroParadox/Multihomed/WeylTwist.lean` - Twisted commutation from an eigenfunction of a pullback: a common shape of the Walsh, 2-adic and logarithmic-spiral twist identities
   - ride-along docs: `ZeroParadox/Multihomed/WeylTwist.md` - Twisted commutation from an eigenfunction of a pullback: sources and search record
