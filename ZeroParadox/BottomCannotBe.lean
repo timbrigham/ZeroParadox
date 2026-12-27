@@ -516,9 +516,9 @@ example : (fun x : ℤ => -x) (0 : ℤ) = 0 := rfl
 -- Statement: `0` of `ℚ_[2]` and `∞` are distinct, `rInvHomeo` exchanges them, and a property
 -- invariant under `rInvHomeo` holds at one iff at the other.
 #check @ZeroParadox.rInv_invariant_poles_iff
--- Statement: a ring `R`, a commutative domain, with a new zero adjoined has two zeros; in its wheel of
--- fractions they and their reciprocals are `ends (p, b)`, `p` in `Pole`, and the reciprocal swaps `p` and
--- fixes `b` (`ZeroParadox/Algebra/TwoZeros.lean`).
+-- Statement: adjoin a new zero to a commutative domain `R` and keep the old one; in the wheel of fractions
+-- the two and their reciprocals are `ends (p, b)`, `p` in `Pole`, and the reciprocal swaps `p` and fixes
+-- `b`. The four are distinct: `ends_injective` (`ZeroParadox/Algebra/TwoZeros.lean`).
 #check @ZeroParadox.TwoZeros.winv_ends
 -- Reading: the pole ⊥ = 0 = ∞ is a CHART claim, not a point identity, and `rInv_swaps` above is only
 -- its INVERSION witness (two points exchanged, and distinct). The other two witnesses follow.

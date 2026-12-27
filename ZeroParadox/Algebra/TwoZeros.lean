@@ -1,4 +1,4 @@
--- a ring `R` with a new zero adjoined, the zero of `R` kept as a second element (`WithZero R`): a known construction (Faul, Goswami, Joubert, Manuell, arXiv:2411.12318, Definition 3.6), read as a die motion with one step = adding any element of `R`. The new zero is left and never entered, and is the only point at which `NonDegenerateAt` holds; in a Hausdorff topology in which adding the old zero is continuous it is isolated (known: Bertman and Selden 1973). In the wheel of fractions over `WithZero R`, `R` a domain, the two zeros and their reciprocals are two copies of `Pole`, and merging the two zeros leaves one.
+-- a ring `R` with a new zero adjoined, the zero of `R` kept as a second element (`WithZero R`): a known construction (Faul, Goswami, Joubert, Manuell, arXiv:2411.12318, Definition 3.6), read as a die motion with one step = adding any element of `R`. The new zero is left and never entered, and is the only point at which `NonDegenerateAt` holds; in a Hausdorff topology in which adding the old zero is continuous it is isolated (known for both operations continuous: Bertman and Selden 1973). In the wheel of fractions over `WithZero R`, `R` a domain, the two zeros and their reciprocals are two copies of `Pole`, and merging the two zeros leaves one.
 import ZeroParadox.Die
 import ZeroParadox.Algebra.WheelFrac
 import ZeroParadox.Valuation.PoleCorners
@@ -62,7 +62,7 @@ theorem add_oldZero {x : WithZero R} (hx : x ≠ 0) : x + oldZero R = x := by
   | zero => exact absurd rfl hx
   | coe a => rw [withZero_coe_add, add_zero]
 
-/-- `Statement:` the ring homomorphism `WithZero R → R` sending both zeros to `0` of `R` and every
+/-- `Statement:` the semiring homomorphism `WithZero R → R` sending both zeros to `0` of `R` and every
     other element to itself. -/
 def merge (R : Type*) [Ring R] : WithZero R →+* R where
   toFun := fun x => WithZero.recZeroCoe 0 id x
@@ -152,11 +152,11 @@ theorem selfOnlyAt_mul (c : R) :
 
 end Roles
 
-/-! ## § III. No sequence of elements of `R` tends to the new zero -/
+/-! ## § III. When adding the old zero is continuous at the new zero, the new zero is isolated -/
 
 section Closeness
 
-/-- `Statement:` let `M` have a zero, an addition with `0 + x = x`, a Hausdorff topology, and `e ≠ 0`
+/-- `Statement:` let `M` have an addition with identity `0`, a Hausdorff topology, and `e ≠ 0`
     with `x + e = x` for every `x ≠ 0`. If `x ↦ x + e` is continuous at `0` of `M`, then `0` is
     isolated. -/
 theorem nhdsNE_zero_eq_bot {M : Type*} [AddZeroClass M] [TopologicalSpace M] [T2Space M] {e : M}
@@ -359,6 +359,36 @@ theorem mergeW_eq_pole_iff (p : Pole) (x : WheelFrac (nzW R)) :
       refine (hz _ h').imp (fun h => ?_) (fun h => ?_) <;>
         · rw [← Wheel.winv_winv x, h, winv_ends]; rfl
   · rintro (rfl | rfl) <;> exact mergeW_ends _ _
+
+-- Statement: over `0·/0` lie four distinct elements `[x, y]`, `x` and `y` each one of the two zeros.
+example : (∀ x ∈ [0, oldZero R], ∀ y ∈ [0, oldZero R], mergeW R (mk _ (x, y)) = wheelBot) ∧
+    [mk (nzW R) (0, 0), mk _ (0, oldZero R), mk _ (oldZero R, 0),
+      mk _ (oldZero R, oldZero R)].Nodup := by
+  have o : oldZero R ≠ 0 := WithZero.coe_ne_zero
+  have hb : (wheelBot : WheelFrac (nz R)) = mk (nz R) (0, 0) := by
+    show mk (nz R) (0 * 1, 1 * 0) = _
+    simp
+  have k : ∀ {x y x' y' : WithZero R}, mk (nzW R) (x, y) = mk (nzW R) (x', y') →
+      (x = 0 ↔ x' = 0) ∧ (y = 0 ↔ y' = 0) := by
+    intro x y x' y' h
+    obtain ⟨_, ⟨a, _, rfl⟩, _, ⟨b, _, rfl⟩, h1, h2⟩ := Quotient.exact h
+    have k : ∀ {u v : WithZero R}, (a : WithZero R) * u = b * v → (u = 0 ↔ v = 0) := by
+      intro u v e
+      constructor
+      · rintro rfl
+        rw [mul_zero] at e; exact (mul_eq_zero.1 e.symm).resolve_left WithZero.coe_ne_zero
+      · rintro rfl
+        rw [mul_zero] at e; exact (mul_eq_zero.1 e).resolve_left WithZero.coe_ne_zero
+    exact ⟨k h1, k h2⟩
+  constructor
+  · intro x hx y hy
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy
+    rw [hb]
+    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> rfl
+  · simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
+      not_false_eq_true, List.nodup_nil, and_true]
+    exact ⟨⟨fun h => o ((k h).2.1 rfl), fun h => o ((k h).1.1 rfl), fun h => o ((k h).1.1 rfl)⟩,
+      ⟨fun h => o ((k h).1.1 rfl), fun h => o ((k h).1.1 rfl)⟩, fun h => o ((k h).2.1 rfl)⟩
 
 end Poles
 

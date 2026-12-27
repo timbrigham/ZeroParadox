@@ -44,7 +44,7 @@ a defined first-class operation. The resulting structure has two special element
   - `⊥ₗ = 0 · /0`  — the absorbing "undefined" element
 
 **The ZP Conjecture, in two halves; §VIII holds the canonical statement.** *Construction, proved:*
-any commutative ring with a multiplicative submonoid gives a wheel, Carlström 2001:11's wheel of
+any commutative semiring with a multiplicative submonoid gives a wheel, Carlström 2001:11's wheel of
 fractions (pp. 4-5, 10), formalized as `instWheel` (`ZeroParadox/Algebra/WheelFrac.lean`).
 *Pinning, open:* as stated in §VIII.
 
@@ -54,7 +54,7 @@ fractions (pp. 4-5, 10), formalized as `instWheel` (`ZeroParadox/Algebra/WheelFr
 - In ZFC⁻ + AFA: the Quine atom `⊥ = {⊥}` is admitted as the unique x with x = {x} (Aczel 1988, p. 19)
 - In wheel theory: /0 is a first-class defined element — the 0/∞ exchange is a defined operation
 
-**The gap:** Derivation requires ring structure not present in the current ZP typeclasses.
+**The gap:** Derivation requires semiring structure not present in the current ZP typeclasses.
 `WheelValuationStructure` (§VII) is the intended bridge, and §VII-b is the NO-GO gauge showing it is
 degenerately inhabited and so constrains nothing on its own. See §VIII for the full status.
 
@@ -71,7 +71,7 @@ This file:
   § IX.   Purity check
 
 Status: Sorry-free. Construction half proved: `instWheel` (`ZeroParadox/Algebra/WheelFrac.lean`) shows
-`⊙_S A = (A × A)/≡_S` is a `Wheel` for any commutative ring `A` and multiplicative submonoid `S`
+`⊙_S A = (A × A)/≡_S` is a `Wheel` for any commutative semiring `A` and multiplicative submonoid `S`
 (`Classical.choice`-free, `[propext, Quot.sound]`). Pinning half open: §VIII anchors it, with no
 theorem object. §VII defines WheelValuationStructure — the bridge typeclass: a commutative ring +
 multiplicative valuation, with val(0) = ⊤ pinning the special element (motivated by the ZFC⁻ + AFA
@@ -657,7 +657,7 @@ class WheelValuationStructure (L : Type*) extends CommRing L where
 
 **Nothing depends on this class.** Outside this gauge no theorem takes `[WheelValuationStructure L]`
 and no instance is registered; the wheel is carried by `Algebra/WheelFrac.lean`'s `instWheel` over
-`[CommRing A]` plus a submonoid. So the defect below is preventive, not propagating, and the
+`[CommSemiring A]` plus a submonoid. So the defect below is preventive, not propagating, and the
 published ZP-J addendum already says so — *"Ring structure is an input, not a conclusion"*
 (`ZP-J_Wheel_Addendum.pdf`, Section V, in the v6.0 archive).
 Mirrors `Computability/SelfApp.lean`'s `trivialSelfApp`: a warning comment is not checkable,
@@ -814,13 +814,13 @@ for the difference between the two footprints. -/
 
 /-! ### Status
 **Construction half, proved:** `Statement:` `ZeroParadox/Algebra/WheelFrac.lean` (not importable here
-without a cycle) has `instWheel`, any commutative ring with a submonoid `S` gives a wheel, and
+without a cycle) has `instWheel`, any commutative semiring with a submonoid `S` gives a wheel, and
 `inf_ne_bot`, ∞ ≠ ⊥ₗ there when `0 ∉ S`; neither mentions a valuation. **Pinning half, open:** that the
 0/∞ exchange with val(0) = ⊤ forces the wheel axioms has no theorem object. On `ZPWheelElem` only,
 `zpw_top_val_iff_inv_is_inf` (§VI) ties val = ⊤ to the element the inverse sends to ∞. "Infinitudes of
 zero" closes the IDENTIFICATION gap, leaving `wvs_val 0 = ⊤` an assumed field (§VII), recoverable from
 `wvs_val_mul` once some element has valuation other than `0` (the `example`s after
-`nondegenerate_iff_map_one`). It does not supply the ring: `scale` is unary and `wmul` binary, so ring
+`nondegenerate_iff_map_one`). It does not supply the ring: `scale` is unary and `wmul` binary, so semiring
 structure is the missing hypothesis (`WithTop L` + `selfApp` does not close it). See § VII-b. -/
 
 -- ============================================================

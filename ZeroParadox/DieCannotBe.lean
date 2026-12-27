@@ -244,7 +244,7 @@ example : ¬ ∃ t : WithBot ℤ, IsTop t := by
 -- a known construction, credits in `ZeroParadox/Algebra/TwoZeros.md`):
 #check @ZeroParadox.TwoZeros.nonDegenerateAt_iff      -- Statement: `NonDegenerateAt` holds at the new zero and at no other point; on `R` alone, nowhere (an `example` there)
 #check @ZeroParadox.TwoZeros.not_step_zero            -- Statement: no point steps to the new zero, itself included; it does step away (`leavesAt_zero`)
-#check @ZeroParadox.TwoZeros.zero_add_add_neg         -- Statement: from the new zero, adding `a` and then `-a` gives the zero of `R`, a second point
+#check @ZeroParadox.TwoZeros.zero_add_add_neg         -- Statement: from the new zero, adding `a` and then `-a` gives the old zero, not the new one
 #check @ZeroParadox.TwoZeros.selfOnlyAt_mul           -- Statement: CONTROL: under multiplying by an element of `R`, both zeros step only to themselves
 #check @ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot       -- Statement: with a Hausdorff topology in which adding the old zero is continuous at the new one, the new zero is isolated
 -- Reading: CARRIER. How many points are adjoined and whether an adjoined point is pinned are two

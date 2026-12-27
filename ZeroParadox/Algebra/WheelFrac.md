@@ -6,9 +6,9 @@ declarations, the Engineer's Take and the per-declaration glosses.
 ## The construction
 
 The wheel of fractions of a commutative semiring `A` with respect to a multiplicative submonoid `S`, built
-to prove it is a `Wheel` (`ZeroParadox/Algebra/Wheel.lean`). `instWheel` proves the part of that
-file's conjecture that starts from ring structure: for every commutative semiring, so every
-commutative ring, and every submonoid, the wheel axioms hold. That structure is an input, not derived;
+to prove it is a `Wheel` (`ZeroParadox/Algebra/Wheel.lean`). `instWheel` proves the
+construction half of that file's conjecture: for every commutative semiring, so every commutative ring,
+and every submonoid, the wheel axioms hold. The semiring structure is an input, not derived;
 `ZeroParadox/Algebra/Wheel.lean` § VIII, a documentation anchor with no theorem object, records what stays open.
 
 Carlström, source-verified: `⊙_S A = (A × A) / ≡_S`, where
