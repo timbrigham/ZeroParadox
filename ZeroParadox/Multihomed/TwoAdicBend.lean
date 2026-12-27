@@ -1691,15 +1691,14 @@ end NoArc
 section ReturnTimes
 
 section Generic
-variable {K : Type*} [NontriviallyNormedField K]
 
 /-- `Statement:` if `×c` and `×d` are conjugate on `OnePoint K` and `c ^ t n → 1`, then
-    `d ^ t n → 1`. One way, for any `K`. That every such `t` for `c` is one for `d` does not make them
+    `d ^ t n → 1`. One way, for any normed field `K`. That every such `t` for `c` is one for `d` does not make them
     conjugate (the `example` after `q5_not_scaleConj_two_four`); the same `t` for both do, for units of
     `ℤ_[p]` that are not roots of unity (`orderOf_toZMod_eq_of_return`, then
     `UnitMultiplierConj.scaleConj_iff`). -/
-theorem scaleConj_return_times {c d : K} {hc : c ≠ 0} {hd : d ≠ 0} (h : ScaleConj c d hc hd)
-    (t : ℕ → ℕ) (ht : Tendsto (fun n => c ^ t n) atTop (𝓝 1)) :
+theorem scaleConj_return_times {K : Type*} [NormedField K] {c d : K} {hc : c ≠ 0} {hd : d ≠ 0}
+    (h : ScaleConj c d hc hd) (t : ℕ → ℕ) (ht : Tendsto (fun n => c ^ t n) atTop (𝓝 1)) :
     Tendsto (fun n => d ^ t n) atTop (𝓝 1) := by
   obtain ⟨e, he⟩ := h
   set x := e.symm (OnePoint.some 1)
@@ -1723,9 +1722,21 @@ theorem scaleConj_return_times {c d : K} {hc : c ≠ 0} {hd : d ≠ 0} (h : Scal
   rw [h3, hx] at h2
   exact (OnePoint.isOpenEmbedding_coe.isInducing.tendsto_nhds_iff).2 h2
 
-/-- `Statement:` for `‖a‖ = 1`, if `h (a * z) = b * h z` for every `z` near `0` of `K`, then near `0`
+/-- `Statement:` off norm 1, `a ^ t n → 1` forces `t n = 0` for large `n`. -/
+theorem eventually_eq_zero_of_pow_tendsto_one {K : Type*} [NormedField K] {a : K} (ha : ‖a‖ ≠ 1)
+    {t : ℕ → ℕ} (ht : Tendsto (fun n => a ^ t n) atTop (𝓝 1)) : ∀ᶠ n in atTop, t n = 0 := by
+  have h' : Tendsto (fun n => ‖a‖ ^ t n) atTop (𝓝 1) := by simpa using ht.norm
+  rcases lt_or_gt_of_ne ha with hl | hl
+  · filter_upwards [h'.eventually (lt_mem_nhds hl)] with n hh
+    by_contra h0
+    exact absurd (pow_le_of_le_one (norm_nonneg a) hl.le h0) (not_le.2 hh)
+  · filter_upwards [h'.eventually (gt_mem_nhds hl)] with n hh
+    by_contra h0
+    exact absurd (le_self_pow₀ hl.le h0) (not_le.2 hh)
+
+/-- `Statement:` `K` a normed field; for `‖a‖ ≤ 1`, if `h (a * z) = b * h z` for every `z` near `0` of `K`, then near `0`
     also `h (a ^ n * z) = b ^ n * h z` for every `n`, on one neighbourhood. -/
-theorem germ_orbit_eq {a b : K} (ha : ‖a‖ = 1) {h : K → K}
+theorem germ_orbit_eq {K : Type*} [NormedField K] {a b : K} (ha : ‖a‖ ≤ 1) {h : K → K}
     (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) :
     ∀ᶠ z in 𝓝 0, ∀ n : ℕ, h (a ^ n * z) = b ^ n * h z := by
   obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 H
@@ -1733,35 +1744,61 @@ theorem germ_orbit_eq {a b : K} (ha : ‖a‖ = 1) {h : K → K}
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ', mul_assoc, hb (by simpa [norm_mul, norm_pow, ha] using hz), ih, pow_succ',
-      mul_assoc]
+    have hn : dist (a ^ n * z) 0 < ε := by
+      rw [dist_zero_right] at hz ⊢
+      rw [norm_mul, norm_pow]
+      exact (mul_le_of_le_one_left (norm_nonneg z) (pow_le_one₀ (norm_nonneg a) ha)).trans_lt hz
+    rw [pow_succ', mul_assoc, hb hn, ih, pow_succ', mul_assoc]
 
-/-- `Statement:` the germ form at `0` of `K`, one way: for `‖a‖ = 1` and `h` continuous near `0`,
-    with nonzero values arbitrarily near `0` and `h (a * z) = b * h z` near `0`, `a ^ t n → 1` gives
-    `b ^ t n → 1`. -/
-theorem germ_return_times {a b : K} (ha : ‖a‖ = 1) {h : K → K}
+/-- `Statement:` the germ form at `0` of a normed field `K`, one way: for `h` continuous near `0`, with nonzero values
+    arbitrarily near `0` and `h (a * z) = b * h z` near `0`, `a ^ t n → 1` gives `b ^ t n → 1`. -/
+theorem germ_return_times {K : Type*} [NormedField K] {a b : K} {h : K → K}
     (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hne : ∃ᶠ z in 𝓝 0, h z ≠ 0)
     (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) (t : ℕ → ℕ)
     (ht : Tendsto (fun n => a ^ t n) atTop (𝓝 1)) : Tendsto (fun n => b ^ t n) atTop (𝓝 1) := by
-  obtain ⟨x, hx, hcx, ho⟩ := (hne.and_eventually (hc.and (germ_orbit_eq ha H))).exists
+  by_cases ha : ‖a‖ = 1
+  swap
+  · refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_eq_zero_of_pow_tendsto_one ha ht] with n h0
+    rw [h0, pow_zero]
+  obtain ⟨x, hx, hcx, ho⟩ := (hne.and_eventually (hc.and (germ_orbit_eq ha.le H))).exists
   have h1 : Tendsto (fun n => a ^ t n * x) atTop (𝓝 x) := by simpa using ht.mul_const x
   have h2 := ((hcx.tendsto.comp h1).congr fun n => ho (t n)).mul_const (h x)⁻¹
   simpa [mul_assoc, mul_inv_cancel₀ hx] using h2
 
 /-- `Statement:` both ways, for `K` with compact closed balls and `h` injective near `0`: the same
     times return `a` and `b` to `1`. No inverse germ is assumed. -/
-theorem germ_return_times_iff [ProperSpace K] {a b : K} (ha : ‖a‖ = 1) {h : K → K}
+theorem germ_return_times_iff {K : Type*} [NontriviallyNormedField K] [ProperSpace K] {a b : K} {h : K → K}
     (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hi : ∃ U ∈ 𝓝 (0 : K), Set.InjOn h U)
     (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) (t : ℕ → ℕ) :
     Tendsto (fun n => a ^ t n) atTop (𝓝 1) ↔ Tendsto (fun n => b ^ t n) atTop (𝓝 1) := by
   obtain ⟨U, hU, hinj⟩ := hi
-  refine ⟨germ_return_times ha hc (fun h0 => ?_) H t, fun ht => ?_⟩
+  refine ⟨germ_return_times hc (fun h0 => ?_) H t, fun ht => ?_⟩
   · obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 (h0.and (eventually_mem_set.2 hU))
     obtain ⟨x, hx0, hxε⟩ := NormedField.exists_norm_lt K hε
     have hx := hb (by rwa [dist_zero_right] : dist x 0 < ε)
     exact norm_pos_iff.1 hx0 (hinj hx.2 (mem_of_mem_nhds hU)
       ((not_not.1 hx.1).trans (not_not.1 h0.self_of_nhds).symm))
-  · obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1
+  · -- the case `‖a‖ ≤ 1`; an expanding `a` goes through `a⁻¹`, `b⁻¹`
+    suffices key : ∀ {a b : K}, ‖a‖ ≤ 1 → (∀ᶠ z in 𝓝 0, h (a * z) = b * h z) →
+        Tendsto (fun n => b ^ t n) atTop (𝓝 1) → Tendsto (fun n => a ^ t n) atTop (𝓝 1) by
+      rcases le_or_gt ‖a‖ 1 with ha | ha
+      · exact key ha H ht
+      · have ha0 : a ≠ 0 := norm_pos_iff.1 (one_pos.trans ha)
+        by_cases hb0 : b = 0
+        · refine tendsto_const_nhds.congr' ?_
+          filter_upwards [eventually_eq_zero_of_pow_tendsto_one (by simp [hb0]) ht] with n h0
+          rw [h0, pow_zero]
+        · have hm : Tendsto (fun z : K => a⁻¹ * z) (𝓝 0) (𝓝 0) := by
+            simpa using (continuous_const_mul a⁻¹).tendsto (0 : K)
+          have h1 := key (a := a⁻¹) (b := b⁻¹)
+            (by rw [norm_inv]; exact inv_le_one_of_one_le₀ ha.le) (by
+              filter_upwards [hm.eventually H] with z hz
+              rw [mul_inv_cancel_left₀ ha0] at hz
+              rw [hz, inv_mul_cancel_left₀ hb0]) (by simpa using ht.inv₀ one_ne_zero)
+          simpa using h1.inv₀ one_ne_zero
+    intro a b ha H ht
+    obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1
       (hc.and ((eventually_mem_set.2 hU).and (germ_orbit_eq ha H)))
     obtain ⟨x, hx0, hxε⟩ := NormedField.exists_norm_lt K hε
     have hB : ∀ z ∈ Metric.closedBall (0 : K) ‖x‖, dist z 0 < ε := fun z hz =>
@@ -1772,7 +1809,9 @@ theorem germ_return_times_iff [ProperSpace K] {a b : K} (ha : ‖a‖ = 1) {h : 
       Continuous.isClosedEmbedding
         (continuous_iff_continuousAt.2 fun z => (hb (hB z z.2)).1.comp continuousAt_subtype_val)
         fun z w e => Subtype.ext (hinj (hb (hB z z.2)).2.1 (hb (hB w w.2)).2.1 e)
-    have hm : ∀ n, a ^ t n * x ∈ Metric.closedBall (0 : K) ‖x‖ := fun n => by simp [ha]
+    have hm : ∀ n, a ^ t n * x ∈ Metric.closedBall (0 : K) ‖x‖ := fun n => by
+      rw [mem_closedBall_zero_iff, norm_mul, norm_pow]
+      exact mul_le_of_le_one_left (norm_nonneg x) (pow_le_one₀ (norm_nonneg a) ha)
     have hxB : x ∈ Metric.closedBall (0 : K) ‖x‖ := by simp
     have h1 : Tendsto (fun n => (⟨_, hm n⟩ : Metric.closedBall (0 : K) ‖x‖)) atTop
         (𝓝 ⟨x, hxB⟩) := by
@@ -1835,15 +1874,15 @@ theorem orderOf_toZMod_eq_of_return {p : ℕ} [Fact p.Prime] {x y : ℤ_[p]}
     orderOf (PadicInt.toZMod x) = orderOf (PadicInt.toZMod y) :=
   Nat.dvd_antisymm (orderOf_toZMod_dvd_of_return h') (orderOf_toZMod_dvd_of_return h)
 
-/-- `Statement:` for `a` of norm 1 and `b` in `ℤ_[p]`, a germ `h` at `0` of `ℚ_[p]`, continuous and
-    injective near `0`, with `h (a * z) = b * h z` near `0`, forces equal order mod `p`. The germ is
-    one-sided: neither an inverse nor an open image is assumed. -/
-theorem orderOf_toZMod_eq_of_germ {p : ℕ} [Fact p.Prime] {a b : ℤ_[p]} (ha : ‖a‖ = 1)
+/-- `Statement:` for `a` and `b` in `ℤ_[p]`, a germ `h` at `0` of `ℚ_[p]`, continuous and
+    injective near `0`, with `h (a * z) = b * h z` near `0`, forces equal order mod `p` (0 for a multiple
+    of `p`). The germ is one-sided: neither an inverse nor an open image is assumed. -/
+theorem orderOf_toZMod_eq_of_germ {p : ℕ} [Fact p.Prime] {a b : ℤ_[p]}
     {h : ℚ_[p] → ℚ_[p]} (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z)
     (hi : ∃ U ∈ 𝓝 (0 : ℚ_[p]), Set.InjOn h U)
     (H : ∀ᶠ z in 𝓝 0, h ((a : ℚ_[p]) * z) = (b : ℚ_[p]) * h z) :
     orderOf (PadicInt.toZMod a) = orderOf (PadicInt.toZMod b) :=
-  have := germ_return_times_iff (K := ℚ_[p]) (by rwa [← PadicInt.norm_def]) hc hi H
+  have := germ_return_times_iff (K := ℚ_[p]) hc hi H
   orderOf_toZMod_eq_of_return (fun t => (this t).1) fun t => (this t).2
 
 /-- `Statement:` for integers `m`, `k` nonzero in `ℚ_[p]`, if `×m` and `×k` are conjugate on
@@ -1923,7 +1962,7 @@ theorem q5_no_germ_two_four (h : ℚ_[5] → ℚ_[5])
     (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hi : ∃ U ∈ 𝓝 (0 : ℚ_[5]), Set.InjOn h U) :
     ¬ ∀ᶠ z in 𝓝 0, h (4 * z) = 2 * h z := fun H =>
   (by norm_num : (-1 : ℚ_[5]) ≠ 1) (tendsto_nhds_unique q5_two_pow_tendsto
-    ((germ_return_times_iff q5_two_four_indifferent.2.1 hc hi H _).1 q5_four_pow_tendsto))
+    ((germ_return_times_iff hc hi H _).1 q5_four_pow_tendsto))
 
 /-- `Statement:` `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]`. On `OnePoint ℚ_[2]` they are
     (`scaleConj_two_four`). -/
@@ -1938,7 +1977,7 @@ theorem q5_not_scaleConj_two_four :
 example : (∀ t : ℕ → ℕ, Tendsto (fun n => (2 : ℚ_[5]) ^ t n) atTop (𝓝 1) →
       Tendsto (fun n => (4 : ℚ_[5]) ^ t n) atTop (𝓝 1)) ∧
     ¬ ScaleConj (2 : ℚ_[5]) 4 two_ne_zero (by norm_num) :=
-  ⟨germ_return_times (h := fun z => z ^ 2) q5_two_four_indifferent.1.1
+  ⟨germ_return_times (h := fun z => z ^ 2)
     (.of_forall fun _ => (continuous_pow 2).continuousAt)
     (fun h0 => by
       obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.1 h0
@@ -2126,6 +2165,7 @@ open ZeroParadox
 #print axioms q2_arc_zero
 #print axioms dTwist_step_no_arc
 #print axioms scaleConj_return_times
+#print axioms eventually_eq_zero_of_pow_tendsto_one
 #print axioms germ_orbit_eq
 #print axioms germ_return_times
 #print axioms germ_return_times_iff

@@ -340,46 +340,47 @@ theorem exists_closure_zpowers_homeo {a : G} {b : G'}
 end
 
 section
-variable {G : Type*} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G]
+variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- `Statement:` for an open subgroup `H`, `G ≃ₜ (G ⧸ H) × H`, with multiplication by `H` acting on
-    the second factor. -/
+/-- `Statement:` for an open subgroup `H` of a topological group, `G ≃ₜ (G ⧸ H) × H`, with left multiplication by `H`
+    acting on the second factor. Mathlib has a bijection of sets `G ≃ (G ⧸ H) × H`, for any subgroup:
+    `Subgroup.groupEquivQuotientProdSubgroup`. -/
 theorem exists_coset_homeo (H : Subgroup G) (hH : IsOpen (H : Set G)) :
     ∃ f : G ≃ₜ (G ⧸ H) × H, ∀ (h : H) (g : G), f (h * g) = ((f g).1, h * (f g).2) := by
   have := QuotientGroup.discreteTopology hH
-  have hmem : ∀ g : G, (Quotient.out (g : G ⧸ H))⁻¹ * g ∈ H := fun g =>
-    QuotientGroup.eq.1 (QuotientGroup.out_eq' _)
   have hout : Continuous (Quotient.out : G ⧸ H → G) := continuous_of_discreteTopology
-  refine ⟨{ toFun := fun g => ((g : G ⧸ H), ⟨(Quotient.out (g : G ⧸ H))⁻¹ * g, hmem g⟩)
-            invFun := fun q => Quotient.out q.1 * q.2
+  have hmem : ∀ g : G, g * Quotient.out (QuotientGroup.mk (s := H) g⁻¹) ∈ H := fun g => by
+    simpa using QuotientGroup.eq.1 (QuotientGroup.out_eq' (QuotientGroup.mk (s := H) g⁻¹)).symm
+  have hinv : ∀ (h : H) (g : G),
+      QuotientGroup.mk (s := H) ((h : G) * g)⁻¹ = QuotientGroup.mk g⁻¹ := fun h g => by
+    rw [mul_inv_rev, QuotientGroup.mk_mul_of_mem _ (H.inv_mem h.2)]
+  refine ⟨{ toFun := fun g => (QuotientGroup.mk g⁻¹, ⟨_, hmem g⟩)
+            invFun := fun q => (q.2 : G) * (Quotient.out q.1)⁻¹
             left_inv := fun g => by simp
             right_inv := fun ⟨q, h⟩ => ?_
             continuous_toFun := ?_
             continuous_invFun := by fun_prop }, fun h g => ?_⟩
-  · have hq : ((Quotient.out q * (h : G) : G) : G ⧸ H) = q := by
-      rw [QuotientGroup.mk_mul_of_mem _ h.2]; exact QuotientGroup.out_eq' q
+  · have hq : QuotientGroup.mk (s := H) ((h : G) * (Quotient.out q)⁻¹)⁻¹ = q := by
+      rw [hinv, inv_inv]; exact QuotientGroup.out_eq' q
     ext
     · exact hq
     · simp only [hq]; simp
-  · refine Continuous.prodMk QuotientGroup.continuous_mk (Continuous.subtype_mk ?_ _)
-    exact ((hout.comp QuotientGroup.continuous_mk).inv).mul continuous_id
-  · have hq : (((h : G) * g : G) : G ⧸ H) = g := by
-      rw [mul_comm, QuotientGroup.mk_mul_of_mem _ h.2]
-    ext
-    · exact hq
-    · show (Quotient.out (((h : G) * g : G) : G ⧸ H))⁻¹ * (h * g) =
-        h * ((Quotient.out (g : G ⧸ H))⁻¹ * g)
-      rw [hq, mul_left_comm]
+  · have hc : Continuous fun g : G => QuotientGroup.mk (s := H) g⁻¹ :=
+      QuotientGroup.continuous_mk.comp continuous_inv
+    exact hc.prodMk (Continuous.subtype_mk (continuous_id.mul (hout.comp hc)) _)
+  · ext
+    · exact hinv h g
+    · show (h : G) * g * Quotient.out (QuotientGroup.mk (s := H) ((h : G) * g)⁻¹) = h * (g * _)
+      rw [hinv, mul_assoc]
 
-/-- `Statement:` for `H` open in a compact `G`, `ℤ × G ≃ₜ ℤ × H`, the integer coordinate `k` of the
+/-- `Statement:` for `H` open of finite index in a topological group `G`, `ℤ × G ≃ₜ ℤ × H`, the integer coordinate `k` of the
     image of `(n, g)` having `k / N = n` for a fixed `N`, by division with remainder; and multiplying
-    `g` by an element of `H` keeps `k` and multiplies the `H` coordinate by it. -/
-theorem exists_int_prod_homeo [CompactSpace G] (H : Subgroup G) (hH : IsOpen (H : Set G)) :
+    `g` on the left by an element of `H` keeps `k` and multiplies the `H` coordinate by it. -/
+theorem exists_int_prod_homeo (H : Subgroup G) (hH : IsOpen (H : Set G)) [Finite (G ⧸ H)] :
     ∃ N : ℕ, 0 < N ∧ ∃ f : ℤ × G ≃ₜ ℤ × H, (∀ x, (f x).1 / (N : ℤ) = x.1) ∧
       ∀ (h : H) (n : ℤ) (g : G), f (n, h * g) = ((f (n, g)).1, h * (f (n, g)).2) := by
   obtain ⟨f, hf⟩ := exists_coset_homeo H hH
   have := QuotientGroup.discreteTopology hH
-  have : Finite (G ⧸ H) := Subgroup.quotient_finite_of_isOpen H hH
   have : NeZero (Nat.card (G ⧸ H)) := ⟨Nat.card_pos.ne'⟩
   let N := Nat.card (G ⧸ H)
   let e : G ⧸ H ≃ Fin N := Finite.equivFin _
@@ -534,6 +535,8 @@ theorem exists_homeo_of_orderOf_eq {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (h
     rwa [← h]
   obtain ⟨φ, hφ⟩ := exists_closure_zpowers_homeo (fun V hV => zpow_near_one_transfer ha (hmem h) hV)
     (fun V hV => zpow_near_one_transfer hb (hmem h.symm) hV)
+  have := Subgroup.quotient_finite_of_isOpen _ (isOpen_closure_zpowers ha)
+  have := Subgroup.quotient_finite_of_isOpen _ (isOpen_closure_zpowers hb)
   obtain ⟨Na, hNa, fa, hfa, hfa'⟩ := exists_int_prod_homeo _ (isOpen_closure_zpowers ha)
   obtain ⟨Nb, hNb, fb, hfb, hfb'⟩ := exists_int_prod_homeo _ (isOpen_closure_zpowers hb)
   let Φ : ℤ × ℤ_[p]ˣ ≃ₜ ℤ × ℤ_[p]ˣ :=
@@ -577,13 +580,22 @@ theorem exists_homeo_of_orderOf_eq {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (h
 theorem unit_ne_zero (a : ℤ_[p]ˣ) : ((a : ℤ_[p]) : ℚ_[p]) ≠ 0 := fun h =>
   a.ne_zero (PadicInt.ext h)
 
-/-- `Statement:` the "only if" half on `OnePoint ℚ_[p]`, for any two units, roots of unity included:
-    `ScaleConj` forces equal order mod `p`. -/
-theorem orderOf_eq_of_scaleConj {a b : ℤ_[p]ˣ} {ha0 : ((a : ℤ_[p]) : ℚ_[p]) ≠ 0}
-    {hb0 : ((b : ℤ_[p]) : ℚ_[p]) ≠ 0}
-    (h : ScaleConj ((a : ℤ_[p]) : ℚ_[p]) ((b : ℤ_[p]) : ℚ_[p]) ha0 hb0) :
-    orderOf (PadicInt.toZMod (a : ℤ_[p])) = orderOf (PadicInt.toZMod (b : ℤ_[p])) :=
+/-- `Statement:` the "only if" half on `OnePoint ℚ_[p]`, for any two nonzero elements of `ℤ_[p]`,
+    roots of unity and multiples of `p` included: `ScaleConj` forces equal order mod `p`. Mathlib's
+    `orderOf` is 0 at an element of infinite order, and in `ZMod p` at 0 only (the `example` below), so
+    here order 0 means a multiple of `p`. -/
+theorem orderOf_eq_of_scaleConj {x y : ℤ_[p]} {hx : (x : ℚ_[p]) ≠ 0} {hy : (y : ℚ_[p]) ≠ 0}
+    (h : ScaleConj (x : ℚ_[p]) (y : ℚ_[p]) hx hy) :
+    orderOf (PadicInt.toZMod x) = orderOf (PadicInt.toZMod y) :=
   orderOf_toZMod_eq_of_return (scaleConj_return_times h) (scaleConj_return_times (scaleConj_symm h))
+
+-- Statement: in `ZMod p`, `orderOf a = 0` iff `a = 0`.
+example (a : ZMod p) : orderOf a = 0 ↔ a = 0 := by
+  constructor
+  · intro h; by_contra ha
+    exact (orderOf_eq_zero_iff.1 h) (isOfFinOrder_iff_pow_eq_one.2
+      ⟨p - 1, Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt, ZMod.pow_card_sub_one_eq_one ha⟩)
+  · rintro rfl; exact orderOf_zero _
 
 /-- `Statement:` on `OnePoint ℚ_[p]`, for units `a`, `b` that are not roots of unity, `×a` and `×b`
     satisfy `ScaleConj` iff `a` and `b` have equal order mod `p`. The bridge between `ℚ_[p]` and
@@ -606,27 +618,28 @@ theorem conj_iff {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (hb : ¬ IsOfFinOrde
     (scaleConj_of_homeo (unit_ne_zero a) (unit_ne_zero b) e he), exists_homeo_of_orderOf_eq ha hb⟩
 
 /-- `Statement:` the germ form at `0` of `ℚ_[p]`, for units that are not roots of unity: a local
-    homeomorphism `h` fixing `0` with `h (a z) = b (h z)` near `0` exists iff `a` and `b` have equal
-    order mod `p`; so iff `×a` and `×b` are conjugate on all of `ℚ_[p]` (`conj_iff`). -/
+    homeomorphism `h` at `0` with `h (a z) = b (h z)` near `0` exists iff `a` and `b` have equal order
+    mod `p`; so iff `×a` and `×b` are conjugate on all of `ℚ_[p]` (`conj_iff`). Such an `h` fixes `0`
+    (the `example` below). -/
 theorem germ_conj_iff {a b : ℤ_[p]ˣ} (ha : ¬ IsOfFinOrder a) (hb : ¬ IsOfFinOrder b) :
-    (∃ h : OpenPartialHomeomorph ℚ_[p] ℚ_[p], 0 ∈ h.source ∧ h 0 = 0 ∧
+    (∃ h : OpenPartialHomeomorph ℚ_[p] ℚ_[p], 0 ∈ h.source ∧
         ∀ᶠ z in 𝓝 0, h (((a : ℤ_[p]) : ℚ_[p]) * z) = ((b : ℤ_[p]) : ℚ_[p]) * h z) ↔
       orderOf (PadicInt.toZMod (a : ℤ_[p])) = orderOf (PadicInt.toZMod (b : ℤ_[p])) := by
   constructor
-  · rintro ⟨h, h0, -, H⟩
+  · rintro ⟨h, h0, H⟩
     have hs := h.open_source.mem_nhds h0
-    exact orderOf_toZMod_eq_of_germ (PadicInt.norm_units a)
+    exact orderOf_toZMod_eq_of_germ
       (mem_of_superset hs fun z hz => h.continuousAt hz) ⟨_, hs, h.injOn⟩ H
   · intro h
     obtain ⟨e, he⟩ := exists_homeo_of_orderOf_eq ha hb h
-    refine ⟨e.toOpenPartialHomeomorph, trivial, ?_, .of_forall he⟩
-    show e 0 = 0
-    have h0 := he 0
-    rw [mul_zero] at h0
-    by_contra hne
-    refine hb ((?_ : b = 1) ▸ IsOfFinOrder.one)
-    apply Units.ext; apply PadicInt.ext; push_cast
-    exact mul_right_cancel₀ hne (by rw [one_mul, ← h0])
+    exact ⟨e.toOpenPartialHomeomorph, trivial, .of_forall he⟩
+
+-- Statement: the equation at `0` alone gives `h 0 = 0`, for any function `h` and any `b ≠ 1`.
+example {K : Type*} [Field K] {a b : K} (hb : b ≠ 1) {h : K → K} (H : h (a * 0) = b * h 0) :
+    h 0 = 0 := by
+  rw [mul_zero] at H
+  by_contra hne
+  exact hb (mul_right_cancel₀ hne (by rw [one_mul, ← H]))
 
 /-- `Statement:` the other pole: units of unequal order mod `p` are told apart by return times.
     Along some `t`, one of `a ^ t n`, `b ^ t n` tends to `1` and the other does not. -/
@@ -774,24 +787,26 @@ end Integers
 /-! ## § V. Translations: Theorem 5.3 (1), and the sentence before it -/
 
 section Translations
-variable {K : Type*} [Field K] [TopologicalSpace K]
 
-/-- `Statement:` any two nonzero translations of a topological field are conjugate. The type does not
-    name the map; the one built is `x ↦ d / b * x`, linear (the `example` below). -/
-theorem translation_conj [IsTopologicalRing K] {b d : K} (hb : b ≠ 0) (hd : d ≠ 0) :
+/-- `Statement:` any two nonzero translations of a division ring whose left multiplications are
+    continuous are conjugate. The type does not name the map; the one built is `x ↦ d / b * x` (the
+    `example` below). -/
+theorem translation_conj {K : Type*} [DivisionRing K] [TopologicalSpace K] [ContinuousConstSMul K K]
+    {b d : K} (hb : b ≠ 0) (hd : d ≠ 0) :
     ∃ e : K ≃ₜ K, ∀ x, e (x + b) = e x + d :=
-  have h : d / b ≠ 0 := div_ne_zero hd hb
-  ⟨{ toFun := fun x => d / b * x
-     invFun := fun x => (d / b)⁻¹ * x
-     left_inv := fun x => inv_mul_cancel_left₀ h x
-     right_inv := fun x => mul_inv_cancel_left₀ h x
-     continuous_toFun := by fun_prop
-     continuous_invFun := by fun_prop }, fun x => by
+  ⟨Homeomorph.smulOfNeZero (d / b) (div_ne_zero hd hb), fun x => by
     show d / b * (x + b) = d / b * x + d
-    field_simp⟩
+    rw [mul_add, div_mul_cancel₀ d hb]⟩
 
--- Statement: the conjugacy equation for the linear map `x ↦ d / b * x`.
-example {b : K} (hb : b ≠ 0) (d x : K) : d / b * (x + b) = d / b * x + d := by field_simp
+-- Statement: the conjugacy equation for the map `x ↦ d / b * x`.
+example {K : Type*} [DivisionRing K] {b : K} (hb : b ≠ 0) (d x : K) :
+    d / b * (x + b) = d / b * x + d := by rw [mul_add, div_mul_cancel₀ d hb]
+
+-- Statement: a topological field is an instance; Theorem 5.3 (1) is stated for `ℚ_p`.
+example {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] {b d : K} (hb : b ≠ 0)
+    (hd : d ≠ 0) : ∃ e : K ≃ₜ K, ∀ x, e (x + b) = e x + d := translation_conj hb hd
+
+variable {K : Type*} [Field K] [TopologicalSpace K]
 
 omit [TopologicalSpace K] in
 /-- `Statement:` over any field, for `a ≠ 1` and `b ≠ 0`, no function `e : K → K` at all has
