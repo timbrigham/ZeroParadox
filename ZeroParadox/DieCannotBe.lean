@@ -37,6 +37,7 @@ import ZeroParadox.Settheory.HypersetOrder
 import ZeroParadox.Computability.SelfCopyReference
 import ZeroParadox.Algebra.Wheel
 import ZeroParadox.Algebra.WheelFrac
+import ZeroParadox.Algebra.TwoZeros
 import ZeroParadox.Category.WellFoundedCoalgebra
 import ZeroParadox.Category.ExcludedMiddleBridge
 import ZeroParadox.Category.IgnoranceSeam
@@ -239,6 +240,13 @@ example : ¬ ∃ t : WithBot ℤ, IsTop t := by
 #check @ZeroParadox.adjoinedHub_sym_iff          -- Statement: with two distinct points in `α`, the same for the undirected star at `none`; `Option Unit` is the CONTROL where it fails
 #check @ZeroParadox.perm_option_zmod2_fixes_none_iff -- Statement: on `Option (ZMod 2)`, the permutations fixing `none` are the translations `z ↦ z + d`
 #check @ZeroParadox.treeIso_fixes_root           -- Statement: every automorphism of the rooted 2-adic tree fixes its root
+-- A ring `R` with a new zero adjoined, one step adding any element of `R` (`ZeroParadox/Algebra/TwoZeros.lean`;
+-- a known construction, credits in `ZeroParadox/Algebra/TwoZeros.md`):
+#check @ZeroParadox.TwoZeros.nonDegenerateAt_iff      -- Statement: `NonDegenerateAt` holds at the new zero and at no other point; on `R` alone, nowhere (an `example` there)
+#check @ZeroParadox.TwoZeros.not_step_zero            -- Statement: no point steps to the new zero, itself included; it does step away (`leavesAt_zero`)
+#check @ZeroParadox.TwoZeros.zero_add_add_neg         -- Statement: from the new zero, adding `a` and then `-a` gives the zero of `R`, a second point
+#check @ZeroParadox.TwoZeros.selfOnlyAt_mul           -- Statement: CONTROL: under multiplying by an element of `R`, both zeros step only to themselves
+#check @ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot       -- Statement: with a Hausdorff topology in which adding the old zero is continuous at the new one, the new zero is isolated
 -- Reading: CARRIER. How many points are adjoined and whether an adjoined point is pinned are two
 -- coordinates, not one. On `Option (Fin 2)`, one adjoined point throughout, the symmetry count is 6
 -- with no relation, 2 under a relation that pins `none`, 1 under the order of `WithBot (Fin 2)` (the
@@ -2486,6 +2494,8 @@ example : (ZeroParadox.Motion.ofFun (Inv.inv : ℚ → ℚ)).SelfOnlyAt 0 :=
   (ZeroParadox.Motion.selfOnlyAt_ofFun_iff _ _).2 inv_zero
 #check @ZeroParadox.wheel_three_distinct         -- Statement: in a non-trivial wheel, `0`, `/0`, `0·/0` are pairwise distinct
 #check @ZeroParadox.wheel_trivial_of_bot_eq_zero -- Statement: in a wheel, `0·/0 = 0` makes every two elements equal
+#check @ZeroParadox.TwoZeros.ends_injective           -- Statement: over `WithZero R`, `R` a commutative domain, the two zeros and their reciprocals are four distinct elements of the wheel of fractions, indexed by `Pole × Bool`
+#check @ZeroParadox.TwoZeros.mergeW_eq_pole_iff       -- Statement: merging the two zeros sends exactly two elements to each of the poles `0`, `/0` of the wheel of fractions of `R`
 -- The common meadow `ℚ_a` (Bergstra & Ponse, arXiv:1406.6878v4) on `Option ℚ`, ℚ with one adjoined point:
 #check @ZeroParadox.cm_inv_inv                   -- Statement: their (e13), `(x⁻¹)⁻¹ = x + 0·x⁻¹`, on the model
 #check @ZeroParadox.cm_a_selfOnly                -- Statement: under inversion, `a` steps only to itself

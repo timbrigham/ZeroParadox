@@ -23,7 +23,7 @@ open ZeroParadox
 
 set_option maxHeartbeats 400000
 
-variable {A : Type*} [CommRing A] (S : Submonoid A)
+variable {A : Type*} [CommSemiring A] (S : Submonoid A)
 
 /-- The wheel-of-fractions relation `≡_S` on `A × A`. -/
 def rel (p q : A × A) : Prop :=
@@ -37,8 +37,8 @@ def srel : Setoid (A × A) where
     symm := fun ⟨s, hs, s', hs', h1, h2⟩ => ⟨s', hs', s, hs, h1.symm, h2.symm⟩
     trans := fun ⟨s, hs, s', hs', a1, a2⟩ ⟨t, ht, t', ht', b1, b2⟩ =>
       ⟨t * s, S.mul_mem ht hs, t' * s', S.mul_mem ht' hs',
-        by linear_combination t * a1 + s' * b1,
-        by linear_combination t * a2 + s' * b2⟩
+        by rw [mul_assoc, a1, mul_left_comm, b1, mul_left_comm, mul_assoc],
+        by rw [mul_assoc, a2, mul_left_comm, b2, mul_left_comm, mul_assoc]⟩
   }
 
 /-- The wheel of fractions `⊙_S A = (A × A) / ≡_S`. -/

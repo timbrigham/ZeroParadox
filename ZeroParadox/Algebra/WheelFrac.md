@@ -5,11 +5,11 @@ declarations, the Engineer's Take and the per-declaration glosses.
 
 ## The construction
 
-The wheel of fractions of a commutative ring `A` with respect to a multiplicative submonoid `S`, built
+The wheel of fractions of a commutative semiring `A` with respect to a multiplicative submonoid `S`, built
 to prove it is a `Wheel` (`ZeroParadox/Algebra/Wheel.lean`). `instWheel` proves the part of that
-file's conjecture that starts from ring structure: for every commutative ring and submonoid, the wheel
-axioms hold. Ring structure is an input, not derived; `ZeroParadox/Algebra/Wheel.lean` § VIII, a
-documentation anchor with no theorem object, records what stays open.
+file's conjecture that starts from ring structure: for every commutative semiring, so every
+commutative ring, and every submonoid, the wheel axioms hold. That structure is an input, not derived;
+`ZeroParadox/Algebra/Wheel.lean` § VIII, a documentation anchor with no theorem object, records what stays open.
 
 Carlström, source-verified: `⊙_S A = (A × A) / ≡_S`, where
 
@@ -80,9 +80,9 @@ corpus uses. The substance — `0 ∈ S` trivializes, so exclude it — is his.
 
 ⚠ **The construction's lineage runs through Setzer.** Carlström credits him for the name and the
 construction at printed p. 3 and presents his own paper as a generalisation from integral domains to any
-commutative semiring — so "Carlström's" here means that general form. This file formalizes the
-commutative-ring case (`[CommRing A]` in `ZeroParadox/Algebra/WheelFrac.lean`), a special case of his semiring
-generality. The quotations and the full credit chain are in `ZeroParadox/Algebra/Wheel.lean`
+commutative semiring — so "Carlström's" here means that general form. This file works at
+that generality (`[CommSemiring A]` in `ZeroParadox/Algebra/WheelFrac.lean`). The quotations and the
+full credit chain are in `ZeroParadox/Algebra/Wheel.lean`
 § "Lineage" (the `Wheel` class docstring).
 
 ## Standard names for what is written by hand
