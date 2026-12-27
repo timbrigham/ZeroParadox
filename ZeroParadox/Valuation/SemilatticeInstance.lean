@@ -88,7 +88,7 @@ open ZeroParadox ZeroParadox
 
 /-! ## I. Cauchy Convergence — Topological Core of T-IZ
 
-The 2-adic norm satisfies ‖x‖₂ = 2^{-v₂(x)}. An ascending chain with v₂(Sₙ) → ∞
+The 2-adic norm satisfies ‖x‖₂ = 2^{-v₂(x)} for x ≠ 0. An ascending chain with v₂(Sₙ) → ∞
 therefore has ‖Sₙ‖₂ → 0, and in a normed group norm → 0 gives convergence to 0.
 ⚠ COMPLETENESS IS NOT CONSUMED: the limit is exhibited as 0, never obtained from a
 Cauchy criterion. Completeness is what the CONVERSE needs (Cauchy ⇒ a limit exists),
@@ -114,7 +114,8 @@ theorem t_iz_conv_zero
     Filter.Tendsto S Filter.atTop (nhds 0) := by
   exact tendsto_zero_iff_norm_tendsto_zero.mpr h
 
-/-- T-IZ (Cauchy core): An ascending chain with v₂(Sₙ) ≥ n converges to 0 in Q₂.
+/-- T-IZ (Cauchy core): a sequence with ‖Sₙ‖ ≤ (2⁻¹)ⁿ for every n converges to 0 in Q₂. No ascent is
+    assumed, and terms may be 0.
     Not axiom-free: the proof inherits Classical.choice from Mathlib analysis (squeeze_zero,
     tendsto_zero_iff_norm_tendsto_zero). This is the topological
     half of T-IZ — the half that lives in pure analysis without AIT or ZF+AFA. -/
@@ -170,12 +171,12 @@ theorem padic_tendsto_zero_of_valuation_strict {p : ℕ} [Fact p.Prime] (S : ℕ
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity)
     (inv_lt_one_of_one_lt₀ hp)).const_mul ((p : ℝ) ^ (-(S 0).valuation))
 
-/-- `Statement:` in Q₂, with `S 0 ≠ 0` and h_strict: ‖Sₙ‖₂ ≤ ‖S₀‖₂ · (2⁻¹)ⁿ. -/
-theorem t_iz_geometric_bound_of_ne_zero (S : ℕ → Q₂) (h0 : S 0 ≠ 0)
+/-- `Statement:` for any prime p, with `S 0 ≠ 0` and h_strict: ‖Sₙ‖ ≤ ‖S₀‖ · (p⁻¹)ⁿ. -/
+theorem t_iz_geometric_bound_of_ne_zero {p : ℕ} [Fact p.Prime] (S : ℕ → ℚ_[p]) (h0 : S 0 ≠ 0)
     (h_strict : ∀ n, (S n).valuation < (S (n + 1)).valuation) :
-    ∀ n : ℕ, ‖S n‖ ≤ ‖S 0‖ * (2⁻¹ : ℝ) ^ n := fun n => by
+    ∀ n : ℕ, ‖S n‖ ≤ ‖S 0‖ * ((p : ℝ)⁻¹) ^ n := fun n => by
   rw [Padic.norm_eq_zpow_neg_valuation h0]
-  exact_mod_cast padic_norm_le_of_valuation_strict S h_strict n
+  exact padic_norm_le_of_valuation_strict S h_strict n
 
 /-- `Statement:` strict valuation growth → geometric norm bound in Q₂, for S nowhere zero; of hS only
     `S 0 ≠ 0` is used (`t_iz_geometric_bound_of_ne_zero`).
@@ -186,7 +187,7 @@ theorem t_iz_r1_t3_geometric_bound
     (hS : ∀ n, S n ≠ 0)
     (h_strict : ∀ n, (S n).valuation < (S (n + 1)).valuation) :
     ∀ n : ℕ, ‖S n‖ ≤ ‖S 0‖ * (2⁻¹ : ℝ) ^ n :=
-  t_iz_geometric_bound_of_ne_zero S (hS 0) h_strict
+  mod_cast t_iz_geometric_bound_of_ne_zero S (hS 0) h_strict
 
 -- Statement: CONTROL, `h_strict` alone does not give that bound: S 0 = 0 of `ℚ_[2]` and S n = 2 ^ n after it.
 example : ¬ ∀ S : ℕ → Q₂, (∀ n, (S n).valuation < (S (n + 1)).valuation) →
@@ -199,18 +200,18 @@ example : ¬ ∀ S : ℕ → Q₂, (∀ n, (S n).valuation < (S (n + 1)).valuati
     | succ n => simp only [Nat.succ_ne_zero, ite_false, hv]; push_cast; omega) 1
   simp at h1
 
-/-- "sup v₂(Sₙ) = ∞": a strictly increasing ℤ-sequence is unbounded above.
+/-- "sup v(Sₙ) = ∞", for any prime p: a strictly increasing ℤ-sequence is unbounded above.
 
-    Given h_strict (the Q₂ expression of a chain that actually ascends — `IsStrictStateSequence`
+    Given h_strict (at p = 2, the Q₂ expression of a chain that actually ascends — `IsStrictStateSequence`
     is the hypothesis that supplies it),
-    the 2-adic valuation has no ceiling. For any target K, some term Sₙ satisfies
-    v₂(Sₙ) ≥ K.
+    the p-adic valuation has no ceiling. For any target K, some term Sₙ satisfies
+    v(Sₙ) ≥ K.
 
-    This is the formal content of proof obligation table row 3 ("sup v₂(S(n)) = ∞").
+    This is the formal content of proof obligation table row 3 ("sup v₂(S(n)) = ∞"), at p = 2.
     Proof: int_strict_mono_ge gives (S 0).valuation + n ≤ (S n).valuation; take
     N = (K − v₀).toNat; then (S N).valuation ≥ v₀ + N ≥ K by integer arithmetic. -/
-theorem t_iz_valuation_unbounded
-    (S : ℕ → Q₂)
+theorem t_iz_valuation_unbounded {p : ℕ} [Fact p.Prime]
+    (S : ℕ → ℚ_[p])
     (h_strict : ∀ n, (S n).valuation < (S (n + 1)).valuation) :
     ∀ K : ℤ, ∃ N : ℕ, K ≤ (S N).valuation := by
   intro K

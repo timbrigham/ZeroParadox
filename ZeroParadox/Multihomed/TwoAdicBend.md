@@ -32,7 +32,8 @@ equates a point of one with a point of another.
   `stepMap_conj` is the conjugacy equation. So `×2 ~ ×c` for every
   contracting `c` (`scaleConj_two_of_norm_lt_one`), every `c` with `‖c‖ ≠ 1`
   (`scaleConj_two_of_norm_ne_one`, an expanding `c` through `scaleConj_inv`), and any two such
-  multipliers (`scaleConj_of_norm_ne_one`, `homeoIso_of_norm_ne_one`). The control
+  multipliers (`scaleConj_of_norm_ne_one`, `homeoIso_of_norm_ne_one`); for every prime `p`,
+  `ContractingMultiplierConj.scaleConj_padic_of_norm_ne_one`. The control
   `scaleConj_two_not_norm_one`: an indifferent `d` (`‖d‖ = 1`) is never conjugate to `×2`.
 - § V. Four flips. `uFlip z = 4 ^ v(z) * z⁻¹` (the unit-inverse flip, `2 ^ v * w ↦ 2 ^ v * w⁻¹`)
   and group inversion give automorphisms `flipU`, `flipI` of `ℚ_[2]ˣ`, both continuous
@@ -91,7 +92,7 @@ equates a point of one with a point of another.
   `×2` and `×4` are not conjugate on `OnePoint ℚ_[5]` (`q5_not_scaleConj_two_four`), nor as germs at
   `0` of `ℚ_[5]` (`q5_no_germ_two_four`; `q5_no_local_intertwiner` uses continuity at one point only). For every
   prime `p`: a germ at `0` of `ℚ_[p]`, continuous and injective near `0`, that carries `×a` to `×b` keeps the return times
-  both ways (`germ_return_times_iff`), so `a` and `b` have equal order mod `p` (`orderOf_toZMod_eq_of_germ`, `a` of norm 1
+  both ways (`germ_return_times_iff`), so `a` and `b` have equal order mod `p` (`orderOf_toZMod_eq_of_germ`, `a`
   and `b` in `ℤ_[p]`; no inverse germ is assumed). Return times kept one way give divisibility of the orders only
   (`orderOf_toZMod_dvd_of_return`; control: 2 and 4 at `p = 5`, the `example` with `z ↦ z ^ 2`).
   The last `example` of § IX, after `q5_not_scaleConj_two_four`, is the chart at `∞` of `OnePoint ℚ_[5]`, with
@@ -115,7 +116,8 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   be improved." At `p_1 = p_2 = 2` (`π_2 = 2u`, `π_2 = 4`), `dTwist_scaleConj_two` and
   `scaleConj_two_four` recover the topological part of it on `OnePoint ℚ_[2]`, the existence of a
   conjugating homeomorphism, and not its growth bound; the first has an explicit closed-form
-  conjugacy. Their proof builds `h` from a homeomorphism of fundamental domains `Δ_π = {|π| < |x| ≤ 1}` (Def. 3.6, p. 7),
+  conjugacy. For every prime `p = p_1 = p_2`, on `ℚ_[p]`: `contraction_conj_iff`
+  (`ZeroParadox/Multihomed/ContractingMultiplierConj.lean`). Their proof builds `h` from a homeomorphism of fundamental domains `Δ_π = {|π| < |x| ≤ 1}` (Def. 3.6, p. 7),
   and for `π = 4` that domain is units plus twice units. Its § 7 opening (p. 26) also asserts, without proof there, that
   for `a` a primitive `k`-th root of unity, `L_a` and `L_a'` are homeomorphically equivalent iff
   `a'` is also a primitive `k`-th root of unity, so for a root of unity the order `k` is an
@@ -126,10 +128,10 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   unequal order mod `p` are not conjugate as germs at `0` of `ℚ_[p]` (`orderOf_toZMod_eq_of_germ`). For the pair `L_2`, `L_4`
   on `ℚ_5` that is `q5_no_germ_two_four`, and `q5_not_scaleConj_two_four` on `OnePoint ℚ_[5]`; both multipliers meet the
   hypotheses of Proposition 7.5 (`q5_two_four_indifferent`). The comparison with Theorem 5.3 of Fan and Fares, below, is in
-  `ZeroParadox/Multihomed/UnitMultiplierConj.md`, Sources. Proposition 7.6, p. 27, is touched too: it makes one map, tangent to the identity
+  `ZeroParadox/Multihomed/UnitMultiplierConj.md`, Sources. The same comparison applies to Proposition 7.6, p. 27, which makes one map, tangent to the identity
   at 0, conjugate near 0 to `L_b` for every `b` in `ℤ_p^×` not a root of unity, so to both `L_2` and `L_4` on
-  `ℚ_5`. Not touched: their statement that `L_2` and `L_4` are not lipeomorphically equivalent, the root-of-unity
-  statement, and Proposition 7.1. No correction located
+  `ℚ_5`. It does not concern their statement that `L_2` and `L_4` are not lipeomorphically equivalent, the
+  root-of-unity statement, or Proposition 7.1. No correction located
   as of 2026-12-25, searched as follows: the arXiv listing (v1 only); OpenAlex, for a journal version
   and for the titles of citing works. The null is uninformative.
 - A. H. Fan and Y. Fares, "Minimal subsystems of affine dynamics on local fields", Arch. Math. 96 (2011), 423–434,
