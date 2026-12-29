@@ -4,16 +4,17 @@ Ride-along companion to `ZeroParadox/Algebra/WheelMotions.lean`. Curated results
 
 ## Setting
 
-`K` is a commutative ring and `S` a submonoid of it. § II needs nothing more. In § III, `S` is the nonzero elements of `K`; `a ≠ 0` is the denial of `a = 0`
+`K` is a commutative ring and `S` a submonoid of it. In § II, `common_fixed_iff` and `eq_bot_iff_of_map`, the second for `c` in `S`, need nothing more. `den_eq_zero` assumes `hS` and `hc`
+as § III does, and that a square is zero only at zero (`hr`). In § III, `S` is the nonzero elements of `K`; `a ≠ 0` is the denial of `a = 0`
 (*denial inequality*), and a nonzero factor is assumed to cancel (`hc`: `a ≠ 0` and `a * b = 0` give `b = 0`), except in `addOne_inf_bot` and `double_inf_ne`. That `S` is a submonoid and `hc` both
-hold when `a * b = 0` gives `a = 0` or `b = 0` and `K` is nontrivial (an `example`), the condition *without zerodivisors*. That condition is not assumed, because the field of reals does not
+hold when `K` is nontrivial and *without zerodivisors*, that is, `a * b = 0` gives `a = 0` or `b = 0` (an `example`). *Without zerodivisors* is not assumed, because the field of reals does not
 satisfy it constructively (Lombardi and Quitté, below). By Ruitenburg (below), the reals with denial inequality have such an `S` and satisfy `hc`; that is cited, not
 proved in Lean here. `hc` also follows from `S` being a submonoid and stable equality (an `example`).
 
 ## What is proved
 
-- § II, for every `K` and `S`. `0·/0` is the only element fixed by both add one and the reciprocal (`common_fixed_iff`). For `c` in `S`, none of add
-  one, times `c`, reciprocal sends another element to `0·/0` (`eq_bot_iff_of_map`).
+- § II. For every `K` and `S`, `0·/0` is the only element fixed by both add one and the reciprocal (`common_fixed_iff`). For `c` in `S`, none of add
+  one, times `c`, reciprocal sends another element to `0·/0` (`eq_bot_iff_of_map`). Under `hS`, `hc` and `hr`, if add one fixes `[a, b]`, then `b = 0` (`den_eq_zero`).
 - § III, the cost of a test for zero. Add one fixes `/0` and `0·/0` always (`addOne_inf_bot`). That *every* fixed point is one of the two holds iff
   every element of `K` is zero or not: `K` is *discrete* (`addOne_fixed_iff_discrete`). For `1 + 1 ≠ 0`, `x + x` and `x · (1 + 1)` differ at
   `/0` always (`double_inf_ne`). That they differ *only* there holds iff `¬¬ b = 0` gives `b = 0` in `K`: equality on `K` is *stable*
@@ -28,11 +29,14 @@ excluded middle and no `Classical.choice` (the `PurityCheck` section). Neither e
 
 - Times `0` sends `/0` to `0·/0`, so the hypothesis on `c` is used (an `example`).
 - If `1 + 1 = 0`, the two doublings agree at `/0` (an `example`).
-- In the integers modulo 6, `2 * 3 = 0`, so the nonzero elements are not a submonoid: § III says nothing there, and § II holds.
+- In the integers modulo 6, `2 * 3 = 0`, so the nonzero elements are not a submonoid. The statements that take `S` to be the nonzero elements
+  do not apply there; `common_fixed_iff`, `eq_bot_iff_of_map` and `addOne_inf_bot` hold for every `S`.
 
 ## Sources
 
 - The wheel of fractions, and that a term containing `0/0` equals `0/0`: J. Carlström, "Wheels — On Division by Zero", 2001:11, printed pp. 4-5 and 24.
+- That nothing else enters `0·/0` is a short consequence of his definitions, pp. 4-5: each of the three maps is a bijection that fixes `0/0`. They are undone by
+  adding `[-1, 1]`, by times `[1, c]` for `c` in `S`, and by the reciprocal (the `example` after `eq_bot_iff_of_map`, whose own proof works on pairs).
 - `x + x` and `2x` differ by `0x`: his axiom (3), printed p. 5. That they differ at infinity is stated over the real and complex numbers by Dorogi, MSc thesis,
   ELTE, 2026, p. 36.
 - A total inverse on a field with the inverse of `0` equal to `0` is constructive only if `x = 0` is decidable: Carlström, *Partiality and
@@ -46,7 +50,7 @@ excluded middle and no `Classical.choice` (the `PurityCheck` section). Neither e
 
 ## Search
 
-Not located as of 2026-12-29: the two equivalences of § III; and, for the wheel, that `0·/0` is the only common fixed point and is not entered from
-elsewhere. Searched as follows: this corpus; the pinned Mathlib; local papers; theoremsearch, informal and formal phrasings; LeanExplore; GitHub code search for Lean,
+Not located as of 2026-12-29: the two equivalences of § III; and, for the wheel, that `0·/0` is the only common fixed point.
+Searched as follows: this corpus; the pinned Mathlib; local papers; theoremsearch, informal and formal phrasings; LeanExplore; GitHub code search for Lean,
 Rocq, Agda and Isabelle; pinned public repositories; Metamath; Reservoir; the open web; the works citing Carlström's 2004 journal version, as OpenAlex
 lists them, by title. A null result says nothing about what exists.

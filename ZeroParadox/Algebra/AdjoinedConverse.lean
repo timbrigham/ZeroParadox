@@ -1,4 +1,4 @@
--- one additive group `G` with one extra point, two ways: an absorbing point (the error value of a common meadow) or a new additive identity (`WithZero G`). The relation "`y = x + z` for some `z`" of the first is the converse of that of the second, under the bijection that exchanges the extra points and fixes `G`; for nontrivial `G` no bijection matches them unreversed. With both points adjoined, exchanging them reverses the relation.
+-- one additive group `G` with one extra point, two ways: an absorbing point (the error value of a common meadow) or a new additive identity (`WithZero G`). The relation "`y = x + z` for some `z`" of the first is the converse of that of the second, under the bijection that exchanges the extra points and fixes `G`; for nontrivial `G` no injective map matches them unreversed. With both points adjoined, exchanging them reverses the relation.
 import ZeroParadox.Algebra.TwoZeros
 
 /-!
@@ -12,7 +12,7 @@ A companion to `ZeroParadox/Algebra/TwoZeros.lean`. See the Engineer's Take ther
 
 ## Formal Overview (AI-assisted)
 
-The relation is Green's preorder of two Clifford semigroups. The relations are converse; the additions are not
+Each relation, turned round, is Green's preorder of a Clifford semigroup. The relations are converse; the additions are not
 isomorphic for nontrivial `G`. Credits: `AdjoinedConverse.md`.
 -/
 
