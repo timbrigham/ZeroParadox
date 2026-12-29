@@ -16,8 +16,9 @@ zero; the zero of `R` stays, as an ordinary element, `oldZero`. It is a semiring
   rest; exactly those two go there (`merge_eq_zero_iff`).
   *Entered again by adding.* A monoid is zerosumfree, also called conical, if no `a` other than `0` has `a + b = 0` for some `b`
   (the denial of `Reentered`). An additive monoid is zerosumfree iff it is `WithZero` of its nonzero elements
-  (`not_reentered_iff_adjoined`). From one group `G`: the zero of `G ⧸ H` is entered again iff `H` is not all of `G`, and the new
-  zero of `WithZero G` never is (`same_start`). Whether the zero was made by a quotient or added does not settle it (Controls).
+  (`not_reentered_iff_adjoined`). From one group `G`, commutative or not: for a normal subgroup `H`, the zero of `G ⧸ H` is entered again
+  iff `H` is not all of `G`, and the new zero of `WithZero G` never is (`same_start`). A quotient does not settle it, and neither does a
+  zero that comes with a group completion (Controls); a zero added as in `WithZero` does.
 - § II. One step adds any element of `R` (`addAny`). The new zero can be left (`leavesAt_zero`) and is never entered
   (`not_step_zero`); every point steps to every element of `R` (`step_coe`). `NonDegenerateAt`, some point is reached that does
   not reach back, holds at the new zero and nowhere else (`nonDegenerateAt_iff`).
@@ -80,9 +81,11 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   writes the map. Adjoining a zero to a semiring that already has one is older: Bertman and Selden, below.
 - `add_eq_zero_iff`. The standard word is zerosumfree. Proposition 6.1 of hexagon:2611.00993v1 states it for this construction, `R` commutative;
   that paper is AI-produced and says that no human has checked its proofs.
-- `not_reentered_iff_adjoined`. For commutative monoids, in the homotopy-theoretic sense (`𝔼_∞`-monoids): M. Ramzi and M. Yakerson,
-  arXiv:2505.06979, p. 10, Lemma 2.10, where the monoid with a new zero is the left adjoint of forgetting the zero. The Lean statement is for ordinary
-  monoids, commutative or not.
+- `not_reentered_iff_adjoined` is known. V. Kumar, K. A. Ross and A. I. Singh, "Hypergroup deformations of semigroups", arXiv:1707.09004v5, p. 3,
+  Definition 2.1(i) and Proposition 2.2(iii)(a): for a semigroup with identity, commutative or not, and at least one other element, those other elements are
+  a semigroup iff a product is the identity only when both factors are. The Lean adds the equivalence with `WithZero` as a map, and the case of
+  one element. For commutative monoids in the homotopy-theoretic sense (`𝔼_∞`-monoids): M. Ramzi and M. Yakerson, arXiv:2505.06979, p. 10, Lemma 2.10. That
+  adding a zero is left adjoint to forgetting the zero is there, and for ordinary monoids is Mathlib's `AddMonCat.adjoinZeroAdj`.
 - `continuousAt_iff_nhdsNE_eq_bot`. Each half is an application of Mathlib: `ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE`
   and `continuousAt_of_not_accPt_top`.
 - `nhdsNE_zero_eq_bot`. M. Bertman and J. Selden, "Double ideals in compact semirings", J. Austral. Math. Soc. 15 (1973), 123–128,
@@ -123,6 +126,6 @@ citing Carlström's 2004 journal version, as OpenAlex lists them, by title. A nu
 Not located as of 2026-12-29, over the same places: the statements of § V on the wheel, and their halves at the infinities. The facts they rest on
 are known (Sources).
 
-Not located as of 2026-12-29: `not_reentered_iff_adjoined` without commutativity, or in Lean. Searched as follows: this corpus; the pinned Mathlib, with `exact?`; local
+Not located as of 2026-12-29: `not_reentered_iff_adjoined` in Lean. Searched as follows: this corpus; the pinned Mathlib, with `exact?`; local
 papers; theoremsearch, informal and formal phrasings; GitHub code search; pinned public repositories; the Metamath database set.mm; Reservoir; the open web; citation
 lists in OpenAlex and Semantic Scholar.

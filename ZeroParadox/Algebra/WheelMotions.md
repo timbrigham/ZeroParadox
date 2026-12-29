@@ -4,9 +4,10 @@ Ride-along companion to `ZeroParadox/Algebra/WheelMotions.lean`. Curated results
 
 ## Setting
 
-`K` is a commutative ring and `S` a submonoid of it. In § II, `common_fixed_iff` and `eq_bot_iff_of_map`, the second for `c` in `S`, need nothing more. `den_eq_zero` assumes `hS` and `hc`
-as § III does, and that a square is zero only at zero (`hr`). In § III, `S` is the nonzero elements of `K`; `a ≠ 0` is the denial of `a = 0`
-(*denial inequality*), and a nonzero factor is assumed to cancel (`hc`: `a ≠ 0` and `a * b = 0` give `b = 0`), except in `addOne_inf_bot` and `double_inf_ne`. That `S` is a submonoid and `hc` both
+`K` is a commutative ring and `S` a submonoid of it; `a ≠ 0` is the denial of `a = 0` (*denial inequality*). Three hypotheses are named: `hS`, that `S` is the
+nonzero elements of `K`; `hc`, that a nonzero factor cancels (`a ≠ 0` and `a * b = 0` give `b = 0`); `hr`, that a square is zero only at zero. In § II,
+`common_fixed_iff` and `eq_bot_iff_of_map`, the second for `c` in `S`, need none of them, and `den_eq_zero` assumes all three. In § III, the two equivalences
+assume `hS` and `hc`, `double_inf_ne` assumes `hS`, and `addOne_inf_bot` none. That `S` is a submonoid and `hc` both
 hold when `K` is nontrivial and *without zerodivisors*, that is, `a * b = 0` gives `a = 0` or `b = 0` (an `example`). *Without zerodivisors* is not assumed, because the field of reals does not
 satisfy it constructively (Lombardi and Quitté, below). By Ruitenburg (below), the reals with denial inequality have such an `S` and satisfy `hc`; that is cited, not
 proved in Lean here. `hc` also follows from `S` being a submonoid and stable equality (an `example`).
@@ -35,8 +36,8 @@ excluded middle and no `Classical.choice` (the `PurityCheck` section). Neither e
 ## Sources
 
 - The wheel of fractions, and that a term containing `0/0` equals `0/0`: J. Carlström, "Wheels — On Division by Zero", 2001:11, printed pp. 4-5 and 24.
-- That nothing else enters `0·/0` is a short consequence of his definitions, pp. 4-5: each of the three maps is a bijection that fixes `0/0`. They are undone by
-  adding `[-1, 1]`, by times `[1, c]` for `c` in `S`, and by the reciprocal (the `example` after `eq_bot_iff_of_map`, whose own proof works on pairs).
+- That nothing else enters `0·/0` is a short consequence of his definitions, pp. 4-5: for `c` in `S`, each of the three maps fixes `0/0` and can be undone,
+  by adding `[-1, 1]`, by times `[1, c]`, and by the reciprocal (the `example` after `eq_bot_iff_of_map`, whose own proof works on pairs).
 - `x + x` and `2x` differ by `0x`: his axiom (3), printed p. 5. That they differ at infinity is stated over the real and complex numbers by Dorogi, MSc thesis,
   ELTE, 2026, p. 36.
 - A total inverse on a field with the inverse of `0` equal to `0` is constructive only if `x = 0` is decidable: Carlström, *Partiality and

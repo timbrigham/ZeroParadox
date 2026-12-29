@@ -96,8 +96,9 @@ theorem merge_eq_zero_iff [Semiring R] (x : WithZero R) : merge R x = 0 ↔ x = 
 def Reentered (M : Type*) [Add M] [Zero M] : Prop := ∃ a b : M, a ≠ 0 ∧ a + b = 0
 
 /-- `Statement:` in an additive monoid `M`, commutative or not, `0` is never entered again by adding iff `M` is
-    `WithZero S`, `S` the subsemigroup of its nonzero elements: the zero of `M` is then an adjoined one. -/
-theorem not_reentered_iff_adjoined (M : Type*) [AddMonoid M] :
+    `WithZero S`, `S` the subsemigroup of its nonzero elements: the zero of `M` is then an adjoined one. Associativity is not
+    used. -/
+theorem not_reentered_iff_adjoined (M : Type*) [AddZeroClass M] :
     ¬ Reentered M ↔ ∃ (S : AddSubsemigroup M) (e : WithZero S ≃ M), (S : Set M) = {0}ᶜ ∧
       e 0 = 0 ∧ (∀ s : S, e s = s) ∧ ∀ x y, e (x + y) = e x + e y := by
   classical

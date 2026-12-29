@@ -5694,8 +5694,8 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.lmDipole                   -- Statement: `p ≠ q`, `p` is the limit sink of `M` off `q`, `q` the limit sink of `N` off `p`, and `N`'s OVER is `M`'s reversed; `lm_q2_dipole` on `OnePoint ℚ_[2]`, `lm_real_dipole` the ℝ control
 #check @ZeroParadox.lm_reverse_not_partner     -- Statement: `Motion.reverse` of doubling on `OnePoint ℚ_[2]` keeps UP, so `∞` is not its limit sink off `0`: it is not the dipole partner
 #check @ZeroParadox.lmReadsEquiv               -- Statement: for any space, map `f` and start `x`, the continuous maps out of `OnePoint ℕ` that send `0` to `x` and carry `Option.map Nat.succ` to `f` correspond one to one to the fixed points of `f` that are limits of the orbit of `x`
-#check @ZeroParadox.lm_existsUnique_reads_iff  -- Statement: on a Hausdorff space there is exactly one such map iff the orbit tends to a fixed point of `f`; CONTROLS (`example`s there): the flip of `Bool`, `lmJumpMap`, adding one on `OnePoint ℚ_[p]`
-#check @ZeroParadox.lm_reads_distinct_iff      -- Statement: on a Hausdorff space the images of `0`, `1` and the last point are pairwise distinct iff `f (f x) ≠ f x`
+#check @ZeroParadox.lm_existsUnique_reads_iff  -- Statement: on a Hausdorff space there is exactly one such map iff the orbit tends to a fixed point of `f`; CONTROLS (`example`s there): the flip of `Bool`, `lmJumpMap`, adding `a ≠ 0` on `OnePoint ℚ_[p]`
+#check @ZeroParadox.lm_reads_distinct_iff      -- Statement: on a T1 space the images of `0`, `1` and the last point are pairwise distinct iff `f (f x) ≠ f x`
 
 /-! ### § XXXVI. The bend: the overlap condition, and scaling on `OnePoint ℂ` up to the die isomorphism -/
 -- Reading: CARRIER — each result beside its control in `ZeroParadox/Multihomed/BendDie.lean`;
