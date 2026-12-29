@@ -46,8 +46,8 @@ its orbit where that orbit converges, and is undefined elsewhere. `limitMotion g
   partner (`lm_reverse_not_partner`). Controls: doubling and halving on `OnePoint ℝ` form a dipole
   with the poles exchanged (`lm_real_dipole`, `lm_real_dbl_zero_not_sink`), and on `OnePoint ℚ_[2]`
   the identity has no limit sink (`lm_id_no_sink`).
-- § VII. `0` of `ℚ_[2]` under doubling, in one statement: it steps only to itself and has the least norm, and it is the limit of points that
-  are never `0` (`q2_zero_min_eq_max`).
+- § VII. `0` of `ℚ_[2]` under doubling, in one statement: it steps only to itself, in the reversed motion too, and has the least norm; and it is
+  the limit of points that are never `0`, with `cxQ2 0` the supremum of `cxQ2` along them and the greatest value of `cxQ2` (`q2_zero_min_eq_max`).
 - § VIII. The role `PinnedLimit` (`ZeroParadox/Die.lean` § XXIV) on `OnePoint ℚ_[2]`: under a scaling by `c ≠ 0` no point has it, in either of the
   two orders by size (`lm_sphere_pinnedLimit_empty`); `PinnedLimitAbove` is held by `0` along a doubling orbit and by `∞` along a halving orbit
   (`lm_sphere_dbl_pinnedLimitAbove`, `lm_sphere_hlv_pinnedLimitAbove`), each in its own order and from `x ≠ 0`.
@@ -73,7 +73,7 @@ Controls of § IX, each an `example`: any three points of any space, the first d
 fixed, and no such `h`; adding any `a ≠ 0` on `OnePoint ℚ_[p]` fixes the point `∞` of `OnePoint ℚ_[p]` and has no such `h` from any point of `ℚ_[p]`. On `OnePoint ℝ`,
 adding `-1`, the inverse of adding one, has such an `h` too. `Reading:` so having one does not make a step one-way.
 
-No statement here uses a join or the covering relation `⋖`. So none carries T-SNAP's join shape
+No statement here uses a binary join `⊔` or the covering relation `⋖`. So none carries T-SNAP's join shape
 (`t_snap_given`, `ZeroParadox/Order/Snap.lean`) or a covering step `⊥ ⋖ a` off ⊥ of a
 `ZPSemilattice`, in ZP-A's induced order. T-SNAP's statements take that step as the commitment
 `hcov` of `t_snap_given_cover`; it is AX-B1's form (`BotHasFirstStep`, hypothesis `hR1` of
@@ -115,7 +115,7 @@ LeanExplore, three phrasings; the open web, two queries) and not located as a na
 pp. 491–492: a fixpoint object (Definition 2.1) is an initial algebra with a unique point fixed by its successor. In posets with joins of
 countable chains it is the chain `0, 1, 2, …` with a top added, and the maps out of it give the least fixed points. There the end
 is a join, and every algebra receives the map; here it is a limit, and only a step whose orbit tends to a fixed point does. M. Barr,
-"Algebraically compact functors", p. 21: for the functor that adds a bottom to an ω-CPO, the initial algebra and the terminal coalgebra are each the one-point
+"Algebraically compact functors", J. Pure Appl. Algebra 82 (1992), 211–231, read in the author's version of 1999, p. 21: for the functor that adds a bottom to an ω-CPO, the initial algebra and the terminal coalgebra are each the one-point
 compactification of `ℕ`. The pieces are Mathlib's `OnePoint.continuous_iff_from_nat`, `tendsto_nhds_unique` and `isFixedPt_of_tendsto_iterate`;
 `OnePoint.continuousMapNatEquiv` has the continuous maps from `OnePoint ℕ` to a Hausdorff space as the convergent sequences, without a step. By `lm_existsUnique_reads_iff` the counter could be called an initial object among
 Hausdorff spaces with a step and a start whose orbit tends to a fixed point; that is packaging, and is not stated in Lean. The topological form was not

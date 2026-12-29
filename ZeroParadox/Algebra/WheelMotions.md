@@ -7,10 +7,10 @@ Ride-along companion to `ZeroParadox/Algebra/WheelMotions.lean`. Curated results
 `K` is a commutative ring and `S` a submonoid of it; `a ≠ 0` is the denial of `a = 0` (*denial inequality*). Three hypotheses are named: `hS`, that `S` is the
 nonzero elements of `K`; `hc`, that a nonzero factor cancels (`a ≠ 0` and `a * b = 0` give `b = 0`); `hr`, that a square is zero only at zero. In § II,
 `common_fixed_iff` and `eq_bot_iff_of_map`, the second for `c` in `S`, need none of them, and `den_eq_zero` assumes all three. In § III, the two equivalences
-assume `hS` and `hc`, `double_inf_ne` assumes `hS`, and `addOne_inf_bot` none. That `S` is a submonoid and `hc` both
+assume `hS` and `hc`, `double_inf_ne` assumes `hS`, and `addOne_inf_bot` none. That the nonzero elements form a submonoid and `hc` both
 hold when `K` is nontrivial and *without zerodivisors*, that is, `a * b = 0` gives `a = 0` or `b = 0` (an `example`). *Without zerodivisors* is not assumed, because the field of reals does not
 satisfy it constructively (Lombardi and Quitté, below). By Ruitenburg (below), the reals with denial inequality have such an `S` and satisfy `hc`; that is cited, not
-proved in Lean here. `hc` also follows from `S` being a submonoid and stable equality (an `example`).
+proved in Lean here. `hc` also follows from `hS` and stable equality (an `example`).
 
 ## What is proved
 
