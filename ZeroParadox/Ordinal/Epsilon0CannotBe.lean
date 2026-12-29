@@ -11,6 +11,7 @@ import ZeroParadox.Information.SnapEpsilonZero
 import ZeroParadox.Ordinal.UniverseZoom
 import ZeroParadox.Valuation.TowerHeightFloor
 import ZeroParadox.Ordinal.CnfLogFibres
+import ZeroParadox.Ordinal.SumIndecomposable
 
 /-!
 # Machine-checked characterization index of ε₀ — what ε₀ IS and what it IS NOT
@@ -212,6 +213,9 @@ example (α : Ordinal.{u}) (h1 : Ordinal.epsilon 0 ≤ α) (h2 : α < Ordinal.ep
 -- above, the pole ⊥ = 0 = ∞ a chart claim (`ZeroParadox/BottomCannotBe.lean` § INVERSION), "never"
 -- `epsilon0_ne_bot` (§ I). Scopes: `ZeroParadox/Ordinal/Epsilon0CannotBe.md`.
 #check @ZeroParadox.eps0_edge                  -- Statement: in the order of `Ordinal`: no cover below ε₀, the cover `ε₀ ⋖ succ ε₀` above, and every `a < ε₀` absorbed, `a + ε₀ = ε₀` (`isPrincipal_add_edge` at `eps0_isPrincipal_add`). Reading: this does not single out ε₀, ω too (`isPrincipal_add_edge` at ω, `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`)
+#check @ZeroParadox.SumIndecomposable.serves_as_top_iff -- Statement: sums of ordinals below `b` stay below `b`, and `x + b = b` for every `x < b`, iff `b = 0` or `b` is a power of ω: ε₀ among them, and ω too (`ZeroParadox/Ordinal/SumIndecomposable.lean`)
+#check @ZeroParadox.SumIndecomposable.lastPointFixed_iff_opow -- Statement: every self-homeomorphism of `[0, b]` fixes `b` iff `b = 0` or `b = ω ^ c` with `c > 0`: ε₀ is fixed as the last point of `[0, ε₀]`, and so is ω in `[0, ω]`
+#check @ZeroParadox.SumIndecomposable.exchange_add -- Statement: for `0 < r ≤ a` a self-homeomorphism of `Ordinal` exchanges `r` and `a + r`: in `Ordinal` some self-homeomorphism moves ε₀, to `ε₀ + ε₀` (an `example` there)
 
 /-! ### § IV. ε₀ as the snap threshold ⊥ of `Ordinal` → ε₀, co-witnessed with the limit of the tower's 2-adic images and the machine snap -/
 #check @ZeroParadox.epsilonZero_fixedPoint    -- Statement: ω ^ ε₀ = ε₀ (the `epsilonZero` spelling). Reading: the fixed point the snap lands the ascent on

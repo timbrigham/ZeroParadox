@@ -787,6 +787,22 @@
           "run_id": "gate-reconstruct-2026-12-25-b3-comments-r1"
         },
         {
+          "blind_reading": "definition. The semiring homomorphism from R with a zero adjoined to R that sends the new zero to the old one and is the identity on R. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.merge",
+          "elaborated_type": "(R : Type u_2) → [inst : Semiring R] → WithZero R →+* R",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "00648aef-f15b-51c0-9bc9-68ab9e2a9a22",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 68,
+          "line_sha256": "c65fc777aed5fb2a9504160833a5941da1fc38daebeae1f8316a1053eaadc37e",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "9b8fdfe0-2ee4-40d8-82cc-5427c5366523",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "Any decidable equality on Ordinal.{0} yields weak excluded middle.",
           "decl": "example@L5006",
           "elaborated_type": "∀ (d : DecidableEq Ordinal.{0}), ZeroParadox.WeakExcludedMiddle",
@@ -1761,6 +1777,22 @@
           "registry_id": "025b05f2-e4d2-435b-8cdd-b5e6947142b1",
           "registry_id_reason": null,
           "run_id": "rc-c803ecb4-Surprisal-2026-11-21"
+        },
+        {
+          "blind_reading": "for a normal subgroup H of an additive group and an endomorphism f, f respects cosets of H if and only if H lies in the preimage of H, that is f maps H into H. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.descends_iff_le_comap",
+          "elaborated_type": "∀ {G : Type u_1} [inst : AddGroup G] (H : AddSubgroup G) [H.Normal] (f : G →+ G), (∀ (x y : G), ↑x = ↑y → ↑(f x) = ↑(f y)) ↔ H ≤ AddSubgroup.comap f H",
+          "git_blob_id": "fdd5995d8c567554c0d09c7a4a15478a7e9b3827",
+          "id": "00c8dd7c-b2da-53b1-ad8c-1b226b6d4cda",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 409,
+          "line_sha256": "60e7a9c0eea219b73d445544874697e11ea7ffd771e7a622779418d12948772b",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "4499cffb-0a6d-4b41-8d46-3fb89bf1ce68",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "The collapse lemma instantiated at ε₀'s two faces.",
@@ -22467,6 +22499,22 @@
           "run_id": "rc-8edea4ab-DIEP5-2026-11-19"
         },
         {
+          "blind_reading": "no orbit of Boolean negation has a reading.",
+          "decl": "example@L1290",
+          "elaborated_type": "∀ (x : Bool), ¬∃ h, ZeroParadox.lmReads not x h",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "0b17e370-20e2-53fc-8aca-4a19275cc8ff",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1290,
+          "line_sha256": "c7e933df0291e804545157ea906deb2684d1c1b03a1e37b2a2f252029145a15b",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "Given explicit a != b with g a = g b, g a has fan-in in the graph of g.",
           "decl": "example@L1667",
           "elaborated_type": "∀ {α : Type} (g : α → α) {a b : α},\n  a ≠ b → g a = g b → (ZeroParadox.Motion.ofFun g).FanIn (g a)",
@@ -31667,6 +31715,22 @@
           "run_id": "rc-197f20e6-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "under negation on Bool no map reads the orbit of either point.",
+          "decl": "example@L1285",
+          "elaborated_type": "∀ (x : Bool), ¬∃ h, ZeroParadox.lmReads not x h",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "0faf1f7e-65d7-5e73-8171-7335f92a8530",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1285,
+          "line_sha256": "77c0e3007d2ebe6802290c983340e019949b62958fd5e337d25398e82e8e6b62",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "Control: at flip probability 0 the same map is not a step map.",
           "decl": "ZeroParadox.od_NM_hom_control",
           "elaborated_type": "¬∀ (a b : ℚ_[2]),\n    ZeroParadox.odDoubleQ2.step a b →\n      (ZeroParadox.Motion.ofFun (ZeroParadox.markovStep 0)).step (ZeroParadox.odQ2toMarkov a)\n        (ZeroParadox.odQ2toMarkov b)",
@@ -32769,6 +32833,22 @@
           "registry_id": "24a691e5-6c83-4aef-972a-b4ce24e36407",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-25-b3-givens-r1"
+        },
+        {
+          "blind_reading": "the images of the positive naturals in a group are non-zero, generate the whole group, and each has an additive complement to 0.",
+          "decl": "example@L146",
+          "elaborated_type": "(∀ (n : ℕ+), ↑↑n ≠ 0) ∧ AddSubgroup.closure (Set.range fun n => ↑↑n) = ⊤ ∧ ∀ (n : ℕ+), ∃ b, ↑↑n + b = 0",
+          "git_blob_id": "3a50fe8e0334d9e24f021d225e8d3f8ddc915aae",
+          "id": "1036cf34-c30e-53e8-9925-15085245f9f8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 146,
+          "line_sha256": "4405be3fddc60fb82d21577ca0f8e42b3da7196ed479788fee971303f96f1c50",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "WithBot (WithTop Z) is infinite and carries an involution reversing <.",
@@ -34289,6 +34369,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP3-2026-11-18"
+        },
+        {
+          "blind_reading": "the orbit of 1 under the jump map has no reading (it converges to 0, which is not fixed).",
+          "decl": "example@L1294",
+          "elaborated_type": "¬∃ h, ZeroParadox.lmReads ZeroParadox.lmJumpMap 1 h",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "10f8a30a-12cf-5141-b9f9-142d9066feb2",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1294,
+          "line_sha256": "633c38fc81e9f06e06c83d279916dfc62866235e41cfa8de0ad76d26e490cb86",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "On partial digit streams, partialAddOne fixes exactly the empty list and partialDouble fixes nothing.",
@@ -47795,6 +47891,22 @@
           "run_id": "rc-27b90a3d-r2-Epsilon0LeastFP-2026-11-22"
         },
         {
+          "blind_reading": "a map reads the orbit of the ordinal 0 under a maps to omega^a, with values 0, 1 and epsilon-zero at 0, 1 and infinity.",
+          "decl": "example@L1244",
+          "elaborated_type": "∃ h, ZeroParadox.lmReads (fun o => Ordinal.omega0 ^ o) 0 h ∧ h ↑0 = 0 ∧ h ↑1 = 1 ∧ h OnePoint.infty = ZeroParadox.epsilonZero",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "17905f14-3270-5547-88e6-d80746578aff",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1244,
+          "line_sha256": "ed61275b145802d19a3a53ef83e5eaf6c96ae5aceed3bad50829f9f55d550d15",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "A surjective strict map with the back condition can collapse a 2-cycle to a self-loop, losing loop and corner.",
           "decl": "example@L2943",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal (fun x => true) ⋯ fun a b => b = !a;\nhave N := ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True;\n∃ φ,\n  M.StepBack N φ.toFun ∧\n    Function.Surjective φ.toFun ∧\n      M.Loop ∧ M.Corner ∧ ¬M.SelfOnlyAt true ∧ ¬N.Loop ∧ ¬N.Corner ∧ N.SelfOnlyAt (φ.toFun true)",
@@ -58211,6 +58323,22 @@
           "run_id": "rc-7ac17d10-TH3Die-2026-11-19"
         },
         {
+          "blind_reading": "for a relation R and a map F, in the image relation the point c steps only to itself if and only if every R-step from the fibre over c stays in that fibre. No hypotheses, no axioms. []",
+          "decl": "ZeroParadox.ForgetConfirm.map_absorbing_iff",
+          "elaborated_type": "∀ {α : Type u_1} {γ : Type u_2} (R : α → α → Prop) (F : α → γ) (c : γ), (∀ (d : γ), Relation.Map R F F c d → d = c) ↔ ∀ (x y : α), R x y → F x = c → F y = c",
+          "git_blob_id": "fdd5995d8c567554c0d09c7a4a15478a7e9b3827",
+          "id": "1cdbb590-47fd-5826-83b6-3c1b2e6ada5f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 329,
+          "line_sha256": "5881af8bacd17951f35b798956c46d6e2043590921a2820317ae7363b49237bb",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "f3274ba6-62ae-48e6-81b8-076fd9d1b572",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "For the abstract self-application on a ZP join-semilattice, the only fixed point of selfApp is the least element of that semilattice.",
           "decl": "example@L2570",
           "elaborated_type": "∀ {L : Type} [inst : ZeroParadox.ZPSemilattice L] [inst_1 : ZeroParadox.AbstractSelfApp L]\n  (y : L),\n  (ZeroParadox.Motion.ofFun ZeroParadox.AbstractSelfApp.selfApp).SelfOnlyAt y ↔ y = ZeroParadox.ZPSemilattice.bot",
@@ -61345,6 +61473,22 @@
           "registry_id": "5142ba1b-3434-44ec-8d41-d27042bd41d1",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-Kleene-2026-11-22"
+        },
+        {
+          "blind_reading": "for a normal subgroup H of an additive group G, the quotient has a nonzero element with a negative exactly when H is not all of G; and G with a zero adjoined never has one. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.same_start",
+          "elaborated_type": "∀ (G : Type u_2) [inst : AddGroup G] (H : AddSubgroup G) [inst_1 : H.Normal], (ZeroParadox.TwoZeros.Reentered (G ⧸ H) ↔ H ≠ ⊤) ∧ ¬ZeroParadox.TwoZeros.Reentered (WithZero G)",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "1e5eb1a8-5268-5ad9-a350-f2fc72380016",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 130,
+          "line_sha256": "7bc1443889aa04c8057e579b670024dc495619b85f67bd9e459dcc53bdcd970e",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "9729704e-f807-4da1-b794-bbba6470f353",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "The set of paths that stay at x0 through time k is measurable.",
@@ -65665,6 +65809,22 @@
           "registry_id": "e8900ead-28b7-4614-8df4-e4f8bd77c932",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-TwoRequirements-2026-11-22"
+        },
+        {
+          "blind_reading": "such an h is the orbit at finite indices, h n = the n-th iterate of f at x; any space, any f. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_reads_nat",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {f : X → X} {x : X} {h : OnePoint ℕ → X}, ZeroParadox.lmReads f x h → ∀ (n : ℕ), h ↑n = f^[n] x",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "20713337-c7f3-5d9b-b8de-54bee4fba021",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1189,
+          "line_sha256": "d10f14c0bcc7ffd97a9f0921bfb5dcc5552dae8480256e31d3e42a6f2f718ec4",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "8ca35e1e-5d77-45cb-90cd-1dac71632753",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
         },
         {
           "blind_reading": "The inductive must-reach predicate Arrives depends only on the step relation; axiom-free.",
@@ -73091,6 +73251,22 @@
           "run_id": "bd-B20-2026-11-16"
         },
         {
+          "blind_reading": "in a Hausdorff space q is the value of the partial limit map at x exactly when the orbit of x converges to q. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_mem_limitRetraction_iff",
+          "elaborated_type": "∀ {X : Type u} [inst : TopologicalSpace X] [T2Space X] {g : X → X} {x q : X}, q ∈ ZeroParadox.limitRetraction g x ↔ Filter.Tendsto (fun n => g^[n] x) Filter.atTop (nhds q)",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "245455dc-720c-568a-be6e-49f72af9fb2f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 91,
+          "line_sha256": "a53fc381c864db7c058432a15ec78c9848fba7c6b0655408c8c8dd3887eaf395",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "e30e343b-783a-464c-9aad-4c83e6951e30",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "No point of NInf is distinct from infinity and from every finite stage.",
           "decl": "example@L4857",
           "elaborated_type": "¬∃ x, x ≠ ZeroParadox.NInf.infty ∧ ∀ (n : ℕ), x ≠ ZeroParadox.NInf.ofNat n",
@@ -73185,6 +73361,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-Q1-2026-11-16"
+        },
+        {
+          "blind_reading": "for the doubling limit motion on the 2-adic sphere, 0 steps only to itself forward and backward; 0 has the least norm, uniquely; the powers of 2 tend to 0 without equalling it; their complexity strictly increases, stays finite, and 0 has the supremum, the greatest value. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.q2_zero_min_eq_max",
+          "elaborated_type": "((ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 2 ⋯) ⋯).SelfOnlyAt ↑0 ∧ (ZeroParadox.limitMotion ⇑(ZeroParadox.lmScale 2 ⋯) ⋯).reverse.SelfOnlyAt ↑0 ∧ IsLeast (Set.range fun y => ‖y‖) ‖0‖ ∧ ∀ (y : ℚ_[2]), ‖y‖ = ‖0‖ → y = 0) ∧ Filter.Tendsto (fun n => 2 ^ (n + 1)) Filter.atTop (nhds 0) ∧ (∀ (n : ℕ), 2 ^ (n + 1) ≠ 0) ∧ (StrictMono fun n => ZeroParadox.cxQ2 (2 ^ (n + 1))) ∧ (∀ (n : ℕ), ZeroParadox.cxQ2 (2 ^ (n + 1)) < ⊤) ∧ ZeroParadox.cxQ2 0 = ⨆ n, ZeroParadox.cxQ2 (2 ^ (n + 1)) ∧ IsGreatest (Set.range ZeroParadox.cxQ2) (ZeroParadox.cxQ2 0)",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "245feae5-0015-5fd4-988b-e85d2d68243a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 942,
+          "line_sha256": "95fba2fa64c6c46d9e953efd3fe5382b347b62d7d715f83744e994c7671371c8",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "3ae9fee9-ebdb-44ff-972b-d4bcc6142f67",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "Trichotomy at every point for every Bool-valued step on N implies LPO.",
@@ -74305,6 +74497,22 @@
           "registry_id": "e8cb8a66-777f-4569-a576-f35e1dc3b382",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP5-2026-11-19"
+        },
+        {
+          "blind_reading": "in a Hausdorff space with f continuous, a reading exists exactly when the partial limit map has a value at x.",
+          "decl": "example@L1231",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] [T2Space X] {f : X → X}, Continuous f → ∀ (x : X), (∃ h, ZeroParadox.lmReads f x h) ↔ ∃ p, p ∈ ZeroParadox.limitRetraction f x",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "24e7e1ae-22c3-5c49-aafe-ec58ed30d6e1",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1231,
+          "line_sha256": "92b5ac29c6e6a822aa2733a0360798289a8ea890a2c7a64b90d667933148e96e",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "over any nontrivially normed field, 0 is Stable for M_a iff |a| ≤ 1. [propext, Classical.choice, Quot.sound]",
@@ -90899,6 +91107,22 @@
           "run_id": "rc-6749c34a-TwoAdicBend-2026-11-20"
         },
         {
+          "blind_reading": "the positive naturals sit in the integers away from 0, generate the integers as a group, and each has a negative there.",
+          "decl": "example@L145",
+          "elaborated_type": "(∀ (n : ℕ+), ↑↑n ≠ 0) ∧ AddSubgroup.closure (Set.range fun n => ↑↑n) = ⊤ ∧ ∀ (n : ℕ+), ∃ b, ↑↑n + b = 0",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "2dd0a6b6-ea82-5b6b-b4f7-fa22a07d0e4e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 145,
+          "line_sha256": "65f07454d723a7230b7c6226b8997bbe267c6f1bb8bbf62f1e063adf6e7d069f",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "Under map succ on OnePoint N, the first such set is {0, infinity} and the second {infinity}.",
           "decl": "example@L2316",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun a b => b = Option.map Nat.succ a;\n{y | ∀ (a : OnePoint ℕ), M.step a y → a = y} = {↑0, OnePoint.infty} ∧\n  {y | ∀ (b : OnePoint ℕ), M.step y b → b = y} = {OnePoint.infty}",
@@ -92481,6 +92705,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-da18102f-DCBP2-2026-11-25"
+        },
+        {
+          "blind_reading": "in the wheel of fractions, adding one, multiplying by an element c of S, and inverting each send x to the point 0/0 exactly when x is already 0/0. No condition on the ring. [propext, Quot.sound]",
+          "decl": "ZeroParadox.WheelMotions.eq_bot_iff_of_map",
+          "elaborated_type": "∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K} {c : K}, c ∈ S → ∀ (x : ZeroParadox.WheelFrac S), (ZeroParadox.WheelMotions.addOne x = ZeroParadox.wheelBot ↔ x = ZeroParadox.wheelBot) ∧ (ZeroParadox.WheelMotions.scale c x = ZeroParadox.wheelBot ↔ x = ZeroParadox.wheelBot) ∧ (ZeroParadox.Wheel.winv x = ZeroParadox.wheelBot ↔ x = ZeroParadox.wheelBot)",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "2e9e18c1-8fab-51a9-881f-b0519f43d4b7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 119,
+          "line_sha256": "d3c79db9806e08d706c589a4e5566791ff0391fdc71faa7169e3406f5185c4b3",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": "2d9f3843-928f-4e8f-a350-2dc068d03b1d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "Cluster reading: Abstract class: a pointed (semilattice) carrier with a self-map and an N-infinity valued function, infinite exactly at the base point and increasing by 1 under the map off the base point; consequence: the base point is the unique fixed point. Concrete Z_2 instances: 2-adic valuation (top at 0), order-reversal against the norm, doubling.",
@@ -94449,6 +94689,22 @@
           "registry_id": "e5080880-224a-4caa-886f-1e858afe0abd",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP6-2026-11-19"
+        },
+        {
+          "blind_reading": "the relation induced on the quotient by an endomorphism always takes the zero class to the zero class.",
+          "decl": "example@L430",
+          "elaborated_type": "∀ {G : Type u_1} [inst : AddGroup G] (H : AddSubgroup G) [inst_1 : H.Normal] (f : G →+ G), Relation.Map (fun x y => y = f x) (⇑(QuotientAddGroup.mk' H)) (⇑(QuotientAddGroup.mk' H)) 0 0",
+          "git_blob_id": "fdd5995d8c567554c0d09c7a4a15478a7e9b3827",
+          "id": "2f92582d-9a24-5d1d-8059-bf07ba008f87",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 430,
+          "line_sha256": "3547cb64620195b0ad6d6a031502cd2df1e6139e473db31e704f6178a2b9a8ad",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "A well-founded polynomial coalgebra in which every point has a child has empty carrier.",
@@ -106291,6 +106547,22 @@
           "run_id": "rc-a900a11d-GIVP1-2026-11-25"
         },
         {
+          "blind_reading": "after a new zero is adjoined to any set with an addition, a sum is the new zero only when both summands are. [propext]",
+          "decl": "ZeroParadox.TwoZeros.add_eq_zero_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Add R] (x y : WithZero R), x + y = 0 ↔ x = 0 ∧ y = 0",
+          "git_blob_id": "3a50fe8e0334d9e24f021d225e8d3f8ddc915aae",
+          "id": "356eda55-46fe-59cd-99bf-a84ec517d7d1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 47,
+          "line_sha256": "dc20c2fe5c0fbd821f19003a5a7e9ba70a286bec2be55f2521d684b6d6de0966",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "e5e30cb1-e1d6-4fe4-9529-e592e1785169",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "b goes to b^2/|b|, squaring the direction and keeping the length (0 goes to 0 by the division convention). [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.TwoSolenoids.dbl",
           "elaborated_type": "ℂ → ℂ",
@@ -115265,6 +115537,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-21-choice-percarrier-r3-dcbp4"
+        },
+        {
+          "blind_reading": "in every wheel of fractions of a commutative ring, 0/0 is the only point fixed by both adding one and inversion. [propext, Quot.sound]",
+          "decl": "ZeroParadox.WheelMotions.common_fixed_iff",
+          "elaborated_type": "∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K} (x : ZeroParadox.WheelFrac S), ZeroParadox.WheelMotions.addOne x = x ∧ ZeroParadox.Wheel.winv x = x ↔ x = ZeroParadox.wheelBot",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "39d90b3b-2160-5462-a7d0-fecf4b2042a8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 94,
+          "line_sha256": "f13c5e7135e03841d4f93cae1cd516ca07b38b2a3234ed273310c1f3178076fe",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": "6002af0e-2308-43f1-bafa-ecbd028f31ac",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "an extensive map with fixed points alone in their class, reached from below, never landing on the ceiling, fixed points greatest or minimal, greatest elements unique, has row f T T T e F F T T T F. [propext, Classical.choice, Quot.sound]",
@@ -126291,6 +126579,22 @@
           "run_id": "bd-B02b-2026-11-16"
         },
         {
+          "blind_reading": "a Motion (idempotent retraction plus a step relation) built from a continuous self-map g of a Hausdorff space: the step is the graph of g, the retraction is named as the limit retraction. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.limitMotion",
+          "elaborated_type": "{X : Type u} → [inst : TopologicalSpace X] → [T2Space X] → (g : X → X) → Continuous g → ZeroParadox.Motion X",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "3f1f0a40-dccd-5ef0-9792-96868543e331",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 126,
+          "line_sha256": "b3b57d2964e415ee0db8f0b82c358b5974b97b3b78b1f503ea86177d79aadbee",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "adb924ac-55a7-406e-a0ed-b07949b1e66d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "Recursive characterisation of det's bits.",
           "decl": "example@L5317",
           "elaborated_type": "∀ (r : ℕ → Bool) (n : ℕ),\n  ↑(ZeroParadox.NInf.det r) 0 = !r 0 ∧ ↑(ZeroParadox.NInf.det r) (n + 1) = (!r (n + 1) && ↑(ZeroParadox.NInf.det r) n)",
@@ -128481,6 +128785,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-505b637f-WD-DCBP1-2026-11-26"
+        },
+        {
+          "blind_reading": "on the one-point compactification of the reals, for every nonzero a, some map reads the orbit of 0 under translation by a with value infinity at infinity; and the inverse of translation by one is translation by minus one.",
+          "decl": "example@L1321",
+          "elaborated_type": "(∀ (a : ℝ), a ≠ 0 → ∃ h, ZeroParadox.lmReads (⇑(Homeomorph.addRight a).onePointCongr) (↑0) h ∧ h OnePoint.infty = OnePoint.infty) ∧ (Homeomorph.addRight 1).symm = Homeomorph.addRight (-1)",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "4020c75e-8087-5f34-b37e-48c61b717c04",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1321,
+          "line_sha256": "7ca6a59bfc39dcbedc2fc192271090105e15395ec9c830b44497f5dde6ca65c7",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
         },
         {
           "blind_reading": "(eps_o + 1) + eps_{o+1} = eps_{o+1} (left absorption by an additive principal).",
@@ -137475,6 +137795,22 @@
           "run_id": "rc-c8a2c52d-DCBP1-2026-11-18"
         },
         {
+          "blind_reading": "scaling by c takes a/b to (a c)/b. [propext, Quot.sound]",
+          "decl": "ZeroParadox.WheelMotions.scale_mk",
+          "elaborated_type": "∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K} (c a b : K), ZeroParadox.WheelMotions.scale c (ZeroParadox.mk S (a, b)) = ZeroParadox.mk S (a * c, b)",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "4449916c-25d7-5afd-a6ce-45de0be7a68b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 39,
+          "line_sha256": "204cb64e7732d68dfda895cd69c0d90e7683719cde92bce47bb3b0fd7e75670c",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": "ed69681a-24a4-46e4-a901-75bc390db85d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "The three-constructor type TriStep sigma is equivalent to sigma with two points adjoined (Option (Option sigma)).",
           "decl": "example@L148",
           "elaborated_type": "(σ : Type) → ZeroParadox.TriStep σ ≃ Option (Option σ)",
@@ -140131,6 +140467,22 @@
           "run_id": "rc-59b3cce5-WD2-DCBP3-2026-11-26"
         },
         {
+          "blind_reading": "definition. A map h from the one-point compactification of the naturals to X \"reads\" the orbit of x under f when h is continuous, h 0 = x, and h intertwines the successor (extended so that infinity is fixed) with f, at every natural and at infinity. f is an arbitrary function, not assumed continuous. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lmReads",
+          "elaborated_type": "{X : Type u_1} → [TopologicalSpace X] → (X → X) → X → (OnePoint ℕ → X) → Prop",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "45815a46-3d03-5006-934f-19f540211b6b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1185,
+          "line_sha256": "497accd1d4c4c83c10e892a9d7f5010a15aacb6662b72c6fde2f7602dfdf479e",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "fa9a92c2-dc56-45e2-9c2e-23ca21c4605e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "Classically, at every point of every motion, the point has no step, steps only to itself, or steps to some other point.",
           "decl": "example@L4676",
           "elaborated_type": "∀ {α : Type} (M : ZeroParadox.Motion α) (y : α), M.OverTrichotomy y",
@@ -140433,6 +140785,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "reconstruct-2026-12-13-c2a"
+        },
+        {
+          "blind_reading": "the merging map sends exactly the new zero and the old zero to 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.merge_eq_zero_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Semiring R] (x : WithZero R), (ZeroParadox.TwoZeros.merge R) x = 0 ↔ x = 0 ∨ x = ZeroParadox.TwoZeros.oldZero R",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "45bd126c-672f-5853-b3bd-feb20214fa06",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 88,
+          "line_sha256": "1a99b3cc766b2f3d1b5f016c6cd8b14b692f2f25dfa90afaa9ce907839434216",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "4f5d23c9-5a0b-404b-98e5-8bef05f4865f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "Decidable equality on Ordinal.{0} yields WLPO.",
@@ -146483,6 +146851,22 @@
           "run_id": "rc-8d5e325e-DIEP4-2026-11-19"
         },
         {
+          "blind_reading": "in a set with addition and a two-sided zero, no non-zero a has a + b = 0 exactly when the non-zero elements are closed under addition and the whole is that sub-semigroup with a zero adjoined (e is the identity on it, additive, and 0 to 0). The type does not say e is a bijection, though it follows from the carrier being the complement of zero. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.not_reentered_iff_adjoined",
+          "elaborated_type": "∀ (M : Type u_2) [inst : AddZeroClass M], ¬ZeroParadox.TwoZeros.Reentered M ↔ ∃ S e, ↑S = {0}ᶜ ∧ e 0 = 0 ∧ (∀ (s : ↥S), e ↑s = ↑s) ∧ ∀ (x y : WithZero ↥S), e (x + y) = e x + e y",
+          "git_blob_id": "3a50fe8e0334d9e24f021d225e8d3f8ddc915aae",
+          "id": "489c0032-2b05-5385-a5ff-c1c49bd73d9c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 101,
+          "line_sha256": "daef457ca14353ef09cc8832fab3143d56516c6853290d17da581a06acf7c12a",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "27cdee00-6458-4339-a051-1238548ecc6f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "Under Bernoulli(0) the all-false singleton has measure one.",
           "decl": "ZeroParadox.trials_zero_bot",
           "elaborated_type": "∀ (hp : 0 ≤ 1), (ZeroParadox.trials 0 hp) {⊥} = 1",
@@ -151329,6 +151713,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-197f20e6-Miniature-2026-11-19"
+        },
+        {
+          "blind_reading": "readings of the orbit of x under f correspond one to one with the fixed points of f to which the orbit converges, by value at infinity. Any topological space, any f. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lmReadsEquiv",
+          "elaborated_type": "{X : Type u_1} → [inst : TopologicalSpace X] → (f : X → X) → (x : X) → { h // ZeroParadox.lmReads f x h } ≃ { p // f p = p ∧ Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds p) }",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "4b3454d7-7896-575e-a7c7-de76f01ee36a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1206,
+          "line_sha256": "6c0228f380144adc37a4ceda8cd88955d31517c05dd4fd9f518bb44c2fdc1c42",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "54f7ffc6-4ba3-4303-b2cc-789903e7fa5c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "Anonymous example; cluster reading: Sequences in Q_2 with norm bounded by 2^-n tend to 0; strictly increasing valuations give a geometric norm bound; depth-chain hypotheses transport strict monotonicity; in any join-semilattice with bottom, a left join-identity equals the bottom; no continuous path in Q_2 joins a nonzero point to 0; bundled conjunctions.",
@@ -158707,6 +159107,22 @@
           "run_id": "rc-c30f1d11-WD3-Dial-2026-11-26"
         },
         {
+          "blind_reading": "an additive monoid M has no nonzero element with a right negative if and only if its nonzero elements are the carrier of some sub-object S closed under addition and M is, by an additive map fixing S and taking new zero to 0, S with a zero adjoined (the kind of `e`, bijection or plain map, is not printed). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.not_reentered_iff_adjoined",
+          "elaborated_type": "∀ (M : Type u_2) [inst : AddMonoid M], ¬ZeroParadox.TwoZeros.Reentered M ↔ ∃ S e, ↑S = {0}ᶜ ∧ e 0 = 0 ∧ (∀ (s : ↥S), e ↑s = ↑s) ∧ ∀ (x y : WithZero ↥S), e (x + y) = e x + e y",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "4ea9aa44-53f8-56b7-a9dd-0e295bc7abd0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 100,
+          "line_sha256": "db6509e1de745cd6fe56add1196e711f4e087b3e51d5fbf2ed59d5262f400765",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "27cdee00-6458-4339-a051-1238548ecc6f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "For arbitrary relations R and S, the reflexive-transitive closure of their game sum on pairs is the product of the two reflexive-transitive closures.",
           "decl": "ZeroParadox.Motion.rtg_gameAdd_iff",
           "elaborated_type": "∀ {α β : Type u} {R : α → α → Prop} {S : β → β → Prop} {p q : α × β},\n  Relation.ReflTransGen (Prod.GameAdd R S) p q ↔ Relation.ReflTransGen R p.1 q.1 ∧ Relation.ReflTransGen S p.2 q.2",
@@ -162561,6 +162977,22 @@
           "registry_id": "cd049b4f-5115-4fa3-8f96-3d0e6615150d",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP4-2026-11-19"
+        },
+        {
+          "blind_reading": "some non-zero a and some b have a + b = 0. []",
+          "decl": "ZeroParadox.TwoZeros.Reentered",
+          "elaborated_type": "(M : Type u_2) → [Add M] → [Zero M] → Prop",
+          "git_blob_id": "3a50fe8e0334d9e24f021d225e8d3f8ddc915aae",
+          "id": "50dceee6-1cc6-5007-ae7c-a26150771e0e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 96,
+          "line_sha256": "ddb3544fce0ae50a9f86a6a23914ab178b810338bcdc15cbe2cc8613260613d0",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "58b6b69c-d28b-4c9b-b112-51c9d7b64f0f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "Map from N plus one point into the conaturals, none to infinity.",
@@ -167057,6 +167489,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a900a11d-DCBP1-2026-11-25"
+        },
+        {
+          "blind_reading": "in a normed field, for c of norm below one, a map reads the orbit of 1 under multiplication by c, with values 1, c and 0 at 0, 1 and infinity.",
+          "decl": "example@L1255",
+          "elaborated_type": "∀ {K : Type u_2} [inst : NormedField K] {c : K}, ‖c‖ < 1 → ∃ h, ZeroParadox.lmReads (fun y => c * y) 1 h ∧ h ↑0 = 1 ∧ h ↑1 = c ∧ h OnePoint.infty = 0",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "53004589-0459-55ff-8f6f-5c7164190c05",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1255,
+          "line_sha256": "b667ca621a427ccff6e66b348696a65cf47a0eba136abe129c2a01773223d820",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
         },
         {
           "blind_reading": "For any f, sequences agreeing below n have the same node at depth n.",
@@ -191571,6 +192019,22 @@
           "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
+          "blind_reading": "for each prime p, on the one-point compactification of the p-adic numbers, translation by one fixes infinity, but no map reads the orbit of any finite x.",
+          "decl": "example@L1296",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (x : ℚ_[p]), (Homeomorph.addRight 1).onePointCongr OnePoint.infty = OnePoint.infty ∧ ¬∃ h, ZeroParadox.lmReads (⇑(Homeomorph.addRight 1).onePointCongr) (↑x) h",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "5ed4535d-7ebe-5625-871d-c2498d228649",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1296,
+          "line_sha256": "5aa8c6e3c6ddbf4f4140dbf34b4658a903ca6865e39051b1f4cd62331a76ee24",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "For total idempotent up r sharing fixed points with g and step the graph of h, the corner configuration occurs iff h sends some fixed point of g to a non-fixed point of g.",
           "decl": "ZeroParadox.Motion.corner_ofTotal_iff",
           "elaborated_type": "∀ {α : Type u} (r g h : α → α) (hr : ∀ (x : α), r (r x) = r x),\n  (∀ (x : α), r x = x ↔ g x = x) →\n    ((ZeroParadox.Motion.ofTotal r hr fun a b => b = h a).Corner ↔ ∃ y, g y = y ∧ g (h y) ≠ h y)",
@@ -206643,6 +207107,22 @@
           "run_id": "bd-M4-2026-11-16"
         },
         {
+          "blind_reading": "for any type R with an addition, in R with a new zero adjoined, a point other than the new zero reaches, in finitely many steps of `addAny R`, only points other than the new zero. [propext]",
+          "decl": "ZeroParadox.TwoZeros.ne_zero_of_reach",
+          "elaborated_type": "∀ {R : Type u_2} [inst : Add R] {x y : WithZero R}, x ≠ 0 → Relation.ReflTransGen (ZeroParadox.TwoZeros.addAny R).step x y → y ≠ 0",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "65fc134a-1b39-59b6-8257-ae6f58d952cc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 182,
+          "line_sha256": "02ded67ac9a17e3d2cc7db506b5f43c3258fbff343cb2c5b8a71eb6db99d20be",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "6505fc6c-2da5-465e-9d07-389451d8c522",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "Reversal is involutive on strict maps (definitional).",
           "decl": "ZeroParadox.Motion.Hom.reverse_reverse",
           "elaborated_type": "∀ {α : Type u_1} {β : Type u_2} {M : ZeroParadox.Motion α}\n  {N : ZeroParadox.Motion β} (φ : M.Hom N), φ.reverse.reverse = φ",
@@ -208401,6 +208881,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-140aea6e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "the mirror statement: in the other order (0 at the bottom) the halving orbit of a non-zero x increases to infinity, unattained, the least fixed point strictly above 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_sphere_hlv_pinnedLimitAbove",
+          "elaborated_type": "∀ (x : ℚ_[2]), x ≠ 0 → ((ZeroParadox.Motion.ofFun ⇑(ZeroParadox.lmScale 2⁻¹ ⋯)).IsRun fun n => (⇑(ZeroParadox.lmScale 2⁻¹ ⋯))^[n] ↑x) ∧ ZeroParadox.PinnedLimitAbove (⇑(ZeroParadox.lmScale 2⁻¹ ⋯)) (fun n => (⇑(ZeroParadox.lmScale 2⁻¹ ⋯))^[n] ↑x) OnePoint.infty ∧ IsLeast {z | (ZeroParadox.lmScale 2⁻¹ ⋯) z = z ∧ ↑0 < z} OnePoint.infty",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "66da7bee-7535-513b-a899-43e0621a3c3d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1104,
+          "line_sha256": "54f00ef71033681b1c950bfef6601b28176c1268396da4d002d052528c502379",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "e679a186-6071-4fc3-b861-e668f4837e8c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "The Rosolini-valued map toRos composed with inclusion equals toPart, definitionally.",
@@ -218465,6 +218961,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-197f20e6-DCBP1-2026-11-19"
+        },
+        {
+          "blind_reading": "if h is a continuous reading of the orbit of x under f on the one-point compactification of the naturals, then h(infinity) is a fixed point of f and the orbit converges to it. No separation axiom, no continuity of f. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_reads_infty",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {f : X → X} {x : X} {h : OnePoint ℕ → X}, ZeroParadox.lmReads f x h → f (h OnePoint.infty) = h OnePoint.infty ∧ Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds (h OnePoint.infty))",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "6be4060d-5396-5f2f-8874-a3324db547a2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1197,
+          "line_sha256": "620f2e4f7b1c162d259383b6018940545f2db6596b115428a80e7c837dd851a3",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "d0a0b09f-47bd-4f5a-8e3c-1db1808a1a88",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "A proposition on a partial order with least element (opaque from type; phase 3: at most one cover of the least element).",
@@ -234835,6 +235347,22 @@
           "run_id": "rc-ccf2f870-BendDie-2026-11-19"
         },
         {
+          "blind_reading": "definition. The map x to x + 1 on the wheel of fractions of a commutative ring. [propext, Quot.sound]",
+          "decl": "ZeroParadox.WheelMotions.addOne",
+          "elaborated_type": "{K : Type u_1} → [inst : CommRing K] → {S : Submonoid K} → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac S",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "748e287b-9b9a-5d50-8a70-39b8c04b8970",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 28,
+          "line_sha256": "94f370e7a34efeb3e776043b9c9ffd213a92b80f6a2d72875690dea27b0bdcf1",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": "5fa7f6f3-83e7-4ee3-abf4-7f647ec41eaa",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "An edge-preserving map from a relation in which every point reaches y into a relation whose only edge into f(y) is its loop is constant at f(y); axiom-free.",
           "decl": "ZeroParadox.cd_collapse_in",
           "elaborated_type": "∀ {α : Type u_1} {β : Type u_2} {M : ZeroParadox.Motion α} {N : ZeroParadox.Motion β}\n  (f : α → β),\n  (∀ (a b : α), M.step a b → N.step (f a) (f b)) →\n    ∀ {y : α},\n      (∀ (x : α), Relation.ReflTransGen M.step x y) → (∀ (a : β), N.step a (f y) → a = f y) → ∀ (x : α), f x = f y",
@@ -242099,6 +242627,22 @@
           "run_id": "rc-cfdfd529-Surprisal-2026-11-21"
         },
         {
+          "blind_reading": "a quotient group G/H has a non-zero element with a complement summing to 0 exactly when H is not all of G; G with a new zero never has one. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.same_start",
+          "elaborated_type": "∀ (G : Type u_2) [inst : AddGroup G] (H : AddSubgroup G) [inst_1 : H.Normal], (ZeroParadox.TwoZeros.Reentered (G ⧸ H) ↔ H ≠ ⊤) ∧ ¬ZeroParadox.TwoZeros.Reentered (WithZero G)",
+          "git_blob_id": "3a50fe8e0334d9e24f021d225e8d3f8ddc915aae",
+          "id": "78314314-3932-5ca7-8882-e122361fc1ed",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 131,
+          "line_sha256": "40d884c32574f432a8d2248aa16fb1681956925413cd32aaf76a41c153647da1",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "9729704e-f807-4da1-b794-bbba6470f353",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "An auto-generated simp congruence lemma; carries nothing claimable.",
           "decl": "ZeroParadox.Motion.ofOption.congr_simp",
           "elaborated_type": "∀ {α : Type u} (u u_1 : α → Option α) (e_u : u = u_1)\n  (hu : ∀ (x y : α), y ∈ u x → y ∈ u y) (s s_1 : α → α → Prop),\n  s = s_1 → ZeroParadox.Motion.ofOption u hu s = ZeroParadox.Motion.ofOption u_1 ⋯ s_1",
@@ -242177,6 +242721,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B26-2026-11-16"
+        },
+        {
+          "blind_reading": "in a T1 space, for a reading h, the values at 0, 1 and infinity are pairwise distinct exactly when f(f x) is not f x. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_reads_distinct_iff",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] [T1Space X] {f : X → X} {x : X} {h : OnePoint ℕ → X}, ZeroParadox.lmReads f x h → (h ↑0 ≠ h ↑1 ∧ h ↑1 ≠ h OnePoint.infty ∧ h ↑0 ≠ h OnePoint.infty ↔ f (f x) ≠ f x)",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "783cf2ef-80ad-5ea9-91e4-c4a51279dc5e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1238,
+          "line_sha256": "b7f81efb32f407b493c2fcc1e5c4324ec3a7e4975db69d0ab547ecb77b3ea4da",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "ba464cc5-b766-468e-a003-8162fff594ea",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "Left unit law for strict morphisms, definitionally.",
@@ -243089,6 +243649,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-72faba06-Category-2026-11-25"
+        },
+        {
+          "blind_reading": "in a Hausdorff space there is exactly one reading of the orbit exactly when the orbit converges to a fixed point of f. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_existsUnique_reads_iff",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] [T2Space X] (f : X → X) (x : X), (∃! h, ZeroParadox.lmReads f x h) ↔ ∃ p, f p = p ∧ Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds p)",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "789f99c9-4560-5cdf-8a38-51c9c20e00ec",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1222,
+          "line_sha256": "b85f4e1cc30b439f4deb9a999241f18ac6889e359d1e3d26c705d2501dd12f4e",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "1b70c7aa-3ea7-4123-85b8-41a29e9a8760",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "epsilon-zero is not 0 of Ordinal.",
@@ -252531,6 +253107,22 @@
           "run_id": "rc-d172aa5d-DIEP3-2026-11-22"
         },
         {
+          "blind_reading": "subtracting one undoes adding one, multiplying by 1/c undoes scaling by c for c in S, and inversion undoes itself, at every point of the wheel of fractions.",
+          "decl": "example@L138",
+          "elaborated_type": "∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K} {c : K}, c ∈ S → ∀ (x : ZeroParadox.WheelFrac S), ZeroParadox.Wheel.wadd (ZeroParadox.WheelMotions.addOne x) (ZeroParadox.mk S (-1, 1)) = x ∧ ZeroParadox.Wheel.wmul (ZeroParadox.WheelMotions.scale c x) (ZeroParadox.mk S (1, c)) = x ∧ ZeroParadox.Wheel.winv (ZeroParadox.Wheel.winv x) = x",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "7d2374c4-8838-546b-b82c-45338cd0728f",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 138,
+          "line_sha256": "28e01e4106eb9fe6577847f3c44dff06cc72423ffa0382e78e68a4feb757791e",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "For 0 < p < 1 every code is decoded with positive Bernoulli(p) probability.",
           "decl": "ZeroParadox.trials_gapDecode_pos",
           "elaborated_type": "∀ (p : NNReal) (hp : p ≤ 1),\n  0 < p → p < 1 → ∀ (c : Nat.Partrec.Code), 0 < (ZeroParadox.trials p hp) {w | ZeroParadox.gapDecode w = some c}",
@@ -257985,6 +258577,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0070f2e0-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "in any R with addition and a zero adjoined, a sum is the new zero exactly when both summands are. [propext]",
+          "decl": "ZeroParadox.TwoZeros.add_eq_zero_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Add R] (x y : WithZero R), x + y = 0 ↔ x = 0 ∧ y = 0",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "7fe01d11-f7d7-5fe8-80d6-29cc5f8899fc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 47,
+          "line_sha256": "45af2f0f697c0c4286484313f45307a723053ce43717e74b6966d2607114c061",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "e5e30cb1-e1d6-4fe4-9529-e592e1785169",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "reducing 0 does not give 1. [propext, Quot.sound]",
@@ -289699,6 +290307,22 @@
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp1"
         },
         {
+          "blind_reading": "in a Hausdorff space, for a map h reading the orbit of x, the values at 0, at 1 and at infinity are pairwise distinct iff f(f x) differs from f x, that is iff f x is not a fixed point. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_reads_distinct_iff",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] [T2Space X] {f : X → X} {x : X} {h : OnePoint ℕ → X}, ZeroParadox.lmReads f x h → (h ↑0 ≠ h ↑1 ∧ h ↑1 ≠ h OnePoint.infty ∧ h ↑0 ≠ h OnePoint.infty ↔ f (f x) ≠ f x)",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "8ffbd372-a87f-5583-9b61-549284908454",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1231,
+          "line_sha256": "fad87141946778b54800c65f9632bc58aa6ede094039379fd127e64f8bd3f054",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "ba464cc5-b766-468e-a003-8162fff594ea",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "A continuous path in ENNReal from 0 to top (via the order isomorphism with the unit interval).",
           "decl": "ZeroParadox.radiusPath",
           "elaborated_type": "Path 0 ⊤",
@@ -289889,6 +290513,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "in a seminormed ring, for c of norm below 1, the orbit of 1 under multiplication by c has a reading with values 1, c and 0 at 0, 1 and infinity.",
+          "decl": "example@L1261",
+          "elaborated_type": "∀ {K : Type u_2} [inst : SeminormedRing K] {c : K}, ‖c‖ < 1 → ∃ h, ZeroParadox.lmReads (fun y => c * y) 1 h ∧ h ↑0 = 1 ∧ h ↑1 = c ∧ h OnePoint.infty = 0",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "901831ab-0011-59a8-8d17-b9fef86d1233",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1261,
+          "line_sha256": "a7cd73be32b2dc23313387e3d4580efc410a7462699a73d2a208295e7891d87b",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "The identity bi-Lipschitz isomorphism forgets to the identity topological isomorphism, definitionally.",
@@ -313891,6 +314531,22 @@
           "run_id": "gate-reconstruct-2026-12-24-twosol-r3"
         },
         {
+          "blind_reading": "for any space, any f and any x, the maps h reading the orbit are in bijection with the points p that are fixed by f and are a limit of the orbit of x; the bijection is evaluation at infinity. No separation axiom, no continuity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lmReadsEquiv",
+          "elaborated_type": "{X : Type u_1} → [inst : TopologicalSpace X] → (f : X → X) → (x : X) → { h // ZeroParadox.lmReads f x h } ≃ { p // f p = p ∧ Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds p) }",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "9c263a28-f29f-5759-9dc3-5be4e77c7ecf",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1206,
+          "line_sha256": "20cd5253fa39878d96a8c5259d509b3b57ccdf2b79c20e9574fbf56615fde835",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "54f7ffc6-4ba3-4303-b2cc-789903e7fa5c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "Open balls in Q_2 are closed.",
           "decl": "ZeroParadox.t2_ball_isClosed",
           "elaborated_type": "∀ (a : ℚ_[2]) (r : ℝ), IsClosed (Metric.ball a r)",
@@ -315249,6 +315905,22 @@
           "registry_id": "3de71328-ca1b-409c-b7b9-d2b3c01758ab",
           "registry_id_reason": null,
           "run_id": "rc-0070f2e0-DieBranches-2026-11-21"
+        },
+        {
+          "blind_reading": "the map from a semiring with a new zero back to the semiring sends to 0 exactly the new zero and the old zero. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.TwoZeros.merge_eq_zero_iff",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Semiring R] (x : WithZero R), (ZeroParadox.TwoZeros.merge R) x = 0 ↔ x = 0 ∨ x = ZeroParadox.TwoZeros.oldZero R",
+          "git_blob_id": "3a50fe8e0334d9e24f021d225e8d3f8ddc915aae",
+          "id": "9cbf1696-e00c-5d78-b522-e21dff7d4a0b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 88,
+          "line_sha256": "1e35e5fb1cfcf40453bc2148ea164a9c7bece72bb5e02c8d6e4074ead4754f34",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "4f5d23c9-5a0b-404b-98e5-8bef05f4865f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "0 is initial in (ℕ, ≤).",
@@ -341603,6 +342275,22 @@
           "run_id": "rc-ccf2f870-BendDie-2026-11-19"
         },
         {
+          "blind_reading": "for every non-zero c, on the 2-adic numbers with infinity, no sequence and point satisfy the \"least of all fixed points\" form of pinned limit in either of the two orders. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_sphere_pinnedLimit_empty",
+          "elaborated_type": "∀ (c : ℚ_[2]) (hc : c ≠ 0) (s : ℕ → ZeroParadox.Sphere) (p : ZeroParadox.Sphere), ¬ZeroParadox.PinnedLimit (⇑(ZeroParadox.lmScale c hc)) s p ∧ ¬ZeroParadox.PinnedLimit (⇑(ZeroParadox.lmScale c hc)) s p",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "a969ddf6-93b1-52c9-917d-70b6fb26debc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1030,
+          "line_sha256": "91faccc3f77122bed0072df55d1f5dcaf3a72b6e61344cb55f14e7ff4dccdc32",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "9db38496-7763-46c1-b256-7738e903e123",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "If the three-way case split holds for every Bool-valued relation on N at every point, LPO holds.",
           "decl": "example@L1513",
           "elaborated_type": "(∀ (r : ℕ → ℕ → Bool) (y : ℕ),\n    (ZeroParadox.Motion.ofTotal id ⋯ fun a b => r a b = true).OverTrichotomy y) →\n  ZeroParadox.LPO",
@@ -343617,6 +344305,22 @@
           "registry_id": "da62f9e4-8fee-437c-83fe-6b38229828cb",
           "registry_id_reason": null,
           "run_id": "bd-M3-2026-11-16"
+        },
+        {
+          "blind_reading": "on the p-adic numbers with infinity, translation by non-zero a fixes infinity, yet no finite orbit has a reading.",
+          "decl": "example@L1301",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {a : ℚ_[p]}, a ≠ 0 → ∀ (x : ℚ_[p]), (Homeomorph.addRight a).onePointCongr OnePoint.infty = OnePoint.infty ∧ ¬∃ h, ZeroParadox.lmReads (⇑(Homeomorph.addRight a).onePointCongr) (↑x) h",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "aa528b37-8a89-5359-ab38-c25207056ff8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1301,
+          "line_sha256": "23cba0efe9649d870e1661925ae49266bd5658bfc35e8d000a542628c1959da5",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "Shifted nodes re-rooted are bisimilar to the original nodes.",
@@ -365971,6 +366675,22 @@
           "run_id": "rc-be7d3578-DepthIsWait-2026-11-21"
         },
         {
+          "blind_reading": "with an empty first alphabet and the naturals as the second, in the image of the history step under `replay` the empty list steps only to itself (the exact content of `hist` and `replay` is not delivered).",
+          "decl": "example@L398",
+          "elaborated_type": "(ZeroParadox.Motion.ofTotal id ⋯ (Relation.Map (ZeroParadox.HistoryTree.hist (Empty ⊕ ℕ)).step ZeroParadox.HistoryTree.replay ZeroParadox.HistoryTree.replay)).SelfOnlyAt []",
+          "git_blob_id": "fdd5995d8c567554c0d09c7a4a15478a7e9b3827",
+          "id": "b4dcd761-4cfc-59a9-9a88-a870821697a0",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 398,
+          "line_sha256": "f7471c145a2d74a8a6e90527b88fd4913131c5f1d7c401c07fea84f34e2b29b2",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "A real is a nonnegative dyadic rational k/2^n with k, n natural numbers.",
           "decl": "ZeroParadox.IsDyadic",
           "elaborated_type": "ℝ → Prop",
@@ -367185,6 +367905,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "over a commutative ring K and a submonoid S consisting of exactly the nonzero elements, with no zero divisors and no nonzero square-zero element, a fraction (a, b) fixed by \"add one\" has denominator b = 0. Choice-free. [propext, Quot.sound]",
+          "decl": "ZeroParadox.WheelMotions.den_eq_zero",
+          "elaborated_type": "∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K}, (∀ (a : K), a ∈ S ↔ a ≠ 0) → (∀ (a b : K), a ≠ 0 → a * b = 0 → b = 0) → (∀ (b : K), b * b = 0 → b = 0) → ∀ {a b : K}, ZeroParadox.WheelMotions.addOne (ZeroParadox.mk S (a, b)) = ZeroParadox.mk S (a, b) → b = 0",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "b58b0665-d79c-5001-9a5e-56eb2588f435",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 81,
+          "line_sha256": "761be4b654e58c09723478bca3529d283a26f67f329c13dc8bb24d2ea2f58bb7",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": "0e5bd4f7-4a70-4a7b-881f-bf909e94aeb0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "The ordinal tower motion (retraction nfp of omega-power, step omega-power) has no corner: no landing steps to a point whose retraction differs from it.",
@@ -374177,6 +374913,22 @@
           "registry_id": "314f4966-fb33-4671-b013-f9010a72dbe8",
           "registry_id_reason": null,
           "run_id": "rc-72faba06-Loeb-2026-11-25"
+        },
+        {
+          "blind_reading": "definition. The real map halving every x except that 0 goes to 2 and 2 stays at 2. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lmJumpMap",
+          "elaborated_type": "ℝ → ℝ",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "b9403bcc-618b-5740-b0a1-8cdb36993423",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 182,
+          "line_sha256": "45c979cb252ba68a02448cee495902feb37b21079640ae9521e3e20a918252d8",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "78903fdc-eca6-439f-ad65-96a3bd003339",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
         },
         {
           "blind_reading": "Auto-generated sizeOf equation for the record constructor.",
@@ -396174,6 +396926,22 @@
           "run_id": "rc-140aea6e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "no map reads the orbit of 1 under the jump map: the orbit has a limit, but the limit is not fixed.",
+          "decl": "example@L1289",
+          "elaborated_type": "¬∃ h, ZeroParadox.lmReads ZeroParadox.lmJumpMap 1 h",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "be1b3431-2958-5426-bbc7-9f18b408a38b",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1289,
+          "line_sha256": "88ca0a91fa151dcef8dce5dfa00ffb00c7f1ccedbebd19ba76a15eaefeb2c2cf",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "p=3 fibres of 3. [propext, Classical.choice, Quot.sound]",
           "decl": "example@L341",
           "elaborated_type": "∀ (n : ℕ) (y : ZMod (3 ^ n)), (⇑(ZeroParadox.forgetDigit 3 n) ⁻¹' {y}).ncard = 3",
@@ -401134,6 +401902,22 @@
           "run_id": "rc-c87ac003-S4-Dial-2026-11-26"
         },
         {
+          "blind_reading": "adding one fixes both 1/0 and 0/0, in every wheel of fractions of a commutative ring. [propext, Quot.sound]",
+          "decl": "ZeroParadox.WheelMotions.addOne_inf_bot",
+          "elaborated_type": "∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K}, ZeroParadox.WheelMotions.addOne ZeroParadox.wheelInf = ZeroParadox.wheelInf ∧ ZeroParadox.WheelMotions.addOne ZeroParadox.wheelBot = ZeroParadox.wheelBot",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "c0a9b0f7-c1b3-5bb3-861e-f696ed121c39",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 165,
+          "line_sha256": "6ad37b8d964e45bf0ec4cf5dc4d558ba7f16a1ec59e5be5708bcf595767b33f8",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": "f62d8e0e-daa0-40dc-9580-601890d519ea",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "Auto-generated recursor.",
           "decl": "ZeroParadox.Motion.StrictIso.rec",
           "elaborated_type": "{α β : Type u} →\n  {M : ZeroParadox.Motion α} →\n    {N : ZeroParadox.Motion β} →\n      {motive : M.StrictIso N → Sort u_1} →\n        ((hom : M.Hom N) →\n            (inv : N.Hom M) →\n              (left_inv : ∀ (x : α), inv.toFun (hom.toFun x) = x) →\n                (right_inv : ∀ (y : β), hom.toFun (inv.toFun y) = y) →\n                  motive { hom := hom, inv := inv, left_inv := left_inv, right_inv := right_inv }) →\n          (t : M.StrictIso N) → motive t",
@@ -404236,6 +405020,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B24-2026-11-16"
+        },
+        {
+          "blind_reading": "adding one takes a/b to (a + b)/b. [propext, Quot.sound]",
+          "decl": "ZeroParadox.WheelMotions.addOne_mk",
+          "elaborated_type": "∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K} (a b : K), ZeroParadox.WheelMotions.addOne (ZeroParadox.mk S (a, b)) = ZeroParadox.mk S (a + b, b)",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "c21b9853-77a9-5699-8f77-103f60336744",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 34,
+          "line_sha256": "4158ba8c0e7bc56ed371b15a65af8f2068d523a8a93f3ee3f05ef2a56b44d1bc",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": "d7e52547-7854-4bdd-966b-6a9692b8f957",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "A proposition on a motion (opaque from type; phase 3: every fixed-point-free run satisfies StageClosure with the first term's value).",
@@ -413038,6 +413838,22 @@
           "run_id": "gate-reconstruct-2026-12-25-b12-snap-r2"
         },
         {
+          "blind_reading": "on the real line with infinity, every finite orbit of translation by non-zero a has a reading, with infinity at infinity; and the inverse of adding 1 is adding -1.",
+          "decl": "example@L1326",
+          "elaborated_type": "(∀ (a x : ℝ), a ≠ 0 → ∃ h, ZeroParadox.lmReads (⇑(Homeomorph.addRight a).onePointCongr) (↑x) h ∧ h ↑1 = ↑(x + a) ∧ h OnePoint.infty = OnePoint.infty) ∧ (Homeomorph.addRight 1).symm = Homeomorph.addRight (-1)",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "c6047c59-85eb-5326-b679-91143bcd5a1e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1326,
+          "line_sha256": "c308a1c0e9e3c893621ef6038fa4ab77dc5addfddbf5c3259f4538c1f50df1ee",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "A decidable proposition is fixed by double negation.",
           "decl": "example@L2036",
           "elaborated_type": "∀ (p : Prop) [Decidable p], (ZeroParadox.Motion.ofTotal (fun q => ¬¬q) ⋯ fun a b => b = ¬a).IsLanding p",
@@ -416092,6 +416908,22 @@
           "registry_id": "ccff4345-4d24-4843-8357-494c826596fb",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-25-b12-snap-r2"
+        },
+        {
+          "blind_reading": "definition. The map x to x times (c/1) on the wheel of fractions, for any c of the ring. [propext, Quot.sound]",
+          "decl": "ZeroParadox.WheelMotions.scale",
+          "elaborated_type": "{K : Type u_1} → [inst : CommRing K] → {S : Submonoid K} → K → ZeroParadox.WheelFrac S → ZeroParadox.WheelFrac S",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "c779f8e0-2a1b-52f7-aafc-e3c087b43a11",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 31,
+          "line_sha256": "79fc9b869c1aea0892d1d3ffdfa4bf08cf1ff128c45a6c18e91e6bd9850f1f9d",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": "c45c90a3-15e7-4714-aa78-c94bc8ef4847",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "The finite-element embedding is injective.",
@@ -426172,6 +427004,22 @@
           "registry_id": "1b59ae23-0e0a-44c8-ad53-5d160cb39057",
           "registry_id_reason": null,
           "run_id": "rc-be7d3578-GapDecoder-2026-11-21"
+        },
+        {
+          "blind_reading": "the real function sending 0 to 2, 2 to 2, and every other x to x/2; it is discontinuous at 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lmJumpMap",
+          "elaborated_type": "ℝ → ℝ",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "cc8fee0e-d41f-5c30-842c-afca6a06f009",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 182,
+          "line_sha256": "55d8b3e45b82e2aff98f290af777c592356bea21fd69316766e735f3a6c34cb5",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "78903fdc-eca6-439f-ad65-96a3bd003339",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "total_empty_iff_em: A empty, B inhabited, any type: undoing at every E iff EM. []",
@@ -440046,6 +440894,22 @@
           "run_id": "bd-B28-2026-11-16"
         },
         {
+          "blind_reading": "definition. Some nonzero a has some b with a + b = 0. []",
+          "decl": "ZeroParadox.TwoZeros.Reentered",
+          "elaborated_type": "(M : Type u_2) → [Add M] → [Zero M] → Prop",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "d348bf0c-4326-5165-8b47-b4112ca35d5e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 96,
+          "line_sha256": "d6e6962a8f22531299464c486181c0906a368354d7707fa79fa5003c744467fd",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "58b6b69c-d28b-4c9b-b112-51c9d7b64f0f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "lfp f and gfp f are fixed points of f (Knaster-Tarski).",
           "decl": "ZeroParadox.detectors_are_instances",
           "elaborated_type": "∀ {α : Type u_1} [inst : CompleteLattice α] (f : α →o α), f (OrderHom.lfp f) = OrderHom.lfp f ∧ f (OrderHom.gfp f) = OrderHom.gfp f",
@@ -447630,6 +448494,22 @@
           "run_id": "rc-9a9c98fc-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "the partial map sending x to a chosen limit of its orbit, defined when the orbit converges. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.limitRetraction",
+          "elaborated_type": "{X : Type u} → [TopologicalSpace X] → (X → X) → X → Part X",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "d70ddff0-62ba-513a-ae2f-9d1fe961f6ef",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 87,
+          "line_sha256": "fc57ef511402f9d6bcaace0bfa26c9914701defa3f6bf0ca0f3c6765f97f2229",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "0c85e478-1056-486f-a8c5-3af0455c233b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "Boolean order: bottom below all; a, b below c and d.",
           "decl": "ZeroParadox.Bowtie.le",
           "elaborated_type": "ZeroParadox.Bowtie → ZeroParadox.Bowtie → Bool",
@@ -454062,6 +454942,22 @@
           "run_id": "bd-B02c-2026-11-16"
         },
         {
+          "blind_reading": "in a Hausdorff space there is exactly one map reading the orbit of x iff some fixed point of f is a limit of the orbit. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_existsUnique_reads_iff",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] [T2Space X] (f : X → X) (x : X), (∃! h, ZeroParadox.lmReads f x h) ↔ ∃ p, f p = p ∧ Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds p)",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "da0cbaf5-4d6b-552d-a63e-bdfc9b262d0b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1222,
+          "line_sha256": "a4eb7367c747b917b81cb9e557439c2c08f5907efbbe70e2ed47304c77fdc6d1",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "1b70c7aa-3ea7-4123-85b8-41a29e9a8760",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "A sequence is a join-accumulation sequence iff its successor relation is monotone in the induced order.",
           "decl": "example@L4240",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (S : ℕ → L),\n  ZeroParadox.ZPSemilattice.IsStateSequence S ↔\n    (ZeroParadox.Motion.ofTotal id ⋯ fun a b => ∃ n, a = S n ∧ b = S (n + 1)).StepRaises",
@@ -455308,6 +456204,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP2-2026-11-18"
+        },
+        {
+          "blind_reading": "on the 2-adic numbers with infinity, in one of the two orders (infinity at the bottom), the doubling orbit of a non-zero x is a run, increases to 0 as least upper bound without reaching it, and 0 is the least fixed point strictly above infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_sphere_dbl_pinnedLimitAbove",
+          "elaborated_type": "∀ (x : ℚ_[2]), x ≠ 0 → ((ZeroParadox.Motion.ofFun ⇑(ZeroParadox.lmScale 2 ⋯)).IsRun fun n => (⇑(ZeroParadox.lmScale 2 ⋯))^[n] ↑x) ∧ ZeroParadox.PinnedLimitAbove (⇑(ZeroParadox.lmScale 2 ⋯)) (fun n => (⇑(ZeroParadox.lmScale 2 ⋯))^[n] ↑x) ↑0 ∧ IsLeast {z | (ZeroParadox.lmScale 2 ⋯) z = z ∧ OnePoint.infty < z} ↑0",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "da9cbb73-374e-5d01-b5da-607f789c93f7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1040,
+          "line_sha256": "23ea31232048316bf8c7775949683e23f495ecebdd461be5a896ff757f13e72b",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "380dbc73-cff3-4620-8d54-6776fcf6ffff",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "Code.zero has Goedel number 0, is a computational quine, and its shift motion has no corner.",
@@ -458622,6 +459534,22 @@
           "run_id": "rc-d172aa5d-DIEP6-2026-11-22"
         },
         {
+          "blind_reading": "the first projection from pairs of naturals onto the naturals is onto and kills the non-zero pair (0,1), yet no non-zero natural has a complement to 0. So killing something non-zero does not give reentry.",
+          "decl": "example@L141",
+          "elaborated_type": "Function.Surjective ⇑(AddMonoidHom.fst ℕ ℕ) ∧ (AddMonoidHom.fst ℕ ℕ) (0, 1) = 0 ∧ ¬ZeroParadox.TwoZeros.Reentered ℕ",
+          "git_blob_id": "3a50fe8e0334d9e24f021d225e8d3f8ddc915aae",
+          "id": "dc16cb2a-f58c-55d8-be94-b7459e7b96ea",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 141,
+          "line_sha256": "8a5e5273bb424aa377f4b16daa2b834104c55db58b6d62394195723bb8d7a495",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "the phase is continuous on the inner torus. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.TwoSolenoids.cont_phase",
           "elaborated_type": "ContinuousOn ZeroParadox.TwoSolenoids.phase ZeroParadox.TwoSolenoids.inner",
@@ -459244,6 +460172,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "for the discontinuous real map, the orbit of 1 tends to 0 and the orbit of 0 does not tend to 0; so \"take the limit of the orbit\" is not idempotent for it. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_jumpMap_breaks_idem",
+          "elaborated_type": "Filter.Tendsto (fun n => ZeroParadox.lmJumpMap^[n] 1) Filter.atTop (nhds 0) ∧ ¬Filter.Tendsto (fun n => ZeroParadox.lmJumpMap^[n] 0) Filter.atTop (nhds 0)",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "dc5ec48e-6181-5e5f-ab55-bd6b45ca2bfe",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 187,
+          "line_sha256": "bb69cd3a36f8d2067c7de06bc147fc03552d5c5217e2330bef149946acc33fc4",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "a213d748-beea-427c-b72a-61dc0d0fba90",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
         },
         {
           "blind_reading": "On Bool, the or-semilattice and the and-semilattice have different bottoms (false vs true).",
@@ -474142,6 +475086,22 @@
           "run_id": "rc-d172aa5d-RiemannSphere-2026-11-22"
         },
         {
+          "blind_reading": "a reading takes the value f^n(x) at each natural n. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_reads_nat",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {f : X → X} {x : X} {h : OnePoint ℕ → X}, ZeroParadox.lmReads f x h → ∀ (n : ℕ), h ↑n = f^[n] x",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "e36f42b7-57c4-5780-9f4e-940b8d8b0fcd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1189,
+          "line_sha256": "5f19991f7805048945c1e8401a849829e2f438efac9528f8d4c2284d83f1a91e",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "8ca35e1e-5d77-45cb-90cd-1dac71632753",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "The type of uniform decision procedures for WLPO instances.",
           "decl": "ZeroParadox.WLPOData",
           "elaborated_type": "Type",
@@ -477548,6 +478508,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-6749c34a-BottomInvariant-2026-11-20"
+        },
+        {
+          "blind_reading": "scaling by zero sends 1/0 to 0/0, in every wheel of fractions of a commutative ring.",
+          "decl": "example@L153",
+          "elaborated_type": "∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K}, ZeroParadox.WheelMotions.scale 0 ZeroParadox.wheelInf = ZeroParadox.wheelBot",
+          "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+          "id": "e5429807-49b0-582b-ae2a-3476ca59eee1",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 153,
+          "line_sha256": "d95a8776d31a57beb3aea29e0420aa8efbda9f4cd41c1fcd40d73dd9d7ee8dd0",
+          "path": "ZeroParadox/Algebra/WheelMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "If every admissible map on Option beta is a Kleisli lift x.bind g, none of them is fixed-point-free (each fixes none).",
@@ -482844,6 +483820,22 @@
           "registry_id": "512fc85b-b94d-409b-b44d-499c58b7ec5a",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP6-2026-11-19"
+        },
+        {
+          "blind_reading": "for a map h reading the orbit of x, the value at infinity is fixed by f and is a limit of the orbit. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lm_reads_infty",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {f : X → X} {x : X} {h : OnePoint ℕ → X}, ZeroParadox.lmReads f x h → f (h OnePoint.infty) = h OnePoint.infty ∧ Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds (h OnePoint.infty))",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "e7f05d01-3c6b-5946-b224-49ea12122efa",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1197,
+          "line_sha256": "a3424e73bc6d25b362db7246236d1cb23ef90253712f33d2158843e8d4e9db38",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "d0a0b09f-47bd-4f5a-8e3c-1db1808a1a88",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
         },
         {
           "blind_reading": "The conversion of a conatural to a partial natural factors through the 'Rosolini-propositioned' partial naturals: the two embeddings agree.",
@@ -493774,6 +494766,22 @@
           "run_id": "rc-26e2ba68-DXII-DCBP1-2026-11-27"
         },
         {
+          "blind_reading": "on p-adic numbers modulo p-adic integers, multiplication by c takes the zero class to a nonzero class exactly when the absolute value of c is more than 1.",
+          "decl": "example@L436",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (c : ℚ_[p]), let H := (PadicInt.subring p).toAddSubgroup; (∃ d, d ≠ 0 ∧ Relation.Map (fun x y => y = c * x) (⇑(QuotientAddGroup.mk' H)) (⇑(QuotientAddGroup.mk' H)) 0 d) ↔ 1 < ‖c‖",
+          "git_blob_id": "fdd5995d8c567554c0d09c7a4a15478a7e9b3827",
+          "id": "ed41fe55-870a-5339-a6cd-449357298209",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 436,
+          "line_sha256": "be48c8e9e32d91e7f5ce42f349747d277a51d0a7638a640a148ba8e805779942",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "The one-point space is initial in the opposite category of topological spaces (terminal becomes initial under op).",
           "decl": "ZeroParadox.dualized_top_floor_initial",
           "elaborated_type": "CategoryTheory.Limits.IsInitial (Opposite.op ↧PUnit.{u_1 + 1})",
@@ -500574,6 +501582,22 @@
           "run_id": "rc-d7091882-DCBP3-2026-11-21"
         },
         {
+          "blind_reading": "in any space, given a different from b and from c (b = c allowed), some f and h read the orbit of a with values a, b, c at 0, 1 and infinity. f is chosen, with no continuity asserted.",
+          "decl": "example@L1269",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {a b c : X}, a ≠ b → a ≠ c → ∃ f h, ZeroParadox.lmReads f a h ∧ h ↑0 = a ∧ h ↑1 = b ∧ h OnePoint.infty = c",
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "f07cf4a6-61c4-5e2a-96ba-bf89103d4b2e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1269,
+          "line_sha256": "0b05d1cbca696595e0ba69705257dceeb8411efeb6d31611e486d49c6fe07b71",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1"
+        },
+        {
           "blind_reading": "The N-map 0->1, 1->0, n+2->n has fan-in at 0, and no point is entered only from itself nor steps only to itself.",
           "decl": "example@L1708",
           "elaborated_type": "have g := fun n =>\n  match n with\n  | 0 => 1\n  | 1 => 0\n  | n.succ.succ => n;\n(ZeroParadox.Motion.ofFun g).FanIn 0 ∧\n  (∀ (y : ℕ), ¬∀ (a : ℕ), (ZeroParadox.Motion.ofFun g).step a y → a = y) ∧\n    ∀ (y : ℕ), ¬∀ (b : ℕ), (ZeroParadox.Motion.ofFun g).step y b → b = y",
@@ -502236,6 +503260,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8d5e325e-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "the first projection from pairs of naturals to naturals is a surjective additive map which sends the nonzero pair (0, 1) to 0, yet no nonzero natural has a negative. So a quotient of a monoid that merges something into zero need not give a nonzero element with a negative.",
+          "decl": "example@L140",
+          "elaborated_type": "Function.Surjective ⇑(AddMonoidHom.fst ℕ ℕ) ∧ (AddMonoidHom.fst ℕ ℕ) (0, 1) = 0 ∧ ¬ZeroParadox.TwoZeros.Reentered ℕ",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "f13cee70-98f2-53ad-98b0-25b616132f37",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 140,
+          "line_sha256": "b7954eb18b39abae99e27295da75ced327ef06fe883fb66d74edc6c59e2fc65a",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "Total selectors for all Prop-valued relations on the conatural numbers NInf imply weak excluded middle.",
@@ -506780,6 +507820,22 @@
           "registry_id": "6993d3c5-0920-4a1f-94a6-4e6dfdb478b4",
           "registry_id_reason": null,
           "run_id": "rc-8edea4ab-DIEP3-2026-11-19"
+        },
+        {
+          "blind_reading": "the orbit of 0 under o to omega^o on the ordinals has a reading with values 0, 1 and epsilon-zero at 0, 1 and infinity.",
+          "decl": "example@L1250",
+          "elaborated_type": "∃ h, ZeroParadox.lmReads (fun o => Ordinal.omega0 ^ o) 0 h ∧ h ↑0 = 0 ∧ h ↑1 = 1 ∧ h OnePoint.infty = ZeroParadox.epsilonZero",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "f38d51b2-2406-59d4-b184-a49573e559f0",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1250,
+          "line_sha256": "54795376869e43245d0769c0867f6e2b22896add939b01cdec97e25127691eb1",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "Every motion has a lax morphism to the terminal-ish Unit motion; a strict one exists iff the source partial map is total.",
@@ -524254,6 +525310,22 @@
           "run_id": "rc-0823929e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "in any space, for a different from b and from c, some map has a reading with values a, b, c at 0, 1, infinity.",
+          "decl": "example@L1274",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {a b c : X}, a ≠ b → a ≠ c → ∃ f h, ZeroParadox.lmReads f a h ∧ h ↑0 = a ∧ h ↑1 = b ∧ h OnePoint.infty = c",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "fc3dc8be-eeab-51a7-a12e-653e058ebe24",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 1274,
+          "line_sha256": "bc79eca615ea02a444a6b763b6d79bc2203e41b13160fe5e4a1460313066a0c6",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
+        },
+        {
           "blind_reading": "That Galois connection is a Galois insertion (det after complement is the identity).",
           "decl": "ZeroParadox.NInf.det_gi",
           "elaborated_type": "GaloisInsertion (⇑OrderDual.toDual ∘ ZeroParadox.NInf.det)\n  (ZeroParadox.NInf.negS ∘ ⇑OrderDual.ofDual)",
@@ -526366,6 +527438,22 @@
           "run_id": "rc-197f20e6-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "definition. The original zero of R, as a point of R with a new zero adjoined. []",
+          "decl": "ZeroParadox.TwoZeros.oldZero",
+          "elaborated_type": "(R : Type u_2) → [Zero R] → WithZero R",
+          "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+          "id": "fd3ba16e-0b86-5167-afe3-2c6d1d81b0b9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 39,
+          "line_sha256": "46f0414edd1702116743f460a483861d6b7d2eb243ac6590fc27d678ca300502",
+          "path": "ZeroParadox/Algebra/TwoZeros.lean",
+          "registry_id": "bf012be6-21b6-4739-95aa-32a6b1f8039a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
+        },
+        {
           "blind_reading": "larger of two comparable elements, top for an incomparable pair. [propext]",
           "decl": "ZeroParadox.PentagonN5.join",
           "elaborated_type": "ZeroParadox.PentagonN5 → ZeroParadox.PentagonN5 → ZeroParadox.PentagonN5",
@@ -526540,6 +527628,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B23-2026-11-16"
+        },
+        {
+          "blind_reading": "for H normal and f an endomorphism, the relation that f induces on the quotient takes the zero class to some nonzero class exactly when f does not map H into H. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ForgetConfirm.zero_class_leaves_iff",
+          "elaborated_type": "∀ {G : Type u_1} [inst : AddGroup G] (H : AddSubgroup G) [inst_1 : H.Normal] (f : G →+ G), (∃ d, d ≠ 0 ∧ Relation.Map (fun x y => y = f x) (⇑(QuotientAddGroup.mk' H)) (⇑(QuotientAddGroup.mk' H)) 0 d) ↔ ¬H ≤ AddSubgroup.comap f H",
+          "git_blob_id": "fdd5995d8c567554c0d09c7a4a15478a7e9b3827",
+          "id": "fd4818cb-3acb-5593-b422-51788690595f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 419,
+          "line_sha256": "2c0608a2c528c9fd9c86be69ed33bc20435ebe1252c7729ebcb7b65878b25207",
+          "path": "ZeroParadox/Information/ForgetConfirm.lean",
+          "registry_id": "dcbf974f-12db-4501-b8fa-c34895fd2e40",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1"
         },
         {
           "blind_reading": "The all-false sequence has infinite first-success time.",
@@ -531308,6 +532412,22 @@
           "registry_id": "68d55135-e681-4f54-b3ce-f77e217636c6",
           "registry_id_reason": null,
           "run_id": "rc-69e06b50-Occurrence-2026-11-21"
+        },
+        {
+          "blind_reading": "h reads the orbit of x under f when h is continuous on the one-point compactification of the naturals, h(0) = x, and h carries the successor (fixing infinity) to f. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.lmReads",
+          "elaborated_type": "{X : Type u_1} → [TopologicalSpace X] → (X → X) → X → (OnePoint ℕ → X) → Prop",
+          "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+          "id": "ff85dab4-d12a-581a-83d9-6d97faca7076",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 1185,
+          "line_sha256": "6997667e2182dfeef46a24baef33ac438a8353d8b18cd2f1e7d135cbfa3da6d9",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "registry_id": "fa9a92c2-dc56-45e2-9c2e-23ca21c4605e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2"
         },
         {
           "blind_reading": "The trivial character is translation invariant.",
@@ -540075,6 +541195,72 @@
           "registry_id_reason": "prose location (docstring or section text), not a declaration",
           "run_id": "gate-reconstruct-2026-12-29-b11-wheel-r1",
           "signature": "ZeroParadox.WheelMotions.double_differ_iff_stable : ∀ {K : Type u_1} [inst : CommRing K] {S : Submonoid K}, (∀ (a : K), a ∈ S ↔ a ≠ 0) → (∀ (a b : K), a ≠ 0 → a * b = 0 → b = 0) → 1 + 1 ≠ 0 → ((∀ (x : ZeroParadox.WheelFrac S), ZeroParadox.Wheel.wadd x x ≠ ZeroParadox.WheelMotions.scale (1 + 1) x → x = ZeroParadox.wheelInf) ↔ ∀ (b : K), ¬¬b = 0 → b = 0) [propext, Quot.sound]"
+        },
+        {
+          "decl": "zpExample_L1321 (anonymous example, line 1321)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e8ea6d85467d1c9d1faef659f7bdfa2dbbc8607ce3dff9974eab0cc85cffeb28",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-29. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "3efba769e94c9f79c38be91da272092d9c3070e755ee176f2d79046dee4f6bc4",
+              "reason": "accepted by the caller and fixed in commit 11a21cc3; the file's new bytes get their own reading in round 2 (gate-reconstruct-2026-12-29-b12-fix-r2).",
+              "utc": "2026-12-29T21:28:17+00:00"
+            }
+          ],
+          "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+          "id": "gate-reconstruct-2026-12-29-b12-counter-r1#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "part of the sentence is not in the cited type. The type of the last example gives the start and h ∞ = ∞, not h 1 = 1. The value is true and follows from lm_reads_nat (P3, exit 0). The table row in LimitMotion.md line 63 makes the same attribution; its second citation, real_addOne_both_ways, does not state a first step either. ORDINARY.",
+          "line": 1263,
+          "line_sha256": "e8ea6d85467d1c9d1faef659f7bdfa2dbbc8607ce3dff9974eab0cc85cffeb28",
+          "path": "ZeroParadox/Multihomed/LimitMotion.lean",
+          "prose": "The two examples above and the last one below fill them with 0, 1, ε₀ of `Ordinal`; with `1`, `c`, `0` of a normed field; and with `0`, `1` of `ℝ` and the point `∞` of `OnePoint ℝ`.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1",
+          "signature": "zpExample_L1321 (anonymous example, line 1321) : anonymous example or several declarations; types under their own decl lines "
+        },
+        {
+          "decl": "zpExample_L1244 (anonymous example, line 1244)",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e6b4538ca3cd054a071902d1e2e6a56da5002964f51e9a6bc08605353dbb28b2",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-29. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "5a03f538ce3702a38daacb5eebb36b7f0ed9b6eea15b64a60a4799e1ed2dfae3",
+              "reason": "accepted by the caller and fixed in commit 11a21cc3; the file's new bytes get their own reading in round 2 (gate-reconstruct-2026-12-29-b12-fix-r2).",
+              "utc": "2026-12-29T21:28:17+00:00"
+            }
+          ],
+          "git_blob_id": "71cb2b3b34d621ab3ad1646c703d25e5b60114f4",
+          "id": "gate-reconstruct-2026-12-29-b12-counter-r1#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "uniqueness implied, only existence in the cited type. The example is an existence statement. That there is one such map is true (P3 proves ∃! from lm_existsUnique_reads_iff), but the line does not cite that theorem. The same reading, 'such an h sends', heads the examples at LimitMotion.lean 1242 and 1253. ORDINARY.",
+          "line": 199,
+          "line_sha256": "e6b4538ca3cd054a071902d1e2e6a56da5002964f51e9a6bc08605353dbb28b2",
+          "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean",
+          "prose": "the continuous map out of `OnePoint ℕ` that starts at 0 of `Ordinal` and carries add one to ω^· sends the last point of `OnePoint ℕ` to ε₀ of `Ordinal` (an `example`, ...)",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1",
+          "signature": "zpExample_L1244 (anonymous example, line 1244) : anonymous example or several declarations; types under their own decl lines "
         },
         {
           "decl": "example@L255",
@@ -585605,6 +586791,114 @@
           "run_id": "gate-reconstruct-2026-12-29-b11-fix-r2",
           "skipped": [],
           "started_utc": "2026-12-29T18:10:06+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "c7eed96994e8f920d2988eefbf36b5dcb5fd93f4",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "9d6bd48a2e55a6cb59ddd96b209277a55602c809",
+              "path": "ZeroParadox/Algebra/TwoZeros.lean"
+            },
+            {
+              "git_blob_id": "fdd5995d8c567554c0d09c7a4a15478a7e9b3827",
+              "path": "ZeroParadox/Information/ForgetConfirm.lean"
+            },
+            {
+              "git_blob_id": "98cecbd4c08286938ae0b1cc0632e29189f6e5ed",
+              "path": "ZeroParadox/Algebra/WheelMotions.lean"
+            },
+            {
+              "git_blob_id": "ddfbf7c630c3cf18808273aee751597cff080910",
+              "path": "ZeroParadox/Algebra/AdjoinedConverse.lean"
+            },
+            {
+              "git_blob_id": "f58ff6b55a759fa9279392b3da523c3d1f548f2c",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-29T21:28:16+00:00",
+          "line_sha256": "f7089af4ae7bd4201146f0a3b311f087b32dc868bd038d2fd76ea870f9da3f63",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "82192ce629e8c430f39356958dfc6b9644a9af53",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/82192ce629e8c430f39356958dfc6b9644a9af53.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-29-b12-zero-r1",
+          "skipped": [],
+          "started_utc": "2026-12-29T20:59:26+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "c7eed96994e8f920d2988eefbf36b5dcb5fd93f4",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "27d0fa363b6db06b823c7fa2964b1e1836227fde",
+              "path": "ZeroParadox/Multihomed/LimitMotion.lean"
+            },
+            {
+              "git_blob_id": "71cb2b3b34d621ab3ad1646c703d25e5b60114f4",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "f58ff6b55a759fa9279392b3da523c3d1f548f2c",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-29T21:28:17+00:00",
+          "line_sha256": "592e9f52156327579a7324f8d1f8024039d91a513b3dc4927ae185145cd4edfb",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "804d024a9176c4c2c35414480934484b716261d3",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/804d024a9176c4c2c35414480934484b716261d3.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1",
+          "skipped": [],
+          "started_utc": "2026-12-29T20:59:27+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "11a21cc34f9ab4d3de9599c5815af75ad9169b53",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "3a50fe8e0334d9e24f021d225e8d3f8ddc915aae",
+              "path": "ZeroParadox/Algebra/TwoZeros.lean"
+            },
+            {
+              "git_blob_id": "70d0531a8fce8ddf2cb1c6e345447625ef2e5a3f",
+              "path": "ZeroParadox/Multihomed/LimitMotion.lean"
+            },
+            {
+              "git_blob_id": "f69e9dcac66bb9b60413dfd1ec80bb07a418d8ff",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "d50d165f27e287427dc7ae37be436b54b4e364ee",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-29T21:36:59+00:00",
+          "line_sha256": "83d92016303f8f966aeb97db5924df51e0eaf511b928282640acc617400e34b6",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "677c8e1efa183e6439938c2660cdc5f4d35debfd",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/677c8e1efa183e6439938c2660cdc5f4d35debfd.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2",
+          "skipped": [],
+          "started_utc": "2026-12-29T21:26:47+00:00"
         }
       ],
       "schema_version": "1"
@@ -586285,8 +587579,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8392,
-        "files": 332
+        "declarations": 8421,
+        "files": 333
       },
       "entries": [
         {
@@ -601245,6 +602539,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0c39c34f-ba4b-4ccf-8574-53de02a94d7b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.withZero_zero",
+            "short": "withZero_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.withZero_zero",
+            "short": "withZero_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0c3ac611-4323-43bf-81d1-93713d59091f",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -608228,6 +609559,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "11a07f53-4777-4665-ad6f-9cabfba1e6b7",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.exchange_add",
+            "short": "exchange_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.exchange_add",
+            "short": "exchange_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "11b5e741-f091-4d09-9021-489e1508e003",
           "new": {
             "file": "ZeroParadox/Algebra/TwoZeros.lean",
@@ -610792,6 +612160,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1384c46c-ab71-4735-9581-35b43ab3fd04",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.coe_add_eq_iff",
+            "short": "coe_add_eq_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.coe_add_eq_iff",
+            "short": "coe_add_eq_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "138cc2d3-7d90-4a9a-963f-d0f81d130be0",
           "new": {
             "file": "ZeroParadox/Valuation/PricedPadicInterface.lean",
@@ -612569,6 +613974,43 @@
             ]
           },
           "reason": "Landing 2026-12-09: HistoryAlphabet § II (branching iff any two-element type embeds; literal converse axiom-free), HistoryTip.lean (tip vs play square through σ ∘ reverse, retract, one route per word), HistoryReverse.lean (reversal: prefix ≃r suffix, strict iso to the stack tree, any two policies isomorphic by relabelling).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "14dc2b49-c685-4851-b63c-b03b477af5ed",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.add_opow_eq_iff",
+            "short": "add_opow_eq_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.add_opow_eq_iff",
+            "short": "add_opow_eq_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -620796,6 +622238,43 @@
             ]
           },
           "reason": "One flip exchanging two dyadic solenoids in the 3-sphere (TwoSolenoids.lean, 2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1bf2b947-f155-4770-8279-2256e4240727",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.exists_split",
+            "short": "exists_split"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.exists_split",
+            "short": "exists_split",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637265,6 +638744,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2a2343fc-1af3-47a1-b5c8-4b1de30c5394",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter_ordinal",
+            "short": "mem_derivedIter_ordinal"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter_ordinal",
+            "short": "mem_derivedIter_ordinal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2a23ef7f-c7e2-453f-8521-111f8d736db6",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -648184,6 +649700,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3343a740-82f8-45e2-a78b-63c6f581c922",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.zero_iff_not_reentered",
+            "short": "zero_iff_not_reentered"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.zero_iff_not_reentered",
+            "short": "zero_iff_not_reentered",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "335392dc-896e-4d5e-ac98-679e06e68dc3",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -650539,6 +652092,43 @@
             ]
           },
           "reason": "New experimental files ZeroParadox/Information/BrudnoBridge.lean (trials and MLRandom bridged to Milovanov's kolmogorov-complexity-lean, citing his Brudno and Levin-Schnorr theorems) and ZeroParadox/Information/SnapEpsilonZero.lean (snap_of_firstStep_MLRandom instantiated on WithBot Ordinal and on EpsilonOrZero, with an order isomorphism between them).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "356b9d97-0a07-41cf-9e27-974be1d15724",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.IsSumIndecomposable",
+            "short": "IsSumIndecomposable"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.IsSumIndecomposable",
+            "short": "IsSumIndecomposable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -682675,6 +684265,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "504ae95b-69d7-4d2d-ba7c-27a772701371",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.lastPointFixed_iff_opow",
+            "short": "lastPointFixed_iff_opow"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.lastPointFixed_iff_opow",
+            "short": "lastPointFixed_iff_opow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "504e1f98-5d74-446a-89e6-10223c5159b4",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -686385,6 +688012,43 @@
             ]
           },
           "reason": "Dial § XIV (Tim 2026-11-28): zooming out on the 2-adic tower ZMod (2^(n+1)) -> ZMod (2^n) is a coarse-graining observer; lumping, reversibility and the arrow erased only at the last zoom.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "536eff03-f72e-4cfa-be37-7a65afe2a3d2",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.not_lastPointFixed_one",
+            "short": "not_lastPointFixed_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.not_lastPointFixed_one",
+            "short": "not_lastPointFixed_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -713995,6 +715659,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6ac044fc-6b6f-43e1-b5fd-366ccb5aceca",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.lastPointFixed_opow",
+            "short": "lastPointFixed_opow"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.lastPointFixed_opow",
+            "short": "lastPointFixed_opow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6ae1332f-6db7-4970-ba59-31f62807002d",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -714804,6 +716505,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6b7a23f0-c575-484c-98d1-ca47e6412dbf",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.lastPointFixed_iff",
+            "short": "lastPointFixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.lastPointFixed_iff",
+            "short": "lastPointFixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -740379,6 +742117,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "81ab6248-d9d9-4e45-9c12-9e7aab4b46e0",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.withTop_ordinal_iff",
+            "short": "withTop_ordinal_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.withTop_ordinal_iff",
+            "short": "withTop_ordinal_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "81ac3705-4bd4-4c91-b6ec-a75e86b1aa89",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -745922,6 +747697,43 @@
             "role": []
           },
           "reason": "BottomUndecidable: the keystone cost lands at DecidableEq (wem_of_decidableEq_glue); self-containment shown ORTHOGONAL to it (same self-map on Glue p and Bool), refuting the exciting form of the bottom-undecidability conjecture",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "86701ce7-2ea5-4012-821a-23336f9393ee",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter_openEmbedding",
+            "short": "mem_derivedIter_openEmbedding"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter_openEmbedding",
+            "short": "mem_derivedIter_openEmbedding",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -753710,6 +755522,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8dbdfc17-35a7-44a3-962a-5628528f5f9f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.serves_as_top_iff",
+            "short": "serves_as_top_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.serves_as_top_iff",
+            "short": "serves_as_top_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -767933,6 +769782,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9888cda2-2c65-42c6-bd51-e9d72cb427cb",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.accPt_multiples",
+            "short": "accPt_multiples"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.accPt_multiples",
+            "short": "accPt_multiples",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "988bd772-a6dd-4eda-94d0-17a11a42dd25",
           "new": {
             "file": "ZeroParadox/Ordinal/Incompleteness.lean",
@@ -770481,6 +772367,43 @@
             ]
           },
           "reason": "Hyperset/die round-1 fold-in: node-count poles of pruning, fixed-point characterisation, upLowers_reverse",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9a8fbcd3-5334-4d38-ae28-de70debba316",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.group_not",
+            "short": "group_not"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.group_not",
+            "short": "group_not",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -779179,6 +781102,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a16724f2-4daf-4149-9f03-2147e5a0137f",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.lastPoint_moved",
+            "short": "lastPoint_moved"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.lastPoint_moved",
+            "short": "lastPoint_moved",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a18635f2-0c7c-4b58-b8e4-c61293287aca",
           "new": {
             "file": "ZeroParadox/Valuation/HenonTwo.lean",
@@ -782013,6 +783973,43 @@
             ]
           },
           "reason": "Die v2 carry: nucleus bridge at a meet-semilattice (landing-inclusion iff, the bare-Ordinal member toNucleus ordinalTowerMotion = snapNucleus with its three hypotheses), and the Arrives converse under a step at every point other than y",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a484e06c-5695-4106-9be9-e6d8b00c8ba8",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.nat_iff",
+            "short": "nat_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.nat_iff",
+            "short": "nat_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -789687,6 +791684,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "ab0cd737-0d01-438b-93bb-cc03d87d8800",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.topIso_top",
+            "short": "topIso_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.topIso_top",
+            "short": "topIso_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "ab112765-a528-48de-be3a-54b5d80541a0",
           "new": {
@@ -795144,6 +797178,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "af4efa68-d481-46ae-8728-b759747533a5",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.ordinal_iff",
+            "short": "ordinal_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.ordinal_iff",
+            "short": "ordinal_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "af5642a3-a572-493c-8990-9f37dcc38fba",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -796732,6 +798803,43 @@
             ]
           },
           "reason": "FinSuppHaar.lean (ruling 130 item 3, 2026-11-28): a probability measure on N -> Bool preserved by every finitely supported xor translation, or by every single-coordinate flip, is preserved by every translation and equals fairTape; iff forms.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b061fef9-9806-40d3-b4c8-0ff6cbe907a6",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.topIso",
+            "short": "topIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.topIso",
+            "short": "topIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -802920,6 +805028,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b5a2ce28-4b73-4ec0-b10a-42f20db8c571",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.topIso_coe",
+            "short": "topIso_coe"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.topIso_coe",
+            "short": "topIso_coe",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -823450,6 +825595,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c61bbdfd-4b40-4736-986b-7798d4c303cc",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.swap_clopen",
+            "short": "swap_clopen"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.swap_clopen",
+            "short": "swap_clopen",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c61c249e-4367-4ee3-98a3-b844098f3a5a",
           "new": {
             "file": "ZeroParadox/Information/WalshCoin.lean",
@@ -837566,6 +839748,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d196b39c-d4db-46e0-8111-8086c80d4011",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter",
+            "short": "mem_derivedIter"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter",
+            "short": "mem_derivedIter",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d19e46ec-7078-47cf-8c45-d7f86aa9db74",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -839766,6 +841985,43 @@
             ]
           },
           "reason": "Gate round 1 fixes: rename never_repeats to seq_ne_succ (F1 bedrock), land no_zpcat_top/no_zpcat_int (F2 bedrock) and freeNat_not_finite (F8).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d32b6351-91a7-4405-89b9-7b96ad408952",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.iff_others_closed",
+            "short": "iff_others_closed"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.iff_others_closed",
+            "short": "iff_others_closed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -866959,6 +869215,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e86a5bc5-1145-45f8-84ab-f55f8ed68430",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.derivedIter",
+            "short": "derivedIter"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.derivedIter",
+            "short": "derivedIter",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e86cb8c4-4b40-4ea7-a802-26bbf5571678",
           "new": {
             "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
@@ -867506,6 +869799,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8c727e4-9ad8-46e4-9860-13ae9551f6d5",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.ordinal_iff_isPrincipal",
+            "short": "ordinal_iff_isPrincipal"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.ordinal_iff_isPrincipal",
+            "short": "ordinal_iff_isPrincipal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -877293,6 +879623,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/WalshTensor.lean: real functions on depth-n binary words = n-fold tensor power of Fin 2 -> R (PiTensorProduct.ofFinsuppEquiv'); Walsh products and word indicators are pure tensors; level-wise Hadamard = n-fold Kronecker power; words = depth-n tree vertices and, read as residues mod 2^n, carry walshCellBasis to pure tensors; Bell-indicator control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f09f445f-03cd-4453-8335-9eaf43edec2b",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.LastPointFixed",
+            "short": "LastPointFixed"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.LastPointFixed",
+            "short": "LastPointFixed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null

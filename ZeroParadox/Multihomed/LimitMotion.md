@@ -48,6 +48,7 @@ its orbit where that orbit converges, and is undefined elsewhere. `limitMotion g
   the identity has no limit sink (`lm_id_no_sink`).
 - § VII. `0` of `ℚ_[2]` under doubling, in one statement: it steps only to itself, in the reversed motion too, and has the least norm; and it is
   the limit of points that are never `0`, with `cxQ2 0` the supremum of `cxQ2` along them and the greatest value of `cxQ2` (`q2_zero_min_eq_max`).
+  Here `cxQ2 : ℚ_[2] → ℕ∞` is `⊤` at `0` and elsewhere the 2-adic valuation, a negative one counted as 0 (`ZeroParadox/Valuation/InfinitudeFloor.lean`).
 - § VIII. The role `PinnedLimit` (`ZeroParadox/Die.lean` § XXIV) on `OnePoint ℚ_[2]`: under a scaling by `c ≠ 0` no point has it, in either of the
   two orders by size (`lm_sphere_pinnedLimit_empty`); `PinnedLimitAbove` is held by `0` along a doubling orbit and by `∞` along a halving orbit
   (`lm_sphere_dbl_pinnedLimitAbove`, `lm_sphere_hlv_pinnedLimitAbove`), each in its own order and from `x ≠ 0`.
