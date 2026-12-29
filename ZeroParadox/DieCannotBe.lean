@@ -2506,19 +2506,19 @@ example : (ZeroParadox.Motion.ofFun (Inv.inv : ℚ → ℚ)).SelfOnlyAt 0 :=
 #check @ZeroParadox.TwoZeros.addAtInf_ne              -- Statement: read from infinity, no step ends at the new infinity; from zero's side none ends at the new zero (`addAtZero_ne`)
 -- Add one, times `c` and the reciprocal on the wheel of fractions of a commutative ring `K` at its nonzero elements
 -- (`ZeroParadox/Algebra/WheelMotions.lean`; its hypotheses on `K` are in each signature):
-#check @ZeroParadox.WheelMotions.common_fixed_iff         -- Statement: `0·/0` is the only element fixed by both add one and the reciprocal
-#check @ZeroParadox.WheelMotions.eq_bot_iff_of_map        -- Statement: for `c ≠ 0`, none of the three sends another element to `0·/0`; times `0` sends `/0` there (an `example`)
+#check @ZeroParadox.WheelMotions.common_fixed_iff         -- Statement: for every commutative ring and every `S`, `0·/0` is the only element fixed by both add one and the reciprocal
+#check @ZeroParadox.WheelMotions.eq_bot_iff_of_map        -- Statement: for `c` in `S`, none of the three sends another element to `0·/0`; times `0` sends `/0` there (an `example`)
 #check @ZeroParadox.WheelMotions.addOne_fixed_iff_discrete -- Statement: "every fixed point of add one is `/0` or `0·/0`" iff every element of `K` is `0` or not
 #check @ZeroParadox.WheelMotions.double_differ_iff_stable -- Statement: for `1 + 1 ≠ 0`, "wherever `x + x` and `x · (1 + 1)` differ, `x = /0`" iff `¬¬ b = 0` gives `b = 0` in `K`
 -- An additive group with an absorbing point, beside the same group with a new identity
 -- (`ZeroParadox/Algebra/AdjoinedConverse.lean`), one step adding any element:
 #check @ZeroParadox.AdjoinedConverse.errStep_converse     -- Statement: INVERSION: each step relation is the converse of the other, the extra points matched and the group fixed
-#check @ZeroParadox.AdjoinedConverse.no_unreversed_match  -- Statement: CONTROL: for a nontrivial group no bijection matches them without the reversal
+#check @ZeroParadox.AdjoinedConverse.no_unreversed_match  -- Statement: CONTROL: for a nontrivial group no injective map, so no bijection, matches them without the reversal
 #check @ZeroParadox.AdjoinedConverse.bothStep_exchange    -- Statement: with both points adjoined, exchanging them reverses the relation
 -- Multiply by `c`, then add `z` or nothing, on a ring with a new zero (`ZeroParadox/Algebra/StepSettings.lean`):
 #check @ZeroParadox.StepSettings.step_tfae                -- Statement: for left-regular `c`, the step is injective iff it fixes the new zero iff the new zero is in its range iff nothing is added
-#check @ZeroParadox.StepSettings.settings_comp            -- Statement: over `ℂ`, under composition sizes multiply, angles add, and "something was added" is an "or"
-#check @ZeroParadox.StepSettings.dist_step                -- Statement: distances are multiplied by the size of `c`, whatever is added; where a point goes is not decided by the size (two `example`s)
+#check @ZeroParadox.StepSettings.settings_comp            -- Statement: over `ℂ`, for nonzero multipliers, under composition sizes multiply, angles add, and "something was added" is an "or"
+#check @ZeroParadox.StepSettings.dist_step                -- Statement: on a normed field, distances are multiplied by the size of `c`, whatever is added; where a point goes is not decided by the size (two `example`s)
 -- The common meadow `ℚ_a` (Bergstra & Ponse, arXiv:1406.6878v4) on `Option ℚ`, ℚ with one adjoined point:
 #check @ZeroParadox.cm_inv_inv                   -- Statement: their (e13), `(x⁻¹)⁻¹ = x + 0·x⁻¹`, on the model
 #check @ZeroParadox.cm_a_selfOnly                -- Statement: under inversion, `a` steps only to itself
@@ -5868,8 +5868,8 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero -- Statement: along the steps `2 ^ k`, the orbit of `0` of `ℚ_[2]` under `rShift 1` tends to `0` of `ℚ_[2]`
 #check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_start -- Statement: for every `d` and `x` of `ℚ_[2]`, along the steps `2 ^ k` the orbit of `x` under `rShift d` tends to `x`
 #check @ZeroParadox.ThreeMotions.padic_addOne_both_ways -- Statement: both time directions of `x ↦ x + 1` on `OnePoint ℚ_[p]`, every prime `p`: from a point of `ℚ_[p]` neither tends to `∞`, and each tends to its start along the steps `p ^ k`; on `OnePoint ℝ` both tend to `∞` from every start (`real_addOne_both_ways`); wherever `1 ≠ 0`, `∞` is the only fixed point (`addOne_isFixedPt_iff`, `ZeroParadox/Multihomed/ThreeMotions.lean`)
-#check @ZeroParadox.ThreeMotions.scale_three_cases -- Statement: beside it, `×c` with `c ≠ 0`, `c ≠ 1` on `OnePoint K`, `K` nontrivially normed with compact closed balls: exactly `0` of `K` and `∞` are fixed; off norm 1 one attracts and the other repels, at norm 1 neither attracts and neither repels; the distance to `0` of `K` is kept iff `‖c‖ = 1` (`scale_norm_kept_iff`, any normed field); without compact balls, `scale_ends_normed`
-#check @ZeroParadox.ThreeMotions.addOne_slower -- Statement: over any normed field in which `‖n‖ → ∞` (`ℝ`: `real_addOne_slower`), from every start, in the coordinate `1/z`, both orbits of adding one approach `∞` more slowly than `c ^ n * x` approaches `0`, for every `‖c‖ < 1` and every `x` of the field of `c`; from `isLittleO_pow_of_ratio_tendsto`: ratios of norms tending to `L` rule out `O(c ^ n)` for `‖c‖ < L`
+#check @ZeroParadox.ThreeMotions.scale_three_cases -- Statement: beside it, `×c` with `c ≠ 0`, `c ≠ 1` on `OnePoint K`, `K` nontrivially normed with compact closed balls: exactly `0` of `K` and `∞` are fixed; off norm 1 one attracts and the other repels, at norm 1 neither attracts and neither repels; the distance to `0` of `K` is kept iff `‖c‖ = 1` (`scale_norm_kept_iff`, any normed field); without compact balls, that `0` of `K` attracts for `‖c‖ < 1`, and both halves for `1 < ‖c‖`, are `scale_ends_normed`
+#check @ZeroParadox.ThreeMotions.addOne_slower -- Statement: over any normed field in which `‖n‖ → ∞` (`ℝ`: `real_addOne_slower`), from every start in that field, in the coordinate `1/z`, both orbits of adding one approach `∞` more slowly than `c ^ n * x` approaches `0`, for every `‖c‖ < 1` and every `x` of the field of `c`; from `isLittleO_pow_of_ratio_tendsto`: ratios of norms tending to `L` rule out `O(c ^ n)` for `‖c‖ < L`
 #check @ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff -- Statement: for real `r ≠ 0`, `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
 #check @ZeroParadox.ThreeMotions.expGap_rate -- Statement: over `ℝ`, the gap `(1 + 1/n) ^ (n + 1) - (1 + 1/n) ^ n` divided by the orbit of 1 under `x ↦ x + 1`, read in the coordinate `1/z`, tends to `Real.exp 1`; the gap tends to 0 with ratios tending to 1, and is not `O(c ^ n)` for `‖c‖ < 1` (`expGap_slower`)
 #check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; for nonzero `x`, `d` with `v(x) ≠ v(d)`, `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)

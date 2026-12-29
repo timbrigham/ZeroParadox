@@ -27,7 +27,7 @@ In the last column, the first two rows are for `K` nontrivially normed with comp
 - § III. In the coordinate `w = 1/z`, adding one is `w ↦ w / (1 + w)`, with `-1` sent to `∞` (`addOne_from_infty`), and over `ℝ` the orbit of 1 is
   `1 / (n + 1)` (an `example`). If the ratios of the norms of successive terms tend to `L`, the sequence is not `O(c ^ n)` for any
   `‖c‖ < L`, and `c ^ n` is `o` of it (`isLittleO_pow_of_ratio_tendsto`; `isLittleO_pow_of_ratio_one` is the case `L = 1`). So over any
-  normed field in which `‖n‖` tends to infinity for natural `n`, from every start and in both time directions, adding one approaches `∞`, in the
+  normed field in which `‖n‖` tends to infinity for natural `n`, from every start in that field and in both time directions, adding one approaches `∞`, in the
   coordinate `1/z`, more slowly than any contracting multiplier approaches `0` of its field (`addOne_slower`; `real_addOne_slower` is the case `ℝ`).
 - § IV. For real `r ≠ 0` the point `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
   (`circle_ne_zero_re_eq_zero_iff`): a readout that is 0 where the point is not.
@@ -86,8 +86,11 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   the identity. For adding one over `ℚ_[p]` that is the return along the steps `p ^ k`, the only case used here. It does not hold for
   every elliptic map: `z ↦ -z` over `ℚ_[3]` (Controls). Y. M. He and C. Wu, "Basmajian's identity over non-Archimedean local fields",
   arXiv:2212.09992v2 (2024), p. 8, Proposition 3.2, restate it with credit.
+- `×c` and adding one over finite extensions of the p-adic numbers, by the size of `c`: S. Fan and L. Liao, arXiv:1401.1062v2, pp. 15-16.
 - North-south dynamics: A. Lonjou, P. Przytycki and C. Urech, arXiv:2307.01334v2, p. 11; what is theirs is in
   `ZeroParadox/Multihomed/ContractingMultiplierConj.md`, Sources.
+- Ratios tending to `L`. For series of nonzero real terms, the comparison is a step of the classical ratio test: V. Rayskin, arXiv:1804.10056v8, p. 5, inequality (1) in
+  the proof of Theorem 2.3. The form with `o` and `O` over a normed ring was not located as of 2026-12-29.
 - Ratios tending to 1. L. Hoessly and C. Mazza, "Stationary distributions and condensation in autocatalytic CRN",
   arXiv:1809.07361v4 (2019), p. 20, Remark 5.9: for positive real numbers `a_m` with ratios tending to 1 and every `α > 0`, some
   constant `C` has `C⁻¹ exp(-α m) ≤ a_m ≤ C exp(α m)`. The lower bound gives `isLittleO_pow_of_ratio_one` for such sequences. They

@@ -41,7 +41,7 @@ zero; the zero of `R` stays, as an ordinary element, `oldZero`. It is a semiring
     `addAtInf_neg_add`). It fixes everything it reaches (`addAtZero_zero_idem`). It sends both zeros to the old zero, and
     read from infinity both infinities to the old infinity (`addAtZero_zero_ends`). A single step fixes the old zero
     iff `s * a = 0` for some `s` in `S` (`addAtZero_oldZero_iff`).
-  - *Once from each side*, each of the four goes to the old one of its pole (`addAtInf_addAtZero_ends`). One side alone does not do this: it
+  - *The old zero, added once from each side*, sends each of the four to the old one of its pole (`addAtInf_addAtZero_ends`). One side alone does not do this: it
     fixes both ends of the other pole.
   - *Never entered.* No step ends at the new zero (`addAtZero_ne`), and read from infinity none ends at the new infinity
     (`addAtInf_ne`). This does not follow from the fixed points; it comes from `add_eq_zero_iff`.
@@ -53,9 +53,9 @@ from infinity (§ V). For `0` of `R` not in `S` the four are distinct, and `p` a
 `p` and keeps `b`, and the round trips keep `p`.
 
 `Reading:` the four elements of § IV are not the four corners of `ZeroParadox/Valuation/PoleCorners.lean`. Those are the four
-maps from `Pole` to itself; these are four points. There is a dictionary between the two (the last `example` of § V): an old end goes to a
+maps from `Pole` to itself; these are four points. There is a dictionary between the two (an `example` of § V): an old end goes to a
 constant map, a new end to one that can be undone. It is no evidence of a further link: any four points with a map that is its own inverse and fixes none, and
-a second map, commuting with it, that is its own square and has two values, match the same way.
+a second map, commuting with it, that is its own square and has two values, match the same way (an `example` beside it).
 
 ## Controls
 
@@ -93,9 +93,9 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   the results. § IV here takes a commutative semiring and a submonoid, works in the wheel, where the map keeps sums, products and
   reciprocals, and computes the fibres over the poles and over `0·/0` there.
 - § V. That adding fixes the infinities is one line from Carlström's axiom (4), 2001:11, printed p. 5. That `x + (-1)x` is an additive
-  idempotent is in the proof of Proposition 4.3 of arXiv:2411.12318, p. 7. The carrying of fixed points is Mathlib's `Function.IsFixedPt.map`. Over a field, on
-  the projective line, Proposition 684.323 of the chapter above has that a nonzero translation is not an automorphism. With one zero
-  and one infinity, over `ℚ_[2]`, the step read from infinity is `rLens` of `ZeroParadox/Valuation/RiemannSphere.lean`, the lower unipotent; that
+  idempotent is in the proof of Proposition 4.3 of arXiv:2411.12318, p. 7. The carrying of fixed points is Mathlib's `Function.IsFixedPt.map`. Over a field with a
+  new zero, on the projective line, Corollary 684.323 of the chapter above has that a nonzero translation is not an automorphism. With one zero
+  and one infinity, over `ℚ_[2]`, the step `addAtInf a` is `rLens (-a)` of `ZeroParadox/Valuation/RiemannSphere.lean`, the lower unipotent; that
   name fits here only by analogy, since `addAtInf a` is not onto (`addAtInf_ne`).
 - The dictionary with the maps of `Pole`. On two states every map is a permutation or a reset: K.-H. Zimmermann, arXiv:2010.16235, p. 22.
 - Two zeros with a reciprocal each, in a different arithmetic: L. S. Aouadene, "Mathematics from Observation: RA, KA, Two Zeros

@@ -1,4 +1,4 @@
--- three motions of `OnePoint K` side by side: `x ↦ c x` with `‖c‖ ≠ 1`, `x ↦ c x` with `‖c‖ = 1` and `c ≠ 1`, and `x ↦ x + 1`; their fixed points, which ends attract, and over `ℝ` how fast, with a gap around Euler's number that closes at the rate of adding one; the classification is known (Wang and Yang, arXiv:1512.01305v1, Proposition 3.3, over `ℂ_p`; credits in `ThreeMotions.md`).
+-- three motions of `OnePoint K` side by side: `x ↦ c x` with `‖c‖ ≠ 1`, `x ↦ c x` with `‖c‖ = 1` and `c ≠ 1`, and `x ↦ x + 1`; their fixed points, which ends attract, how fast adding one runs to `∞` where `‖n‖ → ∞` (over `ℝ`, for one), with a gap around Euler's number that closes at the rate of adding one; the classification is known (Wang and Yang, arXiv:1512.01305v1, Proposition 3.3, over `ℂ_p`; credits in `ThreeMotions.md`).
 import ZeroParadox.Multihomed.ContractingMultiplierConj
 import ZeroParadox.Multihomed.IterationCell
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -239,7 +239,7 @@ theorem q2_addOne_both_ways (x : ℚ_[2]) :
 
 end AddOne
 
-/-! ## § III. How fast, over `ℝ`: adding one read from `∞` -/
+/-! ## § III. How fast, where `‖n‖ → ∞`: adding one read from `∞` -/
 
 section Rate
 

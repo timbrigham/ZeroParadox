@@ -1,4 +1,4 @@
--- the maps `x ↦ c * x + z` on a ring `K` with a new zero (`WithZero K`), `c` in `K`, `z` in `WithZero K` (`z = 0`, the new zero: nothing is added). Three settings of such a step, over `ℂ`: the size of `c`, its angle, and whether anything was added. Under composition sizes multiply, angles add, and "something was added" is an "or", so it never cancels. For left-regular `c` the step is injective iff nothing was added. Distances on `K` are resized by the size of `c`, whatever is added; where a point goes is not decided by the size (controls).
+-- the maps `x ↦ c * x + z` on a ring `K` with a new zero (`WithZero K`), `c` in `K`, `z` in `WithZero K` (`z = 0`, the new zero: nothing is added). Three settings of such a step, over `ℂ`: the size of `c`, its angle, and whether anything was added. Under composition, for nonzero multipliers, sizes multiply, angles add, and "something was added" is an "or", so it never cancels. For left-regular `c` the step is injective iff nothing was added. On a normed field, distances are resized by the size of `c`, whatever is added; where a point goes is not decided by the size (controls).
 import ZeroParadox.Algebra.TwoZeros
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
@@ -143,7 +143,8 @@ end Ring
 
 /-! ## § III. The three settings over `ℂ` -/
 
-/-- `Statement:` under composition the sizes multiply, the angles add, and "something was added" is an "or". -/
+/-- `Statement:` for nonzero multipliers, under composition the sizes multiply, the angles add, and
+    "something was added" is an "or". -/
 theorem settings_comp {c c' : ℂ} (hc : c ≠ 0) (hc' : c' ≠ 0) (z z' : WithZero ℂ) :
     ‖c * c'‖ = ‖c‖ * ‖c'‖ ∧ ((c * c').arg : Real.Angle) = c.arg + c'.arg ∧
       ((c : WithZero ℂ) * z' + z ≠ 0 ↔ z ≠ 0 ∨ z' ≠ 0) :=

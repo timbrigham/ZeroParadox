@@ -627,6 +627,34 @@ example : ∃ e : Pole × Bool → (Pole → Pole), Function.Bijective e ∧
       exacts [Pole.cornerId_bijective.1, Pole.swap_bijective.1]
     · exact iff_of_true rfl fun h => Pole.noConfusion (@h .zero .infty rfl)
 
+-- Statement: CONTROL: the match is generic. Any four points match the marks the same way, given a map `s` that is
+-- its own inverse and fixes none, and a map `r` commuting with it, its own square, that moves some `a`.
+example {X : Type*} (s r : X → X) (hs : ∀ x, s (s x) = x) (hf : ∀ x, s x ≠ x) (hr : ∀ x, r (r x) = r x)
+    (hc : ∀ x, r (s x) = s (r x)) (a : X) (ha : r a ≠ a)
+    (hX : ∀ x, x = a ∨ x = s a ∨ x = r a ∨ x = s (r a)) :
+    ∃ e : Pole × Bool → X, Function.Bijective e ∧ (∀ x, e (Pole.swap x.1, x.2) = s (e x)) ∧
+      ∀ x, e (x.1, true) = r (e x) := by
+  let e : Pole × Bool → X := fun x =>
+    match x with
+    | (.zero, false) => a
+    | (.infty, false) => s a
+    | (.zero, true) => r a
+    | (.infty, true) => s (r a)
+  have h1 : r a ≠ s a := fun h => hf (r a) (by rw [← hc, ← h, hr])
+  have h2 : s (r a) ≠ a := fun h => h1 (by rw [← h, hs, h])
+  have h3 : s (r a) ≠ s a := fun h => ha (by rw [← hs (r a), h, hs])
+  refine ⟨e, ⟨?_, fun x => ?_⟩, ?_, ?_⟩
+  · rintro ⟨p, b⟩ ⟨q, c⟩ h
+    cases p <;> cases b <;> cases q <;> cases c <;> first
+      | rfl
+      | (exfalso; revert h; simp only [e]; first
+          | exact hf _ | exact (hf _).symm | exact ha | exact ha.symm | exact h1 | exact h1.symm
+          | exact h2 | exact h2.symm | exact h3 | exact h3.symm)
+  · rcases hX x with rfl | rfl | rfl | rfl
+    exacts [⟨(.zero, false), rfl⟩, ⟨(.infty, false), rfl⟩, ⟨(.zero, true), rfl⟩, ⟨(.infty, true), rfl⟩]
+  · rintro ⟨p, b⟩; cases p <;> cases b <;> simp [e, Pole.swap, hs]
+  · rintro ⟨p, b⟩; cases p <;> cases b <;> simp [e, hr, hc]
+
 end Adding
 
 end ZeroParadox.TwoZeros

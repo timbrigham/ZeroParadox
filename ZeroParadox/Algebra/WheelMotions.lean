@@ -1,4 +1,4 @@
--- three maps on the wheel of fractions of a commutative ring at its nonzero elements: add one, times `c`, reciprocal. `0·/0` is the only element fixed by both add one and the reciprocal, and for `c ≠ 0` none of the three sends another element to it. What a test for zero costs: "every fixed point of add one is `/0` or `0·/0`" holds iff every element is zero or not, and "wherever `x + x` and `2x` differ, `x = /0`" iff equality with zero is stable. No `Classical.choice`.
+-- three maps on the wheel of fractions of a commutative ring at a submonoid `S`: add one, times `c`, reciprocal. For every `S`, `0·/0` is the only element fixed by both add one and the reciprocal, and for `c` in `S` none of the three sends another element to it. What a test for zero costs, with `S` the nonzero elements: "every fixed point of add one is `/0` or `0·/0`" holds iff every element is zero or not, and, for `1 + 1 ≠ 0`, "wherever `x + x` and `2x` differ, `x = /0`" iff equality with zero is stable. No `Classical.choice`.
 import ZeroParadox.Algebra.WheelFrac
 
 /-!
@@ -12,7 +12,7 @@ A ZP-J wheel sub-file. See the Engineer's Take in `ZeroParadox/Algebra/Wheel.lea
 
 ## Formal Overview (AI-assisted)
 
-`S` is the nonzero elements of `K` (`hS`); `hc`: a nonzero factor cancels; `hr`: a square is zero only at zero.
+Where assumed: `S` is the nonzero elements of `K` (`hS`); a nonzero factor cancels (`hc`); a square is zero only at zero (`hr`).
 With excluded middle both sides of each equivalence of § III hold: see the PurityCheck and `WheelMotions.md`.
 -/
 
@@ -40,9 +40,8 @@ theorem scale_mk (c a b : K) : scale c (mk S (a, b)) = mk S (a * c, b) := by
   show mk S (a * c, b * 1) = _
   rw [mul_one]
 
-/-- `Statement:` `[a, b] = 0·/0` iff `a = 0` and `b = 0`. -/
-theorem mk_eq_bot_iff (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0) (a b : K) :
-    mk S (a, b) = wheelBot ↔ a = 0 ∧ b = 0 := by
+/-- `Statement:` for every `S`, `[a, b] = 0·/0` iff some `s` of `S` has `s * a = 0` and `s * b = 0`. -/
+theorem mk_eq_bot_iff_exists (a b : K) : mk S (a, b) = wheelBot ↔ ∃ s ∈ S, s * a = 0 ∧ s * b = 0 := by
   have e : (wheelBot : WheelFrac S) = mk S (0, 0) := by
     show mk S (0 * 1, 1 * 0) = _
     rw [zero_mul, mul_zero]
@@ -50,8 +49,17 @@ theorem mk_eq_bot_iff (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠
   constructor
   · intro h
     obtain ⟨s, hs, t, _, h1, h2⟩ := Quotient.exact h
-    exact ⟨hc _ _ ((hS s).1 hs) (h1.trans (mul_zero t)), hc _ _ ((hS s).1 hs) (h2.trans (mul_zero t))⟩
-  · rintro ⟨rfl, rfl⟩; rfl
+    exact ⟨s, hs, h1.trans (mul_zero t), h2.trans (mul_zero t)⟩
+  · rintro ⟨s, hs, h1, h2⟩
+    exact Quotient.sound ⟨s, hs, s, hs, h1.trans (mul_zero s).symm, h2.trans (mul_zero s).symm⟩
+
+/-- `Statement:` `[a, b] = 0·/0` iff `a = 0` and `b = 0`. -/
+theorem mk_eq_bot_iff (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0) (a b : K) :
+    mk S (a, b) = wheelBot ↔ a = 0 ∧ b = 0 := by
+  rw [mk_eq_bot_iff_exists]
+  constructor
+  · rintro ⟨s, hs, h1, h2⟩; exact ⟨hc _ _ ((hS s).1 hs) h1, hc _ _ ((hS s).1 hs) h2⟩
+  · rintro ⟨rfl, rfl⟩; exact ⟨1, S.one_mem, mul_zero _, mul_zero _⟩
 
 /-- `Statement:` `[a, b] = /0` iff `a ≠ 0` and `b = 0`. -/
 theorem mk_eq_inf_iff (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0) (a b : K) :
@@ -82,41 +90,50 @@ theorem den_eq_zero (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠ 0
     rw [← mul_assoc]; exact left_eq_add.1 (e1.trans e2).symm
   exact hr b (hc _ _ ((hS s).1 hs) e)
 
-/-- `Statement:` `0·/0` is the only element fixed by both add one and the reciprocal. -/
-theorem common_fixed_iff (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0)
-    (hr : ∀ b : K, b * b = 0 → b = 0) (x : WheelFrac S) :
-    (addOne x = x ∧ Wheel.winv x = x) ↔ x = wheelBot := by
+/-- `Statement:` for every `S`, `0·/0` is the only element fixed by both add one and the reciprocal. -/
+theorem common_fixed_iff (x : WheelFrac S) : (addOne x = x ∧ Wheel.winv x = x) ↔ x = wheelBot := by
   induction x using Quotient.inductionOn with
   | _ p =>
     obtain ⟨a, b⟩ := p
     change (addOne (mk S (a, b)) = mk S (a, b) ∧ mk S (b, a) = mk S (a, b)) ↔ mk S (a, b) = _
-    rw [mk_eq_bot_iff hS hc]
+    rw [mk_eq_bot_iff_exists, addOne_mk]
     constructor
     · rintro ⟨h, h'⟩
-      have hb := den_eq_zero hS hc hr h
-      subst hb
-      obtain ⟨s, hs, t, _, _, h2⟩ := Quotient.exact h'
-      exact ⟨hc _ _ ((hS s).1 hs) (h2.trans (mul_zero t)), rfl⟩
-    · rintro ⟨rfl, rfl⟩; exact ⟨by rw [addOne_mk, add_zero], rfl⟩
+      obtain ⟨s', hs', t', _, e1, e2⟩ := Quotient.exact h
+      obtain ⟨s, _, t, ht, e3, e4⟩ := Quotient.exact h'
+      replace e1 : s' * (a + b) = t' * a := e1
+      replace e2 : s' * b = t' * b := e2
+      replace e3 : s * b = t * a := e3
+      replace e4 : s * a = t * b := e4
+      have k : t * s' * b = 0 := by linear_combination t * e1 - s * e2 + (s' - t') * e3
+      exact ⟨t * (t * s'), S.mul_mem ht (S.mul_mem ht hs'), by linear_combination (-(t * s')) * e3 + s * k,
+        by linear_combination t * k⟩
+    · rintro ⟨s, hs, h1, h2⟩
+      refine ⟨Quotient.sound ⟨s, hs, s, hs, ?_, rfl⟩, Quotient.sound ⟨s, hs, s, hs, ?_, ?_⟩⟩
+      · show s * (a + b) = s * a; linear_combination h2
+      · show s * b = s * a; linear_combination h2 - h1
+      · show s * a = s * b; linear_combination h1 - h2
 
-/-- `Statement:` for `c ≠ 0`, none of add one, times `c`, reciprocal sends an element other than `0·/0`
-    to `0·/0`; each fixes `0·/0`. -/
-theorem eq_bot_iff_of_map (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0)
-    {c : K} (h0 : c ≠ 0) (x : WheelFrac S) : (addOne x = wheelBot ↔ x = wheelBot) ∧
+/-- `Statement:` for every `S` and `c` in `S`, none of add one, times `c`, reciprocal sends an element other than
+    `0·/0` to `0·/0`; each fixes `0·/0`. -/
+theorem eq_bot_iff_of_map {c : K} (hc : c ∈ S) (x : WheelFrac S) : (addOne x = wheelBot ↔ x = wheelBot) ∧
       (scale c x = wheelBot ↔ x = wheelBot) ∧ (Wheel.winv x = wheelBot ↔ x = wheelBot) := by
   induction x using Quotient.inductionOn with
   | _ p =>
     obtain ⟨a, b⟩ := p
     change (addOne (mk S (a, b)) = _ ↔ mk S (a, b) = _) ∧ (scale c (mk S (a, b)) = _ ↔ mk S (a, b) = _) ∧
       (mk S (b, a) = _ ↔ mk S (a, b) = _)
-    simp only [addOne_mk, scale_mk, mk_eq_bot_iff hS hc]
-    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, and_comm⟩
-    · rintro ⟨h, rfl⟩; exact ⟨(add_zero a).symm.trans h, rfl⟩
-    · rintro ⟨rfl, rfl⟩; exact ⟨add_zero _, rfl⟩
-    · rintro ⟨h, hb⟩; exact ⟨hc _ _ h0 ((mul_comm c a).trans h), hb⟩
-    · rintro ⟨rfl, hb⟩; exact ⟨zero_mul _, hb⟩
+    simp only [addOne_mk, scale_mk, mk_eq_bot_iff_exists]
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+    · rintro ⟨s, hs, h1, h2⟩; exact ⟨s, hs, by linear_combination h1 - h2, h2⟩
+    · rintro ⟨s, hs, h1, h2⟩; exact ⟨s, hs, by linear_combination h1 + h2, h2⟩
+    · rintro ⟨s, hs, h1, h2⟩
+      exact ⟨s * c, S.mul_mem hs hc, by linear_combination h1, by linear_combination c * h2⟩
+    · rintro ⟨s, hs, h1, h2⟩; exact ⟨s, hs, by linear_combination c * h1, h2⟩
+    · rintro ⟨s, hs, h1, h2⟩; exact ⟨s, hs, h2, h1⟩
+    · rintro ⟨s, hs, h1, h2⟩; exact ⟨s, hs, h2, h1⟩
 
--- Statement: CONTROL, `c ≠ 0` is used: times `0` sends `/0` to `0·/0`, for every `S`.
+-- Statement: CONTROL, the hypothesis on `c` is used: times `0` sends `/0` to `0·/0`, for every `S`.
 example : scale 0 (wheelInf : WheelFrac S) = wheelBot := by
   show mk S (1 * 0, 0 * 1) = mk S (0 * 1, 1 * 0)
   simp
@@ -137,8 +154,8 @@ theorem addOne_inf_bot : addOne (wheelInf : WheelFrac S) = wheelInf ∧
 
 /-- `Statement:` every fixed point of add one is `/0` or `0·/0`, iff every element of `K` is `0` or not
     (`K` is discrete). -/
-theorem addOne_fixed_iff_discrete (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0)
-    (hr : ∀ b : K, b * b = 0 → b = 0) :
+theorem addOne_fixed_iff_discrete (hS : ∀ a, a ∈ S ↔ a ≠ 0)
+    (hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0) :
     (∀ x : WheelFrac S, addOne x = x → x = wheelInf ∨ x = wheelBot) ↔ ∀ a : K, a = 0 ∨ a ≠ 0 := by
   constructor
   · intro H a
@@ -150,17 +167,18 @@ theorem addOne_fixed_iff_discrete (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a 
     | _ p =>
       obtain ⟨a, b⟩ := p
       intro h
-      have hb : b = 0 := den_eq_zero hS hc hr h
+      have hb : b = 0 := den_eq_zero hS hc (fun b hb => (H b).elim id fun hn => hc b b hn hb) h
       exact (H a).elim (fun ha => .inr ((mk_eq_bot_iff hS hc _ _).2 ⟨ha, hb⟩))
         fun ha => .inl ((mk_eq_inf_iff hS hc _ _).2 ⟨ha, hb⟩)
 
 /-- `Statement:` if `1 + 1 ≠ 0`, then `x + x` and `x · (1 + 1)` differ at `/0`. -/
-theorem double_inf_ne (hS : ∀ a, a ∈ S ↔ a ≠ 0) (hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0)
-    (h2 : (1 + 1 : K) ≠ 0) :
+theorem double_inf_ne (hS : ∀ a, a ∈ S ↔ a ≠ 0) (h2 : (1 + 1 : K) ≠ 0) :
     Wheel.wadd (wheelInf : WheelFrac S) wheelInf ≠ scale (1 + 1) wheelInf := by
   change mk S (1 * 0 + 1 * 0, 0 * 0) ≠ scale (1 + 1) (mk S (1, 0))
-  rw [scale_mk, (mk_eq_bot_iff hS hc _ _).2 ⟨by rw [mul_zero, add_zero], mul_zero 0⟩]
-  exact fun h => h2 (by rw [← one_mul (1 + 1 : K)]; exact ((mk_eq_bot_iff hS hc _ _).1 h.symm).1)
+  rw [scale_mk, (mk_eq_bot_iff_exists _ _).2 ⟨1, S.one_mem, by simp, by simp⟩]
+  intro h
+  obtain ⟨s, hs, h1, _⟩ := (mk_eq_bot_iff_exists _ _).1 h.symm
+  exact (hS _).1 (S.mul_mem hs ((hS _).2 h2)) (by rwa [one_mul] at h1)
 
 /-- `Statement:` let `1 + 1 ≠ 0`. Wherever `x + x` and `x · (1 + 1)` differ, `x = /0`; this holds iff
     `¬¬ b = 0` gives `b = 0` for every `b` of `K` (equality on `K` is stable). -/
@@ -172,7 +190,7 @@ theorem double_differ_iff_stable (hS : ∀ a, a ∈ S ↔ a ≠ 0)
   · intro H b hb
     refine ((mk_eq_inf_iff hS hc 1 b).1 (H (mk S (1, b)) fun h => hb fun h0 => ?_)).2
     subst h0
-    exact double_inf_ne hS hc h2 h
+    exact double_inf_ne hS h2 h
   · intro H x
     induction x using Quotient.inductionOn with
     | _ p =>
@@ -194,6 +212,13 @@ example (h2 : (1 + 1 : K) = 0) :
   change mk S (1 * 0 + 1 * 0, 0 * 0) = scale (1 + 1) (mk S (1, 0))
   rw [scale_mk, h2]; simp
 
+-- Statement: `hc` and `hr` both follow when equality with zero is stable.
+example (hS : ∀ a, a ∈ S ↔ a ≠ 0) (st : ∀ b : K, ¬¬ b = 0 → b = 0) :
+    (∀ a b : K, a ≠ 0 → a * b = 0 → b = 0) ∧ ∀ b : K, b * b = 0 → b = 0 :=
+  have hc : ∀ a b : K, a ≠ 0 → a * b = 0 → b = 0 := fun a b ha h =>
+    st b fun hb => (hS _).1 (S.mul_mem ((hS a).2 ha) ((hS b).2 hb)) h
+  ⟨hc, fun b h => st b fun hb => hb (hc b b hb h)⟩
+
 -- Statement: the hypotheses can be met: a nontrivial commutative ring in which `a * b = 0` gives `a = 0`
 -- or `b = 0` has such an `S`, and satisfies `hc` and `hr`.
 example (R : Type*) [CommRing R] [NoZeroDivisors R] [Nontrivial R] :
@@ -212,6 +237,7 @@ open ZeroParadox.WheelMotions
 #print axioms scale
 #print axioms addOne_mk
 #print axioms scale_mk
+#print axioms mk_eq_bot_iff_exists
 #print axioms mk_eq_bot_iff
 #print axioms mk_eq_inf_iff
 #print axioms den_eq_zero

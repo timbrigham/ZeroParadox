@@ -75,16 +75,20 @@ theorem errStep_converse [AddGroup G] (x y : Option G) :
     (errStep G).step y x ↔ (zeroStep G).step (swapPoint x) (swapPoint y) :=
   (errStep_iff y x).trans (zeroStep_iff (swapPoint x) (swapPoint y)).symm
 
-/-- `Statement:` for nontrivial `G` no bijection matches the two relations without the reversal. -/
-theorem no_unreversed_match [AddGroup G] [Nontrivial G] (e : Option G ≃ WithZero G) :
+/-- `Statement:` for nontrivial `G` no injective map, so no bijection, matches the two relations without the
+    reversal. -/
+theorem no_unreversed_match [AddGroup G] [Nontrivial G] (e : Option G → WithZero G)
+    (he : Function.Injective e) :
     ¬ ∀ x y : Option G, (errStep G).step x y ↔ (zeroStep G).step (e x) (e y) := fun h => by
-  have k : ∀ a : G, (a : WithZero G) = e none := fun a => by
-    have hs : (zeroStep G).step (e none) (e (e.symm a)) := by
-      rw [e.apply_symm_apply]
-      exact (zeroStep_iff _ _).2 fun h => absurd h WithZero.coe_ne_zero
-    rw [← (errStep_iff _ _).1 ((h _ _).2 hs) rfl, e.apply_symm_apply]
+  have k : ∀ c : G, e (some c) = 0 := fun c => by
+    have hn : e (some c) ≠ 0 → False := fun hn => Option.some_ne_none c
+      ((errStep_iff _ _).1 ((h _ _).2 ((zeroStep_iff (e none) (e (some c))).2 fun h0 => absurd h0 hn)) rfl)
+    generalize e (some c) = w at hn
+    induction w using WithZero.recZeroCoe with
+    | zero => rfl
+    | coe g => exact (hn WithZero.coe_ne_zero).elim
   obtain ⟨a, b, hab⟩ := exists_pair_ne G
-  exact hab (WithZero.coe_inj.1 ((k a).trans (k b).symm))
+  exact hab (Option.some.inj (he ((k a).trans (k b).symm)))
 
 -- Statement: CONTROL: it is the relation that is reversed, not the addition: for nontrivial `G` no
 -- bijection carries one addition to the other.

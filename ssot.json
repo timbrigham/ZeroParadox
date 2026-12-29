@@ -583957,7 +583957,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8380,
+        "declarations": 8381,
         "files": 332
       },
       "entries": [
@@ -729860,6 +729860,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7b524146-ed3b-4561-95e4-36a42e36f0ed",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.mk_eq_bot_iff_exists",
+            "short": "mk_eq_bot_iff_exists"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.mk_eq_bot_iff_exists",
+            "short": "mk_eq_bot_iff_exists",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11 round 1 fixes: general criterion for the bottom of the wheel of fractions",
           "verify": {
             "axioms": null,
             "sorry_free": null

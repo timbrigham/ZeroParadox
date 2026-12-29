@@ -10,7 +10,7 @@ additive identity (`WithZero G`, as in `ZeroParadox/Algebra/TwoZeros.lean`). In 
 - With the absorbing point, a step from `x` to `y` exists iff `x` absorbing gives `y` absorbing (`errStep_iff`). With the new zero, it exists
   iff `y` the new zero gives `x` the new zero (`zeroStep_iff`).
 - So each relation is the converse of the other, the extra points matched and `G` fixed (`errStep_converse`). For nontrivial `G`
-  no bijection matches them without the reversal (`no_unreversed_match`).
+  no injective map, so no bijection, matches them without the reversal (`no_unreversed_match`).
 - With both points adjoined, exchanging them reverses the relation (`bothStep_exchange`).
 
 `Reading:` the absorbing point can be entered and not left; the new zero can be left and not entered. They are one role with the arrow turned round.
@@ -22,10 +22,12 @@ additive identity (`WithZero G`, as in `ZeroParadox/Algebra/TwoZeros.lean`). In 
 
 ## Sources
 
-- Both structures are Clifford semigroups, that is, strong semilattices of groups, and the relation is Green's preorder, read from the semilattice of
-  idempotents: A. Bulatov, M. Kozik, P. Mayr and M. Steindl, arXiv:1603.09333v2, p. 8, Theorem 4.4 (credited there to Howie), Definition 4.5 and Lemma 4.6(3).
+- Both structures are Clifford semigroups, that is, strong semilattices of groups, and the relation, turned round, is the preorder read from the semilattice
+  of idempotents: A. Bulatov, M. Kozik, P. Mayr and M. Steindl, arXiv:1603.09333v2, p. 8, Theorem 4.4 (credited there to Clifford), Definition 4.5 and Lemma 4.6(3).
   Each structure has two idempotents, with `G` at opposite ends of the chain; the converse follows. That the preorder is divisibility is formal in
   google-deepmind/formal-papers-2023 at commit `b8813007`, `cliffordLE_iff_exists_mul` (read, not built).
+- Adjoining an identity, and adjoining an absorbing element, to any semigroup: M. B. Nathanson, "Adjoining identities and zeros to semigroups",
+  arXiv:math/0610572v2, p. 1.
 - Written multiplicatively, `errStep_iff` is Mathlib's `GroupWithZero.dvd_iff`.
 - Both constructions side by side, for rings, and the carrier with both points: P. F. Faul, A. Goswami, G. Joubert and G. Manuell, arXiv:2411.12318,
   Definitions 3.6 and 3.8, pp. 5-6, and Example 3.10, p. 6.
