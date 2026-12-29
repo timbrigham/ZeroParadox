@@ -3,7 +3,7 @@ import Mathlib.Algebra.Group.Submonoid.Membership
 import Mathlib.Tactic
 
 /-!
-# The Wheel of Fractions `⊙_S A` (Carlström 2001:11, pp. 4-5, 10)
+# The Wheel of Fractions `⊙_S A` (Carlström 2001:11, pp. 4-5; semirings, p. 22)
 
 ## Engineer's Take
 
@@ -12,7 +12,7 @@ A ZP-J wheel sub-file. See the Engineer's Take in `ZeroParadox/Algebra/Wheel.lea
 ---
 
 ## Formal Overview
-`⊙_S A = (A × A) / ≡_S`, giving `/0 = ∞` and `0·/0 = ⊥` with `∞ ≠ ⊥` — the wheel, not the meadow,
+`⊙_S A = (A × A) / ≡_S`, giving `/0 = ∞` and `0·/0 = ⊥`, with `∞ ≠ ⊥` when `0 ∉ S` — the wheel, not the meadow,
 with the infinite element /0 and the absorbing element 0·/0 kept apart. **Status: complete**, `sorry`-free, every `Wheel` axiom; `instWheel` and
 `inf_ne_bot` are `Classical.choice`-free (`[propext, Quot.sound]`). Construction and argument: `ZeroParadox/Algebra/WheelFrac.md`.
 -/
@@ -141,10 +141,10 @@ instance instWheel : Wheel (WheelFrac S) where
     induction x using Quotient.inductionOn with
     | _ a => apply Quotient.sound; refine ⟨1, S.one_mem, 1, S.one_mem, ?_, ?_⟩ <;> ring
 
-/-- In `⊙_S A`, the infinity element `/0` and the absorbing element `0·/0` are distinct — the wheel
-    (not meadow) behaviour, `∞ ≠ ⊥ₗ`. -/
-theorem inf_ne_bot (h0 : (0 : A) ∉ S) : wheelInf (W := WheelFrac S) ≠ wheelBot := by
-  intro h
+/-- `Statement:` in `⊙_S A`, the infinity element `/0` and the absorbing element `0·/0` are
+    distinct iff `0 ∉ S`: the wheel (not meadow) behaviour, `∞ ≠ ⊥ₗ`. -/
+theorem inf_ne_bot : (0 : A) ∉ S ↔ wheelInf (W := WheelFrac S) ≠ wheelBot := by
+  refine ⟨fun h0 h => ?_, fun h h0 => h (Quotient.sound ⟨0, h0, 0, h0, by simp, by simp⟩)⟩
   obtain ⟨s, hs, s', hs', e1, _⟩ := Quotient.exact h
   have hs0 : s = 0 := by simpa using e1
   exact h0 (hs0 ▸ hs)
@@ -202,23 +202,23 @@ def wheelFork (W : Type*) [Wheel W] : InvolutiveFork W where
   pole₁ := wheelInf
   swap := rfl
 
-/-- In the wheel of fractions the fork poles `0` and `∞` are distinct, given `0 ∉ S` — the same
-    hypothesis as `inf_ne_bot`, but for the `{0, ∞}` involution 2-cycle (`inf_ne_bot` is the
+/-- In the wheel of fractions the fork poles `0` and `∞` are distinct iff `0 ∉ S` — the same
+    condition as `inf_ne_bot`, but for the `{0, ∞}` involution 2-cycle (`inf_ne_bot` is the
     *different* `{∞, ⊥}` pair). Choice-free, mirroring `inf_ne_bot`'s proof. -/
-theorem wheelFrac_fork_open (h0 : (0 : A) ∉ S) :
-    (Wheel.wzero : WheelFrac S) ≠ (wheelInf : WheelFrac S) := by
-  intro h
+theorem wheelFrac_fork_open :
+    (0 : A) ∉ S ↔ (Wheel.wzero : WheelFrac S) ≠ (wheelInf : WheelFrac S) := by
+  refine ⟨fun h0 h => ?_, fun h h0 => h (Quotient.sound ⟨0, h0, 0, h0, by simp, by simp⟩)⟩
   obtain ⟨s, hs, s', hs', e1, _⟩ := Quotient.exact h
   have hs'0 : s' = 0 := by simpa using e1.symm
   exact h0 (hs'0 ▸ hs')
 
-/-- Restated through the abstraction: the wheel-of-fractions `InvolutiveFork` is NOT collapsed, so
-    `Collapsed` is not a property every `InvolutiveFork` has: this instance is provably open and
-    choice-free. `InvolutiveFork α` itself is inhabited on every inhabited `α` and on no empty one
+/-- Restated through the abstraction: the wheel-of-fractions `InvolutiveFork` is NOT collapsed iff
+    `0 ∉ S`, so `Collapsed` is not a property every `InvolutiveFork` has: for `0 ∉ S` this instance is
+    open, choice-free. `InvolutiveFork α` itself is inhabited on every inhabited `α` and on no empty one
     (the two `example`s after this theorem). -/
-theorem wheelFork_not_collapsed (h0 : (0 : A) ∉ S) :
-    ¬ (wheelFork (WheelFrac S)).Collapsed :=
-  wheelFrac_fork_open S h0
+theorem wheelFork_not_collapsed :
+    (0 : A) ∉ S ↔ ¬ (wheelFork (WheelFrac S)).Collapsed :=
+  wheelFrac_fork_open S
 
 -- Statement: every inhabited type carries an `InvolutiveFork` (the identity, both poles at one point).
 example {α : Type*} (a : α) : InvolutiveFork α :=

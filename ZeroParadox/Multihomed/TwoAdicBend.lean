@@ -1215,8 +1215,8 @@ theorem not_attracting_and_repelling (hf : Injective f) {p : X}
 
 end Defs
 
-section Scaling
-variable {K : Type*} [NontriviallyNormedField K]
+section ScalingFixed
+variable {K : Type*} [NormedField K]
 
 /-- `Statement:` `lmScale c` fixes `0` of `K`. -/
 theorem tb_fix_zero (c : K) (hc : c ≠ 0) : IsFixedPt (lmScale c hc) (OnePoint.some 0) := by
@@ -1248,6 +1248,11 @@ theorem scale_isFixedPt_iff {d : K} (hd : d ≠ 0) (hd1 : d ≠ 1) (x : OnePoint
   rintro (rfl | rfl)
   · exact tb_fix_zero d hd
   · exact tb_fix_infty d hd
+
+end ScalingFixed
+
+section Scaling
+variable {K : Type*} [NontriviallyNormedField K]
 
 /-- `Statement:` for `d ≠ 1` with `d ^ n = 1`, `0 < n`, `q` is the value of the limit retraction of
     `lmScale d` at `x` iff `x` is `0` of `K` or `∞` of `OnePoint K` and `q = x`. -/
@@ -1442,36 +1447,46 @@ theorem scale_infty_neither_of_norm_one [ProperSpace K] {c : K} (hc : c ≠ 0) (
   rw [tb_infty_attracting_iff_zero, tb_infty_repelling_iff_zero]
   exact ⟨tb_zero_not_attracting_of_norm_one _ hci, tb_zero_not_repelling_of_norm_one _ hci⟩
 
-/-- `Statement:` every homeomorphism of `OnePoint K` conjugating an expanding `lmScale c`
-    (`1 < ‖c‖`) to a contracting `lmScale d` (`‖d‖ < 1`) sends `∞` to `0` of `K` and `0` of `K`
-    to `∞`. -/
-theorem conj_swaps_poles [ProperSpace K] {c d : K} (hc : c ≠ 0) (hd : d ≠ 0) (hc1 : 1 < ‖c‖)
-    (hd1 : ‖d‖ < 1)
+end Scaling
+
+/-- `Statement:` over any normed field, every homeomorphism of `OnePoint K` conjugating an expanding
+    `lmScale c` (`1 < ‖c‖`) to a contracting `lmScale d` (`‖d‖ < 1`) sends `∞` to `0` of `K` and `0` of
+    `K` to `∞`. -/
+theorem conj_swaps_poles {K : Type*} [NormedField K] {c d : K} (hc : c ≠ 0) (hd : d ≠ 0)
+    (hc1 : 1 < ‖c‖) (hd1 : ‖d‖ < 1)
     (e : OnePoint K ≃ₜ OnePoint K) (he : ∀ x, e (lmScale c hc x) = lmScale d hd (e x)) :
     e OnePoint.infty = OnePoint.some 0 ∧ e (OnePoint.some 0) = OnePoint.infty := by
   have hd1' : d ≠ 1 := fun h => by rw [h, norm_one] at hd1; exact lt_irrefl _ hd1
-  have hA := attracting_conj e he (tb_infty_attracting hc hc1)
-  have hR := repelling_conj e he (tb_zero_repelling hc hc1)
-  constructor
-  · rcases tb_fixed_cases hd hd1' hA.1 with h | h
-    · exact h
-    · rw [h] at hA
-      exact absurd hA (fun hA' => not_attracting_and_repelling (lmScale d hd).injective
-        (by
-          intro U hU
-          have hU' : onePointInvHomeo ⁻¹' U ∈ 𝓝 (OnePoint.some (0 : K)) := by
-            apply onePointInvHomeo.continuous.continuousAt.preimage_mem_nhds
-            rw [onePointInv_swaps.1]; exact hU
-          obtain ⟨x, hx, hx0⟩ := tb_acc_zero _ hU'
-          refine ⟨onePointInvHomeo x, hx, fun h' => hx0 ?_⟩
-          apply onePointInvHomeo.injective
-          rw [h', onePointInv_swaps.1])
-        ⟨hA', tb_infty_repelling hd hd1⟩)
-  · rcases tb_fixed_cases hd hd1' hR.1 with h | h
-    · rw [h] at hR; exact absurd hR (tb_zero_not_repelling hd hd1)
-    · exact h
-
-end Scaling
+  have h0 := tb_fixed_cases hd hd1' (x := e (OnePoint.some 0)) (by
+    show lmScale d hd _ = _; rw [← he, tb_fix_zero c hc])
+  have hi := tb_fixed_cases hd hd1' (x := e OnePoint.infty) (by
+    show lmScale d hd _ = _; rw [← he, tb_fix_infty c hc])
+  have hne : e (OnePoint.some 0) ≠ e OnePoint.infty := fun h => OnePoint.coe_ne_infty _ (e.injective h)
+  have key : e (OnePoint.some 0) ≠ OnePoint.some 0 := fun h => by
+    have hi' := hi.resolve_left fun h' => hne (h.trans h'.symm)
+    obtain ⟨w, hw⟩ := OnePoint.ne_infty_iff_exists.1 fun h' : e (OnePoint.some 1) = OnePoint.infty =>
+      OnePoint.coe_ne_infty _ (e.injective (h'.trans hi'.symm))
+    have back : ∀ n : ℕ, e (OnePoint.some (c⁻¹ ^ n)) = OnePoint.some (d⁻¹ ^ n * w) := fun n => by
+      induction n with
+      | zero => simpa using hw.symm
+      | succ n ih =>
+        apply (lmScale d hd).injective
+        rw [← he, lm_scale_some, lm_scale_some, pow_succ', mul_inv_cancel_left₀ hc, ih, pow_succ',
+          mul_assoc, mul_inv_cancel_left₀ hd]
+    have t1 := ((e.continuous.comp OnePoint.continuous_coe).tendsto 0).comp
+      (tendsto_pow_atTop_nhds_zero_of_norm_lt_one
+        (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ hc1 : ‖c⁻¹‖ < 1))
+    simp only [comp_def, back, h] at t1
+    have t2 := (OnePoint.isOpenEmbedding_coe.isInducing.tendsto_nhds_iff.2 t1).norm
+    have hw0 : ‖w‖ ≤ ‖(0 : K)‖ := ge_of_tendsto' t2 fun n => by
+      rw [norm_mul, norm_pow, norm_inv]
+      exact le_mul_of_one_le_left (norm_nonneg _)
+        (one_le_pow₀ ((one_le_inv₀ (norm_pos_iff.2 hd)).2 hd1.le))
+    rw [norm_zero, norm_le_zero_iff] at hw0
+    rw [hw0] at hw
+    exact one_ne_zero (OnePoint.coe_injective (e.injective (hw.symm.trans h.symm)))
+  have h0' := h0.resolve_left key
+  exact ⟨hi.resolve_right fun h => hne (h0'.trans h.symm), h0'⟩
 
 /-- `Statement:` on `OnePoint ℂ`, `×2`: `0` of ℂ is repelling and not attracting; `∞` of
     `OnePoint ℂ` is attracting and not repelling. -/
@@ -1766,8 +1781,8 @@ theorem germ_return_times {K : Type*} [NormedField K] {a b : K} {h : K → K}
   have h2 := ((hcx.tendsto.comp h1).congr fun n => ho (t n)).mul_const (h x)⁻¹
   simpa [mul_assoc, mul_inv_cancel₀ hx] using h2
 
-/-- `Statement:` both ways, for `K` with compact closed balls and `h` injective near `0`: the same
-    times return `a` and `b` to `1`. No inverse germ is assumed. -/
+/-- `Statement:` both ways, for `K` nontrivially normed with compact closed balls and `h` injective
+    near `0`: the same times return `a` and `b` to `1`. No inverse germ is assumed. -/
 theorem germ_return_times_iff {K : Type*} [NontriviallyNormedField K] [ProperSpace K] {a b : K} {h : K → K}
     (hc : ∀ᶠ z in 𝓝 0, ContinuousAt h z) (hi : ∃ U ∈ 𝓝 (0 : K), Set.InjOn h U)
     (H : ∀ᶠ z in 𝓝 0, h (a * z) = b * h z) (t : ℕ → ℕ) :

@@ -239,8 +239,8 @@ example :
     (wheelInf : WheelFrac (nonZeroDivisors ℚ_[2])) ≠ Wheel.wzero ∧
     (wheelInf : WheelFrac (nonZeroDivisors ℚ_[2])) ≠ wheelBot := by
   refine ⟨inv_zero, rInv_zero, by rw [Wheel.wmul_comm, Wheel.wmul_one]; rfl, ?_,
-    (wheelFrac_fork_open _ zero_notMem_nonZeroDivisors).symm,
-    inf_ne_bot _ zero_notMem_nonZeroDivisors⟩
+    ((wheelFrac_fork_open _).1 zero_notMem_nonZeroDivisors).symm,
+    (inf_ne_bot _).1 zero_notMem_nonZeroDivisors⟩
   refine Quotient.sound ⟨1, one_mem _, 2, mem_nonZeroDivisors_of_ne_zero (by norm_num), ?_, ?_⟩
   · show (1 : ℚ_[2]) * 2 = 2 * 1; ring
   · show (1 : ℚ_[2]) * 0 = 2 * 0; ring
