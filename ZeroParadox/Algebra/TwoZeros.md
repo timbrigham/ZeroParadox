@@ -65,8 +65,9 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   Soc. 8 (1968), 183–191, doi:10.1017/S1446788700005218, p. 183: a zero adjoined to a topological semiring as an isolated point
   gives a topological semiring.
 - The wheel of fractions of a commutative semiring, and the map a homomorphism induces: J. Carlström, "Wheels — On Division by Zero",
-  2001:11, printed p. 22. The condition `0 ∉ S` of `pole_injective` is from his remark, printed p. 5: `[0,0] ≠ [0,1]` unless `0 ∈ S`, and then the wheel is
-  trivial. That is a different pair from the two poles.
+  2001:11, printed p. 22. He states the condition `0 ∉ S` on printed p. 5: `[0,0] ≠ [0,1]` unless `0 ∈ S`, and then the wheel is
+  trivial. With his Proposition 4.4, printed p. 25, this gives the condition for the two poles `0` and `/0`, that of `pole_injective`; the two steps, and the
+  passage from rings to semirings, are in `ZeroParadox/Algebra/WheelFrac.md`, Prior art.
 - § IV on the projective line, over the same construction for a field: KokunoYumeto/results-library at commit
   `b07bbb5034259f76d49d708c0976b62d9b12fe25`, chapter 684. Proposition 684.294 has the four points and the map that sends both zeros to `0`
   and both infinities to `∞`; Proposition 684.408 exchanges each zero with its infinity; Corollary 684.414 separates the two

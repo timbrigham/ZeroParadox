@@ -304,9 +304,10 @@ theorem expansion_conj_iff {c d : ℚ_[p]} (h : 1 < ‖c‖) :
 
 -- Statement: on `ℚ_[p]` contractions and expansions are two classes: no homeomorphism carries one to
 -- the other.
-example {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (h : ‖c‖ < 1) (h' : 1 < ‖d‖) :
-    ¬ ∃ e : ℚ_[p] ≃ₜ ℚ_[p], ∀ x, e (c * x) = d * e x := fun he =>
-  lt_asymm h' ((contraction_conj_iff hc hd h).1 he)
+example {c d : ℚ_[p]} (h : ‖c‖ < 1) (h' : 1 < ‖d‖) :
+    ¬ ∃ e : ℚ_[p] ≃ₜ ℚ_[p], ∀ x, e (c * x) = d * e x := fun ⟨e, he⟩ =>
+  lt_asymm h ((expansion_conj_iff h').1
+    ⟨e.symm, fun x => by rw [e.symm_apply_eq, he, e.apply_symm_apply]⟩)
 
 /-- `Statement:` the germ form at `0` of `ℚ_[p]`: for nonzero `c`, `d` with `‖c‖ < 1`, a local
     homeomorphism `e` at `0` with `e (c z) = d (e z)` near `0` exists iff `‖d‖ < 1`. This is the relation
@@ -320,9 +321,9 @@ theorem germ_contraction_conj_iff {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) 
   exact ⟨e.toOpenPartialHomeomorph, trivial, .of_forall he⟩
 
 /-- `Statement:` a map with `h (c • z) = d • h z` near `0` has `h (c⁻¹ • z) = d⁻¹ • h z` near `0`, for
-    any `c` and `d`, with Lean's `0⁻¹ = 0`. -/
-theorem eventually_semiconj_inv {K L E F : Type*} [NormedField K] [Field L] [NormedAddCommGroup E]
-    [NormedSpace K E] [AddCommGroup F] [Module L F] {c : K} {d : L} {h : E → F}
+    any `c` and `d`, with Lean's `0⁻¹ = 0`. No norm: each scaling of `E` is continuous. -/
+theorem eventually_semiconj_inv {K L E F : Type*} [Field K] [Field L] [TopologicalSpace E]
+    [AddCommGroup E] [Module K E] [ContinuousConstSMul K E] [AddCommGroup F] [Module L F] {c : K} {d : L} {h : E → F}
     (H : ∀ᶠ z in 𝓝 0, h (c • z) = d • h z) : ∀ᶠ z in 𝓝 0, h (c⁻¹ • z) = d⁻¹ • h z := by
   have hm : Tendsto (fun z : E => c⁻¹ • z) (𝓝 0) (𝓝 0) := by
     simpa using (continuous_const_smul c⁻¹).tendsto (0 : E)
@@ -511,6 +512,15 @@ theorem norm_eq_one_iff_of_scaleConj {K : Type*} [NormedField K]
     · exact key (scaleConj_inv_inv h) (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ h1)
         (by rw [norm_inv, h2, inv_one])
   exact ⟨key' (scaleConj_symm h), key' h⟩
+
+-- Statement: where the closed balls of `K` are not all compact, conjugate multipliers on `OnePoint K` have
+-- norm below 1 together, and above 1 together.
+example {K : Type*} [NormedField K] (hK : ¬ ProperSpace K) {c d : K} {hc : c ≠ 0} {hd : d ≠ 0}
+    (h : ScaleConj c d hc hd) : (‖c‖ < 1 ↔ ‖d‖ < 1) ∧ (1 < ‖c‖ ↔ 1 < ‖d‖) := by
+  have h1 := norm_eq_one_iff_of_scaleConj h
+  have h2 := fun a b => not_scaleConj_of_not_properSpace hK hc hd a b h
+  have h3 := fun a b => not_scaleConj_of_not_properSpace hK hd hc a b (scaleConj_symm h)
+  grind
 
 /-- `Statement:` for `‖c‖ ≠ 1`, `×c` and `×d` satisfy `ScaleConj` on `OnePoint ℚ_[p]` iff `‖d‖ ≠ 1`. -/
 theorem scaleConj_iff_of_norm_ne_one {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (hc1 : ‖c‖ ≠ 1) :
