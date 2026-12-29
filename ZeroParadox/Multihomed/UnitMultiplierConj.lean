@@ -582,7 +582,7 @@ theorem unit_ne_zero (a : ℤ_[p]ˣ) : ((a : ℤ_[p]) : ℚ_[p]) ≠ 0 := fun h 
 
 /-- `Statement:` the "only if" half on `OnePoint ℚ_[p]`, for any two nonzero elements of `ℤ_[p]`,
     roots of unity and multiples of `p` included: `ScaleConj` forces equal order mod `p`. Mathlib's
-    `orderOf` is 0 at an element of infinite order, and in `ZMod p` at 0 only (the `example` below), so
+    `orderOf` is 0 exactly at an element of infinite order, in `ZMod p` at 0 only (the `example` below), so
     here order 0 means a multiple of `p`. -/
 theorem orderOf_eq_of_scaleConj {x y : ℤ_[p]} {hx : (x : ℚ_[p]) ≠ 0} {hy : (y : ℚ_[p]) ≠ 0}
     (h : ScaleConj (x : ℚ_[p]) (y : ℚ_[p]) hx hy) :

@@ -457,6 +457,178 @@ example (z : WheelFrac (nzW S)) :
 
 end Poles
 
+/-! ## § V. Adding, from zero's side and from infinity's side
+
+The fixed points come first; the reciprocal carries them from one side to the other (Mathlib
+`Function.IsFixedPt.map`). That the new zero is never entered is a separate fact, from `add_eq_zero_iff`. -/
+
+section Adding
+variable {R : Type*}
+
+attribute [local instance] withZeroCommSemiring
+
+/-- `Statement:` adding `a` of `R` on the wheel of fractions over `WithZero R`. -/
+def addAtZero [CommSemiring R] {S : Submonoid R} (a : R) (x : WheelFrac (nzW S)) : WheelFrac (nzW S) :=
+  Wheel.wadd x (mk _ ((a : WithZero R), 1))
+
+/-- `Statement:` the same step read from infinity: reciprocal, add `a`, reciprocal. -/
+def addAtInf [CommSemiring R] {S : Submonoid R} (a : R) (x : WheelFrac (nzW S)) : WheelFrac (nzW S) :=
+  Wheel.winv (addAtZero a (Wheel.winv x))
+
+/-- `Statement:` on classes, adding `a` is `[p, q] ↦ [p + a * q, q]`. -/
+theorem addAtZero_mk [CommSemiring R] {S : Submonoid R} (a : R) (p q : WithZero R) :
+    addAtZero (S := S) a (mk _ (p, q)) = mk _ (p + a * q, q) := by
+  show mk (nzW S) (p * 1 + a * q, q * 1) = _
+  rw [mul_one, mul_one]
+
+/-- `Statement:` on classes, the step read from infinity is `[p, q] ↦ [p, q + a * p]`. -/
+theorem addAtInf_mk [CommSemiring R] {S : Submonoid R} (a : R) (p q : WithZero R) :
+    addAtInf (S := S) a (mk _ (p, q)) = mk _ (p, q + a * p) := by
+  show Wheel.winv (addAtZero a (mk (nzW S) (q, p))) = _
+  rw [addAtZero_mk]; rfl
+
+/-- `Statement:` the reciprocal carries the fixed points of one step to those of the other. -/
+theorem isFixedPt_addAtInf_iff [CommSemiring R] {S : Submonoid R} (a : R) (x : WheelFrac (nzW S)) :
+    Function.IsFixedPt (addAtInf a) x ↔ Function.IsFixedPt (addAtZero a) (Wheel.winv x) := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · have := h.map (g := Wheel.winv) (fb := addAtZero a) fun y => Wheel.winv_winv _
+    exact this
+  · exact (congrArg Wheel.winv h).trans (Wheel.winv_winv x)
+
+/-- `Statement:` adding `a` fixes the new infinity and the old infinity, for every `a` of `R`. -/
+theorem addAtZero_infty [CommSemiring R] {S : Submonoid R} (a : R) (b : Bool) :
+    Function.IsFixedPt (addAtZero a) (ends S (.infty, b)) := by
+  cases b
+  · change addAtZero a (mk _ (1, 0)) = mk _ (1, 0)
+    rw [addAtZero_mk, mul_zero, add_zero]
+  · change addAtZero a (mk _ (1, oldZero R)) = mk _ (1, oldZero R)
+    rw [addAtZero_mk]
+    exact congrArg (fun u => mk (nzW S) (u, oldZero R))
+      (congrArg ((↑) : R → WithZero R) (show 1 + a * 0 = 1 by rw [mul_zero, add_zero]))
+
+/-- `Statement:` read from infinity, the same step fixes the new zero and the old zero. -/
+theorem addAtInf_zero [CommSemiring R] {S : Submonoid R} (a : R) (b : Bool) :
+    Function.IsFixedPt (addAtInf a) (ends S (.zero, b)) :=
+  (isFixedPt_addAtInf_iff a _).2 (by rw [winv_ends]; exact addAtZero_infty a b)
+
+/-- `Statement:` adding `a` fixes the old zero iff some `s` in `S` has `s * a = 0`; in a domain with `0`
+    not in `S`, iff `a = 0`. -/
+theorem addAtZero_oldZero_iff [CommSemiring R] {S : Submonoid R} (a : R) :
+    Function.IsFixedPt (addAtZero a) (ends S (.zero, true)) ↔ ∃ s ∈ S, s * a = 0 := by
+  have e : addAtZero a (ends S (.zero, true)) = mk _ ((a : WithZero R), 1) := by
+    change addAtZero a (mk _ (oldZero R, 1)) = _
+    rw [addAtZero_mk, mul_one, withZero_coe_add, zero_add]
+  show addAtZero a _ = _ ↔ _
+  rw [e]
+  constructor
+  · intro h
+    obtain ⟨_, ⟨s, hs, rfl⟩, _, ⟨t, _, rfl⟩, h1, _⟩ := Quotient.exact h
+    have h1' : s * a = t * 0 := WithZero.coe_inj.1 h1
+    exact ⟨s, hs, h1'.trans (mul_zero t)⟩
+  · rintro ⟨s, hs, h⟩
+    exact Quotient.sound ⟨s, ⟨s, hs, rfl⟩, s, ⟨s, hs, rfl⟩,
+      congrArg ((↑) : R → WithZero R) (show s * a = s * 0 by rw [h, mul_zero]), rfl⟩
+
+/-- `Statement:` adding an element of `R` sends nothing to the new zero, itself included. -/
+theorem addAtZero_ne [CommSemiring R] {S : Submonoid R} (a : R) (x : WheelFrac (nzW S)) :
+    addAtZero a x ≠ ends S (.zero, false) := by
+  induction x using Quotient.inductionOn with
+  | _ p =>
+    obtain ⟨p, q⟩ := p
+    change addAtZero a (mk _ (p, q)) ≠ mk _ (0, 1)
+    rw [addAtZero_mk]
+    intro h
+    have h1 := (mk_eq_zero_iff h).1.2 rfl
+    have h2 : q = 0 := (mul_eq_zero.1 ((add_eq_zero_iff _ _).1 h1).2).resolve_left WithZero.coe_ne_zero
+    exact one_ne_zero ((mk_eq_zero_iff h).2.1 h2)
+
+/-- `Statement:` read from infinity, the step sends nothing to the new infinity. -/
+theorem addAtInf_ne [CommSemiring R] {S : Submonoid R} (a : R) (x : WheelFrac (nzW S)) :
+    addAtInf a x ≠ ends S (.infty, false) := fun h =>
+  addAtZero_ne a (Wheel.winv x) (by
+    have := congrArg Wheel.winv h
+    rwa [addAtInf, Wheel.winv_winv, winv_ends] at this)
+
+/-- `Statement:` add `a`, then `-a`: the same as adding the old zero, so `a` plays no part. -/
+theorem addAtZero_neg_add [CommRing R] {S : Submonoid R} (a : R) (x : WheelFrac (nzW S)) :
+    addAtZero (-a) (addAtZero a x) = addAtZero 0 x := by
+  induction x using Quotient.inductionOn with
+  | _ p =>
+    change addAtZero (-a) (addAtZero a (mk _ (p.1, p.2))) = addAtZero 0 (mk _ (p.1, p.2))
+    rw [addAtZero_mk, addAtZero_mk, addAtZero_mk, add_assoc, ← add_mul, withZero_coe_add, add_neg_cancel]
+
+/-- `Statement:` the same read from infinity. -/
+theorem addAtInf_neg_add [CommRing R] {S : Submonoid R} (a : R) (x : WheelFrac (nzW S)) :
+    addAtInf (-a) (addAtInf a x) = addAtInf 0 x := by
+  show Wheel.winv (addAtZero (-a) (Wheel.winv (Wheel.winv _))) = _
+  rw [Wheel.winv_winv, addAtZero_neg_add]; rfl
+
+/-- `Statement:` adding the old zero twice is adding it once, so everything it reaches it fixes. -/
+theorem addAtZero_zero_idem [CommSemiring R] {S : Submonoid R} (x : WheelFrac (nzW S)) :
+    Function.IsFixedPt (addAtZero 0) (addAtZero 0 x) := by
+  induction x using Quotient.inductionOn with
+  | _ p =>
+    change addAtZero 0 (addAtZero 0 (mk _ (p.1, p.2))) = addAtZero 0 (mk _ (p.1, p.2))
+    rw [addAtZero_mk, addAtZero_mk, add_assoc, ← add_mul, withZero_coe_add, add_zero]
+
+/-- `Statement:` adding the old zero sends both zeros to the old zero, and read from infinity it sends
+    both infinities to the old infinity. -/
+theorem addAtZero_zero_ends [CommSemiring R] {S : Submonoid R} (b : Bool) :
+    addAtZero 0 (ends S (.zero, b)) = ends S (.zero, true) ∧
+      addAtInf 0 (ends S (.infty, b)) = ends S (.infty, true) := by
+  have h : addAtZero 0 (ends S (.zero, b)) = ends S (.zero, true) := by
+    cases b
+    · change addAtZero 0 (mk _ (0, 1)) = mk _ (oldZero R, 1)
+      rw [addAtZero_mk, mul_one, zero_add]
+    · exact (addAtZero_oldZero_iff 0).2 ⟨1, S.one_mem, mul_zero 1⟩
+  refine ⟨h, ?_⟩
+  rw [addAtInf, winv_ends]
+  exact (congrArg Wheel.winv h).trans (winv_ends _ _)
+
+/-- `Statement:` adding the old zero once from each side sends each of the four ends to the old end of
+    its pole. -/
+theorem addAtInf_addAtZero_ends [CommSemiring R] {S : Submonoid R} (p : Pole) (b : Bool) :
+    addAtInf 0 (addAtZero 0 (ends S (p, b))) = ends S (p, true) := by
+  cases p
+  · rw [(addAtZero_zero_ends b).1]; exact addAtInf_zero 0 true
+  · rw [(addAtZero_infty 0 b).eq]; exact (addAtZero_zero_ends b).2
+
+-- Statement: CONTROL: in the wheel of fractions of `R` itself, zero is entered: `[-1, 1] + [1, 1] = [0, 1]`.
+example [CommRing R] (S : Submonoid R) :
+    Wheel.wadd (mk S (-1, 1)) (mk S (1, 1)) = (Wheel.wzero : WheelFrac S) := by
+  show mk S (-1 * 1 + 1 * 1, 1 * 1) = mk S (0, 1)
+  simp
+
+-- Statement: CONTROL: adding the NEW zero, which is not an element of `R`, moves nothing.
+example [CommSemiring R] (S : Submonoid R) (x : WheelFrac (nzW S)) : Wheel.wadd x (mk _ (0, 1)) = x :=
+  Wheel.wadd_zero x
+
+-- Statement: the marks `Pole × Bool` beside the four self-maps of `Pole` (`ZeroParadox/Valuation/PoleCorners.lean`): a
+-- bijection carries "swap the pole" to `swap ∘ g`, carries "mark as old" to `g ∘ cornerZero`, and sends the
+-- old marks to the maps that are not one-to-one. It is one of two: composed with `swap ∘ ·` it is the other.
+example : ∃ e : Pole × Bool → (Pole → Pole), Function.Bijective e ∧
+    (∀ x, e (Pole.swap x.1, x.2) = Pole.swap ∘ e x) ∧ (∀ x, e (x.1, true) = e x ∘ Pole.cornerZero) ∧
+    ∀ x, x.2 = true ↔ ¬ Function.Injective (e x) := by
+  let e : Pole × Bool → (Pole → Pole) := fun x q => if x.2 then x.1 else if x.1 = .zero then q else Pole.swap q
+  refine ⟨e, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
+  · rintro ⟨p, b⟩ ⟨q, c⟩ h
+    have h0 := congrFun h .zero
+    have h1 := congrFun h .infty
+    cases p <;> cases b <;> cases q <;> cases c <;> simp_all [e, Pole.swap]
+  · intro g
+    rcases Pole.four_corners_exhaustive g with rfl | rfl | rfl | rfl
+    exacts [⟨(.zero, true), rfl⟩, ⟨(.infty, true), rfl⟩, ⟨(.zero, false), rfl⟩, ⟨(.infty, false), rfl⟩]
+  · rintro ⟨p, b⟩; cases p <;> cases b <;> funext q <;> cases q <;> rfl
+  · rintro ⟨p, b⟩; cases p <;> cases b <;> funext q <;> cases q <;> rfl
+  · rintro ⟨p, b⟩
+    cases b
+    · refine iff_of_false (by simp) (not_not.2 ?_)
+      cases p
+      exacts [Pole.cornerId_bijective.1, Pole.swap_bijective.1]
+    · exact iff_of_true rfl fun h => Pole.noConfusion (@h .zero .infty rfl)
+
+end Adding
+
 end ZeroParadox.TwoZeros
 
 /-! ## Axiom Purity Check -/
@@ -495,4 +667,19 @@ open ZeroParadox.TwoZeros
 #print axioms mk_eq_zero_iff
 #print axioms ends_injective
 #print axioms mergeW_eq_pole_iff
+#print axioms addAtZero
+#print axioms addAtInf
+#print axioms addAtZero_mk
+#print axioms addAtInf_mk
+#print axioms isFixedPt_addAtInf_iff
+#print axioms addAtZero_infty
+#print axioms addAtInf_zero
+#print axioms addAtZero_oldZero_iff
+#print axioms addAtZero_ne
+#print axioms addAtInf_ne
+#print axioms addAtZero_neg_add
+#print axioms addAtInf_neg_add
+#print axioms addAtZero_zero_idem
+#print axioms addAtZero_zero_ends
+#print axioms addAtInf_addAtZero_ends
 end PurityCheck

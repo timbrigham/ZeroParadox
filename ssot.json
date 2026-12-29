@@ -55587,6 +55587,22 @@
           "run_id": "bd-Q2-2026-11-16"
         },
         {
+          "blind_reading": "over any normed field, c not 0: the inverse homeomorphism of scaling by c is scaling by 1/c; inversion conjugates scaling by c to scaling by 1/c, at every point including 0 and infinity; |1/c| < 1 iff |c| > 1; |1/c| = 1 iff |c| = 1.",
+          "decl": "example@L65",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K} (hc : c ≠ 0) (x : OnePoint K), (ZeroParadox.lmScale c hc).symm x = (ZeroParadox.lmScale c⁻¹ ⋯) x ∧ ZeroParadox.onePointInv ((ZeroParadox.lmScale c hc) x) = (ZeroParadox.lmScale c⁻¹ ⋯) (ZeroParadox.onePointInv x) ∧ (‖c⁻¹‖ < 1 ↔ 1 < ‖c‖) ∧ (‖c⁻¹‖ = 1 ↔ ‖c‖ = 1)",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "1bb725c6-d56d-5bbf-9098-fc6f9eb954ee",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 65,
+          "line_sha256": "af3bafec26ecb1f1f14444dfbacfdcd185793450f87c08fd4a437054ab85e042",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "WithBot (WithTop ℤ) is infinite and admits an involution reversing <.",
           "decl": "example@L2047",
           "elaborated_type": "Infinite (WithBot (WithTop ℤ)) ∧\n  ∃ (σ : WithBot (WithTop ℤ) → WithBot (WithTop ℤ)),\n    Function.Involutive σ ∧ ∀ (a b : WithBot (WithTop ℤ)), a < b ↔ σ b < σ a",
@@ -72019,6 +72035,22 @@
           "run_id": "bd-M4-2026-11-16"
         },
         {
+          "blind_reading": "the orbit of 1 under +1 on the compactified reals reads 1/(n+1) after inversion.",
+          "decl": "example@L189",
+          "elaborated_type": "∀ (n : ℕ), ZeroParadox.onePointInv ((⇑addOne)^[n] ↑1) = ↑(1 / (↑n + 1))",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "23e0d9f0-2823-5c0d-8971-e0983e55a06c",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 189,
+          "line_sha256": "1c1b9c75b53d9b48078c85b6853c3d4d7c100da10a79545f6d46290f564f4842",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "Two conaturals are equal iff their bitwise disagreement sequence is everywhere false.",
           "decl": "ZeroParadox.NInf.eq_iff_all_bne_false",
           "elaborated_type": "∀ (x y : ZeroParadox.NInf), x = y ↔ ∀ (n : ℕ), (↑x n != ↑y n) = false",
@@ -73601,6 +73633,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d7091882-DCBP3-2026-11-21"
+        },
+        {
+          "blind_reading": "in characteristic p the p-th iterate of the extended +1 is the identity (p = 0 is trivially covered).",
+          "decl": "example@L125",
+          "elaborated_type": "∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : AddCommGroupWithOne A] [inst_2 : IsTopologicalAddGroup A] (p : ℕ) [CharP A p] (x : OnePoint A), (⇑addOne)^[p] x = x",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "24ac5eec-3faa-5d5f-8772-f660962b66fa",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 125,
+          "line_sha256": "aa483616d2a4e9e686fd28c13e78f21b3fbb18c856e2d05cdeff87bcd3882152",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "A nonzero rational reaches 0 under doubling neither 2-adically nor in ℝ.",
@@ -76289,6 +76337,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp3"
+        },
+        {
+          "blind_reading": "the n-th iterates of the extended +1 and of its inverse at finite x are x+n and x-n. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.addOne_iterate_both",
+          "elaborated_type": "∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : AddCommGroupWithOne A] [inst_2 : IsTopologicalAddGroup A] (x : A) (n : ℕ), (⇑ZeroParadox.IterationCell.addOne)^[n] ↑x = ↑(x + ↑n) ∧ (⇑ZeroParadox.IterationCell.addOne.symm)^[n] ↑x = ↑(x - ↑n)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "262871ff-494b-5b69-932a-b3204484c799",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 101,
+          "line_sha256": "5c1d58757289f41b29ea5905485bb5409b2ff895cf591da9805e8d3152c82211",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "2f90a5b1-f7c0-404c-9f4d-66960ca12a37",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "If f is injective and semiconjugates partial self-maps u to v, then 'every value is a fixed point' for v implies the same for u.",
@@ -86131,6 +86195,22 @@
           "run_id": "rc-59b3cce5-WD2-DCBP1-2026-11-26"
         },
         {
+          "blind_reading": "for |c| < 1 in any normed field c^n is little-o of expGap and expGap is not big-O of c^n. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.expGap_slower",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K}, ‖c‖ < 1 → (fun n => c ^ n) =o[Filter.atTop] ZeroParadox.ThreeMotions.expGap ∧ ¬ZeroParadox.ThreeMotions.expGap =O[Filter.atTop] fun n => c ^ n",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "2b78cc3d-b894-5018-b68b-151f1c3d07d2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 354,
+          "line_sha256": "00203d0f69eb4913cbc6ab9ba60f9b39ac99e1516847ffe1b8e38233b7af884a",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "0cddcac7-ce7a-4f09-ad2b-de2f5ab7fe07",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "cfUnary P on y = P on <0,y>.",
           "decl": "ZeroParadox.cf_eval_unary",
           "elaborated_type": "∀ (P : Nat.Partrec.Code) (y : ℕ), (ZeroParadox.cfUnary P).eval y = P.eval (Nat.pair 0 y)",
@@ -88865,6 +88945,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-55e0da61-BranchingPerfect-2026-11-20"
+        },
+        {
+          "blind_reading": "the mirror: complement of U into V under c, complement of V into U under c^-1, iff 1 < |c|. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ContractingMultiplierConj.scale_south_north_iff",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K} (hc : c ≠ 0), (∀ U ∈ nhds ↑0, ∀ V ∈ nhds OnePoint.infty, ∀ᶠ (n : ℕ) in Filter.atTop, Set.MapsTo (⇑(ZeroParadox.lmScale c hc))^[n] Uᶜ V ∧ Set.MapsTo (⇑(ZeroParadox.lmScale c⁻¹ ⋯))^[n] Vᶜ U) ↔ 1 < ‖c‖",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "2ce57ba4-48e5-57de-a205-409044173b35",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 577,
+          "line_sha256": "6280265612380c41ea47b08698a9e96f32348995b761b50fa7984525628d45d8",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": "a4b8c434-f43d-48df-b461-91bb47d1de99",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "a bottom is a bottom and its dual is a top in the order dual.",
@@ -112083,6 +112179,22 @@
           "run_id": "rc-ccf2f870-DCBP3-2026-11-19"
         },
         {
+          "blind_reading": "x -> -1/x has no fixed point on the compactified real line.",
+          "decl": "example@L81",
+          "elaborated_type": "∀ (x : OnePoint ℝ), (ZeroParadox.lmScale (-1) ⋯) (ZeroParadox.onePointInv x) ≠ x",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "3869c331-be56-503d-849b-6469a5f9f9d5",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 81,
+          "line_sha256": "5c95f93aedc901e1276919829bbeafcb3eadc37b695efb9657ba8023dce4e080",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "for each real c the map `flipG c` is continuous. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.TwoSolenoids.continuous_flipG",
           "elaborated_type": "∀ (c : ℝ), Continuous (ZeroParadox.TwoSolenoids.flipG c)",
@@ -123441,6 +123553,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-21-choice-percarrier-r5"
+        },
+        {
+          "blind_reading": "in Q_p, |c| < 1 < |d| excludes any conjugacy of the two multiplications on Q_p.",
+          "decl": "example@L307",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {c d : ℚ_[p]}, ‖c‖ < 1 → 1 < ‖d‖ → ¬∃ e, ∀ (x : ℚ_[p]), e (c * x) = d * e x",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "3e17dd10-3162-5008-a6ce-461524ab5821",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 307,
+          "line_sha256": "87ea0469d9bc962655bd878217cbbc8abf0b880a53e8e2b896b208d4472e66d5",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "The map sending an ordinal a to the least epsilon number >= a, and the adjoined top to itself, is a nucleus (inflationary, idempotent, binary-meet-preserving) on WithTop Ordinal.",
@@ -136755,6 +136883,22 @@
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp1"
         },
         {
+          "blind_reading": "for x in Q_2, neither x+n nor x-n tends to infinity in the one-point compactification, and both return to x along n = 2^k. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.q2_addOne_both_ways",
+          "elaborated_type": "∀ (x : ℚ_[2]), (¬Filter.Tendsto (fun n => (⇑ZeroParadox.IterationCell.addOne)^[n] ↑x) Filter.atTop (nhds OnePoint.infty) ∧ ¬Filter.Tendsto (fun n => (⇑ZeroParadox.IterationCell.addOne.symm)^[n] ↑x) Filter.atTop (nhds OnePoint.infty)) ∧ Filter.Tendsto (fun k => (⇑ZeroParadox.IterationCell.addOne)^[2 ^ k] ↑x) Filter.atTop (nhds ↑x) ∧ Filter.Tendsto (fun k => (⇑ZeroParadox.IterationCell.addOne.symm)^[2 ^ k] ↑x) Filter.atTop (nhds ↑x)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "44427b6b-62fb-5412-b1ae-2d541dd4b8fb",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 149,
+          "line_sha256": "d77638847e4c473444ab0cb181b6a07a1a4c1372a21db4e1bc1103dbf77cb848",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "d60acdf7-60fa-41cd-8cc9-f2a5ae0ba587",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "The first-hitting time (in extended naturals) tends to infinity as the sequence tends to the all-false sequence.",
           "decl": "ZeroParadox.wait_tendsto_top_at_bot",
           "elaborated_type": "Filter.Tendsto (fun w => ZeroParadox.waitENat (ZeroParadox.NInf.det w)) (nhds ⊥)\n  (nhds ⊤)",
@@ -144867,6 +145011,22 @@
           "run_id": "rc-belnap-r1-opus"
         },
         {
+          "blind_reading": "over any normed field, for the one-point extension of multiplication by c != 0: \"for all neighbourhoods U of 0, V of infinity, eventually the n-th iterate of c maps the complement of V into U and that of c^-1 maps the complement of U into V\" holds exactly when |c| < 1. Uniform north-south dynamics, no properness, trivial norm allowed. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ContractingMultiplierConj.scale_north_south_iff",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K} (hc : c ≠ 0), (∀ U ∈ nhds ↑0, ∀ V ∈ nhds OnePoint.infty, ∀ᶠ (n : ℕ) in Filter.atTop, Set.MapsTo (⇑(ZeroParadox.lmScale c hc))^[n] Vᶜ U ∧ Set.MapsTo (⇑(ZeroParadox.lmScale c⁻¹ ⋯))^[n] Uᶜ V) ↔ ‖c‖ < 1",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "48161991-0395-5e7e-9b39-3ad8c036a231",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 552,
+          "line_sha256": "fda91b629de69265930bcface14a8defc9f537c7ffe48509132f5be72b2b238f",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": "b69d98ae-d988-428e-81d5-cb7c26d8f554",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "For an isometry T that also preserves Haar measure, the Vladimirov operator applied to f∘T at z equals the operator applied to f at T z (the measure hypothesis is redundant given isometry_measurePreserving).",
           "decl": "ZeroParadox.vladimirov_isometry_intertwine",
           "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (α : ℝ) {T : ℤ_[p] → ℤ_[p]},\n  Isometry T →\n    MeasureTheory.MeasurePreserving T ZeroParadox.haarZp ZeroParadox.haarZp →\n      ∀ (f : ℤ_[p] → ℂ) (z : ℤ_[p]), ZeroParadox.vladimirov α (f ∘ T) z = ZeroParadox.vladimirov α f (T z)",
@@ -150897,6 +151057,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8ef2632b-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "proper nontrivially normed field, c != 0, 1: the fixed points are exactly 0 and infinity; |c| < 1 makes 0 attract and infinity repel; |c| > 1 the reverse; |c| = 1 leaves no attracting and no repelling fixed point. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.scale_three_cases",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [ProperSpace K] {c : K} (hc : c ≠ 0), c ≠ 1 → (∀ (x : OnePoint K), Function.IsFixedPt (⇑(ZeroParadox.lmScale c hc)) x ↔ x = ↑0 ∨ x = OnePoint.infty) ∧ (‖c‖ < 1 → ZeroParadox.IsAttractingFixedPt ⇑(ZeroParadox.lmScale c hc) ↑0 ∧ ZeroParadox.IsRepellingFixedPt (⇑(ZeroParadox.lmScale c hc)) OnePoint.infty) ∧ (1 < ‖c‖ → ZeroParadox.IsAttractingFixedPt (⇑(ZeroParadox.lmScale c hc)) OnePoint.infty ∧ ZeroParadox.IsRepellingFixedPt ⇑(ZeroParadox.lmScale c hc) ↑0) ∧ (‖c‖ = 1 → ∀ (x : OnePoint K), ¬ZeroParadox.IsAttractingFixedPt (⇑(ZeroParadox.lmScale c hc)) x ∧ ¬ZeroParadox.IsRepellingFixedPt (⇑(ZeroParadox.lmScale c hc)) x)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "4b4b9160-3ea0-5203-8d25-b884e5a15ea0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 47,
+          "line_sha256": "e8c56275615cb400562ac3ed954987558ca484955245cea70da5c82a982808b4",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "893cf306-2a57-490e-8808-a41f992bcab7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "The image of 0 under that functor is initial.",
@@ -162067,6 +162243,22 @@
           "run_id": "rc-9a9c98fc-Miniature-2026-11-19"
         },
         {
+          "blind_reading": "on the one-point compactification of the reals, x -> -(1/x) has no fixed point (0 and infinity are exchanged).",
+          "decl": "example@L87",
+          "elaborated_type": "∀ (x : OnePoint ℝ), (ZeroParadox.lmScale (-1) ⋯) (ZeroParadox.onePointInv x) ≠ x",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "510ea58e-502c-57f4-baea-7b2f43a50322",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 87,
+          "line_sha256": "daac001aad01e96328a9ee7208b54e7067eedee44aa67a501d1fba640cd9d81b",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "Fin.rev reverses < on Fin 3.",
           "decl": "example@L2137",
           "elaborated_type": "∀ (a b : Fin 3), a < b ↔ b.rev < a.rev",
@@ -172129,6 +172321,22 @@
           "registry_id": "f36b4556-fcb4-46fa-9c52-11e5da39517f",
           "registry_id_reason": null,
           "run_id": "rc-46e18639-DepthIsWait-2026-11-21"
+        },
+        {
+          "blind_reading": "over any normed field, translation by 1 read in the inverted coordinate w = 1/x is the Moebius map w -> w/(1+w) when 1+w is nonzero, and the value is infinity when 1+w = 0. Stated for finite w only; w = infinity is not covered. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.addOne_from_infty",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] (w : K), (1 + w ≠ 0 → ZeroParadox.onePointInv (ZeroParadox.IterationCell.addOne (ZeroParadox.onePointInv ↑w)) = ↑(w / (1 + w))) ∧ (1 + w = 0 → ZeroParadox.onePointInv (ZeroParadox.IterationCell.addOne (ZeroParadox.onePointInv ↑w)) = OnePoint.infty)",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "561c3c9d-b951-5cd5-b3e7-5ec90b422cb0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 179,
+          "line_sha256": "a1f65c1577281a908e2f33b9ce0a95fb711064bed54f96dbaaf1b30f05161808",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "abee4873-8677-454e-b85f-845a36d317d1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
         },
         {
           "blind_reading": "the cast of the numeral 2 is 2. [propext, Classical.choice, Quot.sound]",
@@ -190131,6 +190339,22 @@
           "run_id": "rc-59b3cce5-WD2-DCBP5-2026-11-26"
         },
         {
+          "blind_reading": "a definition, a real sequence: (1+1/n)^(n+1) - (1+1/n)^n, with 1/0 = 0, so its value at n = 0 is 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.expGap",
+          "elaborated_type": "ℕ → ℝ",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "5e9234cc-0fea-5726-8970-f377ee62da83",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 322,
+          "line_sha256": "49f23a242fdec7d9810ace09fd472780bad9396544e55bc22dcd3af26f10e6d8",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "fc485f32-4bfa-48a7-9fa8-28052925cc1e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "Trivial control: any hypothesis that a computable N->Bool map exists implies True.",
           "decl": "example@L1205",
           "elaborated_type": "(∃ d, Computable d) → True",
@@ -190657,6 +190881,22 @@
           "registry_id": "98ba1606-54d6-4415-900b-7b09ecdd0a45",
           "registry_id_reason": null,
           "run_id": "bd-M5-2026-11-16"
+        },
+        {
+          "blind_reading": "if some self-homeomorphism of the one-point extension of a normed field sends a finite point to infinity, the field is proper. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ContractingMultiplierConj.properSpace_of_homeo_zero_infty",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {a : K} {e : OnePoint K ≃ₜ OnePoint K}, e ↑a = OnePoint.infty → ProperSpace K",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "5ed44649-e741-592f-b36f-53d746a6cdd2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 423,
+          "line_sha256": "a8a2bcb94d71a710d3a1c138c1b45bcb137fabc31386f0293c125264bde86c4f",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": "4d9c53ad-630a-43b9-8fab-9be42b1c0caf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "For total idempotent up r sharing fixed points with g and step the graph of h, the corner configuration occurs iff h sends some fixed point of g to a non-fixed point of g.",
@@ -210963,6 +211203,22 @@
           "run_id": "rc-6749c34a-DIEP4-2026-11-20"
         },
         {
+          "blind_reading": "0 times e^{it} is 0: the circle statement fails at radius 0.",
+          "decl": "example@L309",
+          "elaborated_type": "∀ (t : ℝ), ↑0 * Complex.exp (↑t * Complex.I) = 0",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "68a74627-f1d3-5f39-b4c3-487f48857244",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 309,
+          "line_sha256": "246548ac6c86553d41afdc1ea7f96e03e5ba647fcc1f191f6b2dbf0cf1f1e39e",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "Predicate on (measure, decoder): every code is output on a set of positive measure.",
           "decl": "ZeroParadox.ReachesEveryCode",
           "elaborated_type": "MeasureTheory.Measure (ℕ → Bool) → ((ℕ → Bool) → Option Nat.Partrec.Code) → Prop",
@@ -221555,6 +221811,22 @@
           "run_id": "bd-B30-2026-11-16"
         },
         {
+          "blind_reading": "in any topological additive group with one where 1 != 0, the only fixed point of the extended +1 is infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.addOne_isFixedPt_iff",
+          "elaborated_type": "∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : AddCommGroupWithOne A] [inst_2 : IsTopologicalAddGroup A] [NeZero 1] (x : OnePoint A), Function.IsFixedPt (⇑ZeroParadox.IterationCell.addOne) x ↔ x = OnePoint.infty",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "6e2606f5-b1e9-5cef-ab71-ad04fe493e0a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 115,
+          "line_sha256": "97fb116f0148e993fcd1527a356eaa2b1be91e2c5627ece60bab1351565d16ec",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "270fabb6-c6f8-41c3-b8ce-eaf0eb0a091a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "If every finite word occurs at least once in x, then every finite word occurs at some position at or beyond any given N.",
           "decl": "ZeroParadox.occurs_past_of_once",
           "elaborated_type": "∀ {x : ℕ → Bool},\n  ZeroParadox.DisjunctiveOnce x → ∀ (k : ℕ) (w : Fin k → Bool) (N : ℕ), ∃ n, N ≤ n ∧ ∀ (i : Fin k), x (n + ↑i) = w i",
@@ -227347,6 +227619,22 @@
           "run_id": "rc-27b90a3d-r2-DCBP4-2026-11-22"
         },
         {
+          "blind_reading": "on the one-point compactification of R every orbit of x+1, forward and backward, tends to infinity (infinity included as a start). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.real_addOne_both_ways",
+          "elaborated_type": "∀ (x : OnePoint ℝ), Filter.Tendsto (fun n => (⇑ZeroParadox.IterationCell.addOne)^[n] x) Filter.atTop (nhds OnePoint.infty) ∧ Filter.Tendsto (fun n => (⇑ZeroParadox.IterationCell.addOne.symm)^[n] x) Filter.atTop (nhds OnePoint.infty)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "7117495a-e4dc-5e1d-bff6-571c62058754",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 132,
+          "line_sha256": "8dcde94fb1450c6f453c5062bc42a133abba576f4c4941d96e943cb3e52722f2",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "9c1649ad-c0c0-4ffb-ae2d-b55eb6d90ebb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "On Bool with the always-true step, false is reachable from true, but true does not inevitably arrive at false.",
           "decl": "example@L3133",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun x x_1 => True;\nRelation.ReflTransGen M.step true false ∧ ¬M.Arrives false true",
@@ -227793,6 +228081,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-197f20e6-DCBP5-2026-11-19"
+        },
+        {
+          "blind_reading": "(1/2)^n has constant ratio 1/2, |1/2| < 1, and is big-O of itself; so the conclusion of the ratio-one lemma fails for it.",
+          "decl": "example@L282",
+          "elaborated_type": "(∀ (n : ℕ), ‖(1 / 2) ^ (n + 1)‖ / ‖(1 / 2) ^ n‖ = 1 / 2) ∧ ‖1 / 2‖ < 1 ∧ (fun n => (1 / 2) ^ n) =O[atTop] fun n => (1 / 2) ^ n",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "7148011a-8d16-533f-9e1d-f6488776cedf",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 282,
+          "line_sha256": "26d8cf95604b4d7b800847f24f16d30ffd733aa3f92761630cfb72bc36ed4057",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "For motions on the reals, a bi-Lipschitz motion isomorphism yields a topological one at the reals' ambient topology (the metric topology and the instance agree definitionally).",
@@ -233539,6 +233843,22 @@
           "run_id": "bd-B26-2026-11-16"
         },
         {
+          "blind_reading": "expGap n = (1+1/n)^n / n, for every natural n, n = 0 included under the convention 1/0 = 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.expGap_eq",
+          "elaborated_type": "∀ (n : ℕ), ZeroParadox.ThreeMotions.expGap n = (1 + 1 / ↑n) ^ n / ↑n",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "746b7307-528b-50d5-b692-8230f955fb75",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 325,
+          "line_sha256": "d90c875add3f3a518c33b01620071f0ca356dd613b29f542176f3352d5d3f786",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "2437398f-6aa5-48b1-a832-192bcaf2609c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "The constant-true sequence has frequency converging to no p < 1.",
           "decl": "example@L565",
           "elaborated_type": "∀ p < 1, ¬ZeroParadox.FreqBalanced p fun x => true",
@@ -237713,6 +238033,22 @@
           "registry_id": null,
           "registry_id_reason": "no live entry in ssot.json's declarations for this name (2026-11-16)",
           "run_id": "bd-B29-2026-11-16"
+        },
+        {
+          "blind_reading": "K a proper, nontrivially normed field, c not 0 and not 1. The fixed points of scaling by c are exactly 0 and infinity; if |c| < 1 then 0 attracts and infinity repels; if |c| > 1 the roles swap; if |c| = 1 no point at all of the compactification is an attracting or a repelling fixed point. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.scale_three_cases",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [ProperSpace K] {c : K} (hc : c ≠ 0), c ≠ 1 → (∀ (x : OnePoint K), Function.IsFixedPt (⇑(ZeroParadox.lmScale c hc)) x ↔ x = ↑0 ∨ x = OnePoint.infty) ∧ (‖c‖ < 1 → ZeroParadox.IsAttractingFixedPt ⇑(ZeroParadox.lmScale c hc) ↑0 ∧ ZeroParadox.IsRepellingFixedPt (⇑(ZeroParadox.lmScale c hc)) OnePoint.infty) ∧ (1 < ‖c‖ → ZeroParadox.IsAttractingFixedPt (⇑(ZeroParadox.lmScale c hc)) OnePoint.infty ∧ ZeroParadox.IsRepellingFixedPt ⇑(ZeroParadox.lmScale c hc) ↑0) ∧ (‖c‖ = 1 → ∀ (x : OnePoint K), ¬ZeroParadox.IsAttractingFixedPt (⇑(ZeroParadox.lmScale c hc)) x ∧ ¬ZeroParadox.IsRepellingFixedPt (⇑(ZeroParadox.lmScale c hc)) x)",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "769bddb4-2198-578c-8058-bd2677c338d7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 47,
+          "line_sha256": "37eaf2c055de80e4e0aa3921d2ddfa0a8c6af69912a3ebd49d9ea2dbf030ade5",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "893cf306-2a57-490e-8808-a41f992bcab7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
         },
         {
           "blind_reading": "Control: the hitting time of the complemented tape of the all-zero sequence differs from its first-nonzero index.",
@@ -259107,6 +259443,22 @@
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-bcb"
         },
         {
+          "blind_reading": "definition: (1+1/n)^(n+1) - (1+1/n)^n, real valued. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.expGap",
+          "elaborated_type": "ℕ → ℝ",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "81069655-0223-5c82-ac43-72a85cb46a9f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 316,
+          "line_sha256": "b098f2fe900af888301631172e8e6d12e3699ec397f1cde47a8ffd36d30a67fe",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "fc485f32-4bfa-48a7-9fa8-28052925cc1e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "Under the hypotheses of snap_ae_fixed_phi, the corresponding predicate is top modulo null sets.",
           "decl": "ZeroParadox.snap_germ_eq_top",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] (φ : Bool → L),\n  φ false = ZeroParadox.ZPSemilattice.bot →\n    φ true ≠ ZeroParadox.ZPSemilattice.bot →\n      ∀ (p : NNReal) (hp : p ≤ 1),\n        0 < p →\n          (↑fun w =>\n              ∃ (hw : ∃ k, w k = true),\n                have S := φ ∘ ZeroParadox.firedRun w hw;\n                S 0 = ZeroParadox.ZPSemilattice.bot ∧\n                  S 1 ≠ S 0 ∧\n                    ZeroParadox.ZPSemilattice.IsStateSequence S ∧\n                      S 0 ≠ S 1 ∧ S 1 ≠ S 0 ∧ ZeroParadox.ZPSemilattice.join (S 0) (S 1) = S 1) =\n            ⊤",
@@ -276963,6 +277315,22 @@
           "run_id": "bd-M3-2026-11-16"
         },
         {
+          "blind_reading": "the orbit of 1 under +1 is 1/(n+1) in the inverted coordinate; expGap(n+1) divided by it tends to e; expGap tends to 0; consecutive ratios of expGap tend to 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.expGap_rate",
+          "elaborated_type": "(∀ (n : ℕ), ZeroParadox.onePointInv ((⇑ZeroParadox.IterationCell.addOne)^[n] ↑1) = ↑(1 / (↑n + 1))) ∧ Filter.Tendsto (fun n => ZeroParadox.ThreeMotions.expGap (n + 1) / (1 / (↑n + 1))) Filter.atTop (nhds (Real.exp 1)) ∧ Filter.Tendsto ZeroParadox.ThreeMotions.expGap Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun n => ZeroParadox.ThreeMotions.expGap (n + 1) / ZeroParadox.ThreeMotions.expGap n) Filter.atTop (nhds 1)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "8a50caa4-5a3e-573a-9835-4c487d7e92fd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 324,
+          "line_sha256": "c041926583a7cdb781da14d568c06e335953e18b366e2d005c0a7d9dfcd3db48",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "a161fa25-4490-468b-b476-c50ac0020bf9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "The Boolean-step trichotomy on Option ℕ is exactly LPO.",
           "decl": "example@L4719",
           "elaborated_type": "ZeroParadox.BoolStepTrichotomy (Option ℕ) ↔ ZeroParadox.LPO",
@@ -280065,6 +280433,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-da18102f-DCBP3-2026-11-25"
+        },
+        {
+          "blind_reading": "over any normed field, conjugate multiplications on the extension have |c| = 1 iff |d| = 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ContractingMultiplierConj.norm_eq_one_iff_of_scaleConj",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c d : K} {hc : c ≠ 0} {hd : d ≠ 0}, ZeroParadox.ScaleConj c d hc hd → (‖c‖ = 1 ↔ ‖d‖ = 1)",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "8be2583d-d5e0-57ac-882b-60d40990c3ff",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 481,
+          "line_sha256": "308a67693c7ef9a1124f21bde02cbab2e2f6303f31a6b09d7bcecbae21627566",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": "ccdbfca5-9ced-4e9a-b051-9d75527a8991",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "WLPO holds (classical proof).",
@@ -288099,6 +288483,22 @@
           "run_id": "rc-da18102f-GIVP1-2026-11-25"
         },
         {
+          "blind_reading": "expGap n = (1+1/n)^n / n for every natural n, n = 0 by the division convention. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.expGap_eq",
+          "elaborated_type": "∀ (n : ℕ), ZeroParadox.ThreeMotions.expGap n = (1 + 1 / ↑n) ^ n / ↑n",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "8fdcd62b-beca-5502-b3ae-3608d691c2f1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 319,
+          "line_sha256": "7d26dc1ad1714d0ac37aa022d22a7b3eefc988390033f7a6d04ff468aee40544",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "2437398f-6aa5-48b1-a832-192bcaf2609c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "Converse has a corner iff some b steps to a landing y and up b is defined with value != b.",
           "decl": "ZeroParadox.Motion.corner_reverse_iff",
           "elaborated_type": "∀ {α : Type u} (M : ZeroParadox.Motion α), M.reverse.Corner ↔ ∃ y b z, M.IsLanding y ∧ M.step b y ∧ z ∈ M.up b ∧ z ≠ b",
@@ -294401,6 +294801,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-505b637f-WD-DCBP4-2026-11-26"
+        },
+        {
+          "blind_reading": "for real r > 0 and real t, r e^{it} is nonzero, and its real part vanishes exactly at odd multiples of pi/2. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff",
+          "elaborated_type": "∀ {r : ℝ}, 0 < r → ∀ (t : ℝ), ↑r * Complex.exp (↑t * Complex.I) ≠ 0 ∧ ((↑r * Complex.exp (↑t * Complex.I)).re = 0 ↔ ∃ k, t = (2 * ↑k + 1) * Real.pi / 2)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "92f25c4a-b798-563c-ada7-a076268c499d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 295,
+          "line_sha256": "823e6b63e0efb9a52826e801971d3125b9c4ef9c89803c3aad3d55a771eff877",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "1b408054-c673-4c18-ab20-be5f17038250",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "For p>0 and any map from Bool into a ZP join-semilattice sending false to its least element and true elsewhere, almost every sequence contains a true and the composed run from its first true starts at the least element and steps to a distinct join-larger state.",
@@ -302337,6 +302753,22 @@
           "registry_id": "7454d88e-8281-4a4c-aaf2-bd431205a0f1",
           "registry_id_reason": null,
           "run_id": "bd-B19-2026-11-16"
+        },
+        {
+          "blind_reading": "for a prime p and nonzero c, d in Q_p with |c| < 1, multiplication by c and by d are topologically conjugate on Q_p exactly when |d| < 1. Neither nonzero hypothesis can go (c nonzero, d = 0 has |d| < 1 and no conjugacy). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ContractingMultiplierConj.contraction_conj_iff",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {c d : ℚ_[p]}, c ≠ 0 → d ≠ 0 → ‖c‖ < 1 → ((∃ e, ∀ (x : ℚ_[p]), e (c * x) = d * e x) ↔ ‖d‖ < 1)",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "96fb9cf6-bb10-51a3-bcf4-ba0deae89770",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 257,
+          "line_sha256": "da091ba219a8a137b28e20797a450b495c2f12dc861568ab41cfbf23feff913b",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": "e4ef23ea-00ef-44b2-922c-f14b47aa555b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "for c at least 2 the correction is continuous on inner. [propext, Classical.choice, Quot.sound]",
@@ -318403,6 +318835,22 @@
           "run_id": "rc-aae9308c-DCBP4-2026-11-19"
         },
         {
+          "blind_reading": "for each finite 2-adic x, neither the forward nor the backward orbit under x -> x+1 tends to infinity; and along the times 2^k both the forward and the backward orbit return to x in the limit. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.q2_addOne_both_ways",
+          "elaborated_type": "∀ (x : ℚ_[2]), (¬Filter.Tendsto (fun n => (⇑ZeroParadox.IterationCell.addOne)^[n] ↑x) Filter.atTop (nhds OnePoint.infty) ∧ ¬Filter.Tendsto (fun n => (⇑ZeroParadox.IterationCell.addOne.symm)^[n] ↑x) Filter.atTop (nhds OnePoint.infty)) ∧ Filter.Tendsto (fun k => (⇑ZeroParadox.IterationCell.addOne)^[2 ^ k] ↑x) Filter.atTop (nhds ↑x) ∧ Filter.Tendsto (fun k => (⇑ZeroParadox.IterationCell.addOne.symm)^[2 ^ k] ↑x) Filter.atTop (nhds ↑x)",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "9edc37ef-c1f6-527b-b1fa-e82d26d67cd9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 155,
+          "line_sha256": "4d46081766840ba52db69e1ab9a40e84da146e5807d5af894b5e0b3eb8edee8e",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "d60acdf7-60fa-41cd-8cc9-f2a5ae0ba587",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "An isomorphism gives an equivalence of carriers.",
           "decl": "ZeroParadox.Motion.StrictIso.toEquiv",
           "elaborated_type": "{α β : Type u} →\n  {M : ZeroParadox.Motion α} → {N : ZeroParadox.Motion β} → M.StrictIso N → α ≃ β",
@@ -324579,6 +325027,22 @@
           "run_id": "rc-8d5e325e-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "for every point x of the one-point compactification of the reals (infinity included), both the forward and the backward orbit under x -> x+1 tend to infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.real_addOne_both_ways",
+          "elaborated_type": "∀ (x : OnePoint ℝ), Filter.Tendsto (fun n => (⇑ZeroParadox.IterationCell.addOne)^[n] x) Filter.atTop (nhds OnePoint.infty) ∧ Filter.Tendsto (fun n => (⇑ZeroParadox.IterationCell.addOne.symm)^[n] x) Filter.atTop (nhds OnePoint.infty)",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "a1e5b06f-69f6-51ab-9912-75b2dbdc36e9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 138,
+          "line_sha256": "369055a2cf19c054abfadfa58685bc659511d31c81600c5eecbd0cbbc71e5b63",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "9c1649ad-c0c0-4ffb-ae2d-b55eb6d90ebb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "The run motion of the constant 'step to ()' machine on Unit: () steps only to itself and its closure (halting value) is undefined.",
           "decl": "example@L1551",
           "elaborated_type": "(ZeroParadox.runMotion fun x => some ()).SelfOnlyAt () ∧\n  ¬((ZeroParadox.runMotion fun x => some ()).up ()).Dom",
@@ -325105,6 +325569,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-27b90a3d-r2-DCBP4-2026-11-22"
+        },
+        {
+          "blind_reading": "for |c| > 1 in Q_p, multiplication by c and by d are conjugate on Q_p iff |d| > 1; d = 0 allowed. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ContractingMultiplierConj.expansion_conj_iff",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {c d : ℚ_[p]}, 1 < ‖c‖ → ((∃ e, ∀ (x : ℚ_[p]), e (c * x) = d * e x) ↔ 1 < ‖d‖)",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "a229c3d7-b094-5e65-8887-6cfb7f7dd09a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 291,
+          "line_sha256": "38f457a696a7e21cc845f12f3110b6587ca6b8f9fbae317b466845be8a4fe5b3",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": "6da413c8-64a2-46fa-8f3b-24d77c80ac0e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "For omega-power on E0Note, top is self-only forwards and backwards, and the coercion of 0 has no predecessor.",
@@ -334163,6 +334643,22 @@
           "run_id": "rc-0823929e-CollapseDie-2026-11-19"
         },
         {
+          "blind_reading": "for any c of norm below 1 in any normed field, c^n = o(expGap n), and expGap is not O(c^n). So expGap decays strictly slower than every geometric sequence of ratio norm below 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.expGap_slower",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K}, ‖c‖ < 1 → (fun n => c ^ n) =o[Filter.atTop] ZeroParadox.ThreeMotions.expGap ∧ ¬ZeroParadox.ThreeMotions.expGap =O[Filter.atTop] fun n => c ^ n",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "a6790a46-d3fb-5212-a8c3-db19c53bd2ef",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 360,
+          "line_sha256": "855d3e1419b297745291a30aa455d31d62d14e3ba0f23fdc04d38df4b7053874",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "0cddcac7-ce7a-4f09-ad2b-de2f5ab7fe07",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "The 2-adic valuation of snapEmbed c0 (= 1) is 0.",
           "decl": "ZeroParadox.snapEmbed_c0_val",
           "elaborated_type": "(ZeroParadox.snapEmbed ZeroParadox.c₀).valuation = 0",
@@ -334465,6 +334961,22 @@
           "registry_id": "1b59ae23-0e0a-44c8-ad53-5d160cb39057",
           "registry_id_reason": null,
           "run_id": "w10-reconstruct-2026-11-16"
+        },
+        {
+          "blind_reading": "multiplication by e^{is} keeps the modulus of every complex number at every iterate.",
+          "decl": "example@L303",
+          "elaborated_type": "∀ (s : ℝ) (z : ℂ) (n : ℕ), ∃ y, (⇑(ZeroParadox.lmScale (Complex.exp (↑s * Complex.I)) ⋯))^[n] ↑z = ↑y ∧ ‖y‖ = ‖z‖",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "a69ded95-2bcd-5daf-b2d6-712b48d4b7a8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 303,
+          "line_sha256": "f58ee24428eb935826fdf68d24bf456aca4d1929abc43395e47c9917cb478a9a",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "Quotienting a transition system by the kernel of an injective observation preserves and reflects 'has a successor different from itself' at every state.",
@@ -335603,6 +336115,22 @@
           "run_id": "rc-8ef2632b-DCBP1-2026-11-21"
         },
         {
+          "blind_reading": "in the inverted coordinate the orbits of z real under +1 and -1 are eventually 1/(z+n) and 1/(z-n), and for any normed field K, |c| < 1 and x in K, c^n x is little-o of each, and neither is big-O of c^n x. A comparison of rates, across two fields. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.real_addOne_slower",
+          "elaborated_type": "∀ (z : ℝ) {K : Type u_1} [inst : NormedField K] {c : K}, ‖c‖ < 1 → ∀ (x : K), (∀ᶠ (n : ℕ) in Filter.atTop, ZeroParadox.onePointInv ((⇑ZeroParadox.IterationCell.addOne)^[n] ↑z) = ↑(z + ↑n)⁻¹ ∧ ZeroParadox.onePointInv ((⇑ZeroParadox.IterationCell.addOne.symm)^[n] ↑z) = ↑(z - ↑n)⁻¹) ∧ (((fun n => c ^ n * x) =o[Filter.atTop] fun n => (z + ↑n)⁻¹) ∧ ¬(fun n => (z + ↑n)⁻¹) =O[Filter.atTop] fun n => c ^ n * x) ∧ ((fun n => c ^ n * x) =o[Filter.atTop] fun n => (z - ↑n)⁻¹) ∧ ¬(fun n => (z - ↑n)⁻¹) =O[Filter.atTop] fun n => c ^ n * x",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "a73ef187-4653-5c11-8ccb-92d09f8a6829",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 232,
+          "line_sha256": "d71992ad1f7d788dd475eb583ed4c86c467324d4a1350c4aeda5d06e59e196a2",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "89015a1c-9353-4941-8b7c-558efaca7d60",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "Round-up-to-even with successor has every landing-free run (none exist) closing, but the map is not constant along steps.",
           "decl": "example@L940",
           "elaborated_type": "(ZeroParadox.Motion.ofTotal (fun n => n + n % 2) ⋯ fun a b => b = a + 1).RunsClose ∧\n  ¬(ZeroParadox.Motion.ofTotal (fun n => n + n % 2) ⋯ fun a b => b = a + 1).UpStepInvariant",
@@ -335905,6 +336433,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-140aea6e-DCBP4-2026-11-19"
+        },
+        {
+          "blind_reading": "the inverse of multiplication by c is multiplication by c^-1; inversion conjugates one to the other; |c^-1| < 1 iff |c| > 1, and |c^-1| = 1 iff |c| = 1. Stated for proper nontrivially normed fields.",
+          "decl": "example@L65",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] {c : K} (hc : c ≠ 0) (x : OnePoint K), (ZeroParadox.lmScale c hc).symm x = (ZeroParadox.lmScale c⁻¹ ⋯) x ∧ ZeroParadox.onePointInvHomeo ((ZeroParadox.lmScale c hc) x) = (ZeroParadox.lmScale c⁻¹ ⋯) (ZeroParadox.onePointInvHomeo x) ∧ (‖c⁻¹‖ < 1 ↔ 1 < ‖c‖) ∧ (‖c⁻¹‖ = 1 ↔ ‖c‖ = 1)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "a7723796-ce8d-50a8-91a2-52edac9e4a06",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 65,
+          "line_sha256": "6c5343a6b6be07edfb962f99716e6ee39cc406ea17f7379085bd937d0871afb0",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "Ordinal admits no Primcodable instance.",
@@ -338497,6 +339041,22 @@
           "registry_id": "782ad7f5-de8d-4dd3-b844-2372206c48f9",
           "registry_id_reason": null,
           "run_id": "rc-be7d3578-TwoAdicBend-2026-11-21"
+        },
+        {
+          "blind_reading": "if h(cz) = d h(z) for z near 0, then h(c^-1 z) = d^-1 h(z) for z near 0; h any function between modules over two fields, scalar multiplication continuous in the source, no topology on the target, c or d may be 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ContractingMultiplierConj.eventually_semiconj_inv",
+          "elaborated_type": "∀ {K : Type u_1} {L : Type u_2} {E : Type u_3} {F : Type u_4} [inst : Field K] [inst_1 : Field L] [inst_2 : TopologicalSpace E] [inst_3 : AddCommGroup E] [inst_4 : _root_.Module K E] [ContinuousConstSMul K E] [inst_6 : AddCommGroup F] [inst_7 : _root_.Module L F] {c : K} {d : L} {h : E → F}, (∀ᶠ (z : E) in nhds 0, h (c • z) = d • h z) → ∀ᶠ (z : E) in nhds 0, h (c⁻¹ • z) = d⁻¹ • h z",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "a8a84cbb-8811-53e7-875a-e19a224d3ac8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 325,
+          "line_sha256": "9eada66f011b0bf7767487873b84037711dabb4fb5fd1407f02f14ec2f7d02f6",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": "1586ee75-607b-49b7-98ee-ce6fa0286f65",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "Auto-generated structure machinery (constructor/recursor/injectivity/sizeOf/ctorIdx/noConfusion); carries no claimable content.",
@@ -350995,6 +351555,22 @@
           "run_id": "rc-be7d3578-DieBranches-2026-11-21"
         },
         {
+          "blind_reading": "if A has characteristic p, then the p-th iterate of the extended translation by 1 is the identity at every point. For p = 0 it says only that the zeroth iterate is the identity.",
+          "decl": "example@L131",
+          "elaborated_type": "∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : AddCommGroupWithOne A] [inst_2 : IsTopologicalAddGroup A] (p : ℕ) [CharP A p] (x : OnePoint A), (⇑addOne)^[p] x = x",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "ae9bd86b-e55b-53dc-936f-fa67c0f13ad9",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 131,
+          "line_sha256": "5db19097826d3626c630d41a1564de713753f6377decce3d125e3625c4a9b8d0",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "Given the tree embedding, distinct tapes give branches whose first disagreement is one index later.",
           "decl": "ZeroParadox.firstDiff_wordBranch",
           "elaborated_type": "∀ {α : Type u_1} (L : α → α → Prop) (f : List Bool → α),\n  (∀ (l l' : List Bool), L (f l) (f l') ↔ l <+: l') →\n    ∀ {s t : ℕ → Bool},\n      s ≠ t → PiNat.firstDiff (ZeroParadox.wordBranch f s) (ZeroParadox.wordBranch f t) = PiNat.firstDiff s t + 1",
@@ -359153,6 +359729,22 @@
           "registry_id": "0308ac69-595e-41a0-b336-fe10a0531e6a",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-25-b4-new-r1"
+        },
+        {
+          "blind_reading": "the constant sequence 1 has ratio tending to 1 and does not tend to 0.",
+          "decl": "example@L277",
+          "elaborated_type": "Tendsto (fun n => ‖(fun x => 1) (n + 1)‖ / ‖(fun x => 1) n‖) atTop (𝓝 1) ∧ ¬Tendsto (fun x => 1) atTop (𝓝 0)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "b25ad8ad-2bba-5f53-9a76-61c6d119e9b5",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 277,
+          "line_sha256": "eedd162e54a45153abe3bbcda0dc75d83167bbfbdbcd69db0e0d5f28a05e0622",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "An affine map z -> cz + b with |c| = 2^-m shifts the level (radius index) of every vertex of the ball tree by m: the level is equivariant, a Busemann-type function for the end infinity.",
@@ -367539,6 +368131,22 @@
           "run_id": "bd-Q3-2026-11-16"
         },
         {
+          "blind_reading": "for every t the point 0 * e^{it} is 0: the zero-radius circle is the point 0 (the hypothesis r not 0 of the circle statement is needed for its first half).",
+          "decl": "example@L315",
+          "elaborated_type": "∀ (t : ℝ), ↑0 * Complex.exp (↑t * Complex.I) = 0",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "b686f406-d5e2-54b0-9f84-3d31c4f50bc9",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 315,
+          "line_sha256": "ae69fc851500c1dc7ae0cf444560c5f58e815d9243dcfebd5879d35f665c48ca",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "On the one-point carrier the designated bottom is also above everything, i.e. also a top.",
           "decl": "example@L310",
           "elaborated_type": "∀ (x : Unit), ZeroParadox.ZPSemilattice.le x ZeroParadox.ZPSemilattice.bot",
@@ -375331,6 +375939,22 @@
           "run_id": "rc-aae9308c-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "for |c| > 1 and z != 0, the orbit of z read after inversion is c^-n z^-1, and |c^-1| < 1.",
+          "decl": "example@L270",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K}, 1 < ‖c‖ → ∀ (hc0 : c ≠ 0) {z : K}, z ≠ 0 → ∀ (n : ℕ), ZeroParadox.onePointInv ((⇑(ZeroParadox.lmScale c hc0))^[n] ↑z) = ↑(c⁻¹ ^ n * z⁻¹) ∧ ‖c⁻¹‖ < 1",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "badfa0d6-bd90-5508-87f2-f931733ddaf6",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 270,
+          "line_sha256": "13640c1233e2dc5ff11abbac4200f7c8f3187b0b5797aaf3f0180936e6c5c0bb",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "partial order: UP lowers and step lowers => no loop.",
           "decl": "example@L2886",
           "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] (M : ZeroParadox.Motion α),\n  M.UpLowers → M.StepLowers → ¬M.Loop",
@@ -375585,6 +376209,22 @@
           "registry_id": "ff8e16da-19c1-4897-b3d9-e199c9a7859d",
           "registry_id_reason": null,
           "run_id": "rc-8edea4ab-DIEP4-2026-11-19"
+        },
+        {
+          "blind_reading": "multiplication by 1 is the identity.",
+          "decl": "example@L74",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] (x : OnePoint K), (ZeroParadox.lmScale 1 ⋯) x = x",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "bb00539f-48f2-5095-9327-fc0607374c19",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 74,
+          "line_sha256": "9df50f7b02f3358e20299fbb0f290eed3953a9db01935d2dedabf12c94110eba",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "No configuration of the clock machine steps into a configuration with budget 0.",
@@ -393406,6 +394046,22 @@
           "run_id": "rc-ess-a-r1-opus"
         },
         {
+          "blind_reading": "over a non-proper normed field conjugacy on the extension preserves both |c| < 1 and |c| > 1.",
+          "decl": "example@L518",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K], ¬ProperSpace K → ∀ {c d : K} {hc : c ≠ 0} {hd : d ≠ 0}, ZeroParadox.ScaleConj c d hc hd → (‖c‖ < 1 ↔ ‖d‖ < 1) ∧ (1 < ‖c‖ ↔ 1 < ‖d‖)",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "bd9e20a2-f09f-534d-a99e-f234ecdd1ab5",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 518,
+          "line_sha256": "87ba01718cd76929c89076ead6fabfc6bbf15463b9efafc4b51a2d4aa399d55c",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "The constant run at bottom only loops at bottom.",
           "decl": "example@L4465",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L],\n  have M :=\n    ZeroParadox.Motion.ofTotal id ⋯ fun a b =>\n      ∃ x, a = ZeroParadox.ZPSemilattice.bot ∧ b = ZeroParadox.ZPSemilattice.bot;\n  M.SelfOnlyAt ZeroParadox.ZPSemilattice.bot ∧ ¬M.LeavesAt ZeroParadox.ZPSemilattice.bot",
@@ -396766,6 +397422,22 @@
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r2"
         },
         {
+          "blind_reading": "over a non-proper normed field no multiplication with |c| > 1 is conjugate on the extension to one with |d| < 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ContractingMultiplierConj.not_scaleConj_of_not_properSpace",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K], ¬ProperSpace K → ∀ {c d : K} (hc : c ≠ 0) (hd : d ≠ 0), 1 < ‖c‖ → ‖d‖ < 1 → ¬ZeroParadox.ScaleConj c d hc hd",
+          "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+          "id": "bf848354-4c8a-552e-840d-df3ed26bdaa4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 463,
+          "line_sha256": "4720909fee0d498b50c8b374f306f957dc489d2cbf443d0b1fea2dc6eab5bdb8",
+          "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean",
+          "registry_id": "65668bf9-6ed7-432b-8b15-33dfa542eef2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "An Option-presented map with computable underlying function has computable definedness.",
           "decl": "ZeroParadox.Motion.ofOption_registeredComputable",
           "elaborated_type": "∀ {α : Type u} [inst : Primcodable α] (u : α → Option α)\n  (hu : ∀ (x y : α), y ∈ u x → y ∈ u y) (s : α → α → Prop),\n  Computable u → (ZeroParadox.Motion.ofOption u hu s).RegisteredComputable",
@@ -397420,6 +398092,22 @@
           "registry_id": "f629b762-0def-4fc1-b0f4-5729b87a35bf",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP1-2026-11-22"
+        },
+        {
+          "blind_reading": "the translation x+1 seen in the inverted coordinate is w -> w/(1+w), with value infinity at w = -1; any normed field. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.addOne_from_infty",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] (w : K), (1 + w ≠ 0 → ZeroParadox.onePointInv (ZeroParadox.IterationCell.addOne (ZeroParadox.onePointInv ↑w)) = ↑(w / (1 + w))) ∧ (1 + w = 0 → ZeroParadox.onePointInv (ZeroParadox.IterationCell.addOne (ZeroParadox.onePointInv ↑w)) = OnePoint.infty)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "bfd14a53-c196-5f99-b968-809b04bb877b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 173,
+          "line_sha256": "8fa9505ccdfc822dec890abd9a90e995d6c47faed9c13f56daad7d404d7253cd",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "abee4873-8677-454e-b85f-845a36d317d1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "Epsilon-zero is a landing of view 0 (the successor motion on Ici 0).",
@@ -406348,6 +407036,22 @@
           "registry_id": "d6dca150-908e-4b9e-8948-76a480bcb210",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP3-2026-11-22"
+        },
+        {
+          "blind_reading": "expGap 1 = 2, expGap 2 = 9/8, and +1 in the inverted coordinate sends 2 to 2/3; so expGap is not an orbit of that map.",
+          "decl": "example@L361",
+          "elaborated_type": "ZeroParadox.ThreeMotions.expGap 1 = 2 ∧ ZeroParadox.ThreeMotions.expGap 2 = 9 / 8 ∧ ZeroParadox.onePointInv (addOne (ZeroParadox.onePointInv ↑(ZeroParadox.ThreeMotions.expGap 1))) = ↑(2 / 3)",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "c4267d3d-1411-5d14-8dfd-5b97e3bf7bc7",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 361,
+          "line_sha256": "da77a9960cb68af399025614d62068398c5a5864ec4052b43cb3c4e3e9498fd3",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
         },
         {
           "blind_reading": "for involutions R and g, R carries the core of N under Rg onto the core of R(N) under the inverse, for every set N. [propext, Classical.choice, Quot.sound]",
@@ -427406,6 +428110,22 @@
           "run_id": "bd-B22-2026-11-16"
         },
         {
+          "blind_reading": "if 1 is not 0 in A, then infinity is the one fixed point of the extended translation x -> x+1. No norm or field is used. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.addOne_isFixedPt_iff",
+          "elaborated_type": "∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : AddCommGroupWithOne A] [inst_2 : IsTopologicalAddGroup A] [NeZero 1] (x : OnePoint A), Function.IsFixedPt (⇑ZeroParadox.IterationCell.addOne) x ↔ x = OnePoint.infty",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "ce3b4b9c-c51b-588e-8c88-16da01e81001",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 121,
+          "line_sha256": "bd42bc83048347355606fcb209df266468948407faaa1e6b5a53522b937bce74",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "270fabb6-c6f8-41c3-b8ce-eaf0eb0a091a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "The all-zeros sequence has tape bottom, hitting time infinity, valuation infinity; the all-ones sequence has tape top, hitting time zero, valuation 0.",
           "decl": "ZeroParadox.depth_wait_poles",
           "elaborated_type": "(ZeroParadox.tapeIso ZeroParadox.botEnd = ⊥ ∧\n    ZeroParadox.NInf.det (ZeroParadox.tapeIso ZeroParadox.botEnd) = ⊤ ∧ ZeroParadox.endVal ZeroParadox.botEnd = ⊤) ∧\n  ZeroParadox.tapeIso ⊤ = ⊤ ∧ ZeroParadox.NInf.det (ZeroParadox.tapeIso ⊤) = ⊥ ∧ ZeroParadox.endVal ⊤ = 0",
@@ -437582,6 +438302,22 @@
           "run_id": "rc-6749c34a-DIEP4-2026-11-20"
         },
         {
+          "blind_reading": "for real r not 0 and any real t, the point r e^{it} is never 0, and its real part is 0 exactly when t is an odd multiple of pi/2. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff",
+          "elaborated_type": "∀ {r : ℝ}, r ≠ 0 → ∀ (t : ℝ), ↑r * Complex.exp (↑t * Complex.I) ≠ 0 ∧ ((↑r * Complex.exp (↑t * Complex.I)).re = 0 ↔ ∃ k, t = (2 * ↑k + 1) * Real.pi / 2)",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "d329e328-53bd-509b-9dca-6b360a9fcc33",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 301,
+          "line_sha256": "255b052895d77c4a397d1cabc57d3d5ac16653063642bb176a911e3a39188617",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "1b408054-c673-4c18-ab20-be5f17038250",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "for c ≥ 2 and |u| ≤ 1, Re(u+2c) ≥ 3 [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.TwoSolenoids.re_ge",
           "elaborated_type": "∀ {c : ℝ}, 2 ≤ c → ∀ {u : ℂ}, ‖u‖ ≤ 1 → 3 ≤ (u + 2 * ↑c).re",
@@ -443148,6 +443884,22 @@
           "registry_id": "44fff6aa-7e0b-4ade-a56d-ec04fde6b4cc",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP6-2026-11-19"
+        },
+        {
+          "blind_reading": "for a real z, and c of norm below 1 in any normed field K, x in K: eventually in n the inverted forward orbit of z under +1 is 1/(z+n) and the inverted backward orbit is 1/(z-n); c^n x is o of each; and neither of them is O(c^n x). Translation approaches its fixed point strictly slower than any contraction does. Real starting point only. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.real_addOne_slower",
+          "elaborated_type": "∀ (z : ℝ) {K : Type u_1} [inst : NormedField K] {c : K}, ‖c‖ < 1 → ∀ (x : K), (∀ᶠ (n : ℕ) in Filter.atTop, ZeroParadox.onePointInv ((⇑ZeroParadox.IterationCell.addOne)^[n] ↑z) = ↑(z + ↑n)⁻¹ ∧ ZeroParadox.onePointInv ((⇑ZeroParadox.IterationCell.addOne.symm)^[n] ↑z) = ↑(z - ↑n)⁻¹) ∧ (((fun n => c ^ n * x) =o[Filter.atTop] fun n => (z + ↑n)⁻¹) ∧ ¬(fun n => (z + ↑n)⁻¹) =O[Filter.atTop] fun n => c ^ n * x) ∧ ((fun n => c ^ n * x) =o[Filter.atTop] fun n => (z - ↑n)⁻¹) ∧ ¬(fun n => (z - ↑n)⁻¹) =O[Filter.atTop] fun n => c ^ n * x",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "d5d55efb-babe-5c24-aeb4-7f95f072b470",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 238,
+          "line_sha256": "ed2b39afdbb1d4a93c800c25dac3c95d82cdf49071a0e8fcfbba29c06816ea88",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "89015a1c-9353-4941-8b7c-558efaca7d60",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
         },
         {
           "blind_reading": "Control: not every self-map of Bool has a least pre-fixed point that is fixed (monotonicity is needed).",
@@ -466158,6 +466910,22 @@
           "run_id": "rc-d7091882-DCBP2-2026-11-21"
         },
         {
+          "blind_reading": "four facts. (i) Start the translation x -> x+1 at the real 1, step n times, invert: the result is 1/(n+1), for every n. (ii) expGap(n+1) divided by 1/(n+1) tends to e. (iii) expGap tends to 0. (iv) The ratio expGap(n+1)/expGap(n) tends to 1. So expGap decays like e/n, sublinearly, at the same rate as the inverted translation orbit. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.expGap_rate",
+          "elaborated_type": "(∀ (n : ℕ), ZeroParadox.onePointInv ((⇑ZeroParadox.IterationCell.addOne)^[n] ↑1) = ↑(1 / (↑n + 1))) ∧ Filter.Tendsto (fun n => ZeroParadox.ThreeMotions.expGap (n + 1) / (1 / (↑n + 1))) Filter.atTop (nhds (Real.exp 1)) ∧ Filter.Tendsto ZeroParadox.ThreeMotions.expGap Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun n => ZeroParadox.ThreeMotions.expGap (n + 1) / ZeroParadox.ThreeMotions.expGap n) Filter.atTop (nhds 1)",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "e0853046-f91b-5312-beda-26ee27d7a98a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 330,
+          "line_sha256": "af50f9510833f273659325bbc577f39fe1bf4bd0db98e205eb48f51f03d7aa3c",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "a161fa25-4490-468b-b476-c50ac0020bf9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
+        },
+        {
           "blind_reading": "The kernel of a step-preserving, step-reflecting, value-strict map is a bisimulation.",
           "decl": "ZeroParadox.Motion.isBisim_ker",
           "elaborated_type": "∀ {α : Type u_1} {β : Type u_2} {M : ZeroParadox.Motion α}\n  {N : ZeroParadox.Motion β} {f : α → β},\n  (∀ (a b : α), M.step a b → N.step (f a) (f b)) → M.StepBack N f → M.UpStrict N f → M.IsBisim M fun a a' => f a = f a'",
@@ -481758,6 +482526,22 @@
           "run_id": "rc-c87ac003-S4-SnapCannotBe-2026-11-26"
         },
         {
+          "blind_reading": "if the ratio of consecutive norms of a sequence e tends to 1 then for |c| < 1, c^n is little-o of e and e is not big-O of c^n. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.isLittleO_pow_of_ratio_one",
+          "elaborated_type": "∀ {E : Type u_1} {K : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedField K] {e : ℕ → E}, Filter.Tendsto (fun n => ‖e (n + 1)‖ / ‖e n‖) Filter.atTop (nhds 1) → ∀ {c : K}, ‖c‖ < 1 → (fun n => c ^ n) =o[Filter.atTop] e ∧ ¬e =O[Filter.atTop] fun n => c ^ n",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "e8a0ac33-41a4-505f-befc-b255b0d341f9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 195,
+          "line_sha256": "28c4403fdffbe8cff709e6835ff0e9d7ec300783fb5c1f694054134d4746c027",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "56fed506-9eef-4b79-9c42-17ed27ede4ab",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "Total selectors for all Prop-valued relations on Option N imply LPO.",
           "decl": "example@L1440",
           "elaborated_type": "(∀ (s : Option ℕ → Option ℕ → Prop), (ZeroParadox.Motion.ofTotal id ⋯ s).SelectedTotal) →\n  ZeroParadox.LPO",
@@ -492798,6 +493582,22 @@
           "run_id": "gate-reconstruct-2026-12-24-henon-r6"
         },
         {
+          "blind_reading": "any normed field: every iterate of multiplication by c on the extension keeps the norm of every finite point iff |c| = 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ThreeMotions.scale_norm_kept_iff",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K} (hc : c ≠ 0), (∀ (z : K) (n : ℕ), ∃ y, (⇑(ZeroParadox.lmScale c hc))^[n] ↑z = ↑y ∧ ‖y‖ = ‖z‖) ↔ ‖c‖ = 1",
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "edf70df6-3585-5964-b5b0-284dd465690a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 36,
+          "line_sha256": "a0de2ecbfd7f9741c31e7bf1e9ed7a836d2fc4dd5415a988a945cc2345b7c7cf",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": "aeb2ec2d-feca-4f41-8c6c-d32aeb1f603f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1"
+        },
+        {
           "blind_reading": "Phi g b is a contraction with constant 1/2 for the sup distance on integer sequences in Z_2. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.HenonTwo.Phi_dist",
           "elaborated_type": "∀ (g : ℤ_[2]) (b : ℤ → Bool) {m m' : ℤ → ℤ_[2]} {C : ℝ}, (∀ (n : ℤ), ‖m n - m' n‖ ≤ C) → ∀ (n : ℤ), ‖ZeroParadox.HenonTwo.Phi g b m n - ZeroParadox.HenonTwo.Phi g b m' n‖ ≤ 2⁻¹ * C",
@@ -501724,6 +502524,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B01-2026-11-16"
+        },
+        {
+          "blind_reading": "over any normed field, |c| > 1, z not 0: the inverted n-th scaling iterate of z is (1/c)^n (1/z), and |1/c| < 1. The equation itself does not look as if it needs |c| > 1.",
+          "decl": "example@L276",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c : K}, 1 < ‖c‖ → ∀ (hc0 : c ≠ 0) {z : K}, z ≠ 0 → ∀ (n : ℕ), ZeroParadox.onePointInv ((⇑(ZeroParadox.lmScale c hc0))^[n] ↑z) = ↑(c⁻¹ ^ n * z⁻¹) ∧ ‖c⁻¹‖ < 1",
+          "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+          "id": "f261cfd0-5f93-5dbc-8b6b-9de34f8703b8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 276,
+          "line_sha256": "7ae9dd6f1a5883ccf10e5fdd7136764eed581a3cea65c3d51d358bcea96cc2dc",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
         },
         {
           "blind_reading": "On a compact Hausdorff space, an orbit converges to p iff its omega-limit set is {p}.",
@@ -536981,6 +537797,72 @@
           "registry_id_reason": "prose location (docstring or section text), not a declaration",
           "run_id": "gate-reconstruct-2026-12-27-tz-two-r2",
           "signature": "ZeroParadox.instWheel : {A : Type u_1} → [inst : CommSemiring A] → (S : Submonoid A) → ZeroParadox.Wheel (ZeroParadox.WheelFrac S) [propext, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "535e27deb5b9c0ae88d84a53519dc82054eab34ed0fccf11c962f58215c2c2bf",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-29. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "45af243a22df6b06d819ba8e98b53ec67dcfd5938c9616338a27f877c65cc84b",
+              "reason": "accepted by the caller and fixed in commit b24b0f1f; the file's new bytes get their own reading in round 2 (gate-reconstruct-2026-12-29-b10-fix-r2).",
+              "utc": "2026-12-29T15:12:07+00:00"
+            }
+          ],
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "gate-reconstruct-2026-12-29-b10-three-r1#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "necessity overstated. The example refutes r = 0 only. The theorem holds for every r ≠ 0, negative r included (probe P1, exit 0), so positivity is not used; r ≠ 0 is. ORDINARY.",
+          "line": 308,
+          "line_sha256": "535e27deb5b9c0ae88d84a53519dc82054eab34ed0fccf11c962f58215c2c2bf",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "prose": "-- Statement: CONTROL, `0 < r` is used: at `r = 0` the point is `0` of `ℂ` for every `t`.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1",
+          "signature": "ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff : ∀ {r : ℝ}, 0 < r → ∀ (t : ℝ), ↑r * Complex.exp (↑t * Complex.I) ≠ 0 ∧ ((↑r * Complex.exp (↑t * Complex.I)).re = 0 ↔ ∃ k, t = (2 * ↑k + 1) * Real.pi / 2) [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "anonymous example, ThreeMotions.lean line 270",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "8b247322fcd369e404e5c44a7fb5bd1323eedbae80641b0604027d4afd8652a2",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-29. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "60fa1324c5d5110d7302a43049227f77a3c42ff071c4d8d8b6d338a3c205ecec",
+              "reason": "accepted by the caller and fixed in commit b24b0f1f; the file's new bytes get their own reading in round 2 (gate-reconstruct-2026-12-29-b10-fix-r2).",
+              "utc": "2026-12-29T15:12:07+00:00"
+            }
+          ],
+          "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+          "id": "gate-reconstruct-2026-12-29-b10-three-r1#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "clause not in the type. `runs to ∞` is not in the example's type, which has the orbit formula and ‖c⁻¹‖ < 1 and no limit. The clause is true: over any normed field, probe P4 (exit 0). ORDINARY.",
+          "line": 268,
+          "line_sha256": "8b247322fcd369e404e5c44a7fb5bd1323eedbae80641b0604027d4afd8652a2",
+          "path": "ZeroParadox/Multihomed/ThreeMotions.lean",
+          "prose": "-- Statement: the same reading for an expanding multiplier: `×c`, `1 < ‖c‖`, runs to `∞`, and in the coordinate `1/z` its orbit from `z ≠ 0` is `(c⁻¹) ^ n * z⁻¹`, with `‖c⁻¹‖ < 1`.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1",
+          "signature": "anonymous example, ThreeMotions.lean line 270 : anonymous example or several declarations; types under their own decl lines "
         },
         {
           "decl": "example@L255",
@@ -582335,6 +583217,66 @@
           "run_id": "gate-reconstruct-2026-12-29-b9-both-r2",
           "skipped": [],
           "started_utc": "2026-12-29T10:10:22+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "793721bd870b3d7dbbbed519dc2d745d681aefac",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "6f80ebd85dd2fe2a58e8e7d1d124ee89386c97ff",
+              "path": "ZeroParadox/Multihomed/ThreeMotions.lean"
+            },
+            {
+              "git_blob_id": "7e1bd8f60347f8b9e7fb170ce891842cd7a2257a",
+              "path": "ZeroParadox/Multihomed/ContractingMultiplierConj.lean"
+            },
+            {
+              "git_blob_id": "2680ed8ca11ac05f9b4e913029b116132e8e0859",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-29T15:12:07+00:00",
+          "line_sha256": "f49829753666a8e89322c8b6a4a4d2ea9e28f5a3d1ec3a3c7692facbfd3ef5a9",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "f3cc0759a8d91514afdb6d9fc29c2185fe2c8e48",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/f3cc0759a8d91514afdb6d9fc29c2185fe2c8e48.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-29-b10-three-r1",
+          "skipped": [],
+          "started_utc": "2026-12-29T14:56:14+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "b24b0f1f7d285937836088ca9449ccce2159209b",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "9219f222acbd15adfbb08b57511ecb91a46fa799",
+              "path": "ZeroParadox/Multihomed/ThreeMotions.lean"
+            },
+            {
+              "git_blob_id": "7116f1dda770a2056c99314aa00a3cd3c2600c56",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-29T15:18:10+00:00",
+          "line_sha256": "31266a3b57c2fb13f7b9d2703b94bb6af0bcc1b4104a025f5914a5afb3535783",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "039ebdd96064e148069e0bd03d5bb7e1880b8feb",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/039ebdd96064e148069e0bd03d5bb7e1880b8feb.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2",
+          "skipped": [],
+          "started_utc": "2026-12-29T15:12:19+00:00"
         }
       ],
       "schema_version": "1"
@@ -583015,8 +583957,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8322,
-        "files": 329
+        "declarations": 8364,
+        "files": 331
       },
       "entries": [
         {
@@ -587036,6 +587978,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "039d056a-b822-40d5-9cc4-cec7101e7648",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf",
+            "short": "addAtInf"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf",
+            "short": "addAtInf",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -597454,6 +598433,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0be449db-7864-4670-9ede-3c5827f94f18",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.exchange_involutive",
+            "short": "exchange_involutive"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.exchange_involutive",
+            "short": "exchange_involutive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0be906aa-0385-4bc4-ae90-252f8b521d47",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -600555,6 +601571,43 @@
             ]
           },
           "reason": "Hyperset order + die polarity batch: elbow/corner pair, leg polarity against a carrier order, pruning as a kernel on HSet n, wrap-once uniqueness",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0e5bd4f7-4a70-4a7b-881f-bf909e94aeb0",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.den_eq_zero",
+            "short": "den_eq_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.den_eq_zero",
+            "short": "den_eq_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -603708,6 +604761,45 @@
             "role": []
           },
           "reason": "Per-carrier calibrations of ChoiceCannotBe § IV cases against local operators (ChoicePerCarrier.lean, 2026-12-20)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "10bef759-c71a-4236-adcd-17ee6e11ecd7",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_zero",
+            "short": "addAtInf_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_zero",
+            "short": "addAtInf_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -618241,6 +619333,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1ca6e2ca-151e-4683-a42b-0b751a655ba1",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_zero_ends",
+            "short": "addAtZero_zero_ends"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_zero_ends",
+            "short": "addAtZero_zero_ends",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1ca7867a-2331-4f6b-8159-e4b28ec0187b",
           "new": {
             "file": "ZeroParadox/Valuation/PoleChartSelection.lean",
@@ -619965,6 +621096,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1e621106-db17-46d7-9cd7-1aa6c5c55389",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.zeroStep",
+            "short": "zeroStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.zeroStep",
+            "short": "zeroStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -627618,6 +628786,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "257f43a1-4e94-4adc-a387-d12555a30fec",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero",
+            "short": "addAtZero"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero",
+            "short": "addAtZero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "258050cf-dd93-4986-befd-c3014536c968",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -629796,6 +631001,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "27361649-6f99-4795-9a49-5a44e950802b",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.swapPoint",
+            "short": "swapPoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.swapPoint",
+            "short": "swapPoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "27376d98-1011-4a33-883e-21849fe9e06c",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -631610,6 +632852,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2859bb9c-62db-426d-bacb-960aee47522a",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.double_inf_ne",
+            "short": "double_inf_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.double_inf_ne",
+            "short": "double_inf_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637388,6 +638667,45 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2d9f3843-928f-4e8f-a350-2dc068d03b1d",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.eq_bot_iff_of_map",
+            "short": "eq_bot_iff_of_map"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.eq_bot_iff_of_map",
+            "short": "eq_bot_iff_of_map",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -644760,6 +646078,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "338ccb4b-450c-4c91-88a6-1c0fe5d8dfe9",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_neg_add",
+            "short": "addAtZero_neg_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_neg_add",
+            "short": "addAtZero_neg_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "33a8fb91-9380-42d2-8920-9a251a041ee6",
           "new": {
             "file": "ZeroParadox/Valuation/PadicVladimirov.lean",
@@ -646819,6 +648174,43 @@
             ]
           },
           "reason": "land_three part 4: BallTree sections IX-XV",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "359a53ec-dc8b-4594-948d-21c769daa509",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.errStep",
+            "short": "errStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.errStep",
+            "short": "errStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651655,6 +653047,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "39acc86d-f78e-4fcc-b316-68efc7b367fe",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.zeroStep_iff",
+            "short": "zeroStep_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.zeroStep_iff",
+            "short": "zeroStep_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "39b3b5c4-8b14-4327-a090-ddea3caec127",
           "new": {
             "file": "ZeroParadox/Valuation/KolmogorovValuation.lean",
@@ -655956,6 +657387,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3d9fd57f-3869-4efe-b997-8cdc7be6c576",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_ne",
+            "short": "addAtZero_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_ne",
+            "short": "addAtZero_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3da299db-096a-4c2c-9eb6-03192d07f067",
           "new": {
             "file": "ZeroParadox/Order/DieJoints.lean",
@@ -656831,6 +658301,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3e8739b3-3145-478b-bac9-0f04903a908f",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_mk",
+            "short": "addAtZero_mk"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_mk",
+            "short": "addAtZero_mk",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -662467,6 +663974,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "435dc591-1b84-4703-9d88-7e474220b5c0",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_oldZero_iff",
+            "short": "addAtZero_oldZero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_oldZero_iff",
+            "short": "addAtZero_oldZero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4364d433-f44f-4d7f-a6c6-1a605b1b9c04",
           "new": {
@@ -666132,6 +667678,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "46740627-83fe-4ada-b3f2-0b0da5e8c1ad",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_neg_add",
+            "short": "addAtInf_neg_add"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_neg_add",
+            "short": "addAtInf_neg_add",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -674579,6 +676162,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4d41a33d-29f8-49c2-85a3-980d0397b664",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.bothAdd",
+            "short": "bothAdd"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.bothAdd",
+            "short": "bothAdd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4d5047bb-6a6a-4dd9-897f-88abaa28d4cf",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -675838,6 +677458,43 @@
             ]
           },
           "reason": "ruling 118: GCoincidence / doubling counter widened from characteristic-0 fields to every field; ring characterisation via emultiplicity 2",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4e62ebc8-f336-4fa7-bbeb-bd9144beec0c",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.mk_eq_inf_iff",
+            "short": "mk_eq_inf_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.mk_eq_inf_iff",
+            "short": "mk_eq_inf_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -678088,6 +679745,45 @@
           "verify": {
             "axioms": "propext, Quot.sound",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "500ad2fe-b6aa-4da2-b72a-bc25149e384b",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.bothStep_iff",
+            "short": "bothStep_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.bothStep_iff",
+            "short": "bothStep_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -696718,6 +698414,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5fa7f6f3-83e7-4ee3-abf4-7f647ec41eaa",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.addOne",
+            "short": "addOne"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.addOne",
+            "short": "addOne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5fad9829-e4c5-42f8-8eae-2d9fa53aa9bc",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -697178,6 +698911,45 @@
             ]
           },
           "reason": "c123-digit-tape: Z_[2] digit tape is a homeomorphism to End conjugating x2 to boundaryDouble (DepthIsWait § V); depth law through padicTape (PoleWithinEnsemble § X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6002af0e-2308-43f1-bafa-ecbd028f31ac",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.common_fixed_iff",
+            "short": "common_fixed_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.common_fixed_iff",
+            "short": "common_fixed_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -703678,6 +705450,43 @@
             ]
           },
           "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "65b7462b-4910-4b61-8f30-49e6cec5542c",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.errAdd",
+            "short": "errAdd"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.errAdd",
+            "short": "errAdd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -728206,6 +730015,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7bc6c01a-b901-4eeb-bcae-726a9d523fa9",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_zero_idem",
+            "short": "addAtZero_zero_idem"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_zero_idem",
+            "short": "addAtZero_zero_idem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7bc9dbc2-1cbf-4379-9a66-afed1dd516be",
           "new": {
             "file": "ZeroParadox/Order/UpAndOver.lean",
@@ -735976,6 +737822,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "81ed95bd-63cb-4b85-a585-296a15c7e1b3",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_mk",
+            "short": "addAtInf_mk"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_mk",
+            "short": "addAtInf_mk",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "81f66d51-6047-44c0-9363-4c4c191de376",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTape.lean",
@@ -742189,6 +744072,45 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "87584c3f-6319-45ec-ade2-8e4d96c9cc8d",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.isFixedPt_addAtInf_iff",
+            "short": "isFixedPt_addAtInf_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.isFixedPt_addAtInf_iff",
+            "short": "isFixedPt_addAtInf_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -757348,6 +759270,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "94638efb-edf4-43dd-b726-dabbbeaf6fea",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.bothStep_exchange",
+            "short": "bothStep_exchange"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.bothStep_exchange",
+            "short": "bothStep_exchange",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9466432a-6e76-42ed-9a7c-4c132a04e47e",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -761787,6 +763748,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "97d136be-61e5-4718-bf7d-628bdf9441ed",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.mk_eq_bot_iff",
+            "short": "mk_eq_bot_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.mk_eq_bot_iff",
+            "short": "mk_eq_bot_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -778500,6 +780498,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a605a319-91bb-49b5-b5ce-a9ca74686c38",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_ne",
+            "short": "addAtInf_ne"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_ne",
+            "short": "addAtInf_ne",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a62dc31c-2f92-476e-9113-a262299d7915",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -794417,6 +796454,45 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "b315cbde-103f-42dc-8db4-4a5857a5a730",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.errStep_converse",
+            "short": "errStep_converse"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.errStep_converse",
+            "short": "errStep_converse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "b31638ef-c23d-4df9-ac33-80594705a8f9",
           "new": {
@@ -802909,6 +804985,45 @@
             ]
           },
           "reason": "KleeneChoiceFree: code-form Kleene second recursion theorem with choice-free proofs, clean re-proofs of Mathlib pairing/sqrt/eval lemmas, statement controls",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b9814673-922b-47fb-8b8b-c1038ba12fe5",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.no_unreversed_match",
+            "short": "no_unreversed_match"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.no_unreversed_match",
+            "short": "no_unreversed_match",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "no-go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -815752,6 +817867,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c45c90a3-15e7-4714-aa78-c94bc8ef4847",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.scale",
+            "short": "scale"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.scale",
+            "short": "scale",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c45f3914-fe89-432d-9f33-916464ee5ce2",
           "new": {
             "file": "ZeroParadox/Computability/ArrivalRungs.lean",
@@ -821932,6 +824084,43 @@
             ]
           },
           "reason": "The 2-adic bend: multiplier maps z -> c z on OnePoint Q_2 up to topological conjugacy (discrete twist u^v(z) z; every |c| != 1 conjugate to x2, control |d| = 1 not; four flips, Klein four subgroup of Aut(Q_2^x); four multipliers on OnePoint C; attracting/repelling fixed points on OnePoint K, conj_swaps_poles). Jenkins-Spallone Prop 7.1 is the classical statement (ZeroParadox/Multihomed/TwoAdicBend.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c96d69bd-7ce5-4f02-91cf-441722684d14",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.exchange",
+            "short": "exchange"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.exchange",
+            "short": "exchange",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -831932,6 +834121,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d14830f9-2017-4e44-aaf2-363d10ca1b8c",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.bothStep",
+            "short": "bothStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.bothStep",
+            "short": "bothStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d15854cf-250f-4fe5-92dc-6543dc4d849c",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -838510,6 +840736,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d699e80d-db42-4462-943c-e76c781d8bc0",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_infty",
+            "short": "addAtZero_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtZero_infty",
+            "short": "addAtZero_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d69e8d97-4b18-435c-ad63-787ffc7bdceb",
           "new": {
             "file": "ZeroParadox/Computability/SelfCopyPrice.lean",
@@ -838648,6 +840913,45 @@
             ]
           },
           "reason": "WalshCoin.lean § G: the Walsh coefficient formula for any finite measure on Z_[2] under which the depth-n Walsh products are orthonormal (haarZp is its instance).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d6afc297-3a30-42fc-adea-6e7db8b4a5e1",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.double_differ_iff_stable",
+            "short": "double_differ_iff_stable"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.double_differ_iff_stable",
+            "short": "double_differ_iff_stable",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -840017,6 +842321,43 @@
             ]
           },
           "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d7e52547-7854-4bdd-966b-6a9692b8f957",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.addOne_mk",
+            "short": "addOne_mk"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.addOne_mk",
+            "short": "addOne_mk",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -849152,6 +851493,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "def0ab1b-7045-4e2e-b070-ee135f9924ca",
+          "new": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "namespace": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_addAtZero_ends",
+            "short": "addAtInf_addAtZero_ends"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/TwoZeros.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoZeros",
+            "qualified": "ZeroParadox.TwoZeros.addAtInf_addAtZero_ends",
+            "short": "addAtInf_addAtZero_ends",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "def7ee3d-23c4-4052-9497-ead746d58a4a",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -849178,6 +851558,45 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "defb352e-eb9e-46ed-903e-222312b6b96c",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.addOne_fixed_iff_discrete",
+            "short": "addOne_fixed_iff_discrete"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.addOne_fixed_iff_discrete",
+            "short": "addOne_fixed_iff_discrete",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -858904,6 +861323,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e6c926cf-7a4a-45c2-b8cc-4ae71c59acb5",
+          "new": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "namespace": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.errStep_iff",
+            "short": "errStep_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/AdjoinedConverse.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.AdjoinedConverse",
+            "qualified": "ZeroParadox.AdjoinedConverse.errStep_iff",
+            "short": "errStep_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e6ca907c-cc5f-4977-9dbd-3f6a02f68536",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -867913,6 +870371,43 @@
             "role": []
           },
           "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ed69681a-24a4-46e4-a901-75bc390db85d",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.scale_mk",
+            "short": "scale_mk"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.scale_mk",
+            "short": "scale_mk",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -878367,6 +880862,45 @@
             "role": []
           },
           "reason": "PoleChartSelection: NEGATIVE result - chart selection at the built pole is axiom-free, refuting the naive 'choice = chart selection' reading; § II is a labelled conditional model",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f62d8e0e-daa0-40dc-9580-601890d519ea",
+          "new": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "namespace": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.addOne_inf_bot",
+            "short": "addOne_inf_bot"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/WheelMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.WheelMotions",
+            "qualified": "ZeroParadox.WheelMotions.addOne_inf_bot",
+            "short": "addOne_inf_bot",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
           "verify": {
             "axioms": null,
             "sorry_free": null

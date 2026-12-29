@@ -17,7 +17,7 @@ In the last column, the first two rows are for `K` nontrivially normed with comp
 
 - § I. The first two rows are `scale_three_cases`. Over any normed
   field, the distance to `0` of `K` is kept at every point and every step iff `‖c‖ = 1` (`scale_norm_kept_iff`), and for
-  `‖c‖ ≠ 1` the attraction is uniform off neighbourhoods of the ends (`scale_north_south_iff`, `scale_south_north_iff`,
+  `‖c‖ ≠ 1` the attraction to one end is uniform off each neighbourhood of the other (`scale_north_south_iff`, `scale_south_north_iff`,
   `ZeroParadox/Multihomed/ContractingMultiplierConj.lean`).
 - § II. Where `1 ≠ 0`, `∞` is the only fixed point of adding one (`addOne_isFixedPt_iff`). Over `ℝ`, from every start, both
   time directions tend to `∞` (`real_addOne_both_ways`). Over `ℚ_[2]`, from a start in `ℚ_[2]`, neither does, and along the steps
@@ -30,7 +30,8 @@ In the last column, the first two rows are for `K` nontrivially normed with comp
 - § IV. For real `r ≠ 0` the point `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
   (`circle_ne_zero_re_eq_zero_iff`): a readout that is 0 where the point is not.
 - § V. Over `ℝ`, the gap `(1 + 1/n) ^ (n + 1) - (1 + 1/n) ^ n` is `(1 + 1/n) ^ n / n` (`expGap_eq`). Divided by the orbit of 1
-  under adding one, read in the coordinate `1/z`, it tends to `Real.exp 1`, Euler's number; so it tends to 0, and the ratios of
+  under adding one, read in the coordinate `1/z` (the gap at `n + 1` by the orbit after `n` steps, `1 / (n + 1)`), it tends to
+  `Real.exp 1`, Euler's number; so it tends to 0, and the ratios of
   its successive terms tend to 1 (`expGap_rate`). By § III it is not `O(c ^ n)` for any `‖c‖ < 1` (`expGap_slower`).
 
 `Statement:` INVERSION. Over any normed field, run backwards, `×c` is `×c⁻¹`, and read from `∞` it is `×c⁻¹` too (an `example` in
@@ -48,6 +49,7 @@ differ.
 - `z ↦ -1/z` fixes no point of `OnePoint ℝ` (an `example`), so the three rows are not every Möbius map over `ℝ`.
 - Ratios tending to 1 do not make a sequence tend to 0: the constant sequence 1. The ratio hypothesis is used: `(1/2) ^ n`
   (two `example`s).
+- `z ↦ -z` over `ℚ_[3]` is elliptic, and `3 ^ n` steps of it send `z` to `-z` for every `n` (an `example`).
 - At `r = 0` the point `r exp(it)` is `0` of `ℂ` (an `example`).
 - The gap of § V is not an orbit of adding one in the coordinate `1/z`: one step from its value 2 at `n = 1` gives `2/3`,
   and its value at `n = 2` is `9/8` (an `example`). § V compares rates only.
@@ -72,12 +74,13 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   of the unit disc: the same two orbit statements for the parabolic and the hyperbolic case, credited there to a book not opened here. In Lean, on `OnePoint ℂ`:
   [google-deepmind/formal-papers-2022](https://github.com/google-deepmind/formal-papers-2022) at commit
   `3945eb921d3385b07ded8c4eca6bd2645f624f10`, `arxiv/2207.05274/Papers/arxiv_2207_05274/LinearFractionalOrbits.lean`, `parabolic_orbit_tendsto`
-  and `hyperbolic_orbit_tendsto`. Read, not built.
+  and `hyperbolic_orbit_tendsto`, the second for a positive real multiplier. Read, not built.
 - The dynamics over a complete non-Archimedean field `k`. R. Dujardin and C. Favre, "Degenerations of SL(2, C) representations and Lyapunov
   exponents", arXiv:1803.07324v1 (2018), p. 12, Proposition 2.2, for elements of PGL(2, `k`) other than the identity: one attracting and one
   repelling fixed point, or a fixed point in the hyperbolic space. They count parabolic maps, those conjugate to
   `z ↦ z + 1`, among the elliptic ones, and say of the elliptic case, when the residue field has characteristic `p > 0`, that `γ ^ (p ^ n)` tends to
-  the identity: for adding one over `ℚ_[2]`, the return along the steps `2 ^ k`. Y. M. He and C. Wu, "Basmajian's identity over non-Archimedean local fields",
+  the identity. For adding one over `ℚ_[2]` that is the return along the steps `2 ^ k`, the only case used here. It does not hold for
+  every elliptic map: `z ↦ -z` over `ℚ_[3]` (Controls). Y. M. He and C. Wu, "Basmajian's identity over non-Archimedean local fields",
   arXiv:2212.09992v2 (2024), p. 8, Proposition 3.2, restate it with credit.
 - North-south dynamics: A. Lonjou, P. Przytycki and C. Urech, arXiv:2307.01334v2, p. 11; what is theirs is in
   `ZeroParadox/Multihomed/ContractingMultiplierConj.md`, Sources.
@@ -93,7 +96,8 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - The gap of § V. The limit of `(1 + 1/n) ^ n` is Mathlib's `Real.tendsto_one_add_div_pow_exp`, and that `(1 + 1/n) ^ n` and
   `(1 + 1/n) ^ (n + 1)` bracket Euler's number is classical. The formula `expGap_eq`, the bound `4/n` and the limit 0 are in Wikibooks,
   "Math for Non-Geeks", [Monotonicity criterion](https://en.wikibooks.org/w/index.php?oldid=4683014), the section on Euler's number. The limit
-  `Real.exp 1` of the quotient, the ratios tending to 1, and the comparison with `c ^ n`: not located as of 2026-12-29, searched in Mathlib,
+  `Real.exp 1` of the quotient follows at once from `expGap_eq` and the limit named first. The reading against the orbit of 1, the
+  ratios tending to 1, and the comparison with `c ^ n`: not located as of 2026-12-29, searched in Mathlib,
   the pinned repositories, GitHub code search in Lean, theoremsearch, Metamath's `set.mm` and the open web. They take a few lines from the limit named first.
 - The p-adic side of adding one, in Lean: [SamPease/GSpinGGP](https://github.com/SamPease/GSpinGGP) at commit
   `3884ddffda17bf87d3708fc891e2c5d16799639c`, `GSpinGGP/TraceFormula/Basic.lean`, `exists_isCompact_zpow_of_isNilpotent`: over an ultrametric

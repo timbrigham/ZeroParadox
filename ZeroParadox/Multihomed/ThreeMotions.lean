@@ -1,4 +1,4 @@
--- three motions of `OnePoint K` side by side: `x ↦ c x` with `‖c‖ ≠ 1`, `x ↦ c x` with `‖c‖ = 1` and `c ≠ 1`, and `x ↦ x + 1`; their fixed points, which ends attract, and over `ℝ` how fast; the classification is known (Wang and Yang, arXiv:1512.01305v1, Proposition 3.3, over `ℂ_p`; credits in `ThreeMotions.md`).
+-- three motions of `OnePoint K` side by side: `x ↦ c x` with `‖c‖ ≠ 1`, `x ↦ c x` with `‖c‖ = 1` and `c ≠ 1`, and `x ↦ x + 1`; their fixed points, which ends attract, and over `ℝ` how fast, with a gap around Euler's number that closes at the rate of adding one; the classification is known (Wang and Yang, arXiv:1512.01305v1, Proposition 3.3, over `ℂ_p`; credits in `ThreeMotions.md`).
 import ZeroParadox.Multihomed.ContractingMultiplierConj
 import ZeroParadox.Multihomed.IterationCell
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -95,6 +95,13 @@ example (x : OnePoint ℝ) : lmScale (-1 : ℝ) (by norm_num) (onePointInv x) �
       have h1 : -1 * z⁻¹ = z := OnePoint.coe_injective h
       have h2 : z * z = -1 := by nth_rewrite 1 [← h1]; field_simp
       nlinarith [mul_self_nonneg z]
+
+-- Statement: CONTROL, the steps `p ^ n` do not bring every multiplier of norm 1 over `ℚ_[p]` back: `×(-1)` over
+-- `ℚ_[3]` has norm 1, and `3 ^ n` steps of it send `z` to `-z`, for every `n`.
+example (n : ℕ) (z : ℚ_[3]) : ‖(-1 : ℚ_[3])‖ = 1 ∧
+    (lmScale (-1 : ℚ_[3]) (neg_ne_zero.2 one_ne_zero))^[3 ^ n] (OnePoint.some z) = OnePoint.some (-z) := by
+  refine ⟨by rw [norm_neg, norm_one], ?_⟩
+  rw [lm_scale_iterate_some, Odd.neg_one_pow (Odd.pow (by decide)), neg_one_mul]
 
 end Scaling
 
