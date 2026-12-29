@@ -40,6 +40,7 @@ import ZeroParadox.Algebra.WheelFrac
 import ZeroParadox.Algebra.TwoZeros
 import ZeroParadox.Algebra.WheelMotions
 import ZeroParadox.Algebra.AdjoinedConverse
+import ZeroParadox.Algebra.StepSettings
 import ZeroParadox.Category.WellFoundedCoalgebra
 import ZeroParadox.Category.ExcludedMiddleBridge
 import ZeroParadox.Category.IgnoranceSeam
@@ -2514,6 +2515,10 @@ example : (ZeroParadox.Motion.ofFun (Inv.inv : ℚ → ℚ)).SelfOnlyAt 0 :=
 #check @ZeroParadox.AdjoinedConverse.errStep_converse     -- Statement: INVERSION: each step relation is the converse of the other, the extra points matched and the group fixed
 #check @ZeroParadox.AdjoinedConverse.no_unreversed_match  -- Statement: CONTROL: for a nontrivial group no bijection matches them without the reversal
 #check @ZeroParadox.AdjoinedConverse.bothStep_exchange    -- Statement: with both points adjoined, exchanging them reverses the relation
+-- Multiply by `c`, then add `z` or nothing, on a ring with a new zero (`ZeroParadox/Algebra/StepSettings.lean`):
+#check @ZeroParadox.StepSettings.step_tfae                -- Statement: for left-regular `c`, the step is injective iff it fixes the new zero iff the new zero is in its range iff nothing is added
+#check @ZeroParadox.StepSettings.settings_comp            -- Statement: over `ℂ`, under composition sizes multiply, angles add, and "something was added" is an "or"
+#check @ZeroParadox.StepSettings.dist_step                -- Statement: distances are multiplied by the size of `c`, whatever is added; where a point goes is not decided by the size (two `example`s)
 -- The common meadow `ℚ_a` (Bergstra & Ponse, arXiv:1406.6878v4) on `Option ℚ`, ℚ with one adjoined point:
 #check @ZeroParadox.cm_inv_inv                   -- Statement: their (e13), `(x⁻¹)⁻¹ = x + 0·x⁻¹`, on the model
 #check @ZeroParadox.cm_a_selfOnly                -- Statement: under inversion, `a` steps only to itself

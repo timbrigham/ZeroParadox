@@ -583957,8 +583957,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8364,
-        "files": 331
+        "declarations": 8376,
+        "files": 332
       },
       "entries": [
         {
@@ -635715,6 +635715,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "2af5c5a1-e4bd-4aaa-b88a-95ac36aa7a83",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.settings_independent",
+            "short": "settings_independent"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.settings_independent",
+            "short": "settings_independent",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2aff96ab-65ca-4853-bc8f-3290d15790fa",
           "new": {
             "file": "ZeroParadox/Algebra/WheelFrac.lean",
@@ -649543,6 +649580,45 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/MaxEntropy.lean (experimental, Tim ruling 154): fair coin maximizes entropy, missing information zero iff fair, chain to mlRandom_and_snap_ae under binEntropy p = log 2, Kraft in measure form, almost every fair tape incompressible for any prefix-free decoder. The occurrence commitment is reduced, not discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "36bd26bd-a872-42e9-8234-8449b448cb0b",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_bijective_iff",
+            "short": "step_bijective_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_bijective_iff",
+            "short": "step_bijective_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -692778,6 +692854,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5ad0e84e-c5f5-4c8e-ad97-66905a66dfe1",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.dist_step",
+            "short": "dist_step"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.dist_step",
+            "short": "dist_step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5ad1c940-d61c-4ca1-986b-e7b075a07fa9",
           "new": {
             "file": "ZeroParadox/Multihomed/SelfClosureObstruction.lean",
@@ -729055,6 +729168,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7ab68016-77c3-4d72-b443-043753520f8c",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_zero",
+            "short": "step_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_zero",
+            "short": "step_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7ab88546-04ad-4cdd-a523-6a8f09344083",
           "new": {
             "file": "ZeroParadox/Category/RoundingDie.lean",
@@ -738072,6 +738222,43 @@
             ]
           },
           "reason": "Exchange of two subsets without excluded middle (ShapeSwap.lean, 2026-12-23)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "82254d27-e1cd-4515-8112-7902fdae5bd7",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_ext",
+            "short": "step_ext"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_ext",
+            "short": "step_ext",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -762920,6 +763107,45 @@
             "role": []
           },
           "reason": "die-role-grid-1225: limit roles of a self-map from both ends, tabulated with seven map properties (ZeroParadox/Order/DieJoints.lean § VII), indexed in DieCannotBe § XXIX",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "97010a63-5cd0-40e0-9d95-2841f165bf89",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.settings_comp",
+            "short": "settings_comp"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.settings_comp",
+            "short": "settings_comp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -792070,6 +792296,45 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "af4333ac-4f38-484d-8204-6920b409c2c6",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_merges",
+            "short": "step_merges"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_merges",
+            "short": "step_merges",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "af484a94-9d46-4e9a-b7d8-52bbb8cf69ad",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -806435,6 +806700,43 @@
             ]
           },
           "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "baf3477f-5530-4d16-a3f1-ef44a986a52e",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step",
+            "short": "step"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step",
+            "short": "step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -821976,6 +822278,45 @@
             ]
           },
           "reason": "Landing batch 2026-12-08 (Tim, AskUserQuestion): AgreementPoint § IV-VI (plays from a node following a policy, the square with one level deeper, missed_propagates) and NormalBand § VI (a countable term language misses a Veblen level below omega-one; generation gives closure, closure does not give generation).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c7539208-b253-4250-abb7-2d72edf6a004",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.added_eq_zero_iff",
+            "short": "added_eq_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.added_eq_zero_iff",
+            "short": "added_eq_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -846176,6 +846517,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "daa0e84a-6aae-4aaf-92f0-2d1557f2ef94",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_base",
+            "short": "step_base"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_base",
+            "short": "step_base",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "daa1503e-f5a3-4b71-af43-68479e93bc77",
           "new": {
@@ -858289,6 +858667,45 @@
             ]
           },
           "reason": "die-role-charts-1225: the role table of fourteen charts, one theorem per chart, with one-way columns and controls (ZeroParadox/Givens.lean § VII), indexed in DieCannotBe § XXIX and BottomCannotBe § ROLE",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e4582bce-e12f-49d4-9bb9-8802958fa43d",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_tfae",
+            "short": "step_tfae"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_tfae",
+            "short": "step_tfae",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [
+              "bottom"
+            ],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -875556,6 +875973,43 @@
             ]
           },
           "reason": "Renamed: the theorem proves consecutive distinctness, not injectivity of seq. The old name asserted 'never repeats', which hilbert_seq_collision in the same file refutes.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f1faca46-4f1e-4aa1-9d25-1073c65c6e9d",
+          "new": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "namespace": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_comp",
+            "short": "step_comp"
+          },
+          "old": {
+            "file": "ZeroParadox/Algebra/StepSettings.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.StepSettings",
+            "qualified": "ZeroParadox.StepSettings.step_comp",
+            "short": "step_comp",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "algebra"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 11: three settings of one step on a ring with a new zero",
           "verify": {
             "axioms": null,
             "sorry_free": null

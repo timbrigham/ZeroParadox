@@ -535,6 +535,8 @@ The index above is where the precise line between proved and conjectural is kept
 
 - `ZeroParadox/Algebra/AdjoinedConverse.lean` - An absorbing point and a new identity: converse reachability
   - ride-along docs: `ZeroParadox/Algebra/AdjoinedConverse.md` - AdjoinedConverse: an absorbing point and a new identity
+- `ZeroParadox/Algebra/StepSettings.lean` - Multiply, turn, add: three settings of one step on a ring with a new zero
+  - ride-along docs: `ZeroParadox/Algebra/StepSettings.md` - StepSettings: multiply, turn, add
 - `ZeroParadox/Algebra/TwoZeros.lean` - Two zeros: a ring with a new zero, as a die motion and as two copies of the pole
   - ride-along docs: `ZeroParadox/Algebra/TwoZeros.md` - TwoZeros: a ring with a new zero, as a die motion and as two copies of the pole
 - `ZeroParadox/Algebra/Wheel.lean` - ZPJ — Wheel Theory Formalization: /0 as a First-Class Element

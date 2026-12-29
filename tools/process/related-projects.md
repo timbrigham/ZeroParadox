@@ -70,7 +70,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [jonhanke/quadratic-forms-lean](https://github.com/jonhanke/quadratic-forms-lean) | [PadicBallWave.lean](/ZeroParadox/Valuation/PadicBallWave.lean) |
 | [jwiegley/category-theory](https://github.com/jwiegley/category-theory) | [Atlas.md](/ZeroParadox/Order/Atlas.md), [AtlasTower.md](/ZeroParadox/Order/AtlasTower.md), [SnapMotion.md](/ZeroParadox/Order/SnapMotion.md) |
 | [kaplan196883/QIQT-H](https://github.com/kaplan196883/QIQT-H) | [WeylTwist.md](/ZeroParadox/Multihomed/WeylTwist.md) |
-| [KokunoYumeto/results-library](https://github.com/KokunoYumeto/results-library) | [TwoZeros.md](/ZeroParadox/Algebra/TwoZeros.md) |
+| [KokunoYumeto/results-library](https://github.com/KokunoYumeto/results-library) | [StepSettings.md](/ZeroParadox/Algebra/StepSettings.md), [TwoZeros.md](/ZeroParadox/Algebra/TwoZeros.md) |
 | [koteitan/googology-lean](https://github.com/koteitan/googology-lean) | [CnfLogFibres.md](/ZeroParadox/Ordinal/CnfLogFibres.md), [Epsilon0LeastFP.md](/ZeroParadox/Ordinal/Epsilon0LeastFP.md), [NormalBand.md](/ZeroParadox/Ordinal/NormalBand.md) |
 | [koteitan/oa-of-pi-n-collection-lean](https://github.com/koteitan/oa-of-pi-n-collection-lean) | [NormalBand.md](/ZeroParadox/Ordinal/NormalBand.md) |
 | [LeanPool/lean-pool](https://github.com/LeanPool/lean-pool) | [FairCoinLadder.md](/ZeroParadox/Information/FairCoinLadder.md), [VoterDial.md](/ZeroParadox/Information/VoterDial.md), [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md), [ContractingMultiplierConj.md](/ZeroParadox/Multihomed/ContractingMultiplierConj.md), [TwoSolenoids.md](/ZeroParadox/Multihomed/TwoSolenoids.md), [FullCopy.md](/ZeroParadox/Valuation/FullCopy.md) |
