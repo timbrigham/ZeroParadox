@@ -583957,7 +583957,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8376,
+        "declarations": 8380,
         "files": 332
       },
       "entries": [
@@ -643438,6 +643438,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3162bd46-a476-4042-91c5-b8791966d96d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "namespace": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.addOne_slower",
+            "short": "addOne_slower"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.addOne_slower",
+            "short": "addOne_slower",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: stronger forms on the three motions page",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3172fc0f-3a63-4ddc-aa0a-0e1d30344793",
           "new": {
             "file": "ZeroParadox/State/FermiStepDie.lean",
@@ -664760,6 +664797,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "43cbd36e-55a8-4c3b-9ae6-c3a51cb5f678",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "namespace": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.padic_addOne_both_ways",
+            "short": "padic_addOne_both_ways"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.padic_addOne_both_ways",
+            "short": "padic_addOne_both_ways",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: stronger forms on the three motions page",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "43d1c806-d5af-4fb6-ba1b-ef2308d9a84e",
           "new": {
             "file": "ZeroParadox/Computability/Kleene.lean",
@@ -668494,6 +668568,43 @@
             "role": []
           },
           "reason": "Round-2 fixes: chain condition, order dual of case 15, Q2Principle as restricted independence of premise, case 3 at Prop, decided equality at Bool + PLift q (ChoicePerCarrier.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "47015942-e32a-46a5-8a00-2fdbd9a9e95c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "namespace": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.scale_ends_normed",
+            "short": "scale_ends_normed"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.scale_ends_normed",
+            "short": "scale_ends_normed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: stronger forms on the three motions page",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -850196,6 +850307,43 @@
             ]
           },
           "reason": "Clock and dial (Tim ruling 14): carry as the die's interleaving pairing of a frozen dial with the successor clock, and Chalmers 1996 section 4 Claim as a strict Hom onto ofFun g, onto iff the dial values cover the states; Bool dial vs three self-loops as the control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dda69745-743d-4def-a2b8-1627af72ed67",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "namespace": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.isLittleO_pow_of_ratio_tendsto",
+            "short": "isLittleO_pow_of_ratio_tendsto"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.isLittleO_pow_of_ratio_tendsto",
+            "short": "isLittleO_pow_of_ratio_tendsto",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 11: stronger forms on the three motions page",
           "verify": {
             "axioms": null,
             "sorry_free": null
