@@ -164,6 +164,12 @@ own measurement of exactly this failure. **The gap is behavioural, not technical
 ⚠ `status().would_block_push` is TIP-SCOPED and is not the range answer; `can_push(rev_range=...)`
 is. Reading the tip field as the push answer is a recorded trap.
 
+⚠ ONE PIPELINE PER CHECKOUT. `preflight()` and `push()` each run `guards.py`, which plants mutant files
+in the working tree and restores them, so two at once see each other's mutants and both fail. Start
+`push()` only after `preflight_status()` is terminal, or push without a preflight, and write nothing in
+the checkout until `push_status()` is terminal. A false FAIL left this way holds revision 0 at its
+basis: re-run the guards alone, and if they pass, record them at the next genuine commit.
+
 ⛔ The narrow half of this is mechanizable and is filed as `D1M-1`: the append path should consult
 the basis before appending. **The hazard is the narrowing** — "already recorded" must mean *this
 step, this basis, verdict PASS* and nothing wider, or the fix turns every genuine `V`-rule rejection
