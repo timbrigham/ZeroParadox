@@ -230,8 +230,8 @@ theorem swap_clopen {X : Type*} [TopologicalSpace X] {A B : Set X} (hA : IsClope
   exact ⟨⟨hf.toPerm f, hc, hc⟩, fA, hf, fC⟩
 
 /-- `Statement:` for `r > 0` and every `a`, a self-homeomorphism of `Ordinal` exchanges `r` and `a + r` and maps
-    `[0, a + r]` onto itself. For `a + r ≠ r` it exchanges `(q, r]` and `(a + q, a + r]`, where `a + q = max a r`;
-    the exchange follows `move` in the file named at `swap_clopen`. -/
+    `[0, a + r]` onto itself. In the proof, for `a + r ≠ r`, the map exchanges `(q, r]` and `(a + q, a + r]`, where
+    `a + q = max a r`; this follows `move` in the file named at `swap_clopen`. -/
 theorem exchange_add (a r : Ordinal.{u}) (hr : 0 < r) :
     ∃ f : Ordinal.{u} ≃ₜ Ordinal.{u}, f r = a + r ∧ f (a + r) = r ∧ ∀ x, x ≤ a + r ↔ f x ≤ a + r := by
   by_cases hfix : a + r = r
@@ -438,7 +438,7 @@ theorem not_iff_exists_split (b : Ordinal.{u}) :
   rw [hp.add_eq_right h] at hab
   exact hb (hab ▸ hp)
 
-/-- `Statement:` `[0, 1]` is two isolated points, and a self-homeomorphism exchanges them. -/
+/-- `Statement:` some self-homeomorphism of `[0, 1]` moves 1. In the proof, it exchanges the two points 0 and 1. -/
 theorem not_lastPointFixed_one : ¬ LastPointFixed (1 : Ordinal.{u}) := fun H ↦ by
   classical
   have : Finite (Iic (1 : Ordinal.{u})) :=

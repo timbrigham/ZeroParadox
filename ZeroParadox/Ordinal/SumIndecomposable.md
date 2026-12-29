@@ -27,9 +27,9 @@ A point `p` of a carrier with an addition satisfies the condition if `a + b = p`
   `p` absorbs only 0: `p + a = p` iff `a = 0` (`coe_add_eq_iff`). `⊤` absorbs every element on both sides.
 - § V. Put a top on the ordinals below `b`. The result is order isomorphic to `[0, b]`, with the top at the ordinary
   point `b` (`topIso`, `topIso_top`, `topIso_coe`). Two conditions on `b`: sums of ordinals below `b` stay below `b`
-  (`sums_below_iff`), and `x + b = b` for each `x < b` (`absorbs_below_iff`). Each alone holds iff `b` is 0 or a power
-  of ω, so either alone suffices. At `b = 0` both are vacuous, and at `b = 1` the only ordinal below is 0, so 1 is not
-  the least upper bound of the ordinals below it.
+  (`sums_below_iff`), and `x + b = b` for each `x < b` (`absorbs_below_iff`). Each holds iff `b` is 0 or a power of ω, so
+  each holds iff the other does. At `b = 0` there is no ordinal below `b`, so both hold with nothing to check. At `b = 1`
+  the only ordinal below is 0, so 1 is not the least upper bound of the ordinals below it.
 - § VI. For `r > 0` and every `a`, some self-homeomorphism of `Ordinal` exchanges `r` and `a + r` (`exchange_add`).
   With `a = r = ε₀`, it moves ε₀.
 - §§ VII–VIII. `LastPointFixed b` says that every self-homeomorphism of `[0, b]` fixes `b`. It holds iff `b = 0` or
@@ -67,47 +67,59 @@ iterates that map from 0 (both in `epsilon0_min_eq_max`, `ZeroParadox/Ordinal/Ep
 
 The condition and its names:
 
-- S. Brinke, E. Grädel and L. Mrkonjić, arXiv:2308.04910, p. 22, Definition 38: "+-indecomposable", for a nonzero
+- S. Brinke, E. Grädel and L. Mrkonjić, arXiv:2308.04910v1, p. 22, Definition 38: "+-indecomposable", for a nonzero
   element of a finite lattice semiring.
-- B. Brenken, arXiv:1304.2284, p. 9, Definition 3.1: "irreducible", for an element of a semigroup.
-- At the identity: V. Kumar, K. A. Ross and A. I. Singh, arXiv:1707.09004, p. 3, Definition 2.1(i) and
+- B. Brenken, arXiv:1304.2284v3, p. 9, Definition 3.1: "irreducible", for an element of a semigroup.
+- At the identity: V. Kumar, K. A. Ross and A. I. Singh, arXiv:1707.09004v5, p. 3, Definition 2.1(i) and
   Proposition 2.2(iii)(a); what they state is in `ZeroParadox/Algebra/TwoZeros.md`, Sources.
-- Together with absorbing everything on both sides, as `⊤` does: Á. Otero Sánchez, arXiv:2505.00664, p. 6, Theorem 23. A
-  finite semigroup with an element that has both properties is not a direct sum of two proper subsemigroups.
-- Two neighbouring notions differ. Mathlib's `Ordinal.IsPrincipal` includes 0, against the usual convention, as its
-  docstring says (`Mathlib/SetTheory/Ordinal/Principal.lean`). Mathlib's `AddIrreducible` asks that one summand be an
-  additive unit, and that `p` not be one.
+- Together with absorbing everything on both sides, as `⊤` does: Á. Otero Sánchez, arXiv:2505.00664v4, p. 6, Theorem 23.
+  A finite semigroup with an element that has both properties is not a direct sum of two proper subsemigroups.
+- Mathlib's `Ordinal.IsPrincipal` is defined by the order, for any operation. For addition it holds at the same ordinals
+  as the condition here, 0 included (`ordinal_iff_isPrincipal`). The usual convention leaves 0 out, as its docstring
+  says (`Mathlib/SetTheory/Ordinal/Principal.lean`).
+- Mathlib's `AddIrreducible` is a different condition: it asks that one summand be an additive unit, and that `p` not be
+  one.
 
 On the ordinals:
 
 - `ordinal_iff` is a short step from two Mathlib lemmas, `Ordinal.isPrincipal_add_iff_add_lt_ne_self` and
-  `Ordinal.isPrincipal_add_iff_zero_or_omega0_opow`. That ε₀ is additively principal is `eps0_isPrincipal_add` in
+  `Ordinal.isPrincipal_add_iff_zero_or_omega0_opow`. So is `absorbs_below_iff`, from the second of these and
+  `Ordinal.isPrincipal_add_iff_add_left_eq_self`. That ε₀ is additively principal is `eps0_isPrincipal_add` in
   `ZeroParadox/Ordinal/Epsilon0LeastFP.lean`.
 - Metamath, `oacl2g` (set.mm at commit `414fbc0e`): the empty set and every power of ω are closed under addition, in
   one statement.
-- Rocq, rocq-community/hydra-battles at commit `ed8e6048`, `theories/ordinals/Schutte/AP.v`: the predicate `AP`,
-  shown there for 1, ω and ε₀. It asks that the ordinal be positive and that every smaller one be absorbed on its left;
-  that is the absorbing form of § IV, not the form of § I.
+- Rocq, rocq-community/hydra-battles at commit `ed8e6048`, `theories/ordinals/Schutte/AP.v`: the predicate `AP`
+  asks that the ordinal be positive and that every smaller one be absorbed on its left. That is the condition of
+  `absorbs_below_iff` in § V, with 0 left out. It is shown there for 1, ω and ε₀, and exactly for the values of `phi0`
+  (`AP_phi0`, `AP_to_phi0`), which that file defines as the enumeration of `AP`.
 
 The last point of `[0, b]`:
 
-- M. Bhat, R. Chen, A. Mamun, A. Verbanac, E. Vergo and N. G. Vlamis, arXiv:2412.17103, p. 14, text before Lemma 2.24:
+- M. Bhat, R. Chen, A. Mamun, A. Verbanac, E. Vergo and N. G. Vlamis, arXiv:2412.17103v2, p. 14, text before Lemma 2.24:
   every homeomorphism of `ω ^ α + 1`, the space `[0, ω ^ α]`, fixes `ω ^ α`, the only point of its rank. For `α = 0` the
   space is `[0, 1]`, where this fails (`not_lastPointFixed_one`).
-- M. Gheysens, arXiv:1911.09088, p. 10, Remark 19: the end point of `[0, ω₁]` is fixed, by the same argument.
-- M. Gheysens, arXiv:2011.15009, p. 15, Theorem 20: in a Hausdorff space with a base of clopen sets, two points
+- M. Gheysens, arXiv:1911.09088v2, p. 10, Remark 19: the end point of `[0, ω₁]` is fixed, by the same argument.
+- M. Gheysens, arXiv:2011.15009v1, p. 15, Theorem 20: in a Hausdorff space with a base of clopen sets, two points
   that are locally alike (some neighbourhoods of the two match by a homeomorphism that takes one point to the other) are
   exchanged by some self-homeomorphism.
-- M. Gheysens, arXiv:2011.15009, p. 11, Remark 11: a point of an ordinal space has Cantor–Bendixson rank `α > 0` iff it
+- M. Gheysens, arXiv:2011.15009v1, p. 11, Remark 11: a point of an ordinal space has Cantor–Bendixson rank `α > 0` iff it
   is `x' + ω ^ α` for some `x'`, and two points are locally alike iff their ranks are equal. `lastPointFixed_iff_opow`
   is not stated there; both directions follow from this and Theorem 20, by our inference: for `c > 0`, `ω ^ c` is the
   only point of its rank in `[0, ω ^ c]`, and for any other `b > 0` a smaller point has the rank of `b`.
 - V. Kieftenbeld and B. Löwe, "A classification of ordinal topologies", https://eprints.illc.uva.nl/id/document/571,
   p. 3: the Cantor–Bendixson rank of a nonzero ordinal is the last exponent of its Cantor normal form.
-- One inclusion of `mem_iteratedDerivedSet_ordinal`, for finite `g`, is `mem_iter` in the file `OrdinalRank.lean` named
-  below: a nonzero multiple of `ω ^ n` is in the `n`-th derived set.
-- M. Gheysens, arXiv:1911.09088, p. 8, proof of Lemma 12: on ω₁, two points of equal rank are exchanged by exchanging
-  two disjoint clopen intervals that end at them, by the order isomorphism between the intervals. `exchange_add` uses
+- The derived sets of `Ordinal` are in Lean already: `Ordinal.cantorBendixson_top_eq`, both inclusions and every index,
+  with a derivative defined in that project (LeanPool/lean-pool at commit `646bda5f`,
+  `LeanPool/ConwayRefinement/ConwayRefinement/SetTheory/Ordinal/CantorBendixson.lean`). `mem_iteratedDerivedSet_ordinal`
+  states it for Mathlib's `iteratedDerivedSet`. For finite `g`, one inclusion is also `mem_iter` in the file
+  `OrdinalRank.lean` named below.
+- R. Carroy, Y. Pequignot and Z. Vidnyánszky, arXiv:1802.08341v1, p. 5, Fact 2.3, called folklore there: an embedding
+  between countable spaces takes the `α`-th derivative into the `α`-th derivative, for countable `α`.
+  `mapsTo_iteratedDerivedSet` is the same statement for injective continuous maps, any spaces and any index. By our
+  inference, the Fact gives `injective_fixes_opow` for countable `c`: an injective continuous map of the compact space
+  `[0, ω ^ c]` to itself is an embedding, and `ω ^ c` is the only point of that space in its `c`-th derivative.
+- M. Gheysens, arXiv:1911.09088v2, p. 8, proof of Lemma 12: on ω₁, two points of equal rank `α > 0` are exchanged by
+  exchanging two disjoint clopen intervals that end at them, by the order isomorphism between the intervals. `exchange_add` uses
   the same exchange on `Ordinal`; it takes `r` and `a + r` in place of a rank, and also keeps `[0, a + r]`.
 - `swap_clopen` and `exchange_add` are adapted from `swap` and `move` in
   `lean/TopologyByExample/Theorems/OrdinalRank.lean` of DRMacIver/topology-by-example, commit `0ef22a83`, copyright 2026
@@ -124,7 +136,7 @@ Not located as of 2026-12-29:
 - `lastPointFixed_iff_opow`, both directions together, as a statement;
 - a source that puts zero, one, an infinity and an epsilon number under this one condition.
 
-The first is a short step from `ordinal_iff`, and the second from Remark 11 and Theorem 20 of arXiv:2011.15009, as said
+The first is a short step from `ordinal_iff`, and the second from Remark 11 and Theorem 20 of arXiv:2011.15009v1, as said
 above. Searched as follows: this corpus; the pinned Mathlib; local papers; theoremsearch, informal and formal
 phrasings; GitHub code search; pinned public repositories; the Metamath database set.mm; Reservoir; the open web;
 citation lists in OpenAlex and Semantic Scholar. Books on ordinals and on semirings were not opened. A null result says
