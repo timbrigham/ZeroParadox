@@ -71,8 +71,8 @@ equates a point of one with a point of another.
   (`padic_two_poles`, `‖2‖ < 1` in `ℚ_[2]`), with the attracting and repelling roles of `0` and `∞`
   exchanged between the two. Controls: `scale_control_one` (`×1`) and `scale_control_rotation`
   (`×i`). For `d ≠ 1` the fixed points of `lmScale d` are exactly `0` of `K` and `∞` of
-  `OnePoint K` (`scale_isFixedPt_iff`, over any normed field), and so are the landings of its limit motion
-  (`scale_isLanding_iff`); for `d ≠ 1` with `d ^ n = 1`, `0 < n`, the limit retraction has a value
+  `OnePoint K` (`scale_isFixedPt_iff`, over any normed field). For `K` nontrivially normed with `ProperSpace K` again, they are
+  also exactly the landings of its limit motion (`scale_isLanding_iff`); and for `d ≠ 1` with `d ^ n = 1`, `0 < n`, the limit retraction has a value
   at `x` only when `x` is one of those two points, and that value is `x` itself
   (`scale_mem_limitRetraction_of_periodic`, from `bend_mem_limitRetraction_of_periodic`).
 - § VII, roots of unity of `ℚ_[2]`. `u ^ n = 1` with `0 < n` gives `u = 1` or `u = -1`

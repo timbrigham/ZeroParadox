@@ -68,17 +68,18 @@ nearly tautological. Carlström takes the same antecedent to a substantive concl
 degenerates.** So this is not a weaker form of one implication; it is a different, and much smaller,
 statement off a shared hypothesis. Do not present the collapse as a framework finding.
 
-His remark that *"Clearly, 0 can't be inverted unless 0 ∈ S, but if that is the case, then ∼_S is the
-improper relation, so that `A × S/ ∼_S` is trivial"* (PDF p. 6, printed p. 4) is the
-source of the condition `0 ∉ S` in `wheelFrac_fork_open` and `inf_ne_bot`. He also has it (printed p. 5,
-quoted next) as necessary for any two elements to differ, and as sufficient for `[0,0] ≠ [0,1]`; for the pairs of these two theorems, sufficiency is
-proved here. Two points on that quotation. It is stated there of the
-*ordinary* ring of fractions `A × S/∼_S` — the object named inside the quote — with the corresponding
-**wheel** statement a separate sentence (PDF p. 7, printed p. 5): *"unless 0 ∈ S, but then ≡_S is
-improper and `⊙_S A` is trivial"* — where what is improper is again a RELATION, the wheel congruence
-`≡_S` on `A × A`, not the submonoid `S`. And the wheel of fractions is Carlström's **`⊙_S A`**: a PREFIX
-operator with the submonoid SUBSCRIPTED, as in his `⊙_∅(ℤ/2ℤ)` and `⊙_{S₀}A`, which is the form this
-corpus uses. The substance — `0 ∈ S` trivializes, so exclude it — is his.
+**The condition `0 ∉ S`.** Carlström states it for the wheel (PDF p. 7, printed p. 5): `[0,0]` is not equal to `[0,1]`
+*"unless 0 ∈ S, but then ≡_S is improper and `⊙_S A` is trivial"*. What is improper there is a RELATION, the wheel
+congruence `≡_S` on `A × A`, not the submonoid `S`. With Prop. 4.4 this gives the condition for every pair among
+`0`, `1`, `/0` and `0/0`: if `0 ∉ S` the wheel is not trivial, so no two of them are equal; if `0 ∈ S` all are equal.
+Among these pairs are `0` and `/0` (`wheelFrac_fork_open`, and `pole_injective` of `ZeroParadox/Algebra/TwoZeros.lean`)
+and `/0` and `0·/0` (`inf_ne_bot`). The two steps are put together here; the Lean proofs read each pair off `≡_S`
+directly, without Prop. 4.4. His remark is made for a commutative ring `A`; on printed p. 22 he says that `⊙_S A` is defined for any
+commutative semiring, and checking the remark uses no subtraction. Prop. 4.4 is for any wheel. For the *ordinary* ring of
+fractions `A × S/∼_S` he makes the corresponding remark on printed p. 4 (PDF p. 6): if `0 ∈ S`, that ring is trivial.
+
+The wheel of fractions is Carlström's **`⊙_S A`**: a PREFIX operator with the submonoid SUBSCRIPTED, as in his
+`⊙_∅(ℤ/2ℤ)` and `⊙_{S₀}A`, which is the form this corpus uses.
 
 ⚠ **The construction's lineage runs through Setzer.** Carlström credits him for the name and the
 construction at printed p. 3 and presents his own paper as a generalisation from integral domains to any
@@ -159,19 +160,17 @@ Bergstra & Middelburg (arXiv:1406.2092, p. 2) study "one-based non-involutive me
 inverse of zero is one, an element already present, so being non-involutive alone does not single out common
 meadows. Nothing here supplies a connection on either pair.
 
-## Unstated adjacency — involution declarations not wired up as of 2026-09-25
+## Unstated adjacency — involution declarations not wired up as of 2026-12-29
 
 `rInv_involutive` + `rInv_swaps` (`ZeroParadox/Valuation/RiemannSphere.lean`) is the Riemann fork the
 `InvolutiveFork` docstring calls "the motivating instance"; also `flipPoles_involutive`
 (`ZeroParadox/Computability/Occurrence.lean` — stated pointwise rather than as `Function.Involutive`),
 `codeDataSwap_involutive` (`ZeroParadox/Computability/CodeDataFrameChange.lean`), and `swap_involutive`
 at two sites (`ZeroParadox/Valuation/PoleCorners.lean`, `ZeroParadox/Miniature.lean`). Searched
-2026-09-25 over `ZeroParadox/**/*.lean` and the tracked `.md`: the only `InvolutiveFork` instances
-located are `wheelFork` and the `GroupWithZero` example, both in `ZeroParadox/Algebra/WheelFrac.lean`,
+2026-12-29 over `ZeroParadox/**/*.lean` and the tracked `.md`: the only `InvolutiveFork` instances
+located are `wheelFork`, the `GroupWithZero` example and the identity-fork example (any inhabited type), all in
+`ZeroParadox/Algebra/WheelFrac.lean`,
 so none of these is wired up. **Not a closed list of the corpus's involutions** — the same sweep for
 `Function.Involutive` also returns `σ_involutive`
 (`ZeroParadox/Computability/MarkovNuUniversal.lean`), an involution but not a pole exchange. Wiring any
-of them is a pointer exercise, not new declarations. Since that search,
-`ZeroParadox/Algebra/WheelFrac.lean` has also gained the identity-fork `example` after
-`wheelFork_not_collapsed`: a generic witness on any inhabited type, and not one of the declarations
-listed here.
+of them is a pointer exercise, not new declarations.

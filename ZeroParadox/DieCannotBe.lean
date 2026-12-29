@@ -82,6 +82,7 @@ import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Multihomed.TwoAdicBend
 import ZeroParadox.Multihomed.UnitMultiplierConj
 import ZeroParadox.Multihomed.ContractingMultiplierConj
+import ZeroParadox.Multihomed.ThreeMotions
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5722,7 +5723,7 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.flipA_fixes_shell          -- Statement: the amplitude flip fixes the unit shell pointwise; `rInv` fixes only `±1` there (`rInv_shell`)
 #check @ZeroParadox.complex_four_homeoIso      -- Statement: on `OnePoint ℂ`, any two of `c`, `conj c`, `c⁻¹`, `(conj c)⁻¹` give `HomeoIso`-related limit motions
 #check @ZeroParadox.conj_swaps_poles           -- Statement: every homeomorphism conjugating an expanding multiplier to a contracting one on `OnePoint K`, `K` any normed field, exchanges `0` of `K` and `∞`
-#check @ZeroParadox.ContractingMultiplierConj.properSpace_of_homeo_zero_infty -- Statement: over any normed field `K`, if some homeomorphism of `OnePoint K` sends a point of `K` to `∞`, the closed balls of `K` are compact (the standard fact behind it: `ZeroParadox/Multihomed/ContractingMultiplierConj.md`, Sources); so where they are not, no expanding multiplier is conjugate to a contracting one (`not_scaleConj_of_not_properSpace`)
+#check @ZeroParadox.ContractingMultiplierConj.properSpace_of_homeo_zero_infty -- Statement: over any normed field `K`, if some homeomorphism of `OnePoint K` sends a point of `K` to `∞`, the closed balls of `K` are compact (the standard fact behind it: `ZeroParadox/Multihomed/ContractingMultiplierConj.md`, Sources); so where they are not, every homeomorphism of `OnePoint K` fixes `∞` (an `example` there) and no expanding multiplier is conjugate to a contracting one (`not_scaleConj_of_not_properSpace`)
 #check @ZeroParadox.padic_two_poles            -- Statement: `×2` on `OnePoint ℚ_[2]`: `0` attracting, `∞` repelling; on `OnePoint ℂ` the roles are exchanged (`complex_two_poles`)
 #check @ZeroParadox.scale_isLanding_iff        -- Statement: for `d ≠ 1` on `OnePoint K`, the landings of the limit motion of `lmScale d` are exactly `0` of `K` and `∞` of `OnePoint K`; for periodic `d` the limit retraction has a value only there (`scale_mem_limitRetraction_of_periodic`); `scale_control_one` is the control `d = 1`
 #check @ZeroParadox.q2_eq_one_or_neg_one_of_pow_eq_one -- Statement: in `ℚ_[2]`, `u ^ n = 1` with `0 < n` gives `u = 1` or `u = -1`; on `OnePoint ℚ_[2]`, `q2_periodic_scale`; the control on ℂ is `complex_control_I_root`
@@ -5835,7 +5836,7 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 -- `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI); ℝ and `ℚ_[2]` are two carriers,
 -- and no equation across them is stated. The tree-of-balls side (`BallTree.shift_fixes_axis_iff`,
 -- `BallTree.aff_fixes_vertex_iff`) is indexed in `ZeroParadox/BottomCannotBe.lean` beside
--- `BallTree.parent_unique`.
+-- `BallTree.parent_unique`. The `ThreeMotions` lines are in `ZeroParadox/Multihomed/ThreeMotions.lean`.
 #check @ZeroParadox.rShift_add                 -- Statement: translations compose by adding; `rShift d` is the action of Mathlib's `upperRightHom d` (the `upperRightHom` identification `example`)
 #check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; for `d ≠ 0`, Mathlib's `IsParabolic` holds for `upperRightHom d` (the `IsParabolic` `example`)
 #check @ZeroParadox.rLens_fixed_iff            -- Statement: for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`, `rShift (-P)` conjugated by `rInv`; lens powers add (`rLens_add`)
@@ -5844,6 +5845,11 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.q2_shift_orbit_bounded_not_to_infty -- Statement: for every `d` and `x` of `ℚ_[2]`, the orbit of `x` under `rShift d` does not tend to `∞`; it stays in the closed ball of radius `max ‖x‖ ‖d‖` (the `example` beside it)
 #check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero -- Statement: along the steps `2 ^ k`, the orbit of `0` of `ℚ_[2]` under `rShift 1` tends to `0` of `ℚ_[2]`
 #check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_start -- Statement: for every `d` and `x` of `ℚ_[2]`, along the steps `2 ^ k` the orbit of `x` under `rShift d` tends to `x`
+#check @ZeroParadox.ThreeMotions.q2_addOne_both_ways -- Statement: both time directions of `x ↦ x + 1` on `OnePoint ℚ_[2]`: from a point of `ℚ_[2]` neither tends to `∞`, and each returns to its start along the steps `2 ^ k`; on `OnePoint ℝ` both tend to `∞` from every start (`real_addOne_both_ways`); wherever `1 ≠ 0`, `∞` is the only fixed point (`addOne_isFixedPt_iff`, `ZeroParadox/Multihomed/ThreeMotions.lean`)
+#check @ZeroParadox.ThreeMotions.scale_three_cases -- Statement: beside it, `×c` with `c ≠ 0`, `c ≠ 1` on `OnePoint K`, `K` nontrivially normed with compact closed balls: exactly `0` of `K` and `∞` are fixed; off norm 1 one attracts and the other repels, at norm 1 neither attracts and neither repels; the distance to `0` of `K` is kept iff `‖c‖ = 1` (`scale_norm_kept_iff`, any normed field)
+#check @ZeroParadox.ThreeMotions.real_addOne_slower -- Statement: from every start in `ℝ`, in the coordinate `1/z`, both orbits of adding one approach `∞` more slowly than `c ^ n * x` approaches `0`, for every `‖c‖ < 1` and every `x` of the field of `c`; from `isLittleO_pow_of_ratio_one`: ratios of norms tending to 1 rule out `O(c ^ n)`
+#check @ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff -- Statement: for real `r ≠ 0`, `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
+#check @ZeroParadox.ThreeMotions.expGap_rate -- Statement: over `ℝ`, the gap `(1 + 1/n) ^ (n + 1) - (1 + 1/n) ^ n` divided by the orbit of 1 under `x ↦ x + 1`, read in the coordinate `1/z`, tends to `Real.exp 1`; the gap tends to 0 with ratios tending to 1, and is not `O(c ^ n)` for `‖c‖ < 1` (`expGap_slower`)
 #check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; for nonzero `x`, `d` with `v(x) ≠ v(d)`, `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)
 #check @ZeroParadox.ffSys_swaps                -- Statement: for `f ≠ 0`, `rShift f ∘ rLens f⁻¹ ∘ rShift f` exchanges `0` of `ℚ_[2]` and `∞`, and is `x ↦ -f² · x⁻¹` on nonzero `x` (`ffSys_coe`)
 #check @ZeroParadox.no_det_one_rScale_one      -- Statement: no determinant-one `g` in `GL (Fin 2) ℚ_[2]` acts as `rScale 1`, the obstruction being that `2` is not a square in `ℚ_[2]`; over `ℝ`, the determinant-one `diag(√2, √2⁻¹)` acts as `x ↦ 2 * x` (the `ℝ` control `example`); CONTROL `det_one_rScale_two`

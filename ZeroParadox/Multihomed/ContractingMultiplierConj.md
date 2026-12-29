@@ -27,13 +27,13 @@ For `1 < ‖c‖` and any `d`, the condition is `1 < ‖d‖`, on `ℚ_[p]` (`ex
   Over any normed field `K`, a homeomorphism of `OnePoint K` sending a point of `K` to `∞` makes the closed balls of `K` compact
   (`properSpace_of_homeo_zero_infty`); so where they are not all compact, every homeomorphism fixes `∞` (an `example`)
   and no expanding multiplier is conjugate to a contracting one
-  (`not_scaleConj_of_not_properSpace`).
+  (`not_scaleConj_of_not_properSpace`); there conjugate multipliers have norm below 1 together, and above 1 together (an `example`).
 - § IV, north-south dynamics, on `OnePoint K` for any normed field `K` and `c ≠ 0`. `‖c‖ < 1` iff every late power of `×c` carries
   the complement of any given neighbourhood of `∞` into any given neighbourhood of `0` of `K`, and at the same exponent that of
   `×c⁻¹` carries the complement of the second into the first (`scale_north_south_iff`). `1 < ‖c‖` iff the same holds with `0` of
   `K` and `∞` exchanged (`scale_south_north_iff`). One exponent serves both inclusions, each being the other read through the
   inverse (`scale_mapsTo_iff_inv`). For `c ≠ 1` the fixed points are exactly `0` of `K` and `∞` (`scale_isFixedPt_iff`,
-  `ZeroParadox/Multihomed/TwoAdicBend.lean`).
+  `ZeroParadox/Multihomed/TwoAdicBend.lean`). Beside norm 1 and adding one: `ZeroParadox/Multihomed/ThreeMotions.md`.
 - § V. `p = 5`: `×5` and `×10` are conjugate on `ℚ_[5]`, though 2 has order 4 mod 5 (an `example`).
 
 `Statement:` two carriers, two counts. On `ℚ_[p]` contractions and expansions are two classes (the `example` after
@@ -93,7 +93,8 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   representations and Lyapunov exponents", arXiv:1803.07324v1 (2018); `k` is fixed on p. 11. Proposition 2.2, p. 12: an element of PGL(2, `k`)
   other than the identity has `|tr| > 1`, with an attracting and a repelling fixed point, every other point of the Berkovich
   line tending to the attracting one, or `|tr| ≤ 1`, with a fixed point in the hyperbolic space. Proposition 2.7, p. 14: every element
-  carries the complement of one closed ball into another. Lemma 2.10, p. 15, a converse: such an inclusion, for two disjoint
+  carries the complement of one closed ball into another. Lemma 2.9, p. 14, for SL(2, `k`): in the first case
+  the two balls are disjoint. Lemma 2.10, p. 15, which they call "a kind of converse" to Lemma 2.9: such an inclusion, for two disjoint
   balls of radius below 1, gives the first case. The statements here are for multipliers only, on `OnePoint K`, `K` any normed field.
 - The same in Lean, for the maps `x ↦ exp(t) x`, `0 < t`, on `OnePoint ℝ`, all late powers:
   [competemath/tengoku](https://github.com/competemath/tengoku) at commit `f36978f2651c18f2313d570cf9e6c8172171f38f`,
