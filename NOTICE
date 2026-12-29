@@ -49,6 +49,12 @@ Third-party material, covered by neither licence above:
     TauCeti/InformationTheory/Hamming.lean from TauCetiProject/TauCeti,
     commit f98bd9c3, stated here at Bool; credited in its docstring.
     Apache License, Version 2.0. Full text in LICENSE.
+  ZeroParadox/Ordinal/SumIndecomposable.lean, swap_clopen and exchange_add
+    Copyright 2026 David R. MacIver. Adapted and modified from swap and move
+    in lean/TopologyByExample/Theorems/OrdinalRank.lean from
+    DRMacIver/topology-by-example, commit 0ef22a83; the changes are listed in
+    ZeroParadox/Ordinal/SumIndecomposable.md, Sources.
+    Apache License, Version 2.0. Full text in LICENSE.
 
 Arguments followed, not code included:
   ZeroParadox/Order/PataraiaChoiceFree.lean

@@ -526,6 +526,8 @@ The index above is where the precise line between proved and conjectural is kept
   - ride-along docs: `ZeroParadox/Ordinal/SnapNucleusConstructive.md` - Cantor normal form, the ε₀ ceiling, and the choice question
 - `ZeroParadox/Ordinal/SnapSuccession.lean` - The succession as a chain: the ε-numbers are the snap's successive targets, strictly climbing
   - ride-along docs: `ZeroParadox/Ordinal/SnapSuccession.md` - SnapSuccession — the ε-numbers as the snap's successive targets
+- `ZeroParadox/Ordinal/SumIndecomposable.lean` - Points that no sum of other elements reaches
+  - ride-along docs: `ZeroParadox/Ordinal/SumIndecomposable.md` - SumIndecomposable: points that no sum of other elements reaches
 - `ZeroParadox/Ordinal/SyntacticCollapse.lean` - Syntactic surrogate for the 2-adic metric collapse (choice-free)
   - ride-along docs: `ZeroParadox/Ordinal/SyntacticCollapse.md` - Syntactic surrogate for the 2-adic metric collapse: the conjecture, the result and its fences
 - `ZeroParadox/Ordinal/UniverseZoom.lean` - One universe of ordinals seen from the next
