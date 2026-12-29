@@ -1,12 +1,13 @@
 # ThreeMotions: two kinds of scaling and adding one, side by side
 
-Ride-along companion to `ZeroParadox/Multihomed/ThreeMotions.lean`. The mathematics is known (Sources); most of it was
-already in this corpus, and this page puts it in one place.
+Ride-along companion to `ZeroParadox/Multihomed/ThreeMotions.lean`. The three motions and their rates are known (Sources), and most
+of §§ I to IV was already in this corpus; this page puts it in one place. What was located of § V is under Sources.
 Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XLII.
 
 ## What is proved
 
 `K` is a normed field and `×c` is multiplication by `c ≠ 0` on `OnePoint K`, with `∞` fixed (`lmScale c`).
+In the last column, the first two rows are for `K` nontrivially normed with compact closed balls.
 
 | Motion | Fixed points | Which end attracts |
 |---|---|---|
@@ -14,26 +15,27 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XLII.
 | `×c`, `‖c‖ = 1`, `c ≠ 1` (elliptic) | `0` of `K` and `∞` | neither attracts, neither repels |
 | `x ↦ x + 1` (parabolic) | `∞` only | over `ℝ`, every orbit tends to `∞`, forwards and backwards; over `ℚ_[2]`, no orbit from a point of `ℚ_[2]` does, either way |
 
-- § I. The first two rows are `scale_three_cases`, for `K` nontrivially normed with compact closed balls. Over any normed
+- § I. The first two rows are `scale_three_cases`. Over any normed
   field, the distance to `0` of `K` is kept at every point and every step iff `‖c‖ = 1` (`scale_norm_kept_iff`), and for
   `‖c‖ ≠ 1` the attraction is uniform off neighbourhoods of the ends (`scale_north_south_iff`, `scale_south_north_iff`,
   `ZeroParadox/Multihomed/ContractingMultiplierConj.lean`).
 - § II. Where `1 ≠ 0`, `∞` is the only fixed point of adding one (`addOne_isFixedPt_iff`). Over `ℝ`, from every start, both
-  time directions tend to `∞` (`real_addOne_both_ways`). Over `ℚ_[2]` neither does, and along the steps `2 ^ k` each comes
-  back to its start (`q2_addOne_both_ways`, from § XI of `ZeroParadox/Valuation/RiemannSphere.lean`).
-- § III. In the coordinate `w = 1/z`, adding one is `w ↦ w / (1 + w)` (`addOne_from_infty`), and over `ℝ` the orbit of 1 is
+  time directions tend to `∞` (`real_addOne_both_ways`). Over `ℚ_[2]`, from a start in `ℚ_[2]`, neither does, and along the steps
+  `2 ^ k` each tends to its start (`q2_addOne_both_ways`, from § XI of `ZeroParadox/Valuation/RiemannSphere.lean`).
+- § III. In the coordinate `w = 1/z`, adding one is `w ↦ w / (1 + w)`, with `-1` sent to `∞` (`addOne_from_infty`), and over `ℝ` the orbit of 1 is
   `1 / (n + 1)` (an `example`). If the ratios of the norms of successive terms tend to 1, the sequence is not `O(c ^ n)` for any
-  `‖c‖ < 1`, and `c ^ n` is `o` of it (`isLittleO_pow_of_ratio_one`). So over `ℝ`, from every start and in both time directions,
+  `‖c‖ < 1`, and `c ^ n` is `o` of it (`isLittleO_pow_of_ratio_one`). So from every start in `ℝ`, and in both time directions,
   adding one approaches `∞`, in the coordinate `1/z`, more slowly than any contracting multiplier approaches `0` of its field
   (`real_addOne_slower`).
-- § IV. For `r > 0` the point `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
+- § IV. For real `r ≠ 0` the point `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
   (`circle_ne_zero_re_eq_zero_iff`): a readout that is 0 where the point is not.
 - § V. Over `ℝ`, the gap `(1 + 1/n) ^ (n + 1) - (1 + 1/n) ^ n` is `(1 + 1/n) ^ n / n` (`expGap_eq`). Divided by the orbit of 1
   under adding one, read in the coordinate `1/z`, it tends to `Real.exp 1`, Euler's number; so it tends to 0, and the ratios of
   its successive terms tend to 1 (`expGap_rate`). By § III it is not `O(c ^ n)` for any `‖c‖ < 1` (`expGap_slower`).
 
-`Statement:` INVERSION. Run backwards, `×c` is `×c⁻¹`, and read from `∞` it is `×c⁻¹` too (an `example` in § I). Each exchanges
-the attracting and the repelling end, and keeps the case `‖c‖ = 1`. Adding one has a single end: over `ℝ` both time
+`Statement:` INVERSION. Over any normed field, run backwards, `×c` is `×c⁻¹`, and read from `∞` it is `×c⁻¹` too (an `example` in
+§ I). Each exchanges `‖c‖ < 1` and `1 < ‖c‖`, and keeps the case `‖c‖ = 1`; so, for `K` nontrivially normed with compact closed balls,
+each exchanges the attracting and the repelling end (`scale_three_cases`). Adding one has a single end: over `ℝ` both time
 directions run to it.
 
 `Statement:` CARRIER. Adding one over `ℝ` and over `ℚ_[2]` are two motions on two carriers. Both fix `∞` only; the orbits
@@ -42,7 +44,7 @@ differ.
 ## Controls
 
 - `c = 1` has norm 1 and fixes every point, so `c ≠ 1` is needed in the second row (an `example`).
-- In characteristic `p`, `p` steps of adding one fix every point (an `example`).
+- In characteristic `p > 0`, `p` steps of adding one fix every point (an `example`).
 - `z ↦ -1/z` fixes no point of `OnePoint ℝ` (an `example`), so the three rows are not every Möbius map over `ℝ`.
 - Ratios tending to 1 do not make a sequence tend to 0: the constant sequence 1. The ratio hypothesis is used: `(1/2) ^ n`
   (two `example`s).
@@ -62,10 +64,20 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - The three types. Y. Wang and J. Yang, "On p-adic Möbius maps", arXiv:1512.01305v1 (2015), p. 11, Proposition 3.3, over `ℂ_p`: a
   map is parabolic if conjugate to `z ↦ z + 1`, elliptic if conjugate to `z ↦ k z` with `|k| = 1`, `k ≠ 1`, and loxodromic
   if conjugate to `z ↦ k z` with `|k| > 1`.
+- The three types by their orbits. K. Biswas, "On Moebius and conformal maps between boundaries of CAT(-1) spaces", arXiv:1203.6212v3
+  (2013), p. 5, Theorem 1.9: a Moebius self-map of the boundary of a proper geodesically complete CAT(-1) space is of exactly one of three types:
+  elliptic, its iterates uniformly bi-Lipschitz; parabolic, with a unique fixed point to which every orbit tends in both time directions;
+  hyperbolic, with two fixed points, every other orbit tending to one forwards and to the other backwards. That theorem states no rate.
+- Over `ℂ`. Z. Rong, "Hypercyclic and mixing composition operators on H^p", arXiv:2207.05274v2 (2023), p. 3, Proposition 2.4, for automorphisms
+  of the unit disc: the same two orbit statements for the parabolic and the hyperbolic case, credited there to a book not opened here. In Lean, on `OnePoint ℂ`:
+  [google-deepmind/formal-papers-2022](https://github.com/google-deepmind/formal-papers-2022) at commit
+  `3945eb921d3385b07ded8c4eca6bd2645f624f10`, `arxiv/2207.05274/Papers/arxiv_2207_05274/LinearFractionalOrbits.lean`, `parabolic_orbit_tendsto`
+  and `hyperbolic_orbit_tendsto`. Read, not built.
 - The dynamics over a complete non-Archimedean field `k`. R. Dujardin and C. Favre, "Degenerations of SL(2, C) representations and Lyapunov
   exponents", arXiv:1803.07324v1 (2018), p. 12, Proposition 2.2, for elements of PGL(2, `k`) other than the identity: one attracting and one
   repelling fixed point, or a fixed point in the hyperbolic space. They count parabolic maps, those conjugate to
-  `z ↦ z + 1`, among the elliptic ones. Y. M. He and C. Wu, "Basmajian's identity over non-Archimedean local fields",
+  `z ↦ z + 1`, among the elliptic ones, and say of the elliptic case, when the residue field has characteristic `p > 0`, that `γ ^ (p ^ n)` tends to
+  the identity: for adding one over `ℚ_[2]`, the return along the steps `2 ^ k`. Y. M. He and C. Wu, "Basmajian's identity over non-Archimedean local fields",
   arXiv:2212.09992v2 (2024), p. 8, Proposition 3.2, restate it with credit.
 - North-south dynamics: A. Lonjou, P. Przytycki and C. Urech, arXiv:2307.01334v2, p. 11; what is theirs is in
   `ZeroParadox/Multihomed/ContractingMultiplierConj.md`, Sources.
@@ -79,8 +91,10 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   maps of positive hyperbolic step, at least like `n`. P. 24, Lemma 8.2: read in the disc, such a parabolic map has the slowest rate iff `n` times
   the distance to the limit point converges to a positive number. Here the maps are `×c` and `x ↦ x + 1`, on `OnePoint ℝ` for the second.
 - The gap of § V. The limit of `(1 + 1/n) ^ n` is Mathlib's `Real.tendsto_one_add_div_pow_exp`, and that `(1 + 1/n) ^ n` and
-  `(1 + 1/n) ^ (n + 1)` bracket Euler's number is classical. The gap with its rate: not located as of 2026-12-29, searched in Mathlib, the
-  pinned repositories, GitHub code search in Lean, theoremsearch, Metamath's `set.mm` and the open web. It takes a few lines from that limit.
+  `(1 + 1/n) ^ (n + 1)` bracket Euler's number is classical. The formula `expGap_eq`, the bound `4/n` and the limit 0 are in Wikibooks,
+  "Math for Non-Geeks", [Monotonicity criterion](https://en.wikibooks.org/w/index.php?oldid=4683014), the section on Euler's number. The limit
+  `Real.exp 1` of the quotient, the ratios tending to 1, and the comparison with `c ^ n`: not located as of 2026-12-29, searched in Mathlib,
+  the pinned repositories, GitHub code search in Lean, theoremsearch, Metamath's `set.mm` and the open web. They take a few lines from the limit named first.
 - The p-adic side of adding one, in Lean: [SamPease/GSpinGGP](https://github.com/SamPease/GSpinGGP) at commit
   `3884ddffda17bf87d3708fc891e2c5d16799639c`, `GSpinGGP/TraceFormula/Basic.lean`, `exists_isCompact_zpow_of_isNilpotent`: over an ultrametric
   nontrivially normed field with compact closed balls, all integer powers of one unit `u` of a finite-dimensional algebra, with `u - 1` nilpotent, lie in one

@@ -60,15 +60,21 @@ theorem scale_three_cases {K : Type*} [NontriviallyNormedField K] [ProperSpace K
     · exact scale_infty_neither_of_norm_one hc h
   · exact ⟨fun h1 => hx h1.1, fun h1 => hx h1.1⟩
 
--- Statement: run backwards, `×c` is `×c⁻¹`; read from `∞`, in the coordinate `1/z`, it is `×c⁻¹` too. So
--- each of the two exchanges the cases `‖c‖ < 1` and `1 < ‖c‖` and keeps the case `‖c‖ = 1`.
-example {K : Type*} [NontriviallyNormedField K] [ProperSpace K] {c : K} (hc : c ≠ 0) (x : OnePoint K) :
+-- Statement: over any normed field, run backwards, `×c` is `×c⁻¹`; read from `∞`, in the coordinate `1/z`, it
+-- is `×c⁻¹` too. So each of the two exchanges the cases `‖c‖ < 1` and `1 < ‖c‖` and keeps the case `‖c‖ = 1`.
+example {K : Type*} [NormedField K] {c : K} (hc : c ≠ 0) (x : OnePoint K) :
     (lmScale c hc).symm x = lmScale c⁻¹ (inv_ne_zero hc) x ∧
-      onePointInvHomeo (lmScale c hc x) = lmScale c⁻¹ (inv_ne_zero hc) (onePointInvHomeo x) ∧
-      (‖c⁻¹‖ < 1 ↔ 1 < ‖c‖) ∧ (‖c⁻¹‖ = 1 ↔ ‖c‖ = 1) :=
-  ⟨(lmScale c hc).symm_apply_eq.2 (scale_apply_inv_apply hc x).symm,
-    lm_onePointInv_conj_scale c c⁻¹ hc (inv_ne_zero hc) (mul_inv_cancel₀ hc) x,
+      onePointInv (lmScale c hc x) = lmScale c⁻¹ (inv_ne_zero hc) (onePointInv x) ∧
+      (‖c⁻¹‖ < 1 ↔ 1 < ‖c‖) ∧ (‖c⁻¹‖ = 1 ↔ ‖c‖ = 1) := by
+  refine ⟨(lmScale c hc).symm_apply_eq.2 (scale_apply_inv_apply hc x).symm, ?_,
     by rw [norm_inv, inv_lt_one₀ (norm_pos_iff.2 hc)], by rw [norm_inv, inv_eq_one]⟩
+  induction x using OnePoint.rec with
+  | infty => rw [lm_scale_infty, onePointInv_infty, lm_scale_some, mul_zero]
+  | coe z =>
+    by_cases hz : z = 0
+    · rw [hz, lm_scale_some, mul_zero, onePointInv_zero, lm_scale_infty]
+    · rw [lm_scale_some, onePointInv_coe_ne (mul_ne_zero hc hz), onePointInv_coe_ne hz, lm_scale_some,
+        mul_inv]
 
 -- Statement: CONTROL, `c = 1` has norm 1 and fixes every point.
 example {K : Type*} [NormedField K] (x : OnePoint K) : lmScale (1 : K) one_ne_zero x = x := by
@@ -77,7 +83,7 @@ example {K : Type*} [NormedField K] (x : OnePoint K) : lmScale (1 : K) one_ne_ze
   | coe z => rw [lm_scale_some, one_mul]
 
 -- Statement: CONTROL, the three normal forms are not every Möbius map: `z ↦ -1/z` fixes no point of
--- `OnePoint ℝ`, and each of the three fixes `∞`.
+-- `OnePoint ℝ`, and each of the three fixes `∞` (`scale_isFixedPt_iff`, `addOne_isFixedPt_iff`).
 example (x : OnePoint ℝ) : lmScale (-1 : ℝ) (by norm_num) (onePointInv x) ≠ x := by
   induction x using OnePoint.rec with
   | infty => rw [onePointInv_infty, lm_scale_some]; exact OnePoint.coe_ne_infty _
@@ -121,7 +127,7 @@ theorem addOne_isFixedPt_iff [NeZero (1 : A)] (x : OnePoint A) :
     have h1 : z + 1 = z := OnePoint.coe_injective h
     exact one_ne_zero (left_eq_add.1 h1.symm)
 
--- Statement: CONTROL, in characteristic `p` the step `x ↦ x + 1` has finite order: `p` steps fix every point.
+-- Statement: CONTROL, in characteristic `p > 0` the step `x ↦ x + 1` has finite order: `p` steps fix every point.
 example (p : ℕ) [CharP A p] (x : OnePoint A) : (addOne : OnePoint A ≃ₜ OnePoint A)^[p] x = x := by
   induction x using OnePoint.rec with
   | infty => exact iterate_fixed rfl p
@@ -265,8 +271,8 @@ theorem real_addOne_slower (z : ℝ) {K : Type*} [NormedField K] {c : K} (hc : �
   · simp only [hneg, isLittleO_neg_right, isBigO_neg_left]
     exact ⟨hO.trans_isLittleO h2.1, fun h => h2.2 (h.trans hO)⟩
 
--- Statement: the same reading for an expanding multiplier: `×c`, `1 < ‖c‖`, runs to `∞`, and in the
--- coordinate `1/z` its orbit from `z ≠ 0` is `(c⁻¹) ^ n * z⁻¹`, with `‖c⁻¹‖ < 1`.
+-- Statement: the same reading for an expanding multiplier `×c`, `1 < ‖c‖`: in the coordinate `1/z` its orbit
+-- from `z ≠ 0` is `(c⁻¹) ^ n * z⁻¹`, with `‖c⁻¹‖ < 1`.
 example {K : Type*} [NormedField K] {c : K} (hc : 1 < ‖c‖) (hc0 : c ≠ 0) {z : K} (hz : z ≠ 0) (n : ℕ) :
     onePointInv ((lmScale c hc0)^[n] (OnePoint.some z)) = OnePoint.some (c⁻¹ ^ n * z⁻¹) ∧ ‖c⁻¹‖ < 1 := by
   rw [lm_scale_iterate_some, onePointInv_coe_ne (mul_ne_zero (pow_ne_zero n hc0) hz), mul_inv, inv_pow,
@@ -290,13 +296,13 @@ end Rate
 
 /-! ## § IV. A readout that is 0 where the point is not -/
 
-/-- `Statement:` for `0 < r` the point `r exp(it)` of `ℂ` is never `0`, and its real part is 0 exactly at the
-    odd multiples of `π / 2`. -/
-theorem circle_ne_zero_re_eq_zero_iff {r : ℝ} (hr : 0 < r) (t : ℝ) :
+/-- `Statement:` for real `r ≠ 0` the point `r exp(it)` of `ℂ` is never `0`, and its real part is 0 exactly at
+    the odd multiples of `π / 2`. -/
+theorem circle_ne_zero_re_eq_zero_iff {r : ℝ} (hr : r ≠ 0) (t : ℝ) :
     (r : ℂ) * Complex.exp (t * Complex.I) ≠ 0 ∧
       (((r : ℂ) * Complex.exp (t * Complex.I)).re = 0 ↔ ∃ k : ℤ, t = (2 * k + 1) * Real.pi / 2) := by
-  refine ⟨mul_ne_zero (by exact_mod_cast hr.ne') (Complex.exp_ne_zero _), ?_⟩
-  rw [Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re, mul_eq_zero, or_iff_right hr.ne',
+  refine ⟨mul_ne_zero (by exact_mod_cast hr) (Complex.exp_ne_zero _), ?_⟩
+  rw [Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re, mul_eq_zero, or_iff_right hr,
     Real.cos_eq_zero_iff]
 
 -- Statement: the turn `×exp(is)` is the second motion: norm 1, so the distance to `0` of `ℂ` is kept.
@@ -305,7 +311,7 @@ example (s : ℝ) (z : ℂ) (n : ℕ) :
       OnePoint.some y ∧ ‖y‖ = ‖z‖ :=
   (scale_norm_kept_iff _).2 (Complex.norm_exp_ofReal_mul_I s) z n
 
--- Statement: CONTROL, `0 < r` is used: at `r = 0` the point is `0` of `ℂ` for every `t`.
+-- Statement: CONTROL, `r ≠ 0` is used: at `r = 0` the point is `0` of `ℂ` for every `t`.
 example (t : ℝ) : ((0 : ℝ) : ℂ) * Complex.exp (t * Complex.I) = 0 := by simp
 
 /-! ## § V. A gap that closes at the rate of adding one -/

@@ -93,7 +93,7 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   representations and Lyapunov exponents", arXiv:1803.07324v1 (2018); `k` is fixed on p. 11. Proposition 2.2, p. 12: an element of PGL(2, `k`)
   other than the identity has `|tr| > 1`, with an attracting and a repelling fixed point, every other point of the Berkovich
   line tending to the attracting one, or `|tr| ≤ 1`, with a fixed point in the hyperbolic space. Proposition 2.7, p. 14: every element
-  carries the complement of one closed ball into another. Lemma 2.9, p. 14: in the first case
+  carries the complement of one closed ball into another. Lemma 2.9, p. 14, for SL(2, `k`): in the first case
   the two balls are disjoint. Lemma 2.10, p. 15, which they call "a kind of converse" to Lemma 2.9: such an inclusion, for two disjoint
   balls of radius below 1, gives the first case. The statements here are for multipliers only, on `OnePoint K`, `K` any normed field.
 - The same in Lean, for the maps `x ↦ exp(t) x`, `0 < t`, on `OnePoint ℝ`, all late powers:
