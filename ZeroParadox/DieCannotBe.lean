@@ -82,6 +82,7 @@ import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Multihomed.TwoAdicBend
 import ZeroParadox.Multihomed.UnitMultiplierConj
 import ZeroParadox.Multihomed.ContractingMultiplierConj
+import ZeroParadox.Multihomed.ThreeMotions
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5835,7 +5836,7 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 -- `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI); ℝ and `ℚ_[2]` are two carriers,
 -- and no equation across them is stated. The tree-of-balls side (`BallTree.shift_fixes_axis_iff`,
 -- `BallTree.aff_fixes_vertex_iff`) is indexed in `ZeroParadox/BottomCannotBe.lean` beside
--- `BallTree.parent_unique`.
+-- `BallTree.parent_unique`. The `ThreeMotions` lines are in `ZeroParadox/Multihomed/ThreeMotions.lean`.
 #check @ZeroParadox.rShift_add                 -- Statement: translations compose by adding; `rShift d` is the action of Mathlib's `upperRightHom d` (the `upperRightHom` identification `example`)
 #check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; for `d ≠ 0`, Mathlib's `IsParabolic` holds for `upperRightHom d` (the `IsParabolic` `example`)
 #check @ZeroParadox.rLens_fixed_iff            -- Statement: for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`, `rShift (-P)` conjugated by `rInv`; lens powers add (`rLens_add`)
@@ -5844,6 +5845,10 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.q2_shift_orbit_bounded_not_to_infty -- Statement: for every `d` and `x` of `ℚ_[2]`, the orbit of `x` under `rShift d` does not tend to `∞`; it stays in the closed ball of radius `max ‖x‖ ‖d‖` (the `example` beside it)
 #check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_zero -- Statement: along the steps `2 ^ k`, the orbit of `0` of `ℚ_[2]` under `rShift 1` tends to `0` of `ℚ_[2]`
 #check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_start -- Statement: for every `d` and `x` of `ℚ_[2]`, along the steps `2 ^ k` the orbit of `x` under `rShift d` tends to `x`
+#check @ZeroParadox.ThreeMotions.q2_addOne_both_ways -- Statement: both time directions of `x ↦ x + 1` on `OnePoint ℚ_[2]`: from a point of `ℚ_[2]` neither tends to `∞`, and each returns to its start along the steps `2 ^ k`; on `OnePoint ℝ` both tend to `∞` from every start (`real_addOne_both_ways`); wherever `1 ≠ 0`, `∞` is the only fixed point (`addOne_isFixedPt_iff`, `ZeroParadox/Multihomed/ThreeMotions.lean`)
+#check @ZeroParadox.ThreeMotions.scale_three_cases -- Statement: beside it, `×c` with `c ≠ 0`, `c ≠ 1` on `OnePoint K`, `K` nontrivially normed with compact closed balls: exactly `0` of `K` and `∞` are fixed; off norm 1 one attracts and the other repels, at norm 1 neither attracts and neither repels; the distance to `0` of `K` is kept iff `‖c‖ = 1` (`scale_norm_kept_iff`, any normed field)
+#check @ZeroParadox.ThreeMotions.real_addOne_slower -- Statement: over `ℝ`, in the coordinate `1/z`, both orbits of `x ↦ x + 1` approach `∞` more slowly than `c ^ n * x` approaches `0`, for every `‖c‖ < 1`; from `isLittleO_pow_of_ratio_one`: ratios of norms tending to 1 rule out `O(c ^ n)`
+#check @ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff -- Statement: for `0 < r`, `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
 #check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; for nonzero `x`, `d` with `v(x) ≠ v(d)`, `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)
 #check @ZeroParadox.ffSys_swaps                -- Statement: for `f ≠ 0`, `rShift f ∘ rLens f⁻¹ ∘ rShift f` exchanges `0` of `ℚ_[2]` and `∞`, and is `x ↦ -f² · x⁻¹` on nonzero `x` (`ffSys_coe`)
 #check @ZeroParadox.no_det_one_rScale_one      -- Statement: no determinant-one `g` in `GL (Fin 2) ℚ_[2]` acts as `rScale 1`, the obstruction being that `2` is not a square in `ℚ_[2]`; over `ℝ`, the determinant-one `diag(√2, √2⁻¹)` acts as `x ↦ 2 * x` (the `ℝ` control `example`); CONTROL `det_one_rScale_two`

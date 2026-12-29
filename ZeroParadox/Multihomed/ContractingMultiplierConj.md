@@ -33,7 +33,7 @@ For `1 < ‖c‖` and any `d`, the condition is `1 < ‖d‖`, on `ℚ_[p]` (`ex
   `×c⁻¹` carries the complement of the second into the first (`scale_north_south_iff`). `1 < ‖c‖` iff the same holds with `0` of
   `K` and `∞` exchanged (`scale_south_north_iff`). One exponent serves both inclusions, each being the other read through the
   inverse (`scale_mapsTo_iff_inv`). For `c ≠ 1` the fixed points are exactly `0` of `K` and `∞` (`scale_isFixedPt_iff`,
-  `ZeroParadox/Multihomed/TwoAdicBend.lean`).
+  `ZeroParadox/Multihomed/TwoAdicBend.lean`). Beside norm 1 and adding one: `ZeroParadox/Multihomed/ThreeMotions.md`.
 - § V. `p = 5`: `×5` and `×10` are conjugate on `ℚ_[5]`, though 2 has order 4 mod 5 (an `example`).
 
 `Statement:` two carriers, two counts. On `ℚ_[p]` contractions and expansions are two classes (the `example` after

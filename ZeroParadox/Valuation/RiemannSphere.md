@@ -124,7 +124,8 @@ takes the value `0` at `0` (`Padic.valuation_zero`), so at `x = 0` the shift `n 
 ## § XI, translation (the parabolic element; "the gap"): prior art, and what § XI formalizes
 
 Translation `x ↦ x + d` is the action of the upper unipotent matrix `!![1, d; 0, 1]`, a parabolic
-element for `d ≠ 0`; at `d = 0` the matrix is the identity. Prior art, read at source:
+element for `d ≠ 0`; at `d = 0` the matrix is the identity. Beside the two kinds of scaling:
+`ZeroParadox/Multihomed/ThreeMotions.md`. Prior art, read at source:
 
 - **p-adic dynamics.** A. Fan, S. Fan, L. Liao and Y. Wang, "On minimal decomposition of p-adic
   homographic dynamical systems", arXiv:1305.0762v2 (2013). Under their assumption that the

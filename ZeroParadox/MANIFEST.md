@@ -387,6 +387,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/SpanObstruction.lean` - The #1↔#3 cross-root obstruction under a SPAN (THIN-BUT-HONEST)
 - `ZeroParadox/Multihomed/TH3Die.lean` - T-H3 in the die: four conjuncts as facts about motions, with controls and two obstructions
   - ride-along docs: `ZeroParadox/Multihomed/TH3Die.md` - TH3Die — T-H3's four conjuncts as die motions
+- `ZeroParadox/Multihomed/ThreeMotions.lean` - Three motions of `OnePoint K`: two kinds of scaling, and adding one
+  - ride-along docs: `ZeroParadox/Multihomed/ThreeMotions.md` - ThreeMotions: two kinds of scaling and adding one, side by side
 - `ZeroParadox/Multihomed/TopNumEdge.lean` - Web edge: topology ↔ number theory (the valuation generates the ball topology)
 - `ZeroParadox/Multihomed/TreeObstructions.lean` - ZP-H: The bottom-diagram tree — machine-checked obstruction core (E4 + SPLIT, rebuilt)
 - `ZeroParadox/Multihomed/TreeT1.lean` - ZP-H tree, edge T1 — the within-μ edge: proof-theory floor ↔ categorical-initial bottoms
