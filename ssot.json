@@ -587579,7 +587579,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8421,
+        "declarations": 8425,
         "files": 333
       },
       "entries": [
@@ -622249,43 +622249,6 @@
             "witness_of": []
           },
           "disposition": "new",
-          "id": "1bf2b947-f155-4770-8279-2256e4240727",
-          "new": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "namespace": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.exists_split",
-            "short": "exists_split"
-          },
-          "old": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.exists_split",
-            "short": "exists_split",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "ordinal"
-            ],
-            "object": [],
-            "role": [
-              "infra"
-            ]
-          },
-          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
           "id": "1bf73d80-537d-45b2-9110-c93da7b92e88",
           "new": {
             "file": "ZeroParadox/Multihomed/UnitMultiplierConj.lean",
@@ -624198,6 +624161,43 @@
             ]
           },
           "reason": "die-sameness-1119: levels of the die isomorphism (StrictIso bare, HomeoIso, LipIso with continuity defaults), identities, the N/Q control, and lmIsoOfConj at the HomeoIso level. Tim ruling 2026-11-19 (three-structure chain)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1d72865f-a3f8-40d7-9d63-28674fe94e75",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.absorbs_below_iff",
+            "short": "absorbs_below_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.absorbs_below_iff",
+            "short": "absorbs_below_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -626191,6 +626191,43 @@
             "role": []
           },
           "reason": "Exact calibrations of ChoiceCannotBe § IV cases (2-7, 9-13, beside 3) and run-to-arrival vs bar induction / fan theorem / dependent choice (2026-12-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1fd0ee0a-34ba-46e6-8c14-1cf781a22704",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.sums_below_iff",
+            "short": "sums_below_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.sums_below_iff",
+            "short": "sums_below_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -638744,43 +638781,6 @@
             "witness_of": []
           },
           "disposition": "new",
-          "id": "2a2343fc-1af3-47a1-b5c8-4b1de30c5394",
-          "new": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "namespace": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter_ordinal",
-            "short": "mem_derivedIter_ordinal"
-          },
-          "old": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter_ordinal",
-            "short": "mem_derivedIter_ordinal",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "ordinal"
-            ],
-            "object": [],
-            "role": [
-              "infra"
-            ]
-          },
-          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
           "id": "2a23ef7f-c7e2-453f-8521-111f8d736db6",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -638952,6 +638952,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2a519d34-bd6f-4d77-b87e-539e8b7b73fe",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.withTop_top",
+            "short": "withTop_top"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.withTop_top",
+            "short": "withTop_top",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -671575,6 +671612,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "4624c024-51a2-4e66-894b-690c6c206503",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_univ",
+            "short": "mem_iteratedDerivedSet_univ"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_univ",
+            "short": "mem_iteratedDerivedSet_univ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "462cee0c-3f75-435e-b417-8b5e00ac5ecc",
           "new": {
@@ -679411,6 +679485,43 @@
             ]
           },
           "reason": "Two zeros: a ring with a new zero, as a die motion and as two copies of the pole",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "4c913908-a579-40d7-b22f-c08e090ac7f6",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mapsTo_iteratedDerivedSet",
+            "short": "mapsTo_iteratedDerivedSet"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mapsTo_iteratedDerivedSet",
+            "short": "mapsTo_iteratedDerivedSet",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -696512,6 +696623,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5a530b32-d990-49c0-844b-0e0e1957dc1e",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_openEmbedding",
+            "short": "mem_iteratedDerivedSet_openEmbedding"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_openEmbedding",
+            "short": "mem_iteratedDerivedSet_openEmbedding",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -747490,6 +747638,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "863e677c-54ee-43ca-b9a4-38bdaae4375e",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.injective_fixes_opow",
+            "short": "injective_fixes_opow"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.injective_fixes_opow",
+            "short": "injective_fixes_opow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "86406ad3-ed9f-4e74-aeff-9b362ebfb6ee",
           "new": {
             "file": "ZeroParadox/Order/HistoryReverse.lean",
@@ -747697,43 +747882,6 @@
             "role": []
           },
           "reason": "BottomUndecidable: the keystone cost lands at DecidableEq (wem_of_decidableEq_glue); self-containment shown ORTHOGONAL to it (same self-map on Glue p and Bool), refuting the exciting form of the bottom-undecidability conjecture",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
-          "id": "86701ce7-2ea5-4012-821a-23336f9393ee",
-          "new": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "namespace": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter_openEmbedding",
-            "short": "mem_derivedIter_openEmbedding"
-          },
-          "old": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter_openEmbedding",
-            "short": "mem_derivedIter_openEmbedding",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "ordinal"
-            ],
-            "object": [],
-            "role": [
-              "infra"
-            ]
-          },
-          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -755533,43 +755681,6 @@
             "witness_of": []
           },
           "disposition": "new",
-          "id": "8dbdfc17-35a7-44a3-962a-5628528f5f9f",
-          "new": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "namespace": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.serves_as_top_iff",
-            "short": "serves_as_top_iff"
-          },
-          "old": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.serves_as_top_iff",
-            "short": "serves_as_top_iff",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "ordinal"
-            ],
-            "object": [],
-            "role": [
-              "infra"
-            ]
-          },
-          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
           "id": "8dc312d9-5234-4013-996b-ebd9dbe678fd",
           "new": {
             "file": "ZeroParadox/Valuation/Interleave.lean",
@@ -757520,6 +757631,43 @@
             ]
           },
           "reason": "Die diagonal faces batch (2026-10-20): encodings of a self-map in the die's motion, Lawvere/Cantor in die form, the eval-quotient witness, Kleene/ordinal/Loeb/BottomUndecidable/Rice die forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8f6a9603-7a45-4801-b90b-a48e458f42d0",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_ordinal",
+            "short": "mem_iteratedDerivedSet_ordinal"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_ordinal",
+            "short": "mem_iteratedDerivedSet_ordinal",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -772367,43 +772515,6 @@
             ]
           },
           "reason": "Hyperset/die round-1 fold-in: node-count poles of pruning, fixed-point characterisation, upLowers_reverse",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
-          "id": "9a8fbcd3-5334-4d38-ae28-de70debba316",
-          "new": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "namespace": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.group_not",
-            "short": "group_not"
-          },
-          "old": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.group_not",
-            "short": "group_not",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "ordinal"
-            ],
-            "object": [],
-            "role": [
-              "infra"
-            ]
-          },
-          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -839748,43 +839859,6 @@
             "witness_of": []
           },
           "disposition": "new",
-          "id": "d196b39c-d4db-46e0-8111-8086c80d4011",
-          "new": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "namespace": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter",
-            "short": "mem_derivedIter"
-          },
-          "old": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.mem_derivedIter",
-            "short": "mem_derivedIter",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "ordinal"
-            ],
-            "object": [],
-            "role": [
-              "infra"
-            ]
-          },
-          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
           "id": "d19e46ec-7078-47cf-8c45-d7f86aa9db74",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -842548,6 +842622,43 @@
             ]
           },
           "reason": "Overnight landing 2026-11-29 (land-snapmotion): the join map x ↦ x ⊔ a as a closure operator whose closed points are the up-set of a; position to motion injective, motion to position by evaluation at ⊥; the two die faces under one motion; T-SNAP's join conjunct as that motion; snapNucleus is not a join map (SnapMotion.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d3961f2c-1d8a-4e87-87ea-986f7a9159ef",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.not_iff_exists_split",
+            "short": "not_iff_exists_split"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.not_iff_exists_split",
+            "short": "not_iff_exists_split",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -860828,6 +860939,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e252c4df-9f54-46b8-8210-e9e82905e086",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.withTop_coe_iff",
+            "short": "withTop_coe_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.withTop_coe_iff",
+            "short": "withTop_coe_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e2554d39-24a2-445b-b741-aca30504f501",
           "new": {
             "file": "ZeroParadox/Valuation/CellsJoint.lean",
@@ -869204,43 +869352,6 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
-          "verify": {
-            "axioms": null,
-            "sorry_free": null
-          }
-        },
-        {
-          "claims": {
-            "citations": [],
-            "witness_of": []
-          },
-          "disposition": "new",
-          "id": "e86a5bc5-1145-45f8-84ab-f55f8ed68430",
-          "new": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "namespace": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.derivedIter",
-            "short": "derivedIter"
-          },
-          "old": {
-            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
-            "kind": null,
-            "line": null,
-            "prefix": "ZeroParadox.SumIndecomposable",
-            "qualified": "ZeroParadox.SumIndecomposable.derivedIter",
-            "short": "derivedIter",
-            "synthetic": true
-          },
-          "ontology": {
-            "domain": [
-              "ordinal"
-            ],
-            "object": [],
-            "role": [
-              "infra"
-            ]
-          },
-          "reason": "Batch 13: points that no sum of other elements reaches; what they absorb in the ordinals with a top; when the last point of [0, b] is fixed",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -895643,6 +895754,43 @@
             ]
           },
           "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd60b330-88ee-45d7-9fd3-54c96f15b528",
+          "new": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "namespace": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.addGroup_iff",
+            "short": "addGroup_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SumIndecomposable",
+            "qualified": "ZeroParadox.SumIndecomposable.addGroup_iff",
+            "short": "addGroup_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "ordinal"
+            ],
+            "object": [],
+            "role": [
+              "infra"
+            ]
+          },
+          "reason": "Batch 13 review round 1: stronger forms, and Mathlib's iterated derived set",
           "verify": {
             "axioms": null,
             "sorry_free": null

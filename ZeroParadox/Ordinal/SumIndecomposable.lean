@@ -1,9 +1,10 @@
--- the condition "`a + b = p` only if `a = p` or `b = p`" on a point `p` of an additive structure; where it holds (`WithZero R` at the new zero, ℕ, `Ordinal`, `WithTop Ordinal`) and controls; what each such point of `WithTop Ordinal` absorbs; the ordinals `b` that serve as the infinity of the ordinals below them for adding, and those fixed by every self-homeomorphism of `[0, b]`.
+-- the condition "`a + b = p` only if `a = p` or `b = p`" on a point `p` of an additive structure; where it holds (`WithZero R` at the new zero, ℕ, `Ordinal`, `WithTop Ordinal`) and controls; what each such point of `WithTop Ordinal` absorbs; the ordinals `b` that absorb every smaller ordinal on the left, and those fixed by every self-homeomorphism of `[0, b]`.
 import ZeroParadox.Algebra.TwoZeros
 import ZeroParadox.Ordinal.Epsilon0LeastFP
 import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.ZMod.Basic
 import Mathlib.SetTheory.Ordinal.Topology
+import Mathlib.Topology.CantorBendixson
 import Mathlib.Topology.Order.SuccPred
 
 /-!
@@ -22,7 +23,7 @@ The published names are "+-indecomposable" and "irreducible". Credits and search
 
 set_option maxHeartbeats 400000
 
-open Set Order Topology Ordinal Filter
+open Set Order Topology Ordinal Filter CantorBendixson
 
 namespace ZeroParadox.SumIndecomposable
 
@@ -78,41 +79,47 @@ theorem ordinal_iff (p : Ordinal.{u}) :
 example : ω ^ (0 : Ordinal.{u}) = 1 ∧ ω ^ (1 : Ordinal.{u}) = ω ∧ ω ^ (ε_ 0 : Ordinal.{u}) = ε_ 0 :=
   ⟨opow_zero _, opow_one _, omega0_opow_epsilon 0⟩
 
+/-- `Statement:` for any addition on `M`, it holds at `⊤` of `WithTop M`. -/
+theorem withTop_top {M : Type*} [Add M] : IsSumIndecomposable (⊤ : WithTop M) :=
+  fun _ _ h => WithTop.add_eq_top.1 h
+
+/-- `Statement:` for any addition on `M`, it holds at `p : M` seen in `WithTop M` iff it holds at `p` in `M`. -/
+theorem withTop_coe_iff {M : Type*} [Add M] (p : M) :
+    IsSumIndecomposable (p : WithTop M) ↔ IsSumIndecomposable p := by
+  constructor
+  · intro h a b e
+    exact (h a b (by rw [← WithTop.coe_add, e])).imp WithTop.coe_inj.1 WithTop.coe_inj.1
+  · intro h a b e
+    obtain ⟨a', b', rfl, rfl, e'⟩ := WithTop.add_eq_coe.1 e
+    exact (h a' b' e').imp (congrArg _) (congrArg _)
+
 /-- `Statement:` in `WithTop Ordinal` it holds exactly at 0, the powers of ω, and `⊤`. -/
 theorem withTop_ordinal_iff (p : WithTop Ordinal.{u}) :
     IsSumIndecomposable p ↔ p = 0 ∨ (∃ c : Ordinal.{u}, ((ω ^ c : Ordinal.{u}) : WithTop Ordinal) = p) ∨ p = ⊤ := by
   induction p using WithTop.recTopCoe with
-  | top => exact ⟨fun _ => .inr (.inr rfl), fun _ a b h => WithTop.add_eq_top.1 h⟩
-  | coe p =>
-    have e : IsSumIndecomposable (p : WithTop Ordinal.{u}) ↔ IsSumIndecomposable p := by
-      constructor
-      · intro h a b e
-        exact (h a b (by rw [← WithTop.coe_add, e])).imp WithTop.coe_inj.1 WithTop.coe_inj.1
-      · intro h a b e
-        obtain ⟨a', b', rfl, rfl, e'⟩ := WithTop.add_eq_coe.1 e
-        exact (h a' b' e').imp (congrArg _) (congrArg _)
-    simp [e, ordinal_iff]
+  | top => exact ⟨fun _ => .inr (.inr rfl), fun _ => withTop_top⟩
+  | coe p => simp [withTop_coe_iff, ordinal_iff]
 
 /-! ## § III. Controls -/
 
-/-- `Statement:` CONTROL: in an additive group with three or more elements it holds at no point. -/
-theorem group_not {G : Type*} [AddGroup G] (h3 : ∀ x y : G, ∃ z, z ≠ x ∧ z ≠ y) (p : G) :
-    ¬ IsSumIndecomposable p := fun h => by
-  obtain ⟨z, h0, hp⟩ := h3 0 p
-  rcases h z (-z + p) (by simp) with h | h
-  · exact hp h
-  · exact h0 (by simpa using h)
+/-- `Statement:` CONTROL: in an additive group it holds at `p` iff every element is `p` or `0`. -/
+theorem addGroup_iff {G : Type*} [AddGroup G] (p : G) : IsSumIndecomposable p ↔ ∀ z : G, z = p ∨ z = 0 := by
+  refine ⟨fun h z => (h z (-z + p) (by simp)).imp_right fun e => by simpa using e, fun h a b e => ?_⟩
+  exact (h a).imp_right fun ha => by simpa [ha] using e
 
+-- Statement: CONTROL: so in an additive group with three or more elements it holds at no point.
+example {G : Type*} [AddGroup G] (h3 : ∀ x y : G, ∃ z, z ≠ x ∧ z ≠ y) (p : G) : ¬ IsSumIndecomposable p :=
+  fun h => have ⟨z, hp, h0⟩ := h3 p 0; ((addGroup_iff p).1 h z).elim hp h0
+-- Statement: CONTROL: in the group of two elements it holds at 1 and fails at 0.
+example : IsSumIndecomposable (1 : ZMod 2) ∧ ¬ IsSumIndecomposable (0 : ZMod 2) := by
+  simp only [addGroup_iff]; decide
 -- Statement: CONTROL: it fails at 2 of ℕ, at 0 of ℤ, and at 1 of the nonnegative rationals.
 example : ¬ IsSumIndecomposable (2 : ℕ) := by simp [nat_iff]
 example : ¬ IsSumIndecomposable (0 : ℤ) := fun h => by rcases h 1 (-1) rfl with h | h <;> omega
 example : ¬ IsSumIndecomposable (1 : ℚ≥0) := fun h => by
   rcases h (1 / 2) (1 / 2) (by norm_num) with h | h <;> norm_num at h
--- Statement: CONTROL: the count in `group_not` is needed: in the group of two elements it holds at 1, and not at 0.
-example : IsSumIndecomposable (1 : ZMod 2) ∧ ¬ IsSumIndecomposable (0 : ZMod 2) := by
-  unfold IsSumIndecomposable; decide
 -- Statement: CONTROL: it holds at the top of `ℕ∞` and fails at the top of `ℕ∞ × ℕ∞`, which is `(⊤, 0) + (0, ⊤)`.
-example : IsSumIndecomposable (⊤ : ℕ∞) := fun _ _ h => WithTop.add_eq_top.1 h
+example : IsSumIndecomposable (⊤ : ℕ∞) := withTop_top
 example : ¬ IsSumIndecomposable (⊤ : ℕ∞ × ℕ∞) := fun h => by
   rcases h (⊤, 0) (0, ⊤) (by ext <;> simp) with h | h <;> simp [Prod.ext_iff] at h
 -- Statement: CONTROL: on `Ordinal` it fails at `ε₀ + ε₀`.
@@ -145,7 +152,7 @@ theorem coe_add_eq_iff (p : Ordinal.{u}) (a : WithTop Ordinal.{u}) :
 -- Statement: in `WithTop Ordinal`, 0 absorbs only itself, and `⊤` absorbs every element on both sides.
 example (a : WithTop Ordinal.{u}) : (a + 0 = 0 ↔ a = 0) ∧ a + ⊤ = ⊤ ∧ ⊤ + a = ⊤ := by simp
 
-/-! ## § V. The ordinal `b` as the infinity of the ordinals below it -/
+/-! ## § V. A top added to the ordinals below `b`, and adding -/
 
 /-- `Statement:` the ordinals below `b` with a top added are order isomorphic to `[0, b]`; the top goes to `b`
     (`topIso_top`) and the rest stay (`topIso_coe`). -/
@@ -168,12 +175,19 @@ theorem topIso_top (b : Ordinal.{u}) : (topIso b ⊤ : Ordinal) = b := rfl
 /-- `Statement:` every ordinal below `b` goes to itself. -/
 theorem topIso_coe (b : Ordinal.{u}) (x : Iio b) : (topIso b x : Ordinal) = x := rfl
 
-/-- `Statement:` sums of ordinals below `b` stay below `b`, and `x + b = b` for every `x < b`, iff `b = 0` or `b`
-    is a power of ω. -/
-theorem serves_as_top_iff (b : Ordinal.{u}) :
-    ((∀ x < b, ∀ y < b, x + y < b) ∧ ∀ x < b, x + b = b) ↔ b = 0 ∨ ∃ c : Ordinal.{u}, ω ^ c = b := by
-  rw [← ordinal_iff, ordinal_iff_isPrincipal]
-  exact ⟨fun h x y hx hy => h.1 x hx y hy, fun h => ⟨fun x hx y hy => h hx hy, fun x hx => h.add_eq_right hx⟩⟩
+/-- `Statement:` sums of ordinals below `b` stay below `b` iff `b = 0` or `b` is a power of ω. -/
+theorem sums_below_iff (b : Ordinal.{u}) :
+    (∀ x < b, ∀ y < b, x + y < b) ↔ b = 0 ∨ ∃ c : Ordinal.{u}, ω ^ c = b :=
+  have e : (∀ x < b, ∀ y < b, x + y < b) ↔ IsPrincipal (· + ·) b :=
+    ⟨fun h x y hx hy => h x hx y hy, fun h _ hx _ hy => h hx hy⟩
+  e.trans isPrincipal_add_iff_zero_or_omega0_opow
+
+/-- `Statement:` `x + b = b` for every `x < b` iff `b = 0` or `b` is a power of ω. -/
+theorem absorbs_below_iff (b : Ordinal.{u}) :
+    (∀ x < b, x + b = b) ↔ b = 0 ∨ ∃ c : Ordinal.{u}, ω ^ c = b := by
+  refine ⟨fun h => (sums_below_iff b).1 fun x hx y hy => ?_, fun h x hx => ?_⟩
+  · exact ((add_lt_add_iff_left x).2 hy).trans_eq (h x hx)
+  · exact IsPrincipal.add_eq_right (isPrincipal_add_iff_zero_or_omega0_opow.2 h) hx
 
 -- Statement: ε₀ is passed by adding 1 in `Ordinal`; `⊤` of `WithTop Ordinal` is not.
 example : (ε_ 0 : Ordinal.{u}) < ε_ 0 + 1 ∧ (⊤ : WithTop Ordinal.{u}) + 1 = ⊤ := by simp
@@ -215,62 +229,79 @@ theorem swap_clopen {X : Type*} [TopologicalSpace X] {A B : Set X} (hA : IsClope
       exact (fC y h1 h2).symm
   exact ⟨⟨hf.toPerm f, hc, hc⟩, fA, hf, fC⟩
 
-/-- `Statement:` for `0 < r ≤ a`, a self-homeomorphism of `Ordinal` exchanges `r` and `a + r` and maps `[0, a + r]`
-    onto itself. The exchange of the intervals `(0, r]` and `(a, a + r]` follows `move` in the file named at
-    `swap_clopen`. -/
-theorem exchange_add (a r : Ordinal.{u}) (hr : 0 < r) (hra : r ≤ a) :
+/-- `Statement:` for `r > 0` and every `a`, a self-homeomorphism of `Ordinal` exchanges `r` and `a + r` and maps
+    `[0, a + r]` onto itself. For `a + r ≠ r` it exchanges `(q, r]` and `(a + q, a + r]`, where `a + q = max a r`;
+    the exchange follows `move` in the file named at `swap_clopen`. -/
+theorem exchange_add (a r : Ordinal.{u}) (hr : 0 < r) :
     ∃ f : Ordinal.{u} ≃ₜ Ordinal.{u}, f r = a + r ∧ f (a + r) = r ∧ ∀ x, x ≤ a + r ↔ f x ≤ a + r := by
+  by_cases hfix : a + r = r
+  · exact ⟨.refl _, by simp [hfix], by simp [hfix], fun x ↦ by simp⟩
+  obtain ⟨q, hq, hqr⟩ : ∃ q, r ≤ a + q ∧ q < r := by
+    rcases lt_or_ge a r with h | h
+    · have e : a + (r - a) = r := Ordinal.add_sub_cancel_of_le h.le
+      exact ⟨r - a, e.ge, (Ordinal.sub_le_self r a).lt_of_ne fun h' ↦ hfix (by rwa [h'] at e)⟩
+    · exact ⟨0, by simpa using h, hr⟩
   have clop (s t : Ordinal.{u}) : IsClopen (Ioc s t) := by
     have o (s : Ordinal.{u}) : IsOpen (Iic s) := by rw [← Iio_succ]; exact isOpen_Iio
     rw [← Ioi_inter_Iic, ← compl_Iic]
     exact ⟨(o s).isClosed_compl.inter isClosed_Iic, isClosed_Iic.isOpen_compl.inter (o t)⟩
-  let g : Ioc 0 r → Ioc a (a + r) := fun z ↦
-    ⟨a + z.1, lt_add_of_pos_right _ z.2.1, by simpa using z.2.2⟩
-  have hm : StrictMono g := fun u v h ↦ (add_lt_add_iff_left a).mpr (show u.1 < v.1 from h)
+  let g : Ioc q r → Ioc (a + q) (a + r) := fun z ↦
+    ⟨a + z.1, (add_lt_add_iff_left a).2 z.2.1, (add_le_add_iff_left a).2 z.2.2⟩
+  have hm : StrictMono g := fun u v h ↦ (add_lt_add_iff_left a).2 (show u.1 < v.1 from h)
   have hs : Function.Surjective g := by
-    intro w
-    have h1 : a + (w.1 - a) = w.1 := Ordinal.add_sub_cancel_of_le w.2.1.le
-    refine ⟨⟨w.1 - a, pos_iff_ne_zero.2 fun h0 ↦ ?_, Ordinal.sub_le.mpr w.2.2⟩, Subtype.ext h1⟩
-    rw [h0, add_zero] at h1; exact w.2.1.ne h1
-  obtain ⟨f, hf, hi, hn⟩ := swap_clopen (clop 0 r) (clop a (a + r))
-    (disjoint_left.mpr fun z h h' ↦ (h.2.trans hra).not_gt h'.1) (hm.orderIsoOfSurjective g hs).toHomeomorph
-  have hfr : f r = a + r := hf ⟨r, hr, le_rfl⟩
+    rintro ⟨w, h1, h2⟩
+    obtain ⟨z, rfl⟩ : ∃ z, a + z = w := ⟨w - a, Ordinal.add_sub_cancel_of_le (le_self_add.trans h1.le)⟩
+    exact ⟨⟨z, (add_lt_add_iff_left a).1 h1, (add_le_add_iff_left a).1 h2⟩, rfl⟩
+  obtain ⟨f, hf, hi, hn⟩ := swap_clopen (clop q r) (clop (a + q) (a + r))
+    (disjoint_left.mpr fun z h h' ↦ (h.2.trans hq).not_gt h'.1) (hm.orderIsoOfSurjective g hs).toHomeomorph
+  have hfr : f r = a + r := hf ⟨r, hqr, le_rfl⟩
   have key : ∀ x ≤ a + r, f x ≤ a + r := fun x hx ↦ by
-    by_cases h : x ∈ Ioc 0 r
+    by_cases h : x ∈ Ioc q r
     · exact (hf ⟨x, h⟩).trans_le (g ⟨x, h⟩).2.2
-    by_cases h' : x ∈ Ioc a (a + r)
+    by_cases h' : x ∈ Ioc (a + q) (a + r)
     · obtain ⟨y, hy⟩ := hs ⟨x, h'⟩
       have : f y = x := (hf y).trans (congrArg Subtype.val hy)
-      rw [← this, hi]; exact y.2.2.trans (hra.trans le_self_add)
+      rw [← this, hi]; exact y.2.2.trans le_add_self
     · rwa [hn x h h']
   exact ⟨f, hfr, by rw [← hfr, hi], fun x ↦ ⟨key x, fun h ↦ by simpa [hi x] using key _ h⟩⟩
 
 -- Statement: so some self-homeomorphism of `Ordinal` moves ε₀, to `ε₀ + ε₀`.
 example : ∃ f : Ordinal.{u} ≃ₜ Ordinal.{u}, f (ε_ 0) = ε_ 0 + ε_ 0 :=
-  (exchange_add _ _ (epsilon_pos 0) le_rfl).imp fun _ h => h.1
+  (exchange_add _ _ (epsilon_pos 0)).imp fun _ h => h.1
 
-/-! ## § VII. Points of `[0, b]` that stay: iterated accumulation points -/
+/-! ## § VII. Iterated derived sets (Mathlib's `CantorBendixson.iteratedDerivedSet`, written `sᵈ[g]`) -/
 
-/-- `Statement:` the `g`-th derived set of `X`: the points that are accumulation points of the `d`-th one for every
-    `d < g`; for `g = 0`, all of `X`. -/
-def derivedIter (X : Type*) [TopologicalSpace X] (g : Ordinal.{u}) : Set X :=
-  {x | ∀ d, ∀ _ : d < g, AccPt x (𝓟 (derivedIter X d))}
-termination_by g
-
-/-- `Statement:` the defining equation of `derivedIter`. -/
-theorem mem_derivedIter {X : Type*} [TopologicalSpace X] {g : Ordinal.{u}} {x : X} :
-    x ∈ derivedIter X g ↔ ∀ d < g, AccPt x (𝓟 (derivedIter X d)) := by
-  rw [derivedIter]; rfl
-
-/-- `Statement:` an open embedding `f` has `x` in the `g`-th derived set iff `f x` is. -/
-theorem mem_derivedIter_openEmbedding {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
-    (hf : IsOpenEmbedding f) (g : Ordinal.{u}) : ∀ x, x ∈ derivedIter X g ↔ f x ∈ derivedIter Y g := by
+/-- `Statement:` `x` is in the `g`-th derived set of the whole space iff it is an accumulation point of the `d`-th
+    one for every `d < g`. -/
+theorem mem_iteratedDerivedSet_univ {X : Type u} [TopologicalSpace X] (g : Ordinal.{u}) :
+    ∀ x : X, x ∈ (univ : Set X)ᵈ[g] ↔ ∀ d < g, AccPt x (𝓟 (univ : Set X)ᵈ[d]) := by
   induction g using WellFoundedLT.induction with
   | ind g ih =>
     intro x
-    rw [mem_derivedIter, mem_derivedIter]
+    rw [iteratedDerivedSet, OrdinalApprox.gfpApprox]
+    simp only [inf_eq_inter, univ_inter, iInf_eq_iInter, mem_iInter, relDerivedSet_apply, mem_inter_iff]
+    exact ⟨fun h d hd ↦ (h d hd).1, fun h d hd ↦ ⟨h d hd, (ih d hd x).2 fun e he ↦ h e (he.trans hd)⟩⟩
+
+/-- `Statement:` an injective continuous map from `X` to `Y` takes the `g`-th derived set of `X` into that of `Y`. -/
+theorem mapsTo_iteratedDerivedSet {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+    (hf : Continuous f) (hi : Function.Injective f) (g : Ordinal.{u}) :
+    MapsTo f (univ : Set X)ᵈ[g] (univ : Set Y)ᵈ[g] := by
+  induction g using WellFoundedLT.induction with
+  | ind g ih =>
+    intro x hx
+    rw [mem_iteratedDerivedSet_univ] at hx ⊢
+    exact fun d hd ↦ ((hx d hd).map hf.continuousAt hi).mono
+      (by rw [map_principal]; exact principal_mono.2 (ih d hd).image_subset)
+
+/-- `Statement:` an open embedding `f` has `x` in the `g`-th derived set iff `f x` is. -/
+theorem mem_iteratedDerivedSet_openEmbedding {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+    (hf : IsOpenEmbedding f) (g : Ordinal.{u}) : ∀ x, x ∈ (univ : Set X)ᵈ[g] ↔ f x ∈ (univ : Set Y)ᵈ[g] := by
+  induction g using WellFoundedLT.induction with
+  | ind g ih =>
+    intro x
+    rw [mem_iteratedDerivedSet_univ, mem_iteratedDerivedSet_univ]
     refine forall₂_congr fun d hd ↦ ?_
-    rw [show derivedIter X d = f ⁻¹' derivedIter Y d from Set.ext (ih d hd), ← comap_principal,
+    rw [show (univ : Set X)ᵈ[d] = f ⁻¹' (univ : Set Y)ᵈ[d] from Set.ext (ih d hd), ← comap_principal,
       hf.accPt_comap_iff]
 
 /-- `Statement:` if the nonzero members of `S` are the nonzero multiples of `ω ^ d`, the accumulation points of `S`
@@ -311,17 +342,22 @@ theorem accPt_multiples (d x : Ordinal.{u}) {S : Set Ordinal.{u}} (hS : ∀ y �
     exact ⟨ω ^ d * succ q, (hS _ (pos_of_gt h1).ne').2 (dvd_mul_right _ _), h1,
       (mul_lt_mul_iff_right₀ hp).2 (hk.succ_lt hq)⟩
 
-/-- `Statement:` for `g > 0` the `g`-th derived set of `Ordinal` is the nonzero multiples of `ω ^ g`. -/
-theorem mem_derivedIter_ordinal (g : Ordinal.{u}) : ∀ x : Ordinal.{u},
-    x ∈ derivedIter Ordinal.{u} g ↔ (g = 0 ∨ x ≠ 0 ∧ ω ^ g ∣ x) := by
+/-- `Statement:` for `g > 0` the `g`-th derived set of `Ordinal` is the nonzero multiples of `ω ^ g`. The index is
+    lifted because Mathlib indexes the derived sets of `X : Type v` by `Ordinal.{v}`. -/
+theorem mem_iteratedDerivedSet_ordinal (g : Ordinal.{u}) : ∀ x : Ordinal.{u},
+    x ∈ (univ : Set Ordinal.{u})ᵈ[lift.{u + 1} g] ↔ (g = 0 ∨ x ≠ 0 ∧ ω ^ g ∣ x) := by
   induction g using WellFoundedLT.induction with
   | ind g ih =>
     intro x
-    have h1 : x ∈ derivedIter Ordinal.{u} g ↔ ∀ d < g, x ≠ 0 ∧ ω ^ (d + 1) ∣ x := by
-      rw [mem_derivedIter]
-      refine forall₂_congr fun d hd ↦ accPt_multiples d x fun y hy ↦ ?_
-      rw [ih d hd y]
-      exact ⟨by rintro (rfl | h); exacts [by simp, h.2], fun h ↦ .inr ⟨hy, h⟩⟩
+    have h1 : x ∈ (univ : Set Ordinal.{u})ᵈ[lift.{u + 1} g] ↔ ∀ d < g, x ≠ 0 ∧ ω ^ (d + 1) ∣ x := by
+      have h2 (d : Ordinal.{u}) (hd : d < g) := accPt_multiples d x (S := (univ : Set Ordinal.{u})ᵈ[lift.{u + 1} d])
+        fun y hy ↦ by
+          rw [ih d hd y]
+          exact ⟨by rintro (rfl | h); exacts [by simp, h.2], fun h ↦ .inr ⟨hy, h⟩⟩
+      rw [mem_iteratedDerivedSet_univ]
+      refine ⟨fun h d hd ↦ (h2 d hd).1 (h _ (lift_lt.2 hd)), fun h d hd ↦ ?_⟩
+      obtain ⟨d, hd, rfl⟩ := lt_lift_iff.1 hd
+      exact (h2 d (lift_lt.1 hd)).2 (h d (lift_lt.1 hd))
     rw [h1]
     rcases eq_or_ne g 0 with rfl | hg
     · simp
@@ -340,33 +376,53 @@ theorem mem_derivedIter_ordinal (g : Ordinal.{u}) : ∀ x : Ordinal.{u},
       dvd_add_iff ((opow_dvd_opow _ hd.le).trans (dvd_mul_right _ _))] at h2
     exact (le_of_dvd hr h2).not_gt hlt
 
+-- Statement: CONTROL: `r > 0` is needed in `exchange_add`: no self-homeomorphism of `Ordinal` takes 0 to ω.
+example : ¬ ∃ f : Ordinal.{u} ≃ₜ Ordinal.{u}, f 0 = ω + 0 := fun ⟨f, h⟩ ↦ by
+  have h1 := (mem_iteratedDerivedSet_openEmbedding f.isOpenEmbedding (lift.{u + 1} 1) 0).2
+    ((mem_iteratedDerivedSet_ordinal 1 _).2 (.inr (by rw [h]; simp [omega0_ne_zero])))
+  simpa using (mem_iteratedDerivedSet_ordinal 1 0).1 h1
+
 /-! ## § VIII. When the last point of `[0, b]` is fixed -/
 
 /-- `Statement:` every self-homeomorphism of `[0, b]` fixes `b`. -/
 def LastPointFixed (b : Ordinal.{u}) : Prop :=
   ∀ h : Iic b ≃ₜ Iic b, h ⟨b, self_mem_Iic⟩ = ⟨b, self_mem_Iic⟩
 
-/-- `Statement:` for `c ≠ 0`, every self-homeomorphism of `[0, ω ^ c]` fixes `ω ^ c`. -/
-theorem lastPointFixed_opow (c : Ordinal.{u}) (hc : c ≠ 0) : LastPointFixed (ω ^ c) := fun h ↦ by
+/-- `Statement:` for `c ≠ 0`, every injective continuous map of `[0, ω ^ c]` to itself fixes `ω ^ c`. -/
+theorem injective_fixes_opow (c : Ordinal.{u}) (hc : c ≠ 0) {f : Iic (ω ^ c) → Iic (ω ^ c)} (hf : Continuous f)
+    (hi : Function.Injective f) : f ⟨ω ^ c, self_mem_Iic⟩ = ⟨ω ^ c, self_mem_Iic⟩ := by
   have emb : IsOpenEmbedding (Subtype.val : Iic (ω ^ c) → Ordinal.{u}) :=
     IsOpen.isOpenEmbedding_subtypeVal (by rw [← Iio_succ]; exact isOpen_Iio)
-  have h1 : (⟨ω ^ c, self_mem_Iic⟩ : Iic (ω ^ c)) ∈ derivedIter (Iic (ω ^ c)) c := by
-    rw [mem_derivedIter_openEmbedding emb, mem_derivedIter_ordinal]
+  have h1 : (⟨ω ^ c, self_mem_Iic⟩ : Iic (ω ^ c)) ∈ (univ : Set (Iic (ω ^ c)))ᵈ[lift.{u + 1} c] := by
+    rw [mem_iteratedDerivedSet_openEmbedding emb, mem_iteratedDerivedSet_ordinal]
     exact .inr ⟨(opow_pos c omega0_pos).ne', dvd_rfl⟩
-  rw [mem_derivedIter_openEmbedding h.isOpenEmbedding, mem_derivedIter_openEmbedding emb,
-    mem_derivedIter_ordinal] at h1
-  obtain ⟨h2, h3⟩ := h1.resolve_left hc
-  exact Subtype.ext (le_antisymm (h _).2 (le_of_dvd h2 h3))
+  have h2 := mapsTo_iteratedDerivedSet hf hi _ h1
+  rw [mem_iteratedDerivedSet_openEmbedding emb, mem_iteratedDerivedSet_ordinal] at h2
+  obtain ⟨h3, h4⟩ := h2.resolve_left hc
+  exact Subtype.ext (le_antisymm (f _).2 (le_of_dvd h3 h4))
 
-/-- `Statement:` for `0 < r ≤ a`, some self-homeomorphism of `[0, a + r]` takes `a + r` to `r`. -/
-theorem lastPoint_moved (a r : Ordinal.{u}) (hr : 0 < r) (hra : r ≤ a) :
+-- Statement: CONTROL: injectivity is needed: a constant map of `[0, ω]` is continuous and moves ω.
+example : ∃ f : Iic (ω : Ordinal.{u}) → Iic (ω : Ordinal.{u}), Continuous f ∧ f ⟨ω, self_mem_Iic⟩ ≠ ⟨ω, self_mem_Iic⟩ :=
+  ⟨fun _ ↦ ⟨0, by simp⟩, continuous_const, fun h ↦ omega0_ne_zero (congrArg Subtype.val h).symm⟩
+
+/-- `Statement:` for `c ≠ 0`, every self-homeomorphism of `[0, ω ^ c]` fixes `ω ^ c`. -/
+theorem lastPointFixed_opow (c : Ordinal.{u}) (hc : c ≠ 0) : LastPointFixed (ω ^ c) :=
+  fun h ↦ injective_fixes_opow c hc h.continuous h.injective
+
+/-- `Statement:` for `r > 0` and every `a`, some self-homeomorphism of `[0, a + r]` takes `a + r` to `r`. -/
+theorem lastPoint_moved (a r : Ordinal.{u}) (hr : 0 < r) :
     ∃ h : Iic (a + r) ≃ₜ Iic (a + r), (h ⟨a + r, self_mem_Iic⟩ : Ordinal) = r := by
-  obtain ⟨f, -, h, hs⟩ := exchange_add a r hr hra
+  obtain ⟨f, -, h, hs⟩ := exchange_add a r hr
   exact ⟨f.subtype hs, h⟩
 
-/-- `Statement:` an ordinal at which the condition of § I fails is `a + r` with `0 < r ≤ a`. -/
-theorem exists_split (b : Ordinal.{u}) (hb : ¬ IsSumIndecomposable b) :
-    ∃ a r, 0 < r ∧ r ≤ a ∧ a + r = b := by
+/-- `Statement:` the condition of § I fails at an ordinal `b` iff `b = a + r` for some `0 < r ≤ a`. -/
+theorem not_iff_exists_split (b : Ordinal.{u}) :
+    ¬ IsSumIndecomposable b ↔ ∃ a r, 0 < r ∧ r ≤ a ∧ a + r = b := by
+  refine ⟨fun hb ↦ ?_, ?_⟩
+  swap
+  · rintro ⟨a, r, h0, hr, rfl⟩ h
+    have h1 : a < a + r := lt_add_of_pos_right a h0
+    exact (h a r rfl).elim h1.ne (hr.trans_lt h1).ne
   rw [ordinal_iff_isPrincipal] at hb
   have hne : {r : Ordinal.{u} | 0 < r ∧ ∃ a, a + r = b}.Nonempty := by
     refine ⟨b, pos_iff_ne_zero.2 ?_, 0, zero_add b⟩
@@ -393,8 +449,8 @@ theorem not_lastPointFixed_one : ¬ LastPointFixed (1 : Ordinal.{u}) := fun H �
 /-- `Statement:` every self-homeomorphism of `[0, b]` fixes `b` iff the condition of § I holds at `b` and `b ≠ 1`. -/
 theorem lastPointFixed_iff (b : Ordinal.{u}) : LastPointFixed b ↔ IsSumIndecomposable b ∧ b ≠ 1 := by
   refine ⟨fun H ↦ ⟨by_contra fun hb ↦ ?_, ?_⟩, fun ⟨h, h1⟩ ↦ ?_⟩
-  · obtain ⟨a, r, hr, hra, rfl⟩ := exists_split b hb
-    obtain ⟨h, hh⟩ := lastPoint_moved a r hr hra
+  · obtain ⟨a, r, hr, hra, rfl⟩ := (not_iff_exists_split b).1 hb
+    obtain ⟨h, hh⟩ := lastPoint_moved a r hr
     rw [H h] at hh
     exact (lt_add_of_pos_right a hr).not_ge (hh.trans_le hra)
   · rintro rfl; exact not_lastPointFixed_one H
@@ -420,7 +476,7 @@ example : LastPointFixed (ε_ 0 : Ordinal.{u}) ∧ LastPointFixed (ω : Ordinal.
     (lastPointFixed_iff_opow _).2 (.inr ⟨1, one_pos, opow_one _⟩)⟩
 -- Statement: CONTROL: `[0, ε₀ + ε₀]` has a self-homeomorphism that takes its last point to ε₀.
 example : ∃ h : Iic (ε_ 0 + ε_ 0 : Ordinal.{u}) ≃ₜ Iic (ε_ 0 + ε_ 0 : Ordinal.{u}),
-    (h ⟨ε_ 0 + ε_ 0, self_mem_Iic⟩ : Ordinal) = ε_ 0 := lastPoint_moved _ _ (epsilon_pos 0) le_rfl
+    (h ⟨ε_ 0 + ε_ 0, self_mem_Iic⟩ : Ordinal) = ε_ 0 := lastPoint_moved _ _ (epsilon_pos 0)
 
 end ZeroParadox.SumIndecomposable
 
@@ -434,25 +490,29 @@ open ZeroParadox.SumIndecomposable
 #print axioms nat_iff
 #print axioms ordinal_iff_isPrincipal
 #print axioms ordinal_iff
+#print axioms withTop_top
+#print axioms withTop_coe_iff
 #print axioms withTop_ordinal_iff
-#print axioms group_not
+#print axioms addGroup_iff
 #print axioms add_opow_eq_iff
 #print axioms coe_add_eq_iff
 #print axioms topIso
 #print axioms topIso_top
 #print axioms topIso_coe
-#print axioms serves_as_top_iff
+#print axioms sums_below_iff
+#print axioms absorbs_below_iff
 #print axioms swap_clopen
 #print axioms exchange_add
-#print axioms derivedIter
-#print axioms mem_derivedIter
-#print axioms mem_derivedIter_openEmbedding
+#print axioms mem_iteratedDerivedSet_univ
+#print axioms mapsTo_iteratedDerivedSet
+#print axioms mem_iteratedDerivedSet_openEmbedding
 #print axioms accPt_multiples
-#print axioms mem_derivedIter_ordinal
+#print axioms mem_iteratedDerivedSet_ordinal
 #print axioms LastPointFixed
+#print axioms injective_fixes_opow
 #print axioms lastPointFixed_opow
 #print axioms lastPoint_moved
-#print axioms exists_split
+#print axioms not_iff_exists_split
 #print axioms not_lastPointFixed_one
 #print axioms lastPointFixed_iff
 #print axioms lastPointFixed_iff_opow

@@ -252,9 +252,6 @@ example : ¬ ∃ t : WithBot ℤ, IsTop t := by
 #check @ZeroParadox.TwoZeros.zero_add_add_neg         -- Statement: from the new zero, adding `a` and then `-a` gives the old zero; the two differ (`WithZero.coe_ne_zero`)
 #check @ZeroParadox.TwoZeros.not_reentered_iff_adjoined -- Statement: in an `AddZeroClass` (associativity is not assumed), no `a ≠ 0` has `a + b = 0` for some `b`, iff it is `WithZero` of its nonzero elements; both directions
 #check @ZeroParadox.TwoZeros.same_start               -- Statement: from one group, the zero of the quotient by `H` is entered again by adding iff `H` is not the whole group, and the new zero of `WithZero` never is; CONTROLS (two `example`s there): a quotient's zero never entered again, and an added zero entered again
--- The condition "`a + b = p` only if `a = p` or `b = p`" at a point `p` (`ZeroParadox/Ordinal/SumIndecomposable.lean`):
-#check @ZeroParadox.SumIndecomposable.zero_iff_not_reentered -- Statement: at the identity `0` of an `AddZeroClass` it holds iff `0` is not entered again by adding; it fails at 0 of ℤ (an `example` there)
-#check @ZeroParadox.SumIndecomposable.withTop_ordinal_iff -- Statement: in `WithTop Ordinal` it holds exactly at 0, the powers of ω, and ⊤ of `WithTop Ordinal`
 #check @ZeroParadox.TwoZeros.selfOnlyAt_mul           -- Statement: CONTROL: under multiplying by an element of `R`, both zeros step only to themselves
 #check @ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot       -- Statement: with a Hausdorff topology in which adding the old zero is continuous at the new one, the new zero is isolated; for any map moving one point and fixing the rest, `continuousAt_iff_nhdsNE_eq_bot`
 -- Reading: CARRIER. How many points are adjoined and whether an adjoined point is pinned are two
@@ -269,6 +266,9 @@ example : ¬ ∃ t : WithBot ℤ, IsTop t := by
 -- `ZeroParadox/Valuation/BoundaryGap.lean`): its symmetry at the root is the pinned case. That the
 -- unrooted tree's vertex is the free case on the same carrier, and that this one switch is what the
 -- corpus's other 2-versus-3 splits share, is not claimed here.
+-- The condition "`a + b = p` only if `a = p` or `b = p`" at a point `p` (`ZeroParadox/Ordinal/SumIndecomposable.lean`):
+#check @ZeroParadox.SumIndecomposable.zero_iff_not_reentered -- Statement: at the identity `0` of an `AddZeroClass` it holds iff `0` is not entered again by adding; it fails at 0 of ℤ (an `example` there)
+#check @ZeroParadox.SumIndecomposable.withTop_ordinal_iff -- Statement: in `WithTop Ordinal` it holds exactly at 0, the powers of ω, and ⊤ of `WithTop Ordinal`
 -- Reading: CARRIER. An end approached from one side and not reached there is a cut point of this
 -- shape: a joint from below, a dual joint from above (`ZeroParadox/Order/DieJoints.lean`). If an end
 -- is adjoined as the limit of the finite stages, it is a joint with the stages as its lower side: ⊤ of `ℕ∞`
