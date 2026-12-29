@@ -3,6 +3,7 @@ import ZeroParadox.Die
 import ZeroParadox.Algebra.WheelFrac
 import ZeroParadox.Valuation.PoleCorners
 import Mathlib.Algebra.Ring.WithZero
+import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Topology.Separation.Hausdorff
 
 /-!
@@ -90,6 +91,65 @@ theorem merge_eq_zero_iff [Semiring R] (x : WithZero R) : merge R x = 0 ↔ x = 
   | coe a =>
     exact ⟨fun h => .inr (congrArg _ h),
       fun h => h.elim (fun h => absurd h WithZero.coe_ne_zero) WithZero.coe_inj.1⟩
+
+/-- `Statement:` `a + b = 0` for some `a ≠ 0`: `0` is entered again. A monoid without this is zerosumfree, or conical. -/
+def Reentered (M : Type*) [Add M] [Zero M] : Prop := ∃ a b : M, a ≠ 0 ∧ a + b = 0
+
+/-- `Statement:` in an additive monoid `M`, commutative or not, `0` is never entered again by adding iff `M` is
+    `WithZero S`, `S` the subsemigroup of its nonzero elements: the zero of `M` is then an adjoined one. Associativity is not
+    used. -/
+theorem not_reentered_iff_adjoined (M : Type*) [AddZeroClass M] :
+    ¬ Reentered M ↔ ∃ (S : AddSubsemigroup M) (e : WithZero S ≃ M), (S : Set M) = {0}ᶜ ∧
+      e 0 = 0 ∧ (∀ s : S, e s = s) ∧ ∀ x y, e (x + y) = e x + e y := by
+  classical
+  refine ⟨fun h => ?_, fun ⟨S, e, _, e0, _, hadd⟩ ⟨a, b, ha, hab⟩ => ha ?_⟩
+  · have h' : ∀ {a b : M}, a + b = 0 → a = 0 := fun hab => by_contra fun ha => h ⟨_, _, ha, hab⟩
+    let S : AddSubsemigroup M := ⟨{0}ᶜ, fun ha _ hab => ha (h' hab)⟩
+    let e : WithZero S ≃ M :=
+      { toFun := fun x => WithZero.recZeroCoe 0 (fun s => (s : M)) x
+        invFun := fun m => if hm : m = 0 then 0 else ((⟨m, hm⟩ : S) : WithZero S)
+        left_inv := fun x => by
+          induction x using WithZero.recZeroCoe with
+          | zero => exact dite_eq_left rfl
+          | coe s => exact dite_eq_right s.2
+        right_inv := fun m => by
+          by_cases hm : m = 0
+          · simp only [dite_eq_left hm]; exact hm.symm
+          · simp only [dite_eq_right hm]; rfl }
+    refine ⟨S, e, rfl, rfl, fun _ => rfl, fun x y => ?_⟩
+    induction x using WithZero.recZeroCoe with
+    | zero => rw [zero_add]; exact (zero_add _).symm
+    | coe a =>
+      induction y using WithZero.recZeroCoe with
+      | zero => rw [add_zero]; exact (add_zero _).symm
+      | coe b => rfl
+  · have k := (add_eq_zero_iff (e.symm a) (e.symm b)).1 (e.injective (by simpa [hadd, e0] using hab))
+    rw [← e.apply_symm_apply a, k.1, e0]
+
+/-- `Statement:` from one group `G`: in the quotient by a normal subgroup `H`, `0` is entered again iff `H` is not all of
+    `G`; in `WithZero G` it never is. -/
+theorem same_start (G : Type*) [AddGroup G] (H : AddSubgroup G) [H.Normal] :
+    (Reentered (G ⧸ H) ↔ H ≠ ⊤) ∧ ¬ Reentered (WithZero G) := by
+  refine ⟨Iff.trans ⟨fun ⟨a, _, h, _⟩ => ⟨a, 0, h⟩, fun hn => ?_⟩ QuotientAddGroup.nontrivial_iff,
+    fun ⟨a, b, ha, h⟩ => ha ((add_eq_zero_iff a b).1 h).1⟩
+  have : Nontrivial (G ⧸ H) := hn
+  obtain ⟨a, h⟩ := exists_ne (0 : G ⧸ H)
+  exact ⟨a, -a, h, add_neg_cancel a⟩
+
+-- Statement: CONTROL, a zero made by a quotient and never entered again: `ℕ × ℕ → ℕ` forgets the second coordinate, so
+-- it sends other points than `0` to `0`.
+example : Function.Surjective (AddMonoidHom.fst ℕ ℕ) ∧ AddMonoidHom.fst ℕ ℕ (0, 1) = 0 ∧ ¬ Reentered ℕ :=
+  ⟨Prod.fst_surjective, rfl, fun ⟨_, _, ha, h⟩ => ha (Nat.add_eq_zero_iff.1 h).1⟩
+
+-- Statement: CONTROL, a zero added by a completion and entered again: no positive natural number is `0`, they generate
+-- the group `ℤ`, and in `ℤ` the zero is entered again from each of them.
+example : (∀ n : ℕ+, (n : ℤ) ≠ 0) ∧ AddSubgroup.closure (Set.range fun n : ℕ+ => (n : ℤ)) = ⊤ ∧
+    ∀ n : ℕ+, ∃ b : ℤ, (n : ℤ) + b = 0 := by
+  refine ⟨fun n => by exact_mod_cast n.ne_zero, (AddSubgroup.eq_top_iff' _).2 fun z => ?_,
+    fun n => ⟨-n, add_neg_cancel (n : ℤ)⟩⟩
+  have h1 : (1 : ℤ) ∈ AddSubgroup.closure (Set.range fun n : ℕ+ => (n : ℤ)) :=
+    AddSubgroup.subset_closure ⟨1, by simp⟩
+  simpa using AddSubgroup.zsmul_mem _ h1 z
 
 end Zeros
 
@@ -669,6 +729,9 @@ open ZeroParadox.TwoZeros
 #print axioms add_oldZero
 #print axioms merge
 #print axioms merge_eq_zero_iff
+#print axioms Reentered
+#print axioms not_reentered_iff_adjoined
+#print axioms same_start
 #print axioms addAny
 #print axioms not_step_zero
 #print axioms step_coe

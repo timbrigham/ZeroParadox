@@ -89,8 +89,11 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - `×c` and adding one over finite extensions of the p-adic numbers, by the size of `c`: S. Fan and L. Liao, arXiv:1401.1062v2, pp. 15-16.
 - North-south dynamics: A. Lonjou, P. Przytycki and C. Urech, arXiv:2307.01334v2, p. 11; what is theirs is in
   `ZeroParadox/Multihomed/ContractingMultiplierConj.md`, Sources.
-- Ratios tending to `L`. For series of nonzero real terms, the comparison is a step of the classical ratio test: V. Rayskin, arXiv:1804.10056v8, p. 5, inequality (1) in
-  the proof of Theorem 2.3. The form with `o` and `O` over a normed ring was not located as of 2026-12-29.
+- Ratios tending to `L`. The geometric lower bound used in the proof is also the step in Mathlib's `not_summable_of_ratio_norm_eventually_ge` and
+  `not_summable_of_ratio_test_tendsto_gt_one`, the divergence half of the ratio test, over a seminormed group. For nonzero real terms it is part of
+  inequality (1), p. 5, in V. Rayskin, arXiv:1804.10056v8, in the proof of Theorem 2.3: if the ratios have a limit, the roots have the same limit. The form with
+  `o` and `O`, with `c` in a seminormed ring in which `‖1‖ = 1`, was not located as of 2026-12-29, searched as follows: the pinned Mathlib; theoremsearch, informal and formal phrasings;
+  LeanExplore; GitHub code search for Lean, Agda, Rocq and Isabelle; pinned public repositories; Reservoir; the open web. A null result says nothing about what exists.
 - Ratios tending to 1. L. Hoessly and C. Mazza, "Stationary distributions and condensation in autocatalytic CRN",
   arXiv:1809.07361v4 (2019), p. 20, Remark 5.9: for positive real numbers `a_m` with ratios tending to 1 and every `α > 0`, some
   constant `C` has `C⁻¹ exp(-α m) ≤ a_m ≤ C exp(α m)`. The lower bound gives `isLittleO_pow_of_ratio_one` for such sequences. They

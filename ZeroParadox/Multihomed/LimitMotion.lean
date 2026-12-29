@@ -1174,6 +1174,180 @@ theorem lm_sphere_dbl_norm_not_monotone (x : ℚ_[2]) (hx : x ≠ 0) :
   have hxpos : 0 < ‖x‖ := norm_pos_iff.2 hx
   linarith
 
+/-! ## § IX. The counter with a last point: which maps out of it keep the step -/
+
+section Counter
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- `Statement:` `h` is continuous on `OnePoint ℕ`, sends `0` to `x`, and carries the counter's step
+    `Option.map Nat.succ` (add one, the last point `∞` fixed) to `f`. -/
+def lmReads (f : X → X) (x : X) (h : OnePoint ℕ → X) : Prop :=
+  Continuous h ∧ h (OnePoint.some 0) = x ∧ ∀ o, h (Option.map Nat.succ o) = f (h o)
+
+/-- `Statement:` such an `h` sends the count `n` to the `n`-th stage of the orbit of `x`. -/
+theorem lm_reads_nat {f : X → X} {x : X} {h : OnePoint ℕ → X} (H : lmReads f x h) (n : ℕ) :
+    h (OnePoint.some n) = f^[n] x := by
+  induction n with
+  | zero => exact H.2.1
+  | succ n ih => rw [Function.iterate_succ_apply', ← ih]; exact H.2.2 (OnePoint.some n)
+
+/-- `Statement:` such an `h` sends the counter's last point to a fixed point of `f` that is a limit of the
+    orbit of `x`. -/
+theorem lm_reads_infty {f : X → X} {x : X} {h : OnePoint ℕ → X} (H : lmReads f x h) :
+    f (h OnePoint.infty) = h OnePoint.infty ∧
+      Tendsto (fun n => f^[n] x) atTop (𝓝 (h OnePoint.infty)) :=
+  ⟨(H.2.2 OnePoint.infty).symm,
+    ((OnePoint.continuous_iff_from_nat h).1 H.1).congr fun n => lm_reads_nat H n⟩
+
+/-- `Statement:` for any space `X`, map `f` and start `x`, neither separation nor continuity of `f` assumed:
+    these `h` correspond one to one, by `h ↦ h ∞`, to the fixed points of `f` that are limits of the
+    orbit of `x`. -/
+def lmReadsEquiv (f : X → X) (x : X) :
+    {h // lmReads f x h} ≃ {p // f p = p ∧ Tendsto (fun n => f^[n] x) atTop (𝓝 p)} where
+  toFun h := ⟨h.1 OnePoint.infty, lm_reads_infty h.2⟩
+  invFun p := ⟨fun o => o.elim p.1 fun n => f^[n] x, (OnePoint.continuous_iff_from_nat _).2 p.2.2, rfl, by
+    rintro (_ | n)
+    · exact p.2.1.symm
+    · exact Function.iterate_succ_apply' f n x⟩
+  left_inv h := by
+    apply Subtype.ext; funext o
+    rcases o with _ | n
+    · rfl
+    · exact (lm_reads_nat h.2 n).symm
+  right_inv _ := rfl
+
+/-- `Statement:` on a Hausdorff space there is exactly one such `h` iff the orbit of `x` tends to a fixed
+    point of `f`; both directions. -/
+theorem lm_existsUnique_reads_iff [T2Space X] (f : X → X) (x : X) :
+    (∃! h, lmReads f x h) ↔ ∃ p, f p = p ∧ Tendsto (fun n => f^[n] x) atTop (𝓝 p) := by
+  refine ⟨fun ⟨_, H, _⟩ => ⟨_, lm_reads_infty H⟩, fun ⟨p, hp⟩ =>
+    ⟨_, ((lmReadsEquiv f x).symm ⟨p, hp⟩).2, fun k K => ?_⟩⟩
+  have e : lmReadsEquiv f x ⟨k, K⟩ = ⟨p, hp⟩ :=
+    Subtype.ext (tendsto_nhds_unique (lm_reads_infty K).2 hp.2)
+  exact congrArg Subtype.val ((Equiv.eq_symm_apply _).2 e)
+
+-- Statement: for continuous `f` on a Hausdorff space there is such an `h` iff `limitRetraction f` (§ I) is defined at `x`.
+example [T2Space X] {f : X → X} (hf : Continuous f) (x : X) :
+    (∃ h, lmReads f x h) ↔ ∃ p, p ∈ limitRetraction f x := by
+  simp only [lm_mem_limitRetraction_iff]
+  exact ⟨fun ⟨_, H⟩ => ⟨_, (lm_reads_infty H).2⟩, fun ⟨p, hp⟩ =>
+    ⟨_, ((lmReadsEquiv f x).symm ⟨p, isFixedPt_of_tendsto_iterate hp hf.continuousAt, hp⟩).2⟩⟩
+
+/-- `Statement:` on a T1 space, `h 0`, `h 1` and `h ∞` are pairwise distinct iff `f (f x) ≠ f x`. -/
+theorem lm_reads_distinct_iff [T1Space X] {f : X → X} {x : X} {h : OnePoint ℕ → X} (H : lmReads f x h) :
+    (h (OnePoint.some 0) ≠ h (OnePoint.some 1) ∧ h (OnePoint.some 1) ≠ h OnePoint.infty ∧
+      h (OnePoint.some 0) ≠ h OnePoint.infty) ↔ f (f x) ≠ f x := by
+  obtain ⟨hf, ht⟩ := lm_reads_infty H
+  rw [lm_reads_nat H 0, lm_reads_nat H 1, Function.iterate_zero_apply, Function.iterate_one]
+  refine ⟨fun ⟨_, h2, _⟩ e => h2 (tendsto_const_nhds_iff.1 (ht.congr' (eventually_atTop.2 ⟨1, fun n hn => ?_⟩))), fun e =>
+    ⟨fun a => e (by rw [← a, ← a]), fun a => e (by rw [a, hf]), fun a => e (by rw [a, hf, hf])⟩⟩
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  exact Function.iterate_fixed e k
+
+-- Statement: on `Ordinal`, under `α ↦ ω ^ α` from 0 of `Ordinal`, such an `h` sends the counter's `0`, `1`, `∞` to
+-- 0, 1 and ε₀ of `Ordinal`.
+example : ∃ h, lmReads (fun o : Ordinal.{0} => Ordinal.omega0 ^ o) 0 h ∧ h (OnePoint.some 0) = 0 ∧
+    h (OnePoint.some 1) = 1 ∧ h OnePoint.infty = epsilonZero := by
+  have ht : Tendsto (fun n => (fun o : Ordinal.{0} => Ordinal.omega0 ^ o)^[n] 0) atTop (𝓝 epsilonZero) := by
+    have := tendsto_atTop_ciSup (strictMono_nat_of_lt_succ fundamentalSeq_strictMono.{0}).monotone
+      ⟨_, by rintro _ ⟨n, rfl⟩; exact (epsilonZero_tower_lt n).le⟩
+    rwa [← epsilonZero_eq_iSup] at this
+  let h := (lmReadsEquiv _ _).symm ⟨_, epsilonZero_fixedPoint, ht⟩
+  exact ⟨h.1, h.2, h.2.2.1, (lm_reads_nat h.2 1).trans (by simp), rfl⟩
+
+-- Statement: on a seminormed ring `K`, under `y ↦ c * y` with `‖c‖ < 1` from `1`, such an `h` sends them to `1`, `c`
+-- and `0` of `K`; for `c = 0` the first step is the end already.
+example {K : Type*} [SeminormedRing K] {c : K} (hc : ‖c‖ < 1) : ∃ h, lmReads (fun y : K => c * y) 1 h ∧
+    h (OnePoint.some 0) = 1 ∧ h (OnePoint.some 1) = c ∧ h OnePoint.infty = 0 := by
+  have ht : Tendsto (fun n => (fun y : K => c * y)^[n] 1) atTop (𝓝 0) := by
+    simpa [mul_left_iterate] using tendsto_pow_atTop_nhds_zero_of_norm_lt_one hc
+  let h := (lmReadsEquiv _ _).symm ⟨0, mul_zero c, ht⟩
+  exact ⟨h.1, h.2, h.2.2.1, (lm_reads_nat h.2 1).trans (mul_one c), rfl⟩
+
+/-! `Reading:` start, first step and end are places; which points fill them depends on the carrier, on `f` and on the
+start. The two examples above and the last one below, at `x = 0` and `a = 1`, fill them with 0, 1, ε₀ of `Ordinal`; with `1`, `c`,
+`0` of a normed field; and with `0`, `1` of `ℝ` and the point `∞` of `OnePoint ℝ`. No equation across carriers is stated. -/
+
+-- Statement: CONTROL: any `a`, `b`, `c` of any space, `a` different from the other two, are `h 0`, `h 1` and `h ∞` for some step `f`.
+-- Reading: so which points fill the three places says nothing until `f` is named.
+example {a b c : X} (hab : a ≠ b) (hac : a ≠ c) : ∃ (f : X → X) (h : OnePoint ℕ → X), lmReads f a h ∧
+    h (OnePoint.some 0) = a ∧ h (OnePoint.some 1) = b ∧ h OnePoint.infty = c := by
+  classical
+  let f : X → X := fun y => if y = a then b else c
+  have fa : f a = b := by simp [f]
+  have fb : f b = c := by simp [f, hab.symm]
+  have fc : f c = c := by simp [f, hac.symm]
+  have ht : Tendsto (fun n => f^[n] a) atTop (𝓝 c) :=
+    tendsto_const_nhds.congr' (eventually_atTop.2 ⟨2, fun n hn => by
+      obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+      show c = f^[k] (f (f a))
+      rw [fa, fb, Function.iterate_fixed fc]⟩)
+  let h := (lmReadsEquiv f a).symm ⟨c, fc, ht⟩
+  exact ⟨f, h.1, h.2, h.2.2.1, (lm_reads_nat h.2 1).trans fa, rfl⟩
+
+-- Statement: CONTROL, no fixed point: under the flip of `Bool` there is no such `h`, from either start.
+example (x : Bool) : ¬ ∃ h, lmReads not x h := fun ⟨_, H⟩ => Bool.not_ne_self _ (lm_reads_infty H).1
+
+-- Statement: CONTROL, a limit that is not fixed: under `lmJumpMap` the orbit of `1` tends to `0` of ℝ
+-- (`lm_jumpMap_breaks_idem`), and there is no such `h` from `1`.
+example : ¬ ∃ h, lmReads lmJumpMap 1 h := fun ⟨_, H⟩ => by
+  have h1 := (lm_reads_infty H).1
+  rw [tendsto_nhds_unique (lm_reads_infty H).2 lm_jumpMap_breaks_idem.1] at h1
+  simp [lmJumpMap] at h1
+
+-- Statement: CONTROL, a fixed point that is not a limit: on `OnePoint ℚ_[p]` adding any `a ≠ 0` fixes the point `∞`
+-- of `OnePoint ℚ_[p]`, and from no point of `ℚ_[p]` is there such an `h`.
+example {p : ℕ} [Fact p.Prime] {a : ℚ_[p]} (ha : a ≠ 0) (x : ℚ_[p]) :
+    (Homeomorph.addRight a).onePointCongr OnePoint.infty = OnePoint.infty ∧
+      ¬ ∃ h, lmReads (Homeomorph.addRight a).onePointCongr (OnePoint.some x) h := by
+  refine ⟨rfl, fun ⟨h, H⟩ => ?_⟩
+  obtain ⟨hf, ht⟩ := lm_reads_infty H
+  have hi : ∀ n : ℕ, (Homeomorph.addRight a).onePointCongr^[n] (OnePoint.some x) =
+      OnePoint.some (x + n * a) := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Function.iterate_succ_apply', ih, Nat.cast_succ, add_one_mul, ← add_assoc]; rfl
+  generalize h OnePoint.infty = q at hf ht
+  induction q using OnePoint.rec with
+  | coe y => exact ha (left_eq_add.1 (OnePoint.coe_injective hf).symm)
+  | infty =>
+    simp only [hi] at ht
+    have hU : IsOpen ((OnePoint.some '' Metric.closedBall (0 : ℚ_[p]) (max ‖x‖ ‖a‖))ᶜ) :=
+      OnePoint.isOpen_compl_image_coe.2 ⟨Metric.isClosed_closedBall, isCompact_closedBall 0 _⟩
+    obtain ⟨n, hn⟩ := (ht.eventually (hU.mem_nhds OnePoint.infty_notMem_image_coe)).exists
+    exact hn ⟨x + n * a, mem_closedBall_zero_iff.2 ((Padic.nonarchimedean _ _).trans (max_le_max le_rfl (by
+      rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg a) (by exact_mod_cast Padic.norm_int_le_one (p := p) n)))), rfl⟩
+
+-- Statement: CONTROL, the way back: on `OnePoint ℝ`, adding any `a ≠ 0` has such an `h` from every `x` of ℝ, with
+-- `h 1 = x + a` and `h ∞` the point `∞` of `OnePoint ℝ`; `a = -1` is the inverse of `a = 1`.
+-- Reading: so having such an `h` does not make a step one-way.
+example : (∀ a x : ℝ, a ≠ 0 → ∃ h, lmReads (Homeomorph.addRight a).onePointCongr (OnePoint.some x) h ∧
+      h (OnePoint.some 1) = OnePoint.some (x + a) ∧ h OnePoint.infty = OnePoint.infty) ∧
+    (Homeomorph.addRight (1 : ℝ)).symm = Homeomorph.addRight (-1) := by
+  refine ⟨fun a x ha => ?_, Homeomorph.ext fun _ => rfl⟩
+  have hi : ∀ n : ℕ, (Homeomorph.addRight a).onePointCongr^[n] (OnePoint.some x) =
+      OnePoint.some (x + n * a) := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Function.iterate_succ_apply', ih, Nat.cast_succ, add_one_mul, ← add_assoc]; rfl
+  have ht : Tendsto (fun n => (Homeomorph.addRight a).onePointCongr^[n] (OnePoint.some x)) atTop (𝓝 OnePoint.infty) := ?_
+  · let h := (lmReadsEquiv _ _).symm ⟨_, rfl, ht⟩
+    exact ⟨h.1, h.2, lm_reads_nat h.2 1, rfl⟩
+  simp only [hi]
+  refine OnePoint.tendsto_coe_infty.comp ?_
+  rw [coclosedCompact_eq_cocompact]
+  refine Tendsto.mono_right ?_ Metric.cobounded_le_cocompact
+  rw [← tendsto_norm_atTop_iff_cobounded]
+  refine tendsto_atTop_mono (fun n => ?_) (tendsto_atTop_add_const_right _ (-‖x‖)
+    (tendsto_natCast_atTop_atTop.atTop_mul_const (norm_pos_iff.2 ha)))
+  have := norm_sub_norm_le ((n : ℝ) * a) (-x)
+  rwa [norm_neg, sub_neg_eq_add, norm_mul, Real.norm_natCast, add_comm _ x] at this
+
+end Counter
+
 end ZeroParadox
 
 /-! ## Axiom Purity Check -/
@@ -1248,4 +1422,10 @@ open ZeroParadox
 #print axioms lm_sphere_dbl_pinnedLimitAbove
 #print axioms lm_sphere_hlv_pinnedLimitAbove
 #print axioms lm_sphere_dbl_norm_not_monotone
+#print axioms lmReads
+#print axioms lm_reads_nat
+#print axioms lm_reads_infty
+#print axioms lmReadsEquiv
+#print axioms lm_existsUnique_reads_iff
+#print axioms lm_reads_distinct_iff
 end PurityCheck

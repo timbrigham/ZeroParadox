@@ -133,6 +133,22 @@ theorem eq_bot_iff_of_map {c : K} (hc : c ∈ S) (x : WheelFrac S) : (addOne x =
     · rintro ⟨s, hs, h1, h2⟩; exact ⟨s, hs, h2, h1⟩
     · rintro ⟨s, hs, h1, h2⟩; exact ⟨s, hs, h2, h1⟩
 
+-- Statement: each of the three maps can be undone: add one by adding `[-1, 1]`, times `c` in `S` by times `[1, c]`,
+-- the reciprocal by itself. Since each fixes `0·/0`, this gives `eq_bot_iff_of_map` again.
+example {c : K} (hc : c ∈ S) (x : WheelFrac S) : Wheel.wadd (addOne x) (mk S (-1, 1)) = x ∧
+    Wheel.wmul (scale c x) (mk S (1, c)) = x ∧ Wheel.winv (Wheel.winv x) = x := by
+  induction x using Quotient.inductionOn with
+  | _ p =>
+    obtain ⟨a, b⟩ := p
+    change Wheel.wadd (addOne (mk S (a, b))) _ = mk S (a, b) ∧
+      Wheel.wmul (scale c (mk S (a, b))) _ = mk S (a, b) ∧ mk S (a, b) = mk S (a, b)
+    rw [addOne_mk, scale_mk]
+    refine ⟨?_, Quotient.sound ⟨1, S.one_mem, c, hc, ?_, ?_⟩, rfl⟩
+    · show mk S ((a + b) * 1 + -1 * b, b * 1) = _
+      congr 2 <;> ring
+    · show 1 * (a * c * 1) = c * a; ring
+    · show 1 * (b * c) = c * b; ring
+
 -- Statement: CONTROL, the hypothesis on `c` is used: times `0` sends `/0` to `0·/0`, for every `S`.
 example : scale 0 (wheelInf : WheelFrac S) = wheelBot := by
   show mk S (1 * 0, 0 * 1) = mk S (0 * 1, 1 * 0)

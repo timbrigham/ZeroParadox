@@ -44,6 +44,9 @@ Most of these are one-line facts, stated because the two directions belong side 
   only. With only the contents kept, and at least one letter, no contents does either, along the step or against it
   (`replay_leaves_both`), though a letter and then a truncation to length 0 give the contents of the start (an
   `example`; `dp2_tree` is the case of `Unit`). With nothing kept, the one point left steps to itself only.
+- § IV, for the classes of a normal subgroup `H` of an additive group and the step of an additive map `f`. `f` gives a map on the classes iff it
+  sends `H` into `H` (`descends_iff_le_comap`). When it does not, the step on classes has more than one value: the class of `H` steps to itself (an
+  `example`) and also to another class (`zero_class_leaves_iff`). For the closed unit ball of `ℚ_[p]` and times `c` that is the case `1 < ‖c‖` (an `example`).
 
 `Statement:` INVERSION. Write "nothing leaves `c`" for `Motion.SelfOnlyAt c`, and "nothing else arrives at `c`" for the
 same in the reversed motion; both include the step from `c` to itself. Reversing a motion exchanges the two at every
@@ -87,7 +90,8 @@ Searched 2026-12-26. A null result says nothing about what exists.
 - § IV. E. M. Clarke, O. Grumberg and D. E. Long, "Model checking and abstraction", ACM TOPLAS 16 (1994), Definition 3.3,
   p. 1519: the minimal abstraction, where two abstract states are joined by a step iff some concrete states over them
   are. That is Mathlib's `Relation.Map`. For quotients whose steps respect the classes, the criterion is
-  `quot_selfOnlyAt_mk_iff` (`ZeroParadox/Die.lean`).
+  `quot_selfOnlyAt_mk_iff` (`ZeroParadox/Die.lean`). `descends_iff_le_comap` is standard: `f` keeps `H` inside itself, and Mathlib's
+  `QuotientAddGroup.map` is the induced map.
 - § III for `n` bits is certificate complexity of OR. H. Buhrman and R. de Wolf, "Complexity measures and decision tree
   complexity: a survey", Theoret. Comput. Sci. 288 (2002), 21–43, § 4.1 (read in the preprint): one variable
   set to 1 is a certificate, and the all-zero input needs all `n`. There too `S` is any set of variables; here the

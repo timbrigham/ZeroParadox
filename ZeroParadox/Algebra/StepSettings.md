@@ -43,8 +43,8 @@ nonzero numbers, whatever their angles (`bend_conj_of_norm_ne_one`); a Möbius m
   (`step_comp`), and that the map determines `c` and `z` (`step_ext`). The rest of the identification is a hand argument.
 - The two halves of the third setting. An inverse semiring is E-unitary iff it embeds in a ring times an idempotent semiring: P. F. Faul, A. Goswami, G. Joubert and G. Manuell,
   arXiv:2411.12318, p. 15, Theorem 7.2. For `WithZero K` the second factor has two elements and records "added or not".
-- Invertibility. Over a field with a new zero, an invertible matrix has one entry from the units in each row and column, and the new zero elsewhere; a nonzero translation is not an
-  automorphism of the projective line. KokunoYumeto/results-library at commit `b07bbb5034259f76d49d708c0976b62d9b12fe25`, chapter 684, 684.316 and 684.323. AI-produced, and it says that
+- Invertibility. Over a field with a new zero, an invertible matrix has one entry from the units in each row and column, and the new zero elsewhere; a nonzero translation is not a
+  linear automorphism of the projective line. KokunoYumeto/results-library at commit `b07bbb5034259f76d49d708c0976b62d9b12fe25`, chapter 684, 684.316 and 684.323. AI-produced, and it says that
   no human has checked the results.
 - Without the new zero: the size as a homomorphism is Mathlib's `Dilation.ratioHom`; the multiplier as a homomorphism, `AffineMap.linearHom`; angles add, `Complex.arg_mul_coe_angle`. The composition of
   scalings, rotations and translations of the plane: R. Duits, F. M. Sherry, L. Vis and L. A. Zavala Mondragón, arXiv:2612.05485v3, p. 2.

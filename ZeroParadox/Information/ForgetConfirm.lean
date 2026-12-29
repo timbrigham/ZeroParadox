@@ -2,6 +2,7 @@
 import ZeroParadox.Information.StartBit
 import ZeroParadox.Order.HistoryTree
 import ZeroParadox.Category.IgnoranceSeam
+import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Tactic
 
 /-!
@@ -398,6 +399,50 @@ example : (Motion.ofTotal id (fun _ => rfl)
     (Relation.Map (hist (Empty ⊕ ℕ)).step replay replay)).SelfOnlyAt ([] : List Empty) :=
   ⟨⟨[], [Sum.inr 0], ⟨_, rfl⟩, rfl, rfl⟩, fun _ _ => List.eq_nil_iff_forall_not_mem.2 fun x => x.elim⟩
 
+-- `F` the class map of a normal subgroup `H` of an additive group, and the step of an additive map `f`.
+
+section Classes
+
+variable {G : Type*} [AddGroup G] (H : AddSubgroup G) [H.Normal] (f : G →+ G)
+
+/-- `Statement:` `f` sends equal classes to equal classes iff it sends `H` into `H`; both directions. -/
+theorem descends_iff_le_comap :
+    (∀ x y : G, (x : G ⧸ H) = y → (f x : G ⧸ H) = f y) ↔ H ≤ H.comap f := by
+  refine ⟨fun h x hx => ?_, fun h x y hxy => ?_⟩
+  · have := h x 0 ((QuotientAddGroup.eq_zero_iff x).2 hx)
+    rwa [map_zero, QuotientAddGroup.mk_zero, QuotientAddGroup.eq_zero_iff] at this
+  · rw [QuotientAddGroup.eq] at hxy ⊢
+    simpa only [AddSubgroup.mem_comap, map_add, map_neg] using h hxy
+
+/-- `Statement:` in the image relation the zero class steps to another class iff `f` does not send `H` into `H`. It
+steps to itself for every `f` (the `example` below), so then it does both. -/
+theorem zero_class_leaves_iff :
+    (∃ d, d ≠ 0 ∧ Relation.Map (fun x y : G => y = f x) (QuotientAddGroup.mk' H) (QuotientAddGroup.mk' H) 0 d) ↔
+      ¬ H ≤ H.comap f := by
+  rw [← not_iff_not, not_not]
+  push Not
+  refine ⟨fun h x hx => (QuotientAddGroup.eq_zero_iff (f x)).1 (by_contra fun hd => h _ hd
+    ⟨x, _, rfl, (QuotientAddGroup.eq_zero_iff x).2 hx, rfl⟩), fun h d hd hR => hd ?_⟩
+  refine (map_absorbing_iff _ _ _).2 (fun x y e hx => ?_) d hR
+  rw [e]; exact (QuotientAddGroup.eq_zero_iff _).2 (h ((QuotientAddGroup.eq_zero_iff x).1 hx))
+
+-- Statement: the zero class steps to itself, for every additive `f`.
+example : Relation.Map (fun x y : G => y = f x) (QuotientAddGroup.mk' H) (QuotientAddGroup.mk' H) 0 0 :=
+  ⟨0, 0, (map_zero f).symm, rfl, rfl⟩
+
+end Classes
+
+-- Statement: the closed unit ball of `ℚ_[p]` and times `c`: the class of the ball steps to another class iff `1 < ‖c‖`.
+example {p : ℕ} [Fact p.Prime] (c : ℚ_[p]) : let H := (PadicInt.subring p).toAddSubgroup
+    (∃ d, d ≠ 0 ∧ Relation.Map (fun x y : ℚ_[p] => y = c * x) (QuotientAddGroup.mk' H) (QuotientAddGroup.mk' H) 0 d) ↔
+      1 < ‖c‖ := by
+  refine (zero_class_leaves_iff _ (AddMonoidHom.mulLeft c)).trans (not_iff_comm.1 (not_lt.trans ?_))
+  refine ⟨fun h x (hx : ‖x‖ ≤ 1) => ?_, fun h => ?_⟩
+  · show ‖c * x‖ ≤ 1
+    rw [norm_mul]; exact (mul_le_mul h hx (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
+  · have h1 : ‖c * 1‖ ≤ 1 := h (show ‖(1 : ℚ_[p])‖ ≤ 1 from norm_one.le)
+    rwa [mul_one] at h1
+
 end ZeroParadox.ForgetConfirm
 
 /-! ## Axiom Purity Check -/
@@ -426,4 +471,6 @@ open ZeroParadox.ForgetConfirm
 #print axioms replay_append
 #print axioms replay_map_inl
 #print axioms replay_leaves_both
+#print axioms descends_iff_le_comap
+#print axioms zero_class_leaves_iff
 end PurityCheck

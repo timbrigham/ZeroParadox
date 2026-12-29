@@ -249,6 +249,8 @@ example : ¬ ∃ t : WithBot ℤ, IsTop t := by
 #check @ZeroParadox.TwoZeros.nonDegenerateAt_iff      -- Statement: `NonDegenerateAt` holds at the new zero and at no other point; on `R` alone, nowhere (an `example` there)
 #check @ZeroParadox.TwoZeros.not_step_zero            -- Statement: no point steps to the new zero, itself included; it does step away (`leavesAt_zero`)
 #check @ZeroParadox.TwoZeros.zero_add_add_neg         -- Statement: from the new zero, adding `a` and then `-a` gives the old zero; the two differ (`WithZero.coe_ne_zero`)
+#check @ZeroParadox.TwoZeros.not_reentered_iff_adjoined -- Statement: in an additive monoid, no `a ≠ 0` has `a + b = 0` for some `b`, iff the monoid is `WithZero` of its nonzero elements; both directions
+#check @ZeroParadox.TwoZeros.same_start               -- Statement: from one group, the zero of the quotient by `H` is entered again by adding iff `H` is not the whole group, and the new zero of `WithZero` never is; CONTROLS (two `example`s there): a quotient's zero never entered again, and an added zero entered again
 #check @ZeroParadox.TwoZeros.selfOnlyAt_mul           -- Statement: CONTROL: under multiplying by an element of `R`, both zeros step only to themselves
 #check @ZeroParadox.TwoZeros.nhdsNE_zero_eq_bot       -- Statement: with a Hausdorff topology in which adding the old zero is continuous at the new one, the new zero is isolated; for any map moving one point and fixing the rest, `continuousAt_iff_nhdsNE_eq_bot`
 -- Reading: CARRIER. How many points are adjoined and whether an adjoined point is pinned are two
@@ -2504,7 +2506,8 @@ example : (ZeroParadox.Motion.ofFun (Inv.inv : ℚ → ℚ)).SelfOnlyAt 0 :=
 #check @ZeroParadox.TwoZeros.isFixedPt_addAtInf_iff   -- Statement: the reciprocal carries the fixed points of the one step to those of the other; adding fixes both infinities (`addAtZero_infty`), read from infinity it fixes both zeros (`addAtInf_zero`)
 #check @ZeroParadox.TwoZeros.addAtInf_addAtZero_ends  -- Statement: adding the old zero once from each side sends each of the four ends to the old end of its pole; from one side only, it fixes both ends of the other pole
 #check @ZeroParadox.TwoZeros.addAtInf_ne              -- Statement: read from infinity, no step ends at the new infinity; from zero's side none ends at the new zero (`addAtZero_ne`)
--- Add one, times `c` and the reciprocal on the wheel of fractions of a commutative ring `K` at its nonzero elements
+-- Add one, times `c` and the reciprocal on the wheel of fractions of a commutative ring `K` at a submonoid `S`, which
+-- is the nonzero elements of `K` in the last two lines
 -- (`ZeroParadox/Algebra/WheelMotions.lean`; its hypotheses on `K` are in each signature):
 #check @ZeroParadox.WheelMotions.common_fixed_iff         -- Statement: for every commutative ring and every `S`, `0·/0` is the only element fixed by both add one and the reciprocal
 #check @ZeroParadox.WheelMotions.eq_bot_iff_of_map        -- Statement: for `c` in `S`, none of the three sends another element to `0·/0`; times `0` sends `/0` there (an `example`)
@@ -5690,6 +5693,9 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.lm_torn_no_hom             -- Statement: inside `K`, if `c ^ n → 0` and `1 < ‖d‖`, no strict map of limit motions from `c`-scaling to `d`-scaling is field inversion; `lmBareInvIso` is one for the bare `ofFun` motions
 #check @ZeroParadox.lmDipole                   -- Statement: `p ≠ q`, `p` is the limit sink of `M` off `q`, `q` the limit sink of `N` off `p`, and `N`'s OVER is `M`'s reversed; `lm_q2_dipole` on `OnePoint ℚ_[2]`, `lm_real_dipole` the ℝ control
 #check @ZeroParadox.lm_reverse_not_partner     -- Statement: `Motion.reverse` of doubling on `OnePoint ℚ_[2]` keeps UP, so `∞` is not its limit sink off `0`: it is not the dipole partner
+#check @ZeroParadox.lmReadsEquiv               -- Statement: for any space, map `f` and start `x`, the continuous maps out of `OnePoint ℕ` that send `0` to `x` and carry `Option.map Nat.succ` to `f` correspond one to one to the fixed points of `f` that are limits of the orbit of `x`
+#check @ZeroParadox.lm_existsUnique_reads_iff  -- Statement: on a Hausdorff space there is exactly one such map iff the orbit tends to a fixed point of `f`; CONTROLS (`example`s there): the flip of `Bool`, `lmJumpMap`, adding `a ≠ 0` on `OnePoint ℚ_[p]`
+#check @ZeroParadox.lm_reads_distinct_iff      -- Statement: on a T1 space the images of `0`, `1` and the last point are pairwise distinct iff `f (f x) ≠ f x`
 
 /-! ### § XXXVI. The bend: the overlap condition, and scaling on `OnePoint ℂ` up to the die isomorphism -/
 -- Reading: CARRIER — each result beside its control in `ZeroParadox/Multihomed/BendDie.lean`;
@@ -5935,5 +5941,7 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.ForgetConfirm.complementIso -- Statement: the complement map is an isomorphism of the shift's motion with itself; it exchanges ⊥ and ⊤ of `ℕ → Bool` (the `example` after it)
 #check @ZeroParadox.ForgetConfirm.reverse_shift_leavesAt -- Statement: in the reversed shift every tape of `ℕ → Bool` steps elsewhere, so none steps to itself only
 #check @ZeroParadox.ForgetConfirm.map_selfOnlyAt_iff -- Statement: after a map `F` on states, `c` steps to itself only iff some step stays in the fibre over `c` and every step out of it does; no `StepCompat`
+#check @ZeroParadox.ForgetConfirm.descends_iff_le_comap -- Statement: for a normal subgroup `H` of an additive group and an additive map `f`, `f` is a map on the classes iff it sends `H` into `H`
+#check @ZeroParadox.ForgetConfirm.zero_class_leaves_iff -- Statement: in the image relation the class of `H` steps to another class iff `f` does not send `H` into `H`; it steps to itself for every `f`. At the closed unit ball of `ℚ_[p]` and times `c`: iff `1 < ‖c‖` (an `example`)
 
 end DieCannotBeIndex
