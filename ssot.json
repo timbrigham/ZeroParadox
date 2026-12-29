@@ -583015,7 +583015,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8318,
+        "declarations": 8322,
         "files": 329
       },
       "entries": [
@@ -598963,6 +598963,43 @@
             ]
           },
           "reason": "Exchange of two subsets without excluded middle (ShapeSwap.lean, 2026-12-23)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0cddcac7-ce7a-4f09-ad2b-de2f5ab7fe07",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "namespace": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.expGap_slower",
+            "short": "expGap_slower"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.expGap_slower",
+            "short": "expGap_slower",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 10: a gap over the reals that closes at the rate of adding one",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -626123,6 +626160,43 @@
             ]
           },
           "reason": "Gap, count-vs-amount and arc-vs-chord (Tim 2026-11-27/28): spanGap on the line (ConnectedNoFirstStep), N2 in R with cxQ2 as a gap count and the ladder log law (Dial § XIII), arc vs chord on the unit circle (BendDie § VII) and the 2-adic chord with no arc (TwoAdicBend § VIII).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2437398f-6aa5-48b1-a832-192bcaf2609c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "namespace": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.expGap_eq",
+            "short": "expGap_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.expGap_eq",
+            "short": "expGap_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 10: a gap over the reals that closes at the rate of adding one",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -774109,6 +774183,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a161fa25-4490-468b-b476-c50ac0020bf9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "namespace": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.expGap_rate",
+            "short": "expGap_rate"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.expGap_rate",
+            "short": "expGap_rate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 10: a gap over the reals that closes at the rate of adding one",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a18635f2-0c7c-4b58-b8e4-c61293287aca",
           "new": {
             "file": "ZeroParadox/Valuation/HenonTwo.lean",
@@ -885770,6 +885881,43 @@
             ]
           },
           "reason": "WeylTwist fix round 1 (Tim ruling D-1206-7, 2026-12-06): dTwist_conj_mul under u != 0 only, its u = 0 control, bendTwist_conj for every c, bendFive_conj on all of C via weyl_char; shared mathematics only",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fc485f32-4bfa-48a7-9fa8-28052925cc1e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "namespace": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.expGap",
+            "short": "expGap"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ThreeMotions",
+            "qualified": "ZeroParadox.ThreeMotions.expGap",
+            "short": "expGap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 10: a gap over the reals that closes at the rate of adding one",
           "verify": {
             "axioms": null,
             "sorry_free": null

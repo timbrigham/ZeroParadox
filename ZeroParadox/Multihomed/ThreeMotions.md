@@ -28,6 +28,9 @@ Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XLII.
   (`real_addOne_slower`).
 - § IV. For `r > 0` the point `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
   (`circle_ne_zero_re_eq_zero_iff`): a readout that is 0 where the point is not.
+- § V. Over `ℝ`, the gap `(1 + 1/n) ^ (n + 1) - (1 + 1/n) ^ n` is `(1 + 1/n) ^ n / n` (`expGap_eq`). Divided by the orbit of 1
+  under adding one, read in the coordinate `1/z`, it tends to `Real.exp 1`, Euler's number; so it tends to 0, and the ratios of
+  its successive terms tend to 1 (`expGap_rate`). By § III it is not `O(c ^ n)` for any `‖c‖ < 1` (`expGap_slower`).
 
 `Statement:` INVERSION. Run backwards, `×c` is `×c⁻¹`, and read from `∞` it is `×c⁻¹` too (an `example` in § I). Each exchanges
 the attracting and the repelling end, and keeps the case `‖c‖ = 1`. Adding one has a single end: over `ℝ` both time
@@ -44,13 +47,15 @@ differ.
 - Ratios tending to 1 do not make a sequence tend to 0: the constant sequence 1. The ratio hypothesis is used: `(1/2) ^ n`
   (two `example`s).
 - At `r = 0` the point `r exp(it)` is `0` of `ℂ` (an `example`).
+- The gap of § V is not an orbit of adding one in the coordinate `1/z`: one step from its value 2 at `n = 1` gives `2/3`,
+  and its value at `n = 2` is `9/8` (an `example`). § V compares rates only.
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 ## Not proved here
 
 - That every Möbius map with a fixed point, other than the identity, is conjugate to one of the three.
-- A rate over `ℚ_[2]`: there adding one does not tend to `∞`.
+- A rate over `ℚ_[2]`: there adding one does not tend to `∞`. § V is over `ℝ` only.
 
 ## Sources
 
@@ -73,6 +78,9 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   running to `∞`. P. 2: with angular derivative `α > 1` at `∞` (hyperbolic), orbits grow at least like `α ^ n`; for parabolic
   maps of positive hyperbolic step, at least like `n`. P. 24, Lemma 8.2: read in the disc, such a parabolic map has the slowest rate iff `n` times
   the distance to the limit point converges to a positive number. Here the maps are `×c` and `x ↦ x + 1`, on `OnePoint ℝ` for the second.
+- The gap of § V. The limit of `(1 + 1/n) ^ n` is Mathlib's `Real.tendsto_one_add_div_pow_exp`, and that `(1 + 1/n) ^ n` and
+  `(1 + 1/n) ^ (n + 1)` bracket Euler's number is classical. The gap with its rate: not located as of 2026-12-29, searched in Mathlib, the
+  pinned repositories, GitHub code search in Lean, theoremsearch, Metamath's `set.mm` and the open web. It takes a few lines from that limit.
 - The p-adic side of adding one, in Lean: [SamPease/GSpinGGP](https://github.com/SamPease/GSpinGGP) at commit
   `3884ddffda17bf87d3708fc891e2c5d16799639c`, `GSpinGGP/TraceFormula/Basic.lean`, `exists_isCompact_zpow_of_isNilpotent`: over an ultrametric
   nontrivially normed field with compact closed balls, all integer powers of one unit `u` of a finite-dimensional algebra, with `u - 1` nilpotent, lie in one

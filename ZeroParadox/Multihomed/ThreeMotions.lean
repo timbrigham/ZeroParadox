@@ -1,6 +1,7 @@
 -- three motions of `OnePoint K` side by side: `x ↦ c x` with `‖c‖ ≠ 1`, `x ↦ c x` with `‖c‖ = 1` and `c ≠ 1`, and `x ↦ x + 1`; their fixed points, which ends attract, and over `ℝ` how fast; the classification is known (Wang and Yang, arXiv:1512.01305v1, Proposition 3.3, over `ℂ_p`; credits in `ThreeMotions.md`).
 import ZeroParadox.Multihomed.ContractingMultiplierConj
 import ZeroParadox.Multihomed.IterationCell
+import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Tactic
 
 /-!
@@ -307,6 +308,65 @@ example (s : ℝ) (z : ℂ) (n : ℕ) :
 -- Statement: CONTROL, `0 < r` is used: at `r = 0` the point is `0` of `ℂ` for every `t`.
 example (t : ℝ) : ((0 : ℝ) : ℂ) * Complex.exp (t * Complex.I) = 0 := by simp
 
+/-! ## § V. A gap that closes at the rate of adding one -/
+
+section Gap
+
+/-- The gap `(1 + 1/n) ^ (n + 1) - (1 + 1/n) ^ n` of `ℝ`. At `n = 0` it is 0, since `1 / 0 = 0` in Lean. -/
+noncomputable def expGap (n : ℕ) : ℝ := (1 + 1 / (n : ℝ)) ^ (n + 1) - (1 + 1 / (n : ℝ)) ^ n
+
+/-- `Statement:` the gap is `(1 + 1/n) ^ n / n`. -/
+theorem expGap_eq (n : ℕ) : expGap n = (1 + 1 / (n : ℝ)) ^ n / n := by
+  rw [expGap, pow_succ]; ring
+
+/-- `Statement:` the gap divided by the orbit of 1 under adding one, read in the coordinate `1/z`, tends to
+    `Real.exp 1`; so the gap tends to `0`, and the ratios of its successive terms tend to 1. -/
+theorem expGap_rate :
+    (∀ n : ℕ, onePointInv ((addOne : OnePoint ℝ ≃ₜ OnePoint ℝ)^[n] (OnePoint.some 1)) =
+      OnePoint.some (1 / ((n : ℝ) + 1))) ∧
+    Tendsto (fun n : ℕ => expGap (n + 1) / (1 / ((n : ℝ) + 1))) atTop (𝓝 (Real.exp 1)) ∧
+    Tendsto expGap atTop (𝓝 0) ∧ Tendsto (fun n => expGap (n + 1) / expGap n) atTop (𝓝 1) := by
+  have ha : Tendsto (fun n : ℕ => (1 + 1 / (n : ℝ)) ^ n) atTop (𝓝 (Real.exp 1)) :=
+    Real.tendsto_one_add_div_pow_exp 1
+  refine ⟨fun n => ?_, ?_, ?_, ?_⟩
+  · rw [(addOne_iterate_both (1 : ℝ) n).1, onePointInv_coe_ne (by positivity), one_div, add_comm]
+  · refine (ha.comp (tendsto_add_atTop_nat 1)).congr fun n => ?_
+    have h : (n : ℝ) + 1 ≠ 0 := by positivity
+    rw [expGap_eq, comp_apply]
+    push_cast
+    field_simp
+  · have h := ha.mul (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ))
+    rw [mul_zero] at h
+    exact h.congr fun n => ((expGap_eq n).trans (div_eq_mul_inv _ _)).symm
+  · have h := ((ha.comp (tendsto_add_atTop_nat 1)).div ha (Real.exp_pos 1).ne').mul
+      (tendsto_natCast_div_add_atTop (1 : ℝ))
+    rw [div_self (Real.exp_pos 1).ne', one_mul] at h
+    refine h.congr' ?_
+    filter_upwards [eventually_gt_atTop 0] with n hn
+    have h1 : (n : ℝ) ≠ 0 := by positivity
+    have h2 : (1 + 1 / (n : ℝ)) ^ n ≠ 0 := by positivity
+    have h3 : (n : ℝ) + 1 ≠ 0 := by positivity
+    simp only [expGap_eq, comp_apply, Pi.div_apply]
+    push_cast
+    field_simp
+
+/-- `Statement:` for `‖c‖ < 1` in any normed field, `c ^ n` is `o` of the gap and the gap is not `O(c ^ n)`. -/
+theorem expGap_slower {K : Type*} [NormedField K] {c : K} (hc : ‖c‖ < 1) :
+    (fun n => c ^ n) =o[atTop] expGap ∧ ¬ expGap =O[atTop] fun n => c ^ n := by
+  refine isLittleO_pow_of_ratio_one ?_ hc
+  simpa only [norm_div, norm_one] using expGap_rate.2.2.2.norm
+
+-- Statement: the gap is not itself an orbit of `w ↦ w / (1 + w)`: from the gap at 1, which is 2, one step
+-- gives `2 / 3`, and the gap at 2 is `9 / 8`.
+example : expGap 1 = 2 ∧ expGap 2 = 9 / 8 ∧
+    onePointInv ((addOne : OnePoint ℝ ≃ₜ OnePoint ℝ) (onePointInv (OnePoint.some (expGap 1)))) =
+      OnePoint.some (2 / 3) := by
+  have h : expGap 1 = 2 := by norm_num [expGap]
+  refine ⟨h, by norm_num [expGap], ?_⟩
+  rw [h, (addOne_from_infty (2 : ℝ)).1 (by norm_num)]
+  norm_num
+end Gap
+
 end ZeroParadox.ThreeMotions
 
 /-! ## Axiom Purity Check -/
@@ -322,4 +382,8 @@ open ZeroParadox.ThreeMotions
 #print axioms isLittleO_pow_of_ratio_one
 #print axioms real_addOne_slower
 #print axioms circle_ne_zero_re_eq_zero_iff
+#print axioms expGap
+#print axioms expGap_eq
+#print axioms expGap_rate
+#print axioms expGap_slower
 end PurityCheck
