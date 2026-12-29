@@ -158,7 +158,8 @@ wheel keeps them apart), so they are a different pair from the involutive meadow
 BHT 0901.0823) this paragraph is built on. Common meadows are not the only non-involutive kind:
 Bergstra & Middelburg (arXiv:1406.2092, p. 2) study "one-based non-involutive meadows", where the
 inverse of zero is one, an element already present, so being non-involutive alone does not single out common
-meadows. Nothing here supplies a connection on either pair.
+meadows. Nothing here supplies a connection on either pair. A map from the wheel of a field to its common meadow is public in Lean:
+`Wheel.toMeadow`, in `WheelElimination.lean` of Oichkatzelesfrettschen/gororoba-math at commit `fc9b2143` (read, not built).
 
 ## Unstated adjacency — involution declarations not wired up as of 2026-12-29
 

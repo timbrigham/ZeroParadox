@@ -33,18 +33,36 @@ zero; the zero of `R` stays, as an ordinary element, `oldZero`. It is a semiring
   of fractions of `R` by dropping `b` (`mergeW_ends`). Over each pole lie its two copies and nothing else, iff `0` of `R` is not in `S`
   (`mergeW_eq_pole_iff`). Over `0·/0`, for every `S`, lie exactly four elements, `[x, y]` with `x` and `y` each one of the
   two zeros (the `example` after it). The nonzero elements of a domain are an `S` without `0` (`nz`, an `example`).
+- § V. Adding `a` of `R` on that wheel (`addAtZero`), and the same step read from infinity: reciprocal, add, reciprocal
+  (`addAtInf`).
+  - *Fixed at every step.* Adding fixes both infinities (`addAtZero_infty`). The reciprocal carries the fixed points of one step
+    to those of the other (`isFixedPt_addAtInf_iff`), so read from infinity the step fixes both zeros (`addAtInf_zero`).
+  - *Fixed by the round trip.* Adding `a` and then `-a` is adding the old zero, whatever `a` is (`addAtZero_neg_add`,
+    `addAtInf_neg_add`). It fixes everything it reaches (`addAtZero_zero_idem`). It sends both zeros to the old zero, and
+    read from infinity both infinities to the old infinity (`addAtZero_zero_ends`). A single step fixes the old zero
+    iff `s * a = 0` for some `s` in `S` (`addAtZero_oldZero_iff`).
+  - *The old zero, added once from each side*, sends each of the four to the old one of its pole (`addAtInf_addAtZero_ends`). One side alone does not do this: it
+    fixes both ends of the other pole.
+  - *Never entered.* No step ends at the new zero (`addAtZero_ne`), and read from infinity none ends at the new infinity
+    (`addAtInf_ne`). This does not follow from the fixed points; it comes from `add_eq_zero_iff`.
 
 `Reading:` start a run of § II at the new zero. Before its first step it is at the new zero; after that it is in `R` for good
 (`ne_zero_of_reach`), and the zero it can come back to is the old one. For such a run `b` records whether a step has been taken,
-one bit, and not how many. `b` is defined on the four ends only.
+one bit, and not how many. `b` is defined on the four ends only. The infinities have the same reading, for runs of steps read
+from infinity (§ V). For `0` of `R` not in `S` the four are distinct, and `p` and `b` are two separate marks: the reciprocal changes
+`p` and keeps `b`, and the round trips keep `p`.
 
 `Reading:` the four elements of § IV are not the four corners of `ZeroParadox/Valuation/PoleCorners.lean`. Those are the four
-maps from `Pole` to itself; these are four points.
+maps from `Pole` to itself; these are four points. There is a dictionary between the two (an `example` of § V): an old end goes to a
+constant map, a new end to one that can be undone. It is no evidence of a further link: any four points with a map that is its own inverse and fixes none, and
+a second map, commuting with it, that is its own square and has two values, match the same way (an `example` beside it).
 
 ## Controls
 
 - The ring alone: with the same steps on `R`, `NonDegenerateAt` holds nowhere (the `example` after `nonDegenerateAt_iff`).
 - The new zero is reached by multiplying by it: `x * 0 = 0` in `WithZero R`. The multipliers in § II are elements of `R`.
+- The wheel of fractions of `R` itself: there zero is entered, `[-1, 1] + [1, 1] = [0, 1]` (an `example` in § V).
+- Adding the new zero, which is not an element of `R`, moves nothing (an `example` in § V).
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -74,6 +92,12 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   infinities; Corollary 684.137 is `merge_eq_zero_iff` for commutative `R`. AI-produced, and it says that no human has checked
   the results. § IV here takes a commutative semiring and a submonoid, works in the wheel, where the map keeps sums, products and
   reciprocals, and computes the fibres over the poles and over `0·/0` there.
+- § V. That adding fixes the infinities is one line from Carlström's axiom (4), 2001:11, printed p. 5. That `x + (-1)x` is an additive
+  idempotent is in the proof of Proposition 4.3 of arXiv:2411.12318, p. 7. The carrying of fixed points is Mathlib's `Function.IsFixedPt.map`. Over a field with a
+  new zero, on the projective line, Corollary 684.323 of the chapter above has that a nonzero translation is not an automorphism. With one zero
+  and one infinity, over `ℚ_[2]`, the step `addAtInf a` is `rLens (-a)` of `ZeroParadox/Valuation/RiemannSphere.lean`, the lower unipotent; that
+  name fits here only by analogy, since `addAtInf a` is not onto (`addAtInf_ne`).
+- The dictionary with the maps of `Pole`. On two states every map is a permutation or a reset: K.-H. Zimmermann, arXiv:2010.16235, p. 22.
 - Two zeros with a reciprocal each, in a different arithmetic: L. S. Aouadene, "Mathematics from Observation: RA, KA, Two Zeros
   and the Emergence of Objects", version 1.0, 2026, doi:10.5281/zenodo.25536876, Theorem 3.6, p. 7. There the
   zeros are `+0` and `−0`, their reciprocals are two elements, and a
@@ -86,3 +110,6 @@ the poles of `R`'s wheel. The projective-line form is known (Sources). Searched
 as follows: this corpus; the pinned Mathlib; local papers; theoremsearch, informal and formal phrasings; GitHub code search for Lean,
 Rocq, Agda and Isabelle; pinned public repositories; the Metamath databases set.mm and iset.mm; Reservoir; the open web; the works
 citing Carlström's 2004 journal version, as OpenAlex lists them, by title. A null result says nothing about what exists.
+
+Not located as of 2026-12-29, over the same places: the statements of § V on the wheel, and their halves at the infinities. The facts they rest on
+are known (Sources).
