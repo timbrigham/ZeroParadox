@@ -104,7 +104,8 @@ algebraic elements of plane Cremona groups are bounded", arXiv:2307.01334 (v2), 
 the uniform form: a homeomorphism `a` of a Hausdorff space `P` fixing `p` and `q`, such that for any
 disjoint open `U ∋ p` and `V ∋ q` there is `n` with `aⁿ(P ∖ V) ⊂ U` and `a⁻ⁿ(P ∖ U) ⊂ V`. No
 statement in § VI is the uniform form; for multipliers it is `scale_north_south_iff`
-(`ZeroParadox/Multihomed/ContractingMultiplierConj.lean`). Mathlib, searched 2026-11-22: a case-insensitive grep of the
+(`ZeroParadox/Multihomed/ContractingMultiplierConj.lean`), over any normed field, so without asking for a Hausdorff space;
+Definition 4.8 itself, for compact closed balls and `‖c‖ < 1`, is an `example` after `scale_south_north_iff` there. Mathlib, searched 2026-11-22: a case-insensitive grep of the
 pinned `Mathlib/Dynamics` for `attractor`, `repeller`, `attracting`, `repelling`, `north-south` (any
 separator), `basin`, `sink` and `source`, and of all of the pinned `Mathlib` for `north-south`,
 `attractor` and `repeller`. No attractor, repeller or north–south notion was located as of

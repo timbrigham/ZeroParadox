@@ -54,8 +54,8 @@ fractions (printed p. 22; for rings, pp. 4-5), formalized as `instWheel` (`ZeroP
 - In ZFC⁻ + AFA: the Quine atom `⊥ = {⊥}` is admitted as the unique x with x = {x} (Aczel 1988, p. 19)
 - In wheel theory: /0 is a first-class defined element — the 0/∞ exchange is a defined operation
 
-**The gap:** the construction uses a semiring structure, which the current ZP typeclasses do not carry.
-`WheelValuationStructure` (§VII) is the intended bridge, and §VII-b is the NO-GO gauge showing it is
+**The gap:** the construction uses a semiring structure, which `ZPSemilattice` and `ValuationStructure` do not carry.
+`WheelValuationStructure` (§VII), which assumes a commutative ring, is the intended bridge, and §VII-b is the NO-GO gauge showing it is
 degenerately inhabited and so constrains nothing on its own. See §VIII for the full status.
 
 This file:

@@ -113,8 +113,8 @@ theorem step_coe (x : WithZero R) (b : R) : (addAny R).step x b := by
   | coe a => exact ⟨-a + b, by rw [withZero_coe_add, add_neg_cancel_left]⟩
 
 /-- `Statement:` the new zero steps to a point other than itself. -/
-theorem leavesAt_zero : (addAny R).LeavesAt 0 :=
-  ⟨oldZero R, step_coe 0 0, WithZero.coe_ne_zero⟩
+theorem leavesAt_zero {R : Type*} [Add R] [Nonempty R] : (addAny R).LeavesAt 0 :=
+  ‹Nonempty R›.elim fun a => ⟨a, ⟨a, (zero_add _).symm⟩, WithZero.coe_ne_zero⟩
 
 /-- `Statement:` with the arrow reversed, the new zero has no step. -/
 theorem reverse_noStepAt_zero {R : Type*} [Add R] : (addAny R).reverse.NoStepAt 0 := fun b h => not_step_zero b h
@@ -160,13 +160,11 @@ section Closeness
     continuous at `a` iff `a` is isolated. No algebra is used. -/
 theorem continuousAt_iff_nhdsNE_eq_bot {X : Type*} [TopologicalSpace X] [T2Space X] {f : X → X} {a : X}
     (ha : f a ≠ a) (hf : ∀ x, x ≠ a → f x = x) : ContinuousAt f a ↔ 𝓝[≠] a = ⊥ := by
-  refine ⟨fun hc => by_contra fun hne => ?_, fun h => ?_⟩
+  refine ⟨fun hc => by_contra fun hne => ?_, fun h => continuousAt_of_not_accPt_top fun hA => ?_⟩
   · have : (𝓝[≠] a).NeBot := ⟨hne⟩
-    have h2 : Tendsto f (𝓝[≠] a) (𝓝 a) := (tendsto_id.mono_left nhdsWithin_le_nhds).congr'
-      (eventually_nhdsWithin_of_forall fun x hx => (hf x hx).symm)
-    exact ha (tendsto_nhds_unique (hc.mono_left nhdsWithin_le_nhds) h2)
-  · have : 𝓝 a = pure a := by rw [← nhdsNE_sup_pure, h, bot_sup_eq]
-    rw [ContinuousAt, this]; exact tendsto_pure_nhds f a
+    exact ha ((hc.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE continuousAt_id).1
+      (eventually_nhdsWithin_of_forall hf)).eq_of_nhds
+  · rw [AccPt, h, bot_inf_eq] at hA; exact hA.ne rfl
 
 -- Statement: CONTROL, Hausdorff is used: on `ℤ` with the cofinite topology, which is T1, moving `0` to
 -- `1` and fixing the rest is continuous at `0`, and `0` is not isolated.
@@ -203,14 +201,14 @@ theorem nhdsNE_zero_eq_bot {M : Type*} [AddZeroClass M] [TopologicalSpace M] [T2
 variable {R : Type*} [AddZeroClass R]
 
 /-- `Statement:` in a Hausdorff topology on `WithZero R` in which adding the old zero is continuous at
-    the new zero, no sequence of elements of `R` tends to the new zero. -/
+    the new zero, no family of elements of `R` tends to the new zero, along any filter but `⊥`. -/
 theorem not_tendsto_zero [TopologicalSpace (WithZero R)] [T2Space (WithZero R)]
-    (hc : ContinuousAt (fun x : WithZero R => x + oldZero R) 0) (u : ℕ → R) :
-    ¬ Tendsto (fun n => (u n : WithZero R)) atTop (𝓝 0) := fun h => by
-  have h' : Tendsto (fun n => (u n : WithZero R)) atTop (𝓝[≠] 0) :=
+    (hc : ContinuousAt (fun x : WithZero R => x + oldZero R) 0) {ι : Type*} {l : Filter ι} [l.NeBot]
+    (u : ι → R) : ¬ Tendsto (fun n => (u n : WithZero R)) l (𝓝 0) := fun h => by
+  have h' : Tendsto (fun n => (u n : WithZero R)) l (𝓝[≠] 0) :=
     tendsto_nhdsWithin_iff.2 ⟨h, .of_forall fun _ => WithZero.coe_ne_zero⟩
   rw [nhdsNE_zero_eq_bot WithZero.coe_ne_zero (fun _ => add_oldZero) hc] at h'
-  exact (map_neBot (f := atTop) (m := fun n => (u n : WithZero R))).ne (le_bot_iff.1 h')
+  exact (map_neBot (f := l) (m := fun n => (u n : WithZero R))).ne (le_bot_iff.1 h')
 
 /-- `Statement:` for every Hausdorff topology on `R` some Hausdorff topology on `WithZero R` makes
     adding the old zero continuous and `R → WithZero R` an open embedding; so in it a sequence of `R`
@@ -292,15 +290,15 @@ variable {R : Type*} [CommSemiring R] {S : Submonoid R}
 local instance withZeroCommSemiring (R : Type*) [CommSemiring R] : CommSemiring (WithZero R) :=
   { (inferInstance : Semiring (WithZero R)) with mul_comm := mul_comm }
 
-/-- `Statement:` the nonzero elements of a commutative domain `R`, as a submonoid of `R`. -/
-def nz (R : Type*) [CommRing R] [IsDomain R] : Submonoid R where
+/-- `Statement:` the nonzero elements of a nontrivial commutative semiring `R` in which a product is
+    `0` only if a factor is, as a submonoid of `R`. -/
+def nz (R : Type*) [CommSemiring R] [NoZeroDivisors R] [Nontrivial R] : Submonoid R where
   carrier := {a | a ≠ 0}
   one_mem' := one_ne_zero
   mul_mem' := mul_ne_zero
 
--- Statement: `nz R` meets both conditions used below on a submonoid `S` of `R`.
-example (R : Type*) [CommRing R] [IsDomain R] : 0 ∉ nz R ∧ nz R ≤ nonZeroDivisors R :=
-  ⟨fun h => h rfl, fun _ h => mem_nonZeroDivisors_of_ne_zero h⟩
+-- Statement: `nz R` meets the condition used below on a submonoid `S` of `R`.
+example (R : Type*) [CommSemiring R] [NoZeroDivisors R] [Nontrivial R] : 0 ∉ nz R := fun h => h rfl
 
 /-- `Statement:` a submonoid `S` of `R`, as a submonoid of `WithZero R`; the new zero is not in it, and
     the old zero is in it only if `0` of `R` is in `S`. -/
@@ -375,11 +373,14 @@ theorem ends_injective : Function.Injective (ends S) ↔ 0 ∉ S := by
       | exact absurd ((mk_eq_zero_iff h).2.1 rfl) o
       | exact absurd ((mk_eq_zero_iff h).2.2 rfl) o
 
-/-- `Statement:` for `S` made of non-zero-divisors of a nontrivial `R`, over each pole of the wheel of
-    `R` lie exactly two elements, its two copies. -/
-theorem mergeW_eq_pole_iff [Nontrivial R] (hS : S ≤ nonZeroDivisors R) (p : Pole)
-    (x : WheelFrac (nzW S)) :
-    mergeW S x = pole S p ↔ x = ends S (p, false) ∨ x = ends S (p, true) := by
+/-- `Statement:` over each pole of the wheel of `R` lie its two copies and nothing else, iff `0` of `R`
+    is not in `S`. -/
+theorem mergeW_eq_pole_iff :
+    (∀ (p : Pole) (x : WheelFrac (nzW S)),
+      mergeW S x = pole S p ↔ x = ends S (p, false) ∨ x = ends S (p, true)) ↔ 0 ∉ S := by
+  refine ⟨fun h h0 => ?_, fun h0 p x => ?_⟩
+  · have hm : mergeW S (mk _ (0, 0)) = pole S .zero := Quotient.sound ⟨0, h0, 0, h0, by simp, by simp⟩
+    rcases (h _ _).1 hm with h | h <;> exact one_ne_zero ((mk_eq_zero_iff h).2.1 rfl)
   have hz : ∀ x : WheelFrac (nzW S), mergeW S x = pole S .zero →
       x = ends S (.zero, false) ∨ x = ends S (.zero, true) := by
     intro x
@@ -388,21 +389,20 @@ theorem mergeW_eq_pole_iff [Nontrivial R] (hS : S ≤ nonZeroDivisors R) (p : Po
       obtain ⟨x, y⟩ := p
       intro h
       obtain ⟨a, ha, b, hb, h1, h2⟩ := Quotient.exact h
-      have h1 : a * merge R x = b * 0 := h1
-      have h2 : a * merge R y = b * 1 := h2
+      replace h1 : a * merge R x = b * 0 := h1
+      replace h2 : a * merge R y = b * 1 := h2
       rw [mul_zero] at h1
       rw [mul_one] at h2
-      have hx := (merge_eq_zero_iff x).1 ((mem_nonZeroDivisors_iff_left.1 (hS ha)) _ h1)
       induction y using WithZero.recZeroCoe with
       | zero =>
         have hb0 : b = 0 := by rw [← h2, map_zero, mul_zero]
-        exact absurd (hS (hb0 ▸ hb)) zero_notMem_nonZeroDivisors
+        exact absurd (hb0 ▸ hb) h0
       | coe d =>
         have e2 : (a : WithZero R) * d = b * 1 := by rw [mul_one]; exact congrArg _ h2
-        rcases hx with rfl | rfl
-        · exact .inl (Quotient.sound ⟨a, ⟨a, ha, rfl⟩, b, ⟨b, hb, rfl⟩, by simp, e2⟩)
-        · exact .inr (Quotient.sound ⟨a, ⟨a, ha, rfl⟩, b, ⟨b, hb, rfl⟩,
-            congrArg ((↑) : R → WithZero R) (show a * 0 = b * 0 by simp), e2⟩)
+        induction x using WithZero.recZeroCoe with
+        | zero => exact .inl (Quotient.sound ⟨a, ⟨a, ha, rfl⟩, b, ⟨b, hb, rfl⟩, by simp, e2⟩)
+        | coe r => exact .inr (Quotient.sound ⟨a, ⟨a, ha, rfl⟩, b, ⟨b, hb, rfl⟩,
+            congrArg ((↑) : R → WithZero R) (show a * r = b * 0 by rw [mul_zero]; exact h1), e2⟩)
   constructor
   · cases p with
     | zero => exact hz x
@@ -416,9 +416,9 @@ theorem mergeW_eq_pole_iff [Nontrivial R] (hS : S ≤ nonZeroDivisors R) (p : Po
         · rw [← Wheel.winv_winv x, h, winv_ends]; rfl
   · rintro (rfl | rfl) <;> exact mergeW_ends _ _
 
--- Statement: for `S` made of non-zero-divisors, over `0·/0` lie exactly four elements, the classes
--- `[x, y]` with `x` and `y` each one of the two zeros; they are distinct for every `S`.
-example (hS : S ≤ nonZeroDivisors R) (z : WheelFrac (nzW S)) :
+-- Statement: for every `R` and `S`, `0` in `S` included, over `0·/0` lie exactly four elements, the
+-- classes `[x, y]` with `x` and `y` each one of the two zeros; they are pairwise distinct.
+example (z : WheelFrac (nzW S)) :
     (mergeW S z = wheelBot ↔ z ∈ [mk (nzW S) (0, 0), mk _ (0, oldZero R), mk _ (oldZero R, 0),
       mk _ (oldZero R, oldZero R)]) ∧
     [mk (nzW S) (0, 0), mk _ (0, oldZero R), mk _ (oldZero R, 0),
@@ -438,13 +438,20 @@ example (hS : S ≤ nonZeroDivisors R) (z : WheelFrac (nzW S)) :
       obtain ⟨x, y⟩ := p
       intro h
       obtain ⟨a, ha, b, hb, h1, h2⟩ := Quotient.exact h
-      have h1 : a * merge R x = b * 0 := h1
-      have h2 : a * merge R y = b * 0 := h2
+      replace h1 : a * merge R x = b * 0 := h1
+      replace h2 : a * merge R y = b * 0 := h2
       rw [mul_zero] at h1 h2
-      have hx := (merge_eq_zero_iff x).1 ((mem_nonZeroDivisors_iff_left.1 (hS ha)) _ h1)
-      have hy := (merge_eq_zero_iff y).1 ((mem_nonZeroDivisors_iff_left.1 (hS ha)) _ h2)
-      rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
-      exacts [.inl rfl, .inr (.inl rfl), .inr (.inr (.inl rfl)), .inr (.inr (.inr rfl))]
+      have k : ∀ w : WithZero R, a * merge R w = 0 → w = 0 ∨ (a : WithZero R) * w = a * oldZero R := by
+        intro w hw
+        induction w using WithZero.recZeroCoe with
+        | zero => exact .inl rfl
+        | coe r =>
+          exact .inr (congrArg ((↑) : R → WithZero R) (show a * r = a * 0 by rw [mul_zero]; exact hw))
+      have s : ∀ {u v : WithZero R}, (a : WithZero R) * x = a * u → (a : WithZero R) * y = a * v →
+          mk (nzW S) (x, y) = mk _ (u, v) := fun h h' =>
+        Quotient.sound ⟨a, ⟨a, ha, rfl⟩, a, ⟨a, ha, rfl⟩, h, h'⟩
+      rcases k x h1 with rfl | hx <;> rcases k y h2 with rfl | hy
+      exacts [.inl rfl, .inr (.inl (s rfl hy)), .inr (.inr (.inl (s hx rfl))), .inr (.inr (.inr (s hx hy)))]
   · rw [hb]
     rintro (rfl | rfl | rfl | rfl) <;> rfl
 

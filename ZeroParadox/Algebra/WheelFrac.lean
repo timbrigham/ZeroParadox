@@ -12,7 +12,7 @@ A ZP-J wheel sub-file. See the Engineer's Take in `ZeroParadox/Algebra/Wheel.lea
 ---
 
 ## Formal Overview
-`⊙_S A = (A × A) / ≡_S`, giving `/0 = ∞` and `0·/0 = ⊥` with `∞ ≠ ⊥` — the wheel, not the meadow,
+`⊙_S A = (A × A) / ≡_S`, giving `/0 = ∞` and `0·/0 = ⊥`, with `∞ ≠ ⊥` when `0 ∉ S` — the wheel, not the meadow,
 with the infinite element /0 and the absorbing element 0·/0 kept apart. **Status: complete**, `sorry`-free, every `Wheel` axiom; `instWheel` and
 `inf_ne_bot` are `Classical.choice`-free (`[propext, Quot.sound]`). Construction and argument: `ZeroParadox/Algebra/WheelFrac.md`.
 -/

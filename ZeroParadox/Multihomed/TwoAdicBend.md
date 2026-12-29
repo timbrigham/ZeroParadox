@@ -71,7 +71,7 @@ equates a point of one with a point of another.
   (`padic_two_poles`, `‖2‖ < 1` in `ℚ_[2]`), with the attracting and repelling roles of `0` and `∞`
   exchanged between the two. Controls: `scale_control_one` (`×1`) and `scale_control_rotation`
   (`×i`). For `d ≠ 1` the fixed points of `lmScale d` are exactly `0` of `K` and `∞` of
-  `OnePoint K` (`scale_isFixedPt_iff`), and so are the landings of its limit motion
+  `OnePoint K` (`scale_isFixedPt_iff`, over any normed field), and so are the landings of its limit motion
   (`scale_isLanding_iff`); for `d ≠ 1` with `d ^ n = 1`, `0 < n`, the limit retraction has a value
   at `x` only when `x` is one of those two points, and that value is `x` itself
   (`scale_mem_limitRetraction_of_periodic`, from `bend_mem_limitRetraction_of_periodic`).
@@ -135,7 +135,7 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   `ℚ_5`. It and `orderOf_toZMod_eq_of_germ` do not agree on that pair (`q5_no_germ_two_four`).
   `q5_no_germ_two_four` agrees with their statement that `L_2` and `L_4` are not lipeomorphically equivalent, and implies it, a
   lipeomorphic equivalence being a homeomorphic one. Proposition 7.1, for one prime and without its exponent, is
-  `contraction_conj_iff`, above. No correction located
+  the "if" half of `contraction_conj_iff`, above. Their root-of-unity statement is not proved here. No correction located
   as of 2026-12-25, searched as follows: the arXiv listing (v1 only); OpenAlex, for a journal version
   and for the titles of citing works. The null is uninformative.
 - A. H. Fan and Y. Fares, "Minimal subsystems of affine dynamics on local fields", Arch. Math. 96 (2011), 423–434,

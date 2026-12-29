@@ -16,7 +16,7 @@ Carlström, source-verified: `⊙_S A = (A × A) / ≡_S`, where
   `(x,y) ≡_S (x',y')  ⟺  ∃ s s' ∈ S,  s·x = s'·x'  ∧  s·y = s'·y'`,
 
 with `0 = [0,1]`, `1 = [1,1]`, `[x,y] + [x',y'] = [x·y' + x'·y, y·y']`, `[x,y]·[x',y'] = [x·x', y·y']`,
-and `/[x,y] = [y,x]`. Then `/0 = [1,0] = ∞`, `0·/0 = [0,0] = ⊥`, with `∞ ≠ ⊥` (the wheel, not the
+and `/[x,y] = [y,x]`. Then `/0 = [1,0] = ∞`, `0·/0 = [0,0] = ⊥`, with `∞ ≠ ⊥` when `0 ∉ S` (the wheel, not the
 meadow): the 0/∞ exchange and the absorbing element, the objects `ZeroParadox/Algebra/Wheel.lean`'s
 Formal Overview names.
 
@@ -70,8 +70,9 @@ statement off a shared hypothesis. Do not present the collapse as a framework fi
 
 His remark that *"Clearly, 0 can't be inverted unless 0 ∈ S, but if that is the case, then ∼_S is the
 improper relation, so that `A × S/ ∼_S` is trivial"* (PDF p. 6, printed p. 4) is the
-source of the condition `0 ∉ S` in `wheelFrac_fork_open` and `inf_ne_bot`, which here is necessary and
-sufficient. Two points on that quotation. It is stated there of the
+source of the condition `0 ∉ S` in `wheelFrac_fork_open` and `inf_ne_bot`. He also has it (printed p. 5,
+quoted next) as necessary for any two elements to differ, and as sufficient for `[0,0] ≠ [0,1]`; for the pairs of these two theorems, sufficiency is
+proved here. Two points on that quotation. It is stated there of the
 *ordinary* ring of fractions `A × S/∼_S` — the object named inside the quote — with the corresponding
 **wheel** statement a separate sentence (PDF p. 7, printed p. 5): *"unless 0 ∈ S, but then ≡_S is
 improper and `⊙_S A` is trivial"* — where what is improper is again a RELATION, the wheel congruence
@@ -90,8 +91,8 @@ Another Lean development of wheels, after Carlström 2004:
 [YanYablonovskiy/AlgebraicWheelTheory](https://github.com/YanYablonovskiy/AlgebraicWheelTheory)
 at commit `abf216a066284cb64591a36632a5cc1d35dc9454`, `AlgebraicWheelTheory/Basic.lean`, read, not built. It defines a class `Wheel`
 (an additive and a multiplicative commutative monoid with a unary division), shows that several collapses are equivalent to
-triviality (`triv_tfae`), and builds, inside a wheel, the semiring of the elements `x` with `0 * x = 0`, a commutative group,
-and modules over a wheel. The wheel of fractions is not in that file.
+triviality (`triv_tfae`), and builds, inside a wheel, the semiring of the elements `x` with `0 * x = 0` and a commutative group. For
+modules over a wheel it declares a class, `WheelModule`, and builds none. The wheel of fractions is not in that file.
 
 ## Standard names for what is written by hand
 
@@ -116,15 +117,12 @@ which is the source actually read; **the deck** credits Kalman 1958 (slide 3) an
 originals before citing them directly. Searched 2026-08-02: no prior art located for the bare
 `InvolutiveFork` abstraction standing alone, nor for the μ/ν-versus-2-cycle contrast.
 
-## The collapsed side, and why it needed an inhabitant (2026-09-13)
+## The collapsed side
 
-Until this date `InvolutiveFork` had a witness for exactly one of its two states. `wheelFork_not_collapsed`
-inhabits the OPEN side; nothing inhabited the COLLAPSED one, so `fixed_pole_forces_collapse` had **no
-witness for its own hypothesis** and could have been true vacuously for all the corpus showed. The
-project's rule is to build a witness on both sides; the gap survived because the open side's docstring
-defends non-vacuity convincingly and one pole reads as enough.
+`InvolutiveFork` has a witness for each of its two states. `wheelFork_not_collapsed` inhabits the OPEN side. An
+`example` over any `GroupWithZero` inhabits the COLLAPSED one, so the hypothesis of `fixed_pole_forces_collapse` can be met.
 
-Mathlib supplies the missing one and no construction is needed. `inv_zero` — the junk-value convention
+Mathlib supplies the collapsed witness and no construction is needed. `inv_zero` — the junk-value convention
 `(0 : G)⁻¹ = 0` on any `GroupWithZero` — **is** the fixed-pole condition, and `inv_inv` is the involution
 law. So the example takes `dual := Inv.inv`, `pole₀ := 0`, and discharges `Collapsed` by `inv_zero`.
 

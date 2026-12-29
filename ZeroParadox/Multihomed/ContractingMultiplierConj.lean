@@ -1,4 +1,4 @@
--- for nonzero `c`, `d` in `ℚ_[p]` with `‖c‖ < 1`, `x ↦ c x` and `x ↦ d x` are conjugate by a homeomorphism of `ℚ_[p]` iff `‖d‖ < 1`, and by a local homeomorphism at `0` under the same condition: a formal proof of known results of Jenkins and Spallone, arXiv:1011.2451v1, the "if" half Proposition 7.1 for one prime and without its growth exponent, the "only if" half contained in their class statement for germs at `0` (p. 1); the expanding case; on `OnePoint ℚ_[p]`, one class off norm 1; the contrast with norm 1 at `p = 5`; on `OnePoint K`, any normed field `K`, north-south dynamics off norm 1 (known: Lonjou, Przytycki, Urech, arXiv:2307.01334v2, p. 11).
+-- for nonzero `c`, `d` in `ℚ_[p]` with `‖c‖ < 1`, `x ↦ c x` and `x ↦ d x` are conjugate by a homeomorphism of `ℚ_[p]` iff `‖d‖ < 1`, and by a local homeomorphism at `0` under the same condition: a formal proof of known results of Jenkins and Spallone, arXiv:1011.2451v1, the "if" half Proposition 7.1 for one prime and without its growth exponent, the "only if" half contained in their class statement for germs at `0` (p. 1); the expanding case; on `OnePoint ℚ_[p]`, one class off norm 1; the contrast with norm 1 at `p = 5`; on `OnePoint K`, any normed field `K`, north-south dynamics off norm 1 (known on the projective line, which `OnePoint K` is when the closed balls of `K` are compact: Lonjou, Przytycki, Urech, arXiv:2307.01334v2, p. 11).
 import ZeroParadox.Multihomed.UnitMultiplierConj
 import Mathlib.Tactic
 
@@ -264,16 +264,27 @@ theorem contraction_conj_iff {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) (h : 
   show f (e.symm _) = _ * f (e.symm x)
   rw [← hf]; congr 1; rw [e.symm_apply_eq, he, e.apply_symm_apply]
 
--- Statement: CONTROL, both nonzero hypotheses are used: with `c = 0`, or with `d = 0`, the norm
--- condition on the other side does not give a conjugacy.
-example : (¬ ∃ e : ℚ_[p] ≃ₜ ℚ_[p], ∀ x, e (0 * x) = p * e x) ∧
-    ¬ ∃ e : ℚ_[p] ≃ₜ ℚ_[p], ∀ x, e (p * x) = 0 * e x := by
-  have hp := natCast_prime_ne_zero (p := p)
-  refine ⟨fun ⟨e, he⟩ => ?_, fun ⟨e, he⟩ => ?_⟩
-  · have h := (he 0).symm.trans ((by simp : e (0 * 0) = e (0 * 1)).trans (he 1))
-    exact zero_ne_one (e.injective (mul_left_cancel₀ hp h))
-  · have h := e.injective ((he 0).trans ((by simp : 0 * e 0 = 0 * e 1).trans (he 1).symm))
-    exact hp (by simpa using h.symm)
+-- Statement: CONTROL, both nonzero hypotheses are used, here and in `germ_contraction_conj_iff`: with
+-- exactly one of `c`, `d` equal to `0`, no local homeomorphism at `0` carries `×c` to `×d` near `0`, so
+-- no homeomorphism of `ℚ_[p]` carries `×c` to `×d`.
+example {c d : ℚ_[p]} (h : c = 0 ∧ d ≠ 0 ∨ c ≠ 0 ∧ d = 0) :
+    (¬ ∃ e : OpenPartialHomeomorph ℚ_[p] ℚ_[p], 0 ∈ e.source ∧ ∀ᶠ z in 𝓝 0, e (c * z) = d * e z) ∧
+      ¬ ∃ e : ℚ_[p] ≃ₜ ℚ_[p], ∀ x, e (c * x) = d * e x := by
+  refine (fun hg => ⟨hg, fun ⟨e, he⟩ => hg ⟨e.toOpenPartialHomeomorph, trivial, .of_forall he⟩⟩) ?_
+  rintro ⟨e, h0, he⟩
+  refine frequently_ne_of_injOn (e.open_source.mem_nhds h0) e.injOn ?_
+  have h1 := he.self_of_nhds
+  rw [mul_zero] at h1
+  rcases h with ⟨rfl, hd⟩ | ⟨hc, rfl⟩
+  · filter_upwards [he] with z hz
+    rw [zero_mul, h1] at hz
+    exact not_not.2 (mul_left_cancel₀ hd hz).symm
+  · have hm : Tendsto (fun z : ℚ_[p] => c⁻¹ * z) (𝓝 0) (𝓝 0) := by
+      simpa using (continuous_const_mul c⁻¹).tendsto 0
+    filter_upwards [hm.eventually he] with z hz
+    rw [mul_inv_cancel_left₀ hc, zero_mul] at hz
+    rw [zero_mul] at h1
+    exact not_not.2 (hz.trans h1.symm)
 
 /-- `Statement:` the other direction of the motion: for `1 < ‖c‖` and any `d`, `x ↦ c x` and
     `x ↦ d x` are conjugate by a homeomorphism of `ℚ_[p]` iff `1 < ‖d‖`. -/
@@ -308,29 +319,50 @@ theorem germ_contraction_conj_iff {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠ 0) 
   obtain ⟨e, he⟩ := (contraction_conj_iff hc hd h).2 h'
   exact ⟨e.toOpenPartialHomeomorph, trivial, .of_forall he⟩
 
-/-- `Statement:` a map with `h (c z) = d (h z)` near `0` has `h (c⁻¹ z) = d⁻¹ (h z)` near `0`, for any
-    `c` and `d`, with Lean's `0⁻¹ = 0`. -/
-theorem eventually_semiconj_inv {K L : Type*} [NormedField K] [Field L] {c : K} {d : L} {h : K → L}
-    (H : ∀ᶠ z in 𝓝 0, h (c * z) = d * h z) : ∀ᶠ z in 𝓝 0, h (c⁻¹ * z) = d⁻¹ * h z := by
-  have hm : Tendsto (fun z : K => c⁻¹ * z) (𝓝 0) (𝓝 0) := by
-    simpa using (continuous_const_mul c⁻¹).tendsto (0 : K)
+/-- `Statement:` a map with `h (c • z) = d • h z` near `0` has `h (c⁻¹ • z) = d⁻¹ • h z` near `0`, for
+    any `c` and `d`, with Lean's `0⁻¹ = 0`. -/
+theorem eventually_semiconj_inv {K L E F : Type*} [NormedField K] [Field L] [NormedAddCommGroup E]
+    [NormedSpace K E] [AddCommGroup F] [Module L F] {c : K} {d : L} {h : E → F}
+    (H : ∀ᶠ z in 𝓝 0, h (c • z) = d • h z) : ∀ᶠ z in 𝓝 0, h (c⁻¹ • z) = d⁻¹ • h z := by
+  have hm : Tendsto (fun z : E => c⁻¹ • z) (𝓝 0) (𝓝 0) := by
+    simpa using (continuous_const_smul c⁻¹).tendsto (0 : E)
   by_cases hc : c = 0
   · have h0 := H.self_of_nhds
     subst hc
     filter_upwards [H] with z hz
-    rw [mul_zero] at h0
-    rw [zero_mul] at hz
-    rw [inv_zero, zero_mul]
+    rw [smul_zero] at h0
+    rw [zero_smul] at hz
+    rw [inv_zero, zero_smul]
     by_cases hd : d = 0
-    · rw [h0, hd, inv_zero, zero_mul, zero_mul]
-    · rw [eq_inv_mul_iff_mul_eq₀ hd, ← h0]; exact mul_left_cancel₀ hd (h0.symm.trans hz)
+    · rw [h0, hd, inv_zero, zero_smul, zero_smul]
+    · rw [← smul_right_injective F hd (h0.symm.trans hz), eq_inv_smul_iff₀ hd]; exact h0.symm
   by_cases hd : d = 0
   · filter_upwards [(hm.comp hm).eventually H] with z hz
-    simp only [Function.comp_apply, mul_inv_cancel_left₀ hc] at hz
-    rw [hz, hd, inv_zero, zero_mul, zero_mul]
+    simp only [Function.comp_apply, smul_inv_smul₀ hc] at hz
+    rw [hz, hd, inv_zero, zero_smul, zero_smul]
   · filter_upwards [hm.eventually H] with z hz
-    rw [mul_inv_cancel_left₀ hc] at hz
-    rw [hz, inv_mul_cancel_left₀ hd]
+    rw [smul_inv_smul₀ hc] at hz
+    rw [hz, inv_smul_smul₀ hd]
+
+-- Statement: the expanding companion of `norm_lt_one_of_semiconj`, for the same maps `e`: `1 < ‖c‖` gives
+-- `1 < ‖d‖`; in particular `d ≠ 0`.
+example {K L E F : Type*} [NormedField K] [NormedField L] [NormedAddCommGroup E] [NormedSpace K E]
+    [NormedAddCommGroup F] [NormedSpace L F] {c : K} {d : L} {e : E → F} (he0 : ContinuousAt e 0)
+    (hne : ∃ᶠ x in 𝓝 0, e x ≠ e 0) (he : ∀ᶠ x in 𝓝 0, e (c • x) = d • e x) (hc : 1 < ‖c‖) :
+    1 < ‖d‖ := by
+  have hd : d ≠ 0 := by
+    rintro rfl
+    refine hne ?_
+    have h0 := he.self_of_nhds
+    have hm : Tendsto (fun z : E => c⁻¹ • z) (𝓝 0) (𝓝 0) := by
+      simpa using (continuous_const_smul c⁻¹).tendsto (0 : E)
+    filter_upwards [hm.eventually he] with z hz
+    rw [smul_inv_smul₀ (norm_pos_iff.1 (one_pos.trans hc)), zero_smul] at hz
+    rw [smul_zero, zero_smul] at h0
+    exact not_not.2 (hz.trans h0.symm)
+  have h1 := norm_lt_one_of_semiconj he0 hne (eventually_semiconj_inv he)
+    (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ hc)
+  rwa [norm_inv, inv_lt_one₀ (norm_pos_iff.2 hd)] at h1
 
 /-- `Statement:` the germ form at `0` of `ℚ_[p]` for `1 < ‖c‖` and any `d`: such a local homeomorphism
     exists iff `1 < ‖d‖`. -/
@@ -350,7 +382,7 @@ theorem germ_expansion_conj_iff {c d : ℚ_[p]} (h : 1 < ‖c‖) :
       exact hz ((mul_eq_zero.1 (e.injOn h2 h0 (h1.trans h3.symm))).resolve_left
         (norm_pos_iff.1 (one_pos.trans h)))
     have h1 := norm_lt_one_of_semiconj (c := c⁻¹) (d := d⁻¹) (e.continuousAt h0)
-      (frequently_ne_of_injOn (e.open_source.mem_nhds h0) e.injOn) (eventually_semiconj_inv he) hc
+      (frequently_ne_of_injOn (e.open_source.mem_nhds h0) e.injOn) (eventually_semiconj_inv (c := c) (d := d) he) hc
     rwa [norm_inv, inv_lt_one₀ (norm_pos_iff.2 hd)] at h1
   · obtain ⟨e, he⟩ := (expansion_conj_iff h).2 h'
     exact ⟨e.toOpenPartialHomeomorph, trivial, .of_forall he⟩
@@ -385,17 +417,18 @@ theorem homeoIso_padic_of_norm_ne_one {c d : ℚ_[p]} (hc : c ≠ 0) (hd : d ≠
       (limitMotion (lmScale d hd) (lmScale d hd).continuous)) :=
   scaleConj_homeoIso (scaleConj_padic_of_norm_ne_one hc hd hc1 hd1)
 
-/-- `Statement:` if some homeomorphism of `OnePoint K` sends `0` of `K` to `∞`, the closed balls of `K`
-    are compact, over any normed field `K`. -/
-theorem properSpace_of_homeo_zero_infty {K : Type*} [NormedField K]
-    {e : OnePoint K ≃ₜ OnePoint K} (h : e (OnePoint.some 0) = OnePoint.infty) : ProperSpace K := by
+/-- `Statement:` if some homeomorphism of `OnePoint K` sends a point of `K`, `0` for one, to `∞`, the
+    closed balls of `K` are compact, over any normed field `K`. -/
+theorem properSpace_of_homeo_zero_infty {K : Type*} [NormedField K] {a : K}
+    {e : OnePoint K ≃ₜ OnePoint K} (h : e (OnePoint.some a) = OnePoint.infty) : ProperSpace K := by
   by_cases hK : ∃ x : K, 1 < ‖x‖
   · let _ : NontriviallyNormedField K := { ‹NormedField K› with non_trivial := hK }
-    obtain ⟨w, hw⟩ := OnePoint.ne_infty_iff_exists.1 fun h1 : e (OnePoint.some 1) = OnePoint.infty =>
-      one_ne_zero (OnePoint.coe_injective (e.injective (h1.trans h.symm)))
-    have h1 : Disjoint (𝓝 (OnePoint.some (1 : K))) (𝓝 (OnePoint.some 0)) := by
+    have ha : a + 1 ≠ a := by simp
+    obtain ⟨w, hw⟩ := OnePoint.ne_infty_iff_exists.1 fun h1 : e (OnePoint.some (a + 1)) = OnePoint.infty =>
+      ha (OnePoint.coe_injective (e.injective (h1.trans h.symm)))
+    have h1 : Disjoint (𝓝 (OnePoint.some (a + 1))) (𝓝 (OnePoint.some a)) := by
       rw [OnePoint.nhds_coe_eq, OnePoint.nhds_coe_eq, disjoint_map OnePoint.coe_injective]
-      exact disjoint_nhds_nhds.2 one_ne_zero
+      exact disjoint_nhds_nhds.2 ha
     rw [← disjoint_map e.injective, e.map_nhds_eq, e.map_nhds_eq, h, ← hw] at h1
     have h2 := disjoint_comap (m := ((↑) : K → OnePoint K)) h1
     rw [OnePoint.comap_coe_nhds, OnePoint.comap_coe_nhds_infty] at h2
@@ -403,16 +436,25 @@ theorem properSpace_of_homeo_zero_infty {K : Type*} [NormedField K]
     rw [compl_compl] at hsw
     have := hs.locallyCompactSpace_of_mem_nhds_of_addGroup hsw
     exact ProperSpace.of_locallyCompactSpace K
-  · have o0 : IsOpen ({0} : Set K) := Metric.isOpen_singleton_iff.2 ⟨1, one_pos, fun y hy => by
+  · have o0 : IsOpen ({a} : Set K) := Metric.isOpen_singleton_iff.2 ⟨1, one_pos, fun y hy => by
       by_contra h0
-      rw [dist_zero_right] at hy
-      exact hK ⟨y⁻¹, by rw [norm_inv]; exact (one_lt_inv₀ (norm_pos_iff.2 h0)).2 hy⟩⟩
+      rw [dist_eq_norm] at hy
+      exact hK ⟨(y - a)⁻¹, by rw [norm_inv]; exact (one_lt_inv₀ (norm_pos_iff.2 (sub_ne_zero.2 h0))).2 hy⟩⟩
     have o1 : IsOpen ({OnePoint.infty} : Set (OnePoint K)) := by
       simpa [Set.image_singleton, h] using e.isOpenMap _ (OnePoint.isOpenEmbedding_coe.isOpenMap _ o0)
     have : CompactSpace K := ⟨by
       rw [OnePoint.isOpenEmbedding_coe.isEmbedding.isCompact_iff, Set.image_univ, ← OnePoint.compl_infty]
       exact o1.isClosed_compl.isCompact⟩
     infer_instance
+
+-- Statement: over a normed field whose closed balls are not all compact, every homeomorphism of
+-- `OnePoint K` fixes `∞`.
+example {K : Type*} [NormedField K] (hK : ¬ ProperSpace K) (e : OnePoint K ≃ₜ OnePoint K) :
+    e OnePoint.infty = OnePoint.infty := by
+  obtain ⟨x, hx⟩ := e.surjective OnePoint.infty
+  induction x using OnePoint.rec with
+  | infty => exact hx
+  | coe a => exact absurd (properSpace_of_homeo_zero_infty hx) hK
 
 /-- `Statement:` over a normed field whose closed balls are not all compact, no expanding multiplier
     is conjugate to a contracting one on `OnePoint K`; over `ℚ_[p]` every one is
@@ -519,9 +561,9 @@ theorem scale_north_south_iff (hc : c ≠ 0) :
     | infty => exact absurd (hWV hW) hy
     | coe x => rw [lm_scale_iterate_some]; exact hn fun hx => hy (hWV hx)
 
-/-- `Statement:` the other chart: `1 < ‖c‖` iff the late powers of `×c` carry the complement of every
-    neighbourhood `U` of `0` of `K` into every neighbourhood `V` of `∞`, and at the same exponents those
-    of `×c⁻¹` carry the complement of `V` into `U`. -/
+/-- `Statement:` the other chart: `1 < ‖c‖` iff, for all neighbourhoods `U` of `0` of `K` and `V` of `∞`,
+    every late power of `×c` carries the complement of `U` into `V`, and at the same exponent that of
+    `×c⁻¹` carries the complement of `V` into `U`; how late depends on `U` and `V`. -/
 theorem scale_south_north_iff (hc : c ≠ 0) :
     (∀ U ∈ 𝓝 (OnePoint.some (0 : K)), ∀ V ∈ 𝓝 (OnePoint.infty : OnePoint K), ∀ᶠ n : ℕ in atTop,
       Set.MapsTo (lmScale c hc)^[n] Uᶜ V ∧ Set.MapsTo (lmScale c⁻¹ (inv_ne_zero hc))^[n] Vᶜ U) ↔

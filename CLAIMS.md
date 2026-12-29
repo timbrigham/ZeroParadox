@@ -50,7 +50,7 @@ No `Classical.choice`; at most propositional extensionality and quotient soundne
 | Well-order comparability ⇒ excluded middle | The ordinal taboo reduction (prior art: Kraus-Nordvall Forsberg-Xu arXiv:2104.02549 Thm 38(d), there in the data form). ⚠ Its subject's choice is MATHLIB's (`InitialSeg.total`) - an INHERITED dependence that is essential on its premise (`ZeroParadox/Category/ChoiceCannotBe.lean` § IV) | `em_of_wellOrder_comparable` | [propext, Quot.sound] |
 | Power-set floor | Depth chart in the power-set model: a depth threshold above ∅, not the first-step order property (`ZeroParadox/Order/PowerSet.lean` T-PS6) | `ps_structural_floor` | [propext, Quot.sound] |
 | Wheel instance | Wheel of fractions is a wheel (Carlström Def 1.1) | `instWheel` | [propext, Quot.sound] |
-| ∞ ≠ ⊥ | The wheel's infinity is distinct from its bottom | `inf_ne_bot` | [propext, Quot.sound] |
+| ∞ ≠ ⊥ | In the wheel of fractions at `S`, infinity is distinct from the bottom iff `0 ∉ S` | `inf_ne_bot` | [propext, Quot.sound] |
 | Fixed-point fork | lfp/gfp collapse iff the operator has a unique fixed point | `fork_collapse_iff` (with `fork_le`, `collapse_of_unique`, `unique_of_collapse`) | [propext, Quot.sound]; `unique_of_collapse` [propext] |
 | Coalgebra fork (μ side) | `Fix` empty — choice-free | `fix_isEmpty` | [propext, Quot.sound] |
 | Quine-atom identity | The self-referential fixed points are exactly {⊥} (unique, and = ⊥) | `quine_self_members_eq_bot` | [propext, Quot.sound] |
