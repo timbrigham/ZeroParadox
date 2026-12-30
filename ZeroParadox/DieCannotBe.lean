@@ -87,6 +87,7 @@ import ZeroParadox.Multihomed.TwoAdicBend
 import ZeroParadox.Multihomed.UnitMultiplierConj
 import ZeroParadox.Multihomed.ContractingMultiplierConj
 import ZeroParadox.Multihomed.ThreeMotions
+import ZeroParadox.Multihomed.ScaleTrades
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5868,7 +5869,8 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 -- `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI); ℝ and `ℚ_[2]` are two carriers,
 -- and no equation across them is stated. The tree-of-balls side (`BallTree.shift_fixes_axis_iff`,
 -- `BallTree.aff_fixes_vertex_iff`) is indexed in `ZeroParadox/BottomCannotBe.lean` beside
--- `BallTree.parent_unique`. The `ThreeMotions` lines are in `ZeroParadox/Multihomed/ThreeMotions.lean`.
+-- `BallTree.parent_unique`. The `ThreeMotions` lines are in `ZeroParadox/Multihomed/ThreeMotions.lean`,
+-- the `ScaleTrades` lines in `ZeroParadox/Multihomed/ScaleTrades.lean`.
 #check @ZeroParadox.rShift_add                 -- Statement: translations compose by adding; `rShift d` is the action of Mathlib's `upperRightHom d` (the `upperRightHom` identification `example`)
 #check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; for `d ≠ 0`, Mathlib's `IsParabolic` holds for `upperRightHom d` (the `IsParabolic` `example`)
 #check @ZeroParadox.rLens_fixed_iff            -- Statement: for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`, `rShift (-P)` conjugated by `rInv`; lens powers add (`rLens_add`)
@@ -5879,6 +5881,12 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.q2_shift_orbit_pow_two_tendsto_start -- Statement: for every `d` and `x` of `ℚ_[2]`, along the steps `2 ^ k` the orbit of `x` under `rShift d` tends to `x`
 #check @ZeroParadox.ThreeMotions.padic_addOne_both_ways -- Statement: both time directions of `x ↦ x + 1` on `OnePoint ℚ_[p]`, every prime `p`: from a point of `ℚ_[p]` neither tends to `∞`, and each tends to its start along the steps `p ^ k`; on `OnePoint ℝ` both tend to `∞` from every start (`real_addOne_both_ways`); wherever `1 ≠ 0`, `∞` is the only fixed point (`addOne_isFixedPt_iff`, `ZeroParadox/Multihomed/ThreeMotions.lean`)
 #check @ZeroParadox.ThreeMotions.scale_three_cases -- Statement: beside it, `×c` with `c ≠ 0`, `c ≠ 1` on `OnePoint K`, `K` nontrivially normed with compact closed balls: exactly `0` of `K` and `∞` are fixed; off norm 1 one attracts and the other repels, at norm 1 neither attracts and neither repels; the distance to `0` of `K` is kept iff `‖c‖ = 1` (`scale_norm_kept_iff`, any normed field); without compact balls, that `0` of `K` attracts for `‖c‖ < 1`, and both halves for `1 < ‖c‖`, are `scale_ends_normed`
+#check @ZeroParadox.ScaleTrades.scale_table -- Statement: two scalings off norm 1, over any two nontrivially normed fields with compact closed balls: from each end to the same end, attracting and repelling are kept iff the norms are on the same side of 1 and exchanged iff on opposite sides; from `0` to `∞` the other way round. CONTROL neither happens for doubling from `ℝ` to `ℚ_[3]` at `0` (`double_real_q3`)
+#check @ZeroParadox.ScaleTrades.scale_inverse -- Statement: INVERSION: from `×a` to `×a⁻¹`, off norm 1, exchanged at each end and kept from `0` to `∞`; from `0` to `∞` of `×a` itself, exchanged
+#check @ZeroParadox.ScaleTrades.exchanged_no_conj -- Statement: where attracting and repelling are exchanged from `p` to `q`, the second map injective and `q` not isolated, no homeomorphism carrying the first map to the second sends `p` to `q`; a homeomorphism that does carry it keeps both (`conj_kept`)
+#check @ZeroParadox.ScaleTrades.forced_exchange -- Statement: for a nonzero fraction `r` with `|r| ≠ 1`, some prime `p` has attracting and repelling exchanged between `×r` over `ℝ` and over `ℚ_[p]`, at both ends; CONTROL not every prime: `2/3` (an `example`)
+#check @ZeroParadox.ScaleTrades.settingStep_ends_iff -- Statement: the Beverton-Holt map, which is `×c` seen through `d ↦ 1 / (1 + d)` (`settingStep_formula`), fixes exactly 1 and 0 of `K` for `c ≠ 1`; 1 attracts iff `‖c‖ < 1` and repels iff `1 < ‖c‖`, 0 the reverse; for `c = 2`, 1 repels over `ℝ` and attracts over `ℚ_[2]` (`settingStep_two_charts`)
+#check @ZeroParadox.ScaleTrades.log_ends -- Statement: INVERSION: on `[0, ∞]` the logarithm sends `0`, `1`, `∞` to `-∞`, `0`, `+∞` and `x⁻¹` to `-log x`; 1 is the only `x` with `x⁻¹ = x`
 #check @ZeroParadox.ThreeMotions.addOne_slower -- Statement: over any normed field in which `‖n‖ → ∞` (`ℝ`: `real_addOne_slower`), from every start in that field, in the coordinate `1/z`, both orbits of adding one approach `∞` more slowly than `c ^ n * x` approaches `0`, for every `‖c‖ < 1` and every `x` of the field of `c`; from `isLittleO_pow_of_ratio_tendsto`: ratios of norms tending to `L` rule out `O(c ^ n)` for `‖c‖ < L`
 #check @ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff -- Statement: for real `r ≠ 0`, `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
 #check @ZeroParadox.ThreeMotions.expGap_rate -- Statement: over `ℝ`, the gap `(1 + 1/n) ^ (n + 1) - (1 + 1/n) ^ n` divided by the orbit of 1 under `x ↦ x + 1`, read in the coordinate `1/z`, tends to `Real.exp 1`; the gap tends to 0 with ratios tending to 1, and is not `O(c ^ n)` for `‖c‖ < 1` (`expGap_slower`)

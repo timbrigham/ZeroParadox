@@ -377,6 +377,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/PowerMap.lean` - The power map on `OnePoint ℂ`: fibres, branch points and the turns
   - ride-along docs: `ZeroParadox/Multihomed/PowerMap.md` - PowerMap — the power map on `OnePoint ℂ`: fibres, branch points and the turns
 - `ZeroParadox/Multihomed/RootCutObstruction.lean` - The ROOT cut is a strict, non-glueable μ/ν obstruction
+- `ZeroParadox/Multihomed/ScaleTrades.lean` - Scalings under a change of chart: which end attracts, kept or exchanged
+  - ride-along docs: `ZeroParadox/Multihomed/ScaleTrades.md` - ScaleTrades: which end of a scaling attracts, under a change of chart
 - `ZeroParadox/Multihomed/SeamConnectorFail.lean` - The seam #5 fails as a two-sided connector to the ν-LIMIT node #3
 - `ZeroParadox/Multihomed/SelfAppForkPlace.lean` - ZP-H tree, theory TH11 — placing the ZP-J selfApp fixed point on the μ/ν fork
 - `ZeroParadox/Multihomed/SelfAppSeam.lean` - The selfApp bottom sits at the μ=ν seam, not on either branch
