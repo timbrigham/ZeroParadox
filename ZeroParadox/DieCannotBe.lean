@@ -88,6 +88,7 @@ import ZeroParadox.Multihomed.UnitMultiplierConj
 import ZeroParadox.Multihomed.ContractingMultiplierConj
 import ZeroParadox.Multihomed.ThreeMotions
 import ZeroParadox.Multihomed.ScaleTrades
+import ZeroParadox.Multihomed.SlowOrbit
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5870,7 +5871,8 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 -- and no equation across them is stated. The tree-of-balls side (`BallTree.shift_fixes_axis_iff`,
 -- `BallTree.aff_fixes_vertex_iff`) is indexed in `ZeroParadox/BottomCannotBe.lean` beside
 -- `BallTree.parent_unique`. The `ThreeMotions` lines are in `ZeroParadox/Multihomed/ThreeMotions.lean`,
--- the `ScaleTrades` lines in `ZeroParadox/Multihomed/ScaleTrades.lean`.
+-- the `ScaleTrades` lines in `ZeroParadox/Multihomed/ScaleTrades.lean`, the `SlowOrbit` lines in
+-- `ZeroParadox/Multihomed/SlowOrbit.lean`.
 #check @ZeroParadox.rShift_add                 -- Statement: translations compose by adding; `rShift d` is the action of Mathlib's `upperRightHom d` (the `upperRightHom` identification `example`)
 #check @ZeroParadox.rShift_fixed_iff           -- Statement: for `d ≠ 0`, `∞` is the only fixed point of `rShift d`; for `d ≠ 0`, Mathlib's `IsParabolic` holds for `upperRightHom d` (the `IsParabolic` `example`)
 #check @ZeroParadox.rLens_fixed_iff            -- Statement: for `P ≠ 0`, `0` of `ℚ_[2]` is the only fixed point of `rLens P`, `rShift (-P)` conjugated by `rInv`; lens powers add (`rLens_add`)
@@ -5888,6 +5890,9 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.ScaleTrades.settingStep_ends_iff -- Statement: the Beverton-Holt map, which is `×c` seen through `d ↦ 1 / (1 + d)` (`settingStep_formula`): for `c ≠ 1` it fixes exactly 1 and 0 of `K`; for every `c ≠ 0`, 1 attracts iff `‖c‖ < 1` and repels iff `1 < ‖c‖`, 0 the reverse; for `c = 2`, 1 repels over `ℝ` and attracts over `ℚ_[2]` (`settingStep_two_charts`)
 #check @ZeroParadox.ScaleTrades.log_ends -- Statement: INVERSION: on `[0, ∞]` the logarithm sends `0`, `1`, `∞` to `-∞`, `0`, `+∞` and `x⁻¹` to `-log x`; 1 is the only `x` with `x⁻¹ = x`
 #check @ZeroParadox.ThreeMotions.addOne_slower -- Statement: over any normed field in which `‖n‖ → ∞` (`ℝ`: `real_addOne_slower`), from every start in that field, in the coordinate `1/z`, both orbits of adding one approach `∞` more slowly than `c ^ n * x` approaches `0`, for every `‖c‖ < 1` and every `x` of the field of `c`; from `isLittleO_pow_of_ratio_tendsto`: ratios of norms tending to `L` rule out `O(c ^ n)` for `‖c‖ < L`
+#check @ZeroParadox.SlowOrbit.geometric_of_hasDerivAt -- Statement: over a nontrivially normed field with ultrametric distance, if a map has a derivative at `0`, every orbit that tends to `0` has norm at most `C * r ^ n` for some `r < 1`; over any nontrivially normed field, if the derivative has norm other than 1 (`geometric_of_norm_ne_one`); CONTROL over `ℝ`, `x ↦ x / (1 + x)`, derivative 1 at `0`, sends 1 to `1 / (n + 1)` after `n` steps (`real_orbit`)
+#check @ZeroParadox.SlowOrbit.not_slow_of_norm_rule -- Statement: if the norm of the image depends only on the norm, no orbit in `ℚ_[p]` tends to `0` with norm at least `c / (n + 1)` at every step, for any `c > 0`
+#check @ZeroParadox.SlowOrbit.slowHomeo_rate -- Statement: for every prime `p`, a homeomorphism of `ℚ_[p]` that fixes `0` and whose orbit of 1 has norm between `1 / (n + 1)` and `p / (n + 1)`; it is not differentiable at `0` (`slowHomeo_not_differentiableAt`)
 #check @ZeroParadox.ThreeMotions.circle_ne_zero_re_eq_zero_iff -- Statement: for real `r ≠ 0`, `r exp(it)` is never `0` of `ℂ`, and its real part is 0 exactly at the odd multiples of `π / 2`
 #check @ZeroParadox.ThreeMotions.expGap_rate -- Statement: over `ℝ`, the gap `(1 + 1/n) ^ (n + 1) - (1 + 1/n) ^ n` divided by the orbit of 1 under `x ↦ x + 1`, read in the coordinate `1/z`, tends to `Real.exp 1`; the gap tends to 0 with ratios tending to 1, and is not `O(c ^ n)` for `‖c‖ < 1` (`expGap_slower`)
 #check @ZeroParadox.shift_val_not_function     -- Statement: no `F` gives `v(x + d) = F (v x) (v d)`; for nonzero `x`, `d` with `v(x) ≠ v(d)`, `v(x + d)` is the smaller valuation (`shift_val_far`, `shift_val_near`)
