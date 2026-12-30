@@ -1,4 +1,4 @@
--- how slowly an orbit in `ℚ_[p]` can tend to a fixed point: geometrically if the map has a derivative there, or if the norm of the image depends only on the norm; and an explicit homeomorphism of `ℚ_[p]`, for every prime `p`, whose orbit of 1 tends to `0` with norm between `1 / (n + 1)` and `p / (n + 1)`; the control over `ℝ`; credits in `SlowOrbit.md`.
+-- how slowly an orbit in `ℚ_[p]` can tend to a fixed point: geometrically if the map has a derivative there; not with norm at least `c / (n + 1)` at every step, `c > 0`, if the norm of the image depends only on the norm; and an explicit homeomorphism of `ℚ_[p]`, for every prime `p`, whose orbit of 1 tends to `0` with norm between `1 / (n + 1)` and `p / (n + 1)`; the control over `ℝ`; credits in `SlowOrbit.md`.
 import ZeroParadox.Multihomed.ContractingMultiplierConj
 import Mathlib.NumberTheory.Multiplicity
 import Mathlib.Analysis.Normed.Group.Ultra
@@ -40,72 +40,114 @@ theorem near_fixed {f : K → K} {d : K} (hf0 : f 0 = 0) (hd : HasDerivAt f d 0)
   filter_upwards [(hasDerivAt_iff_isLittleO.1 hd).def hε] with x hx
   simpa [hf0, mul_comm] using hx
 
-/-- `Statement:` over a nontrivially normed field with ultrametric distance, if `f 0 = 0`, `f` has a derivative at `0`, and
-    the orbit of `z` tends to `0`, then `‖f^[n] z‖ ≤ C * r ^ n` for some `C` and some `0 < r < 1`. -/
-theorem geometric_of_hasDerivAt [IsUltrametricDist K] {f : K → K} {d : K} (hf0 : f 0 = 0)
-    (hd : HasDerivAt f d 0) {z : K} (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) :
-    ∃ r < (1 : ℝ), 0 < r ∧ ∃ C : ℝ, ∀ n : ℕ, ‖f^[n] z‖ ≤ C * r ^ n := by
-  -- a bound from some step on gives a bound everywhere
-  suffices H : ∃ r < (1 : ℝ), 0 < r ∧ ∃ N : ℕ, ∀ k, ‖f^[N + k] z‖ ≤ r ^ k * ‖f^[N] z‖ by
-    obtain ⟨r, hr1, hr0, N, hN⟩ := H
-    refine ⟨r, hr1, hr0, (∑ i ∈ Finset.range (N + 1), ‖f^[i] z‖) * (r ^ N)⁻¹, fun n => ?_⟩
-    have hs : ∀ i ≤ N, ‖f^[i] z‖ ≤ ∑ i ∈ Finset.range (N + 1), ‖f^[i] z‖ := fun i hi =>
-      Finset.single_le_sum (f := fun i => ‖f^[i] z‖) (fun _ _ => norm_nonneg _) (Finset.mem_range.2 (by omega))
-    have hS : 0 ≤ ∑ i ∈ Finset.range (N + 1), ‖f^[i] z‖ := (norm_nonneg _).trans (hs 0 (Nat.zero_le _))
-    rcases le_total n N with hn | hn
-    · refine (hs n hn).trans ?_
-      rw [mul_assoc]
-      refine le_mul_of_one_le_right hS ?_
-      rw [inv_mul_eq_div, one_le_div (by positivity)]
-      exact pow_le_pow_of_le_one hr0.le hr1.le hn
-    · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
-      calc ‖f^[N + k] z‖ ≤ r ^ k * ‖f^[N] z‖ := hN k
-        _ ≤ r ^ k * ∑ i ∈ Finset.range (N + 1), ‖f^[i] z‖ := by gcongr; exact hs N le_rfl
-        _ = _ := by rw [pow_add]; field_simp
-  have hn0 : Tendsto (fun n => ‖f^[n] z‖) atTop (𝓝 0) := by simpa using h0.norm
-  rcases le_or_gt 1 ‖d‖ with h1 | h1
-  · -- near 0 the size does not shrink, so the orbit is at 0
-    obtain ⟨N, hN⟩ := eventually_atTop.1 (h0.eventually (near_fixed hf0 hd (ε := 1 / 2) (by norm_num)))
-    have hge : ∀ n ≥ N, ‖f^[n] z‖ ≤ ‖f^[n + 1] z‖ := by
-      intro n hn
-      have h2 := hN n hn
-      rw [Function.iterate_succ_apply']
-      set x := f^[n] z
-      rcases eq_or_ne x 0 with hx | hx
-      · rw [hx, norm_zero]; exact norm_nonneg _
-      have hx : 0 < ‖x‖ := norm_pos_iff.2 hx
-      have h3 : ‖x‖ ≤ ‖d * x‖ := by rw [norm_mul]; exact le_mul_of_one_le_left hx.le h1
-      have h4 : ‖f x - d * x‖ < ‖d * x‖ := by linarith
-      have h5 : ‖f x‖ = ‖d * x‖ := by
-        have := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h4.ne
-        rwa [sub_add_cancel, max_eq_right h4.le] at this
-      rw [h5]; exact h3
-    have hmono : ∀ k, ‖f^[N] z‖ ≤ ‖f^[N + k] z‖ := by
-      intro k
-      induction k with
-      | zero => exact le_rfl
-      | succ k ih => exact ih.trans (hge _ (Nat.le_add_right _ _))
-    have hl : Tendsto (fun k => ‖f^[N + k] z‖) atTop (𝓝 0) :=
-      hn0.comp (tendsto_atTop_mono (fun k => Nat.le_add_left k N) tendsto_id)
-    have hz : f^[N] z = 0 := norm_le_zero_iff.1 (ge_of_tendsto' hl hmono)
-    refine ⟨1 / 2, by norm_num, by norm_num, N, fun k => ?_⟩
-    rw [add_comm, Function.iterate_add_apply, hz, Function.iterate_fixed hf0, norm_zero, mul_zero]
-  · -- near 0 the size shrinks by a fixed factor
-    have hd0 := norm_nonneg d
-    refine ⟨(1 + ‖d‖) / 2, by linarith, by linarith, ?_⟩
-    obtain ⟨N, hN⟩ := eventually_atTop.1 (h0.eventually (near_fixed hf0 hd (ε := (1 - ‖d‖) / 2) (by linarith)))
-    refine ⟨N, fun k => ?_⟩
+/-- `Statement:` in any normed field: if `‖x‖ ≤ ‖f x‖` near `0`, an orbit of `f` that tends to `0` reaches `0`. -/
+theorem reaches_zero_of_norm_le {f : K → K} (hf : ∀ᶠ x in 𝓝 (0 : K), ‖x‖ ≤ ‖f x‖) {z : K}
+    (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) : ∃ N : ℕ, f^[N] z = 0 := by
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (h0.eventually hf)
+  have hmono : ∀ k, ‖f^[N] z‖ ≤ ‖f^[N + k] z‖ := by
+    intro k
     induction k with
-    | zero => simp
+    | zero => exact le_rfl
     | succ k ih =>
-      have h2 := hN (N + k) (Nat.le_add_right _ _)
       rw [← add_assoc, Function.iterate_succ_apply']
-      set x := f^[N + k] z
-      have h3 : ‖f x‖ ≤ ‖f x - d * x‖ + ‖d * x‖ := by simpa using norm_add_le (f x - d * x) (d * x)
-      rw [norm_mul] at h3
-      calc ‖f x‖ ≤ (1 + ‖d‖) / 2 * ‖x‖ := by linarith
-        _ ≤ (1 + ‖d‖) / 2 * (((1 + ‖d‖) / 2) ^ k * ‖f^[N] z‖) := by gcongr
-        _ = _ := by ring
+      exact ih.trans (hN _ (Nat.le_add_right _ _))
+  have hl : Tendsto (fun k => ‖f^[N + k] z‖) atTop (𝓝 0) := by
+    have hn0 : Tendsto (fun n => ‖f^[n] z‖) atTop (𝓝 0) := by simpa using h0.norm
+    exact hn0.comp (tendsto_atTop_mono (fun k => Nat.le_add_left k N) tendsto_id)
+  exact ⟨N, norm_le_zero_iff.1 (ge_of_tendsto' hl hmono)⟩
+
+/-- `Statement:` in any nontrivially normed field: if `f` has a derivative of norm above 1 at `0`, an orbit that tends
+    to `0` reaches `0`. That `f 0 = 0` follows, by continuity at `0`. -/
+theorem reaches_zero_of_one_lt {f : K → K} {d : K} (hd : HasDerivAt f d 0) (h1 : 1 < ‖d‖) {z : K}
+    (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) : ∃ N : ℕ, f^[N] z = 0 := by
+  have hf0 : f 0 = 0 := isFixedPt_of_tendsto_iterate h0 hd.continuousAt
+  refine reaches_zero_of_norm_le ?_ h0
+  filter_upwards [near_fixed hf0 hd (ε := ‖d‖ - 1) (by linarith)] with x hx
+  have := norm_sub_norm_le (d * x) (d * x - f x)
+  rw [sub_sub_cancel, norm_sub_rev, norm_mul] at this
+  linarith
+
+/-- `Statement:` with ultrametric distance the same holds for a derivative of norm at least 1. -/
+theorem reaches_zero_of_one_le [IsUltrametricDist K] {f : K → K} {d : K} (hd : HasDerivAt f d 0) (h1 : 1 ≤ ‖d‖)
+    {z : K} (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) : ∃ N : ℕ, f^[N] z = 0 := by
+  have hf0 : f 0 = 0 := isFixedPt_of_tendsto_iterate h0 hd.continuousAt
+  refine reaches_zero_of_norm_le ?_ h0
+  filter_upwards [near_fixed hf0 hd (ε := 1 / 2) (by norm_num)] with x hx
+  rcases eq_or_ne x 0 with rfl | hx0
+  · rw [norm_zero]; exact norm_nonneg _
+  have hx0 : 0 < ‖x‖ := norm_pos_iff.2 hx0
+  have h3 : ‖x‖ ≤ ‖d * x‖ := by rw [norm_mul]; exact le_mul_of_one_le_left hx0.le h1
+  have h4 : ‖f x - d * x‖ < ‖d * x‖ := by linarith
+  have := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h4.ne
+  rw [sub_add_cancel, max_eq_right h4.le] at this
+  rw [this]; exact h3
+
+/-- `Statement:` a bound `C * r ^ k` from step `N` on gives one from the start. -/
+theorem geometric_of_eventually {u : ℕ → ℝ} (hu : ∀ n, 0 ≤ u n) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) {N : ℕ}
+    (hN : ∀ k, u (N + k) ≤ r ^ k * u N) : ∃ C : ℝ, ∀ n : ℕ, u n ≤ C * r ^ n := by
+  refine ⟨(∑ i ∈ Finset.range (N + 1), u i) * (r ^ N)⁻¹, fun n => ?_⟩
+  have hs : ∀ i ≤ N, u i ≤ ∑ i ∈ Finset.range (N + 1), u i := fun i hi =>
+    Finset.single_le_sum (f := u) (fun i _ => hu i) (Finset.mem_range.2 (by omega))
+  have hS : 0 ≤ ∑ i ∈ Finset.range (N + 1), u i := (hu 0).trans (hs 0 (Nat.zero_le _))
+  rcases le_total n N with hn | hn
+  · refine (hs n hn).trans ?_
+    rw [mul_assoc]
+    refine le_mul_of_one_le_right hS ?_
+    rw [inv_mul_eq_div, one_le_div (by positivity)]
+    exact pow_le_pow_of_le_one hr0.le hr1.le hn
+  · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
+    calc u (N + k) ≤ r ^ k * u N := hN k
+      _ ≤ r ^ k * ∑ i ∈ Finset.range (N + 1), u i := by gcongr; exact hs N le_rfl
+      _ = _ := by rw [pow_add]; field_simp
+
+/-- `Statement:` an orbit that reaches the fixed point `0` is below `C * (1 / 2) ^ n`. -/
+theorem geometric_of_reaches {f : K → K} (hf0 : f 0 = 0) {z : K} (h : ∃ N : ℕ, f^[N] z = 0) :
+    ∃ r < (1 : ℝ), 0 < r ∧ ∃ C : ℝ, ∀ n : ℕ, ‖f^[n] z‖ ≤ C * r ^ n := by
+  obtain ⟨N, hz⟩ := h
+  refine ⟨1 / 2, by norm_num, by norm_num, geometric_of_eventually (N := N) (fun _ => norm_nonneg _) (by norm_num)
+    (by norm_num) fun k => ?_⟩
+  rw [add_comm, Function.iterate_add_apply, hz, Function.iterate_fixed hf0, norm_zero, mul_zero]
+
+/-- `Statement:` in any nontrivially normed field: if `f` has a derivative of norm below 1 at `0`, an orbit that tends
+    to `0` has norm at most `C * r ^ n` for some `C` and some `0 < r < 1`. -/
+theorem geometric_of_norm_lt_one {f : K → K} {d : K} (hd : HasDerivAt f d 0) (h1 : ‖d‖ < 1) {z : K}
+    (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) :
+    ∃ r < (1 : ℝ), 0 < r ∧ ∃ C : ℝ, ∀ n : ℕ, ‖f^[n] z‖ ≤ C * r ^ n := by
+  have hf0 : f 0 = 0 := isFixedPt_of_tendsto_iterate h0 hd.continuousAt
+  have hd0 := norm_nonneg d
+  have hr0 : 0 < (1 + ‖d‖) / 2 := by linarith
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (h0.eventually (near_fixed hf0 hd (ε := (1 - ‖d‖) / 2) (by linarith)))
+  refine ⟨(1 + ‖d‖) / 2, by linarith, hr0, geometric_of_eventually (N := N) (fun _ => norm_nonneg _) hr0
+    (by linarith) fun k => ?_⟩
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have h2 := hN (N + k) (Nat.le_add_right _ _)
+    rw [← add_assoc, Function.iterate_succ_apply']
+    set x := f^[N + k] z
+    have h3 : ‖f x‖ ≤ ‖f x - d * x‖ + ‖d * x‖ := by simpa using norm_add_le (f x - d * x) (d * x)
+    rw [norm_mul] at h3
+    calc ‖f x‖ ≤ (1 + ‖d‖) / 2 * ‖x‖ := by linarith
+      _ ≤ (1 + ‖d‖) / 2 * (((1 + ‖d‖) / 2) ^ k * ‖f^[N] z‖) := by gcongr
+      _ = _ := by ring
+
+/-- `Statement:` in any nontrivially normed field, `ℝ` included: the same bound if the norm of the derivative at `0`
+    is not 1. -/
+theorem geometric_of_norm_ne_one {f : K → K} {d : K} (hd : HasDerivAt f d 0) (h1 : ‖d‖ ≠ 1) {z : K}
+    (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) :
+    ∃ r < (1 : ℝ), 0 < r ∧ ∃ C : ℝ, ∀ n : ℕ, ‖f^[n] z‖ ≤ C * r ^ n := by
+  rcases lt_or_gt_of_ne h1 with h | h
+  · exact geometric_of_norm_lt_one hd h h0
+  · exact geometric_of_reaches (isFixedPt_of_tendsto_iterate h0 hd.continuousAt) (reaches_zero_of_one_lt hd h h0)
+
+/-- `Statement:` with ultrametric distance the bound holds for every derivative: if `f` has a derivative at `0` and the
+    orbit of `z` tends to `0`, then `‖f^[n] z‖ ≤ C * r ^ n` for some `C` and some `0 < r < 1`. -/
+theorem geometric_of_hasDerivAt [IsUltrametricDist K] {f : K → K} {d : K} (hd : HasDerivAt f d 0) {z : K}
+    (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) :
+    ∃ r < (1 : ℝ), 0 < r ∧ ∃ C : ℝ, ∀ n : ℕ, ‖f^[n] z‖ ≤ C * r ^ n := by
+  rcases lt_or_ge ‖d‖ 1 with h | h
+  · exact geometric_of_norm_lt_one hd h h0
+  · exact geometric_of_reaches (isFixedPt_of_tendsto_iterate h0 hd.continuousAt) (reaches_zero_of_one_le hd h h0)
 
 /-- `Statement:` a sequence below `C * r ^ n`, with `0 < r < 1`, is not above `c / (n + 1)` at every `n`, for any `c > 0`. -/
 theorem not_slow_of_geometric {u : ℕ → ℝ} {r C c : ℝ} (hr0 : 0 < r) (hr1 : r < 1) (hC : ∀ n : ℕ, u n ≤ C * r ^ n)
@@ -121,12 +163,12 @@ theorem not_slow_of_geometric {u : ℕ → ℝ} {r C c : ℝ} (hr0 : 0 < r) (hr1
       (tendsto_pow_atTop_nhds_zero_of_lt_one hr0.le hr1)).const_mul C
   exact absurd (ge_of_tendsto' hl hb) (not_le.2 hc)
 
-/-- `Statement:` so a map of such a field that fixes `0` and is differentiable there has no orbit that tends to `0`
-    with norm at least `c / (n + 1)` at every step. -/
-theorem not_slow_of_differentiableAt [IsUltrametricDist K] {f : K → K} (hf0 : f 0 = 0)
+/-- `Statement:` so with ultrametric distance a map differentiable at `0` has no orbit that tends to `0`
+    with norm at least `c / (n + 1)` at every step, for any `c > 0`. -/
+theorem not_slow_of_differentiableAt [IsUltrametricDist K] {f : K → K}
     (hd : DifferentiableAt K f 0) {z : K} (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) {c : ℝ} (hc : 0 < c) :
     ¬ ∀ n : ℕ, c / ((n : ℝ) + 1) ≤ ‖f^[n] z‖ := by
-  obtain ⟨r, hr1, hr0, C, hC⟩ := geometric_of_hasDerivAt hf0 hd.hasDerivAt h0
+  obtain ⟨r, hr1, hr0, C, hC⟩ := geometric_of_hasDerivAt hd.hasDerivAt h0
   exact not_slow_of_geometric hr0 hr1 hC hc
 
 /-- `Statement:` CONTROL: over `ℝ`, `x ↦ x / (1 + x)` has derivative 1 at `0`, and its orbit of 1 is `1 / (n + 1)`. -/
@@ -146,7 +188,7 @@ end Derivative
 /-! ## § II. A norm that depends only on the norm -/
 
 /-- `Statement:` if `‖f x‖` depends only on `‖x‖`, no orbit of `f` in `ℚ_[p]` tends to `0` with norm at least
-    `c / (n + 1)` at every step. -/
+    `c / (n + 1)` at every step, for any `c > 0`. -/
 theorem not_slow_of_norm_rule {p : ℕ} [Fact p.Prime] {f : ℚ_[p] → ℚ_[p]} {s : ℝ → ℝ} (hf : ∀ x, ‖f x‖ = s ‖x‖) (z : ℚ_[p])
     (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) {c : ℝ} (hc : 0 < c) :
     ¬ ∀ n : ℕ, c / (n + 1) ≤ ‖f^[n] z‖ := by
@@ -514,13 +556,13 @@ theorem slowHomeo_tendsto : Tendsto (fun n => (slowHomeo p)^[n] 1) atTop (𝓝 0
 
 /-- `Statement:` `slowHomeo` is not differentiable at `0`. -/
 theorem slowHomeo_not_differentiableAt : ¬ DifferentiableAt ℚ_[p] (slowHomeo p) 0 := fun h =>
-  not_slow_of_differentiableAt (slowHomeo_zero p) h (slowHomeo_tendsto p) one_pos fun n => (slowHomeo_rate p n).1
+  not_slow_of_differentiableAt h (slowHomeo_tendsto p) one_pos fun n => (slowHomeo_rate p n).1
 
 /-- `Statement:` the norm of `slowHomeo p x` is not a function of the norm of `x`. -/
 theorem slowHomeo_no_norm_rule : ¬ ∃ s : ℝ → ℝ, ∀ x, ‖slowHomeo p x‖ = s ‖x‖ := fun ⟨_, hs⟩ =>
   not_slow_of_norm_rule hs 1 (slowHomeo_tendsto p) one_pos fun n => (slowHomeo_rate p n).1
 
-/-- `Statement:` CONTROL: multiplication by `-p` also has unit part `(-1) ^ n` along the orbit of 1, and norm `p ^ (-n)`. -/
+/-- `Statement:` CONTROL: the orbit of 1 under multiplication by `-p` is `p ^ n * (-1) ^ n`. -/
 theorem neg_p_orbit (n : ℕ) : (fun x : ℚ_[p] => -(p : ℚ_[p]) * x)^[n] 1 = polar ((n : ℤ), (-1) ^ n) := by
   rw [mul_left_iterate]
   show (-(p : ℚ_[p])) ^ n * 1 = _
@@ -536,6 +578,13 @@ end ZeroParadox.SlowOrbit
 section PurityCheck
 open ZeroParadox.SlowOrbit
 #print axioms ZeroParadox.SlowOrbit.near_fixed
+#print axioms ZeroParadox.SlowOrbit.reaches_zero_of_norm_le
+#print axioms ZeroParadox.SlowOrbit.reaches_zero_of_one_lt
+#print axioms ZeroParadox.SlowOrbit.reaches_zero_of_one_le
+#print axioms ZeroParadox.SlowOrbit.geometric_of_eventually
+#print axioms ZeroParadox.SlowOrbit.geometric_of_reaches
+#print axioms ZeroParadox.SlowOrbit.geometric_of_norm_lt_one
+#print axioms ZeroParadox.SlowOrbit.geometric_of_norm_ne_one
 #print axioms ZeroParadox.SlowOrbit.geometric_of_hasDerivAt
 #print axioms ZeroParadox.SlowOrbit.not_slow_of_geometric
 #print axioms ZeroParadox.SlowOrbit.not_slow_of_differentiableAt
